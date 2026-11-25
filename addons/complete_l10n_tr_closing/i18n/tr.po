@@ -295,6 +295,12 @@ msgid "Generate a Turkish step with its own button."
 msgstr "Türkiye adımını kendi düğmesiyle oluşturun."
 
 #. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Generate and post the step \"%(step)s\" of %(year)s (the entry dated %(date)s) first: the closing of %(next)s starts from it."
+msgstr "Önce %(year)s yılının \"%(step)s\" adımını oluşturup onaylayın (%(date)s tarihli kayıt): %(next)s kapanışı bu kayıttan başlar."
+
+#. module: complete_l10n_tr_closing
 #: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__tr_fingerprint
 msgid "Generation fingerprint"
 msgstr "Oluşturma parmak izi"
@@ -665,6 +671,12 @@ msgid ""
 "them to a rule under Configuration > Fiscal Year Closing > Cost Reflection "
 "Rules (7/A)."
 msgstr "7. sınıfın bu hesaplarının bakiyesi var ama yansıtma kuralı yok: %s. Bunları Yapılandırma > Mali Yıl Kapanışı > Maliyet Yansıtma Kuralları (7/A) altında bir kurala ekleyin."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "These accounts of the 7/B alternative (790 to 799) have a balance: %s. This closing follows the 7/A alternative; 7/B is not supported. Close these accounts by hand before this step."
+msgstr "7/B seçeneğinin bu hesaplarının (790-799) bakiyesi var: %s. Bu kapanış 7/A seçeneğini izler; 7/B desteklenmez. Bu hesapları bu adımdan önce elle kapatın."
 
 #. module: complete_l10n_tr_closing
 #. odoo-python

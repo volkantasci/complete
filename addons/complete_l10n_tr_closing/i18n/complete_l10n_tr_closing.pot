@@ -268,6 +268,12 @@ msgid "Generate a Turkish step with its own button."
 msgstr ""
 
 #. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Generate and post the step \"%(step)s\" of %(year)s (the entry dated %(date)s) first: the closing of %(next)s starts from it."
+msgstr ""
+
+#. module: complete_l10n_tr_closing
 #: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__tr_fingerprint
 msgid "Generation fingerprint"
 msgstr ""
@@ -637,6 +643,12 @@ msgid ""
 "These accounts of class 7 have a balance but no reflection rule: %s. Add "
 "them to a rule under Configuration > Fiscal Year Closing > Cost Reflection "
 "Rules (7/A)."
+msgstr ""
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "These accounts of the 7/B alternative (790 to 799) have a balance: %s. This closing follows the 7/A alternative; 7/B is not supported. Close these accounts by hand before this step."
 msgstr ""
 
 #. module: complete_l10n_tr_closing

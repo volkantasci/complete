@@ -573,3 +573,331 @@ class TestTrClosingSteps(TransactionCase):
         with self.assertRaisesRegex(UserError, 'Only a posted step'):
             reflect.action_tr_reverse()
         self.assertEqual(reflect.tr_state, 'reversed')
+
+    # -- the claims of the second review (tr1 b) ------------------------------------------------
+
+    def assert_class_7_closed(self):
+        rows = self.env['account.move.line']._read_group(
+            [('company_id', '=', self.company.id), ('parent_state', '=', 'posted'),
+             ('date', '<=', END)], ['account_id'], ['balance:sum'])
+        for account, balance in rows:
+            if account.code.startswith('7'):
+                self.assertAlmostEqual(balance, 0.0, 2, account.code)
+
+    def rows_of(self, records):
+        lines = records.line_ids if records._name == 'account.move' else records
+        return Counter((line.account_id.code, line.debit, line.credit) for line in lines)
+
+    def test_c1_payroll_on_702_without_700_701(self):
+        """The Community chart's payroll accounts 702xxx (group 70), no 700/701."""
+        self.entry(f'{YEAR}-01-02', ('102', 50000), ('500', -50000))
+        self.entry(f'{YEAR}-03-01', ('120', 40000, self.customer), ('600', -40000))
+        self.entry(f'{YEAR}-04-30', ('702000', 9000), ('702500', 1500), ('335', -10500))
+        self.assertFalse(self.balance('700') or self.balance('701'))
+        closing = self.open_year()
+        self.run_steps(closing)
+        self.assertEqual(closing.state, 'posted')
+        self.assert_class_7_closed()
+        reflect = self.step(closing, 'reflect').move_id
+        self.assertEqual(self.rows_of(reflect), Counter({
+            ('632000', 10500.0, 0.0): 1, ('771000', 0.0, 10500.0): 1,
+            ('771000', 10500.0, 0.0): 1,
+            ('702000', 0.0, 9000.0): 1, ('702500', 0.0, 1500.0): 1}))
+        self.assertEqual(self.balance('590', OPENING), -(40000 - 10500))
+
+    def test_c1_separate_cost_ledger_700_701(self):
+        """A company that keeps its costs in a separate ledger: 700 and 701 net to zero."""
+        self.entry(f'{YEAR}-01-02', ('102', 50000), ('500', -50000))
+        self.entry(f'{YEAR}-03-01', ('120', 40000, self.customer), ('600', -40000))
+        self.entry(f'{YEAR}-04-30', ('700', 12000), ('335', -12000))
+        self.entry(f'{YEAR}-12-31', ('632', 7000), ('620', 5000), ('701', -12000))
+        closing = self.open_year()
+        self.run_steps(closing)
+        self.assertEqual(closing.state, 'posted')
+        self.assert_class_7_closed()
+        reflect = self.step(closing, 'reflect').move_id
+        self.assertEqual(self.rows_of(reflect), Counter({
+            ('700000', 0.0, 12000.0): 1, ('701000', 12000.0, 0.0): 1}))
+        self.assertEqual(self.balance('590', OPENING), -(40000 - 12000))
+
+    def test_c2_seven_b_refused_even_with_a_rule(self):
+        self.profit_year()
+        # the chart ships the 7/B accounts archived; a company that uses 7/B activates them
+        seven_b = self.env['account.account'].with_company(self.company).with_context(
+            active_test=False).search([('company_ids', 'parent_of', self.company.id),
+                                       ('code', '=like', '790%')], limit=1)
+        seven_b.sudo().active = True
+        self.entry(f'{YEAR}-05-02', (seven_b, 1000), ('102', -1000))
+        closing = self.open_year()
+        reflect = self.step(closing, 'reflect')
+        with self.assertRaisesRegex(UserError, '7/B is not supported'):
+            reflect.action_tr_generate()
+        # a rule made for the 7/B accounts does not let them through
+        self.env['complete.tr.reflection.rule'].create({
+            'name': 'Expense types (7/B)', 'company_id': self.company.id,
+            'cost_prefixes': '79', 'reflection_prefix': '798', 'target_prefix': '632'})
+        with self.assertRaisesRegex(UserError, '7/B is not supported'):
+            reflect.action_tr_generate()
+        self.assertEqual(reflect.tr_state, 'todo')
+
+    def test_c3_next_year_refused_until_the_opening_is_posted(self):
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing, until='closing')
+        following = self.env['account.fiscalyear.closing']._tr_open_year(YEAR + 1, self.company)
+        following.check_draft_moves = False  # the step's own check, not the draft check
+        reflect = self.step(following, 'reflect')
+        with self.assertRaisesRegex(UserError, f'Opening entry.*{YEAR}'):
+            reflect.action_tr_generate()
+        opening = self.step(closing, 'opening')
+        opening.action_tr_generate()
+        with self.assertRaisesRegex(UserError, f'Opening entry.*{YEAR}'):
+            reflect.action_tr_generate()
+        opening.action_tr_post()
+        reflect.action_tr_generate()
+        self.assertEqual(reflect.tr_state, 'empty')
+
+    def test_c4_reset_to_draft_refused_while_a_later_step_runs(self):
+        """Two steps' drafts never exist at once: a step generates only after the earlier steps
+        are posted, and a posted step's entry is not reset to draft while a later step (or a
+        later year's closing) has run."""
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        reflect, result = self.step(closing, 'reflect'), self.step(closing, 'result')
+        self.run_steps(closing, until='reflect')
+        result.action_tr_generate()
+        with self.assertRaisesRegex(UserError, 'later steps'):
+            reflect.move_id.button_draft()
+        self.assertEqual(reflect.tr_state, 'posted')
+        # with no later step it may be reset, and is posted again with the same checks
+        result.action_tr_discard()
+        reflect.move_id.button_draft()
+        self.assertEqual(reflect.tr_state, 'draft')
+        self.assertEqual(closing.state, 'calculated')
+        reflect.action_tr_post()
+        self.assertEqual(reflect.tr_state, 'posted')
+        # the closing and opening entries stay posted once the next year has run
+        for config in (closing.move_config_ids - reflect).sorted('sequence'):
+            config.action_tr_generate()
+            config.action_tr_post()
+        following = self.env['account.fiscalyear.closing']._tr_open_year(YEAR + 1, self.company)
+        self.step(following, 'reflect').action_tr_generate()
+        with self.assertRaisesRegex(UserError, 'later year'):
+            self.step(closing, 'opening').move_id.button_draft()
+        self.assertEqual(self.step(closing, 'opening').tr_state, 'posted')
+
+    def test_c5_draft_of_the_year_refused_at_posting(self):
+        self.profit_year()
+        closing = self.open_year()
+        self.run_steps(closing, until='reflect')
+        result = self.step(closing, 'result')
+        result.action_tr_generate()
+        late = self.entry(f'{YEAR}-12-30', ('102', 500), ('600', -500), post=False)
+        with self.assertRaisesRegex(UserError, 'draft entries'):
+            result.action_tr_post()
+        with self.assertRaisesRegex(UserError, 'draft entries'):
+            result.move_id.action_post()
+        # posted later, that draft would leave 500 on 600 after the step: the step is
+        # generated again with it
+        late.action_post()
+        with self.assertRaisesRegex(UserError, 'changed since'):
+            result.action_tr_post()
+        result.action_tr_discard()
+        result.action_tr_generate()
+        result.action_tr_post()
+        self.assertEqual(self.balance('600'), 0.0)
+        self.assertEqual(self.balance('690'), -42700)
+
+    def test_c6_accountant_cannot_change_a_rule(self):
+        rule = self.env['complete.tr.reflection.rule'].search(
+            [('company_id', '=', self.company.id), ('reflection_prefix', '=', '771')])
+        accountant = self.company_user('tr_cl_rule_accountant', 'account.group_account_user')
+        as_accountant = rule.with_user(accountant)
+        self.assertEqual(as_accountant.target_prefix, '632')
+        with self.assertRaises(AccessError):
+            as_accountant.target_prefix = '770'
+        with self.assertRaises(AccessError):
+            as_accountant.unlink()
+        with self.assertRaises(AccessError):
+            self.env['complete.tr.reflection.rule'].with_user(accountant).create({
+                'name': 'X', 'company_id': self.company.id, 'cost_prefixes': '75',
+                'reflection_prefix': '751', 'target_prefix': '632'})
+        self.assertEqual(rule.target_prefix, '632')
+
+    def test_c6_rule_hidden_from_another_company(self):
+        other = self.env['res.company'].sudo().create({
+            'name': 'Başka Şirket A.Ş.', 'country_id': self.env.ref('base.tr').id,
+            'currency_id': self.try_currency.id})
+        user = new_test_user(
+            self.env, login='tr_cl_other_manager',
+            groups='base.group_user,account.group_account_manager,account.group_account_user',
+            company_id=other.id, company_ids=[Command.set(other.ids)])
+        env = self.env(user=user, context=dict(self.env.context, allowed_company_ids=other.ids))
+        rule = self.env['complete.tr.reflection.rule'].search(
+            [('company_id', '=', self.company.id)], limit=1)
+        self.assertTrue(rule)
+        self.assertFalse(env['complete.tr.reflection.rule'].search(
+            [('company_id', '=', self.company.id)]))
+        with self.assertRaises(AccessError):
+            rule.with_env(env).read(['target_prefix'])
+        with self.assertRaises(AccessError):
+            rule.with_env(env).write({'target_prefix': '632'})
+
+    def check_rounding_case(self, amounts, foreign, foreign_amounts):
+        """Receivables of several partners in odd amounts, some in a foreign currency; the
+        closing entry balances and closes each account, partner and currency to zero."""
+        currency = self.company.currency_id
+        partners = self.env['res.partner'].sudo().create(
+            [{'name': f'Alıcı {index}'} for index in range(len(amounts))])
+        for partner, amount, foreign_amount in zip(partners, amounts, foreign_amounts,
+                                                   strict=True):
+            for part in (amount, amount * 2, amount / 3):
+                self.entry(f'{YEAR}-06-01', ('120', part, partner), ('600', -part))
+            self.entry(f'{YEAR}-07-01', ('120', amount, partner, {
+                'currency_id': foreign.id, 'amount_currency': foreign_amount}), ('600', -amount))
+        before = {}
+        for line in self.env['account.move.line'].search([
+                ('company_id', '=', self.company.id), ('parent_state', '=', 'posted'),
+                ('account_id.code', '=like', '120%')]):
+            key = (line.partner_id, line.currency_id)
+            before[key] = before.get(key, (0.0, 0.0))
+            before[key] = (before[key][0] + line.balance, before[key][1] + line.amount_currency)
+        closing = self.open_year()
+        self.run_steps(closing)
+        self.assertEqual(closing.state, 'posted')
+        for name in ('closing', 'opening'):
+            move = self.step(closing, name).move_id
+            self.assertFalse(currency.compare_amounts(sum(move.line_ids.mapped('debit')),
+                                                      sum(move.line_ids.mapped('credit'))),
+                             name)
+        rows = self.env['account.move.line']._read_group(
+            [('company_id', '=', self.company.id), ('parent_state', '=', 'posted'),
+             ('date', '<=', END)], ['account_id', 'partner_id', 'currency_id'],
+            ['balance:sum', 'amount_currency:sum'])
+        for account, partner, line_currency, balance, amount_currency in rows:
+            self.assertTrue(currency.is_zero(balance), (account.code, partner.name, balance))
+            if line_currency != currency:
+                self.assertTrue(line_currency.is_zero(amount_currency),
+                                (account.code, partner.name, amount_currency))
+        opening = self.step(closing, 'opening').move_id
+        for (partner, line_currency), (balance, amount_currency) in before.items():
+            lines = self.lines_of(opening, '120').filtered(
+                lambda line, p=partner, c=line_currency: line.partner_id == p
+                and line.currency_id == c)
+            self.assertFalse(currency.compare_amounts(sum(lines.mapped('balance')), balance),
+                             partner.name)
+            self.assertFalse(line_currency.compare_amounts(
+                sum(lines.mapped('amount_currency')), amount_currency), partner.name)
+
+    def test_c7_rounding_two_decimals(self):
+        self.assertEqual(self.company.currency_id.decimal_places, 2)
+        self.check_rounding_case([0.1, 0.2, 0.7, 10.005, 33.335, 100 / 3, 0.015],
+                                 self.eur, [0.03, 0.07, 0.11, 0.29, 1.01, 0.33, 0.01])
+
+    def test_c7_rounding_three_decimals(self):
+        kwd = self.env.ref('base.KWD')
+        kwd.active = True
+        self.assertEqual(kwd.decimal_places, 3)
+        self.try_currency.sudo().rounding = 0.001
+        self.assertEqual(self.company.currency_id.decimal_places, 3)
+        self.check_rounding_case([0.001, 0.002, 0.007, 10.0005, 33.3335, 100 / 3, 0.0015],
+                                 kwd, [0.003, 0.007, 0.011, 0.029, 1.001, 0.333, 0.001])
+
+    def test_c8_default_reflection_targets(self):
+        amounts = {'710': 1000, '720': 2000, '730': 3000, '740': 4000, '750': 5000,
+                   '760': 6000, '770': 7000, '780': 8000}
+        for code, amount in amounts.items():
+            self.entry(f'{YEAR}-05-01', (code, amount), ('102', -amount))
+        closing = self.open_year()
+        self.run_steps(closing, until='reflect')
+        reflect = self.step(closing, 'reflect').move_id
+        targets = {'71': ('711', '151'), '72': ('721', '151'), '73': ('731', '151'),
+                   '74': ('741', '622'), '75': ('751', '630'), '76': ('761', '631'),
+                   '77': ('771', '632'), '78': ('781', '660')}
+        rules = self.env['complete.tr.reflection.rule'].search(
+            [('company_id', '=', self.company.id)])
+        for group, (reflection, target) in targets.items():
+            amount = amounts[f'{group}0']
+            rule = rules.filtered(lambda r, ref=reflection: r.reflection_prefix == ref)
+            self.assertEqual(rule.cost_prefixes.split(',')[0], group)
+            lines = reflect.line_ids.filtered(
+                lambda line, r=rule: line.name == f'Reflection: {r.name}')
+            self.assertEqual(self.rows_of(lines), Counter({
+                (f'{target}000', float(amount), 0.0): 1,
+                (f'{reflection}000', 0.0, float(amount)): 1}), group)
+            self.assertEqual(self.rows_of(self.lines_of(reflect, f'{group}0')),
+                             Counter({(f'{group}0000', 0.0, float(amount)): 1}), group)
+            self.assertEqual(self.rows_of(self.lines_of(reflect, reflection)), Counter({
+                (f'{reflection}000', 0.0, float(amount)): 1,
+                (f'{reflection}000', float(amount), 0.0): 1}), group)
+        self.assertEqual(self.balance('151'), 6000)
+        for target, amount in (('622', 4000), ('630', 5000), ('631', 6000), ('632', 7000),
+                               ('660', 8000)):
+            self.assertEqual(self.balance(target), amount, target)
+        self.assert_class_7_closed()
+
+    def test_c8_tax_step_in_a_profit_year(self):
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing, until='tax')
+        tax = self.step(closing, 'tax').move_id
+        self.assertEqual(self.rows_of(tax), Counter({
+            ('691000', 8440.0, 0.0): 1, ('370000', 0.0, 8440.0): 1,
+            ('690000', 42200.0, 0.0): 1, ('691000', 0.0, 8440.0): 1,
+            ('692000', 0.0, 33760.0): 1}))
+
+    def test_c8_tax_step_in_a_loss_year(self):
+        """A loss of 6 500 and still a tax of 300 (on expenses the law does not accept)."""
+        self.loss_year()
+        closing = self.open_year(tr_tax_provision=300)
+        self.run_steps(closing, until='tax')
+        tax = self.step(closing, 'tax').move_id
+        self.assertEqual(self.rows_of(tax), Counter({
+            ('691000', 300.0, 0.0): 1, ('370000', 0.0, 300.0): 1,
+            ('690000', 0.0, 6500.0): 1, ('691000', 0.0, 300.0): 1,
+            ('692000', 6800.0, 0.0): 1}))
+        transfer = self.step(closing, 'transfer')
+        transfer.action_tr_generate()
+        self.assertEqual(self.rows_of(transfer.move_id), Counter({
+            ('692000', 0.0, 6800.0): 1, ('591000', 6800.0, 0.0): 1}))
+
+    def foreign_loss_year(self):
+        self.loss_year()
+        eur = {'currency_id': self.eur.id}
+        self.entry(f'{YEAR}-09-01', ('120', 35000, self.customer, dict(eur, amount_currency=1000)),
+                   ('320', -14000, self.supplier, dict(eur, amount_currency=-400)),
+                   ('102', -21000))
+
+    def test_c8_opening_in_foreign_currency_and_loss_to_580(self):
+        self.foreign_loss_year()
+        closing = self.open_year()
+        self.run_steps(closing)
+        closing_move = self.step(closing, 'closing').move_id
+        opening = self.step(closing, 'opening').move_id
+
+        def foreign_rows(move):
+            return Counter(
+                (line.account_id.code, line.partner_id.name, line.debit, line.credit,
+                 line.amount_currency) for line in move.line_ids
+                if line.currency_id == self.eur)
+        self.assertEqual(foreign_rows(closing_move), Counter({
+            ('120000', 'Alıcı Ltd.', 0.0, 35000.0, -1000.0): 1,
+            ('320000', 'Satıcı Ltd.', 14000.0, 0.0, 400.0): 1}))
+        self.assertEqual(foreign_rows(opening), Counter({
+            ('120000', 'Alıcı Ltd.', 35000.0, 0.0, 1000.0): 1,
+            ('320000', 'Satıcı Ltd.', 0.0, 14000.0, -400.0): 1}))
+        self.assertEqual(self.rows_of(self.lines_of(closing_move, '591')),
+                         Counter({('591000', 0.0, 6500.0): 1}))
+        self.assertFalse(self.lines_of(opening, '591'))
+        loss = self.lines_of(opening, '580')
+        self.assertEqual(self.rows_of(loss), Counter({('580000', 6500.0, 0.0): 1}))
+        self.assertEqual(loss.name, "Last year's net loss to previous years' losses")
+
+    def test_c8_loss_kept_on_591_when_not_moved(self):
+        self.foreign_loss_year()
+        closing = self.open_year(tr_loss_to_580=False)
+        self.run_steps(closing)
+        opening = self.step(closing, 'opening').move_id
+        self.assertEqual(self.rows_of(self.lines_of(opening, '591')),
+                         Counter({('591000', 6500.0, 0.0): 1}))
+        self.assertFalse(self.lines_of(opening, '580'))

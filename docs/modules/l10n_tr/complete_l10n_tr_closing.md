@@ -51,7 +51,11 @@ counted twice.
   nothing to close and still finds nothing). A step refuses to be reversed while a later step is
   generated; the closing and opening steps of a year also while a later year's Turkish closing
   has a step generated (decision: the next year's steps are built on this opening, so they are
-  reversed first).
+  reversed first). For the same reason no step of a year generates or posts while the previous
+  year's Turkish closing (not cancelled) has its opening entry unposted; the message names that
+  entry and its date. A step's posted entry is reset to draft from the entry form only when it
+  could be reversed (same checks), so the drafts of two steps never exist at the same time and a
+  bulk Post never meets an order it cannot resolve.
 - **Second run**: a step whose entry is generated or posted refuses to run again for the same
   year. After a reversal (a posted reversing entry on the same date) it may be generated again;
   the old entry and its reversal stay in the Yevmiye Defteri as the audit trail. A draft can be
@@ -61,7 +65,9 @@ counted twice.
 - **Stale drafts**: the lines a step generated are fingerprinted; at posting they are computed
   again and a draft whose balances changed meanwhile is refused (discard and generate again).
   Manual edits of the draft (labels, a split) do not count. The tax provision is read-only once
-  the tax step is generated.
+  the tax step is generated. With the template's draft check (on by default), posting a step's
+  draft is refused, as its generation is, while another draft entry is dated in the year: posted
+  later, that entry would change the balances the step closed.
 - **Nothing to close**: a step that finds no balance creates no entry and counts as done.
 - **Balances**: steps 1 to 4 use the posted lines of the year; step 5 uses the cumulative posted
   balances up to the last day and refuses when an account of classes 6 or 7 still has a balance,
@@ -88,7 +94,8 @@ counted twice.
 
 ## Left open
 
-- 7/B (groups 790 to 799): not supported; a balance on them stops step 1.
+- 7/B (groups 790 to 799): not supported; a balance on them stops step 1 with a message that
+  says so, whatever the reflection rules (a rule made for 79 does not let them through).
 - 697 and 698 (inflation adjustment): closed by their own rules first; a balance stops step 2.
 - Off-balance (class 9, nazım hesaplar): Odoo keeps them out of mixed entries; not in steps 5, 6.
 - Netting of 370 against 371 (prepaid tax), the profit distribution, and the first opening entry
