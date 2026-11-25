@@ -11,6 +11,9 @@
                     <t t-if="book['vat']">
                         - <span>Tax ID</span>: <span t-out="book['vat']" />
                     </t>
+                    <t t-if="book.get('currency_notice')">
+                        - <span class="o_tr_currency_notice" t-out="book['currency_notice']" />
+                    </t>
                 </div>
             </div>
             <div class="text-end">
@@ -358,6 +361,17 @@
                 <div t-if="book['cumulative']" class="o_tr_totals_note">
                     <span>Cumulative totals from</span>
                     <span t-out="book['totals_from']" t-options="{'widget': 'date'}" />
+                </div>
+                <div t-if="book.get('brought_forward')" class="o_tr_totals_note">
+                    <span>The totals include the balances brought forward from earlier years, which are not in the journal:</span>
+                    <t
+                        t-call="complete_l10n_tr_books.tr_book_amount"
+                        amount="book['brought_forward']"
+                        show_zero="True"
+                    />
+                </div>
+                <div t-if="book['level'] == 'both'" class="o_tr_totals_note">
+                    <span>Total: the sum of the accounts; the ledger account rows (in bold) are their subtotals and are not added again.</span>
                 </div>
                 <table class="o_tr_trial">
                     <thead>

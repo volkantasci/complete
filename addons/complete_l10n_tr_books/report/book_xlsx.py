@@ -62,6 +62,27 @@ class CompleteTrBookXlsx(models.AbstractModel):
                 3,
                 _("Cumulative totals from %(day)s", day=format_date(self.env, book["totals_from"])),
             )
+        if book.get("brought_forward"):
+            sheet.write_string(
+                3,
+                3,
+                _(
+                    "The totals include the balances brought forward from earlier years, which "
+                    "are not in the journal: %(amount)s",
+                    amount=f"{book['brought_forward']:.2f}",
+                ),
+            )
+        if book.get("level") == "both":
+            sheet.write_string(
+                4,
+                3,
+                _(
+                    "Total: the sum of the accounts; the ledger account rows (in bold) are their "
+                    "subtotals and are not added again."
+                ),
+            )
+        if book.get("currency_notice"):
+            sheet.write_string(1, 5, book["currency_notice"], formats["bold"])
         sheet.write_string(2, 0, _("Period"))
         sheet.write_datetime(2, 1, book["date_from"], formats["date"])
         sheet.write_datetime(2, 2, book["date_to"], formats["date"])

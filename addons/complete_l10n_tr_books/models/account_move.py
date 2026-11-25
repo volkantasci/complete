@@ -121,6 +121,8 @@ class AccountMove(models.Model):
     def write(self, vals):
         if not self.env.context.get(BOOK_WRITE_FLAG):
             self._tr_book_check_protected(vals)
+        if "date" in vals:
+            self._tr_book_check_stored_date(fields.Date.to_date(vals["date"]))
         reset = "state" in vals and vals["state"] != "posted"
         if reset:
             stored = self.filtered("tr_book_entry_no")
@@ -147,6 +149,23 @@ class AccountMove(models.Model):
         if "state" in vals or "date" in vals:
             self._tr_book_check_stored_period()
         return res
+
+    def _tr_book_check_stored_date(self, new_date):
+        """Refuse to redate an entry with a stored number, whatever the lock dates say now
+        (a lowered lock date, a lock date exception, or a write that passes the read-only
+        check of posted entries, as a bank statement line does)."""
+        moved = self.filtered(lambda m: m.tr_book_entry_no and m.date != new_date)
+        if moved:
+            raise UserError(
+                self.env._(
+                    "The entry %(entry)s is printed in the legal books with the number "
+                    "%(number)s on %(date)s: its date cannot change. Post a correcting entry in "
+                    "an open period instead.",
+                    entry=moved[0].display_name,
+                    number=moved[0].tr_book_entry_no,
+                    date=format_date(self.env, moved[0].date),
+                )
+            )
 
     def _tr_book_check_stored_period(self):
         """Refuse a posted entry without a stored number inside a stored period."""
