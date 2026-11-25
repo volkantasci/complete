@@ -1,0 +1,123 @@
+# Turkish accounting terms
+
+The Turkish translations of the accounting modules in `oca/` (see
+[accounting.md](accounting.md)) use the terms below, so that one thing has one name across all
+modules. They follow Community's own Turkish translation (`account/i18n/tr.po`, `l10n_tr`)
+and the uniform chart of accounts (Tekdüzen Hesap Planı). Where Community's word is ambiguous,
+the table says which word these modules use and why.
+
+## Ledger and entries
+
+| English | Türkçe |
+|---|---|
+| Journal | Yevmiye |
+| Journal Entry / Entries | Yevmiye Kaydı / Yevmiye Kayıtları |
+| Journal Item / Items | Yevmiye Kalemi / Yevmiye Kalemleri |
+| Account / Accounts | Hesap / Hesaplar |
+| Chart of Accounts | Hesap Planı |
+| Account group (uniform chart class, group) | Hesap Grubu (sınıf, grup) |
+| Ledger account (three-digit account) | Defteri Kebir Hesabı |
+| Debit / Credit | Borç / Alacak |
+| Balance | Bakiye |
+| Initial Balance | Başlangıç Bakiyesi |
+| Ending Balance | Kapanış Bakiyesi |
+| Period Balance | Dönem Bakiyesi |
+| Cumulative balance | Kümülatif Bakiye |
+| Accounting Date | Muhasebe Tarihi |
+| Posted / Draft / Cancelled | Onaylanmış / Taslak / İptal Edildi |
+| Label | Etiket |
+| Reference | Referans |
+| Entry template (recurring entry) | Yevmiye Kaydı Şablonu |
+| Unaffected earnings (current year result) | Dağıtılmamış Kâr/Zarar |
+| Suspense Account | Geçici Hesap |
+
+## Reports
+
+| English | Türkçe |
+|---|---|
+| General Ledger | Defteri Kebir |
+| Journal Ledger | Yevmiye Defteri |
+| Trial Balance | Mizan |
+| Open Items | Açık Kalemler |
+| Aged Partner Balance | Yaşlandırılmış Cari Bakiye |
+| Partner Ledger | Cari Hesap Defteri |
+| Partner Statement / Statement of Account | Cari Hesap Ekstresi |
+| Activity statement / Outstanding statement | Hareket Ekstresi / Açık Bakiye Ekstresi |
+| Tax Report / VAT Report | Vergi Raporu / KDV Raporu |
+| Taxes Balance | Vergi Bakiyeleri |
+| Hierarchy level | Hiyerarşi Seviyesi |
+| KPI | KPI (Temel Performans Göstergesi) |
+| Budget | Bütçe |
+| Report template | Rapor Şablonu |
+| Print / Export | Yazdır / Dışa Aktar |
+
+## Bank, receivables and payments
+
+| English | Türkçe |
+|---|---|
+| Bank / Cash | Banka / Kasa |
+| Bank Account | Banka Hesabı |
+| Bank Statement / Statements | Banka Hesap Ekstresi / Ekstreleri |
+| Statement line | Ekstre Satırı |
+| Import a Statement File | Hesap Ekstresi Dosyası İçe Aktar |
+| Reconcile / Reconciliation | Mutabakat Yap / Mutabakat |
+| Reconciliation model | Mutabakat Modeli |
+| To Check / Checked | Kontrol Edilecek / Kontrol Edildi |
+| Write-off | Kayıttan Düşme |
+| Matching | Eşleştirme |
+| Customer / Vendor | Müşteri / Tedarikçi |
+| Partner | Cari (İş Ortağı in Community's base texts) |
+| Receivable / Payable | Alacak / Borç |
+| Invoice / Bill / Credit Note | Fatura / Tedarikçi Faturası / İade Faturası |
+| Due Date | Vade Tarihi |
+| Residual / Outstanding amount | Kalan Tutar / Açık Tutar |
+| Payment | Ödeme |
+| Collection (inbound payment) | Tahsilat |
+| Payment Order | Ödeme Emri |
+| Debit Order (collection order) | Tahsilat Emri |
+| Payment Mode / Payment Method | Ödeme Şekli / Ödeme Yöntemi |
+| Credit Control / Dunning | Alacak Takibi / İhtar |
+| Dunning level / policy | İhtar Seviyesi / Alacak Takip Politikası |
+| Balance confirmation | Mutabakat Mektubu |
+
+## Assets, closing and controls
+
+| English | Türkçe |
+|---|---|
+| Fixed Asset / Assets | Duran Varlık / Duran Varlıklar |
+| Asset Profile | Duran Varlık Profili |
+| Depreciation | Amortisman |
+| Depreciation Board | Amortisman Tablosu |
+| Salvage value | Hurda Değeri |
+| Disposal | Elden Çıkarma |
+| Fiscal Year / Years | Mali Yıl / Mali Yıllar |
+| Defined Fiscal Years | Tanımlı Mali Yıllar |
+| Fiscal year closing | Mali Yıl Kapanışı |
+| Opening / Closing entry | Açılış / Kapanış Kaydı |
+| Lock Date | Kilit Tarihi |
+| Date Range | Tarih Aralığı |
+| Period | Dönem |
+| Currency | Para Birimi (Community uses Kur; these modules keep Kur for rates only) |
+| Currency Rate / Exchange rate | Döviz Kuru |
+| Exchange Difference | Kur Farkı |
+| Rate provider | Kur Sağlayıcı |
+| Tax / Taxes | Vergi / Vergiler |
+| Company | Firma (as in Community) |
+
+## Groups and menus
+
+| English | Türkçe |
+|---|---|
+| Accounting | Muhasebe |
+| Invoicing | Faturalama |
+| Auditor | Denetçi |
+| Billing and Bank Journals | Faturalama ve Banka Yevmiyeleri |
+| Full Accounting | Tam Muhasebe |
+| Accounting Tags | Muhasebe Etiketleri |
+| Settings / Configuration | Ayarlar / Yapılandırma |
+
+## Rules
+
+- Placeholders (`%s`, `%(name)s`, `{name}`), HTML tags and line breaks stay as in the source.
+- Technical names (model names, codes, field names in code) are not translated.
+- Translate; do not transliterate.
