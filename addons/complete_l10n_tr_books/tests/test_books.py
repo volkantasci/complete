@@ -5,6 +5,7 @@
 import io
 from datetime import date
 
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 
 from .common import TrBooksDataCase
@@ -133,6 +134,32 @@ class TestBooks(TrBooksDataCase):
         html = self.render_html(self.wizard("trial"))
         self.assertIn("Debit Balance", html)
         self.assertIn("Customer Seven", html)
+
+    def test_access(self):
+        """Who sees Invoicing > Reporting may make the books; other users may not."""
+        users = self.env["res.users"].with_context(no_reset_password=True)
+        billing = users.create(
+            {
+                "name": "Billing",
+                "login": "tr_books_billing",
+                "company_id": self.company.id,
+                "company_ids": [self.company.id],
+                "group_ids": [self.env.ref("account.group_account_invoice").id],
+            }
+        )
+        wizard = self.wizard("trial").with_user(billing)
+        self.assertAlmostEqual(wizard._tr_trial_data()["totals"]["debit"], 16750.0)
+        employee = users.create(
+            {
+                "name": "Employee",
+                "login": "tr_books_employee",
+                "company_id": self.company.id,
+                "company_ids": [self.company.id],
+                "group_ids": [self.env.ref("base.group_user").id],
+            }
+        )
+        with self.assertRaises(AccessError):
+            self.env["complete.tr.book.wizard"].with_user(employee).create({"book": "journal"})
 
     def test_turkish_terms(self):
         """The books read in the regulation's Turkish words."""

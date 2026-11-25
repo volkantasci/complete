@@ -41,7 +41,7 @@ class CompleteTrBookWizard(models.TransientModel):
     fiscal_year_from = fields.Date(compute="_compute_fiscal_year", string="Fiscal Year Start")
     fiscal_year_to = fields.Date(compute="_compute_fiscal_year", string="Fiscal Year End")
     lines_per_page = fields.Integer(
-        default=36,
+        default=45,
         help="Lines of the journal on each PDF page; each page ends with its total and the "
         "total carried forward.",
     )
@@ -281,7 +281,7 @@ class CompleteTrBookWizard(models.TransientModel):
             rows.append({"kind": "entry", "entry": entry})
             rows.extend({"kind": "line", "line": line} for line in entry["lines"])
             rows.append({"kind": "total", "entry": entry})
-        size = max(self.lines_per_page or 36, 5)
+        size = max(self.lines_per_page or 45, 5)
         pages = []
         carried_debit = carried_credit = 0.0
         for start in range(0, len(rows), size) or [0]:

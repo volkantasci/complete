@@ -4,6 +4,7 @@
 from the server, so the test is an HttpCase, which serves those requests while it runs."""
 
 import io
+from datetime import date
 
 from odoo.tests import HttpCase, tagged
 from odoo.tools.pdf import PdfFileReader
@@ -34,10 +35,13 @@ class TestBookPdf(TrBooksDataCase, HttpCase):
 
     def test_pdf_pages_follow_book_pages(self):
         """Each page of the book is one page of the PDF: the carried totals end each page."""
-        wizard = self.wizard("journal", lines_per_page=10)
-        pages = len(wizard._tr_journal_data()["pages"])
-        self.assertGreater(pages, 1)
-        content, _kind = self.render_pdf(
-            "complete_l10n_tr_books.report_journal_book", wizard, wizard._prepare_report_data()
-        )
-        self.assertEqual(len(PdfFileReader(io.BytesIO(content)).pages), pages)
+        for day in range(1, 25):
+            self.entry(date(2025, 4, day), self.cash, self.sales, 10.0 * day, label=f"Sale {day}")
+        for lines in (10, 45):
+            wizard = self.wizard("journal", lines_per_page=lines)
+            pages = len(wizard._tr_journal_data()["pages"])
+            self.assertGreater(pages, 2)
+            content, _kind = self.render_pdf(
+                "complete_l10n_tr_books.report_journal_book", wizard, wizard._prepare_report_data()
+            )
+            self.assertEqual(len(PdfFileReader(io.BytesIO(content)).pages), pages, lines)
