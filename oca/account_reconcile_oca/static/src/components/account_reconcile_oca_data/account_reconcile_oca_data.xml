@@ -87,7 +87,8 @@
                         </td>
                         <td>
                             <button
-                                class="btn fa fa-trash-o"
+                                class="btn oi"
+                                data-icon="delete"
                                 role="button"
                                 t-on-click="(ev) => this.onTrashLine(ev, reconcile_line)"
                                 t-if="reconcile_line.kind == 'other' &amp;&amp; ! this.props.record.data.is_reconciled"

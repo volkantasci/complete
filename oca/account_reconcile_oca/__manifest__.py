@@ -40,5 +40,8 @@
         "web.assets_unit_tests": [
             "account_reconcile_oca/static/tests/**/*.test.js",
         ],
+        "web.assets_tests": [
+            "account_reconcile_oca/static/tests/tours/*",
+        ],
     },
 }
