@@ -6,7 +6,7 @@ from odoo.exceptions import ValidationError
 from odoo.fields import Domain
 
 
-class AccountFiscalYear(models.Model):
+class FiscalYear(models.Model):
     _name = "account.fiscal.year"
     _description = "Fiscal Year"
 
@@ -33,7 +33,7 @@ class AccountFiscalYear(models.Model):
     def _check_dates(self):
         """Check intersection with existing fiscal years."""
         for fy in self:
-            # Starting date must be prior to the ending date
+            # A year may last a single day, but it cannot end before it begins.
             date_from = fy.date_from
             date_to = fy.date_to
             if date_to < date_from:
@@ -64,11 +64,8 @@ class AccountFiscalYear(models.Model):
         """
         self.ensure_one()
         # Compare with other fiscal years defined for this company
-        company_domain = Domain(
-            [
-                ("id", "not in", self.ids),
-                ("company_id", "=", self.company_id.id),
-            ]
+        company_domain = Domain("id", "not in", self.ids) & Domain(
+            "company_id", "in", self.company_id.ids
         )
 
         date_from = self.date_from

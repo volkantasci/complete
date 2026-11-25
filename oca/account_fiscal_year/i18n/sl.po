@@ -19,7 +19,7 @@ msgstr ""
 
 #. module: account_fiscal_year
 #: model_terms:ir.actions.act_window,help:account_fiscal_year.actions_account_fiscal_year
-msgid "Click here to create a new fiscal year."
+msgid "Create a fiscal year to fix its first and last days."
 msgstr "Ustvari novo fiskalno leto."
 
 #. module: account_fiscal_year
@@ -76,7 +76,7 @@ msgstr "Fiskalno leto 2020"
 #. module: account_fiscal_year
 #: model:ir.actions.act_window,name:account_fiscal_year.actions_account_fiscal_year
 #: model:ir.ui.menu,name:account_fiscal_year.menu_actions_account_fiscal_year
-msgid "Fiscal Years"
+msgid "Defined Fiscal Years"
 msgstr "Fiskalna leta"
 
 #. module: account_fiscal_year
@@ -117,13 +117,13 @@ msgstr "Začetni datum v sklopu fiskalnega leta."
 
 #. module: account_fiscal_year
 #. odoo-python
-#: code:addons/account_fiscal_year/models/account_fiscal_year.py:0
+#: code:addons/account_fiscal_year/models/fiscal_year.py:0
 msgid "The ending date must not be prior to the starting date."
 msgstr "Končni datum ne more biti pred začetnim."
 
 #. module: account_fiscal_year
 #. odoo-python
-#: code:addons/account_fiscal_year/models/account_fiscal_year.py:0
+#: code:addons/account_fiscal_year/models/fiscal_year.py:0
 msgid ""
 "This fiscal year '%(fy)s' overlaps with '%(overlapping_fy)s'.\n"
 "Please correct the start and/or end dates of your fiscal years."

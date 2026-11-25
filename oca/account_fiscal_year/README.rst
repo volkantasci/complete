@@ -34,7 +34,7 @@ Account Fiscal Year
 
 This module allows to create and edit fiscal years from the menu:
 
-Invoicing > Configuration > Accounting > Fiscal Years
+Invoicing > Configuration > Accounting > Defined Fiscal Years
 
 .. figure:: https://raw.githubusercontent.com/OCA/account-financial-tools/19.0/account_fiscal_year/static/description/account_fiscal_year_form.png
 

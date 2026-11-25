@@ -16,7 +16,7 @@ msgstr ""
 
 #. module: account_fiscal_year
 #: model_terms:ir.actions.act_window,help:account_fiscal_year.actions_account_fiscal_year
-msgid "Click here to create a new fiscal year."
+msgid "Create a fiscal year to fix its first and last days."
 msgstr ""
 
 #. module: account_fiscal_year
@@ -72,7 +72,7 @@ msgstr ""
 #. module: account_fiscal_year
 #: model:ir.actions.act_window,name:account_fiscal_year.actions_account_fiscal_year
 #: model:ir.ui.menu,name:account_fiscal_year.menu_actions_account_fiscal_year
-msgid "Fiscal Years"
+msgid "Defined Fiscal Years"
 msgstr ""
 
 #. module: account_fiscal_year
@@ -112,13 +112,13 @@ msgstr ""
 
 #. module: account_fiscal_year
 #. odoo-python
-#: code:addons/account_fiscal_year/models/account_fiscal_year.py:0
+#: code:addons/account_fiscal_year/models/fiscal_year.py:0
 msgid "The ending date must not be prior to the starting date."
 msgstr ""
 
 #. module: account_fiscal_year
 #. odoo-python
-#: code:addons/account_fiscal_year/models/account_fiscal_year.py:0
+#: code:addons/account_fiscal_year/models/fiscal_year.py:0
 msgid ""
 "This fiscal year '{fy}' overlaps with '{overlapping_fy}'.\n"
 "Please correct the start and/or end dates of your fiscal years."
