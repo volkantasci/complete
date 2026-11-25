@@ -159,3 +159,71 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
         self.assertEqual(
             codes[codes.index("102") + 1], self.bank.code
         )
+
+
+@tagged("post_install", "-at_install")
+class TestTrialBalanceParentsOtherChart(AccountTestInvoicingCommon):
+    """A chart with parent accounts that is not the Turkish uniform chart
+    (here the generic chart with a hand-built group ``10`` holding the 4-digit
+    account ``1001``, as l10n_cn has) gets no made-up ledger row ``100``."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.company_data["company"]
+        cls.group = cls.env["account.account"].create(
+            {"code": "10", "name": "Group 10", "account_type": "asset_current"}
+        )
+        cls.account = cls.env["account.account"].create(
+            {
+                "code": "1001",
+                "name": "Account 1001",
+                "account_type": "asset_current",
+                "parent_id": cls.group.id,
+            }
+        )
+        today = fields.Date.today()
+        cls.date_from = today.replace(month=1, day=1)
+        cls.date_to = today.replace(month=12, day=31)
+        move = cls.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": today,
+                "journal_id": cls.company_data["default_journal_misc"].id,
+                "line_ids": [
+                    Command.create({"account_id": cls.account.id, "debit": 250.0}),
+                    Command.create(
+                        {
+                            "account_id": cls.company_data[
+                                "default_account_revenue"
+                            ].id,
+                            "credit": 250.0,
+                        }
+                    ),
+                ],
+            }
+        )
+        move.action_post()
+
+    def test_no_made_up_ledger_row(self):
+        wizard = self.env["trial.balance.report.wizard"].create(
+            {
+                "date_from": self.date_from,
+                "date_to": self.date_to,
+                "fy_start_date": self.date_from,
+                "target_move": "posted",
+                "hide_account_at_0": True,
+                "show_hierarchy": True,
+                "company_id": self.company.id,
+            }
+        )
+        data = wizard._prepare_report_data()
+        rows = self.env[
+            "report.account_financial_report.trial_balance"
+        ]._get_report_values(wizard, data)["trial_balance"]
+        self.assertFalse([row for row in rows if row["code"] == "100"])
+        account_row = [row for row in rows if row["code"] == "1001"][0]
+        self.assertEqual(account_row["level"], 1)
+        self.assertEqual(account_row["complete_code"], "10 / 1001")
+        group_row = [row for row in rows if row["code"] == "10"][0]
+        self.assertAlmostEqual(group_row["ending_balance"], 250.0)

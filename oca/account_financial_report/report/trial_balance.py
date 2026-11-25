@@ -767,7 +767,39 @@ class TrialBalanceReport(models.AbstractModel):
         trial_balance = sorted(trial_balance, key=lambda k: k["name"])
         return trial_balance, total_amount_grouped
 
-    def _get_account_ancestors(self, account):
+    def _get_prefix_parents(self, accounts):
+        """Map code -> parent account for the codes that may hold an account
+        without a parent of ``accounts`` (see ``_get_account_ancestors``).
+
+        Two queries for the whole report, whatever the number of accounts.
+        """
+        prefixes = {
+            account.code[:size]
+            for account in accounts
+            if not account.parent_id and account.code
+            for size in range(2, len(account.code))
+        }
+        if not prefixes:
+            return {}
+        Account = accounts.with_context(active_test=False)
+        candidates = Account.search(
+            [
+                ("company_ids", "in", accounts.env.company.ids),
+                ("code", "in", list(prefixes)),
+            ]
+        )
+        if not candidates:
+            return {}
+        # only accounts that are parents of other accounts
+        parents = Account.browse(
+            parent.id
+            for [parent] in Account._read_group(
+                [("parent_id", "in", candidates.ids)], ["parent_id"]
+            )
+        )
+        return {parent.code: parent for parent in parents}
+
+    def _get_account_ancestors(self, account, prefix_parents):
         """Return the ancestors of ``account``, the root first.
 
         They are its parent accounts. An account without a parent, such as the
@@ -776,47 +808,40 @@ class TrialBalanceReport(models.AbstractModel):
         inactive parent accounts), is placed under the parent account whose
         code is its longest proper prefix of at least two characters (a
         group, not a bare class: ``999999`` stays out of class ``9``), and
-        that account's own ancestors.
+        that account's own ancestors. ``prefix_parents`` comes from
+        ``_get_prefix_parents``.
         """
         if account.parent_id:
             return account.parent_ids - account
         code = account.code or ""
-        prefixes = [code[:size] for size in range(2, len(code))]
-        if not prefixes:
-            return account.browse()
-        Account = (
-            self.env["account.account"]
-            .with_company(account.env.company)
-            .with_context(active_test=False)
-        )
-        candidates = Account.search(
-            [
-                ("company_ids", "in", account.env.company.ids),
-                ("code", "in", prefixes),
-            ]
-        )
-        # only accounts that are parents of other accounts
-        candidates = Account.search([("parent_id", "in", candidates.ids)]).parent_id
-        if not candidates:
-            return candidates
-        closest = max(candidates, key=lambda candidate: len(candidate.code))
-        return closest.parent_ids
+        for size in range(len(code) - 1, 1, -1):
+            closest = prefix_parents.get(code[:size])
+            if closest:
+                return closest.parent_ids
+        return account.browse()
+
+    # Charts read at the class, group and 3-digit ledger levels whose
+    # ledgers are not all accounts (see _get_missing_ledger_prefix).
+    _uniform_ledger_charts = ("tr",)
 
     def _get_missing_ledger_prefix(self, account, ancestors, cache):
         """Return the 3-digit ledger prefix to show above ``account``, if any.
 
-        Uniform charts such as the Turkish one read the trial balance at the
-        class (1 digit), group (2 digits) and ledger (3 digits) levels. In
-        20.0's l10n_tr most ledgers are accounts (``120`` is ``120000``, child
-        of group ``12``), but ``100`` (cash) and ``102`` (banks) are not: the
-        journal accounts (``100002``, ``102001``) and ``102997``-``102999``
-        sit directly under group ``10``. Such an account, longer than three
-        characters, placed directly under the 2-character group of its code,
-        gets a ledger row for its 3-character prefix when no account carries
-        that ledger (code equal to the prefix or to the prefix padded with
-        zeros to the account's length, active or parent of other accounts).
-        Charts without parent accounts (the generic chart) are not affected.
+        Only for the Turkish uniform chart (``_uniform_ledger_charts``), read
+        at the class (1 digit), group (2 digits) and ledger (3 digits) levels.
+        Other charts with parent accounts (l10n_cn puts ``1001`` directly
+        under ``10``) are left as they are. In 20.0's l10n_tr most ledgers are
+        accounts (``120`` is ``120000``, child of group ``12``), but ``100``
+        (cash) and ``102`` (banks) are not: the journal accounts (``100002``,
+        ``102001``) and ``102997``-``102999`` sit directly under group ``10``.
+        Such an account, longer than three characters, placed directly under
+        the 2-character group of its code, gets a ledger row for its
+        3-character prefix when no account carries that ledger (code equal
+        to the prefix or to the prefix padded with zeros to the account's
+        length, active or parent of other accounts).
         """
+        if account.env.company.chart_template not in self._uniform_ledger_charts:
+            return False
         code = account.code or ""
         if len(code) <= 3 or not ancestors or ancestors[-1].code != code[:2]:
             return False
@@ -838,13 +863,18 @@ class TrialBalanceReport(models.AbstractModel):
 
     def _get_ledger_prefix_name(self, prefix, company):
         """The label of a ledger row made for ``prefix``: what the company
-        setup uses the prefix for, if anything (else the code alone)."""
-        names = {
-            company.bank_account_code_prefix: self.env._("Bank"),
-            company.cash_account_code_prefix: self.env._("Cash"),
-            company.transfer_account_code_prefix: self.env._("Transfers"),
-        }
-        return names.get(prefix, "")
+        setup uses the prefix for (several joined by " / " when the bank,
+        cash or transfer prefixes are equal), else empty (the code alone)."""
+        labels = [
+            label
+            for setup_prefix, label in (
+                (company.bank_account_code_prefix, self.env._("Bank")),
+                (company.cash_account_code_prefix, self.env._("Cash")),
+                (company.transfer_account_code_prefix, self.env._("Transfers")),
+            )
+            if setup_prefix == prefix
+        ]
+        return " / ".join(labels)
 
     def _get_groups_data(
         self, accounts_data, total_amount, foreign_currency, company=None
@@ -873,8 +903,9 @@ class TrialBalanceReport(models.AbstractModel):
             amount_keys += ["initial_currency_balance", "ending_currency_balance"]
         groups_data = {}
         ledger_cache = {}
+        prefix_parents = self._get_prefix_parents(accounts)
         for account in accounts:
-            ancestors = self._get_account_ancestors(account)
+            ancestors = self._get_account_ancestors(account, prefix_parents)
             path = ancestors.mapped(lambda acc: acc.code or "")
             prefix = self._get_missing_ledger_prefix(account, ancestors, ledger_cache)
             if prefix:
