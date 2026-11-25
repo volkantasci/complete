@@ -6,6 +6,13 @@
         <field name="model">complete.tr.book.wizard</field>
         <field name="arch" type="xml">
             <form string="Turkish Legal Books">
+                <div
+                    class="alert alert-warning"
+                    role="status"
+                    invisible="not tr_currency_notice"
+                >
+                    <field name="tr_currency_notice" readonly="1" nolabel="1" />
+                </div>
                 <group>
                     <group name="book">
                         <field name="book" />

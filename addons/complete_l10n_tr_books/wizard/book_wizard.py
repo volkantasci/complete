@@ -89,6 +89,11 @@ class CompleteTrBookWizard(models.TransientModel):
         string="Accounts",
         help="Only these accounts in the general ledger (all when empty).",
     )
+    tr_currency_notice = fields.Char(
+        compute="_compute_tr_currency_notice",
+        string="Currency Notice",
+        help="Shown when the legal entity's currency is not the Turkish lira.",
+    )
     hide_empty = fields.Boolean(
         string="Hide accounts without amounts",
         default=True,
@@ -112,6 +117,25 @@ class CompleteTrBookWizard(models.TransientModel):
                 start = end = False
             wizard.fiscal_year_from = start
             wizard.fiscal_year_to = end
+
+    @api.depends("company_id")
+    def _compute_tr_currency_notice(self):
+        for wizard in self:
+            company = (wizard.company_id or self.env.company)._tr_book_root()
+            wizard.tr_currency_notice = self._tr_currency_notice_of(company)
+
+    def _tr_currency_notice_of(self, company):
+        """A notice when the books are not in Turkish lira (VUK art. 215): the books are made
+        in the company's currency all the same."""
+        currency = company.currency_id
+        if not currency or currency.name == "TRY":
+            return False
+        return self.env._(
+            "The books of %(company)s are in %(currency)s, its currency, not in Turkish lira "
+            "(TRY).",
+            company=company.display_name,
+            currency=currency.name,
+        )
 
     @api.onchange("date_range_id")
     def _onchange_tr_date_range(self):
@@ -308,6 +332,7 @@ class CompleteTrBookWizard(models.TransientModel):
             "company": company.display_name,
             "vat": company.vat or "",
             "currency": company.currency_id,
+            "currency_notice": self._tr_currency_notice_of(company),
             "date_from": self.date_from,
             "date_to": self.date_to,
             "fiscal_year_from": self.fiscal_year_from,
@@ -575,6 +600,11 @@ class CompleteTrBookWizard(models.TransientModel):
         if not self.hide_empty:
             account_ids |= set(self._tr_entity_accounts())
         info = self._tr_accounts_info(account_ids)
+        # cumulative: the balances brought forward from earlier years (opening "all") are in
+        # the totals but not in the journal; the book says by how much
+        brought_forward = (
+            sum(value for value in opening.values() if value > 0) if cumulative else 0.0
+        )
         details = []
         for account_id in account_ids:
             debit, credit = moves.get(account_id, (0.0, 0.0))
@@ -639,6 +669,7 @@ class CompleteTrBookWizard(models.TransientModel):
                     for row in details
                 ),
                 "cumulative": cumulative,
+                "brought_forward": brought_forward,
                 "totals_from": start,
                 "level": self.trial_level,
             }

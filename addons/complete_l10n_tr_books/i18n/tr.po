@@ -768,3 +768,60 @@ msgstr "İşaretlenmediğinde Defter-i Kebir ve Mizan, hiç kaydı olmayanlar da
 #: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
 msgid "You have no access to the company %(company)s."
 msgstr "%(company)s şirketine erişiminiz yok."
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid ""
+"<span>The totals include the balances brought forward from earlier years, "
+"which are not in the journal:</span>"
+msgstr "<span>Toplamlar, geçmiş yıllardan devreden ve yevmiye defterinde yer almayan bakiyeleri içerir:</span>"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid ""
+"<span>Total: the sum of the accounts; the ledger account rows (in bold) are "
+"their subtotals and are not added again.</span>"
+msgstr "<span>Toplam: hesapların toplamıdır; kalın yazılan ana hesap satırları ara toplamlardır ve yeniden eklenmez.</span>"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__tr_currency_notice
+msgid "Currency Notice"
+msgstr "Para Birimi Uyarısı"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__tr_currency_notice
+msgid "Shown when the legal entity's currency is not the Turkish lira."
+msgstr "Tüzel kişiliğin para birimi Türk lirası olmadığında gösterilir."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"The books of %(company)s are in %(currency)s, its currency, not in Turkish "
+"lira (TRY)."
+msgstr "%(company)s defterleri Türk lirası (TRY) ile değil, şirketin para birimi olan %(currency)s ile tutulmaktadır."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid ""
+"The entry %(entry)s is printed in the legal books with the number %(number)s"
+" on %(date)s: its date cannot change. Post a correcting entry in an open "
+"period instead."
+msgstr "%(entry)s kaydı yasal defterlere %(date)s tarihinde %(number)s madde numarasıyla geçmiştir: tarihi değiştirilemez. Bunun yerine açık bir dönemde düzeltme kaydı yapın."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid ""
+"The totals include the balances brought forward from earlier years, which "
+"are not in the journal: %(amount)s"
+msgstr "Toplamlar, geçmiş yıllardan devreden ve yevmiye defterinde yer almayan bakiyeleri içerir: %(amount)s"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid ""
+"Total: the sum of the accounts; the ledger account rows (in bold) are their "
+"subtotals and are not added again."
+msgstr "Toplam: hesapların toplamıdır; kalın yazılan ana hesap satırları ara toplamlardır ve yeniden eklenmez."

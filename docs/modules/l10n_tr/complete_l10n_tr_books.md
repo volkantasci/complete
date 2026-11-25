@@ -62,7 +62,10 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
   locked period is posted, Community 20 moves its accounting date to the first open day (it does
   not refuse the posting itself), so the entry is numbered in the open period after the stored
   ones. The module adds its own refusal on top: an entry whose date falls on or before the stored
-  date may not be posted, reset to draft or redated, even by a user who holds a lock-date
+  date may not be posted, reset to draft or redated, and an entry with a stored number may not
+  change its date at all (also after the global lock date was lowered, or through a bank
+  statement line, whose date Community writes past the read-only check of posted entries),
+  even by a user who holds a lock-date
   exception (`account.lock_exception`) that lets Community through: an exception is a temporary
   permission to work in a closed period, but the numbers printed from that period are already
   final, and an entry slipped in there would either break the sequence of the printed book or
@@ -86,6 +89,16 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
   entry; the profit and loss of earlier years goes to the company's "Current Year Earnings"
   account, and without one the book stops with a clear message. The option "period only" gives the totals of the chosen period with the balance before
   it in opening columns. For a year from its first day the journal's totals equal the Mizan's.
+  When balances are brought forward into the cumulative totals, those totals exceed the
+  journal's by exactly those balances, and the book's note gives the amount. After a closing by
+  complete_l10n_tr_closing (closing entry on the last day, opening entry on the first), the
+  opening "all" finds every earlier account at zero and prints the same as "fiscal year": nothing
+  is counted twice. At the level "ledger accounts and their accounts" the Total row adds the
+  accounts only (the three-digit rows are subtotals), as a note under the head says; it equals
+  the journal's total.
+- **Currency**: the books are made in the legal entity's currency. When it is not the Turkish
+  lira, the wizard and the head of each book say so (VUK art. 215 asks for Turkish lira unless
+  the company is allowed otherwise); the books are not refused.
   With "hide accounts without amounts" unticked, every active account of the entity is listed.
 - **Three-digit level**: an account belongs to the ledger account of its first three code
   characters, read in the report company (so 1200001, a seventh-digit sub-account, is under 120).
