@@ -1,0 +1,64 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="tr_year_end_template" model="account.fiscalyear.closing.template">
+        <field name="name">Türkiye year-end closing (7/A)</field>
+        <field name="chart_template">tr</field>
+        <field name="check_draft_moves" eval="True"/>
+        <field name="tr_stepwise" eval="True"/>
+    </record>
+    <record id="tr_step_reflect" model="account.fiscalyear.closing.config.template">
+        <field name="template_id" ref="tr_year_end_template"/>
+        <field name="sequence">10</field>
+        <field name="code">TR1</field>
+        <field name="name">Reflection of the cost accounts</field>
+        <field name="move_type">other</field>
+        <field name="move_date">last_ending</field>
+        <field name="tr_step">reflect</field>
+    </record>
+    <record id="tr_step_result" model="account.fiscalyear.closing.config.template">
+        <field name="template_id" ref="tr_year_end_template"/>
+        <field name="sequence">20</field>
+        <field name="code">TR2</field>
+        <field name="name">Closing of the income statement accounts</field>
+        <field name="move_type">loss_profit</field>
+        <field name="move_date">last_ending</field>
+        <field name="tr_step">result</field>
+    </record>
+    <record id="tr_step_tax" model="account.fiscalyear.closing.config.template">
+        <field name="template_id" ref="tr_year_end_template"/>
+        <field name="sequence">30</field>
+        <field name="code">TR3</field>
+        <field name="name">Tax provision and net result</field>
+        <field name="move_type">loss_profit</field>
+        <field name="move_date">last_ending</field>
+        <field name="tr_step">tax</field>
+    </record>
+    <record id="tr_step_transfer" model="account.fiscalyear.closing.config.template">
+        <field name="template_id" ref="tr_year_end_template"/>
+        <field name="sequence">40</field>
+        <field name="code">TR4</field>
+        <field name="name">Transfer of the net result</field>
+        <field name="move_type">loss_profit</field>
+        <field name="move_date">last_ending</field>
+        <field name="tr_step">transfer</field>
+    </record>
+    <record id="tr_step_closing" model="account.fiscalyear.closing.config.template">
+        <field name="template_id" ref="tr_year_end_template"/>
+        <field name="sequence">50</field>
+        <field name="code">TR5</field>
+        <field name="name">Closing entry</field>
+        <field name="move_type">closing</field>
+        <field name="move_date">last_ending</field>
+        <field name="tr_step">closing</field>
+    </record>
+    <record id="tr_step_opening" model="account.fiscalyear.closing.config.template">
+        <field name="template_id" ref="tr_year_end_template"/>
+        <field name="sequence">60</field>
+        <field name="code">TR6</field>
+        <field name="name">Opening entry</field>
+        <field name="move_type">opening</field>
+        <field name="move_date">first_opening</field>
+        <field name="tr_step">opening</field>
+    </record>
+</odoo>

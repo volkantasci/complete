@@ -1,0 +1,546 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+"""The year-end closing of Türkiye as steps of an OCA fiscal year closing.
+
+Each move configuration of a closing made from a Turkish template is one step (``tr_step``); the
+step computes its own lines, generates a draft entry for review, and is posted, discarded or
+reversed on its own. The OCA buttons that compute and post every move at once are refused on such
+a closing.
+"""
+from collections import defaultdict
+
+from odoo import Command, api, fields, models
+from odoo.exceptions import UserError, ValidationError
+
+from .reflection_rule import split_prefixes
+
+TR_STEPS = [
+    ('reflect', 'Reflection of the cost accounts'),
+    ('result', 'Closing of the income statement accounts'),
+    ('tax', 'Tax provision and net result'),
+    ('transfer', 'Transfer of the net result'),
+    ('closing', 'Closing entry'),
+    ('opening', 'Opening entry'),
+]
+TR_STEP_STATES = [
+    ('todo', 'To generate'),
+    ('draft', 'Draft to review'),
+    ('posted', 'Posted'),
+    ('empty', 'Nothing to close'),
+    ('reversed', 'Reversed'),
+]
+DONE = ('posted', 'empty')
+ACTIVE = ('draft', 'posted', 'empty')
+PARTNER_TYPES = ('asset_receivable', 'liability_payable')
+
+
+class AccountFiscalyearClosingTemplate(models.Model):
+    _inherit = 'account.fiscalyear.closing.template'
+
+    tr_stepwise = fields.Boolean(
+        string='Turkish year-end steps',
+        help='Closings made from this template run the Turkish year-end steps one by one.')
+
+
+class AccountFiscalyearClosingConfigTemplate(models.Model):
+    _inherit = 'account.fiscalyear.closing.config.template'
+
+    tr_step = fields.Selection(TR_STEPS, string='Turkish step')
+
+
+class AccountFiscalyearClosing(models.Model):
+    _inherit = 'account.fiscalyear.closing'
+
+    tr_stepwise = fields.Boolean(related='closing_template_id.tr_stepwise')
+    tr_currency_id = fields.Many2one(related='company_id.currency_id')
+    tr_tax_provision = fields.Monetary(
+        string='Tax provision', currency_field='tr_currency_id',
+        help="Corporate tax and other legal liabilities on the period's profit, posted by the tax "
+             "step to 691 against 370.")
+    tr_loss_to_580 = fields.Boolean(
+        string="Move last year's loss to 580 at the opening", default=True,
+        help='The opening entry opens the net loss of the period (591) as previous years\' '
+             'losses (580), as the uniform chart asks for the following period.')
+    tr_profit_to_570 = fields.Boolean(
+        string="Move last year's profit to 570 at the opening",
+        help="By the uniform chart the net profit (590) waits for the general assembly's "
+             "decision on its distribution; tick this to open it as previous years' profits "
+             "(570) at once.")
+
+    @api.constrains('tr_tax_provision')
+    def _tr_check_tax(self):
+        if any(closing.tr_tax_provision < 0 for closing in self):
+            raise ValidationError(self.env._('The tax provision cannot be negative.'))
+
+    # -- OCA hooks ------------------------------------------------------------------------------
+
+    def _prepare_config(self, tmpl_config):
+        values = super()._prepare_config(tmpl_config)
+        values['tr_step'] = tmpl_config.tr_step
+        return values
+
+    def _tr_refuse_bulk(self):
+        if any(closing.tr_stepwise for closing in self):
+            raise UserError(self.env._(
+                'A Turkish year-end closing runs its steps one by one: use the buttons of each '
+                'step.'))
+
+    def button_calculate(self):
+        self._tr_refuse_bulk()
+        return super().button_calculate()
+
+    def button_recalculate(self):
+        self._tr_refuse_bulk()
+        return super().button_recalculate()
+
+    def button_post(self):
+        self._tr_refuse_bulk()
+        return super().button_post()
+
+    def button_cancel(self):
+        for closing in self.filtered('tr_stepwise'):
+            if any(step.tr_state in ACTIVE for step in closing.move_config_ids):
+                raise UserError(self.env._(
+                    'Reverse or discard the steps of this closing before cancelling it.'))
+        stepwise = self.filtered('tr_stepwise')
+        stepwise.write({'state': 'cancelled'})
+        return super(AccountFiscalyearClosing, self - stepwise).button_cancel()
+
+    # -- opening a year -------------------------------------------------------------------------
+
+    @api.model
+    def _tr_open_year(self, year, company=None, template=None):
+        """Create the closing of ``year`` for ``company`` from the Turkish template, with one
+        configuration per step (what the form's onchanges do)."""
+        company = company or self.env.company
+        template = template or self.env.ref('complete_l10n_tr_closing.tr_year_end_template')
+        closing = self.with_company(company).create({
+            'name': str(year), 'year': year, 'company_id': company.id,
+            'closing_template_id': template.id,
+            'date_start': f'{year}-01-01', 'date_end': f'{year}-12-31',
+            'date_opening': f'{year + 1}-01-01',
+        })
+        closing._onchange_year()
+        configs = []
+        for tmpl_config in template.with_company(company).move_config_ids:
+            values = closing._prepare_config(tmpl_config)
+            values.pop('mapping_ids', None)
+            values.pop('closing_type_ids', None)
+            journal = values['journal_id']
+            values['journal_id'] = journal if isinstance(journal, int) else journal.id
+            values['fyc_id'] = closing.id
+            configs.append(values)
+        self.env['account.fiscalyear.closing.config'].create(configs)
+        return closing
+
+    # -- balances and accounts ------------------------------------------------------------------
+
+    def _tr_code(self, account):
+        return account.with_company(self.company_id).code or ''
+
+    def _tr_base_domain(self):
+        self.ensure_one()
+        return [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'),
+                ('date', '<=', self.date_end)]
+
+    def _tr_period_balances(self):
+        """{account: balance} of the year's posted lines, zero balances left out."""
+        rows = self.env['account.move.line']._read_group(
+            self._tr_base_domain() + [('date', '>=', self.date_start)],
+            ['account_id'], ['balance:sum'])
+        currency = self.company_id.currency_id
+        return {account: currency.round(balance) for account, balance in rows
+                if not currency.is_zero(balance)}
+
+    def _tr_sum(self, balances, *prefixes):
+        return sum(balance for account, balance in balances.items()
+                   if self._tr_code(account).startswith(prefixes))
+
+    def _tr_of(self, balances, *prefixes):
+        return {account: balance for account, balance in balances.items()
+                if self._tr_code(account).startswith(prefixes)}
+
+    def _tr_account(self, prefix):
+        """The company's account of ``prefix`` with the lowest code (690 gives 690000)."""
+        accounts = self.env['account.account'].with_company(self.company_id).search([
+            ('company_ids', 'parent_of', self.company_id.id), ('code', '=like', f'{prefix}%'),
+        ]).filtered(lambda account: account.account_type != 'off_balance')
+        if not accounts:
+            raise UserError(self.env._(
+                'The company %(company)s has no account whose code begins with %(prefix)s.',
+                company=self.company_id.display_name, prefix=prefix))
+        return accounts.sorted(lambda account: (len(self._tr_code(account)),
+                                                self._tr_code(account)))[0]
+
+    def _tr_line(self, account, amount, label, partner=None, currency=None, amount_currency=0.0):
+        """A move line of ``amount`` (debit when positive) or None when it rounds to zero."""
+        company_currency = self.company_id.currency_id
+        amount = company_currency.round(amount)
+        if company_currency.is_zero(amount):
+            return None
+        values = {
+            'account_id': account.id, 'name': label,
+            'debit': amount if amount > 0 else 0.0, 'credit': -amount if amount < 0 else 0.0,
+            'partner_id': partner.id if partner else False,
+        }
+        if currency and currency != company_currency:
+            values.update(currency_id=currency.id, amount_currency=amount_currency)
+        return values
+
+    def _tr_accounts_text(self, accounts):
+        return ', '.join(sorted(self._tr_code(account) for account in accounts))
+
+    # -- the lines of each step ------------------------------------------------------------------
+
+    def _tr_lines_reflect(self):
+        _ = self.env._
+        balances = self._tr_period_balances()
+        Rule = self.env['complete.tr.reflection.rule']
+        Rule._tr_fill_defaults(self.company_id)
+        rules = Rule.search([('company_id', '=', self.company_id.id)])
+        claimed = {}
+        lines = []
+        for rule in rules:
+            reflection_prefix = rule.reflection_prefix.strip()
+            cost_prefixes = tuple(split_prefixes(rule.cost_prefixes))
+            costs = {account: balance for account, balance in balances.items()
+                     if self._tr_code(account).startswith(cost_prefixes)
+                     and not self._tr_code(account).startswith(reflection_prefix)}
+            reflections = self._tr_of(balances, reflection_prefix)
+            for account in list(costs) + list(reflections):
+                if account in claimed:
+                    raise UserError(_(
+                        'The account %(code)s falls under two reflection rules: %(first)s and '
+                        '%(second)s.', code=self._tr_code(account), first=claimed[account].name,
+                        second=rule.name))
+                claimed[account] = rule
+            if not costs and not reflections:
+                continue
+            total = sum(costs.values()) + sum(reflections.values())
+            remaining = dict(reflections)
+            if not self.company_id.currency_id.is_zero(total):
+                target_prefix = (rule.target_prefix or '').strip()
+                if not target_prefix:
+                    raise UserError(_(
+                        'The accounts of "%(rule)s" do not net to zero (%(amount)s); they have no '
+                        'account to be reflected to.', rule=rule.name, amount=total))
+                reflection = self._tr_account(reflection_prefix)
+                label = _('Reflection: %s', rule.name)
+                lines += [self._tr_line(self._tr_account(target_prefix), total, label),
+                          self._tr_line(reflection, -total, label)]
+                remaining[reflection] = remaining.get(reflection, 0.0) - total
+            for account, balance in remaining.items():
+                lines.append(self._tr_line(account, -balance, _(
+                    'Reflection account closed against the cost accounts')))
+            for account, balance in costs.items():
+                lines.append(self._tr_line(account, -balance, _(
+                    'Cost account closed to its reflection account')))
+        unclaimed = [account for account in balances
+                     if self._tr_code(account).startswith('7') and account not in claimed]
+        if unclaimed:
+            raise UserError(_(
+                'These accounts of class 7 have a balance but no reflection rule: %s. Add them to '
+                'a rule under Configuration > Fiscal Year Closing > Cost Reflection Rules (7/A).',
+                self._tr_accounts_text(unclaimed)))
+        return lines
+
+    def _tr_lines_result(self):
+        _ = self.env._
+        balances = self._tr_period_balances()
+        inflation = self._tr_of(balances, '697', '698')
+        if inflation:
+            raise UserError(_(
+                'Close the inflation adjustment accounts by their own rules first: %s.',
+                self._tr_accounts_text(inflation)))
+        income = {account: balance for account, balance in balances.items()
+                  if self._tr_code(account).startswith('6')
+                  and not self._tr_code(account).startswith('69')}
+        if not income:
+            return []
+        lines = [self._tr_line(account, -balance, _('Closed to 690 Net profit or loss'))
+                 for account, balance in income.items()]
+        lines.append(self._tr_line(self._tr_account('690'), sum(income.values()),
+                                   _('Profit or loss for the period')))
+        return lines
+
+    def _tr_lines_tax(self):
+        _ = self.env._
+        balances = self._tr_period_balances()
+        tax = self.tr_tax_provision
+        lines = []
+        provisions = self._tr_of(balances, '691')
+        if not self.tr_currency_id.is_zero(tax):
+            account_691 = self._tr_account('691')
+            label = _("Provision for taxes on the period's profit")
+            lines += [self._tr_line(account_691, tax, label),
+                      self._tr_line(self._tr_account('370'), -tax, label)]
+            provisions[account_691] = provisions.get(account_691, 0.0) + tax
+        results = self._tr_of(balances, '690')
+        if not results and not provisions:
+            return []
+        lines += [self._tr_line(account, -balance, _('Closed to 692 Net profit or loss'))
+                  for account, balance in list(results.items()) + list(provisions.items())]
+        lines.append(self._tr_line(
+            self._tr_account('692'), sum(results.values()) + sum(provisions.values()),
+            _('Net profit or loss for the period')))
+        return lines
+
+    def _tr_lines_transfer(self):
+        _ = self.env._
+        balances = self._tr_period_balances()
+        nets = self._tr_of(balances, '692')
+        if not nets:
+            return []
+        lines = [self._tr_line(account, -balance, _('Closed to the balance sheet'))
+                 for account, balance in nets.items()]
+        net = sum(nets.values())
+        if net < 0:
+            lines.append(self._tr_line(self._tr_account('590'), net,
+                                       _('Net profit for the period')))
+        else:
+            lines.append(self._tr_line(self._tr_account('591'), net,
+                                       _('Net loss for the period')))
+        return lines
+
+    def _tr_lines_closing(self):
+        _ = self.env._
+        currency = self.company_id.currency_id
+        rows = self.env['account.move.line']._read_group(
+            self._tr_base_domain(), ['account_id', 'partner_id', 'currency_id'],
+            ['balance:sum', 'amount_currency:sum'])
+        income_statement = defaultdict(float)
+        groups = defaultdict(lambda: [0.0, 0.0])
+        for account, partner, line_currency, balance, amount_currency in rows:
+            code = self._tr_code(account)
+            if code.startswith(('6', '7')):
+                income_statement[account] += balance
+                continue
+            if account.account_type == 'off_balance':
+                continue
+            keep_partner = account.reconcile or account.account_type in PARTNER_TYPES
+            foreign = line_currency if line_currency and line_currency != currency else None
+            key = (account, partner if keep_partner else None, foreign)
+            groups[key][0] += balance
+            groups[key][1] += amount_currency if foreign else 0.0
+        left = [account for account, balance in income_statement.items()
+                if not currency.is_zero(balance)]
+        if left:
+            raise UserError(_(
+                'These income statement or cost accounts still have a balance (an earlier year '
+                'may not be closed): %s.', self._tr_accounts_text(left)))
+        lines = []
+        for (account, partner, foreign), (balance, amount_currency) in sorted(
+                groups.items(), key=lambda item: (self._tr_code(item[0][0]),
+                                                  item[0][1].id if item[0][1] else 0,
+                                                  item[0][2].id if item[0][2] else 0)):
+            lines.append(self._tr_line(account, -balance, _('Closing entry'), partner=partner,
+                                       currency=foreign, amount_currency=-amount_currency))
+        return lines
+
+    def _tr_lines_opening(self):
+        _ = self.env._
+        closing_step = self.move_config_ids.filtered(lambda step: step.tr_step == 'closing')
+        source = closing_step.move_id
+        if not source or source.state != 'posted':
+            return []
+        remap = {}
+        if self.tr_loss_to_580:
+            remap['591'] = (self._tr_account('580'),
+                            _("Last year's net loss to previous years' losses"))
+        if self.tr_profit_to_570:
+            remap['590'] = (self._tr_account('570'),
+                            _("Last year's net profit to previous years' profits"))
+        lines = []
+        for line in source.line_ids:
+            account, label = line.account_id, _('Opening entry')
+            for prefix, (target, target_label) in remap.items():
+                if self._tr_code(account).startswith(prefix):
+                    account, label = target, target_label
+            lines.append(self._tr_line(account, -line.balance, label, partner=line.partner_id,
+                                       currency=line.currency_id,
+                                       amount_currency=-line.amount_currency))
+        return lines
+
+    # -- state ----------------------------------------------------------------------------------
+
+    def _tr_sync_state(self):
+        for closing in self:
+            steps = closing.move_config_ids.filtered('enabled')
+            if steps and all(step.tr_state in DONE for step in steps):
+                state = 'posted'
+            elif any(step.tr_state in ACTIVE for step in steps):
+                state = 'calculated'
+            else:
+                state = 'draft'
+            values = {'state': state}
+            if state != 'draft' and not closing.calculation_date:
+                values['calculation_date'] = fields.Datetime.now()
+            closing.write(values)
+
+    def _tr_check_drafts(self):
+        if not self.check_draft_moves:
+            return
+        drafts = self.env['account.move'].search([
+            ('company_id', '=', self.company_id.id), ('state', '=', 'draft'),
+            ('date', '>=', self.date_start), ('date', '<=', self.date_end),
+            ('fyc_id', '!=', self.id),
+        ])
+        if drafts:
+            raise UserError(self.env._(
+                'Post or delete the draft entries of the year first: %s.',
+                ', '.join(drafts.mapped(lambda move: f'{move.date} {move.ref or move.name}'))))
+
+
+class AccountFiscalyearClosingConfig(models.Model):
+    _inherit = 'account.fiscalyear.closing.config'
+
+    tr_step = fields.Selection(TR_STEPS, string='Turkish step', readonly=True)
+    tr_empty = fields.Boolean(readonly=True, copy=False)
+    tr_state = fields.Selection(TR_STEP_STATES, string='Step state', compute='_compute_tr_state')
+
+    @api.depends('tr_empty', 'move_id.state', 'move_id.reversal_move_ids.state')
+    def _compute_tr_state(self):
+        for step in self:
+            move = step.move_id
+            if step.tr_empty:
+                step.tr_state = 'empty'
+            elif not move or move.state == 'cancel':
+                step.tr_state = 'todo'
+            elif move.state == 'draft':
+                step.tr_state = 'draft'
+            elif move.reversal_move_ids.filtered(lambda rev: rev.state == 'posted'):
+                step.tr_state = 'reversed'
+            else:
+                step.tr_state = 'posted'
+
+    def moves_create(self):
+        if self.tr_step:
+            raise UserError(self.env._('Generate a Turkish step with its own button.'))
+        return super().moves_create()
+
+    # -- helpers --------------------------------------------------------------------------------
+
+    def _tr_siblings(self):
+        return self.fyc_id.move_config_ids.filtered(lambda step: step.enabled and step.tr_step)
+
+    def _tr_before(self):
+        return self._tr_siblings().filtered(lambda step: (step.sequence, step.id)
+                                            < (self.sequence, self.id))
+
+    def _tr_after(self):
+        return self._tr_siblings().filtered(lambda step: (step.sequence, step.id)
+                                            > (self.sequence, self.id))
+
+    def _tr_label(self):
+        return dict(self._fields['tr_step']._description_selection(self.env)).get(
+            self.tr_step, self.name)
+
+    def _tr_open_move(self):
+        return {
+            'type': 'ir.actions.act_window', 'res_model': 'account.move', 'view_mode': 'form',
+            'res_id': self.move_id.id, 'target': 'current',
+        }
+
+    # -- the buttons of a step ------------------------------------------------------------------
+
+    def action_tr_generate(self):
+        self.ensure_one()
+        _ = self.env._
+        closing = self.fyc_id
+        if not self.tr_step:
+            raise UserError(_('This configuration is no Turkish step.'))
+        if self.tr_state in ACTIVE:
+            raise UserError(_(
+                'The step "%(step)s" already ran for %(year)s. Reverse it (or discard its draft) '
+                'before running it again.', step=self._tr_label(), year=closing.year))
+        missing = self._tr_before().filtered(lambda step: step.tr_state not in DONE)
+        if missing:
+            raise UserError(_(
+                'Post the earlier steps first: %s.',
+                ', '.join(step._tr_label() for step in missing)))
+        closing._tr_check_drafts()
+        date = closing.date_opening if self.tr_step == 'opening' else closing.date_end
+        lines = [line for line in getattr(closing, f'_tr_lines_{self.tr_step}')() if line]
+        self.date = date
+        if not lines:
+            self.write({'tr_empty': True, 'move_id': False})
+            closing._tr_sync_state()
+            return True
+        move = self.env['account.move'].with_company(closing.company_id).create({
+            'move_type': 'entry', 'journal_id': self.journal_id.id, 'date': date,
+            'ref': f'{self.name} {closing.year}', 'fyc_id': closing.id,
+            'closing_type': self.move_type,
+            'line_ids': [Command.create(line) for line in lines],
+        })
+        self.write({'move_id': move.id, 'tr_empty': False})
+        closing._tr_sync_state()
+        if self.env.context.get('tr_open_move'):
+            return self._tr_open_move()
+        return True
+
+    def action_tr_post(self):
+        self.ensure_one()
+        if self.tr_state != 'draft':
+            raise UserError(self.env._('Only a draft entry of a step can be posted.'))
+        missing = self._tr_before().filtered(lambda step: step.tr_state not in DONE)
+        if missing:
+            raise UserError(self.env._(
+                'Post the earlier steps first: %s.',
+                ', '.join(step._tr_label() for step in missing)))
+        self.move_id.action_post()
+        if self.tr_step == 'opening':
+            self._tr_match_opening()
+        self.fyc_id._tr_sync_state()
+        return True
+
+    def action_tr_discard(self):
+        self.ensure_one()
+        if self.tr_state != 'draft':
+            raise UserError(self.env._('Only a draft entry of a step can be discarded.'))
+        move = self.move_id
+        self.move_id = False
+        move.unlink()
+        self.fyc_id._tr_sync_state()
+        return True
+
+    def action_tr_reverse(self):
+        self.ensure_one()
+        _ = self.env._
+        if self.tr_state not in DONE:
+            raise UserError(_('Only a posted step can be reversed.'))
+        later = self._tr_after().filtered(lambda step: step.tr_state in ACTIVE)
+        if later:
+            raise UserError(_(
+                'Reverse the later steps first: %s.',
+                ', '.join(step._tr_label() for step in later)))
+        if self.tr_state == 'empty':
+            self.tr_empty = False
+        else:
+            move = self.move_id
+            if self.tr_step == 'opening':
+                move.line_ids.filtered(
+                    lambda line: line.matched_debit_ids or line.matched_credit_ids
+                ).remove_move_reconcile()
+            move._reverse_moves([{
+                'date': move.date, 'ref': _('Reversal of %s', move.ref or move.name),
+            }], cancel=True)
+        self.fyc_id._tr_sync_state()
+        return True
+
+    def action_tr_open_move(self):
+        self.ensure_one()
+        return self._tr_open_move()
+
+    def _tr_match_opening(self):
+        """Reconcile each closing line of a reconcilable account with its opening mirror."""
+        closing_step = self._tr_siblings().filtered(lambda step: step.tr_step == 'closing')
+        opening_lines = self.move_id.line_ids.filtered(lambda line: line.account_id.reconcile)
+        for closing_line in closing_step.move_id.line_ids.filtered(
+                lambda line: line.account_id.reconcile and not line.reconciled):
+            mirror = opening_lines.filtered(
+                lambda line, cl=closing_line: line.account_id == cl.account_id
+                and line.partner_id == cl.partner_id and line.currency_id == cl.currency_id
+                and line.company_currency_id.is_zero(line.balance + cl.balance)
+                and not line.reconciled)[:1]
+            if mirror:
+                (closing_line | mirror).reconcile()
