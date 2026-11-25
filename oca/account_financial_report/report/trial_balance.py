@@ -767,7 +767,44 @@ class TrialBalanceReport(models.AbstractModel):
         trial_balance = sorted(trial_balance, key=lambda k: k["name"])
         return trial_balance, total_amount_grouped
 
-    def _get_groups_data(self, accounts_data, total_amount, foreign_currency):
+    def _get_account_ancestors(self, account):
+        """Return the ancestors of ``account``, the root first.
+
+        They are its parent accounts. An account without a parent, such as the
+        bank and cash accounts a chart creates for its journals (``102001``,
+        ``100001`` on the Turkish chart, whose class ``1`` and group ``10`` are
+        inactive parent accounts), is placed under the parent account whose
+        code is its longest proper prefix of at least two characters (a
+        group, not a bare class: ``999999`` stays out of class ``9``), and
+        that account's own ancestors.
+        """
+        if account.parent_id:
+            return account.parent_ids - account
+        code = account.code or ""
+        prefixes = [code[:size] for size in range(2, len(code))]
+        if not prefixes:
+            return account.browse()
+        Account = (
+            self.env["account.account"]
+            .with_company(account.env.company)
+            .with_context(active_test=False)
+        )
+        candidates = Account.search(
+            [
+                ("company_ids", "in", account.env.company.ids),
+                ("code", "in", prefixes),
+            ]
+        )
+        # only accounts that are parents of other accounts
+        candidates = Account.search([("parent_id", "in", candidates.ids)]).parent_id
+        if not candidates:
+            return candidates
+        closest = max(candidates, key=lambda candidate: len(candidate.code))
+        return closest.parent_ids
+
+    def _get_groups_data(
+        self, accounts_data, total_amount, foreign_currency, company=None
+    ):
         """Return the hierarchy rows of the report.
 
         Odoo 20 has no account groups: the hierarchy is given by the parent
@@ -777,6 +814,7 @@ class TrialBalanceReport(models.AbstractModel):
         """
         accounts = (
             self.env["account.account"]
+            .with_company(company or self.env.company)
             .with_context(active_test=False)
             .browse(list(accounts_data.keys()))
         )
@@ -791,18 +829,21 @@ class TrialBalanceReport(models.AbstractModel):
             amount_keys += ["initial_currency_balance", "ending_currency_balance"]
         groups_data = {}
         for account in accounts:
-            accounts_data[account.id]["complete_code"] = (
-                account.code_path or account.code or ""
+            ancestors = self._get_account_ancestors(account)
+            accounts_data[account.id]["complete_code"] = " / ".join(
+                (ancestors + account).mapped(lambda acc: acc.code or "")
             )
-            for parent in account.parent_ids - account:
+            for depth, parent in enumerate(ancestors):
                 if parent.id not in groups_data:
                     groups_data[parent.id] = {
                         "id": parent.id,
                         "code": parent.code,
                         "name": parent.name,
-                        "parent_id": parent.parent_id.id,
+                        "parent_id": ancestors[depth - 1].id if depth else False,
                         "type": "group_type",
-                        "complete_code": parent.code_path or parent.code or "",
+                        "complete_code": " / ".join(
+                            ancestors[: depth + 1].mapped(lambda acc: acc.code or "")
+                        ),
                         "account_ids": [],
                         **dict.fromkeys(amount_keys, 0.0),
                     }
@@ -895,7 +936,7 @@ class TrialBalanceReport(models.AbstractModel):
                     )
             if show_hierarchy:
                 groups_data = self._get_groups_data(
-                    accounts_data, total_amount, foreign_currency
+                    accounts_data, total_amount, foreign_currency, company
                 )
                 trial_balance = list(groups_data.values())
                 trial_balance += [
