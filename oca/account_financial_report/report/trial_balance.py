@@ -799,7 +799,7 @@ class TrialBalanceReport(models.AbstractModel):
         )
         return {parent.code: parent for parent in parents}
 
-    def _get_account_ancestors(self, account, prefix_parents):
+    def _get_account_ancestors(self, account, prefix_parents, is_parent=False):
         """Return the ancestors of ``account``, the root first.
 
         They are its parent accounts. An account without a parent, such as the
@@ -808,14 +808,20 @@ class TrialBalanceReport(models.AbstractModel):
         inactive parent accounts), is placed under the parent account whose
         code is its longest proper prefix of at least two characters (a
         group, not a bare class: ``999999`` stays out of class ``9``), and
-        that account's own ancestors. This applies to every chart, as 19.0
-        put every account in the account group of its code prefix; only the
+        that account's own ancestors. An account without a parent that is
+        itself a parent (``is_parent``) stays a root, so that its children
+        stay below it. This applies to every chart and is close to, not the
+        same as, 19.0's account groups, which held every account of their
+        code prefix: here no one-character class takes an account, and only
+        parent accounts of the report's company count; only the
         made-up ledger rows (``_get_missing_ledger_prefix``) are limited to
         the Turkish chart. ``prefix_parents`` comes from
         ``_get_prefix_parents``.
         """
         if account.parent_id:
             return account.parent_ids - account
+        if is_parent:
+            return account.browse()
         code = account.code or ""
         for size in range(len(code) - 1, 1, -1):
             closest = prefix_parents.get(code[:size])
@@ -880,10 +886,26 @@ class TrialBalanceReport(models.AbstractModel):
             )
         return False if cache[key] else prefix
 
-    def _get_ledger_prefix_name(self, prefix, company):
-        """The label of a ledger row made for ``prefix``: what the company
-        setup uses the prefix for (several joined by " / " when the bank,
-        cash or transfer prefixes are equal), else empty (the code alone)."""
+    def _get_ledger_prefix_name(self, prefix, company, padded=None):
+        """The label of a ledger row made for ``prefix``: the name of the
+        account whose code is the prefix, or the prefix padded with zeros
+        (``padded``), when the chart's ledger lost its place to accounts
+        beside it (a copy ``600001`` of ``600000``); not the name of an
+        account the chart defines under its full code (``702000`` "Basic
+        Salary", XML id ``tr702000``), which is one of the ledger's accounts.
+        Else what the company setup uses the prefix for (several joined by
+        " / " when the bank, cash or transfer prefixes are equal), else empty
+        (the code alone)."""
+        Account = self.env["account.account"].with_company(company)
+        for code in (prefix, padded):
+            if not code:
+                continue
+            ledger = Account.with_context(active_test=False).search(
+                [("company_ids", "in", company.ids), ("code", "=", code)], limit=1
+            )
+            xmlid = ledger.get_external_id().get(ledger.id) or ""
+            if ledger and not (len(code) > 3 and xmlid.endswith(code)):
+                return ledger.name
         labels = [
             label
             for setup_prefix, label in (
@@ -923,8 +945,16 @@ class TrialBalanceReport(models.AbstractModel):
         groups_data = {}
         ledger_cache = {}
         prefix_parents = self._get_prefix_parents(accounts)
+        parent_ids = {
+            parent.id
+            for [parent] in accounts._read_group(
+                [("parent_id", "in", accounts.ids)], ["parent_id"]
+            )
+        }
         for account in accounts:
-            ancestors = self._get_account_ancestors(account, prefix_parents)
+            ancestors = self._get_account_ancestors(
+                account, prefix_parents, is_parent=account.id in parent_ids
+            )
             path = ancestors.mapped(lambda acc: acc.code or "")
             prefix = self._get_missing_ledger_prefix(account, ancestors, ledger_cache)
             if prefix:
@@ -934,7 +964,9 @@ class TrialBalanceReport(models.AbstractModel):
                         "id": False,
                         "code": prefix,
                         "name": self._get_ledger_prefix_name(
-                            prefix, accounts.env.company
+                            prefix,
+                            accounts.env.company,
+                            prefix.ljust(len(account.code), "0"),
                         ),
                         "parent_id": ancestors[-1].id,
                         "type": "group_type",

@@ -181,6 +181,45 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
         shown = set(self._codes_shown(html))
         self.assertLessEqual({"702", "702000", "702100"}, shown)
 
+    def test_ledger_copied_keeps_its_name(self):
+        """A copy beside 600000 makes it one of the ledger 600's accounts: the
+        made-up row 600 takes 600000's name; the totals do not change."""
+        domestic = self.env["account.chart.template"].with_company(self.company).ref(
+            "tr600"
+        )
+        domestic.copy()
+        move = self.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": fields.Date.today(),
+                "journal_id": self.company_data["default_journal_misc"].id,
+                "line_ids": [
+                    Command.create({"account_id": self.income.id, "debit": 300.0}),
+                    Command.create({"account_id": domestic.id, "credit": 300.0}),
+                ],
+            }
+        )
+        move.action_post()
+        rows = self._rows(self._wizard())
+        expected = {
+            "6": (0, -1000.0),
+            "60": (1, -1000.0),
+            "600": (2, -300.0),
+            "600000": (3, -300.0),
+            self.income.code: (2, -700.0),
+        }
+        for code, (level, balance) in expected.items():
+            row = self._row(rows, code)
+            self.assertEqual(row["level"], level, code)
+            self.assertAlmostEqual(row["ending_balance"], balance, msg=code)
+        self.assertEqual(self._row(rows, "600")["name"], domestic.name)
+        self.assertEqual(self._row(rows, "600")["account_ids"], domestic.ids)
+        self.assertEqual(
+            self._row(rows, "600000")["complete_code"], "6 / 60 / 600 / 600000"
+        )
+        # 702000 is an account the chart defines, not the ledger: no name
+        self.assertEqual(self._row(rows, "702")["name"], "")
+
     def _html(self, wizard):
         data = wizard._prepare_report_data()
         html, _format = self.env["ir.actions.report"]._render_qweb_html(
@@ -362,3 +401,58 @@ class TestTrialBalancePrefixPlacementOtherChart(AccountTestInvoicingCommon):
         self.assertEqual(by_code["7800"]["level"], 0)
         # no made-up ledger rows outside the Turkish chart
         self.assertFalse({"770", "780"} & set(by_code))
+
+    def test_parentless_parent_stays_root(self):
+        """An account without a parent that has children of its own (7710)
+        stays a root with its children below it: group 77 holds only what
+        is shown under it."""
+        Account = self.env["account.account"]
+        vals = {"account_type": "asset_current"}
+        head = Account.create({**vals, "code": "7710", "name": "Head"})
+        sub = Account.create(
+            {**vals, "code": "771001", "name": "Sub", "parent_id": head.id}
+        )
+        move = self.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": fields.Date.today(),
+                "journal_id": self.company_data["default_journal_misc"].id,
+                "line_ids": [
+                    Command.create({"account_id": head.id, "debit": 10.0}),
+                    Command.create({"account_id": sub.id, "debit": 20.0}),
+                    Command.create(
+                        {
+                            "account_id": self.company_data[
+                                "default_account_revenue"
+                            ].id,
+                            "credit": 30.0,
+                        }
+                    ),
+                ],
+            }
+        )
+        move.action_post()
+        wizard = self.env["trial.balance.report.wizard"].create(
+            {
+                "date_from": self.date_from,
+                "date_to": self.date_to,
+                "fy_start_date": self.date_from,
+                "target_move": "posted",
+                "hide_account_at_0": True,
+                "show_hierarchy": True,
+                "company_id": self.company.id,
+            }
+        )
+        data = wizard._prepare_report_data()
+        rows = self.env[
+            "report.account_financial_report.trial_balance"
+        ]._get_report_values(wizard, data)["trial_balance"]
+        by_code = {row["code"]: row for row in rows}
+        self.assertEqual(by_code["7710"]["level"], 0)
+        self.assertEqual(by_code["7710"]["complete_code"], "7710")
+        self.assertAlmostEqual(by_code["7710"]["ending_balance"], 30.0)
+        self.assertEqual(by_code["771001"]["complete_code"], "7710 / 771001")
+        self.assertEqual(by_code["771001"]["level"], 1)
+        # 77 and 7 keep 7701 and 7702 only
+        self.assertAlmostEqual(by_code["77"]["ending_balance"], 140.0)
+        self.assertAlmostEqual(by_code["7"]["ending_balance"], 140.0)
