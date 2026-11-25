@@ -134,6 +134,21 @@ class TestBooks(TrBooksDataCase):
         self.assertIn("Debit Balance", html)
         self.assertIn("Customer Seven", html)
 
+    def test_turkish_terms(self):
+        """The books read in the regulation's Turkish words."""
+        self.env["res.lang"]._activate_lang("tr_TR")
+        self.env["ir.module.module"]._load_module_terms(
+            ["complete_l10n_tr_books", "account"], ["tr_TR"], overwrite=True
+        )
+        html = self.render_html(self.wizard("trial").with_context(lang="tr_TR"))
+        for word in ("Mizan", "Borç Bakiye", "Alacak Bakiye", "Hesap Kodu"):
+            self.assertIn(word, html)
+        html = self.render_html(self.wizard("journal", lines_per_page=6).with_context(lang="tr_TR"))
+        for word in ("Yevmiye Defteri", "Madde No", "Nakli Yekün", "Borç", "Alacak"):
+            self.assertIn(word, html)
+        html = self.render_html(self.wizard("ledger").with_context(lang="tr_TR"))
+        self.assertIn("Defter-i Kebir", html)
+
     def test_xlsx_render(self):
         from openpyxl import load_workbook
 
