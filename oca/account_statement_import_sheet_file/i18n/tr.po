@@ -672,7 +672,7 @@ msgstr "Ekstre Sayfa Eşlemeleri"
 #. module: account_statement_import_sheet_file
 #: model_terms:ir.ui.view,arch_db:account_statement_import_sheet_file.account_statement_import_form
 msgid "TXT/CSV/XLSX mapping:"
-msgstr "TXT/CSV/XLSX eşleşmesi:"
+msgstr "TXT/CSV/XLSX eşlemesi:"
 
 #. module: account_statement_import_sheet_file
 #: model:ir.model.fields,field_description:account_statement_import_sheet_file.field_account_statement_import_sheet_mapping__quotechar
