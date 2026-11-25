@@ -717,3 +717,15 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
 msgid "Year-end steps (Türkiye)"
 msgstr ""
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Only an accounting administrator may post or reverse the year-end entries of Türkiye."
+msgstr ""
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "The year-end entry %s is already reversed."
+msgstr ""
