@@ -10,7 +10,8 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import Command, api, fields, models, tools
 from odoo.exceptions import UserError
-from odoo.tools import SQL, Query, float_compare, float_is_zero
+from odoo.models import Query
+from odoo.tools import SQL, float_compare, float_is_zero
 
 
 class AccountBankStatementLine(models.Model):
@@ -981,7 +982,7 @@ class AccountBankStatementLine(models.Model):
         self.flush_recordset()
         self.env["account.move"].flush_model()
         self.env["account.move.line"].flush_model()
-        query = Query(self.env, self._table, self._table_sql)
+        query = Query(self, self._table, self._table_sql)
         move = self.env["account.move"]
         move_line = self.env["account.move.line"]
         account = self.env["account.account"]
@@ -1240,13 +1241,13 @@ class AccountBankStatementLine(models.Model):
 
     def action_to_check(self):
         self.ensure_one()
-        self.move_id.write({"checked": False})
+        self.move_id.write({"review_state": "todo"})
         if self.can_reconcile and self.journal_id.reconcile_mode == "edit":
             self.reconcile_bank_line()
 
     def action_checked(self):
         self.ensure_one()
-        self.move_id.write({"checked": True})
+        self.move_id.write({"review_state": "reviewed"})
 
     def _get_reconcile_line(
         self,
@@ -1454,7 +1455,7 @@ class AccountBankStatementLine(models.Model):
         # TODO: Add more checks
 
     def _get_retrieve_partner_account_query(self):
-        query = Query(self.env, self._table, self._table_sql)
+        query = Query(self, self._table, self._table_sql)
         query.add_join(
             "JOIN",
             self.env["res.partner.bank"]._table,
@@ -1462,7 +1463,7 @@ class AccountBankStatementLine(models.Model):
             SQL(
                 "%s ILIKE '%%' || %s || '%%'",
                 SQL.identifier(
-                    self.env["res.partner.bank"]._table, "sanitized_acc_number"
+                    self.env["res.partner.bank"]._table, "sanitized_account_number"
                 ),
                 SQL.identifier(self._table, "account_number"),
             ),
@@ -1517,7 +1518,7 @@ class AccountBankStatementLine(models.Model):
         return query
 
     def _get_retrieve_partner_name_query(self):
-        query = Query(self.env, self._table, self._table_sql)
+        query = Query(self, self._table, self._table_sql)
         query.add_join(
             "JOIN",
             self.env["res.partner"]._table,

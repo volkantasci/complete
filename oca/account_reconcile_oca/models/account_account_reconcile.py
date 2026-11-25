@@ -2,12 +2,12 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
-from odoo.tools.sql import pg_varchar
+from odoo.tools import SQL
 
 
 class CharId(fields.Id):
     type = "string"
-    column_type = ("varchar", pg_varchar())
+    column_type = ("varchar", "VARCHAR")
 
 
 class AccountAccountReconcile(models.Model):
@@ -25,12 +25,12 @@ class AccountAccountReconcile(models.Model):
     active = fields.Boolean(default=True)
 
     @property
-    def _table_query(self):
+    def _table_sql(self):
         query = (
             f"{self._select()} {self._from()} {self._where()} "
             f"{self._groupby()} {self._having()}"
         )
-        return query
+        return SQL("(%s)", SQL(query))
 
     def _select(self):
         account_account_name_field = (

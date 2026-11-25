@@ -805,13 +805,13 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
             f.add_account_move_line_id = receivable1
             self.assertTrue(f.can_reconcile)
         self.assertFalse(bank_stmt_line.is_reconciled)
-        self.assertTrue(bank_stmt_line.checked)
+        self.assertNotIn(bank_stmt_line.review_state, ("todo", "anomaly"))
         bank_stmt_line.action_to_check()
         self.assertTrue(bank_stmt_line.is_reconciled)
-        self.assertFalse(bank_stmt_line.checked)
+        self.assertIn(bank_stmt_line.review_state, ("todo", "anomaly"))
         bank_stmt_line.action_checked()
         self.assertTrue(bank_stmt_line.is_reconciled)
-        self.assertTrue(bank_stmt_line.checked)
+        self.assertNotIn(bank_stmt_line.review_state, ("todo", "anomaly"))
 
     def test_reconcile_invoice_to_check_not_reconciled(self):
         """
@@ -836,13 +836,13 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
             }
         )
         self.assertFalse(bank_stmt_line.is_reconciled)
-        self.assertTrue(bank_stmt_line.checked)
+        self.assertNotIn(bank_stmt_line.review_state, ("todo", "anomaly"))
         bank_stmt_line.action_to_check()
         self.assertFalse(bank_stmt_line.is_reconciled)
-        self.assertFalse(bank_stmt_line.checked)
+        self.assertIn(bank_stmt_line.review_state, ("todo", "anomaly"))
         bank_stmt_line.action_checked()
         self.assertFalse(bank_stmt_line.is_reconciled)
-        self.assertTrue(bank_stmt_line.checked)
+        self.assertNotIn(bank_stmt_line.review_state, ("todo", "anomaly"))
 
     # Testing widget
 
@@ -1396,7 +1396,7 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
                             0,
                             0,
                             {
-                                "acc_number": account_number,
+                                "account_number": account_number,
                             },
                         )
                     ],
