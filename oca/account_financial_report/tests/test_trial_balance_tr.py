@@ -1,4 +1,5 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
+import re
 import unittest
 
 from odoo import fields
@@ -89,8 +90,11 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
             # code: (level, ending balance)
             "1": (0, 1000.0),
             "10": (1, 1000.0),
-            self.cash.code: (2, 600.0),
-            self.bank.code: (2, 400.0),
+            # no 100 nor 102 ledger account on l10n_tr 20.0: made-up rows
+            "100": (2, 600.0),
+            self.cash.code: (3, 600.0),
+            "102": (2, 400.0),
+            self.bank.code: (3, 400.0),
             "6": (0, -1000.0),
             "60": (1, -1000.0),
             self.income.code: (2, -1000.0),
@@ -99,14 +103,24 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
             row = self._row(rows, code)
             self.assertEqual(row["level"], level, code)
             self.assertAlmostEqual(row["ending_balance"], balance, msg=code)
+        ledger_102 = self._row(rows, "102")
+        self.assertEqual(ledger_102["type"], "group_type")
+        self.assertEqual(ledger_102["name"], "Bank")
+        self.assertEqual(ledger_102["account_ids"], self.bank.ids)
+        self.assertEqual(self._row(rows, "100")["name"], "Cash")
         self.assertEqual(
             self._row(rows, self.cash.code)["complete_code"],
-            f"1 / 10 / {self.cash.code}",
+            f"1 / 10 / 100 / {self.cash.code}",
         )
+        # 600000 is the ledger 600 itself: no made-up row above it
+        self.assertFalse([row for row in rows if row["code"] == "600"])
         # class rows first, each followed by its groups and ledgers
         codes = [row["code"] for row in rows]
         self.assertLess(codes.index("1"), codes.index("10"))
-        self.assertLess(codes.index("10"), codes.index(self.cash.code))
+        self.assertLess(codes.index("10"), codes.index("100"))
+        self.assertLess(codes.index("100"), codes.index(self.cash.code))
+        self.assertLess(codes.index(self.cash.code), codes.index("102"))
+        self.assertLess(codes.index("102"), codes.index(self.bank.code))
         self.assertLess(codes.index(self.bank.code), codes.index("6"))
 
     def _html(self, wizard):
@@ -116,15 +130,32 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
         )
         return html.decode()
 
+    def _codes_shown(self, html):
+        """The account codes of the rows, in their order."""
+        return re.findall(r'view-type="form"[^>]*>\s*([0-9]+)\s*<', html)
+
     def test_level_limit(self):
         html = self._html(
             self._wizard(limit_hierarchy_level=True, show_hierarchy_level=2)
         )
         self.assertIn("Liquid Assets", html)
-        self.assertNotIn(self.cash.code, html)
+        shown = set(self._codes_shown(html))
+        self.assertLessEqual({"1", "10", "6", "60"}, shown)
+        self.assertFalse({"100", "102", self.cash.code, self.bank.code} & shown)
+        # the three-digit level: ledgers, among them the made-up 100 and 102
         html = self._html(
             self._wizard(limit_hierarchy_level=True, show_hierarchy_level=3)
         )
-        self.assertIn("Liquid Assets", html)
-        self.assertIn(self.cash.code, html)
-        self.assertIn(self.bank.code, html)
+        shown = set(self._codes_shown(html))
+        self.assertLessEqual({"1", "10", "100", "102", "6", "60"}, shown)
+        self.assertIn(self.income.code, shown)
+        self.assertFalse({self.cash.code, self.bank.code} & shown)
+        # one level further: the bank and cash accounts below their ledgers
+        html = self._html(
+            self._wizard(limit_hierarchy_level=True, show_hierarchy_level=4)
+        )
+        codes = self._codes_shown(html)
+        self.assertLessEqual({"100", "102", self.cash.code, self.bank.code}, set(codes))
+        self.assertEqual(
+            codes[codes.index("102") + 1], self.bank.code
+        )
