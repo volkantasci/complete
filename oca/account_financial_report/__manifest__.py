@@ -48,6 +48,9 @@
             "account_financial_report/static/src/js/*",
             "account_financial_report/static/src/xml/**/*",
         ],
+        "web.assets_tests": [
+            "account_financial_report/static/tests/tours/*",
+        ],
     },
     "installable": True,
     "application": True,

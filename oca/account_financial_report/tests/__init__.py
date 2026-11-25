@@ -9,3 +9,4 @@ from . import test_trial_balance
 from . import test_vat_report
 from . import test_age_report_configuration
 from . import test_render_html
+from . import test_general_ledger_html_tour
