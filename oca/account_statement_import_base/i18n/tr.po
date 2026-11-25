@@ -247,14 +247,36 @@ msgid "A bank account transaction can be imported only once!"
 msgstr "Bir banka hesabı işlemi yalnızca bir kez içe aktarılabilir!"
 
 #. module: account_statement_import_base
+#: model:ir.model,name:account_statement_import_base.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr "Banka İşlemi"
+
+#. module: account_statement_import_base
 #: model:ir.module.module,shortdesc:base.module_account_statement_import_base
 msgid "Base module for Bank Statement Import"
 msgstr "Banka Hesap Ekstresi İçe Aktarma Temel Modülü"
 
 #. module: account_statement_import_base
+#: model:ir.model.fields,field_description:account_statement_import_base.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:account_statement_import_base.field_account_journal__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_statement_import_base
+#: model:ir.model.fields,field_description:account_statement_import_base.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:account_statement_import_base.field_account_journal__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: account_statement_import_base
 #: model:ir.model.fields,field_description:account_statement_import_base.field_account_bank_statement_line__unique_import_id
 msgid "Import ID"
 msgstr "İçe Aktarma Kimliği"
+
+#. module: account_statement_import_base
+#: model:ir.model,name:account_statement_import_base.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
 
 #. module: account_statement_import_base
 #: model:ir.model.fields,field_description:account_statement_import_base.field_account_bank_statement_line__raw_data
