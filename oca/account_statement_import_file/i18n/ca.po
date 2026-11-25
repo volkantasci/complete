@@ -36,7 +36,7 @@ msgid "1 transaction had already been imported and was ignored."
 msgstr "1 transacció ha estat ja importada i serà ignorada."
 
 #. module: account_statement_import_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_file.journal_dashboard_view_inherit
+#: model_terms:ir.ui.view,arch_db:account_statement_import_file.account_journal_kanban_import_file
 msgid "<span>Import (OCA)</span>"
 msgstr "<span>Importar extracte (OCA)</span>"
 
@@ -99,11 +99,11 @@ msgstr "Importar extractes bancaris"
 
 #. module: account_statement_import_file
 #: model:ir.ui.menu,name:account_statement_import_file.account_statement_import_menu
-msgid "Import Statement"
+msgid "Import a Statement File"
 msgstr "Importar extracte"
 
 #. module: account_statement_import_file
-#: model_terms:ir.ui.view,arch_db:account_statement_import_file.journal_dashboard_view_inherit
+#: model_terms:ir.ui.view,arch_db:account_statement_import_file.account_journal_kanban_import_file
 msgid "Import Statement (OCA)"
 msgstr "Importar extracte bancari (OCA)"
 

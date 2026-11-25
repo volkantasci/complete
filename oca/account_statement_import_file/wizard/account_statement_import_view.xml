@@ -38,10 +38,11 @@
         <field name="target">new</field>
     </record>
 
-    <record id="account_statement_import_menu" model="ir.ui.menu">
-        <field name="name">Import Statement</field>
-        <field name="parent_id" ref="account.menu_finance_entries" />
-        <field name="action" ref="account_statement_import_action" />
-        <field name="sequence" eval="70" />
-    </record>
+    <menuitem
+        id="account_statement_import_menu"
+        name="Import a Statement File"
+        parent="account.menu_finance_entries"
+        action="account_statement_import_action"
+        sequence="70"
+    />
 </odoo>

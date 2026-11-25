@@ -115,53 +115,58 @@ class AccountStatementImport(models.TransientModel):
         # account_number can be None (example : QIF)
         currency = self._match_currency(currency_code)
         journal = self._match_journal(account_number, currency)
-        if not journal.default_account_id:
-            raise UserError(
-                self.env._(
-                    "The Bank Accounting Account is not set on the journal '%s'.",
-                    journal.display_name,
-                )
-            )
-        # Prepare statement data to be used for bank statements creation
+        self._check_journal_bank_account(journal)
+        # Give each statement and line its journal and unique import id
         stmts_vals = self._complete_stmts_vals(stmts_vals, journal, account_number)
         # Create the bank statements
         self._create_bank_statements(stmts_vals, result)
-        # Now that the import worked out, set it as the bank_statements_source
-        # of the journal
-        if journal.bank_statements_source != "file_import_oca":
-            # Use sudo() because only 'account.group_account_manager'
-            # has write access on 'account.journal', but 'account.group_account_user'
-            # must be able to import bank statement files
-            journal.sudo().write({"bank_statements_source": "file_import_oca"})
+        self._set_file_import_as_journal_source(journal)
+
+    def _check_journal_bank_account(self, journal):
+        """Statement lines are booked on the journal's account: it must exist."""
+        if journal.default_account_id:
+            return
+        raise UserError(
+            self.env._(
+                "The Bank Accounting Account is not set on the journal '%s'.",
+                journal.display_name,
+            )
+        )
+
+    def _set_file_import_as_journal_source(self, journal):
+        """Once a file was imported into the journal, file import becomes its
+        statement source.
+
+        Bookkeepers import files, yet writing on a journal is for accounting
+        administrators only: the write is done as superuser.
+        """
+        if journal.bank_statements_source == "file_import_oca":
+            return
+        journal.sudo().write({"bank_statements_source": "file_import_oca"})
 
     def _parse_file(self, data_file):
-        """Each module adding a file support must extends this method.
-        It processes the file if it can, returns super otherwise,
-        resulting in a chain of responsability.
-        This method parses the given file and returns the data required
-        by the bank statement import process, as specified below.
-        rtype: triplet
-            - currency code: string (e.g: 'EUR')
-                The ISO 4217 currency code, case insensitive
-            - account number: string (e.g: 'BE1234567890')
-                The number of the bank account which the statement belongs to
-                None if it can't be retreived from the statement file
-            - bank statements data: list of dict containing
-              (optional items marked by o) :
-                - 'name': string (e.g: '000000123')
-                - 'date': date (e.g: 2013-06-26)
-                -o 'balance_start': float (e.g: 8368.56)
-                -o 'balance_end_real': float (e.g: 8888.88)
-                - 'transactions': list of dict containing :
-                    - 'payment_ref': string (label of the line)
-                    - 'date': date
-                    - 'amount': float
-                    - 'unique_import_id': string
-                    -o 'account_number': string
-                        Will be used to find/create the res.partner.bank in odoo
-                    -o 'partner_name': string
-        If the file is a multi-statement file, this method must return
-        a list of triplets.
+        """Turn the uploaded file into statement values.
+
+        Every format module overrides this method: when it recognises the
+        file it returns the parsed data, otherwise it hands the file on to
+        super(). The last link of that chain, below, refuses the file.
+
+        The parsed data is a tuple ``(currency, account, statements)``, or a
+        list of such tuples when one file holds several statements:
+
+        ``currency``
+            ISO 4217 code of the statement currency, in any case ("eur").
+        ``account``
+            the bank account number the file belongs to, for example
+            "BE1234567890"; None when the format does not carry it.
+        ``statements``
+            list of dicts, one per statement. Keys: ``name`` ("000000123"),
+            ``date``, and optionally ``balance_start`` and
+            ``balance_end_real`` (floats). The lines are under
+            ``transactions``, a list of dicts with ``payment_ref`` (the line
+            label), ``date``, ``amount`` (float) and ``unique_import_id``;
+            optional keys: ``partner_name``, and ``account_number``, from which
+            the partner's bank account is looked up or created.
         """
         raise UserError(
             self.env._(
@@ -220,7 +225,8 @@ class AccountStatementImport(models.TransientModel):
                 )
             journal = journal_obj.browse(self.env.context.get("journal_id"))
         else:
-            sanitized_account_number = sanitize_account_number(account_number)
+            # compare numbers without spaces or punctuation, as stored
+            bare_number = sanitize_account_number(account_number)
 
             journal = journal_obj.search(
                 [
@@ -228,7 +234,7 @@ class AccountStatementImport(models.TransientModel):
                     (
                         "bank_account_id.sanitized_account_number",
                         "ilike",
-                        sanitized_account_number,
+                        bare_number,
                     ),
                 ],
                 limit=1,
@@ -249,7 +255,7 @@ class AccountStatementImport(models.TransientModel):
                 bank_accounts = self.env["res.partner.bank"].search(
                     [
                         ("partner_id", "=", company.partner_id.id),
-                        ("sanitized_account_number", "ilike", sanitized_account_number),
+                        ("sanitized_account_number", "ilike", bare_number),
                     ],
                     limit=1,
                 )
@@ -316,8 +322,9 @@ class AccountStatementImport(models.TransientModel):
         abs_obj = self.env["account.bank.statement"]
         absl_obj = self.env["account.bank.statement.line"]
 
-        # Filter out already imported transactions and create statements
-        statement_ids = []
+        # Lines already known by their unique_import_id are skipped; a statement
+        # is created for each set of values that keeps at least one new line.
+        statements = abs_obj
         existing_st_line_ids = {}
         for st_vals in stmts_vals:
             st_lines_to_create = []
@@ -342,17 +349,16 @@ class AccountStatementImport(models.TransientModel):
                 if not st_lines_to_create[0].get("sequence"):
                     for seq, vals in enumerate(st_lines_to_create, start=1):
                         vals["sequence"] = seq
-                # Remove values that won't be used to create records
+                # "transactions" and "creation_context" are not statement fields
                 st_vals.pop("transactions", None)
                 context = st_vals.pop("creation_context", {})
                 # Create the statement with lines
                 st_vals["line_ids"] = [[0, False, line] for line in st_lines_to_create]
-                statement = abs_obj.with_context(**context).create(st_vals)
-                statement_ids.append(statement.id)
+                statements |= abs_obj.with_context(**context).create(st_vals)
 
-        if not statement_ids:
+        if not statements:
             return False
-        result["statement_ids"].extend(statement_ids)
+        result["statement_ids"].extend(statements.ids)
 
         # Prepare import feedback
         num_ignored = len(existing_st_line_ids)
