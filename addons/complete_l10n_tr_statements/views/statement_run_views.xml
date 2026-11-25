@@ -56,7 +56,7 @@
         name="Financial Statements (Türkiye)"
         parent="account.menu_finance_reports"
         sequence="5"
-        groups="account.group_account_readonly"
+        groups="account.group_account_readonly,account.group_account_manager"
     />
     <menuitem
         id="tr_st_menu_balance"

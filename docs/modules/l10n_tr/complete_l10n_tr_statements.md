@@ -61,7 +61,10 @@ ported OCA module `mis_builder`; depends on `l10n_tr` and `mis_builder`.
 - **Running it**: Invoicing > Reporting > Statements (Türkiye) > Balance Sheet / Income
   Statement opens a small dialog (company, end date, posted or all entries) with three buttons:
   Show (mis_builder preview with drill-down), PDF and Excel. Each run makes a temporary report
-  instance, which mis_builder removes after a day; "Save" on the preview keeps it.
+  instance, which mis_builder removes after a day; "Save" on the preview keeps it. The menu is
+  for the accounting read-only group and for the billing administrator (Community's default
+  administrator has no full accounting features); the instance is made as superuser, since
+  mis_builder lets only managers create instances.
 - **Language**: the labels are English in the data, with the communiqué's Turkish words in
   `i18n/tr.po` (KPI descriptions and report names are translatable fields); a Turkish-language
   user sees the Turkish statement.
@@ -81,3 +84,13 @@ ported OCA module `mis_builder`; depends on `l10n_tr` and `mis_builder`.
 
 - Columns are in the communiqué's order, the previous period first.
 - The dispatch's contra example 591 is shown on V.F.2 as a deduction (it is the period's loss).
+
+## Screens
+
+Turkish demo company, current year (the demo has no entries in the previous year):
+
+| Screen | Light | Dark |
+|---|---|---|
+| Balance sheet | [light](../../assets/l10n_tr/01-balance-sheet.png) | [dark](../../assets/l10n_tr/01-balance-sheet-dark.png) |
+| Income statement | [light](../../assets/l10n_tr/02-income-statement.png) | [dark](../../assets/l10n_tr/02-income-statement-dark.png) |
+| Dialog | [light](../../assets/l10n_tr/03-statement-dialog.png) | [dark](../../assets/l10n_tr/03-statement-dialog-dark.png) |
