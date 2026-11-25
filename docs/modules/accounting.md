@@ -85,3 +85,39 @@ Accounting, and the same paths start there.
 - **account_credit_control**: dunning policies with levels; a run finds the overdue receivables
   and prepares letters or e-mails for each level. Invoicing > Credit Control; policies under
   Invoicing > Configuration > Credit Control.
+
+## Türkiye
+
+Three modules of our own make the books above Turkish. They need `l10n_tr` (the uniform chart,
+Tekdüzen Hesap Planı) and follow the General Communiqué on Accounting System Application (MSUGT)
+and the Tax Procedure Law (VUK). Each has a design page under [l10n_tr/](l10n_tr/), with the
+choices it makes and the questions it leaves to an accountant. The screens are under
+[assets/l10n_tr/](../assets/l10n_tr/), light and dark.
+
+- **complete_l10n_tr_statements**: the detailed balance sheet (Ayrıntılı Bilanço) and the
+  detailed income statement (Ayrıntılı Gelir Tablosu) in the communiqué's order, headings and
+  numbering, as `mis_builder` templates. Lines take their accounts by three-digit code prefix, so
+  a company's own sub-accounts count; contra accounts (-) reduce their group, and accounts such
+  as banks, customers and suppliers go to the side their balance falls on. A dialog asks for the
+  company and the end date and shows the previous period (by default the previous year end for
+  the balance sheet, the same span of the previous year for the income statement) beside the
+  current one, on the screen, in PDF or in Excel. Invoicing > Reporting > Financial Statements
+  (Türkiye) > Balance Sheet or Income Statement.
+  [Design](l10n_tr/complete_l10n_tr_statements.md).
+- **complete_l10n_tr_closing**: the year-end entries as a Türkiye template of
+  `account_fiscal_year_closing`, in six steps: reflection of the class 7 cost accounts (7/A), the
+  income statement accounts closed to 690, the tax provision (691 against 370) and the net result
+  to 692, the transfer to 590 or 591, the closing entry (kapanış kaydı) and the opening entry
+  (açılış kaydı) of the next year. Each step makes a draft entry that an accounting administrator
+  reviews and posts, and can be reversed; a step refuses to run before the earlier ones. Invoicing
+  > Accounting > Year-end Closing (Türkiye); the reflection rules under Invoicing > Configuration
+  > Fiscal Year Closing > Cost Reflection Rules (7/A).
+  [Design](l10n_tr/complete_l10n_tr_closing.md).
+- **complete_l10n_tr_books**: the legal books: the journal (Yevmiye Defteri) with the entry
+  number (madde no) of each entry for the fiscal year and page totals carried forward (nakli
+  yekün), the general ledger (Defter-i Kebir) with each line's entry number, and the trial
+  balance (Mizan) with total debit, total credit, debit balance and credit balance, at the
+  three-digit level and in detail. The numbers are stored when the period is locked, and an entry
+  into a stored period is refused; a branch is booked with its parent company. On the screen, in
+  PDF or in Excel. Invoicing > Reporting > Turkish Legal Books > Journal, General Ledger or Trial
+  Balance. [Design](l10n_tr/complete_l10n_tr_books.md).
