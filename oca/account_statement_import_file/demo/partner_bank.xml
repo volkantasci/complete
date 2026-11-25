@@ -5,23 +5,25 @@
   Licence LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
 -->
 <odoo noupdate="1">
-    <record id="ofx_partner_bank_1" model="res.partner.bank">
+    <!-- Accounts of demo partners: lines of an imported file that carry one of
+         these numbers are matched to the partner. -->
+    <record id="demo_bank_account_deco_addict" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_2')" />
         <field name="account_number">BE02631118262640</field>
-        <field name="partner_id" ref="base.res_partner_2" />
     </record>
 
-    <record id="ofx_partner_bank_2" model="res.partner.bank">
+    <record id="demo_bank_account_gemini_a" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_3')" />
         <field name="account_number">20987654321</field>
-        <field name="partner_id" ref="base.res_partner_3" />
     </record>
 
-    <record id="qif_partner_bank_1" model="res.partner.bank">
+    <record id="demo_bank_account_ready_mat" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_4')" />
         <field name="account_number">21987654321</field>
-        <field name="partner_id" ref="base.res_partner_4" />
     </record>
 
-    <record id="qif_partner_bank_2" model="res.partner.bank">
+    <record id="demo_bank_account_gemini_b" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_3')" />
         <field name="account_number">22987654321</field>
-        <field name="partner_id" ref="base.res_partner_3" />
     </record>
 </odoo>
