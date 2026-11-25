@@ -32,15 +32,25 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
         cls.company = cls.company_data["company"]
         cls.cash = cls.company_data["default_journal_cash"].default_account_id
         cls.bank = cls.company_data["default_journal_bank"].default_account_id
-        cls.income = cls.env["account.chart.template"].with_company(cls.company).ref(
-            "tr600"
-        )
+        chart = cls.env["account.chart.template"].with_company(cls.company)
+        # 601000 is the ledger 601 padded to six digits, alone under group 60
+        # (not 600000: the test setup copies it, and the copies sit beside it)
+        cls.income = chart.ref("tr601")
+        # 702000 "Basic Salary" has the padded code of the ledger 702, but
+        # 702100-702500 sit beside it directly under group 70: it is one of
+        # the ledger's accounts, not the ledger
+        cls.salary = chart.ref("tr702000")
+        cls.transport = chart.ref("tr702100")
+        cls.transitory = chart.ref("tr700")
+        cls.payable = chart.ref("tr320100")
         today = fields.Date.today()
         cls.date_from = today.replace(month=1, day=1)
         cls.date_to = today.replace(month=12, day=31)
         for debit_account, credit_account, amount in (
             (cls.cash, cls.income, 1000.0),
             (cls.bank, cls.cash, 400.0),
+            (cls.salary, cls.payable, 300.0),
+            (cls.transport, cls.transitory, 200.0),
         ):
             move = cls.env["account.move"].create(
                 {
@@ -112,8 +122,8 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
             self._row(rows, self.cash.code)["complete_code"],
             f"1 / 10 / 100 / {self.cash.code}",
         )
-        # 600000 is the ledger 600 itself: no made-up row above it
-        self.assertFalse([row for row in rows if row["code"] == "600"])
+        # 601000 is the ledger 601 itself: no made-up row above it
+        self.assertFalse([row for row in rows if row["code"] == "601"])
         # class rows first, each followed by its groups and ledgers
         codes = [row["code"] for row in rows]
         self.assertLess(codes.index("1"), codes.index("10"))
@@ -122,6 +132,54 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
         self.assertLess(codes.index(self.cash.code), codes.index("102"))
         self.assertLess(codes.index("102"), codes.index(self.bank.code))
         self.assertLess(codes.index(self.bank.code), codes.index("6"))
+
+    def test_ledger_702_with_its_accounts(self):
+        """702000 to 702500 get one ledger row 702 at the three-digit level;
+        a padded ledger without siblings (700000 in the same group) is the
+        ledger itself."""
+        self.assertEqual(self.salary.code, "702000")
+        rows = self._rows(self._wizard())
+        expected = {
+            "7": (0, 300.0),
+            "70": (1, 300.0),
+            "700000": (2, -200.0),
+            "702": (2, 500.0),
+            "702000": (3, 300.0),
+            "702100": (3, 200.0),
+            # 320000 is a parent account: the ledger 320, whatever its children
+            "320000": (2, -300.0),
+            "320100": (3, -300.0),
+        }
+        for code, (level, balance) in expected.items():
+            row = self._row(rows, code)
+            self.assertEqual(row["level"], level, code)
+            self.assertAlmostEqual(row["ending_balance"], balance, msg=code)
+        ledger = self._row(rows, "702")
+        self.assertEqual(ledger["type"], "group_type")
+        self.assertEqual(
+            sorted(ledger["account_ids"]), sorted((self.salary | self.transport).ids)
+        )
+        self.assertEqual(
+            self._row(rows, "702000")["complete_code"], "7 / 70 / 702 / 702000"
+        )
+        self.assertFalse([row for row in rows if row["code"] in ("320", "700")])
+        codes = [row["code"] for row in rows]
+        self.assertLess(codes.index("70"), codes.index("700000"))
+        self.assertLess(codes.index("700000"), codes.index("702"))
+        self.assertLess(codes.index("702"), codes.index("702000"))
+        self.assertLess(codes.index("702000"), codes.index("702100"))
+        # three digits: the ledger row, not its accounts; four: both
+        html = self._html(
+            self._wizard(limit_hierarchy_level=True, show_hierarchy_level=3)
+        )
+        shown = set(self._codes_shown(html))
+        self.assertLessEqual({"700000", "702"}, shown)
+        self.assertFalse({"702000", "702100"} & shown)
+        html = self._html(
+            self._wizard(limit_hierarchy_level=True, show_hierarchy_level=4)
+        )
+        shown = set(self._codes_shown(html))
+        self.assertLessEqual({"702", "702000", "702100"}, shown)
 
     def _html(self, wizard):
         data = wizard._prepare_report_data()
@@ -227,3 +285,80 @@ class TestTrialBalanceParentsOtherChart(AccountTestInvoicingCommon):
         self.assertEqual(account_row["complete_code"], "10 / 1001")
         group_row = [row for row in rows if row["code"] == "10"][0]
         self.assertAlmostEqual(group_row["ending_balance"], 250.0)
+
+
+@tagged("post_install", "-at_install")
+class TestTrialBalancePrefixPlacementOtherChart(AccountTestInvoicingCommon):
+    """On any chart (here the generic one), an account without a parent is
+    shown under the parent account whose code is its longest prefix of two
+    characters or more, as 19.0 put it in the account group of its code
+    prefix. A bare one-character class does not take it."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.company_data["company"]
+        Account = cls.env["account.account"]
+        vals = {"account_type": "asset_current"}
+        cls.cls7 = Account.create({**vals, "code": "7", "name": "Class 7"})
+        cls.group77 = Account.create(
+            {**vals, "code": "77", "name": "Group 77", "parent_id": cls.cls7.id}
+        )
+        cls.child = Account.create(
+            {**vals, "code": "7701", "name": "Child", "parent_id": cls.group77.id}
+        )
+        # no parent: under 77 by its code; 7800 has only the class 7 as prefix
+        cls.orphan = Account.create({**vals, "code": "7702", "name": "Orphan"})
+        cls.loose = Account.create({**vals, "code": "7800", "name": "Loose"})
+        today = fields.Date.today()
+        cls.date_from = today.replace(month=1, day=1)
+        cls.date_to = today.replace(month=12, day=31)
+        move = cls.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": today,
+                "journal_id": cls.company_data["default_journal_misc"].id,
+                "line_ids": [
+                    Command.create({"account_id": cls.child.id, "debit": 100.0}),
+                    Command.create({"account_id": cls.orphan.id, "debit": 40.0}),
+                    Command.create({"account_id": cls.loose.id, "debit": 5.0}),
+                    Command.create(
+                        {
+                            "account_id": cls.company_data[
+                                "default_account_revenue"
+                            ].id,
+                            "credit": 145.0,
+                        }
+                    ),
+                ],
+            }
+        )
+        move.action_post()
+
+    def test_parentless_account_under_its_prefix_parent(self):
+        self.assertNotEqual(self.company.chart_template, "tr")
+        self.assertFalse(self.orphan.parent_id)
+        wizard = self.env["trial.balance.report.wizard"].create(
+            {
+                "date_from": self.date_from,
+                "date_to": self.date_to,
+                "fy_start_date": self.date_from,
+                "target_move": "posted",
+                "hide_account_at_0": True,
+                "show_hierarchy": True,
+                "company_id": self.company.id,
+            }
+        )
+        data = wizard._prepare_report_data()
+        rows = self.env[
+            "report.account_financial_report.trial_balance"
+        ]._get_report_values(wizard, data)["trial_balance"]
+        by_code = {row["code"]: row for row in rows}
+        self.assertEqual(by_code["7702"]["complete_code"], "7 / 77 / 7702")
+        self.assertEqual(by_code["7702"]["level"], 2)
+        self.assertAlmostEqual(by_code["77"]["ending_balance"], 140.0)
+        self.assertAlmostEqual(by_code["7"]["ending_balance"], 140.0)
+        self.assertEqual(by_code["7800"]["complete_code"], "7800")
+        self.assertEqual(by_code["7800"]["level"], 0)
+        # no made-up ledger rows outside the Turkish chart
+        self.assertFalse({"770", "780"} & set(by_code))

@@ -808,7 +808,10 @@ class TrialBalanceReport(models.AbstractModel):
         inactive parent accounts), is placed under the parent account whose
         code is its longest proper prefix of at least two characters (a
         group, not a bare class: ``999999`` stays out of class ``9``), and
-        that account's own ancestors. ``prefix_parents`` comes from
+        that account's own ancestors. This applies to every chart, as 19.0
+        put every account in the account group of its code prefix; only the
+        made-up ledger rows (``_get_missing_ledger_prefix``) are limited to
+        the Turkish chart. ``prefix_parents`` comes from
         ``_get_prefix_parents``.
         """
         if account.parent_id:
@@ -836,9 +839,13 @@ class TrialBalanceReport(models.AbstractModel):
         ``102001``) and ``102997``-``102999`` sit directly under group ``10``.
         Such an account, longer than three characters, placed directly under
         the 2-character group of its code, gets a ledger row for its
-        3-character prefix when no account carries that ledger (code equal
-        to the prefix or to the prefix padded with zeros to the account's
-        length, active or parent of other accounts).
+        3-character prefix when no account carries that ledger: one whose
+        code is the prefix, active or parent of other accounts; or one whose
+        code is the prefix padded with zeros to the account's length, parent
+        of other accounts, or active with no other account of the prefix
+        beside it under the group (``120000`` is the ledger 120, but
+        ``702000`` "Basic Salary", next to ``702100``-``702500`` under
+        group ``70``, is one of the ledger 702's accounts).
         """
         if account.env.company.chart_template not in self._uniform_ledger_charts:
             return False
@@ -846,20 +853,32 @@ class TrialBalanceReport(models.AbstractModel):
         if len(code) <= 3 or not ancestors or ancestors[-1].code != code[:2]:
             return False
         prefix = code[:3]
-        candidates = (prefix, prefix.ljust(len(code), "0"))
-        if candidates not in cache:
+        padded = prefix.ljust(len(code), "0")
+        key = (padded, ancestors[-1].id)
+        if key not in cache:
             Account = account.with_context(active_test=False)
+            company_domain = [("company_ids", "in", account.env.company.ids)]
             ledgers = Account.search(
-                [
-                    ("company_ids", "in", account.env.company.ids),
-                    ("code", "in", candidates),
-                ]
+                company_domain + [("code", "in", (prefix, padded))]
             )
-            cache[candidates] = bool(
-                ledgers.filtered("active")
-                or Account.search_count([("parent_id", "in", ledgers.ids)], limit=1)
+            active_codes = set(ledgers.filtered("active").mapped("code"))
+            cache[key] = bool(
+                Account.search_count([("parent_id", "in", ledgers.ids)], limit=1)
+                or prefix in active_codes
+                or padded in active_codes
+                and not Account.search_count(
+                    company_domain
+                    + [
+                        ("code", "=like", f"{prefix}%"),
+                        ("id", "not in", ledgers.ids),
+                        "|",
+                        ("parent_id", "=", ancestors[-1].id),
+                        ("parent_id", "=", False),
+                    ],
+                    limit=1,
+                )
             )
-        return False if cache[candidates] else prefix
+        return False if cache[key] else prefix
 
     def _get_ledger_prefix_name(self, prefix, company):
         """The label of a ledger row made for ``prefix``: what the company
