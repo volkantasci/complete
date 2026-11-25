@@ -252,6 +252,12 @@ msgid "Account Fiscal Year"
 msgstr "Mali Yıl"
 
 #. module: account_fiscal_year
+#: model:ir.model,name:account_fiscal_year.model_res_company
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_fiscal_year
 #: model:ir.module.module,summary:base.module_account_fiscal_year
 msgid "Create Account Fiscal Year"
 msgstr "Mali Yıl Oluştur"
@@ -262,10 +268,31 @@ msgid "Create a fiscal year to fix its first and last days."
 msgstr "İlk ve son günlerini sabitlemek için bir mali yıl oluşturun."
 
 #. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_fiscal_year
 #: model:ir.actions.act_window,name:account_fiscal_year.actions_account_fiscal_year
 #: model:ir.ui.menu,name:account_fiscal_year.menu_actions_account_fiscal_year
 msgid "Defined Fiscal Years"
 msgstr "Tanımlı Mali Yıllar"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__display_name
+#: model:ir.model.fields,field_description:account_fiscal_year.field_res_company__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__date_to
+msgid "End Date"
+msgstr "Bitiş Tarihi"
 
 #. module: account_fiscal_year
 #: model:ir.model.fields,field_description:account_fiscal_year.field_res_company__fiscal_year_date_to
@@ -286,6 +313,32 @@ msgstr "Mali Yıl"
 #: model_terms:ir.ui.view,arch_db:account_fiscal_year.account_fiscal_year_form_view
 msgid "Fiscal Year 2020"
 msgstr "Mali Yıl 2020"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__id
+#: model:ir.model.fields,field_description:account_fiscal_year.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__name
+msgid "Name"
+msgstr "Ad"
+
+#. module: account_fiscal_year
+#: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__date_from
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
 
 #. module: account_fiscal_year
 #: model:ir.model.fields,field_description:account_fiscal_year.field_res_company__fiscal_year_date_from
