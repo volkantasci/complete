@@ -470,15 +470,21 @@ class TestTrStatements(TrStatementsCase):
 
 @tagged("post_install", "-at_install")
 class TestTrStatementsClosed(TrStatementsCase):
-    """The year 2025 closed in the books, with account_fiscal_year_closing's closing types:
-    result closing (6 to 690 to 692 to 590) and the closing entry (kapanış kaydı, type
-    "closing") on 31.12.2025, the opening entry (açılış kaydı, type "opening") on 01.01.2026."""
+    """The year 2025 closed in the books: result closing (6 to 690 to 692 to 590) on 31.12.2025,
+    recognised by the module's own flag (lines on 690/692) in every run.
+
+    When account_fiscal_year_closing is installed (its field ``closing_type`` on journal
+    entries), the books also hold the closing entry (kapanış kaydı, type "closing") on
+    31.12.2025 and the opening entry (açılış kaydı, type "opening") on 01.01.2026; every amount
+    below is the same, since the closing entry is left out of the column of its date. Without
+    that module the kapanış kaydı cannot be told from other entries, so it is not posted and
+    only ``test_s1_closing_entry_left_out`` is skipped. ``--test-tags /complete_l10n_tr_statements``
+    on a database with both modules runs all of it."""
 
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        if "closing_type" not in cls.env["account.move"]._fields:
-            raise unittest.SkipTest("account_fiscal_year_closing is not installed")
+        cls.with_closing_type = "closing_type" in cls.env["account.move"]._fields
         cls.post(datetime.date(2025, 3, 10), cls.bank, "tr500", 100000)
         cls.post(datetime.date(2025, 5, 1), "tr120", "tr600", 20000)
         cls.result_moves = [
@@ -486,15 +492,17 @@ class TestTrStatementsClosed(TrStatementsCase):
             cls.post(YEAR_END, "tr690", "tr692", 20000),
             cls.post(YEAR_END, "tr692", "tr590", 20000),
         ]
-        balances = (("tr500", 100000, 0), ("tr590", 20000, 0),
-                    (cls.bank, 0, 100000), ("tr120", 0, 20000))
-        cls.closing = cls.post(YEAR_END, None, None, None, lines=cls.lines(*balances),
-                               closing_type="closing")
-        cls.opening = cls.post(
-            datetime.date(2026, 1, 1), None, None, None,
-            lines=cls.lines(*((ref, cr, dr) for ref, dr, cr in balances)),
-            closing_type="opening",
-        )
+        cls.closing = cls.opening = cls.env["account.move"]
+        if cls.with_closing_type:
+            balances = (("tr500", 100000, 0), ("tr590", 20000, 0),
+                        (cls.bank, 0, 100000), ("tr120", 0, 20000))
+            cls.closing = cls.post(YEAR_END, None, None, None, lines=cls.lines(*balances),
+                                   closing_type="closing")
+            cls.opening = cls.post(
+                datetime.date(2026, 1, 1), None, None, None,
+                lines=cls.lines(*((ref, cr, dr) for ref, dr, cr in balances)),
+                closing_type="opening",
+            )
         cls.post(datetime.date(2026, 2, 1), "tr120", "tr600", 5000)
         cls.post(datetime.date(2026, 3, 1), "tr632", cls.bank, 3000)
 
@@ -502,6 +510,27 @@ class TestTrStatementsClosed(TrStatementsCase):
         self.assertTrue(all(m.tr_st_result_closing for m in self.result_moves))
         self.assertFalse(self.closing.tr_st_result_closing)
         self.assertFalse(self.opening.tr_st_result_closing)
+
+    def test_s1_closing_entry_left_out(self):
+        """The kapanış kaydı of 31.12.2025 zeroes every balance sheet account; the balance sheet
+        of that date is drawn up before it, the one of the next day after it and the opening."""
+        if not self.with_closing_type:
+            self.skipTest("account_fiscal_year_closing is not installed: no closing type")
+        self.assertEqual(self.closing.closing_type, "closing")
+        self.assertEqual(self.closing.date, YEAR_END)
+        self.assertEqual(self.closing.state, "posted")
+        cur = self.current("balance", YEAR_END)
+        self.assertEqual(cur["a102"], 100000.0, "not 0: the closing entry is left out")
+        self.assertEqual(cur["a500"], 100000.0)
+        self.assertEqual(cur["total_assets"], 120000.0)
+        filt = self.run_wizard("balance", YEAR_END)._tr_closing_filter(YEAR_END)
+        self.assertIn("closing_type", filt)
+        # the next day: the closing entry stays (dated before), the opening restores
+        nxt = self.current("balance", datetime.date(2026, 1, 1))
+        self.assertEqual(nxt["a102"], 100000.0)
+        self.assertEqual(nxt["total_assets"], 120000.0)
+        self.assertEqual(nxt["total_liabs"], 120000.0)
+        self.assertEqual(nxt["g57"], 20000.0)
 
     def test_balance_sheet_on_the_closing_date(self):
         """The balance sheet of 31.12.2025 is drawn up before the closing entry."""

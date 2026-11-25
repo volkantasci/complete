@@ -25,7 +25,8 @@ ported OCA module `mis_builder`; depends on `l10n_tr` and `mis_builder`.
   Codes the communiqué leaves empty (boş), inside a used group (125, 134, 154 ...) or as a whole
   group (14, 16, 20, 21 on the asset side; 41, 45, 46, 51, 53, 55, 56 on the other side), are on
   no line of the communiqué: they show on a line "Accounts outside the uniform chart" of their
-  side, which appears only when it has an amount. The same holds in the income statement for
+  side, which appears only when it has an amount (a balance netted to zero is none), also with
+  "Show All Lines". The same holds in the income statement for
   unused 6xx codes and for 697/698 (inflation adjustment) when not yet closed to 648/658.
 - **Lines kept**: every line of the communiqué is listed, also those for accounts that `l10n_tr`
   lacks (17 Yıllara Yaygın İnşaat ve Onarım Maliyetleri, 502/503, 523, 480/481): a company may
@@ -60,7 +61,8 @@ ported OCA module `mis_builder`; depends on `l10n_tr` and `mis_builder`.
   (loss), together with unclosed results of earlier years (classes 6 and 7 before the fiscal
   year) and the balance of Odoo's undistributed earnings account (`equity_unaffected` with a code
   in class 9, normally 999999). Total assets therefore equal total liabilities
-  and equity whether or not the closing is done; a check row appears if they ever differ.
+  and equity whether or not the closing is done; a check row appears if they ever differ (only
+  then, also with "Show All Lines").
 - **The income statement** takes the period's journal items of the groups 60 to 68 and 691; the
   result closing entries are left out: an entry with a line on 690 or 692 (closing of 6 to 690,
   of 690 and 691 to 692, of 692 to 590/591). The module keeps a stored, indexed flag on each
@@ -71,7 +73,11 @@ ported OCA module `mis_builder`; depends on `l10n_tr` and `mis_builder`.
   `account_fiscal_year_closing` is installed, an entry of closing type "Closing" dated on a
   column's end date is left out of that column (no hard dependency; without that module the
   kapanış kaydı cannot be told from other entries). Later columns keep it: the opening entry
-  (type "Opening") that mirrors it follows on the next day.
+  (type "Opening") that mirrors it follows on the next day. The closed-year tests run in every
+  run; the books with a kapanış kaydı, and the test that it is left out
+  (`test_s1_closing_entry_left_out`), only where `account_fiscal_year_closing` is installed:
+  `--test-tags /complete_l10n_tr_statements` on a database with both modules runs them, and the
+  full run of the module installs both.
 - **Periods**: the user chooses the company and the end date. The balance sheet is as of the end
   date (balances up to it); its previous column is by default the closing balance sheet of the
   previous fiscal year (the day before the current fiscal year starts), or, as an option in the
@@ -108,7 +114,8 @@ ported OCA module `mis_builder`; depends on `l10n_tr` and `mis_builder`.
 ## OCA hook extended
 
 `mis.report.instance._compute_matrix` (inherited, `oca/` untouched): with "Show All Lines" the
-rows lose their hide-when-empty style for that instance.
+rows lose their hide-when-empty style for that instance, except the rows that are no line of the
+communiqué (accounts outside the uniform chart, the check row).
 
 ## Screens
 
