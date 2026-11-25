@@ -56,6 +56,12 @@ msgstr ""
 "        "
 
 #. module: account_move_template
+#. odoo-python
+#: code:addons/account_move_template/models/account_move_template.py:0
+msgid "%s (copy)"
+msgstr "%s (kopya)"
+
+#. module: account_move_template
 #: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_line_form
 msgid "&gt;"
 msgstr "&gt;"
@@ -400,6 +406,12 @@ msgstr ""
 "Katkıda bulunmaya davetlisiniz. Nasıl katkıda bulunacağınızı öğrenmek için https://odoo-community.org/page/Contribute adresini ziyaret edin.\n"
 
 #. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__account_id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__account_id
+msgid "Account"
+msgstr "Hesap"
+
+#. module: account_move_template
 #: model:ir.module.module,shortdesc:base.module_account_move_template
 msgid "Account Move Template"
 msgstr "Yevmiye Kaydı Şablonu"
@@ -408,6 +420,53 @@ msgstr "Yevmiye Kaydı Şablonu"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__opt_account_id
 msgid "Account if Negative"
 msgstr "Negatifse Hesap"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__amount
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__analytic_distribution
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__analytic_distribution
+msgid "Analytic Distribution"
+msgstr "Analitik Dağılım"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__analytic_precision
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__analytic_precision
+msgid "Analytic Precision"
+msgstr "Analitik Hassasiyet"
+
+#. module: account_move_template
+#: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_form
+#: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_search
+msgid "Archived"
+msgstr "Arşivlendi"
+
+#. module: account_move_template
+#: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_run_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__company_id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__company_id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__company_id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__company_currency_id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__company_currency_id
+msgid "Company Currency"
+msgstr "Firma Para Birimi"
 
 #. module: account_move_template
 #: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_line__type__computed
@@ -426,6 +485,39 @@ msgid "Create Journal Entry"
 msgstr "Yevmiye Kaydı Oluştur"
 
 #. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__create_uid
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__create_uid
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__create_uid
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__create_date
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__create_date
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__create_date
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_move_template
+#: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_line__move_line_type__cr
+#: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_line_run__move_line_type__cr
+msgid "Credit"
+msgstr "Alacak"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__date
+msgid "Date"
+msgstr "Tarih"
+
+#. module: account_move_template
+#: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_line__move_line_type__dr
+#: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_line_run__move_line_type__dr
+msgid "Debit"
+msgstr "Borç"
+
+#. module: account_move_template
 #. odoo-python
 #: code:addons/account_move_template/wizard/account_move_template_run.py:0
 msgid "Debit and credit of all lines are null."
@@ -436,6 +528,20 @@ msgstr "Tüm satırların borç ve alacakları boştur."
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__move_line_type
 msgid "Direction"
 msgstr "Yön"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__display_name
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__display_name
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__display_name
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__distribution_analytic_account_ids
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__distribution_analytic_account_ids
+msgid "Distribution Analytic Account"
+msgstr "Dağılım Analitik Hesabı"
 
 #. module: account_move_template
 #. odoo-python
@@ -452,6 +558,14 @@ msgstr "Formül"
 #: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_form
 msgid "Generate Journal Entry"
 msgstr "Yevmiye Kaydı Üret"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__id
+msgid "ID"
+msgstr "Kimlik"
 
 #. module: account_move_template
 #. odoo-python
@@ -480,6 +594,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__is_refund
 msgid "Is a refund?"
 msgstr "İade mi?"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__journal_id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__journal_id
+#: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_search
+msgid "Journal"
+msgstr "Yevmiye"
 
 #. module: account_move_template
 #: model:ir.model,name:account_move_template.model_account_move_template
@@ -525,14 +646,53 @@ msgid "L2 - L1"
 msgstr "L2 - L1"
 
 #. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__name
+msgid "Label"
+msgstr "Etiket"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__write_uid
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__write_uid
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__write_uid
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__write_date
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__write_date
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__write_date
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__line_ids
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__line_ids
+msgid "Lines"
+msgstr "Satırlar"
+
+#. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__template_id
 msgid "Move Template"
 msgstr "Yevmiye Kaydı Şablonu"
 
 #. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__name
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__name
+msgid "Name"
+msgstr "Ad"
+
+#. module: account_move_template
 #: model_terms:ir.ui.view,arch_db:account_move_template.account_move_template_run_form
 msgid "Next"
 msgstr "Sonraki"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__note
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__note
+msgid "Note"
+msgstr "Not"
 
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__tax_line_id
@@ -557,6 +717,12 @@ msgid "Overwrite value must be a valid python dict"
 msgstr "Üzerine yazma değeri geçerli bir python 'dict' olmalıdır"
 
 #. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__partner_id
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__partner_id
+msgid "Partner"
+msgstr "Cari"
+
+#. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__payment_term_id
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__payment_term_id
 msgid "Payment Terms"
@@ -569,9 +735,21 @@ msgid "Python Code must be set for computed line with sequence %d."
 msgstr "%d sıralı hesaplanan satır için Python Kodu belirtilmelidir."
 
 #. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template__ref
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__ref
+msgid "Reference"
+msgstr "Referans"
+
+#. module: account_move_template
 #: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_run__state__select_template
 msgid "Select Template"
 msgstr "Şablon Seçin"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__sequence
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__sequence
+msgid "Sequence"
+msgstr "Sıra"
 
 #. module: account_move_template
 #: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_run__state__set_lines
@@ -579,10 +757,26 @@ msgid "Set Lines"
 msgstr "Satırları Ayarla"
 
 #. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__state
+msgid "State"
+msgstr "Durum"
+
+#. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__tax_repartition_line_id
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__tax_repartition_line_id
 msgid "Tax Repartition Line"
 msgstr "Vergi Bölümleme Satırı"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__tax_ids
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__tax_ids
+msgid "Taxes"
+msgstr "Vergiler"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__template_id
+msgid "Template"
+msgstr "Şablon"
 
 #. module: account_move_template
 #: model:ir.module.module,summary:base.module_account_move_template
@@ -598,6 +792,11 @@ msgstr "Satır sırası her şablon içinde benzersiz olmalıdır!"
 #: model:ir.model.constraint,message:account_move_template.constraint_account_move_template_name_company_unique
 msgid "This name is already used by another template!"
 msgstr "Bu ad başka bir şablon tarafından kullanılıyor!"
+
+#. module: account_move_template
+#: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__type
+msgid "Type"
+msgstr "Tür"
 
 #. module: account_move_template
 #: model:ir.model.fields,help:account_move_template.field_account_move_template_line__payment_term_id
