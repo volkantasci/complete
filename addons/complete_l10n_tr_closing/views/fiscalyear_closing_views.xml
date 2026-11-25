@@ -21,9 +21,10 @@
             <xpath expr="//sheet/group[1]" position="after">
                 <field name="tr_stepwise" invisible="1"/>
                 <field name="tr_currency_id" invisible="1"/>
+                <field name="tr_tax_locked" invisible="1"/>
                 <group name="tr_options" string="Year-end steps (Türkiye)" invisible="not tr_stepwise">
                     <group>
-                        <field name="tr_tax_provision" readonly="state in ['posted', 'cancelled']"/>
+                        <field name="tr_tax_provision" readonly="tr_tax_locked or state in ['posted', 'cancelled']"/>
                     </group>
                     <group>
                         <field name="tr_loss_to_580" readonly="state in ['posted', 'cancelled']"/>
@@ -32,7 +33,8 @@
                 </group>
             </xpath>
             <xpath expr="//field[@name='move_config_ids']/list/field[@name='journal_id']" position="after">
-                <field name="tr_step" column_invisible="not parent.tr_stepwise" optional="hide"/>
+                <field name="tr_step" column_invisible="not parent.tr_stepwise" optional="hide"
+                       readonly="1" force_save="1"/>
                 <field name="move_id" column_invisible="not parent.tr_stepwise" string="Entry"/>
                 <field name="tr_state" column_invisible="not parent.tr_stepwise" widget="badge"
                        decoration-muted="tr_state == 'todo'" decoration-warning="tr_state == 'draft'"
@@ -56,6 +58,9 @@
             </xpath>
             <xpath expr="//field[@name='move_config_ids']/list/field[@name='journal_id']" position="attributes">
                 <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/form//field[@name='move_type']" position="after">
+                <field name="tr_step" readonly="1" force_save="1" invisible="not tr_step"/>
             </xpath>
             <xpath expr="//field[@name='move_config_ids']/list/field[@name='code']" position="attributes">
                 <attribute name="column_invisible">parent.tr_stepwise</attribute>

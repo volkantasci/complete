@@ -7,10 +7,13 @@ step computes its own lines, generates a draft entry for review, and is posted, 
 reversed on its own. The OCA buttons that compute and post every move at once are refused on such
 a closing.
 """
+import hashlib
 from collections import defaultdict
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
+from odoo.tools import SQL
+from psycopg2.errors import LockNotAvailable
 
 from .reflection_rule import split_prefixes
 
@@ -67,10 +70,38 @@ class AccountFiscalyearClosing(models.Model):
              "decision on its distribution; tick this to open it as previous years' profits "
              "(570) at once.")
 
+    tr_tax_locked = fields.Boolean(string='Tax provision locked',
+                                   compute='_compute_tr_tax_locked')
+
+    @api.depends('move_config_ids.tr_state')
+    def _compute_tr_tax_locked(self):
+        for closing in self:
+            closing.tr_tax_locked = any(
+                step.tr_step == 'tax' and step.tr_state in ACTIVE
+                for step in closing.move_config_ids)
+
     @api.constrains('tr_tax_provision')
     def _tr_check_tax(self):
         if any(closing.tr_tax_provision < 0 for closing in self):
             raise ValidationError(self.env._('The tax provision cannot be negative.'))
+
+    def write(self, vals):
+        if 'tr_tax_provision' in vals:
+            for closing in self:
+                if closing.tr_tax_locked and closing.tr_currency_id.compare_amounts(
+                        closing.tr_tax_provision, vals['tr_tax_provision'] or 0.0):
+                    raise UserError(self.env._(
+                        'The tax step is already generated: reverse it (or discard its draft) '
+                        'before changing the tax provision.'))
+        return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _tr_unlink_except_posted(self):
+        for closing in self:
+            if any(move.state == 'posted' or move.posted_before for move in closing.move_ids):
+                raise UserError(self.env._(
+                    'The closing %s has posted entries (and their reversals) in the journal; it '
+                    'cannot be deleted.', closing.display_name))
 
     # -- OCA hooks ------------------------------------------------------------------------------
 
@@ -121,6 +152,7 @@ class AccountFiscalyearClosing(models.Model):
             'date_opening': f'{year + 1}-01-01',
         })
         closing._onchange_year()
+        closing.check_draft_moves = template.check_draft_moves
         configs = []
         for tmpl_config in template.with_company(company).move_config_ids:
             values = closing._prepare_config(tmpl_config)
@@ -176,15 +208,18 @@ class AccountFiscalyearClosing(models.Model):
         """A move line of ``amount`` (debit when positive) or None when it rounds to zero."""
         company_currency = self.company_id.currency_id
         amount = company_currency.round(amount)
-        if company_currency.is_zero(amount):
+        foreign = currency and currency != company_currency
+        if company_currency.is_zero(amount) and not (
+                foreign and not currency.is_zero(amount_currency)):
             return None
         values = {
             'account_id': account.id, 'name': label,
             'debit': amount if amount > 0 else 0.0, 'credit': -amount if amount < 0 else 0.0,
             'partner_id': partner.id if partner else False,
         }
-        if currency and currency != company_currency:
-            values.update(currency_id=currency.id, amount_currency=amount_currency)
+        if foreign:
+            values.update(currency_id=currency.id,
+                          amount_currency=currency.round(amount_currency))
         return values
 
     def _tr_accounts_text(self, accounts):
@@ -325,9 +360,18 @@ class AccountFiscalyearClosing(models.Model):
         left = [account for account, balance in income_statement.items()
                 if not currency.is_zero(balance)]
         if left:
+            period = self._tr_period_balances()
+            recent = [account for account in left if account in period]
+            if recent:
+                raise UserError(_(
+                    'These income statement or cost accounts got entries in %(year)s after the '
+                    'earlier steps were posted: %(accounts)s. Reverse the steps back to the '
+                    'first one concerned and run them again.',
+                    year=self.year, accounts=self._tr_accounts_text(recent)))
             raise UserError(_(
-                'These income statement or cost accounts still have a balance (an earlier year '
-                'may not be closed): %s.', self._tr_accounts_text(left)))
+                'These income statement or cost accounts still have a balance from before '
+                '%(year)s (an earlier year was not closed): %(accounts)s.',
+                year=self.year, accounts=self._tr_accounts_text(left)))
         lines = []
         for (account, partner, foreign), (balance, amount_currency) in sorted(
                 groups.items(), key=lambda item: (self._tr_code(item[0][0]),
@@ -377,6 +421,22 @@ class AccountFiscalyearClosing(models.Model):
                 values['calculation_date'] = fields.Datetime.now()
             closing.write(values)
 
+    def _tr_check_open(self):
+        if self.state == 'cancelled':
+            raise UserError(self.env._(
+                'The closing %s is cancelled: set it back to draft first.', self.display_name))
+
+    def _tr_step_lines(self, step):
+        return [line for line in getattr(self, f'_tr_lines_{step.tr_step}')() if line]
+
+    @api.model
+    def _tr_fingerprint(self, lines):
+        rows = sorted(
+            (line['account_id'], line.get('partner_id') or 0, line.get('currency_id') or 0,
+             round(line['debit'] - line['credit'], 2), round(line.get('amount_currency', 0.0), 2))
+            for line in lines)
+        return hashlib.sha256(repr(rows).encode()).hexdigest()
+
     def _tr_check_drafts(self):
         if not self.check_draft_moves:
             return
@@ -394,8 +454,9 @@ class AccountFiscalyearClosing(models.Model):
 class AccountFiscalyearClosingConfig(models.Model):
     _inherit = 'account.fiscalyear.closing.config'
 
-    tr_step = fields.Selection(TR_STEPS, string='Turkish step', readonly=True)
+    tr_step = fields.Selection(TR_STEPS, string='Turkish step')
     tr_empty = fields.Boolean(string='Nothing to close', readonly=True, copy=False)
+    tr_fingerprint = fields.Char(string='Generation fingerprint', readonly=True, copy=False)
     tr_state = fields.Selection(TR_STEP_STATES, string='Step state', compute='_compute_tr_state')
 
     @api.depends('tr_empty', 'move_id.state', 'move_id.reversal_move_ids.state')
@@ -441,29 +502,99 @@ class AccountFiscalyearClosingConfig(models.Model):
             'res_id': self.move_id.id, 'target': 'current',
         }
 
+    def _tr_lock(self):
+        """Lock the step rows so two users cannot run the same step at once."""
+        try:
+            with self.env.cr.savepoint(flush=False):
+                self.env.cr.execute(SQL(
+                    'SELECT id FROM %s WHERE id IN %s FOR UPDATE NOWAIT',
+                    SQL.identifier(self._table), tuple(self.ids)))
+        except LockNotAvailable:
+            raise UserError(self.env._(
+                'Another user is working on this step right now; try again in a moment.')
+            ) from None
+        self.invalidate_recordset()
+
+    def _tr_missing_before(self):
+        missing = self._tr_before().filtered(lambda step: step.tr_state not in DONE)
+        if missing:
+            raise UserError(self.env._(
+                'Post the earlier steps first: %s.',
+                ', '.join(step._tr_label() for step in missing)))
+        closing = self.fyc_id
+        for step in self._tr_before().filtered('tr_empty'):
+            if closing._tr_step_lines(step):
+                raise UserError(self.env._(
+                    'The step "%s" found nothing to close when it ran, but now it would: reset '
+                    'it with Reverse and run it again.', step._tr_label()))
+
+    def _tr_before_post(self):
+        """Checks before a step's draft entry is posted, whichever way it is posted."""
+        self._tr_lock()
+        closing = self.fyc_id
+        closing._tr_check_open()
+        self._tr_missing_before()
+        if self.tr_fingerprint and closing._tr_fingerprint(
+                closing._tr_step_lines(self)) != self.tr_fingerprint:
+            raise UserError(self.env._(
+                'The balances behind the step "%s" changed since its entry was generated: '
+                'discard the draft and generate it again.', self._tr_label()))
+
+    def _tr_before_reversal(self):
+        """Checks (and the unreconciling of the opening) before a step's entry is reversed."""
+        self._tr_lock()
+        _ = self.env._
+        closing = self.fyc_id
+        later = self._tr_after().filtered(lambda step: step.tr_state in ACTIVE)
+        if later:
+            raise UserError(_(
+                'Reverse the later steps first: %s.',
+                ', '.join(step._tr_label() for step in later)))
+        if self.tr_step in ('closing', 'opening'):
+            following = self.env['account.fiscalyear.closing'].search([
+                ('company_id', '=', closing.company_id.id), ('year', '>', closing.year),
+                ('closing_template_id.tr_stepwise', '=', True)])
+            if any(step.tr_state in ACTIVE for step in following.move_config_ids):
+                raise UserError(_(
+                    'The closing of a later year has steps already; reverse those first.'))
+        if self.tr_step == 'opening' and self.move_id:
+            closing_move = self._tr_siblings().filtered(
+                lambda step: step.tr_step == 'closing').move_id
+            lines = self.move_id.line_ids.filtered(
+                lambda line: line.matched_debit_ids or line.matched_credit_ids)
+            partners = (lines.matched_debit_ids.debit_move_id
+                        | lines.matched_credit_ids.credit_move_id) - self.move_id.line_ids
+            if partners.move_id - closing_move:
+                raise UserError(_(
+                    'Lines of the opening entry are reconciled with other entries; undo those '
+                    'reconciliations first.'))
+            lines.remove_move_reconcile()
+
+    def _tr_after_post(self):
+        if self.tr_step == 'opening':
+            self._tr_match_opening()
+
     # -- the buttons of a step ------------------------------------------------------------------
 
     def action_tr_generate(self):
         self.ensure_one()
+        self._tr_lock()
         _ = self.env._
         closing = self.fyc_id
         if not self.tr_step:
             raise UserError(_('This configuration is no Turkish step.'))
+        closing._tr_check_open()
         if self.tr_state in ACTIVE:
             raise UserError(_(
                 'The step "%(step)s" already ran for %(year)s. Reverse it (or discard its draft) '
                 'before running it again.', step=self._tr_label(), year=closing.year))
-        missing = self._tr_before().filtered(lambda step: step.tr_state not in DONE)
-        if missing:
-            raise UserError(_(
-                'Post the earlier steps first: %s.',
-                ', '.join(step._tr_label() for step in missing)))
+        self._tr_missing_before()
         closing._tr_check_drafts()
         date = closing.date_opening if self.tr_step == 'opening' else closing.date_end
-        lines = [line for line in getattr(closing, f'_tr_lines_{self.tr_step}')() if line]
+        lines = closing._tr_step_lines(self)
         self.date = date
         if not lines:
-            self.write({'tr_empty': True, 'move_id': False})
+            self.write({'tr_empty': True, 'move_id': False, 'tr_fingerprint': False})
             closing._tr_sync_state()
             return True
         move = self.env['account.move'].with_company(closing.company_id).create({
@@ -472,59 +603,49 @@ class AccountFiscalyearClosingConfig(models.Model):
             'closing_type': self.move_type,
             'line_ids': [Command.create(line) for line in lines],
         })
-        self.write({'move_id': move.id, 'tr_empty': False})
+        self.write({'move_id': move.id, 'tr_empty': False,
+                    'tr_fingerprint': closing._tr_fingerprint(lines)})
         closing._tr_sync_state()
         if self.env.context.get('tr_open_move'):
             return self._tr_open_move()
         return True
 
     def action_tr_post(self):
+        """Post the step's draft; the checks and the follow-up run in ``account.move._post``."""
         self.ensure_one()
+        self._tr_lock()
         if self.tr_state != 'draft':
             raise UserError(self.env._('Only a draft entry of a step can be posted.'))
-        missing = self._tr_before().filtered(lambda step: step.tr_state not in DONE)
-        if missing:
-            raise UserError(self.env._(
-                'Post the earlier steps first: %s.',
-                ', '.join(step._tr_label() for step in missing)))
         self.move_id.action_post()
-        if self.tr_step == 'opening':
-            self._tr_match_opening()
-        self.fyc_id._tr_sync_state()
         return True
 
     def action_tr_discard(self):
         self.ensure_one()
+        self._tr_lock()
         if self.tr_state != 'draft':
             raise UserError(self.env._('Only a draft entry of a step can be discarded.'))
         move = self.move_id
-        self.move_id = False
+        self.write({'move_id': False, 'tr_fingerprint': False})
         move.unlink()
         self.fyc_id._tr_sync_state()
         return True
 
     def action_tr_reverse(self):
+        """Reverse the step; the checks run in ``_tr_before_reversal`` (also from ``_post``)."""
         self.ensure_one()
+        self._tr_lock()
         _ = self.env._
         if self.tr_state not in DONE:
             raise UserError(_('Only a posted step can be reversed.'))
-        later = self._tr_after().filtered(lambda step: step.tr_state in ACTIVE)
-        if later:
-            raise UserError(_(
-                'Reverse the later steps first: %s.',
-                ', '.join(step._tr_label() for step in later)))
         if self.tr_state == 'empty':
+            self._tr_before_reversal()
             self.tr_empty = False
-        else:
-            move = self.move_id
-            if self.tr_step == 'opening':
-                move.line_ids.filtered(
-                    lambda line: line.matched_debit_ids or line.matched_credit_ids
-                ).remove_move_reconcile()
-            move._reverse_moves([{
-                'date': move.date, 'ref': _('Reversal of %s', move.ref or move.name),
-            }], cancel=True)
-        self.fyc_id._tr_sync_state()
+            self.fyc_id._tr_sync_state()
+            return True
+        move = self.move_id
+        move._reverse_moves([{
+            'date': move.date, 'ref': _('Reversal of %s', move.ref or move.name),
+        }], cancel=True)
         return True
 
     def action_tr_open_move(self):
@@ -544,3 +665,27 @@ class AccountFiscalyearClosingConfig(models.Model):
                 and not line.reconciled)[:1]
             if mirror:
                 (closing_line | mirror).reconcile()
+
+
+class AccountMove(models.Model):
+    _inherit = 'account.move'
+
+    def _post(self, soft=True):
+        """A step's entry is checked and followed up however it is posted: from the step's
+        button, from the entry form, or with a bulk Post; the same for a step's reversal."""
+        Step = self.env['account.fiscalyear.closing.config']
+        steps = Step.search([('move_id', 'in', self.ids), ('tr_step', '!=', False)]) \
+            if self.ids else Step
+        steps = steps.filtered(lambda step: step.move_id.state == 'draft')
+        originals = self.reversed_entry_id
+        reversed_steps = Step.search(
+            [('move_id', 'in', originals.ids), ('tr_step', '!=', False)]) if originals else Step
+        for step in steps:
+            step._tr_before_post()
+        for step in reversed_steps:
+            step._tr_before_reversal()
+        posted = super()._post(soft=soft)
+        for step in steps.filtered(lambda step: step.move_id.state == 'posted'):
+            step._tr_after_post()
+        (steps | reversed_steps).fyc_id._tr_sync_state()
+        return posted

@@ -5,7 +5,7 @@ from collections import Counter
 
 from odoo import Command
 from odoo.exceptions import UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 from odoo.tools import mute_logger
 from psycopg2 import IntegrityError
 
@@ -20,8 +20,12 @@ class TestTrClosingSteps(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.try_currency = cls.env.ref('base.TRY')
+        cls.eur = cls.env.ref('base.EUR')
+        (cls.try_currency | cls.eur).active = True
         cls.company = cls.env['res.company'].create({
-            'name': 'Kapanış Deneme A.Ş.', 'country_id': cls.env.ref('base.tr').id})
+            'name': 'Kapanış Deneme A.Ş.', 'country_id': cls.env.ref('base.tr').id,
+            'currency_id': cls.try_currency.id})
         cls.env.user.company_ids |= cls.company
         cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=[cls.company.id]))
         cls.env['account.chart.template'].try_loading('tr', company=cls.company,
@@ -39,36 +43,46 @@ class TestTrClosingSteps(TransactionCase):
 
     # -- helpers --------------------------------------------------------------------------------
 
-    def account(self, prefix):
-        accounts = self.env['account.account'].with_company(self.company).search([
-            ('company_ids', 'parent_of', self.company.id), ('code', '=like', f'{prefix}%')])
+    def account(self, prefix, company=None):
+        company = company or self.company
+        accounts = self.env['account.account'].with_company(company).search([
+            ('company_ids', 'parent_of', company.id), ('code', '=like', f'{prefix}%')])
         self.assertTrue(accounts, f'no account {prefix}')
         return accounts.sorted(lambda a: (len(a.code), a.code))[0]
 
-    def entry(self, date, *lines):
-        """Post an entry; each line is (account or prefix, amount debit-positive, partner)."""
+    def entry(self, date, *lines, company=None, post=True):
+        """An entry; each line is (account or prefix, amount debit-positive[, partner[, extra
+        values]])."""
+        company = company or self.company
+        journal = self.journal if company == self.company else self.env['account.journal'].search(
+            [('company_id', '=', company.id), ('type', '=', 'general')], limit=1)
         commands = []
-        for target, amount, *partner in lines:
-            account = target if not isinstance(target, str) else self.account(target)
-            commands.append(Command.create({
+        for target, amount, *more in lines:
+            account = target if not isinstance(target, str) else self.account(target, company)
+            values = {
                 'account_id': account.id, 'name': 'test',
                 'debit': max(amount, 0.0), 'credit': max(-amount, 0.0),
-                'partner_id': partner[0].id if partner else False,
-            }))
-        move = self.env['account.move'].create({
-            'move_type': 'entry', 'journal_id': self.journal.id, 'date': date,
+                'partner_id': more[0].id if more and more[0] else False,
+            }
+            if len(more) > 1:
+                values.update(more[1])
+            commands.append(Command.create(values))
+        move = self.env['account.move'].with_company(company).create({
+            'move_type': 'entry', 'journal_id': journal.id, 'date': date,
             'line_ids': commands})
-        move.action_post()
+        if post:
+            move.action_post()
         return move
 
-    def balance(self, prefix, date=END, date_from=None):
-        domain = [('company_id', '=', self.company.id), ('parent_state', '=', 'posted'),
+    def balance(self, prefix, date=END, date_from=None, company=None, field='balance'):
+        company = company or self.company
+        domain = [('company_id', '=', company.id), ('parent_state', '=', 'posted'),
                   ('date', '<=', date)]
         if date_from:
             domain.append(('date', '>=', date_from))
         lines = self.env['account.move.line'].search(domain)
-        return round(sum(line.balance for line in lines
-                         if line.account_id.with_company(self.company).code.startswith(prefix)), 2)
+        return round(sum(line[field] for line in lines
+                         if line.account_id.with_company(company).code.startswith(prefix)), 2)
 
     def profit_year(self):
         """Entries in classes 1 to 7: a profit of 42 200 before tax."""
@@ -153,12 +167,12 @@ class TestTrClosingSteps(TransactionCase):
         self.assertEqual(line_590.credit, 42200 - 8440)
         self.assertFalse(self.lines_of(transfer, '591'))
         # after the closing entry every balance sheet account is zero at the year end
-        for prefix in '12345':
-            for line in self.env['account.move.line'].search([
-                    ('company_id', '=', self.company.id), ('date', '<=', END)]):
-                code = line.account_id.code
-                if code.startswith(prefix):
-                    self.assertEqual(self.balance(code), 0.0, code)
+        rows = self.env['account.move.line']._read_group(
+            [('company_id', '=', self.company.id), ('parent_state', '=', 'posted'),
+             ('date', '<=', END)], ['account_id'], ['balance:sum'])
+        self.assertTrue(rows)
+        for account, balance in rows:
+            self.assertAlmostEqual(balance, 0.0, 2, account.code)
         # the opening entry brings them back; 590 waits for the general assembly
         self.assertEqual(self.balance('590', OPENING), -(42200 - 8440))
         self.assertEqual(self.balance('370', OPENING), -8440)
@@ -297,3 +311,202 @@ class TestTrClosingSteps(TransactionCase):
         self.assertFalse(reflect.move_id)
         self.step(closing, 'result').action_tr_generate()
         self.assertEqual(self.step(closing, 'result').tr_state, 'draft')
+
+    # -- the review's cases ---------------------------------------------------------------------
+
+    def test_closing_created_through_the_form(self):
+        """Menu > New: every configuration keeps its step and the template's draft check."""
+        template = self.env.ref('complete_l10n_tr_closing.tr_year_end_template')
+        Closing = self.env['account.fiscalyear.closing'].with_context(
+            default_closing_template_id=template.id)
+        with Form(Closing, view='account_fiscal_year_closing.view_account_fiscalyear_closing_form'
+                  ) as form:
+            form.year = YEAR
+        closing = form.record
+        self.assertTrue(closing.tr_stepwise)
+        self.assertTrue(closing.check_draft_moves)
+        self.assertEqual(closing.move_config_ids.sorted('sequence').mapped('tr_step'),
+                         ['reflect', 'result', 'tax', 'transfer', 'closing', 'opening'])
+        self.assertEqual(closing.date_end.isoformat(), END)
+        self.profit_year()
+        self.run_steps(closing)
+        self.assertEqual(closing.state, 'posted')
+
+    def test_open_year_copies_the_draft_check(self):
+        self.assertTrue(self.open_year().check_draft_moves)
+
+    def test_opening_posted_from_the_entry_form(self):
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing, until='closing')
+        opening = self.step(closing, 'opening')
+        opening.action_tr_generate()
+        opening.move_id.action_post()  # not the step's button
+        self.assertEqual(opening.tr_state, 'posted')
+        self.assertEqual(closing.state, 'posted')
+        receivable = self.lines_of(opening.move_id, '120')
+        self.assertTrue(receivable.reconciled)
+        open_items = self.env['account.move.line'].search([
+            ('company_id', '=', self.company.id), ('account_id', '=', receivable.account_id.id),
+            ('reconciled', '=', False), ('parent_state', '=', 'posted')])
+        self.assertEqual(round(sum(open_items.mapped('amount_residual')), 2), 30000)
+
+    def test_direct_reversal_out_of_order_refused(self):
+        self.profit_year()
+        closing = self.open_year()
+        reflect, result = self.step(closing, 'reflect'), self.step(closing, 'result')
+        reflect.action_tr_generate()
+        reflect.move_id.action_post()
+        self.assertEqual(reflect.tr_state, 'posted')
+        result.action_tr_generate()
+        with self.assertRaisesRegex(UserError, 'later steps'):
+            reflect.move_id._reverse_moves(cancel=True)
+
+    def test_stale_draft_refused(self):
+        self.profit_year()
+        closing = self.open_year()
+        self.run_steps(closing, until='reflect')
+        result = self.step(closing, 'result')
+        result.action_tr_generate()
+        self.entry(f'{YEAR}-12-30', ('102', 500), ('600', -500))
+        with self.assertRaisesRegex(UserError, 'changed since'):
+            result.action_tr_post()
+        with self.assertRaisesRegex(UserError, 'changed since'):
+            result.move_id.action_post()
+        result.action_tr_discard()
+        result.action_tr_generate()
+        result.action_tr_post()
+        self.assertEqual(self.balance('690'), -42700)
+
+    def test_late_entry_named_by_the_closing_step(self):
+        self.profit_year()
+        closing = self.open_year()
+        self.run_steps(closing, until='transfer')
+        self.entry(f'{YEAR}-12-30', ('102', 500), ('600', -500))
+        with self.assertRaisesRegex(UserError, 'after the earlier steps were posted'):
+            self.step(closing, 'closing').action_tr_generate()
+
+    def test_empty_step_that_now_has_balances(self):
+        self.loss_year()
+        self.entry(f'{YEAR}-06-01', ('770', -6000), ('780', -1500), ('632', 6000), ('660', 1500))
+        closing = self.open_year()
+        self.run_steps(closing, until='reflect')
+        self.assertEqual(self.step(closing, 'reflect').tr_state, 'empty')
+        self.entry(f'{YEAR}-06-02', ('770', 100), ('102', -100))
+        with self.assertRaisesRegex(UserError, 'found nothing to close'):
+            self.step(closing, 'result').action_tr_generate()
+
+    def test_cancelled_closing_refused(self):
+        self.profit_year()
+        closing = self.open_year()
+        closing.button_cancel()
+        self.assertEqual(closing.state, 'cancelled')
+        with self.assertRaisesRegex(UserError, 'cancelled'):
+            self.step(closing, 'reflect').action_tr_generate()
+
+    def test_tax_provision_locked_once_generated(self):
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing, until='result')
+        self.step(closing, 'tax').action_tr_generate()
+        self.assertTrue(closing.tr_tax_locked)
+        with self.assertRaisesRegex(UserError, 'tax step is already generated'):
+            closing.tr_tax_provision = 9000
+        closing.tr_tax_provision = 8440  # the same amount is accepted
+        self.step(closing, 'tax').action_tr_discard()
+        self.assertFalse(closing.tr_tax_locked)
+        closing.tr_tax_provision = 9000
+
+    def test_closing_with_posted_entries_not_deleted(self):
+        self.profit_year()
+        closing = self.open_year()
+        self.run_steps(closing, until='reflect')
+        self.step(closing, 'reflect').action_tr_reverse()
+        closing.button_cancel()
+        with self.assertRaisesRegex(UserError, 'cannot be deleted'):
+            closing.unlink()
+
+    def test_reversal_refused_once_the_next_year_runs(self):
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing)
+        following = self.env['account.fiscalyear.closing']._tr_open_year(YEAR + 1, self.company)
+        self.step(following, 'reflect').action_tr_generate()
+        with self.assertRaisesRegex(UserError, 'later year'):
+            self.step(closing, 'opening').action_tr_reverse()
+        self.step(following, 'reflect').action_tr_reverse()
+        self.step(closing, 'opening').action_tr_reverse()
+        self.assertEqual(self.step(closing, 'opening').tr_state, 'reversed')
+
+    def test_reverse_every_step_back(self):
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing)
+        closing_move = self.step(closing, 'closing').move_id
+        opening_move = self.step(closing, 'opening').move_id
+        for name in ('opening', 'closing', 'transfer', 'tax'):
+            self.step(closing, name).action_tr_reverse()
+            self.assertEqual(self.step(closing, name).tr_state, 'reversed', name)
+        # the mirror reconciliation is undone: no closing line is matched with the opening
+        receivable = self.lines_of(closing_move, '120')
+        matched = (receivable.matched_debit_ids.debit_move_id
+                   | receivable.matched_credit_ids.credit_move_id)
+        self.assertFalse(matched.move_id & opening_move)
+        self.assertEqual(self.balance('690'), -42200)
+        for code in ('691', '692', '590', '370'):
+            self.assertEqual(self.balance(code, OPENING), 0.0, code)
+        self.assertEqual(self.balance('120'), 30000)
+        self.assertEqual(self.balance('120', OPENING), 30000)
+        self.assertEqual(closing.state, 'calculated')
+        # and the steps run again
+        for name in ('tax', 'transfer', 'closing', 'opening'):
+            self.step(closing, name).action_tr_generate()
+            self.step(closing, name).action_tr_post()
+        self.assertEqual(self.balance('590', OPENING), -(42200 - 8440))
+
+    def test_draft_entries_of_the_year_refused(self):
+        self.profit_year()
+        self.entry(f'{YEAR}-11-01', ('102', 10), ('600', -10), post=False)
+        closing = self.open_year()
+        with self.assertRaisesRegex(UserError, 'draft entries'):
+            self.step(closing, 'reflect').action_tr_generate()
+
+    def test_second_company_kept_apart(self):
+        other = self.env['res.company'].create({
+            'name': 'Başka Şirket A.Ş.', 'country_id': self.env.ref('base.tr').id,
+            'currency_id': self.try_currency.id})
+        self.env.user.company_ids |= other
+        self.env['account.chart.template'].try_loading('tr', company=other, install_demo=False)
+        self.entry(f'{YEAR}-05-01', ('102', 5000, None), ('600', -4000), ('770', -1000),
+                   company=other)
+        self.profit_year()
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing)
+        self.assertEqual(closing.move_ids.line_ids.company_id, self.company)
+        self.assertEqual(self.balance('600', company=other), -4000)
+        self.assertEqual(self.balance('770', company=other), -1000)
+        self.assertEqual(self.balance('590', OPENING), -(42200 - 8440))
+
+    def test_foreign_currency_residue(self):
+        """50 EUR still owed whose company-currency balance is zero after the rates moved."""
+        self.profit_year()
+        eur = {'currency_id': self.eur.id}
+        self.entry(f'{YEAR}-09-01', ('120', 1000, self.customer, dict(eur, amount_currency=100)),
+                   ('600', -1000))
+        self.entry(f'{YEAR}-10-01', ('102', 1000),
+                   ('120', -1000, self.customer, dict(eur, amount_currency=-50)))
+        closing = self.open_year(tr_tax_provision=8440)
+        self.run_steps(closing)
+        closing_line = self.lines_of(self.step(closing, 'closing').move_id, '120').filtered(
+            lambda line: line.currency_id == self.eur)
+        self.assertEqual((closing_line.debit, closing_line.credit), (0.0, 0.0))
+        self.assertEqual(closing_line.amount_currency, -50)
+        opening_line = self.lines_of(self.step(closing, 'opening').move_id, '120').filtered(
+            lambda line: line.currency_id == self.eur)
+        self.assertEqual(opening_line.amount_currency, 50)
+        euros = self.env['account.move.line'].search([
+            ('company_id', '=', self.company.id), ('parent_state', '=', 'posted'),
+            ('currency_id', '=', self.eur.id), ('date', '<=', OPENING)])
+        self.assertEqual(round(sum(euros.mapped('amount_currency')), 2), 50)
+        self.assertEqual(round(sum(euros.filtered(
+            lambda line: line.date.isoformat() <= END).mapped('amount_currency')), 2), 0.0)

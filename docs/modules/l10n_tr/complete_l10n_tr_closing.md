@@ -30,26 +30,43 @@ counted twice.
 
 - **Model**: the closing template "Türkiye year-end closing (7/A)" (chart `tr`) holds one move
   configuration per step. The module adds a step field and a step state to the OCA configuration
-  and computes the lines itself; the OCA buttons Calculate, Recalculate, Confirm and Cancel are
-  hidden on a Turkish closing and each step row has Generate, Post, Discard and Reverse. OCA
-  hooks extended (by inheritance, oca/ untouched): `_prepare_config` (copies the step),
-  `moves_create` (Turkish steps refuse the OCA path), `button_calculate`/`button_post`/
-  `button_cancel` (refused on a Turkish closing).
-- **Order**: a step refuses to generate while an earlier step is not posted (or found nothing to
-  close). A step refuses to be reversed while a later step is generated.
+  and computes the lines itself; the OCA buttons Calculate, Recalculate and Confirm are hidden on
+  a Turkish closing and each step row has Generate, Review, Post, Discard and Reverse. OCA hooks
+  extended (by inheritance, oca/ untouched): `_prepare_config` (copies the step),
+  `moves_create` (Turkish steps refuse the OCA path), `button_calculate`/`button_recalculate`/
+  `button_post` (refused on a Turkish closing), `button_cancel` (only with no step left), an
+  `ondelete` check (a closing with posted entries or reversals is never deleted), and
+  `account.move._post`.
+- **Posting anywhere**: the checks and follow-up of a step live in `account.move._post`, so a
+  step's draft posted from the entry form or a bulk Post, and a step's reversal posted from the
+  entry, get the same order checks, the opening's reconciliation and the closing's state.
+- **Order**: a step refuses to generate or post while an earlier step is not posted (or found
+  nothing to close and still finds nothing). A step refuses to be reversed while a later step is
+  generated; the closing and opening steps of a year also while a later year's Turkish closing
+  has a step generated (decision: the next year's steps are built on this opening, so they are
+  reversed first).
 - **Second run**: a step whose entry is generated or posted refuses to run again for the same
   year. After a reversal (a posted reversing entry on the same date) it may be generated again;
   the old entry and its reversal stay in the Yevmiye Defteri as the audit trail. A draft can be
-  discarded and generated again. One closing per company and year (OCA constraint).
+  discarded and generated again. One closing per company and year (OCA constraint). The step
+  row is locked (`FOR UPDATE NOWAIT`) while it runs, so two users cannot run it at once. A
+  cancelled closing runs no step.
+- **Stale drafts**: the lines a step generated are fingerprinted; at posting they are computed
+  again and a draft whose balances changed meanwhile is refused (discard and generate again).
+  Manual edits of the draft (labels, a split) do not count. The tax provision is read-only once
+  the tax step is generated.
 - **Nothing to close**: a step that finds no balance creates no entry and counts as done.
 - **Balances**: steps 1 to 4 use the posted lines of the year; step 5 uses the cumulative posted
-  balances up to the last day and refuses when an account of classes 6 or 7 still has a balance
-  (an earlier year not closed). Accounts are found by code prefix in the company (read
-  `with_company`), so a company's own sub-accounts are included; a target is the lowest code of
-  its prefix (690000).
+  balances up to the last day and refuses when an account of classes 6 or 7 still has a balance,
+  naming entries posted into the year after the earlier steps, or an earlier year not closed.
+  Accounts are found by code prefix in the company (read `with_company`), so a company's own
+  sub-accounts are included; a target is the lowest code of its prefix (690000). A foreign
+  currency left on a partner with a zero balance in liras still gets a closing line (zero debit
+  and credit, the amount in currency) and its mirror.
 - **Reconciliation**: after the opening entry is posted, each closing line on a reconcilable
   account is reconciled with its opening mirror, so open items keep showing the original
-  invoices. Reversing the opening entry undoes that first.
+  invoices. Reversing the opening entry undoes that first, and is refused when an opening line
+  is reconciled with any other entry.
 - **Menu**: Invoicing > Accounting > Year-end Closing (Türkiye), beside the OCA "Fiscal year
   closings" menu; it opens the same closings, filtered on the Turkish template.
 
