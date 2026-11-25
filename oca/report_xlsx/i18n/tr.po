@@ -317,6 +317,11 @@ msgstr ""
 "Katkıda bulunmaya davetlisiniz. Nasıl yapacağınızı öğrenmek için https://odoo-community.org/page/Contribute adresini ziyaret edin.\n"
 
 #. module: report_xlsx
+#: model:ir.model,name:report_xlsx.model_report_report_xlsx_abstract
+msgid "Abstract XLSX Report"
+msgstr "Soyut XLSX Raporu"
+
+#. module: report_xlsx
 #: model:ir.module.module,summary:base.module_report_xlsx
 msgid "Base module to create xlsx report"
 msgstr "XLSX raporu oluşturmak için temel modül"
@@ -327,9 +332,33 @@ msgid "Base report xlsx"
 msgstr "Temel XLSX raporu"
 
 #. module: report_xlsx
+#: model:ir.model.fields,field_description:report_xlsx.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_abstract__display_name
+#: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_partner_xlsx__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: report_xlsx
+#: model:ir.model.fields,field_description:report_xlsx.field_ir_actions_report__report_type
+msgid "Format"
+msgstr "Biçim"
+
+#. module: report_xlsx
+#: model:ir.model.fields,field_description:report_xlsx.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_abstract__id
+#: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_partner_xlsx__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: report_xlsx
 #: model:ir.model,name:report_xlsx.model_report_report_xlsx_partner_xlsx
 msgid "Partner XLSX Report"
 msgstr "Cari XLSX Raporu"
+
+#. module: report_xlsx
+#: model:ir.model,name:report_xlsx.model_ir_actions_report
+msgid "Report Action"
+msgstr "Rapor Eylemi"
 
 #. module: report_xlsx
 #: model:ir.model.fields,help:report_xlsx.field_ir_actions_report__report_type
