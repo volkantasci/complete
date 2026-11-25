@@ -1,6 +1,13 @@
-import {ListRenderer} from "@web/views/list/list_renderer";
+import {ListRenderer, listRendererProps} from "@web/views/list/list_renderer";
+import {t, useProps} from "@odoo/owl";
 
 export class ReconcileMoveLineRenderer extends ListRenderer {
+    props = useProps({
+        ...listRendererProps,
+        parentRecord: t.object().optional(),
+        parentField: t.string().optional(),
+    });
+
     getRowClass(record) {
         var classes = super.getRowClass(record);
         if (
@@ -13,8 +20,3 @@ export class ReconcileMoveLineRenderer extends ListRenderer {
         return classes;
     }
 }
-ReconcileMoveLineRenderer.props = [
-    ...ListRenderer.props,
-    "parentRecord",
-    "parentField",
-];

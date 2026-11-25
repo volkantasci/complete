@@ -1,6 +1,25 @@
+import {t, useProps} from "@odoo/owl";
 import {ListController} from "@web/views/list/list_controller";
+import {standardViewProps} from "@web/views/standard_view_props";
 
 export class ReconcileMoveLineController extends ListController {
+    // Same schema as ListController (not exported in 20.0) plus our two props
+    props = useProps({
+        ...standardViewProps,
+        allowSelectors: t.boolean().optional(true),
+        onSelectionChanged: t.function().optional(),
+        readonly: t.boolean().optional(),
+        allowOpenAction: t.boolean().optional(true),
+        Model: t.function(),
+        Renderer: t.function(),
+        buttonTemplate: t.string(),
+        archInfo: t.object(),
+        createRecord: t.function().optional(() => () => {}),
+        selectRecord: t.function().optional(() => () => {}),
+        parentRecord: t.object().optional(),
+        parentField: t.string().optional(),
+    });
+
     async openRecord(record) {
         // Selecting a counterpart updates the parent record, which re-renders
         // the whole reconcile form and reloads this list. Keep the scroll
@@ -41,8 +60,3 @@ export class ReconcileMoveLineController extends ListController {
 }
 
 ReconcileMoveLineController.template = `account_reconcile_oca.ReconcileMoveLineController`;
-ReconcileMoveLineController.props = {
-    ...ListController.props,
-    parentRecord: {type: Object, optional: true},
-    parentField: {type: String, optional: true},
-};

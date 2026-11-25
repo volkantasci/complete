@@ -165,10 +165,11 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
         on manual lines with foreign currency.
         We enforce the currency rate to be sure that the amounts are correct
         """
+        # Odoo 20: a rate only applies to the dates after its own date
         self.env["res.currency.rate"].create(
             {
                 "currency_id": self.env.ref("base.USD").id,
-                "name": time.strftime("%Y-07-15"),
+                "name": time.strftime("%Y-07-14"),
                 "rate": 2,
             }
         )
@@ -1132,16 +1133,17 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
                 "currency_id": cny.id,
             }
         )
+        # Odoo 20: a rate only applies to the dates after its own date
         self.env["res.currency.rate"].create(
             {
-                "name": time.strftime("%Y-09-10"),
+                "name": time.strftime("%Y-09-09"),
                 "currency_id": cny.id,
                 "inverse_company_rate": 0.125989013758,
             }
         )
         self.env["res.currency.rate"].create(
             {
-                "name": time.strftime("%Y-09-09"),
+                "name": time.strftime("%Y-09-08"),
                 "currency_id": cny.id,
                 "inverse_company_rate": 0.126225969731,
             }
@@ -1296,17 +1298,18 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
         # Test we can reconcile lines in foreign currency even if the rate was updated
         # late in odoo, meaning the statement line was created and the rate was updated
         # in odoo after that.
+        # Odoo 20: a rate only applies to the dates after its own date
         self.env["res.currency.rate"].create(
             {
                 "currency_id": self.env.ref("base.USD").id,
-                "name": time.strftime("%Y-07-14"),
+                "name": time.strftime("%Y-07-13"),
                 "rate": 1.15,
             }
         )
         self.env["res.currency.rate"].create(
             {
                 "currency_id": self.env.ref("base.USD").id,
-                "name": time.strftime("%Y-07-15"),
+                "name": time.strftime("%Y-07-14"),
                 "rate": 1.2,
             }
         )
@@ -1333,11 +1336,11 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
             }
         )
         # rate of 07-16 is create after the statement line, meaning the rate of the
-        # statement line is the one of the 07-15
+        # statement line is the one of the 07-15 (Odoo 20: dated one day earlier)
         self.env["res.currency.rate"].create(
             {
                 "currency_id": self.env.ref("base.USD").id,
-                "name": time.strftime("%Y-07-16"),
+                "name": time.strftime("%Y-07-15"),
                 "rate": 1.25,
             }
         )
