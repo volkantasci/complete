@@ -20,7 +20,7 @@ class MainElement extends models.Model {
         `,
         form: `
             <form>
-                <group><field name="name"/></group>
+                <group><field name="id"/><field name="name"/></group>
             </form>
         `,
     };
@@ -48,33 +48,18 @@ test("Check Kanban View", async () => {
     // Odoo 20: the controller selects the first line once mounted (the model
     // sends no "update" after its load, see the controller).
     await animationFrame();
-    expect(".o_account_reconcile_oca_info .o_form_view").toHaveCount(1);
-    expect(
-        queryAllTexts(
-            ".o_kanban_record.o_kanban_record_reconcile_oca_selected .o_kanban_record_title"
-        )
-    ).toEqual(["value 1"]);
-    await click(".o_kanban_record .o_kanban_record_title");
-    await animationFrame();
-    expect(".o_account_reconcile_oca_info .o_form_view").toHaveCount(1);
-    expect(
-        queryAllTexts(
-            ".o_kanban_record.o_kanban_record_reconcile_oca_selected .o_kanban_record_title"
-        )
-    ).toEqual(["value 1"]);
-    await animationFrame();
-    expect(
-        ".o_account_reconcile_oca_info .o_form_view .o_field_widget[name='name'] input"
-    ).toHaveValue("value 1");
+    const selected =
+        ".o_kanban_record.o_kanban_record_reconcile_oca_selected .o_kanban_record_title";
+    const form = ".o_account_reconcile_oca_info .o_form_view";
+    expect(form).toHaveCount(1);
+    expect(queryAllTexts(selected)).toEqual(["value 1"]);
+    expect(`${form} .o_field_widget[name='name'] input`).toHaveValue("value 1");
+    expect(`${form} .o_field_widget[name='id']`).toHaveText("1");
+    // Clicking the second line selects it: the one form now shows that line.
     await click(".o_kanban_record .o_kanban_record_title[data-id='value 2']");
     await animationFrame();
-    expect(
-        queryAllTexts(
-            ".o_kanban_record.o_kanban_record_reconcile_oca_selected .o_kanban_record_title"
-        )
-    ).toEqual(["value 2"]);
-    await animationFrame();
-    expect(
-        ".o_account_reconcile_oca_info .o_form_view .o_field_widget[name='name'] input"
-    ).toHaveValue("value 2");
+    expect(queryAllTexts(selected)).toEqual(["value 2"]);
+    expect(form).toHaveCount(1);
+    expect(`${form} .o_field_widget[name='name'] input`).toHaveValue("value 2");
+    expect(`${form} .o_field_widget[name='id']`).toHaveText("2");
 });
