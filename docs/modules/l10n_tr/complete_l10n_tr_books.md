@@ -1,0 +1,75 @@
+# complete_l10n_tr_books: the legal books of Türkiye
+
+The books a company on the balance-sheet basis keeps under the Tax Procedure Law (Vergi Usul
+Kanunu, VUK, arts. 182 to 185): the journal (Yevmiye Defteri) and the general ledger (Defter-i
+Kebir), and the trial balance (Mizan) of the uniform chart (MSUGT). Printed as PDF, exported to
+Excel (report_xlsx) and shown on screen (HTML). Menu: **Invoicing > Reporting > Turkish Legal
+Books** (a group of its own, beside "OCA accounting reports"), with one entry per book.
+
+## What the regulation asks
+
+- **Yevmiye Defteri**: every entry of the period in date order, as numbered articles (madde); the
+  numbers follow each other without gap inside the fiscal year and start again at 1 each year.
+  Each article shows its number, its date, the accounts debited and credited (code and name), the
+  explanation and the amounts. In a bound or printed book the page totals are carried forward
+  from page to page (nakli yekün).
+- **Defter-i Kebir**: the same entries taken from the journal and distributed over the accounts;
+  each line refers to the journal's article number.
+- **Mizan** (MSUGT): for each account the total debit, the total credit, the debit balance and the
+  credit balance; the total debit equals the total credit and the debit balances equal the credit
+  balances. Shown at the ledger level (the three-digit accounts) and in detail (sub-accounts).
+- Entries are recorded in time (VUK art. 219) and a recorded entry is not erased: an error is
+  corrected by a new entry. A printed book must not change afterwards.
+
+## Choices
+
+- **Entry number (madde no)**: posted entries of the company, all journals, numbered per fiscal
+  year in the order of date, then of posting. The fiscal year is the one of account_fiscal_year
+  covering the date when defined, else the one from the company's fiscal year end
+  (`compute_fiscalyear_dates`, which account_fiscal_year extends). The posting order is a counter
+  the module gives each entry when it is posted (a reposted entry takes a new place). Entries
+  posted before the module was installed get the counter in the order of their ids.
+- **Live numbers until the period is locked**: while a period is open, numbers are computed when a
+  book is made, so an entry posted later with an earlier date takes its place and the entries
+  after it move up by one (renumbered). When the company's lock date moves forward, the numbers
+  of every posted entry up to that date are **stored** on the entry and never recomputed. The
+  lock date used is the **global lock date** (`fiscalyear_lock_date`) or the **hard lock date**,
+  whichever is later: they are the only Community lock dates that close every journal (the sales,
+  purchase and tax lock dates close only part of the entries, so they do not freeze a book). The
+  stored-until date of the company only moves forward; lowering the lock date later does not
+  unstore numbers.
+- **A late entry in a locked period**: Community does not let an entry be dated in a locked period.
+  It refuses to change the date of a posted entry into a locked period, to reset such an entry to
+  draft, or to write a posted entry there (`_check_fiscal_lock_dates`); when an entry dated in a
+  locked period is posted, Community 20 moves its accounting date to the first open day (it does
+  not refuse the posting itself), so the entry is numbered in the open period after the stored
+  ones. The module adds its own refusal on top: an entry whose date falls on or before the stored
+  date may not be posted, reset to draft or redated, even by a user who holds a lock-date
+  exception (`account.lock_exception`) that lets Community through. Corrections go into the open
+  period as new entries.
+- **Data**: the module reads posted journal items itself (one query per book): the OCA journal
+  ledger groups entries by journal and numbers nothing, which does not fit an article-numbered
+  book. It reuses the OCA report framework: its abstract wizard (company, label length, the View,
+  PDF and Excel buttons), its paper format, its HTML container and its internal layout, and the
+  report_xlsx engine. account_financial_report is not changed.
+- **Opening balance**: by default the books cover the fiscal year from its first day, so the
+  opening entry (açılış maddesi) the company posts is article 1 and the totals match. The Defter-i
+  Kebir and the Mizan offer an opening balance before the start date: of the fiscal year so far
+  (default), or of all earlier entries (balance-sheet accounts carried forward, earlier years'
+  profit and loss on the unaffected earnings account), for companies that keep no opening entry.
+  The journal's totals equal the Mizan's debit and credit totals for the same dates.
+- **Three-digit level**: an account belongs to the ledger account of its first three code
+  characters, read in the report company (so 1200001, a seventh-digit sub-account, is under 120).
+  The ledger row takes the name of the account whose code is the prefix (padded with zeros), else
+  the chart's bank or cash name for those prefixes, else its first account's name.
+- **Nakli yekün**: the PDF of the journal is laid out by the module in pages of a set number of
+  lines (wizard option, 36 by default); each page ends with the page total and the running total
+  (nakli yekün) and the next page begins with the total brought forward.
+
+## Left open
+
+- The closing certification of the journal (kapanış tasdiki) and the notary's opening
+  certification: not part of the software.
+- e-Defter (the XBRL GL books of the Revenue Administration) is out of scope; the entry number is
+  the one the e-Defter would use if the company keeps the same order.
+- Multi-company groups: each company has its own numbering; branches are not merged.
