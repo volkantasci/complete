@@ -1,0 +1,73 @@
+# complete_l10n_tr_closing: year-end closing entries of Türkiye
+
+The entries an accountant posts at the end of a year under the uniform chart (Tekdüzen Hesap
+Planı) of the Muhasebe Sistemi Uygulama Genel Tebliği (MSUGT), on the Community chart `tr`
+(six-digit ledgers such as 690000, 590000). Each entry is generated as a draft for review and
+posted by the user; nothing is posted silently. Built on the ported OCA module
+`account_fiscal_year_closing` as a closing template for Türkiye.
+
+## What the regulation asks, and the six steps
+
+| # | Step (Turkish) | Entry | Date |
+|---|---|---|---|
+| 1 | Maliyet hesaplarının yansıtılması (7/A) | Each cost group 71 to 78 goes through its reflection account (711 ... 781) to the account the MSUGT names, then the cost and the reflection accounts are closed against each other | last day |
+| 2 | Gelir tablosu hesaplarının kapatılması | Every account of the groups 60 to 68 is closed to 690 Dönem Kârı veya Zararı | last day |
+| 3 | Vergi karşılığı ve dönem net kârı | 691 debit, 370 credit for the tax provision the user enters; 690 and 691 closed, the remainder to 692 Dönem Net Kârı veya Zararı | last day |
+| 4 | Dönem net kârının bilançoya aktarılması | 692 to 590 Dönem Net Kârı (profit) or 591 Dönem Net Zararı (loss) | last day |
+| 5 | Kapanış kaydı | Every balance sheet account closed with its cumulative balance, by partner on reconcilable accounts and by currency | last day |
+| 6 | Açılış kaydı | The mirror of the posted closing entry; 591 opens as 580 Geçmiş Yıllar Zararları | first day of next year |
+
+Default targets of the reflection (editable per company, menu Configuration > Fiscal Year
+Closing > Cost Reflection Rules (7/A)): 71, 72, 73 through 711, 721, 731 to 151 Yarı Mamuller -
+Üretim; 74 through 741 to 622 Satılan Hizmet Maliyeti; 75 through 751 to 630; 76 through 761 to
+631; 77 (and the chart's payroll accounts 702) through 771 to 632; 78 through 781 to 660 Kısa
+Vadeli Borçlanma Giderleri; 700 and 701 (bağlantı and yansıtma of a separate cost ledger) close
+against each other with no target. The amount reflected is the cost group's balance plus the
+reflection account's balance, so reflections already posted during the year (monthly) are not
+counted twice.
+
+## Choices
+
+- **Model**: the closing template "Türkiye year-end closing (7/A)" (chart `tr`) holds one move
+  configuration per step. The module adds a step field and a step state to the OCA configuration
+  and computes the lines itself; the OCA buttons Calculate, Recalculate, Confirm and Cancel are
+  hidden on a Turkish closing and each step row has Generate, Post, Discard and Reverse. OCA
+  hooks extended (by inheritance, oca/ untouched): `_prepare_config` (copies the step),
+  `moves_create` (Turkish steps refuse the OCA path), `button_calculate`/`button_post`/
+  `button_cancel` (refused on a Turkish closing).
+- **Order**: a step refuses to generate while an earlier step is not posted (or found nothing to
+  close). A step refuses to be reversed while a later step is generated.
+- **Second run**: a step whose entry is generated or posted refuses to run again for the same
+  year. After a reversal (a posted reversing entry on the same date) it may be generated again;
+  the old entry and its reversal stay in the Yevmiye Defteri as the audit trail. A draft can be
+  discarded and generated again. One closing per company and year (OCA constraint).
+- **Nothing to close**: a step that finds no balance creates no entry and counts as done.
+- **Balances**: steps 1 to 4 use the posted lines of the year; step 5 uses the cumulative posted
+  balances up to the last day and refuses when an account of classes 6 or 7 still has a balance
+  (an earlier year not closed). Accounts are found by code prefix in the company (read
+  `with_company`), so a company's own sub-accounts are included; a target is the lowest code of
+  its prefix (690000).
+- **Reconciliation**: after the opening entry is posted, each closing line on a reconcilable
+  account is reconciled with its opening mirror, so open items keep showing the original
+  invoices. Reversing the opening entry undoes that first.
+- **Menu**: Invoicing > Accounting > Year-end Closing (Türkiye), beside the OCA "Fiscal year
+  closings" menu; it opens the same closings, filtered on the Turkish template.
+
+## Differences from the dispatch
+
+- **590 at the opening**: the MSUGT moves the period's net loss (591) to 580 in the following
+  period, but the net profit (590) is distributed or left to 570 Geçmiş Yıllar Kârları only by
+  the general assembly's decision. The opening entry therefore opens 590 as 590 by default; a
+  checkbox on the closing ("Move last year's profit to 570 at the opening") does the transfer for
+  a company whose practice is to do it at once.
+- **Six steps**: the closing entry and the opening entry are separate steps.
+
+## Left open
+
+- 7/B (groups 790 to 799): not supported; a balance on them stops step 1.
+- 697 and 698 (inflation adjustment): closed by their own rules first; a balance stops step 2.
+- Off-balance (class 9, nazım hesaplar): Odoo keeps them out of mixed entries; not in steps 5, 6.
+- Netting of 370 against 371 (prepaid tax), the profit distribution, and the first opening entry
+  of a company coming from another ledger are not built.
+- One target per reflection rule: a split (for example 730 partly to 152 or 620) is posted by
+  hand through the reflection account before step 1, which then reflects only the rest.
