@@ -10,7 +10,8 @@ pythonpath = ["."]
 [tool.ruff]
 line-length = 100
 target-version = "py312"
-extend-exclude = ["docker"]
+# oca/ holds modules ported from the OCA; they keep their upstream style.
+extend-exclude = ["docker", "oca"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
