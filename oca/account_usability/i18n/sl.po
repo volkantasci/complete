@@ -41,7 +41,7 @@ msgstr "Oznaka konta"
 #. module: account_usability
 #: model:ir.actions.act_window,name:account_usability.account_account_tag_action
 #: model:ir.ui.menu,name:account_usability.account_tag_menu
-msgid "Account Tags"
+msgid "Accounting Tags"
 msgstr "Oznake kontov"
 
 #. module: account_usability

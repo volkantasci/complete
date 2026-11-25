@@ -4,10 +4,11 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="account.res_config_settings_view_form" />
         <field name="arch" type="xml">
-            <app name="account" position="attributes">
+            <!-- the settings page of the app takes the name of the main menu -->
+            <xpath expr="//app[@name='account']" position="attributes">
                 <attribute name="string">Accounting</attribute>
-            </app>
-            <app name="account" position="inside">
+            </xpath>
+            <xpath expr="//app[@name='account']" position="inside">
                 <block
                     title="Anglo-Saxon Accounting"
                     name="anglo_saxon_setting_container"
@@ -20,7 +21,7 @@
                         <field name="anglo_saxon_accounting" />
                     </setting>
                 </block>
-            </app>
+            </xpath>
             <block id="accounting_reports">
                 <setting id="fiscalyear_last_day" string="Fiscal Year Last Day">
                     <field name="fiscalyear_last_day" class="oe_inline" />

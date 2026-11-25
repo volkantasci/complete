@@ -40,7 +40,7 @@ hidden things that are hidden and available only on EE version.
 
    - Bank Statements
    - Cash Registers
-   - Account Tags
+   - Accounting Tags
    - Chart of Account Templates
    - Account Templates
    - Tax Templates
@@ -90,7 +90,7 @@ Parent Category : base.module_category_accounting_accounting -> Implies
 Features - Readonly -> Parent Category : base.module_category_hidden ->
 Implies : base.group_user
 
-*CE With that module / EE* -> name: **Accounting / Read-only** -> Parent
+*CE With that module* -> name: **Accounting / Auditor** -> Parent
 Category : **base.module_category_accounting_accounting**
 
 - account.group_account_basic
@@ -99,7 +99,7 @@ Category : **base.module_category_accounting_accounting**
 Category : base.module_category_hidden -> Implies :
 account.group_account_invoice
 
-*CE With that module / EE* -> name: **Accounting / Invoicing & Banks**
+*CE With that module* -> name: **Accounting / Billing and Bank Journals**
 -> Parent Category : **base.module_category_accounting_accounting**
 
 - account.group_account_user
@@ -108,7 +108,7 @@ account.group_account_invoice
 Accounting Features -> Parent Category : base.module_category_hidden ->
 Implies : account.group_account_basic, account.group_account_readonly
 
-*CE With that module / EE* -> name: **Accounting / Bookkeeper** ->
+*CE With that module* -> name: **Accounting / Full Accounting** ->
 Parent Category: **base.module_category_accounting_accounting**
 
 - account.group_account_manager
