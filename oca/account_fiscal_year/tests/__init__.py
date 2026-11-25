@@ -1,3 +1,3 @@
 #  License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 
-from . import test_account_fiscal_year
+from . import test_fiscal_year_dates

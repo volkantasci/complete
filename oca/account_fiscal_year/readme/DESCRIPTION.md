@@ -1,6 +1,6 @@
 This module allows to create and edit fiscal years from the menu:
 
-Invoicing \> Configuration \> Accounting \> Fiscal Years
+Invoicing \> Configuration \> Accounting \> Defined Fiscal Years
 
 .. figure:: static/description/account_fiscal_year_form.png
 
