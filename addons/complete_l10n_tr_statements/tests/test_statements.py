@@ -337,19 +337,24 @@ class TestTrStatements(AccountTestInvoicingCommon):
     def test_accountant_can_run(self):
         """A read-only accounting user runs the statement: the temporary instance is theirs to
         read, though mis_builder lets only managers create instances."""
-        user = self.env["res.users"].create(
-            {
-                "name": "TR auditor",
-                "login": "tr_st_auditor",
-                "company_id": self.company.id,
-                "company_ids": [Command.set(self.company.ids)],
-                "group_ids": [Command.set([self.env.ref("account.group_account_readonly").id])],
-            }
-        )
-        wizard = self.run_wizard("income").with_user(user)
-        action = wizard.action_show()
-        instance = self.env["mis.report.instance"].with_user(user).browse(action["res_id"])
-        self.assertEqual(instance.compute()["body"][0]["label"], "A. GROSS SALES")
+        for group in ("account.group_account_readonly", "account.group_account_manager"):
+            user = self.env["res.users"].create(
+                {
+                    "name": f"TR user {group}",
+                    "login": f"tr_st_{group}",
+                    "company_id": self.company.id,
+                    "company_ids": [Command.set(self.company.ids)],
+                    "group_ids": [Command.set([self.env.ref(group).id])],
+                }
+            )
+            wizard = (
+                self.env["complete.tr.statement.run"]
+                .with_user(user)
+                .create({"statement": "income", "company_id": self.company.id, "date_end": END})
+            )
+            action = wizard.action_show()
+            instance = self.env["mis.report.instance"].with_user(user).browse(action["res_id"])
+            self.assertEqual(instance.compute()["body"][0]["label"], "A. GROSS SALES", group)
 
     def test_closing_filter_without_closing_module(self):
         wizard = self.run_wizard("balance")
