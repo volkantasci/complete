@@ -63,7 +63,8 @@ counted twice.
   row is locked (`FOR UPDATE NOWAIT`) while it runs, so two users cannot run it at once. A
   cancelled closing runs no step.
 - **Stale drafts**: the lines a step generated are fingerprinted; at posting they are computed
-  again and a draft whose balances changed meanwhile is refused (discard and generate again).
+  again and a draft whose balances changed meanwhile is refused (discard and generate again),
+  to the precision of the company currency (and of the line currency for amounts in currency).
   Manual edits of the draft (labels, a split) do not count. The tax provision is read-only once
   the tax step is generated. With the template's draft check (on by default), posting a step's
   draft is refused, as its generation is, while another draft entry is dated in the year: posted
