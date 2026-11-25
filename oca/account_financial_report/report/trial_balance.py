@@ -802,6 +802,50 @@ class TrialBalanceReport(models.AbstractModel):
         closest = max(candidates, key=lambda candidate: len(candidate.code))
         return closest.parent_ids
 
+    def _get_missing_ledger_prefix(self, account, ancestors, cache):
+        """Return the 3-digit ledger prefix to show above ``account``, if any.
+
+        Uniform charts such as the Turkish one read the trial balance at the
+        class (1 digit), group (2 digits) and ledger (3 digits) levels. In
+        20.0's l10n_tr most ledgers are accounts (``120`` is ``120000``, child
+        of group ``12``), but ``100`` (cash) and ``102`` (banks) are not: the
+        journal accounts (``100002``, ``102001``) and ``102997``-``102999``
+        sit directly under group ``10``. Such an account, longer than three
+        characters, placed directly under the 2-character group of its code,
+        gets a ledger row for its 3-character prefix when no account carries
+        that ledger (code equal to the prefix or to the prefix padded with
+        zeros to the account's length, active or parent of other accounts).
+        Charts without parent accounts (the generic chart) are not affected.
+        """
+        code = account.code or ""
+        if len(code) <= 3 or not ancestors or ancestors[-1].code != code[:2]:
+            return False
+        prefix = code[:3]
+        candidates = (prefix, prefix.ljust(len(code), "0"))
+        if candidates not in cache:
+            Account = account.with_context(active_test=False)
+            ledgers = Account.search(
+                [
+                    ("company_ids", "in", account.env.company.ids),
+                    ("code", "in", candidates),
+                ]
+            )
+            cache[candidates] = bool(
+                ledgers.filtered("active")
+                or Account.search_count([("parent_id", "in", ledgers.ids)], limit=1)
+            )
+        return False if cache[candidates] else prefix
+
+    def _get_ledger_prefix_name(self, prefix, company):
+        """The label of a ledger row made for ``prefix``: what the company
+        setup uses the prefix for, if anything (else the code alone)."""
+        names = {
+            company.bank_account_code_prefix: self.env._("Bank"),
+            company.cash_account_code_prefix: self.env._("Cash"),
+            company.transfer_account_code_prefix: self.env._("Transfers"),
+        }
+        return names.get(prefix, "")
+
     def _get_groups_data(
         self, accounts_data, total_amount, foreign_currency, company=None
     ):
@@ -828,10 +872,33 @@ class TrialBalanceReport(models.AbstractModel):
         if foreign_currency:
             amount_keys += ["initial_currency_balance", "ending_currency_balance"]
         groups_data = {}
+        ledger_cache = {}
         for account in accounts:
             ancestors = self._get_account_ancestors(account)
+            path = ancestors.mapped(lambda acc: acc.code or "")
+            prefix = self._get_missing_ledger_prefix(account, ancestors, ledger_cache)
+            if prefix:
+                key = f"ledger_{prefix}"
+                if key not in groups_data:
+                    groups_data[key] = {
+                        "id": False,
+                        "code": prefix,
+                        "name": self._get_ledger_prefix_name(
+                            prefix, accounts.env.company
+                        ),
+                        "parent_id": ancestors[-1].id,
+                        "type": "group_type",
+                        "complete_code": " / ".join(path + [prefix]),
+                        "account_ids": [],
+                        **dict.fromkeys(amount_keys, 0.0),
+                    }
+                group_data = groups_data[key]
+                group_data["account_ids"].append(account.id)
+                for amount_key in amount_keys:
+                    group_data[amount_key] += total_amount[account.id][amount_key]
+                path = path + [prefix]
             accounts_data[account.id]["complete_code"] = " / ".join(
-                (ancestors + account).mapped(lambda acc: acc.code or "")
+                path + [account.code or ""]
             )
             for depth, parent in enumerate(ancestors):
                 if parent.id not in groups_data:
