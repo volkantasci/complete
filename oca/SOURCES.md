@@ -15,3 +15,4 @@ kept under its upstream name with its copyright and licence notices, its authors
 | account_asset_management | OCA/account-financial-tools | 19.0 | 837651fa356c8499648bb70617ef6914a70830d6 | 2026-11-25 | Access CSV and record rules merged into ir.access.csv; nothing else. |
 | account_tax_balance | OCA/account-financial-reporting | 20.0 | f8f25b2ad59940ac487eb89869109164e40416ff | 2026-11-25 | Nothing: already on 20.0 upstream. |
 | account_fiscal_year | OCA/account-financial-tools | 19.0 | 837651fa356c8499648bb70617ef6914a70830d6 | 2026-11-25 | Access CSV and record rule merged into ir.access.csv; nothing else. |
+| account_lock_date_update | OCA/account-financial-tools | 19.0 | 837651fa356c8499648bb70617ef6914a70830d6 | 2026-11-25 | Access CSV moved to ir.access.csv; nothing else (the 20.0 lock date fields are those of 19.0). |
