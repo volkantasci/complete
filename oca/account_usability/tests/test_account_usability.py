@@ -13,6 +13,24 @@ class TestAccountUsability(TransactionCase):
         # The accountant (manager) has the full accounting features
         self.assertIn(group_user, group_manager.all_implied_ids)
 
+    def test_accounting_group_names_and_manager(self):
+        """security/res_groups.xml names the core groups and makes the
+        administrator imply the full accounting features directly."""
+        groups = self.env["res.groups"].with_context(lang="en_US")
+        expected_names = {
+            "account.group_account_readonly": "Auditor",
+            "account.group_account_basic": "Billing and Bank Journals",
+            "account.group_account_user": "Full Accounting",
+        }
+        for xmlid, name in expected_names.items():
+            with self.subTest(group=xmlid):
+                self.assertEqual(groups.browse(self.env.ref(xmlid).id).name, name)
+        manager = self.env.ref("account.group_account_manager")
+        self.assertIn(self.env.ref("account.group_account_user"), manager.implied_ids)
+        self.assertNotIn(
+            self.env.ref("account.group_account_invoice"), manager.implied_ids
+        )
+
     def test_settings(self):
         settings = self.env["res.config.settings"].create(
             {

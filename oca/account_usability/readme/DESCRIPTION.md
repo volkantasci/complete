@@ -15,8 +15,9 @@ hidden things that are hidden and available only on EE version.
     Invoicing Settings.
 3)  In Odoo CE, the group 'Show Full Accounting Features' is hidden.
     With that module, the group is selectable in the user form view.
-    Also the group "Billing / xxx" are renamed into "Accounting / yyy"
-    to fit with the EE terms.
-4)  Rename the main menu 'Billing' into 'Accounting' to fit with EE
-    naming.
+    The accounting groups are listed under "Accounting" and get names
+    that say what each level gives: Auditor, Billing and Bank Journals,
+    Full Accounting.
+4)  The main menu, its settings page and the group category are named
+    'Accounting'.
 5) Allow to configure **Fiscalyear Last Day** on accounting configuration page.
