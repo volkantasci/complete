@@ -342,15 +342,42 @@ msgid "<span>Import (OCA)</span>"
 msgstr "<span>İçe Aktar (OCA)</span>"
 
 #. module: account_statement_import_file
+#: model_terms:ir.ui.view,arch_db:account_statement_import_file.account_statement_import_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: account_statement_import_file
 #. odoo-python
 #: code:addons/account_statement_import_file/wizard/account_statement_import.py:0
 msgid "Could not find any bank account with number '%(account_number)s'  linked to partner '%(partner_name)s'. You should create the bank account and set it on the related bank journal. If the related bank journal doesn't exist yet, you should create a new one."
 msgstr "'%(partner_name)s' carisine bağlı '%(account_number)s' numaralı banka hesabı bulunamadı. Banka hesabını oluşturup ilgili banka yevmiyesinde ayarlamalısınız. İlgili banka yevmiyesi henüz yoksa yenisini oluşturmalısınız."
 
 #. module: account_statement_import_file
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_statement_import_file
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_statement_import_file
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_statement_import_file
 #: model:ir.model.fields,help:account_statement_import_file.field_account_statement_import__statement_file
 msgid "Download bank statement files from your bank and upload them here."
 msgstr "Banka hesap ekstresi dosyalarını bankanızdan indirip buraya yükleyin."
+
+#. module: account_statement_import_file
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_journal__id
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__id
+msgid "ID"
+msgstr "Kimlik"
 
 #. module: account_statement_import_file
 #. odoo-python
@@ -362,6 +389,11 @@ msgstr "İçe Aktar (OCA) (%s)"
 #: model:ir.actions.act_window,name:account_statement_import_file.account_statement_import_action
 msgid "Import Bank Statement File"
 msgstr "Banka Hesap Ekstresi Dosyası İçe Aktar"
+
+#. module: account_statement_import_file
+#: model:ir.model,name:account_statement_import_file.model_account_statement_import
+msgid "Import Bank Statement Files"
+msgstr "Banka Hesap Ekstresi Dosyalarını İçe Aktar"
 
 #. module: account_statement_import_file
 #: model_terms:ir.ui.view,arch_db:account_statement_import_file.account_journal_kanban_import_file
@@ -382,6 +414,21 @@ msgstr "Hesap Ekstresi Dosyası İçe Aktar"
 #: model_terms:ir.ui.view,arch_db:account_statement_import_file.account_statement_import_form
 msgid "Import and View"
 msgstr "İçe Aktar ve Görüntüle"
+
+#. module: account_statement_import_file
+#: model:ir.model,name:account_statement_import_file.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_statement_import_file
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_statement_import_file
+#: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
 
 #. module: account_statement_import_file
 #. odoo-python
