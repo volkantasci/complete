@@ -6,7 +6,7 @@ kept under its upstream name with its copyright and licence notices, its authors
 
 | Module | OCA repository | Branch | Commit | Day | What changed |
 |---|---|---|---|---|---|
-| date_range | OCA/server-ux | 20.0 | fbcaea8fb59728fd780741465e7afeb293b875ab | 2026-11-25 | Nothing: already on 20.0 upstream. |
+| date_range | OCA/server-ux | 20.0 | fbcaea8fb59728fd780741465e7afeb293b875ab | 2026-11-25 | Nothing: already on 20.0 upstream; only a new test `test_multi_company_access` added. |
 | report_xlsx | OCA/reporting-engine | 20.0 | 87527554c82d8c846c801d5969bca3afb04c3bae | 2026-11-25 | Nothing: already on 20.0 upstream. |
 | report_xlsx_helper | OCA/reporting-engine | 20.0 | 87527554c82d8c846c801d5969bca3afb04c3bae | 2026-11-25 | Nothing: already on 20.0 upstream. |
 | account_financial_report | OCA/account-financial-reporting | 19.0 | cb29a0138464ee2d0fb5cce410059b72b94a9e7d | 2026-11-25 | Access CSV and record rule merged into ir.access.csv; the trial balance hierarchy uses parent accounts (account.group is gone); report_file removed from report actions; report viewer patch moved to onIframeLoaded (Owl 3); `<>` domains to `!=`; QWeb t-call values passed as attributes; new test `test_render_html` renders every report's HTML; new tour `test_general_ledger_html_tour` (Export gives an XLSX file, account and amount links open their records); icons renamed to 20.0 names (fa-arrow-right to east, fa-exclamation-triangle to warning); tests follow the framework (test_reports path, parent-account fixtures). |
