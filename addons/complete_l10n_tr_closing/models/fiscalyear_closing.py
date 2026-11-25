@@ -691,7 +691,8 @@ class AccountMove(models.Model):
             lambda move: move.sudo().fyc_id.closing_template_id.tr_stepwise)
         reversed_steps = Step.search(
             [('move_id', 'in', originals.ids), ('tr_step', '!=', False)]) if originals else Step
-        if (steps or originals) and not self.env.user.has_group('account.group_account_manager'):
+        if (steps or originals) and not self.env.su \
+                and not self.env.user.has_group('account.group_account_manager'):
             raise AccessError(self.env._(
                 'Only an accounting administrator may post or reverse the year-end entries of '
                 'Türkiye.'))
@@ -700,8 +701,8 @@ class AccountMove(models.Model):
                     lambda move: move.state == 'posted' and move not in self):
                 raise UserError(self.env._(
                     'The year-end entry %s is already reversed.', original.display_name))
-        steps = steps.sudo(False)
-        reversed_steps = reversed_steps.sudo(False)
+        steps = steps.sudo(self.env.su)
+        reversed_steps = reversed_steps.sudo(self.env.su)
         for step in steps:
             step._tr_before_post()
         for step in reversed_steps:

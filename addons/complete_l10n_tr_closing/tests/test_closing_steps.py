@@ -555,7 +555,9 @@ class TestTrClosingSteps(TransactionCase):
         accountant = self.company_user('tr_cl_accountant2', 'account.group_account_user')
         with self.assertRaises(AccessError):
             reflect.move_id.with_user(accountant).action_post()
-        reflect.action_tr_post()
+        # a superuser environment (a cron, a script as OdooBot) is let through
+        reflect.move_id.with_user(accountant).sudo().action_post()
+        self.assertEqual(reflect.tr_state, 'posted')
         with self.assertRaises(AccessError):
             reflect.move_id.with_user(accountant)._reverse_moves(cancel=True)
 
