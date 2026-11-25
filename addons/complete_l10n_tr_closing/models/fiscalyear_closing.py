@@ -11,7 +11,7 @@ import hashlib
 from collections import defaultdict
 
 from odoo import Command, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import SQL
 from psycopg2.errors import LockNotAvailable
 
@@ -672,14 +672,36 @@ class AccountMove(models.Model):
 
     def _post(self, soft=True):
         """A step's entry is checked and followed up however it is posted: from the step's
-        button, from the entry form, or with a bulk Post; the same for a step's reversal."""
-        Step = self.env['account.fiscalyear.closing.config']
-        steps = Step.search([('move_id', 'in', self.ids), ('tr_step', '!=', False)]) \
-            if self.ids else Step
+        button, from the entry form, or with a bulk Post; the same for a step's reversal.
+
+        Ordinary entries are left alone without a query: only moves of a fiscal year closing, or
+        reversals of one, are looked at. The steps are found with sudo (the OCA closing models
+        are for accounting administrators only); posting or reversing a Turkish step's entry is
+        then refused to anyone who is not an accounting administrator, the group that runs the
+        steps."""
+        own = self.filtered('fyc_id')
+        reversals = self.filtered(lambda move: move.reversed_entry_id.fyc_id)
+        if not own and not reversals:
+            return super()._post(soft=soft)
+        Step = self.env['account.fiscalyear.closing.config'].sudo()
+        steps = Step.search([('move_id', 'in', own.ids), ('tr_step', '!=', False)]) \
+            if own else Step
         steps = steps.filtered(lambda step: step.move_id.state == 'draft')
-        originals = self.reversed_entry_id
+        originals = reversals.reversed_entry_id.filtered(
+            lambda move: move.sudo().fyc_id.closing_template_id.tr_stepwise)
         reversed_steps = Step.search(
             [('move_id', 'in', originals.ids), ('tr_step', '!=', False)]) if originals else Step
+        if (steps or originals) and not self.env.user.has_group('account.group_account_manager'):
+            raise AccessError(self.env._(
+                'Only an accounting administrator may post or reverse the year-end entries of '
+                'Türkiye.'))
+        for original in originals:
+            if original.reversal_move_ids.filtered(
+                    lambda move: move.state == 'posted' and move not in self):
+                raise UserError(self.env._(
+                    'The year-end entry %s is already reversed.', original.display_name))
+        steps = steps.sudo(False)
+        reversed_steps = reversed_steps.sudo(False)
         for step in steps:
             step._tr_before_post()
         for step in reversed_steps:

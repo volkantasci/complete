@@ -4,8 +4,8 @@
 from collections import Counter
 
 from odoo import Command
-from odoo.exceptions import UserError
-from odoo.tests import Form, TransactionCase, tagged
+from odoo.exceptions import AccessError, UserError
+from odoo.tests import Form, TransactionCase, new_test_user, tagged
 from odoo.tools import mute_logger
 from psycopg2 import IntegrityError
 
@@ -40,6 +40,16 @@ class TestTrClosingSteps(TransactionCase):
                                    'account_type': 'expense'})
         cls.service_sales = Account.create({'code': '6000001', 'name': 'Hizmet satışları',
                                             'account_type': 'income'})
+        # the steps run as an accounting administrator, not as the superuser
+        cls.manager = cls.company_user(
+            'tr_closing_manager', 'account.group_account_manager,account.group_account_user')
+        cls.env = cls.env(user=cls.manager)
+
+    @classmethod
+    def company_user(cls, login, groups):
+        return new_test_user(
+            cls.env, login=login, groups=f'base.group_user,{groups}',
+            company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
 
     # -- helpers --------------------------------------------------------------------------------
 
@@ -472,11 +482,14 @@ class TestTrClosingSteps(TransactionCase):
             self.step(closing, 'reflect').action_tr_generate()
 
     def test_second_company_kept_apart(self):
-        other = self.env['res.company'].create({
+        other = self.env['res.company'].sudo().create({
             'name': 'Başka Şirket A.Ş.', 'country_id': self.env.ref('base.tr').id,
             'currency_id': self.try_currency.id})
-        self.env.user.company_ids |= other
-        self.env['account.chart.template'].try_loading('tr', company=other, install_demo=False)
+        self.env.user.sudo().company_ids |= other
+        self.env = self.env(context=dict(self.env.context,
+                                         allowed_company_ids=[self.company.id, other.id]))
+        self.env['account.chart.template'].sudo().try_loading('tr', company=other,
+                                                             install_demo=False)
         self.entry(f'{YEAR}-05-01', ('102', 5000, None), ('600', -4000), ('770', -1000),
                    company=other)
         self.profit_year()
@@ -510,3 +523,51 @@ class TestTrClosingSteps(TransactionCase):
         self.assertEqual(round(sum(euros.mapped('amount_currency')), 2), 50)
         self.assertEqual(round(sum(euros.filtered(
             lambda line: line.date.isoformat() <= END).mapped('amount_currency')), 2), 0.0)
+
+    def test_ordinary_posting_by_users_without_closing_rights(self):
+        """Invoicing users and accountants post and reverse ordinary entries and invoices; the
+        closing models (accounting administrators only) are never read for them."""
+        for login, group in (('tr_cl_invoicing', 'account.group_account_invoice'),
+                             ('tr_cl_accountant', 'account.group_account_user')):
+            user = self.company_user(login, group)
+            env = self.env(user=user)
+            move = self.entry(f'{YEAR}-04-01', ('102', 100), ('600', -100), post=False)
+            move = move.with_env(env)
+            move.action_post()
+            self.assertEqual(move.state, 'posted')
+            reversal = move._reverse_moves(cancel=True)
+            self.assertEqual(reversal.state, 'posted')
+            invoice = env['account.move'].create({
+                'move_type': 'out_invoice', 'partner_id': self.customer.id,
+                'invoice_date': f'{YEAR}-04-02',
+                'invoice_line_ids': [Command.create({
+                    'name': 'Danışmanlık', 'quantity': 1, 'price_unit': 250,
+                    'tax_ids': [Command.clear()]})],
+            })
+            invoice.action_post()
+            self.assertEqual(invoice.state, 'posted', login)
+
+    def test_step_entry_refused_to_non_administrators(self):
+        self.profit_year()
+        closing = self.open_year()
+        reflect = self.step(closing, 'reflect')
+        reflect.action_tr_generate()
+        accountant = self.company_user('tr_cl_accountant2', 'account.group_account_user')
+        with self.assertRaises(AccessError):
+            reflect.move_id.with_user(accountant).action_post()
+        reflect.action_tr_post()
+        with self.assertRaises(AccessError):
+            reflect.move_id.with_user(accountant)._reverse_moves(cancel=True)
+
+    def test_second_reversal_refused(self):
+        self.profit_year()
+        closing = self.open_year()
+        reflect = self.step(closing, 'reflect')
+        self.run_steps(closing, until='reflect')
+        first = reflect.move_id
+        reflect.action_tr_reverse()
+        with self.assertRaisesRegex(UserError, 'already reversed'):
+            first._reverse_moves(cancel=True)
+        with self.assertRaisesRegex(UserError, 'Only a posted step'):
+            reflect.action_tr_reverse()
+        self.assertEqual(reflect.tr_state, 'reversed')

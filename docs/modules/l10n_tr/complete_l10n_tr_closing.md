@@ -40,6 +40,12 @@ counted twice.
 - **Posting anywhere**: the checks and follow-up of a step live in `account.move._post`, so a
   step's draft posted from the entry form or a bulk Post, and a step's reversal posted from the
   entry, get the same order checks, the opening's reconciliation and the closing's state.
+  Ordinary entries are not looked at (no query unless the move, or the move it reverses, belongs
+  to a fiscal year closing); the steps are looked up with sudo, and posting or reversing a
+  Turkish step's entry is refused to anyone who is not an accounting administrator, the only
+  group the OCA closing models allow. An entry of a step that is already reversed is not
+  reversed a second time. The override calls `super()` first-hand and does not depend on the
+  order of other `_post` overrides (complete_l10n_tr_books numbers entries after `super()`).
 - **Order**: a step refuses to generate or post while an earlier step is not posted (or found
   nothing to close and still finds nothing). A step refuses to be reversed while a later step is
   generated; the closing and opening steps of a year also while a later year's Turkish closing
