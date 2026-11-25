@@ -288,10 +288,10 @@ msgstr ""
 "- E-posta gönderin\n"
 "- Mektup yazdırın\n"
 "- Durumu değiştirin (böylece satırları yok sayabilir veya yeniden açabilirsiniz)\n"
-"- Bir satırı Manuel Olarak Geçersiz Kılındı olarak işaretleyin. İkinci bir alacak takibi\n"
+"- Bir satırı Elle Geçersiz Kılındı olarak işaretleyin. İkinci bir alacak takibi\n"
 "  çalıştırması yapıldığında satır yok sayıldı durumuna geçer.\n"
-"- Bir satırı Manuel takip olarak işaretlemek, carinin tüm satırlarını da\n"
-"  işaretler. Cari, \"Manuel Takipleri Yap\" menüsünde görünür.\n"
+"- Bir satırı Elle takip olarak işaretlemek, carinin tüm satırlarını da\n"
+"  işaretler. Cari, \"Elle Takipleri Yap\" menüsünde görünür.\n"
 "\n"
 "Satırlarınız doğru biçimde hazırlandığında \"çalıştırma\" kaydına dönün ve\n"
 "bağlı tüm satırlar için e-posta veya mektup yazışmalarını toplu olarak\n"
@@ -427,6 +427,11 @@ msgstr ""
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
+msgid "<strong>Date:</strong>"
+msgstr "<strong>Tarih:</strong>"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
 msgid "<strong>Total Due</strong>"
 msgstr "<strong>Toplam Vadesi Gelen</strong>"
 
@@ -464,14 +469,69 @@ msgid "A run has already been executed more recently (%s)"
 msgstr "Daha yakın bir tarihte bir çalıştırma zaten yapılmış (%s)"
 
 #. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_account_account
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__account_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Account"
+msgstr "Hesap"
+
+#. module: account_credit_control
 #: model:ir.module.module,shortdesc:base.module_account_credit_control
 msgid "Account Credit Control"
 msgstr "Alacak Takibi"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__account_ids
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_needaction
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_needaction
+msgid "Action Needed"
+msgstr "Eylem Gerekli"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__active
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_exception_decoration
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Aktivite İstisna Dekorasyonu"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_plans_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_state
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_type_icon
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İkonu"
+
+#. module: account_credit_control
 #: model_terms:ir.actions.act_window,help:account_credit_control.action_wizard_credit_policy_changer
 msgid "Allows to manually change credit level"
-msgstr "Alacak seviyesini manuel olarak değiştirmenize olanak tanır"
+msgstr "Alacak seviyesini elle değiştirmenize olanak tanır"
 
 #. module: account_credit_control
 #. odoo-python
@@ -506,6 +566,12 @@ msgid "Apply max policy level for one partner in a credit control run execution 
 msgstr "Bir alacak takibi çalıştırmasında, tüm alacak takibi satırlarının aynı yazışma seviyesinde olması için bir cariye en yüksek politika seviyesini uygular"
 
 #. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.res_partner_payment_action_type_form_view
+msgid "Archived"
+msgstr "Arşivlenmiş"
+
+#. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
 msgid "Are you sure you want to run all ready lines channel action?"
 msgstr "Hazır olan tüm satırlar için kanal eylemini çalıştırmak istediğinizden emin misiniz?"
@@ -514,6 +580,12 @@ msgstr "Hazır olan tüm satırlar için kanal eylemini çalıştırmak istediğ
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
 msgid "Are you sure you want to set all Draft lines as Ready To Send?"
 msgstr "Tüm Taslak satırları Gönderime Hazır olarak ayarlamak istediğinizden emin misiniz?"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_attachment_count
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
 
 #. module: account_credit_control
 #: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_1
@@ -529,6 +601,14 @@ msgstr "Saygılarımızla"
 #: code:addons/account_credit_control/models/credit_control_policy.py:0
 msgid "Can not get function for computation mode: %s is not implemented"
 msgstr "Hesaplama modu için işlev alınamıyor: %s uygulanmamış"
+
+#. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_emailer_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Cancel"
+msgstr "İptal"
 
 #. module: account_credit_control
 #: model:ir.actions.act_window,name:account_credit_control.open_credit_line_marker_wizard
@@ -582,6 +662,18 @@ msgid "Communications"
 msgstr "Yazışmalar"
 
 #. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_res_company
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__company_id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__company_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
 msgid "Compute Credit Control Lines"
 msgstr "Alacak Takibi Satırlarını Hesapla"
@@ -590,6 +682,11 @@ msgstr "Alacak Takibi Satırlarını Hesapla"
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__computation_mode
 msgid "Compute Mode"
 msgstr "Hesaplama Modu"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
 
 #. module: account_credit_control
 #: model:ir.model,name:account_credit_control.model_res_partner
@@ -622,6 +719,34 @@ msgstr "Kontrol Tarihi"
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__date
 msgid "Controlling date"
 msgstr "Kontrol tarihi"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__create_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__create_date
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
 
 #. module: account_credit_control
 #: model:ir.module.category,name:account_credit_control.category_credit_control
@@ -758,6 +883,13 @@ msgid "Credit policy level"
 msgstr "Alacak takip politikası seviyesi"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__currency_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__currency_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__custom_mail_text
 msgid "Custom Mail Message"
 msgstr "Özel E-posta Mesajı"
@@ -805,14 +937,52 @@ msgid "Delay Setting"
 msgstr "Gecikme Ayarı"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_account_account__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_mail_compose_message__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_mail_mail__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__display_name
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_credit_control
 #: model:ir.ui.menu,name:account_credit_control.credit_control_manual_action_menu
 msgid "Do Manual Follow-Ups"
-msgstr "Manuel Takipleri Yap"
+msgstr "Elle Takipleri Yap"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__do_nothing
 msgid "Do Nothing"
 msgstr "Hiçbir Şey Yapma"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__sent
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_marker__name__sent
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_run__state__done
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Done"
+msgstr "Tamamlandı"
+
+#. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__state__draft
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_marker__name__draft
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_run__state__draft
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Draft"
+msgstr "Taslak"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
@@ -836,6 +1006,11 @@ msgid "Due Amount Tax incl."
 msgstr "Vadesi Gelen Tutar (KDV Dahil)"
 
 #. module: account_credit_control
+#: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__computation_mode__net_days
+msgid "Due Date"
+msgstr "Vade Tarihi"
+
+#. module: account_credit_control
 #: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_policy_level__computation_mode__end_of_month
 msgid "Due Date, End Of Month"
 msgstr "Vade Tarihi, Ay Sonu"
@@ -844,6 +1019,13 @@ msgstr "Vade Tarihi, Ay Sonu"
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__balance_due
 msgid "Due balance"
 msgstr "Vadesi gelen bakiye"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__date_due
+msgid "Due date"
+msgstr "Vade tarihi"
 
 #. module: account_credit_control
 #: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__channel__email
@@ -884,6 +1066,18 @@ msgid "Follow-up Responsible"
 msgstr "Takip Sorumlusu"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_follower_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_partner_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (Cariler)"
+
+#. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_credit_control_policy__do_nothing
 msgid "For policies which should not generate lines or are obsolete"
 msgstr "Satır oluşturmaması gereken veya kullanım dışı olan politikalar için"
@@ -905,14 +1099,68 @@ msgid "Go to <i>Invoicing &gt; Credit Control &gt; Credit Control Run</i> to cre
 msgstr "Yeni bir alacak takibi yazışma süreci oluşturmak için <i>Faturalama &gt; Alacak Takibi &gt; Alacak Takibi Çalıştırması</i> menüsüne gidin."
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__has_message
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__has_message
+msgid "Has Message"
+msgstr "Mesajı Var"
+
+#. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__hide_change_state_button
 msgid "Hide Change State Button"
 msgstr "Durum Değiştir Düğmesini Gizle"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_account_account__id
+#: model:ir.model.fields,field_description:account_credit_control.field_account_move__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__id
+#: model:ir.model.fields,field_description:account_credit_control.field_mail_compose_message__id
+#: model:ir.model.fields,field_description:account_credit_control.field_mail_mail__id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_company__id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_config_settings__id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner__id
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_exception_icon
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_exception_icon
+msgid "Icon"
+msgstr "İkon"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_exception_icon
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini belirten ikon."
+
+#. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_credit_control_run__manual_ids
 msgid "If a credit control line has been generatedon a policy and the policy has been changed in the meantime, it has to be handled manually"
-msgstr "Bir politikaya göre alacak takibi satırı oluşturulmuşsa ve politika bu arada değiştirilmişse, satırın manuel olarak işlenmesi gerekir"
+msgstr "Bir politikaya göre alacak takibi satırı oluşturulmuşsa ve politika bu arada değiştirilmişse, satırın elle işlenmesi gerekir"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_needaction
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretlenirse yeni mesajlar dikkatinizi gerektirir."
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_has_error
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_has_sms_error
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_has_error
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretlenirse bazı mesajlarda teslim hatası vardır."
 
 #. module: account_credit_control
 #: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.2_time_2
@@ -936,6 +1184,12 @@ msgstr "Yok Sayıldı"
 #: model:res.groups,name:account_credit_control.group_account_credit_control_info
 msgid "Info"
 msgstr "Bilgi"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__invoice_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Invoice"
+msgstr "Fatura"
 
 #. module: account_credit_control
 #. odoo-python
@@ -969,9 +1223,48 @@ msgid "Invoices summary"
 msgstr "Fatura özeti"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_is_follower
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.view_move_form
 msgid "Issued Lines"
 msgstr "Düzenlenen Satırlar"
+
+#. module: account_credit_control
+#: model:ir.model,name:account_credit_control.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__write_uid
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_emailer__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_printer__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__write_date
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
 
 #. module: account_credit_control
 #: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__channel__letter
@@ -980,9 +1273,26 @@ msgid "Letter"
 msgstr "Mektup"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__policy_level_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__level
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__level
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Level"
+msgstr "Seviye"
+
+#. module: account_credit_control
 #: model:ir.model.constraint,message:account_credit_control.constraint_credit_control_policy_level_unique_level
 msgid "Level must be unique per policy"
 msgstr "Seviye, politika başına benzersiz olmalıdır"
+
+#. module: account_credit_control
+#: model:ir.ui.menu,name:account_credit_control.credit_control_line_action_menu
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_emailer_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_marker_form
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Lines"
+msgstr "Satırlar"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
@@ -1002,7 +1312,7 @@ msgstr "Satır raporu"
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__manual_ids
 msgid "Lines to handle manually"
-msgstr "Manuel olarak işlenecek satırlar"
+msgstr "Elle işlenecek satırlar"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
@@ -1028,45 +1338,45 @@ msgstr "Yönetici"
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.view_move_form
 msgid "Manual Credit Control Policy"
-msgstr "Manuel Alacak Takip Politikası"
+msgstr "Elle Alacak Takip Politikası"
 
 #. module: account_credit_control
 #: model:ir.actions.act_window,name:account_credit_control.action_customer_followup
 msgid "Manual Follow-Ups"
-msgstr "Manuel Takipler"
+msgstr "Elle Takipler"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__manual_followup
 #: model:ir.model.fields,field_description:account_credit_control.field_res_partner__manual_followup
 #: model:ir.model.fields,field_description:account_credit_control.field_res_users__manual_followup
 msgid "Manual Followup"
-msgstr "Manuel Takip"
+msgstr "Elle Takip"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
 msgid "Manual Lines"
-msgstr "Manuel Satırlar"
+msgstr "Elle Satırlar"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "Manual change"
-msgstr "Manuel değişiklik"
+msgstr "Elle değişiklik"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "Manual followup"
-msgstr "Manuel takip"
+msgstr "Elle takip"
 
 #. module: account_credit_control
 #: model:credit.control.policy.level,custom_text:account_credit_control.no_follow_1
 #: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.no_follow_1
 msgid "Manual no follow"
-msgstr "Manuel takip yok"
+msgstr "Elle takip yok"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__manually_overridden
 msgid "Manually Overridden"
-msgstr "Manuel Olarak Geçersiz Kılındı"
+msgstr "Elle Geçersiz Kılındı"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__name
@@ -1094,9 +1404,27 @@ msgid "Mass printer"
 msgstr "Toplu yazıcı"
 
 #. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_type_icon
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols ikonu, ör. checklist"
+
+#. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__level
 msgid "Max Level"
 msgstr "En Yüksek Seviye"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_has_error
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslim Hatası"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_ids
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__move_line_id
@@ -1112,6 +1440,19 @@ msgstr "Değiştirilecek yevmiye kalemi"
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
 msgid "Move lines to affect"
 msgstr "Etkilenecek yevmiye kalemleri"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__my_activity_date_deadline
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__name
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__name
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__name
+msgid "Name"
+msgstr "Ad"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_changer__new_policy_id
@@ -1142,6 +1483,29 @@ msgid "Next Action Type"
 msgstr "Sonraki Eylem Türü"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_date_deadline
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_summary
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_type_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: account_credit_control
+#: model:res.groups.privilege,placeholder:account_credit_control.privilege_credit_control
+msgid "No"
+msgstr "Hayır"
+
+#. module: account_credit_control
 #. odoo-python
 #: code:addons/account_credit_control/wizard/credit_control_emailer.py:0
 #: code:addons/account_credit_control/wizard/credit_control_marker.py:0
@@ -1164,6 +1528,30 @@ msgstr "Takip yapılmayan politika"
 #: code:addons/account_credit_control/wizard/credit_control_marker.py:0
 msgid "No lines will be changed. All the selected lines are already done."
 msgstr "Hiçbir satır değiştirilmeyecek. Seçili tüm satırlar zaten tamamlandı."
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_needaction_counter
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Eylem Sayısı"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_has_error_counter
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_needaction_counter
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Eylem gerektiren mesaj sayısı"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_has_error_counter
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslim hatası olan mesaj sayısı"
 
 #. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_credit_control_printer__mark_as_sent
@@ -1316,6 +1704,15 @@ msgid "Overdue Level"
 msgstr "Vade Aşımı Seviyesi"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_analysis__partner_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__partner_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__partner_id
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_communication_search_view
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
+msgid "Partner"
+msgstr "Cari"
+
+#. module: account_credit_control
 #: model:ir.actions.act_window,name:account_credit_control.res_partner_payment_action_type_act_window
 #: model:ir.model,name:account_credit_control.model_res_partner_payment_action_type
 #: model:ir.ui.menu,name:account_credit_control.res_partner_payment_action_type_menu
@@ -1328,10 +1725,21 @@ msgid "Partner Ref"
 msgstr "Cari Referansı"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__partner_ids
+msgid "Partners"
+msgstr "Cariler"
+
+#. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_res_partner__payment_note
 #: model:ir.model.fields,help:account_credit_control.field_res_users__payment_note
 msgid "Payment Note"
 msgstr "Ödeme Notu"
+
+#. module: account_credit_control
+#. odoo-python
+#: code:addons/account_credit_control/models/credit_control_communication.py:0
+msgid "Payment Reference"
+msgstr "Ödeme Referansı"
 
 #. module: account_credit_control
 #: model:ir.model.fields.selection,name:account_credit_control.selection__credit_control_line__channel__phone
@@ -1391,6 +1799,11 @@ msgid "Previous Reminder"
 msgstr "Önceki Hatırlatma"
 
 #. module: account_credit_control
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_line_printer_form
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: account_credit_control
 #: model:ir.actions.act_window,name:account_credit_control.open_credit_line_printer_wizard
 #: model:ir.actions.act_window,name:account_credit_control.open_credit_line_printer_wizard_menu_action
 msgid "Print Lines"
@@ -1424,9 +1837,21 @@ msgid "Reminded date"
 msgstr "Hatırlatma tarihi"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__report
+#: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
+msgid "Report"
+msgstr "Rapor"
+
+#. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__report_date
 msgid "Report Date"
 msgstr "Rapor Tarihi"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__activity_user_id
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
@@ -1443,6 +1868,12 @@ msgstr "Çalıştırma tarihi"
 #: model:ir.ui.menu,name:account_credit_control.credit_control_run_menu
 msgid "Runs"
 msgstr "Çalıştırmalar"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__message_has_sms_error
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslim Hatası"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__partner_user_id
@@ -1473,6 +1904,11 @@ msgid "Send the emails"
 msgstr "E-postaları gönder"
 
 #. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_res_partner_payment_action_type__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_policy_changer_form
 msgid "Set current credit level"
 msgstr "Geçerli alacak seviyesini ayarla"
@@ -1501,6 +1937,31 @@ msgstr ""
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy_level__mail_show_invoice_detail
 msgid "Show Invoice Details in mail"
 msgstr "Fatura Ayrıntılarını E-postada Göster"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__run_id
+msgid "Source"
+msgstr "Kaynak"
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__state
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__state
+msgid "State"
+msgstr "Durum"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_state
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere dayalı durum\n"
+"Vadesi Geçmiş: Vade tarihi geçti\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlanmış: Gelecek aktiviteler."
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.report_credit_control_summary_document
@@ -1542,12 +2003,12 @@ msgstr "Carilerde varsayılan olarak kullanılan Alacak Takip Politikası. Bu ay
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "The line was deprecated by a manual change of policy on invoice."
-msgstr "Satır, faturadaki politikanın manuel olarak değiştirilmesi nedeniyle geçersiz kılındı."
+msgstr "Satır, faturadaki politikanın elle değiştirilmesi nedeniyle geçersiz kılındı."
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "The partner had a manual followup."
-msgstr "Carinin manuel takibi vardı."
+msgstr "Carinin elle takibi vardı."
 
 #. module: account_credit_control
 #. odoo-python
@@ -1570,7 +2031,7 @@ msgstr "Bu, yapılacak sonraki eylemdir."
 #: model:ir.model.fields,help:account_credit_control.field_res_partner__payment_next_action_date
 #: model:ir.model.fields,help:account_credit_control.field_res_users__payment_next_action_date
 msgid "This is when the manual follow-up is needed."
-msgstr "Manuel takibin gerektiği zamandır."
+msgstr "Elle takibin gerektiği zamandır."
 
 #. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_credit_control_policy__account_ids
@@ -1598,6 +2059,18 @@ msgstr "Toplam Vadesi Gelen"
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__total_invoiced
 msgid "Total Invoiced"
 msgstr "Toplam Faturalanan"
+
+#. module: account_credit_control
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__activity_exception_decoration
+#: model:ir.model.fields,help:account_credit_control.field_credit_control_line__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: account_credit_control
+#: model:ir.model.fields,field_description:account_credit_control.field_credit_control_communication__user_id
+#: model:res.groups,name:account_credit_control.group_account_credit_control_user
+msgid "User"
+msgstr "Kullanıcı"
 
 #. module: account_credit_control
 #. odoo-python
