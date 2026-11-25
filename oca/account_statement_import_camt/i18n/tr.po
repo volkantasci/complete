@@ -291,14 +291,44 @@ msgstr "Çek Numarası"
 #. module: account_statement_import_camt
 #. odoo-python
 #: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
+msgid "Communication"
+msgstr "Açıklama"
+
+#. module: account_statement_import_camt
+#: model:ir.model.fields,field_description:account_statement_import_camt.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_statement_import_camt.field_account_statement_import__display_name
+#: model:ir.model.fields,field_description:account_statement_import_camt.field_account_statement_import_camt_parser__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_statement_import_camt
+#. odoo-python
+#: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
 msgid "End To End Id"
 msgstr "Uçtan Uca Kimlik"
+
+#. module: account_statement_import_camt
+#: model:ir.model.fields,field_description:account_statement_import_camt.field_account_journal__id
+#: model:ir.model.fields,field_description:account_statement_import_camt.field_account_statement_import__id
+#: model:ir.model.fields,field_description:account_statement_import_camt.field_account_statement_import_camt_parser__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: account_statement_import_camt
+#: model:ir.model,name:account_statement_import_camt.model_account_statement_import
+msgid "Import Bank Statement Files"
+msgstr "Banka Hesap Ekstresi Dosyalarını İçe Aktar"
 
 #. module: account_statement_import_camt
 #. odoo-python
 #: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
 msgid "Instructed Id"
 msgstr "Talimat Kimliği"
+
+#. module: account_statement_import_camt
+#: model:ir.model,name:account_statement_import_camt.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
 
 #. module: account_statement_import_camt
 #. odoo-python
@@ -333,6 +363,12 @@ msgstr "Posta Adresi"
 #. module: account_statement_import_camt
 #. odoo-python
 #: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
+msgid "Reference"
+msgstr "Referans"
+
+#. module: account_statement_import_camt
+#. odoo-python
+#: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
 msgid "Return Reason Additional Information"
 msgstr "İade Nedeni Ek Bilgisi"
 
@@ -357,6 +393,12 @@ msgstr "Ters Kayıt Göstergesi"
 #. module: account_statement_import_camt
 #. odoo-python
 #: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
+msgid "Structured Reference"
+msgstr "Yapılandırılmış Referans"
+
+#. module: account_statement_import_camt
+#. odoo-python
+#: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
 msgid "Transaction Date"
 msgstr "İşlem Tarihi"
 
@@ -365,6 +407,12 @@ msgstr "İşlem Tarihi"
 #: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
 msgid "Transaction Identification"
 msgstr "İşlem Tanımlayıcısı"
+
+#. module: account_statement_import_camt
+#. odoo-python
+#: code:addons/account_statement_import_camt/wizard/account_statement_import_camt_parser.py:0
+msgid "Transaction Type"
+msgstr "İşlem Türü"
 
 #. module: account_statement_import_camt
 #. odoo-python
