@@ -1,4 +1,5 @@
-const {onWillStart, useState, useSubEnv} = owl;
+import {onWillStart, proxy} from "@odoo/owl";
+import {render, useSubEnv} from "@web/owl2/utils";
 import {useBus, useService} from "@web/core/utils/hooks";
 import {KanbanController} from "@web/views/kanban/kanban_controller";
 import {View} from "@web/views/view";
@@ -11,7 +12,7 @@ export class ReconcileController extends KanbanController {
         super.setup();
         this.initialLoad = true;
         this.selectedRecordIndex = -1;
-        this.state = useState({
+        this.state = proxy({
             selectedRecordId: this.props.state?.selectedRecordId,
             journalBalance: 0,
             currency: false,
@@ -77,7 +78,7 @@ export class ReconcileController extends KanbanController {
             onClose: async () => {
                 await this.model.root.load();
                 await this.updateJournalInfo();
-                this.render(true);
+                render(this, true);
             },
         });
     }
@@ -144,7 +145,7 @@ export class ReconcileController extends KanbanController {
                     useSaveErrorDialog: true,
                 });
                 await this.model.root.load();
-                await this.render(true);
+                render(this, true);
             }
         }
         if (!this.state.selectedRecordId || this.state.selectedRecordId !== resId) {
@@ -202,6 +203,3 @@ ReconcileController.components = {
 };
 
 ReconcileController.template = "account_reconcile_oca.ReconcileController";
-ReconcileController.defaultProps = {
-    ...KanbanController.defaultProps,
-};

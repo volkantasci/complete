@@ -6,15 +6,14 @@ import {registry} from "@web/core/registry";
 import {standardFieldProps} from "@web/views/fields/standard_field_props";
 import {useService} from "@web/core/utils/hooks";
 
-const {Component} = owl;
+import {Component, useProps} from "@odoo/owl";
 
 export class AccountReconcileDataWidget extends Component {
-    static props = {
+    props = useProps({
         ...standardFieldProps,
-    };
+    });
     static template = "account_reconcile_oca.ReconcileDataWidget";
     setup() {
-        super.setup(...arguments);
         this.orm = useService("orm");
         this.action = useService("action");
         this.foreignCurrency =
