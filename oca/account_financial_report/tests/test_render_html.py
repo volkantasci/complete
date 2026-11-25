@@ -3,6 +3,8 @@
 import json
 from urllib.parse import urlencode
 
+import lxml.html
+
 from odoo import fields
 from odoo.tests import tagged
 
@@ -82,6 +84,39 @@ class TestRenderHtml(AccountTestInvoicingHttpCommon):
                     },
                 )
 
+    def test_trial_balance_html_page(self):
+        """The report body sits in a ``div.page`` inside the article.
+
+        Odoo 20 QWeb drops the attributes of a ``<t>`` element, so a
+        ``<t class="page">`` renders no page element at all.
+        """
+        for show_partner_details, show_hierarchy in (
+            (False, False),
+            (False, True),
+            (True, False),
+        ):
+            with self.subTest(
+                show_partner_details=show_partner_details,
+                show_hierarchy=show_hierarchy,
+            ):
+                html = self._render(
+                    "trial.balance.report.wizard",
+                    "account_financial_report.trial_balance",
+                    {
+                        "date_from": self.date_from,
+                        "date_to": self.today,
+                        "show_partner_details": show_partner_details,
+                        "show_hierarchy": show_hierarchy,
+                    },
+                )
+                tree = lxml.html.fromstring(html)
+                pages = tree.xpath(
+                    "//div[contains(concat(' ', normalize-space(@class), ' '),"
+                    " ' article ')]/div[@class='page']"
+                )
+                self.assertEqual(len(pages), 1)
+                self.assertIn("Trial Balance", pages[0].xpath("string(.//h4)"))
+
     def test_open_items_html(self):
         for grouped_by, show_partner_details in (
             ("partners", True),
@@ -129,6 +164,81 @@ class TestRenderHtml(AccountTestInvoicingHttpCommon):
                         "journal_ids": [(6, 0, self.invoice.journal_id.ids)],
                         "group_option": group_option,
                     },
+                )
+
+    def test_journal_ledger_html_partner_once(self):
+        """The partner is printed on the first line of each entry and again
+        only when it changes (``last_partner`` starts at None for each move:
+        20.0's ``t-set`` ignores ``t-eval``)."""
+        invoice_2 = self.init_invoice(
+            "out_invoice",
+            partner=self.partner_a,
+            invoice_date=self.today,
+            post=True,
+            amounts=[50],
+            taxes=self.company_data["default_tax_sale"],
+        )
+        html = self._render(
+            "journal.ledger.report.wizard",
+            "account_financial_report.journal_ledger",
+            {
+                "date_from": self.date_from,
+                "date_to": self.today,
+                "journal_ids": [(6, 0, self.invoice.journal_id.ids)],
+                "group_option": "journal",
+            },
+        )
+        tree = lxml.html.fromstring(html)
+        rows = tree.xpath(
+            "//div[contains(concat(' ', normalize-space(@class), ' '), ' lines ')]"
+            "[div[@name='entry']]"
+        )
+        entries = {}
+        current = None
+        for row in rows:
+            entry = row.xpath("string(div[@name='entry'])").strip()
+            partner = row.xpath("string(div[@name='partner'])").strip()
+            if entry:
+                current = entries.setdefault(entry, [])
+            if current is not None:
+                current.append(partner)
+        for move in self.invoice | invoice_2:
+            self.assertIn(move.name, entries)
+            partners = entries[move.name]
+            self.assertGreater(len(partners), 1)
+            self.assertEqual(partners[0], self.partner_a.name)
+            self.assertEqual(set(partners[1:]), {""})
+
+    def test_vat_report_html_cells(self):
+        """Each value of the VAT report sits whole in one span element, the
+        element that carries the optional ``style`` (20.0's QWeb drops the
+        attributes of a ``<t>``, so a ``<t t-att-style>`` styles nothing)."""
+        html = self._render(
+            "vat.report.wizard",
+            "account_financial_report.vat_report",
+            {
+                "date_from": self.date_from,
+                "date_to": self.today,
+                "based_on": "taxgroups",
+                "tax_detail": True,
+            },
+        )
+        tree = lxml.html.fromstring(html)
+        bold_rows = tree.xpath(
+            "//div[contains(concat(' ', normalize-space(@class), ' '), ' lines ')]"
+            "[contains(@style, 'font-weight: bold')]"
+        )
+        self.assertTrue(bold_rows)
+        for row in bold_rows:
+            cells = row.xpath("div")
+            self.assertEqual(len(cells), 4)
+            for cell in cells:
+                children = cell.getchildren()
+                self.assertEqual(len(children), 1)
+                self.assertEqual(children[0].tag, "span")
+                self.assertTrue(children[0].text_content().strip())
+                self.assertEqual(
+                    children[0].text_content().strip(), cell.text_content().strip()
                 )
 
     def test_vat_report_html(self):

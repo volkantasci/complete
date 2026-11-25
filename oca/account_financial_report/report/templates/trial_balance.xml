@@ -24,7 +24,7 @@
         </t>
         <t t-set="company_name" t-value="Company_Name" />
         <!--       <t t-set="res_company" t-value="company_id"/>-->
-        <t class="page">
+        <div class="page">
             <div class="row">
                 <h4
                     class="mt0"
@@ -175,7 +175,7 @@
                     </div>
                 </t>
             </t>
-        </t>
+        </div>
     </template>
     <template id="account_financial_report.report_trial_balance_filters">
         <div class="act_as_table data_table" style="width: 100%;">
