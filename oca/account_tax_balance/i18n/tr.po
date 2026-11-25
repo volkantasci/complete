@@ -248,9 +248,29 @@ msgid "Account Tax"
 msgstr "Hesap Vergisi"
 
 #. module: account_tax_balance
+#: model:ir.model.fields.selection,name:account_tax_balance.selection__wizard_open_tax_balances__target_move__all
+msgid "All Entries"
+msgstr "Tüm Yevmiye Kayıtları"
+
+#. module: account_tax_balance
+#: model:ir.model.fields.selection,name:account_tax_balance.selection__wizard_open_tax_balances__target_move__posted
+msgid "All Posted Entries"
+msgstr "Tüm Onaylanmış Yevmiye Kayıtları"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__balance_regular
+msgid "Balance"
+msgstr "Bakiye"
+
+#. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__balance_refund
 msgid "Balance Refund"
 msgstr "İade Bakiyesi"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__base_balance_regular
+msgid "Base Balance"
+msgstr "Matrah Bakiyesi"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__base_balance_refund
@@ -263,6 +283,11 @@ msgid "Base Total"
 msgstr "Matrah Toplamı"
 
 #. module: account_tax_balance
+#: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__company_ids
 msgid "Companies"
 msgstr "Firmalar"
@@ -271,6 +296,29 @@ msgstr "Firmalar"
 #: model:ir.module.module,summary:base.module_account_tax_balance
 msgid "Compute tax balances based on date range"
 msgstr "Vergi bakiyelerini tarih aralığına göre hesaplar"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__date_range_id
+msgid "Date Range"
+msgstr "Tarih Aralığı"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__display_name
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_bank_statement_line__financial_type
@@ -294,6 +342,34 @@ msgid "Has balance in period"
 msgstr "Dönemde bakiyesi var"
 
 #. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__id
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_tax_balance
+#: model:ir.model,name:account_tax_balance.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_tax_balance
+#: model:ir.model,name:account_tax_balance.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
+
+#. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
 msgid "Liquidity"
@@ -307,8 +383,26 @@ msgstr "Açık Vergiler"
 #. module: account_tax_balance
 #. odoo-python
 #: code:addons/account_tax_balance/models/account_move.py:0
+msgid "Other"
+msgstr "Diğer"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py:0
+msgid "Payable"
+msgstr "Borç"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py:0
 msgid "Payable refund"
 msgstr "Borç iadesi"
+
+#. module: account_tax_balance
+#. odoo-python
+#: code:addons/account_tax_balance/models/account_move.py:0
+msgid "Receivable"
+msgstr "Alacak"
 
 #. module: account_tax_balance
 #. odoo-python
@@ -321,6 +415,26 @@ msgstr "Alacak iadesi"
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
 msgid "Short Name"
 msgstr "Kısa Ad"
+
+#. module: account_tax_balance
+#: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__target_move
+msgid "Target Moves"
+msgstr "Hedef Kayıtlar"
+
+#. module: account_tax_balance
+#: model:ir.model,name:account_tax_balance.model_account_tax
+msgid "Tax"
+msgstr "Vergi"
+
+#. module: account_tax_balance
+#: model:ir.module.module,shortdesc:base.module_account_tax_balance
+msgid "Tax Balance"
+msgstr "Vergi Bakiyesi"
+
+#. module: account_tax_balance
+#: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
+msgid "Tax Group"
+msgstr "Vergi Grubu"
 
 #. module: account_tax_balance
 #: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_search_balance
@@ -340,6 +454,11 @@ msgstr "Vergi Bakiyeleri"
 #: model:ir.model.fields,field_description:account_tax_balance.field_wizard_open_tax_balances__to_date
 msgid "To Date"
 msgstr "Bitiş Tarihi"
+
+#. module: account_tax_balance
+#: model_terms:ir.ui.view,arch_db:account_tax_balance.view_tax_tree_balance
+msgid "Total"
+msgstr "Toplam"
 
 #. module: account_tax_balance
 #: model:ir.model.fields,field_description:account_tax_balance.field_account_tax__balance
@@ -391,6 +510,11 @@ msgstr "Açık Vergi Bakiyeleri Sihirbazı"
 #: code:addons/account_tax_balance/models/account_move.py:0
 msgid "liquidity"
 msgstr "likidite"
+
+#. module: account_tax_balance
+#: model_terms:ir.ui.view,arch_db:account_tax_balance.wizard_open_tax_balances
+msgid "or"
+msgstr "veya"
 
 #. module: account_tax_balance
 #. odoo-python
