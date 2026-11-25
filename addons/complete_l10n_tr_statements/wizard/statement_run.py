@@ -1,13 +1,26 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+import calendar
+import datetime
+
 from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models
+from odoo.exceptions import AccessError
 from odoo.fields import Command
 
 STATEMENT_REPORTS = {
     "balance": "complete_l10n_tr_statements.tr_st_bs",
     "income": "complete_l10n_tr_statements.tr_st_is",
 }
+
+
+def year_back(day):
+    """The same day one year earlier; the last day of a month stays the last day (28.02.2029
+    gives 29.02.2028, 29.02.2028 gives 28.02.2027)."""
+    back = day - relativedelta(years=1)
+    if day.day == calendar.monthrange(day.year, day.month)[1]:
+        back = back.replace(day=calendar.monthrange(back.year, back.month)[1])
+    return back
 
 
 class TrStatementRun(models.TransientModel):
@@ -36,7 +49,21 @@ class TrStatementRun(models.TransientModel):
         required=True,
         default=fields.Date.context_today,
         help="Balance sheet: the balances up to this date. Income statement: the fiscal year up "
-        "to this date. The previous period column is the same span one year earlier.",
+        "to this date, beside the same span of the previous year.",
+    )
+    previous = fields.Selection(
+        [
+            ("fiscal_year_end", "End of the Previous Fiscal Year"),
+            ("same_date", "Same Date One Year Earlier"),
+        ],
+        string="Previous Period Column",
+        required=True,
+        default="fiscal_year_end",
+        help="Balance sheet: the previous period is the closing balance sheet of the previous "
+        "fiscal year, or the balance sheet of the same date one year earlier.",
+    )
+    show_all_lines = fields.Boolean(
+        help="Show the lines without amounts too, as the printed form of the communiqué does.",
     )
     target_move = fields.Selection(
         [("posted", "Posted Entries"), ("all", "All Entries")],
@@ -46,14 +73,15 @@ class TrStatementRun(models.TransientModel):
     )
 
     @api.model
-    def _tr_spans(self, company, statement, date_end):
+    def _tr_spans(self, company, statement, date_end, previous="fiscal_year_end"):
         """(date_from, date_to) of the previous and of the current period."""
-        spans = []
-        for years_back in (1, 0):
-            end = date_end - relativedelta(years=years_back)
-            start = company.compute_fiscalyear_dates(end)["date_from"]
-            spans.append((start, end))
-        return spans
+        current_start = company.compute_fiscalyear_dates(date_end)["date_from"]
+        if statement == "balance" and previous == "fiscal_year_end":
+            previous_end = current_start - datetime.timedelta(days=1)
+        else:
+            previous_end = year_back(date_end)
+        previous_start = company.compute_fiscalyear_dates(previous_end)["date_from"]
+        return [(previous_start, previous_end), (current_start, date_end)]
 
     def _tr_column_label(self, label, date_from, date_to):
         lang = self.env["res.lang"]._lang_get(self.env.user.lang or "en_US")
@@ -66,7 +94,8 @@ class TrStatementRun(models.TransientModel):
         """The balance sheet is drawn up before the closing entry (kapanış kaydı) of its date.
 
         Closing entries are told apart by the closing type that account_fiscal_year_closing puts
-        on journal entries; without that module there is nothing to leave out.
+        on journal entries; without that module there is nothing to leave out. A closing entry
+        dated before the column's date stays: the opening entry that mirrors it follows.
         """
         if self.statement != "balance" or "closing_type" not in self.env["account.move"]._fields:
             return "[]"
@@ -75,12 +104,15 @@ class TrStatementRun(models.TransientModel):
 
     def _tr_instance(self):
         self.ensure_one()
+        if self.company_id not in self.env.companies:
+            raise AccessError(
+                self.env._("You may not run the statement of %s.", self.company_id.display_name)
+            )
         report = self.env.ref(STATEMENT_REPORTS[self.statement])
         labels = (self.env._("Previous Period"), self.env._("Current Period"))
+        spans = self._tr_spans(self.company_id, self.statement, self.date_end, self.previous)
         periods = []
-        for sequence, (label, (date_from, date_to)) in enumerate(
-            zip(labels, self._tr_spans(self.company_id, self.statement, self.date_end), strict=True)
-        ):
+        for sequence, (label, (date_from, date_to)) in enumerate(zip(labels, spans, strict=True)):
             periods.append(
                 Command.create(
                     {
@@ -106,6 +138,7 @@ class TrStatementRun(models.TransientModel):
                     "target_move": self.target_move,
                     "temporary": True,
                     "display_columns_description": False,
+                    "tr_st_show_all_lines": self.show_all_lines,
                     "period_ids": periods,
                 }
             )
