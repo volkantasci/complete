@@ -28,6 +28,8 @@ services:
     volumes:
       - odoo-data:/var/lib/odoo
       - ../addons:/mnt/extra-addons
+      - ../oca:/mnt/oca-addons
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
 
 volumes:
   db-data:
