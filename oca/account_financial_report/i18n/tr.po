@@ -751,20 +751,20 @@ msgstr "Tüm Onaylanmış Yevmiye Kayıtları"
 #. module: account_financial_report
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_journal_ledger_journal_table_header
 msgid "Amount Cur."
-msgstr "Döviz tutar."
+msgstr "Dövizli Tut."
 
 #. module: account_financial_report
 #. odoo-python
 #: code:addons/account_financial_report/report/journal_ledger_xlsx.py:0
 msgid "Amount Currency"
-msgstr "Döviz Tutarı"
+msgstr "Dövizli Tutar"
 
 #. module: account_financial_report
 #. odoo-python
 #: code:addons/account_financial_report/report/general_ledger_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_general_ledger_lines
 msgid "Amount cur."
-msgstr "Döviz tutar."
+msgstr "Dövizli tut."
 
 #. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_account_move_line__analytic_account_ids
@@ -1312,7 +1312,7 @@ msgstr "Yaşlandırılmış cari bakiye raporunun aralıklarını ayarlamak içi
 #. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_journal_ledger_report_wizard__move_target
 msgid "Move Target"
-msgstr "Hedef Hareketler"
+msgstr "Hedef Kayıtlar"
 
 #. module: account_financial_report
 #. odoo-python
