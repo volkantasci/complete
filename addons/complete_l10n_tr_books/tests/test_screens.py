@@ -212,6 +212,24 @@ class TestTrBookScreens(HttpCase):
         action = self._wizard("trial").button_export_html()
         self._shoot("12-trial-balance-book", action, IN_REPORT)
 
+    def test_14_journal_pdf(self):
+        """The printed journal, to check the carried totals at the page ends by eye."""
+        wizard = self._wizard("journal")
+        wizard.lines_per_page = 20
+        self.env.flush_all()
+        content, _kind = (
+            self.env["ir.actions.report"]
+            .with_context(force_report_rendering=True)
+            ._render_qweb_pdf(
+                "complete_l10n_tr_books.report_journal_book",
+                wizard.ids,
+                data=wizard._prepare_report_data(),
+            )
+        )
+        folder = pathlib.Path(odoo.tools.config["screenshots"])
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "14-journal-book.pdf").write_bytes(content)
+
     def test_13_wizard(self):
         action = "complete_l10n_tr_books.action_tr_trial_book"
         self._shoot("13-book-wizard", action, IN_WIZARD)

@@ -63,8 +63,24 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
   The ledger row takes the name of the account whose code is the prefix (padded with zeros), else
   the chart's bank or cash name for those prefixes, else its first account's name.
 - **Nakli yekün**: the PDF of the journal is laid out by the module in pages of a set number of
-  lines (wizard option, 36 by default); each page ends with the page total and the running total
+  lines (wizard option, 45 by default); each page ends with the page total and the running total
   (nakli yekün) and the next page begins with the total brought forward.
+
+- **Who**: the users who see Invoicing > Reporting (Community's Invoicing and read-only accounting
+  groups); the menu and the wizard carry both groups.
+
+## Screens
+
+As administrator of l10n_tr's demo company, current year, light and dark:
+[journal](../../assets/l10n_tr/10-journal-book.png)
+([dark](../../assets/l10n_tr/10-journal-book-dark.png)),
+[general ledger](../../assets/l10n_tr/11-general-ledger-book.png)
+([dark](../../assets/l10n_tr/11-general-ledger-book-dark.png)),
+[trial balance](../../assets/l10n_tr/12-trial-balance-book.png)
+([dark](../../assets/l10n_tr/12-trial-balance-book-dark.png)),
+[wizard](../../assets/l10n_tr/13-book-wizard.png)
+([dark](../../assets/l10n_tr/13-book-wizard-dark.png)). The report page stays white in the dark
+scheme, like the OCA reports.
 
 ## Left open
 
