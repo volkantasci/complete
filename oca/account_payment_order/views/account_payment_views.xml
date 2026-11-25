@@ -14,7 +14,7 @@
                     invisible="order_state != 'open'"
                     title="Update Payment Reference"
                     type="object"
-                    icon="fa-edit"
+                    icon="edit"
                 />
             </field>
         </field>
