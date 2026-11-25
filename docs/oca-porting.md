@@ -47,6 +47,15 @@ where each copy comes from. This page collects what the first ports (the account
 | Unaffected earnings | The generic chart creates two `equity_unaffected` accounts (999999, 999998) and the one-per-company rule is gone; account_financial_report's general ledger and trial balance wizards refuse such a company. Charts with one, such as `l10n_tr`, are not affected. Open. |
 | Tests as a plain user | Tests of `BaseCommon` classes run as a fresh user with only `base.group_user`; Community's own tests keep the class user with `_test_user_groups = None`, and so do the ports. |
 | Browser tests | `browser_js`'s `ready` must return a primitive (`!!document.querySelector(...)`); the tour helper's click can stall after a report iframe reloads, where a native `element.click()` works. |
+| QWeb `<t>` attributes | A `class` or `t-att-*` on a `<t>` is dropped (the log warns "unknown directives or unused attributes"): `<t class="page">` becomes `<div class="page">`, `<t t-att-style="style" t-out="x"/>` becomes a `<span>`. |
+| QWeb `t-set` | `t-set` reads only `t-value`, `t-valuef` or its content; `t-eval` is ignored. `<t t-set="x" t-eval="None"/>` becomes `t-value="None"`. |
+| Functions in report values | Plain Python helpers passed into report values (such as `formatLang`) are refused as "Unsafe function access" by safe_eval: use `t-options` widgets, e.g. `{'widget': 'monetary', 'display_currency': currency}`. |
+| Review state | `account.move.review_state` is required, default `no_review`; it also takes `todo`, `reviewed`, `supervised`, `anomaly`. 19.0's `checked = False` is `review_state in ('todo', 'anomaly')`; posting by an accountant leaves `no_review`. |
+| Shared JavaScript suites | `WebSuite` is a cross-module test: its methods receive the modules selected by `--test-tags` (all installed ones when none is named) and run their Hoot tests; `get_hoot_filters` is no longer called. |
+| Access rows | A row of `ir.access.csv` without a group restricts (ANDed, like a 19.0 global rule); a row with a group grants (ORed over the user's groups). Rows carry no `noupdate`: local changes go through `ir.access.customize()`. |
+| Charts with parent accounts | On `l10n_tr`, classes and groups are inactive parent accounts and ledger codes are padded to six digits; accounts that `chart_template` creates for journals have no parent unless the chart overrides `_get_account_parent_xmlid`. `account.code` is company-dependent: read it `with_company`. |
+| Cache in tests | `env.clear()` is deprecated: use `env.invalidate_all()` or `env.transaction.clear()`. |
+| Browser test logs | `browser_js` echoes its code into the log, so the error strings of its checks read like errors: put the checks in a tour in `web.assets_tests`. |
 
 ## Screens of the wave 1 ports
 
