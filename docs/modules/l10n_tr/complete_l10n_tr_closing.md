@@ -71,3 +71,14 @@ counted twice.
   of a company coming from another ledger are not built.
 - One target per reflection rule: a split (for example 730 partly to 152 or 620) is posted by
   hand through the reflection account before step 1, which then reflects only the rest.
+
+## Screens
+
+The Turkish demo company, current year, steps run on the demo data in the test's transaction
+(`TR1_SCREENS=1`, tag `complete_l10n_tr_closing_screens`).
+
+| Screen | Light | Dark |
+|---|---|---|
+| The closing of the year with its steps | [light](../../assets/l10n_tr/20-closing-steps.png) | [dark](../../assets/l10n_tr/20-closing-steps-dark.png) |
+| A generated draft entry (tax step) for review | [light](../../assets/l10n_tr/21-draft-entry.png) | [dark](../../assets/l10n_tr/21-draft-entry-dark.png) |
+| The cost reflection rules (7/A) | [light](../../assets/l10n_tr/22-reflection-rules.png) | [dark](../../assets/l10n_tr/22-reflection-rules-dark.png) |
