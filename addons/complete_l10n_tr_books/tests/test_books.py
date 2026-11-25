@@ -6,6 +6,7 @@ import io
 from datetime import date
 
 from odoo.exceptions import AccessError
+from odoo.fields import Command
 from odoo.tests import tagged
 
 from .common import TrBooksDataCase
@@ -93,20 +94,89 @@ class TestBooks(TrBooksDataCase):
 
     def test_opening_balances(self):
         # within the year: the entries before the start date
-        book = self.wizard("trial", date_from=date(2025, 2, 1))._tr_trial_data()
+        book = self.wizard(
+            "trial", date_from=date(2025, 2, 1), trial_totals="period"
+        )._tr_trial_data()
         self.assertTrue(book["with_opening"])
         totals = book["totals"]
         self.assertAlmostEqual(totals["opening_debit"], totals["opening_credit"])
         self.assertAlmostEqual(totals["opening_debit"], 10000.0)
         self.assertAlmostEqual(totals["debit_balance"], totals["credit_balance"])
         # all earlier entries: the 2024 entry is brought forward
-        book = self.wizard("trial", opening_mode="all")._tr_trial_data()
+        book = self.wizard("trial", opening_mode="all", trial_totals="period")._tr_trial_data()
         cash = next(row for row in book["rows"] if row["code"] == self.cash.code)
         self.assertAlmostEqual(cash["opening_debit"], 300.0)
         self.assertAlmostEqual(book["totals"]["debit_balance"], book["totals"]["credit_balance"])
         ledger = self.wizard("ledger", opening_mode="all")._tr_ledger_data()
         cash = next(acc for acc in ledger["accounts"] if acc["code"] == self.cash.code)
         self.assertAlmostEqual(cash["opening"], 300.0)
+
+    def test_trial_balance_cumulative(self):
+        """By default the totals run from the first day of the fiscal year (Turkish practice),
+        whatever the start date; earlier balances brought forward count like an opening entry.
+        """
+        book = self.wizard(
+            "trial", date_from=date(2025, 2, 1), date_to=date(2025, 2, 28)
+        )._tr_trial_data()
+        self.assertTrue(book["cumulative"])
+        self.assertFalse(book["with_opening"])
+        self.assertEqual(book["totals_from"], date(2025, 1, 1))
+        self.assertAlmostEqual(book["totals"]["debit"], 10000.0 + 4000.0 + 1200.0 + 800.0)
+        self.assertAlmostEqual(book["totals"]["debit"], book["totals"]["credit"])
+        book = self.wizard("trial", opening_mode="all")._tr_trial_data()
+        cash = next(row for row in book["rows"] if row["code"] == self.cash.code)
+        self.assertAlmostEqual(cash["debit"], 10000.0 + 700.0 + 300.0)
+        self.assertAlmostEqual(book["totals"]["debit"], 16750.0 + 300.0)
+        self.assertAlmostEqual(book["totals"]["debit"], book["totals"]["credit"])
+        self.assertAlmostEqual(book["totals"]["debit_balance"], book["totals"]["credit_balance"])
+
+    def test_earlier_profit_and_loss_on_unaffected_earnings(self):
+        self.entry(date(2024, 12, 1), self.cash, self.sales, 500.0, label="Old sale")
+        unaffected = self.company.get_unaffected_earnings_account()
+        book = self.wizard("trial", opening_mode="all", trial_totals="period")._tr_trial_data()
+        row = next(row for row in book["rows"] if row["code"] == unaffected.code)
+        self.assertAlmostEqual(row["opening_credit"], 500.0)
+        self.assertNotIn("", [row["code"] for row in book["rows"]])
+
+    def test_hide_empty_off_lists_every_account(self):
+        expense = self.env["account.chart.template"].with_company(self.company).ref("tr770")
+        shown = self.wizard("trial", hide_empty=False, trial_level="detail")._tr_trial_data()
+        row = next(row for row in shown["rows"] if row["code"] == expense.code)
+        self.assertEqual((row["debit"], row["credit"]), (0.0, 0.0))
+        hidden = self.wizard("trial", trial_level="detail")._tr_trial_data()
+        self.assertNotIn(expense.code, [row["code"] for row in hidden["rows"]])
+        self.assertAlmostEqual(shown["totals"]["debit"], hidden["totals"]["debit"])
+        ledger = self.wizard("ledger", hide_empty=False)._tr_ledger_data()
+        self.assertIn(expense.code, [account["code"] for account in ledger["accounts"]])
+
+    def test_long_entry_goes_on_with_its_heading(self):
+        lines = [(self.cash, 10.0, 0.0)] * 6 + [(self.sales, 0.0, 60.0)]
+        long_move = self.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": date(2025, 3, 20),
+                "journal_id": self.misc.id,
+                "line_ids": [
+                    Command.create({"account_id": acc.id, "debit": debit, "credit": credit})
+                    for acc, debit, credit in lines
+                ],
+            }
+        )
+        long_move.action_post()
+        pages = self.journal(lines_per_page=6)["pages"]
+        for page in pages:
+            self.assertEqual(page["rows"][0]["kind"], "entry", "a page starts with a heading")
+            self.assertLessEqual(len(page["rows"]), 6)
+            self.assertNotEqual(page["rows"][-1]["kind"], "entry", "no heading alone at the foot")
+        continued = [page["rows"][0] for page in pages if page["rows"][0].get("continued")]
+        self.assertTrue(continued)
+        self.assertEqual({row["entry"]["move_id"] for row in continued}, {long_move.id})
+        # a short entry is never split: every page but the long entry's holds whole entries
+        for page in pages:
+            entry_ids = {row["entry"]["move_id"] for row in page["rows"]}
+            if long_move.id not in entry_ids:
+                kinds = [row["kind"] for row in page["rows"]]
+                self.assertEqual(kinds.count("entry"), kinds.count("total"))
 
     def render_html(self, wizard):
         data = wizard._prepare_report_data()
@@ -160,6 +230,31 @@ class TestBooks(TrBooksDataCase):
         )
         with self.assertRaises(AccessError):
             self.env["complete.tr.book.wizard"].with_user(employee).create({"book": "journal"})
+        # a user of another company only cannot make this company's books
+        other = self.env["res.company"].create({"name": "Other Company"})
+        outsider = users.create(
+            {
+                "name": "Outsider",
+                "login": "tr_books_outsider",
+                "company_id": other.id,
+                "company_ids": [other.id],
+                "group_ids": [self.env.ref("account.group_account_invoice").id],
+            }
+        )
+        with self.assertRaises(AccessError):
+            self.env["complete.tr.book.wizard"].with_user(outsider).create(
+                {
+                    "book": "trial",
+                    "company_id": self.company.id,
+                    "date_from": date(2025, 1, 1),
+                    "date_to": date(2025, 12, 31),
+                }
+            )._tr_trial_data()
+        # a user of the root company without one of its branches neither
+        branch = self.env["res.company"].create({"name": "Branch", "parent_id": self.company.id})
+        with self.assertRaisesRegex(AccessError, "all its branches"):
+            self.wizard("trial").with_user(billing)._tr_trial_data()
+        self.assertTrue(branch)
 
     def test_turkish_terms(self):
         """The books read in the regulation's Turkish words."""

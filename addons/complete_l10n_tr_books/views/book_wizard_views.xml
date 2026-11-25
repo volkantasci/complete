@@ -33,6 +33,7 @@
                         <field name="lines_per_page" invisible="book != 'journal'" />
                         <field name="ledger_level" invisible="book != 'ledger'" />
                         <field name="trial_level" invisible="book != 'trial'" />
+                        <field name="trial_totals" invisible="book != 'trial'" />
                         <field name="opening_mode" invisible="book == 'journal'" />
                         <field name="hide_empty" invisible="book == 'journal'" />
                     </group>

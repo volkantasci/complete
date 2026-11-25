@@ -116,6 +116,10 @@
                                         <t t-if="row['entry']['ref']">
                                             (<span t-out="row['entry']['ref']" />)
                                         </t>
+                                        <span
+                                            t-if="row.get('continued')"
+                                            class="o_tr_continued"
+                                        >(continued)</span>
                                     </td>
                                 </tr>
                                 <tr
@@ -351,6 +355,10 @@
             />
             <div class="o_tr_book_sheet o_tr_book_last">
                 <t t-call="complete_l10n_tr_books.tr_book_sheet_head" sheet_number="False" />
+                <div t-if="book['cumulative']" class="o_tr_totals_note">
+                    <span>Cumulative totals from</span>
+                    <span t-out="book['totals_from']" t-options="{'widget': 'date'}" />
+                </div>
                 <table class="o_tr_trial">
                     <thead>
                         <tr>

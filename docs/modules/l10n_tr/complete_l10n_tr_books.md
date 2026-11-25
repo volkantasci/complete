@@ -23,21 +23,32 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
 
 ## Choices
 
-- **Entry number (madde no)**: posted entries of the company, all journals, numbered per fiscal
+- **Legal entity**: the books belong to the legal entity, the root company with its branches.
+  Numbers, fiscal years, lock date and stored date are the root company's; branch entries are
+  numbered, listed and stored with the root's. A user needs access to every company of the
+  entity to make its books.
+- **Entry number (madde no)**: posted entries of the legal entity, all journals, numbered per fiscal
   year in the order of date, then of posting. The fiscal year is the one of account_fiscal_year
   covering the date when defined, else the one from the company's fiscal year end
   (`compute_fiscalyear_dates`, which account_fiscal_year extends). The posting order is a counter
   the module gives each entry when it is posted (a reposted entry takes a new place). Entries
-  posted before the module was installed get the counter in the order of their ids.
+  posted before the module was installed get the counter in the order of their ids, and an entity
+  already locked at install stores its numbers then. Numbers are computed in SQL (a window over
+  the fiscal year, or a count for one entry); the posting order of a batch is set in one
+  statement; a reset entry loses its place.
 - **Live numbers until the period is locked**: while a period is open, numbers are computed when a
   book is made, so an entry posted later with an earlier date takes its place and the entries
   after it move up by one (renumbered). When the company's lock date moves forward, the numbers
   of every posted entry up to that date are **stored** on the entry and never recomputed. The
   lock date used is the **global lock date** (`fiscalyear_lock_date`) or the **hard lock date**,
-  whichever is later: they are the only Community lock dates that close every journal (the sales,
+  whichever is later, as Community applies them over the parent companies without user
+  exceptions: they are the only Community lock dates that close every journal (the sales,
   purchase and tax lock dates close only part of the entries, so they do not freeze a book). The
   stored-until date of the company only moves forward; lowering the lock date later does not
-  unstore numbers.
+  unstore numbers. Storing locks the company row (one storing at a time) and only fills empty
+  numbers. The stored fields cannot be written from outside the module (nor set at creation).
+- **Fiscal years after storing**: a fiscal year (account_fiscal_year) that starts on or before
+  the stored date cannot be created, changed or deleted, since it would renumber printed books.
 - **A late entry in a locked period**: Community does not let an entry be dated in a locked period.
   It refuses to change the date of a posted entry into a locked period, to reset such an entry to
   draft, or to write a posted entry there (`_check_fiscal_lock_dates`); when an entry dated in a
@@ -45,9 +56,14 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
   not refuse the posting itself), so the entry is numbered in the open period after the stored
   ones. The module adds its own refusal on top: an entry whose date falls on or before the stored
   date may not be posted, reset to draft or redated, even by a user who holds a lock-date
-  exception (`account.lock_exception`) that lets Community through. Corrections go into the open
-  period as new entries.
-- **Data**: the module reads posted journal items itself (one query per book): the OCA journal
+  exception (`account.lock_exception`) that lets Community through: an exception is a temporary
+  permission to work in a closed period, but the numbers printed from that period are already
+  final, and an entry slipped in there would either break the sequence of the printed book or
+  have no number at all. Corrections go into the open period as new entries; a reversal of a
+  locked entry, an exchange difference or a bank write-off made later land in the open period
+  and are numbered there.
+- **Data**: the module reads posted journal items itself in SQL (one query per book, after the
+  check of the right to read journal items): the OCA journal
   ledger groups entries by journal and numbers nothing, which does not fit an article-numbered
   book. It reuses the OCA report framework: its abstract wizard (company, label length, the View,
   PDF and Excel buttons), its paper format, its HTML container and its internal layout, and the
@@ -57,15 +73,22 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
   Kebir and the Mizan offer an opening balance before the start date: of the fiscal year so far
   (default), or of all earlier entries (balance-sheet accounts carried forward, earlier years'
   profit and loss on the unaffected earnings account), for companies that keep no opening entry.
-  The journal's totals equal the Mizan's debit and credit totals for the same dates.
+- **Mizan totals**: by Turkish practice the debit and credit totals are cumulative from the first
+  day of the fiscal year (opening entry included) to the end date; this is the default, and
+  balances brought forward from earlier years (opening "all") count in them like an opening
+  entry. The option "period only" gives the totals of the chosen period with the balance before
+  it in opening columns. For a year from its first day the journal's totals equal the Mizan's.
+  With "hide accounts without amounts" unticked, every active account of the entity is listed.
 - **Three-digit level**: an account belongs to the ledger account of its first three code
   characters, read in the report company (so 1200001, a seventh-digit sub-account, is under 120).
   The ledger row takes the name of the account whose code is the prefix (padded with zeros), else
   the chart's bank or cash name for those prefixes, else its first account's name.
 - **Nakli yekün**: the PDF of the journal is laid out by the module in pages of a set number of
   lines (wizard option, 45 by default); each page ends with the page total and the running total
-  (nakli yekün) and the next page begins with the total brought forward.
-
+  (nakli yekün) and the next page begins with the total brought forward. An entry that does not
+  fit on what is left of a page starts the next one; an entry longer than a page goes on with its
+  heading repeated, marked "(continued)". The spreadsheet has the entry totals; its texts are
+  written as text, never as formulas.
 - **Who**: the users who see Invoicing > Reporting (Community's Invoicing and read-only accounting
   groups); the menu and the wizard carry both groups.
 
@@ -88,4 +111,4 @@ scheme, like the OCA reports.
   certification: not part of the software.
 - e-Defter (the XBRL GL books of the Revenue Administration) is out of scope; the entry number is
   the one the e-Defter would use if the company keeps the same order.
-- Multi-company groups: each company has its own numbering; branches are not merged.
+- Separate legal entities (companies without a common root) keep separate books.
