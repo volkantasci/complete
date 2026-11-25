@@ -45,4 +45,14 @@ dark:
 | General ledger, current year | [light](assets/oca_spike/01-general-ledger.png) | [dark](assets/oca_spike/01-general-ledger-dark.png) | The report body stays a white page under the dark control panel. |
 | Trial balance, current year | [light](assets/oca_spike/02-trial-balance.png) | [dark](assets/oca_spike/02-trial-balance-dark.png) | As the ledger; a print footer (time stamp, page mark) shows at the table's lower left; no total row (upstream design). |
 | Bank reconciliation | [light](assets/oca_spike/03-bank-reconcile.png) | [dark](assets/oca_spike/03-bank-reconcile-dark.png) | "View move" keeps a light blue fill that glares in dark; the rest follows the theme. |
-| Asset depreciation board | [light](assets/oca_spike/04-asset-board.png) | [dark](assets/oca_spike/04-asset-board-dark.png) | The "Journal Entries" and "Compute" icons show as a dash in both schemes (Font Awesome names). |
+| Asset depreciation board | [light](assets/oca_spike/04-asset-board.png) | [dark](assets/oca_spike/04-asset-board-dark.png) | The "Journal Entries" and "Compute" icons showed as a dash in both schemes (Font Awesome names); they now use 20.0 names and show their icons (the screens predate the fix). |
+
+## Known look points
+
+Seen on the spike's screens and left as they are:
+
+- The HTML report page (general ledger, trial balance and the other reports) stays white in the
+  dark scheme.
+- The print footer (time stamp, page mark) shows on the HTML report page.
+- The "View move" button of the bank reconciliation keeps its light blue colour in the dark
+  scheme.
