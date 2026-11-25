@@ -18,3 +18,4 @@ from . import test_target_move
 from . import test_utc_midnight
 from . import test_mis_report_instance_annotation
 from . import test_widget_browser
+from . import test_multi_company_access
