@@ -5,7 +5,7 @@
 from collections import defaultdict
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 BOOK_REPORTS = {
     "journal": "complete_l10n_tr_books.report_journal_book",
@@ -433,7 +433,26 @@ class CompleteTrBookWizard(models.TransientModel):
                 else:
                     result += debit - credit
             if not company.currency_id.is_zero(result):
-                unaffected = company.sudo().get_unaffected_earnings_account()
+                unaffected = (
+                    self.env["account.account"]
+                    .sudo()
+                    .search(
+                        [
+                            *self.env["account.account"]._check_company_domain(company),
+                            ("account_type", "=", "equity_unaffected"),
+                        ],
+                        limit=1,
+                    )
+                )
+                if not unaffected:
+                    raise UserError(
+                        self.env._(
+                            '%(company)s has no account of the type "Current Year Earnings" '
+                            "to carry the profit and loss of earlier years forward. Create one "
+                            "or bring the balances of the fiscal year only.",
+                            company=company.name,
+                        )
+                    )
                 balances[unaffected.id] += result
         return {
             key: value for key, value in balances.items() if not company.currency_id.is_zero(value)

@@ -4,6 +4,7 @@
 Community makes by itself around a locked period."""
 
 from datetime import date, datetime, timedelta
+from unittest.mock import patch
 
 from odoo.exceptions import UserError, ValidationError
 from odoo.fields import Command
@@ -108,8 +109,8 @@ class TestEntityAndGuards(TrBooksCase):
             )
 
     def test_entry_created_posted(self):
-        """Community refuses to create an entry already posted; the module checks such a
-        creation too (a place in the posting order, the stored period), should it come."""
+        """Community refuses to create an entry already posted; should a module do it, the
+        books' creation step gives it a place and checks the stored period."""
         values = {
             "move_type": "entry",
             "journal_id": self.misc.id,
@@ -121,6 +122,28 @@ class TestEntityAndGuards(TrBooksCase):
         }
         with self.assertRaises(UserError):
             self.env["account.move"].create({**values, "date": date(2025, 2, 3)})
+        self.entry(date(2025, 1, 10), self.cash, self.sales, 10.0)
+        self.company.fiscalyear_lock_date = date(2025, 1, 31)
+
+        def created_posted(day):
+            # as a module creating it posted would leave it: posted, no place yet
+            move = self.entry(day, self.cash, self.sales, 5.0, post=False)
+            self.env.flush_all()
+            self.env.cr.execute("UPDATE account_move SET state = 'posted' WHERE id = %s", [move.id])
+            self.env.cr.execute(
+                "UPDATE account_move_line SET parent_state = 'posted' WHERE move_id = %s",
+                [move.id],
+            )
+            self.env.invalidate_all()
+            return move
+
+        open_move = created_posted(date(2025, 2, 3))
+        self.assertFalse(open_move.tr_book_posting_seq)
+        open_move._tr_book_after_create()
+        self.assertTrue(open_move.tr_book_posting_seq)
+        self.assertEqual(self.numbers(open_move), [2])
+        with self.assertRaisesRegex(UserError, "numbered and stored"):
+            created_posted(date(2025, 1, 20))._tr_book_after_create()
 
     def test_reset_to_draft_leaves_the_posting_order(self):
         move = self.entry(date(2025, 1, 10), self.cash, self.sales, 10.0)
@@ -132,7 +155,18 @@ class TestEntityAndGuards(TrBooksCase):
         self.entry(date(2025, 1, 10), self.cash, self.sales, 10.0)
         self.company.fiscalyear_lock_date = date(2025, 3, 31)
         years = self.env["account.fiscal.year"]
-        with self.assertRaisesRegex(ValidationError, "would change their numbering"):
+        # the calendar year the company already used: allowed, the books do not change
+        calendar = years.create(
+            {
+                "name": "2025",
+                "date_from": date(2025, 1, 1),
+                "date_to": date(2025, 12, 31),
+                "company_id": self.company.id,
+            }
+        )
+        calendar.name = "FY 2025"
+        calendar.unlink()
+        with self.assertRaisesRegex(ValidationError, "change their numbering"):
             years.create(
                 {
                     "name": "Special 2025",
@@ -149,8 +183,25 @@ class TestEntityAndGuards(TrBooksCase):
                 "company_id": self.company.id,
             }
         )
-        with self.assertRaisesRegex(ValidationError, "would change their numbering"):
+        with self.assertRaisesRegex(ValidationError, "change their numbering"):
             later.date_from = date(2025, 3, 1)
+
+    def test_lock_far_in_the_future(self):
+        """A lock date years ahead stores in one round per year with entries."""
+        first = self.entry(date(2025, 1, 10), self.cash, self.sales, 10.0)
+        second = self.entry(date(2026, 5, 10), self.cash, self.sales, 10.0)
+        rounds = []
+        original = type(self.company)._tr_book_fiscal_year
+
+        def counted(company, day):
+            rounds.append(day)
+            return original(company, day)
+
+        with patch.object(type(self.company), "_tr_book_fiscal_year", counted):
+            self.company.fiscalyear_lock_date = date(2999, 12, 31)
+        self.assertEqual([first.tr_book_entry_no, second.tr_book_entry_no], [1, 1])
+        self.assertEqual(self.company.tr_book_stored_until, date(2999, 12, 31))
+        self.assertLessEqual(len(rounds), 4)
 
     def test_reversal_of_a_locked_entry_goes_to_the_open_period(self):
         march = self.entry(date(2025, 3, 10), self.cash, self.sales, 100.0)

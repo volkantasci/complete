@@ -69,12 +69,16 @@ class AccountMove(models.Model):
             for vals in vals_list:
                 self._tr_book_check_protected(vals)
         moves = super().create(vals_list)
-        # an entry may be created posted (without _post): it takes its place and is checked
-        posted = moves.filtered(lambda m: m.state == "posted")
+        moves._tr_book_after_create()
+        return moves
+
+    def _tr_book_after_create(self):
+        """An entry created posted (without _post, which Community refuses today but a module
+        may do): it takes its place in the posting order and is checked like a posting."""
+        posted = self.filtered(lambda m: m.state == "posted")
         if posted:
             posted._tr_book_take_posting_places()
             posted._tr_book_check_stored_period()
-        return moves
 
     def _post(self, soft=True):
         posted = super()._post(soft=soft)
