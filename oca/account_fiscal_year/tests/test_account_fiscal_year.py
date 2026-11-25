@@ -130,3 +130,25 @@ class TestFiscalPosition(common.TransactionCase):
             "2017-06-01",
             "2017-09-30",
         )
+
+    def test_fiscal_year_dates_for_a_billing_user(self):
+        """A user without the accounting groups gets the fiscal year dates too:
+        Odoo 20.0 calls compute_fiscalyear_dates on its dashboard and when posting."""
+        company = self.env.ref("base.main_company")
+        self.env["account.fiscal.year"].create(
+            {
+                "name": "FY 2017 shifted",
+                "date_from": "2017-02-01",
+                "date_to": "2018-01-31",
+                "company_id": company.id,
+            }
+        )
+        for groups in ("account.group_account_invoice", "account.group_account_readonly"):
+            user = common.new_test_user(
+                self.env, login=f"fy_{groups.split('.')[1]}", groups=f"base.group_user,{groups}"
+            )
+            res = company.with_user(user).compute_fiscalyear_dates(
+                fields.Date.from_string("2017-06-01")
+            )
+            self.assertEqual(res["date_from"], fields.Date.from_string("2017-02-01"))
+            self.assertEqual(res["date_to"], fields.Date.from_string("2018-01-31"))

@@ -39,7 +39,9 @@ class ResCompany(models.Model):
         """
         self.ensure_one()
 
-        AccountFiscalYear = self.env["account.fiscal.year"]
+        # Core 20.0 calls this method for every user (the Invoicing dashboard, posting):
+        # reading the fiscal year must not need the accounting groups.
+        AccountFiscalYear = self.env["account.fiscal.year"].sudo()
 
         # Search a fiscal year record containing the date.
         fiscalyear = AccountFiscalYear._get_fiscal_year(
