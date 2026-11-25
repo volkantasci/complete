@@ -3,48 +3,14 @@
 
 from odoo.tests import HttpCase, tagged
 
-# Opens the preview of a report instance (the mis_report_widget field widget),
-# checks the KPI table and the action icons, toggles the wide display and adds
-# an annotation through the annotation dialog.
-WIDGET_JS = """
-const wait = async (selector) => {
-    for (let i = 0; i < 150; i++) {
-        const el = document.querySelector(selector);
-        if (el) {
-            return el;
-        }
-        await new Promise((resolve) => setTimeout(resolve, 100));
-    }
-    throw new Error("Element not found: " + selector);
-};
-(async () => {
-    const cell = await wait(".oe_mis_builder_content tbody td.mis_builder_amount");
-    if (!cell.textContent.includes("42")) {
-        throw new Error("Unexpected KPI cell: " + cell.textContent);
-    }
-    for (const icon of ["refresh", "print", "download", "fullscreen"]) {
-        await wait(`.oe_mis_builder_content .oi[data-icon='${icon}']`);
-    }
-    document.querySelector("#icon_resize").closest("button").click();
-    await wait("#icon_resize[data-icon='fullscreen_exit']");
-    (await wait(".oe_mis_builder_content a.js_tag")).click();
-    const textarea = await wait(".modal textarea");
-    textarea.value = "widget note";
-    textarea.dispatchEvent(new Event("input", {bubbles: true}));
-    [...document.querySelectorAll(".modal button")]
-        .find((b) => b.textContent.trim() === "Confirm")
-        .click();
-    const note = await wait(".oe_mis_builder_footnote_table tr");
-    if (!note.textContent.includes("widget note")) {
-        throw new Error("Annotation not shown: " + note.textContent);
-    }
-    console.log("test successful");
-})().catch((e) => console.error("mis widget: " + (e.message || e)));
-"""
-
 
 @tagged("post_install", "-at_install")
 class TestMisReportWidgetBrowser(HttpCase):
+    """Opens the preview of a report instance (the mis_report_widget field
+    widget), checks the KPI table and the action icons, toggles the wide display
+    and adds an annotation through the cell menu and the annotation dialog
+    (tour mis_builder_widget_preview)."""
+
     def test_widget_preview(self):
         admin = self.env.ref("base.user_admin")
         admin.group_ids += self.env.ref("mis_builder.group_edit_annotation")
@@ -80,6 +46,10 @@ class TestMisReportWidgetBrowser(HttpCase):
             with self.subTest(show_filters=show_filters):
                 instance.widget_show_filters = show_filters
                 self._open_preview(instance)
+                annotation = self.env["mis.report.instance.annotation"].search(
+                    [("period_id.report_instance_id", "=", instance.id)]
+                )
+                self.assertEqual(annotation.note, "widget note")
 
     def _open_preview(self, instance):
         self.env["mis.report.instance.annotation"].search([]).unlink()
@@ -93,9 +63,8 @@ class TestMisReportWidgetBrowser(HttpCase):
                 "view_id": values["view_id"],
             }
         )
-        self.browser_js(
+        self.start_tour(
             f"/odoo/action-{action.id}",
-            WIDGET_JS,
-            ready="!!document.querySelector('.oe_mis_builder_content')",
+            "mis_builder_widget_preview",
             login="admin",
         )
