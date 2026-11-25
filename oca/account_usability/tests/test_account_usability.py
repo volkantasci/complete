@@ -34,8 +34,7 @@ class TestAccountUsability(TransactionCase):
     def test_accounting_group_names_translated(self):
         """Once Turkish is installed (the account terms loaded for it), the
         groups read the Turkish names of the glossary, not core's Turkish names.
-        Another language keeps core's names of Auditor and Full Accounting and
-        shows the English name of Billing and Bank Journals."""
+        Another language keeps core's names of the three groups."""
         for code in ("tr_TR", "fr_FR"):
             self.env["res.lang"]._activate_lang(code)
         self.env["ir.module.module"]._load_module_terms(
@@ -51,7 +50,7 @@ class TestAccountUsability(TransactionCase):
                 "account.group_account_readonly": (
                     "Afficher les fonctionnalités de comptabilité - Lecture seule"
                 ),
-                "account.group_account_basic": "Billing and Bank Journals",
+                "account.group_account_basic": "Basique",
                 "account.group_account_user": (
                     "Montrer les fonctions de comptabilité complètes"
                 ),

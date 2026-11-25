@@ -2,18 +2,12 @@
 from odoo import api, models
 
 # The names security/res_groups.xml gives to the account groups, in the
-# languages that need more than the English name written there. A value of
-# False drops the language's translation, so that the English name shows:
-# core's translations of group_account_basic say "Basic", which does not say
-# what the group gives (billing and bank journals). Core's translations of the
-# two other groups ("Show Accounting Features - Readonly", "Show Full
-# Accounting Features") say what Auditor and Full Accounting say: they stay.
+# languages that need more than the English name written there: Turkish, from
+# docs/modules/accounting-terms-tr.md. Other languages keep core's translations
+# of the groups, so that no language loses a name it had.
 ACCOUNTING_GROUP_NAMES = {
     "account.group_account_readonly": {"tr_TR": "Denetçi"},
-    "account.group_account_basic": {
-        "tr_TR": "Faturalama ve Banka Yevmiyeleri",
-        "*": False,
-    },
+    "account.group_account_basic": {"tr_TR": "Faturalama ve Banka Yevmiyeleri"},
     "account.group_account_user": {"tr_TR": "Tam Muhasebe"},
 }
 
@@ -37,10 +31,6 @@ class ResGroups(models.Model):
             group = self.env.ref(xmlid, raise_if_not_found=False)
             if not group:
                 continue
-            translations = {
-                lang: names[lang] if lang in names else names["*"]
-                for lang in langs
-                if lang in names or "*" in names
-            }
+            translations = {lang: names[lang] for lang in langs if lang in names}
             if translations:
                 group.sudo().update_field_translations("name", translations)
