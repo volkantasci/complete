@@ -14,3 +14,4 @@ kept under its upstream name with its copyright and licence notices, its authors
 | account_reconcile_oca | OCA/account-reconcile | 19.0 | fa7be059a06dc87a2df84926b40183a77e409ece | 2026-11-25 | Query and SQL API moves, _table_query to _table_sql, ir.access.csv, checked to review_state, acc_number to account_number, t-esc to t-out, JavaScript moved to Owl 3; tests: rate dates one day earlier, expect.step, WebSuite modules argument. |
 | account_asset_management | OCA/account-financial-tools | 19.0 | 837651fa356c8499648bb70617ef6914a70830d6 | 2026-11-25 | Access CSV and record rules merged into ir.access.csv; nothing else. |
 | account_tax_balance | OCA/account-financial-reporting | 20.0 | f8f25b2ad59940ac487eb89869109164e40416ff | 2026-11-25 | Nothing: already on 20.0 upstream. |
+| account_fiscal_year | OCA/account-financial-tools | 19.0 | 837651fa356c8499648bb70617ef6914a70830d6 | 2026-11-25 | Access CSV and record rule merged into ir.access.csv; nothing else. |
