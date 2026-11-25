@@ -250,6 +250,33 @@ msgid "Account Lock Date Update"
 msgstr "Muhasebe Kilit Tarihi Güncelleme"
 
 #. module: account_lock_date_update
+#: model_terms:ir.ui.view,arch_db:account_lock_date_update.account_update_lock_date_form_view
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: account_lock_date_update
+#: model:ir.model,name:account_lock_date_update.model_res_company
+#: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_lock_date_update
+#: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_lock_date_update
+#: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_lock_date_update
+#: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__display_name
+#: model:ir.model.fields,field_description:account_lock_date_update.field_res_company__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_lock_date_update
 #: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__fiscalyear_lock_date
 msgid "Global Lock Date"
 msgstr "Genel Kilit Tarihi"
@@ -258,6 +285,12 @@ msgstr "Genel Kilit Tarihi"
 #: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__hard_lock_date
 msgid "Hard Lock Date"
 msgstr "Kesin Kilit Tarihi"
+
+#. module: account_lock_date_update
+#: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__id
+#: model:ir.model.fields,field_description:account_lock_date_update.field_res_company__id
+msgid "ID"
+msgstr "Kimlik"
 
 #. module: account_lock_date_update
 #: model:ir.model.fields,help:account_lock_date_update.field_account_update_lock_date__fiscalyear_lock_date
@@ -288,6 +321,16 @@ msgstr "Bu tarihten önce ve bu tarih dahil olmak üzere satış yevmiye kayıtl
 #: model_terms:ir.ui.view,arch_db:account_lock_date_update.account_update_lock_date_form_view
 msgid "Irreversible Lock Date"
 msgstr "Geri Alınamaz Kilit Tarihi"
+
+#. module: account_lock_date_update
+#: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_lock_date_update
+#: model:ir.model.fields,field_description:account_lock_date_update.field_account_update_lock_date__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
 
 #. module: account_lock_date_update
 #: model:ir.actions.act_window,name:account_lock_date_update.account_update_lock_date_act_window
@@ -322,9 +365,20 @@ msgid "Unreconciled Transactions"
 msgstr "Mutabakatsız İşlemler"
 
 #. module: account_lock_date_update
+#: model_terms:ir.ui.view,arch_db:account_lock_date_update.account_update_lock_date_form_view
+msgid "Update"
+msgstr "Güncelle"
+
+#. module: account_lock_date_update
 #: model:ir.model,name:account_lock_date_update.model_account_update_lock_date
 msgid "Wizard to Update Accounting Lock Dates"
 msgstr "Muhasebe Kilit Tarihlerini Güncelleme Sihirbazı"
+
+#. module: account_lock_date_update
+#. odoo-python
+#: code:addons/account_lock_date_update/wizards/account_update_lock_date.py:0
+msgid "You are not allowed to execute this action."
+msgstr "Bu işlemi yapmaya yetkiniz yok."
 
 #. module: account_lock_date_update
 #. odoo-python
