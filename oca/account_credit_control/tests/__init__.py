@@ -6,3 +6,4 @@ from . import test_credit_control_run
 from . import test_credit_control_wizards
 from . import test_credit_control_communication
 from . import test_credit_control_analysis
+from . import test_multi_company_access

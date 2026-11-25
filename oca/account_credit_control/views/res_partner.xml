@@ -24,7 +24,7 @@
                     type="action"
                     name="%(act_partner_credit_relation_relation)d"
                     invisible="credit_control_count == 0"
-                    icon="fa-tasks"
+                    icon="checklist"
                     groups="account_credit_control.group_account_credit_control_manager,account_credit_control.group_account_credit_control_user"
                 >
                     <field
