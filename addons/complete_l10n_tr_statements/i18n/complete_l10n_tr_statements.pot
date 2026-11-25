@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261106\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 20:28+0000\n"
-"PO-Revision-Date: 2026-11-25 20:28+0000\n"
+"POT-Creation-Date: 2026-11-25 21:00+0000\n"
+"PO-Revision-Date: 2026-11-25 21:00+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -1141,7 +1141,14 @@ msgstr ""
 #: model:ir.model.fields,help:complete_l10n_tr_statements.field_complete_tr_statement_run__date_end
 msgid ""
 "Balance sheet: the balances up to this date. Income statement: the fiscal "
-"year up to this date. The previous period column is the same span one year "
+"year up to this date, beside the same span of the previous year."
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_complete_tr_statement_run__previous
+msgid ""
+"Balance sheet: the previous period is the closing balance sheet of the "
+"previous fiscal year, or the balance sheet of the same date one year "
 "earlier."
 msgstr ""
 
@@ -1246,7 +1253,9 @@ msgid "Difference between assets and liabilities (check)"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_move__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_mis_report_instance__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -1281,8 +1290,18 @@ msgid "E. Provisions for Liabilities and Expenses"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_prior59
+msgid "Earlier years' result on 590/591 awaiting distribution"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
 #: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__date_end
 msgid "End Date"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__previous__fiscal_year_end
+msgid "End of the Previous Fiscal Year"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
@@ -1402,7 +1421,9 @@ msgid "I. Other Short-Term Liabilities"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_move__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_mis_report_instance__id
 msgid "ID"
 msgstr ""
 
@@ -1443,6 +1464,11 @@ msgid "J. EXTRAORDINARY EXPENSES AND LOSSES (-)"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
+#: model:ir.model,name:complete_l10n_tr_statements.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
 #: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g69
 msgid "K. PROVISIONS FOR TAX AND OTHER LEGAL LIABILITIES ON PERIOD PROFIT (-)"
 msgstr ""
@@ -1460,6 +1486,11 @@ msgstr ""
 #. module: complete_l10n_tr_statements
 #: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model,name:complete_l10n_tr_statements.model_mis_report_instance
+msgid "MIS Report Instance"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
@@ -1499,8 +1530,24 @@ msgid "Previous Period"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__previous
+msgid "Previous Period Column"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_bank_statement_line__tr_st_result_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_move__tr_st_result_closing
+msgid "Result Closing Entry (Türkiye)"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
 #: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_is_outside
 msgid "Result accounts outside the uniform chart"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_prior
+msgid "Result of earlier years"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
@@ -1509,13 +1556,42 @@ msgid "Result of earlier years not yet closed"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_year_result
+msgid "Result of the year"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_cur59
+msgid "Result of the year closed to 590/591"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
 #: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_res_cur
 msgid "Result of the year not yet closed"
 msgstr ""
 
 #. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__previous__same_date
+msgid "Same Date One Year Earlier"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
 msgid "Show"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__show_all_lines
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_mis_report_instance__tr_st_show_all_lines
+msgid "Show All Lines"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_complete_tr_statement_run__show_all_lines
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_mis_report_instance__tr_st_show_all_lines
+msgid ""
+"Show the lines without amounts too, as the printed form of the communiqué "
+"does."
 msgstr ""
 
 #. module: complete_l10n_tr_statements
@@ -1536,9 +1612,17 @@ msgstr ""
 #. module: complete_l10n_tr_statements
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
 msgid ""
-"The balance sheet shows the balances up to the end date, beside those of the\n"
-"                    same date one year earlier. The result of a year not yet closed shows on\n"
-"                    Dönem Net Kârı (Zararı)."
+"The balance sheet shows the balances up to the end date, beside the previous\n"
+"                    period. The result of the year shows on Dönem Net Kârı (Zararı), also before\n"
+"                    the closing; last year's result awaiting distribution on Geçmiş Yıllar."
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_account_bank_statement_line__tr_st_result_closing
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_account_move__tr_st_result_closing
+msgid ""
+"The entry has a line on 690 or 692: it transfers the period's result and is "
+"left out of the income statement."
 msgstr ""
 
 #. module: complete_l10n_tr_statements
@@ -1556,4 +1640,10 @@ msgstr ""
 #. module: complete_l10n_tr_statements
 #: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_c5
 msgid "V. EQUITY"
+msgstr ""
+
+#. module: complete_l10n_tr_statements
+#. odoo-python
+#: code:addons/complete_l10n_tr_statements/wizard/statement_run.py:0
+msgid "You may not run the statement of %s."
 msgstr ""

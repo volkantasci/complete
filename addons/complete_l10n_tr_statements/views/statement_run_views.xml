@@ -10,16 +10,18 @@
                     <group>
                         <field name="statement" widget="radio"/>
                         <field name="date_end"/>
+                        <field name="previous" widget="radio" invisible="statement != 'balance'"/>
                     </group>
                     <group>
                         <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
                         <field name="target_move" widget="radio"/>
+                        <field name="show_all_lines"/>
                     </group>
                 </group>
                 <div class="text-muted" invisible="statement != 'balance'">
-                    The balance sheet shows the balances up to the end date, beside those of the
-                    same date one year earlier. The result of a year not yet closed shows on
-                    Dönem Net Kârı (Zararı).
+                    The balance sheet shows the balances up to the end date, beside the previous
+                    period. The result of the year shows on Dönem Net Kârı (Zararı), also before
+                    the closing; last year's result awaiting distribution on Geçmiş Yıllar.
                 </div>
                 <div class="text-muted" invisible="statement != 'income'">
                     The income statement covers the fiscal year up to the end date, beside the
