@@ -168,16 +168,20 @@ class ResCompany(models.Model):
             return
         self.env["account.move"].flush_model()
         companies = root._tr_book_companies().ids
-        cr.execute(
-            """
-            SELECT MIN(date) FROM account_move
-             WHERE company_id = ANY(%s) AND state = 'posted'
-               AND tr_book_entry_no IS NULL AND date <= %s
-            """,
-            [companies, lock],
-        )
-        day = cr.fetchone()[0]
-        while day and day <= lock:
+        # each round stores the fiscal year of the next unstored entry, so that a lock far in
+        # the future costs one round per year that has entries, not per calendar year
+        while True:
+            cr.execute(
+                """
+                SELECT MIN(date) FROM account_move
+                 WHERE company_id = ANY(%s) AND state = 'posted'
+                   AND tr_book_entry_no IS NULL AND date <= %s
+                """,
+                [companies, lock],
+            )
+            day = cr.fetchone()[0]
+            if not day:
+                break
             year_from, year_to = root._tr_book_fiscal_year(day)
             params = root._tr_book_number_params(year_from, year_to)
             params["lock"] = lock
@@ -192,7 +196,6 @@ class ResCompany(models.Model):
                 """,
                 params,
             )
-            day = fields.Date.add(year_to, days=1)
         self.env["account.move"].invalidate_model(["tr_book_entry_no", "tr_book_entry_number"])
         root.with_context(**{BOOK_WRITE_FLAG: True}).write({"tr_book_stored_until": lock})
         root.flush_recordset(["tr_book_stored_until"])

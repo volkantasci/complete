@@ -5,7 +5,7 @@
 import io
 from datetime import date
 
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 from odoo.fields import Command
 from odoo.tests import tagged
 
@@ -137,6 +137,15 @@ class TestBooks(TrBooksDataCase):
         row = next(row for row in book["rows"] if row["code"] == unaffected.code)
         self.assertAlmostEqual(row["opening_credit"], 500.0)
         self.assertNotIn("", [row["code"] for row in book["rows"]])
+
+    def test_earlier_profit_and_loss_without_unaffected_earnings_account(self):
+        """No account to carry the result: a clear error, never a row without an account."""
+        self.entry(date(2024, 12, 1), self.cash, self.sales, 500.0, label="Old sale")
+        self.company.get_unaffected_earnings_account().account_type = "equity"
+        with self.assertRaisesRegex(UserError, "Current Year Earnings"):
+            self.wizard("trial", opening_mode="all")._tr_trial_data()
+        # without earlier entries to carry, or with the fiscal year only, the books are made
+        self.wizard("trial")._tr_trial_data()
 
     def test_hide_empty_off_lists_every_account(self):
         expense = self.env["account.chart.template"].with_company(self.company).ref("tr770")

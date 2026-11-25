@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261106\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-25 21:03+0000\n"
-"PO-Revision-Date: 2026-11-25 21:03+0000\n"
+"POT-Creation-Date: 2026-11-25 21:12+0000\n"
+"PO-Revision-Date: 2026-11-25 21:12+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -78,6 +78,15 @@ msgstr ""
 "[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu kullanın.\n"
 "Ekran görüntüsü testi (`complete_l10n_tr_books_screens`, `TR1_SCREENS=1` ile)\n"
 "`tests/test_screens.py` dosyasında anlatılır.\n"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"%(company)s has no account of the type \"Current Year Earnings\" to carry "
+"the profit and loss of earlier years forward. Create one or bring the "
+"balances of the fiscal year only."
+msgstr "%(company)s şirketinde geçmiş yılların kâr ve zararını devretmek için \"Cari Yıl Kazançları\" türünde bir hesap yok. Bir hesap oluşturun veya yalnız hesap döneminin bakiyelerini devredin."
 
 #. module: complete_l10n_tr_books
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
@@ -637,21 +646,21 @@ msgstr "%(fields)s yasal defter alanları defterlerin kendisi tarafından doldur
 
 #. module: complete_l10n_tr_books
 #. odoo-python
-#: code:addons/complete_l10n_tr_books/models/account_fiscal_year.py:0
-msgid ""
-"The legal books of %(company)s are numbered and stored up to %(until)s: a "
-"fiscal year starting on or before that day would change their numbering. "
-"Define or change fiscal years after it only."
-msgstr "%(company)s şirketinin yasal defterleri %(until)s tarihine kadar numaralanmış ve saklanmıştır: o gün veya öncesinde başlayan bir hesap dönemi numaralarını değiştirir. Hesap dönemlerini yalnız bu tarihten sonrası için tanımlayın veya değiştirin."
-
-#. module: complete_l10n_tr_books
-#. odoo-python
 #: code:addons/complete_l10n_tr_books/models/account_move.py:0
 msgid ""
 "The legal books of %(company)s are numbered and stored up to %(until)s: the "
 "entry %(entry)s dated %(date)s cannot be posted in that period. Date it in "
 "an open period."
 msgstr "%(company)s şirketinin yasal defterleri %(until)s tarihine kadar numaralanmış ve saklanmıştır: %(date)s tarihli %(entry)s kaydı bu döneme işlenemez. Kaydı açık bir döneme tarihleyin."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_fiscal_year.py:0
+msgid ""
+"The legal books of %(company)s are numbered and stored up to %(until)s: this"
+" change of fiscal years would move the fiscal year of the entries of %(day)s"
+" and change their numbering."
+msgstr "%(company)s şirketinin yasal defterleri %(until)s tarihine kadar numaralanmış ve saklanmıştır: hesap dönemlerindeki bu değişiklik %(day)s tarihli kayıtların hesap dönemini kaydırır ve numaralarını değiştirir."
 
 #. module: complete_l10n_tr_books
 #. odoo-python
