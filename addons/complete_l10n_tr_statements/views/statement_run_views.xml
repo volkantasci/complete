@@ -1,0 +1,75 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_st_run_view_form" model="ir.ui.view">
+        <field name="name">complete.tr.statement.run.form</field>
+        <field name="model">complete.tr.statement.run</field>
+        <field name="arch" type="xml">
+            <form string="Financial Statement of Türkiye">
+                <group>
+                    <group>
+                        <field name="statement" widget="radio"/>
+                        <field name="date_end"/>
+                    </group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                        <field name="target_move" widget="radio"/>
+                    </group>
+                </group>
+                <div class="text-muted" invisible="statement != 'balance'">
+                    The balance sheet shows the balances up to the end date, beside those of the
+                    same date one year earlier. The result of a year not yet closed shows on
+                    Dönem Net Kârı (Zararı).
+                </div>
+                <div class="text-muted" invisible="statement != 'income'">
+                    The income statement covers the fiscal year up to the end date, beside the
+                    same span of the previous year. Closing entries (690, 692) are left out.
+                </div>
+                <footer>
+                    <button name="action_show" string="Show" type="object" class="btn-primary" data-hotkey="q"/>
+                    <button name="action_pdf" string="PDF" type="object" data-hotkey="w"/>
+                    <button name="action_xlsx" string="Excel" type="object" data-hotkey="e"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="tr_st_action_balance" model="ir.actions.act_window">
+        <field name="name">Balance Sheet (Türkiye)</field>
+        <field name="res_model">complete.tr.statement.run</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement': 'balance'}</field>
+    </record>
+
+    <record id="tr_st_action_income" model="ir.actions.act_window">
+        <field name="name">Income Statement (Türkiye)</field>
+        <field name="res_model">complete.tr.statement.run</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_statement': 'income'}</field>
+    </record>
+
+    <menuitem
+        id="tr_st_menu_root"
+        name="Financial Statements (Türkiye)"
+        parent="account.menu_finance_reports"
+        sequence="5"
+        groups="account.group_account_readonly"
+    />
+    <menuitem
+        id="tr_st_menu_balance"
+        name="Balance Sheet"
+        parent="tr_st_menu_root"
+        action="tr_st_action_balance"
+        sequence="10"
+    />
+    <menuitem
+        id="tr_st_menu_income"
+        name="Income Statement"
+        parent="tr_st_menu_root"
+        action="tr_st_action_income"
+        sequence="20"
+    />
+</odoo>
