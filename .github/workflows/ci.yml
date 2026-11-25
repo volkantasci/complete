@@ -67,7 +67,7 @@ jobs:
           echo "Modules: $modules"
           tags=$(echo "$modules" | tr ',' '\n' | sed 's|^|/|' | paste -sd, -)
           docker compose -f docker/compose.yaml run --rm -T odoo \
-            odoo -d ci_modules -i "$modules" --test-tags "$tags" --stop-after-init 2>&1 | tee odoo-test.log
+            odoo -d ci_modules -i "$modules,l10n_tr" --test-tags "$tags" --stop-after-init 2>&1 | tee odoo-test.log
           # Odoo logs each failed test as "<logger>: FAIL: <test>" or "<logger>: ERROR: <test>".
           # Database messages that Odoo handles itself are not failures: for example, a
           # read-only request that writes is retried with a read/write cursor.
