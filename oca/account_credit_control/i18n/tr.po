@@ -288,10 +288,10 @@ msgstr ""
 "- E-posta gönderin\n"
 "- Mektup yazdırın\n"
 "- Durumu değiştirin (böylece satırları yok sayabilir veya yeniden açabilirsiniz)\n"
-"- Bir satırı Elle Geçersiz Kılındı olarak işaretleyin. İkinci bir alacak takibi\n"
+"- Bir satırı Manuel Geçersiz Kılındı olarak işaretleyin. İkinci bir alacak takibi\n"
 "  çalıştırması yapıldığında satır yok sayıldı durumuna geçer.\n"
-"- Bir satırı Elle takip olarak işaretlemek, carinin tüm satırlarını da\n"
-"  işaretler. Cari, \"Elle Takipleri Yap\" menüsünde görünür.\n"
+"- Bir satırı Manuel takip olarak işaretlemek, carinin tüm satırlarını da\n"
+"  işaretler. Cari, \"Manuel Takipleri Yap\" menüsünde görünür.\n"
 "\n"
 "Satırlarınız doğru biçimde hazırlandığında \"çalıştırma\" kaydına dönün ve\n"
 "bağlı tüm satırlar için e-posta veya mektup yazışmalarını toplu olarak\n"
@@ -531,7 +531,7 @@ msgstr "Aktivite Türü İkonu"
 #. module: account_credit_control
 #: model_terms:ir.actions.act_window,help:account_credit_control.action_wizard_credit_policy_changer
 msgid "Allows to manually change credit level"
-msgstr "Alacak seviyesini elle değiştirmenize olanak tanır"
+msgstr "Alacak seviyesini manuel olarak değiştirmenize olanak tanır"
 
 #. module: account_credit_control
 #. odoo-python
@@ -961,7 +961,7 @@ msgstr "Görünen Ad"
 #. module: account_credit_control
 #: model:ir.ui.menu,name:account_credit_control.credit_control_manual_action_menu
 msgid "Do Manual Follow-Ups"
-msgstr "Elle Takipleri Yap"
+msgstr "Manuel Takipleri Yap"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_policy__do_nothing
@@ -1146,7 +1146,7 @@ msgstr "İstisna aktivitesini belirten ikon."
 #. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_credit_control_run__manual_ids
 msgid "If a credit control line has been generatedon a policy and the policy has been changed in the meantime, it has to be handled manually"
-msgstr "Bir politikaya göre alacak takibi satırı oluşturulmuşsa ve politika bu arada değiştirilmişse, satırın elle işlenmesi gerekir"
+msgstr "Bir politikaya göre alacak takibi satırı oluşturulmuşsa ve politika bu arada değiştirilmişse, satırın manuel olarak işlenmesi gerekir"
 
 #. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_credit_control_communication__message_needaction
@@ -1312,7 +1312,7 @@ msgstr "Satır raporu"
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_run__manual_ids
 msgid "Lines to handle manually"
-msgstr "Elle işlenecek satırlar"
+msgstr "Manuel olarak işlenecek satırlar"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
@@ -1338,45 +1338,45 @@ msgstr "Yönetici"
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.view_move_form
 msgid "Manual Credit Control Policy"
-msgstr "Elle Alacak Takip Politikası"
+msgstr "Manuel Alacak Takip Politikası"
 
 #. module: account_credit_control
 #: model:ir.actions.act_window,name:account_credit_control.action_customer_followup
 msgid "Manual Follow-Ups"
-msgstr "Elle Takipler"
+msgstr "Manuel Takipler"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__manual_followup
 #: model:ir.model.fields,field_description:account_credit_control.field_res_partner__manual_followup
 #: model:ir.model.fields,field_description:account_credit_control.field_res_users__manual_followup
 msgid "Manual Followup"
-msgstr "Elle Takip"
+msgstr "Manuel Takip"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_run_form
 msgid "Manual Lines"
-msgstr "Elle Satırlar"
+msgstr "Manuel Satırlar"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "Manual change"
-msgstr "Elle değişiklik"
+msgstr "Manuel değişiklik"
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "Manual followup"
-msgstr "Elle takip"
+msgstr "Manuel takip"
 
 #. module: account_credit_control
 #: model:credit.control.policy.level,custom_text:account_credit_control.no_follow_1
 #: model_terms:credit.control.policy.level,custom_mail_text:account_credit_control.no_follow_1
 msgid "Manual no follow"
-msgstr "Elle takip yok"
+msgstr "Manuel takip yok"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_line__manually_overridden
 msgid "Manually Overridden"
-msgstr "Elle Geçersiz Kılındı"
+msgstr "Manuel Olarak Geçersiz Kılındı"
 
 #. module: account_credit_control
 #: model:ir.model.fields,field_description:account_credit_control.field_credit_control_marker__name
@@ -2003,12 +2003,12 @@ msgstr "Carilerde varsayılan olarak kullanılan Alacak Takip Politikası. Bu ay
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "The line was deprecated by a manual change of policy on invoice."
-msgstr "Satır, faturadaki politikanın elle değiştirilmesi nedeniyle geçersiz kılındı."
+msgstr "Satır, faturadaki politikanın manuel olarak değiştirilmesi nedeniyle geçersiz kılındı."
 
 #. module: account_credit_control
 #: model_terms:ir.ui.view,arch_db:account_credit_control.credit_control_line_search
 msgid "The partner had a manual followup."
-msgstr "Carinin elle takibi vardı."
+msgstr "Carinin manuel olarak takibi vardı."
 
 #. module: account_credit_control
 #. odoo-python
@@ -2031,7 +2031,7 @@ msgstr "Bu, yapılacak sonraki eylemdir."
 #: model:ir.model.fields,help:account_credit_control.field_res_partner__payment_next_action_date
 #: model:ir.model.fields,help:account_credit_control.field_res_users__payment_next_action_date
 msgid "This is when the manual follow-up is needed."
-msgstr "Elle takibin gerektiği zamandır."
+msgstr "Manuel takibin gerektiği zamandır."
 
 #. module: account_credit_control
 #: model:ir.model.fields,help:account_credit_control.field_credit_control_policy__account_ids
