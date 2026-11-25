@@ -169,7 +169,14 @@ class TestRenderHtml(AccountTestInvoicingHttpCommon):
     def test_journal_ledger_html_partner_once(self):
         """The partner is printed on the first line of each entry and again
         only when it changes (``last_partner`` starts at None for each move:
-        20.0's ``t-set`` ignores ``t-eval``)."""
+        20.0's ``t-set`` ignores ``t-eval``).
+
+        The fix has no visible effect: with ``t-eval`` ignored, both names
+        start as an empty string. That only differs from None for a first
+        line without partner, whose partner name is also an empty string:
+        the old template wrote no element in the cell, the new one an empty
+        span; the text is the same. ``entry_3`` covers that case.
+        """
         invoice_2 = self.init_invoice(
             "out_invoice",
             partner=self.partner_a,
@@ -178,6 +185,35 @@ class TestRenderHtml(AccountTestInvoicingHttpCommon):
             amounts=[50],
             taxes=self.company_data["default_tax_sale"],
         )
+        entry_3 = self.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": self.today,
+                "journal_id": self.invoice.journal_id.id,
+                "line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "account_id": self.company_data[
+                                "default_account_revenue"
+                            ].id,
+                            "credit": 30.0,
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "account_id": self.receivable.id,
+                            "partner_id": self.partner_a.id,
+                            "debit": 30.0,
+                        },
+                    ),
+                ],
+            }
+        )
+        entry_3.action_post()
         html = self._render(
             "journal.ledger.report.wizard",
             "account_financial_report.journal_ledger",
@@ -208,11 +244,21 @@ class TestRenderHtml(AccountTestInvoicingHttpCommon):
             self.assertGreater(len(partners), 1)
             self.assertEqual(partners[0], self.partner_a.name)
             self.assertEqual(set(partners[1:]), {""})
+        # first line without partner: nothing shown; then the partner once
+        self.assertEqual(entries[entry_3.name], ["", self.partner_a.name])
 
     def test_vat_report_html_cells(self):
-        """Each value of the VAT report sits whole in one span element, the
-        element that carries the optional ``style`` (20.0's QWeb drops the
-        attributes of a ``<t>``, so a ``<t t-att-style>`` styles nothing)."""
+        """Each value of the VAT report (code, name, net, tax, on the group
+        rows and on the tax detail rows) sits whole in one element of its
+        own, the span written by the ``t-out``, inside the cell's link span
+        where there is one. A ``<t t-att-style ... t-out>`` (upstream) wrote
+        the value with no element of its own: 20.0's QWeb drops the
+        attributes of a ``<t>``.
+
+        Note: no ``style`` variable is set anywhere in the VAT report (nor
+        upstream), so ``t-att-style`` writes no attribute, before or after
+        the change; the test checks the element, not a style.
+        """
         html = self._render(
             "vat.report.wizard",
             "account_financial_report.vat_report",
@@ -224,22 +270,30 @@ class TestRenderHtml(AccountTestInvoicingHttpCommon):
             },
         )
         tree = lxml.html.fromstring(html)
-        bold_rows = tree.xpath(
+        rows = tree.xpath(
             "//div[contains(concat(' ', normalize-space(@class), ' '), ' lines ')]"
-            "[contains(@style, 'font-weight: bold')]"
         )
+        bold_rows = [r for r in rows if "font-weight: bold" in (r.get("style") or "")]
+        detail_rows = [r for r in rows if r not in bold_rows]
         self.assertTrue(bold_rows)
-        for row in bold_rows:
-            cells = row.xpath("div")
-            self.assertEqual(len(cells), 4)
-            for cell in cells:
-                children = cell.getchildren()
-                self.assertEqual(len(children), 1)
-                self.assertEqual(children[0].tag, "span")
-                self.assertTrue(children[0].text_content().strip())
-                self.assertEqual(
-                    children[0].text_content().strip(), cell.text_content().strip()
-                )
+        self.assertTrue(detail_rows)
+        cells = [cell for row in bold_rows for cell in row.xpath("div")]
+        # the detail rows start with an empty cell
+        cells += [cell for row in detail_rows for cell in row.xpath("div")[1:]]
+        self.assertEqual(len(cells), 4 * len(bold_rows) + 3 * len(detail_rows))
+        for cell in cells:
+            value = cell.text_content().strip()
+            self.assertTrue(value)
+            # the element of the t-out: a span with none of the link
+            # attributes, not the monetary widget's inner span
+            own = [
+                span
+                for span in cell.iter("span")
+                if not {"res-id", "res-model", "domain", "view-type"} & set(span.attrib)
+                and "oe_currency_value" not in (span.get("class") or "")
+            ]
+            self.assertEqual(len(own), 1, value)
+            self.assertEqual(own[0].text_content().strip(), value)
 
     def test_vat_report_html(self):
         for based_on in ("taxtags", "taxgroups"):
