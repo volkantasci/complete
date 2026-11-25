@@ -142,6 +142,14 @@ Chosen while translating; the same word is used in every module.
 | Dashboard | Pano |
 | Aging bucket | Vade Grubu |
 | Un-reconciled | Mutabakatsız |
+| Manual / Manually | Manuel / Manuel Olarak (as in Community) |
+| Contact | Kontak (as in Community) |
+| Purchase | Satınalma (as in Community) |
+| Not reconciled | Mutabakatsız |
+| Revert / Reset reconciliation | Mutabakatı Geri Al |
+| Amount in currency | Dövizli Tutar |
+| Target moves (all / posted) | Hedef Kayıtlar |
+| Cash register | Kasa |
 
 ## Rules
 
