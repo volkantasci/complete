@@ -12,7 +12,7 @@ from collections import defaultdict
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tools import SQL
+from odoo.tools import SQL, format_date
 from psycopg2.errors import LockNotAvailable
 
 from .reflection_rule import split_prefixes
@@ -230,6 +230,13 @@ class AccountFiscalyearClosing(models.Model):
     def _tr_lines_reflect(self):
         _ = self.env._
         balances = self._tr_period_balances()
+        # 7/B is refused whatever the rules say: a rule made for it would close it as 7/A
+        seven_b = self._tr_of(balances, '79')
+        if seven_b:
+            raise UserError(_(
+                'These accounts of the 7/B alternative (790 to 799) have a balance: %s. This '
+                'closing follows the 7/A alternative; 7/B is not supported. Close these accounts '
+                'by hand before this step.', self._tr_accounts_text(seven_b)))
         Rule = self.env['complete.tr.reflection.rule']
         Rule._tr_fill_defaults(self.company_id)
         rules = Rule.search([('company_id', '=', self.company_id.id)])
@@ -522,6 +529,17 @@ class AccountFiscalyearClosingConfig(models.Model):
                 'Post the earlier steps first: %s.',
                 ', '.join(step._tr_label() for step in missing)))
         closing = self.fyc_id
+        previous = self.search([
+            ('fyc_id.company_id', '=', closing.company_id.id),
+            ('fyc_id.year', '=', closing.year - 1), ('fyc_id.state', '!=', 'cancelled'),
+            ('fyc_id.closing_template_id.tr_stepwise', '=', True),
+            ('tr_step', '=', 'opening'), ('enabled', '=', True)], limit=1)
+        if previous and previous.tr_state not in DONE:
+            raise UserError(self.env._(
+                'Generate and post the step "%(step)s" of %(year)s (the entry dated %(date)s) '
+                'first: the closing of %(next)s starts from it.',
+                step=previous._tr_label(), year=previous.fyc_id.year,
+                date=format_date(self.env, previous.fyc_id.date_opening), next=closing.year))
         for step in self._tr_before().filtered('tr_empty'):
             if closing._tr_step_lines(step):
                 raise UserError(self.env._(
@@ -534,6 +552,7 @@ class AccountFiscalyearClosingConfig(models.Model):
         closing = self.fyc_id
         closing._tr_check_open()
         self._tr_missing_before()
+        closing._tr_check_drafts()
         if self.tr_fingerprint and closing._tr_fingerprint(
                 closing._tr_step_lines(self)) != self.tr_fingerprint:
             raise UserError(self.env._(
@@ -669,6 +688,27 @@ class AccountFiscalyearClosingConfig(models.Model):
 
 class AccountMove(models.Model):
     _inherit = 'account.move'
+
+    def button_draft(self):
+        """A step's posted entry is reset to draft only when it could be reversed: never while
+        a later step (or a later year's closing) has run, so two steps never have drafts at
+        once."""
+        steps = self.env['account.fiscalyear.closing.config']
+        if self.filtered('fyc_id'):
+            steps = steps.sudo().search([('move_id', 'in', self.filtered('fyc_id').ids),
+                                         ('tr_step', '!=', False)])
+            steps = steps.filtered(lambda step: step.move_id.state == 'posted')
+            if steps and not self.env.su \
+                    and not self.env.user.has_group('account.group_account_manager'):
+                raise AccessError(self.env._(
+                    'Only an accounting administrator may post or reverse the year-end entries '
+                    'of Türkiye.'))
+            steps = steps.sudo(self.env.su)
+            for step in steps:
+                step._tr_before_reversal()
+        result = super().button_draft()
+        steps.fyc_id._tr_sync_state()
+        return result
 
     def _post(self, soft=True):
         """A step's entry is checked and followed up however it is posted: from the step's
