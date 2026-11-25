@@ -1,22 +1,17 @@
-# Translation of Odoo Server.
-# This file contains the translation of the following modules:
-# * account_payment_mode
+# Turkish translation of account_payment_mode.
+# Translators: see the repository history.
 #
-# Translators:
-# OCA Transbot <transbot@odoo-community.org>, 2016
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 9.0c\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2016-09-10 16:15+0000\n"
-"PO-Revision-Date: 2016-09-10 16:15+0000\n"
-"Last-Translator: OCA Transbot <transbot@odoo-community.org>, 2016\n"
-"Language-Team: Turkish (https://www.transifex.com/oca/teams/23907/tr/)\n"
+"Last-Translator: \n"
+"Language-Team: Turkish\n"
 "Language: tr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. module: account_payment_mode
 #: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_mode_form
@@ -352,6 +347,19 @@ msgid "Account Payment Mode"
 msgstr "Ödeme Şekli"
 
 #. module: account_payment_mode
+#: model:ir.model.fields,help:account_payment_mode.field_account_bank_statement_line__bank_account_required
+#: model:ir.model.fields,help:account_payment_mode.field_account_move__bank_account_required
+#: model:ir.model.fields,help:account_payment_mode.field_account_payment_method__bank_account_required
+msgid "Activate this option if this payment method requires you to know the bank account number of your customer or supplier."
+msgstr "Bu ödeme yöntemi, müşterinizin veya tedarikçinizin banka hesap numarasını bilmenizi gerektiriyorsa bu seçeneği etkinleştirin."
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_method__active
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__active
+msgid "Active"
+msgstr "Aktif"
+
+#. module: account_payment_mode
 #: model:ir.module.module,summary:base.module_account_payment_mode
 msgid "Adds payment mode on partners and invoices"
 msgstr "Carilere ve faturalara ödeme şekli ekler"
@@ -360,6 +368,19 @@ msgstr "Carilere ve faturalara ödeme şekli ekler"
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__variable_journal_ids
 msgid "Allowed Bank Journals"
 msgstr "İzin Verilen Banka Yevmiyeleri"
+
+#. module: account_payment_mode
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_method_form
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_mode_form
+msgid "Archived"
+msgstr "Arşivlenmiş"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__bank_account_required
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_move__bank_account_required
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_method__bank_account_required
+msgid "Bank Account Required"
+msgstr "Banka Hesabı Zorunlu"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__show_bank_account_from_journal
@@ -373,10 +394,49 @@ msgid "Code (Do Not Modify)"
 msgstr "Kod (Değiştirmeyin)"
 
 #. module: account_payment_mode
+#: model:ir.model,name:account_payment_mode.model_res_company
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: account_payment_mode
+#: model:ir.model,name:account_payment_mode.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: account_payment_mode
+#: model:ir.model,name:account_payment_mode.model_res_partner
+msgid "Contact"
+msgstr "Kontak"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_res_partner__customer_payment_mode_id
 #: model:ir.model.fields,field_description:account_payment_mode.field_res_users__customer_payment_mode_id
 msgid "Customer Payment Mode"
 msgstr "Müşteri Ödeme Şekli"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_invoice_report__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_method__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_res_company__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:account_payment_mode.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
 
 #. module: account_payment_mode
 #: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__show_bank_account__first
@@ -384,9 +444,19 @@ msgid "First n chars"
 msgstr "İlk n karakter"
 
 #. module: account_payment_mode
+#: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__bank_account_link__fixed
+msgid "Fixed"
+msgstr "Sabit"
+
+#. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__fixed_journal_id
 msgid "Fixed Bank Journal"
 msgstr "Sabit Banka Yevmiyesi"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,help:account_payment_mode.field_account_payment_mode__bank_account_link
+msgid "For payment modes that are always attached to the same bank account of your company (such as wire transfer from customers or SEPA direct debit from suppliers), select 'Fixed'. For payment modes that are not always attached to the same bank account (such as SEPA Direct debit for customers, wire transfer to suppliers), you should select 'Variable', which means that you will select the bank account on the payment order. If your company only has one bank account, you should always select 'Fixed'."
+msgstr "Firmanızın her zaman aynı banka hesabına bağlı olan ödeme şekilleri için (müşterilerden havale veya tedarikçilerden SEPA otomatik ödeme gibi) 'Sabit' seçeneğini seçin. Her zaman aynı banka hesabına bağlı olmayan ödeme şekilleri için (müşteriler için SEPA otomatik ödeme, tedarikçilere havale gibi) 'Değişken' seçeneğini seçmelisiniz; bu, banka hesabını ödeme emrinde seçeceğiniz anlamına gelir. Firmanızın yalnızca bir banka hesabı varsa her zaman 'Sabit' seçeneğini seçmelisiniz."
 
 #. module: account_payment_mode
 #: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__show_bank_account__full
@@ -400,9 +470,43 @@ msgid "Has Reconciled Items"
 msgstr "Mutabakatı Yapılmış Kalemler Var"
 
 #. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_invoice_report__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_journal__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_move__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_move_line__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_method__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_res_company__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_res_config_settings__id
+#: model:ir.model.fields,field_description:account_payment_mode.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_payment_mode
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_method_search
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_mode_search
+msgid "Inbound"
+msgstr "Gelen"
+
+#. module: account_payment_mode
 #: model:ir.model,name:account_payment_mode.model_account_invoice_report
 msgid "Invoices Statistics"
 msgstr "Fatura İstatistikleri"
+
+#. module: account_payment_mode
+#: model:ir.model,name:account_payment_mode.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_payment_mode
+#: model:ir.model,name:account_payment_mode.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_payment_mode
+#: model:ir.model,name:account_payment_mode.model_account_move_line
+msgid "Journal Item"
+msgstr "Yevmiye Kalemi"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_res_company__keep_partner_bank_without_payment_mode
@@ -417,9 +521,29 @@ msgid "Keep the bank account auto-selected by Odoo on invoices without a payment
 msgstr "Ödeme şekli olmayan faturalarda Odoo'nun otomatik seçtiği banka hesabını korur. Ödeme şekli belirlenmediğinde banka hesabını temizlemek için devre dışı bırakın."
 
 #. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
+
+#. module: account_payment_mode
 #: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__show_bank_account__last
 msgid "Last n chars"
 msgstr "Son n karakter"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__bank_account_link
+msgid "Link to Bank Account"
+msgstr "Banka Hesabına Bağlantı"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__name
+msgid "Name"
+msgstr "Ad"
 
 #. module: account_payment_mode
 #: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_method_search
@@ -427,10 +551,21 @@ msgid "Name or Code"
 msgstr "Ad veya Kod"
 
 #. module: account_payment_mode
+#: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__show_bank_account__no
+msgid "No"
+msgstr "Hayır"
+
+#. module: account_payment_mode
 #. odoo-python
 #: code:addons/account_payment_mode/tests/test_account_payment_partner.py:0
 msgid "No Chart of Account Template has been defined !"
 msgstr "Hesap Planı Şablonu tanımlanmamış !"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__note
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_mode_form
+msgid "Note"
+msgstr "Not"
 
 #. module: account_payment_mode
 #. odoo-python
@@ -451,10 +586,23 @@ msgid "On the payment mode %(paymode)s, the payment method is %(paymethod)s, but
 msgstr "%(paymode)s ödeme şeklinde ödeme yöntemi %(paymethod)s, ancak bu ödeme yöntemi %(journal)s sabit banka yevmiyesinin ödeme yöntemleri arasında yer almıyor"
 
 #. module: account_payment_mode
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_method_search
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_mode_search
+msgid "Outbound"
+msgstr "Giden"
+
+#. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__partner_bank_filter_type_domain
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_move__partner_bank_filter_type_domain
 msgid "Partner Bank Filter Type Domain"
 msgstr "Cari Banka Filtre Türü Alanı"
+
+#. module: account_payment_mode
+#: model:ir.model,name:account_payment_mode.model_account_payment_method
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__payment_method_id
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_mode_search
+msgid "Payment Method"
+msgstr "Ödeme Yöntemi"
 
 #. module: account_payment_mode
 #: model:ir.actions.act_window,name:account_payment_mode.account_payment_method_action
@@ -463,10 +611,32 @@ msgid "Payment Methods"
 msgstr "Ödeme Yöntemleri"
 
 #. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__payment_mode_id
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_move__payment_mode_id
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_move_line__payment_mode_id
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.view_account_invoice_filter
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.view_account_invoice_report_search
+msgid "Payment Mode"
+msgstr "Ödeme Şekli"
+
+#. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__payment_mode_filter_type_domain
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_move__payment_mode_filter_type_domain
 msgid "Payment Mode Filter Type Domain"
 msgstr "Ödeme Şekli Filtre Türü Alanı"
+
+#. module: account_payment_mode
+#: model:ir.actions.act_window,name:account_payment_mode.account_payment_mode_action
+#: model:ir.model,name:account_payment_mode.model_account_payment_mode
+#: model:ir.ui.menu,name:account_payment_mode.account_payment_mode_menu
+msgid "Payment Modes"
+msgstr "Ödeme Şekilleri"
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__payment_type
+#: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_method_search
+msgid "Payment Type"
+msgstr "Ödeme Türü"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_invoice_report__payment_mode_id
@@ -499,6 +669,11 @@ msgstr "Bu müşteri için varsayılan ödeme şeklini seçin."
 #: model:ir.model.fields,help:account_payment_mode.field_res_users__supplier_payment_mode_id
 msgid "Select the default payment mode for this supplier."
 msgstr "Bu tedarikçi için varsayılan ödeme şeklini seçin."
+
+#. module: account_payment_mode
+#: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__sequence
+msgid "Sequence"
+msgstr "Sıra"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__show_bank_account
