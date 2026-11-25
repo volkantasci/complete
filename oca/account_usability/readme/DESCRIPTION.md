@@ -5,7 +5,7 @@ hidden things that are hidden and available only on EE version.
     **Account** module.
     - Bank Statements
     - Cash Registers
-    - Account Tags
+    - Accounting Tags
     - Chart of Account Templates
     - Account Templates
     - Tax Templates
