@@ -249,6 +249,12 @@ msgid "<span class=\"o_stat_text\">Journal Items</span>"
 msgstr "<span class=\"o_stat_text\">Yevmiye Kalemleri</span>"
 
 #. module: account_statement_base
+#: model:ir.model,name:account_statement_base.model_account_bank_statement
+#: model_terms:ir.ui.view,arch_db:account_statement_base.view_bank_statement_form
+msgid "Bank Statement"
+msgstr "Banka Hesap Ekstresi"
+
+#. module: account_statement_base
 #: model:ir.module.module,shortdesc:base.module_account_statement_base
 msgid "Bank Statement Base"
 msgstr "Banka Hesap Ekstresi Temeli"
@@ -259,9 +265,45 @@ msgid "Bank Statement Lines"
 msgstr "Banka Hesap Ekstresi Satırları"
 
 #. module: account_statement_base
+#: model:ir.model,name:account_statement_base.model_account_bank_statement_line
+msgid "Bank Transaction"
+msgstr "Banka İşlemi"
+
+#. module: account_statement_base
 #: model:ir.module.module,summary:base.module_account_statement_base
 msgid "Base module for Bank Statements"
 msgstr "Banka Hesap Ekstreleri için temel modül"
+
+#. module: account_statement_base
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: account_statement_base
+#: model:ir.model.fields,field_description:account_statement_base.field_account_bank_statement__display_name
+#: model:ir.model.fields,field_description:account_statement_base.field_account_bank_statement_line__display_name
+#: model:ir.model.fields,field_description:account_statement_base.field_account_journal__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_statement_base
+#: model:ir.model.fields,field_description:account_statement_base.field_account_bank_statement__id
+#: model:ir.model.fields,field_description:account_statement_base.field_account_bank_statement_line__id
+#: model:ir.model.fields,field_description:account_statement_base.field_account_journal__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: account_statement_base
+#: model:ir.model,name:account_statement_base.model_account_journal
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_statement_base
+#. odoo-python
+#: code:addons/account_statement_base/models/account_bank_statement.py:0
+msgid "Journal Items"
+msgstr "Yevmiye Kalemleri"
 
 #. module: account_statement_base
 #: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
@@ -274,6 +316,12 @@ msgid "Not Reconciled"
 msgstr "Mutabakatsız"
 
 #. module: account_statement_base
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_form
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_tree
+msgid "Notes"
+msgstr "Notlar"
+
+#. module: account_statement_base
 #: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_tree
 msgid "Open Journal Entry"
 msgstr "Yevmiye Kaydını Aç"
@@ -284,6 +332,16 @@ msgid "Open Statement Lines"
 msgstr "Ekstre Satırlarını Aç"
 
 #. module: account_statement_base
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
+msgid "Partner"
+msgstr "Cari"
+
+#. module: account_statement_base
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
+msgid "Reconciled"
+msgstr "Mutabakatı Yapılmış"
+
+#. module: account_statement_base
 #: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_tree
 msgid "Revert reconciliation"
 msgstr "Mutabakatı Geri Al"
@@ -292,6 +350,21 @@ msgstr "Mutabakatı Geri Al"
 #: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_form
 msgid "Technical Information"
 msgstr "Teknik Bilgiler"
+
+#. module: account_statement_base
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
+msgid "To check"
+msgstr "Kontrol Edilecek"
+
+#. module: account_statement_base
+#: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
+msgid "Transaction Type"
+msgstr "İşlem Türü"
+
+#. module: account_statement_base
+#: model_terms:ir.ui.view,arch_db:account_statement_base.view_bank_statement_form
+msgid "Transactions"
+msgstr "İşlemler"
 
 #. module: account_statement_base
 #: model_terms:ir.ui.view,arch_db:account_statement_base.view_bank_statement_form
