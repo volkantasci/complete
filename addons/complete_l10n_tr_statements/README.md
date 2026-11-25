@@ -23,3 +23,11 @@ make test MODULES=complete_l10n_tr_statements
 In a guarded session use the podman command in
 [docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`. The screenshots
 test runs only with `TR1_SCREENS=1` and the tag `complete_l10n_tr_statements_screens`.
+Install `account_fiscal_year_closing` too for the full run: the test that the closing entry
+(kapanış kaydı) is left out of the balance sheet of its date needs its closing types and is
+skipped without it:
+
+```
+odoo -d <db> -i l10n_tr,account_fiscal_year_closing,complete_l10n_tr_statements \
+    --test-tags /complete_l10n_tr_statements --stop-after-init --without-demo=all
+```
