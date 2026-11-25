@@ -17,5 +17,5 @@ class TestAccountReconcileOCAJS(WebSuite):
     @mute_logger(
         "odoo.addons.account_reconcile_oca.tests.test_js.TestAccountReconcileOCAJS.test_automation_oca"
     )
-    def test_automation_oca(self):
-        self.test_unit_desktop()
+    def test_automation_oca(self, modules=None):
+        self.test_unit_desktop(["account_reconcile_oca"])
