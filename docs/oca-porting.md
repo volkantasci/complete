@@ -48,6 +48,42 @@ where each copy comes from. This page collects what the first ports (the account
 | Tests as a plain user | Tests of `BaseCommon` classes run as a fresh user with only `base.group_user`; Community's own tests keep the class user with `_test_user_groups = None`, and so do the ports. |
 | Browser tests | `browser_js`'s `ready` must return a primitive (`!!document.querySelector(...)`); the tour helper's click can stall after a report iframe reloads, where a native `element.click()` works. |
 
+## Screens of the wave 1 ports
+
+One main screen of each module ported in wave 1, as administrator of the Turkish demo company
+(`l10n_tr`, `web_enterprise`, demo data), light and dark. `account_statement_import_base` has no
+screen of its own.
+
+| Screen | Light | Dark |
+|---|---|---|
+| account_tax_balance: the taxes balance of the current year | [light](assets/oca/10-tax-balance.png) | [dark](assets/oca/10-tax-balance-dark.png) |
+| mis_builder: a sketch of a balance sheet and income statement on the uniform chart (see below) | [light](assets/oca/11-mis-builder.png) | [dark](assets/oca/11-mis-builder-dark.png) |
+| mis_builder_budget: budgets by account | [light](assets/oca/12-mis-budget.png) | [dark](assets/oca/12-mis-budget-dark.png) |
+| partner_statement: an outstanding statement of a Turkish customer | [light](assets/oca/13-partner-statement.png) | [dark](assets/oca/13-partner-statement-dark.png) |
+| account_statement_import_file, _camt, _sheet_file: the import wizard and its formats | [light](assets/oca/20-statement-import.png) | [dark](assets/oca/20-statement-import-dark.png) |
+| account_statement_import_sheet_file: the sheet mappings | [light](assets/oca/21-statement-sheet-mappings.png) | [dark](assets/oca/21-statement-sheet-mappings-dark.png) |
+| account_payment_mode: payment modes | [light](assets/oca/30-payment-modes.png) | [dark](assets/oca/30-payment-modes-dark.png) |
+| account_payment_order: payment orders | [light](assets/oca/31-payment-orders.png) | [dark](assets/oca/31-payment-orders-dark.png) |
+| account_fiscal_year: fiscal years | [light](assets/oca/40-fiscal-years.png) | [dark](assets/oca/40-fiscal-years-dark.png) |
+| account_lock_date_update: the lock dates dialog | [light](assets/oca/41-lock-dates.png) | [dark](assets/oca/41-lock-dates-dark.png) |
+| account_journal_lock_date: journals with their lock dates | [light](assets/oca/42-journal-lock-dates.png) | [dark](assets/oca/42-journal-lock-dates-dark.png) |
+| account_move_template: journal entry templates | [light](assets/oca/43-move-templates.png) | [dark](assets/oca/43-move-templates-dark.png) |
+| account_usability: account tags, one of the menus it adds | [light](assets/oca/44-account-tags.png) | [dark](assets/oca/44-account-tags-dark.png) |
+| account_fiscal_year_closing: closing templates | [light](assets/oca/45-fiscal-year-closing-templates.png) | [dark](assets/oca/45-fiscal-year-closing-templates-dark.png) |
+| currency_rate_update: rate providers | [light](assets/oca/46-currency-rate-providers.png) | [dark](assets/oca/46-currency-rate-providers-dark.png) |
+| account_credit_control: dunning policies | [light](assets/oca/50-credit-control-policies.png) | [dark](assets/oca/50-credit-control-policies-dark.png) |
+
+The `mis_builder` report is a sketch made for the screen: Community's `mis_builder` has no demo
+template. A Turkish balance sheet and income statement on the uniform chart (Tekdüzen Hesap
+Planı, MSUGT) would need two templates: the balance sheet with the account classes 1 to 5 split
+into the official groups and lines (10 liquid assets to 59 period result), with the contra
+accounts (for example 103, 122, 257) shown as deductions and each account on the side its
+balance falls; and the income statement with the groups 60 to 69 in the official order (gross
+sales, deductions, cost of sales, operating expenses, other income and expenses, financing
+costs, extraordinary items, period result, taxes). Both are KPI expressions on account code
+prefixes, which mis_builder supports; the work is writing the line list and checking it
+against a closed year.
+
 ## The spike's screens
 
 As administrator of the Turkish demo company (`l10n_tr`, `web_enterprise`, demo data), light and
@@ -55,10 +91,10 @@ dark:
 
 | Screen | Light | Dark | Under the theme |
 |---|---|---|---|
-| General ledger, current year | [light](assets/oca_spike/01-general-ledger.png) | [dark](assets/oca_spike/01-general-ledger-dark.png) | The report body stays a white page under the dark control panel. |
-| Trial balance, current year | [light](assets/oca_spike/02-trial-balance.png) | [dark](assets/oca_spike/02-trial-balance-dark.png) | As the ledger; a print footer (time stamp, page mark) shows at the table's lower left; no total row (upstream design). |
-| Bank reconciliation | [light](assets/oca_spike/03-bank-reconcile.png) | [dark](assets/oca_spike/03-bank-reconcile-dark.png) | "View move" keeps a light blue fill that glares in dark; the rest follows the theme. |
-| Asset depreciation board | [light](assets/oca_spike/04-asset-board.png) | [dark](assets/oca_spike/04-asset-board-dark.png) | The "Journal Entries" and "Compute" icons showed as a dash in both schemes (Font Awesome names); they now use 20.0 names and show their icons (the screens predate the fix). |
+| General ledger, current year | [light](assets/oca/01-general-ledger.png) | [dark](assets/oca/01-general-ledger-dark.png) | The report body stays a white page under the dark control panel. |
+| Trial balance, current year | [light](assets/oca/02-trial-balance.png) | [dark](assets/oca/02-trial-balance-dark.png) | As the ledger; a print footer (time stamp, page mark) shows at the table's lower left; no total row (upstream design). |
+| Bank reconciliation | [light](assets/oca/03-bank-reconcile.png) | [dark](assets/oca/03-bank-reconcile-dark.png) | "View move" keeps a light blue fill that glares in dark; the rest follows the theme. |
+| Asset depreciation board | [light](assets/oca/04-asset-board.png) | [dark](assets/oca/04-asset-board-dark.png) | The "Journal Entries" and "Compute" icons showed as a dash in both schemes (Font Awesome names); they now use 20.0 names and show their icons (the screens predate the fix). |
 
 ## Known look points
 
