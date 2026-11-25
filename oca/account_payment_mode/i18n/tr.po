@@ -518,7 +518,7 @@ msgstr "Faturalarda banka hesap numarasının bir kısmını veya tamamını gö
 #. module: account_payment_mode
 #: model:res.groups,name:account_payment_mode.group_show_account_payment_method
 msgid "Show the default payment method line in contacts"
-msgstr "Kişilerde varsayılan ödeme yöntemi satırını göster"
+msgstr "Kontaklarda varsayılan ödeme yöntemi satırını göster"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_res_partner__supplier_payment_mode_id
