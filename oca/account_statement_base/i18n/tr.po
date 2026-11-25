@@ -271,7 +271,7 @@ msgstr "Etiket, Referans veya Notlar"
 #. module: account_statement_base
 #: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_search
 msgid "Not Reconciled"
-msgstr "Mutabakatı Yapılmadı"
+msgstr "Mutabakatsız"
 
 #. module: account_statement_base
 #: model_terms:ir.ui.view,arch_db:account_statement_base.account_bank_statement_line_tree
