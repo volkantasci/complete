@@ -554,7 +554,7 @@ msgstr "Üstüne Yaz"
 #. odoo-python
 #: code:addons/account_move_template/wizard/account_move_template_run.py:0
 msgid "Overwrite value must be a valid python dict"
-msgstr "Ezme değeri geçerli bir python 'dict' olmalıdır"
+msgstr "Üzerine yazma değeri geçerli bir python 'dict' olmalıdır"
 
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__payment_term_id
