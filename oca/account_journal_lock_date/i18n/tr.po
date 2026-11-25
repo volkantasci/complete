@@ -324,6 +324,55 @@ msgid "Account Journal Lock Date"
 msgstr "Yevmiye Kilit Tarihi"
 
 #. module: account_journal_lock_date
+#: model_terms:ir.ui.view,arch_db:account_journal_lock_date.update_journal_lock_dates_wizard_view_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: account_journal_lock_date
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_update_journal_lock_dates_wizard__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: account_journal_lock_date
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_update_journal_lock_dates_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: account_journal_lock_date
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_update_journal_lock_dates_wizard__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: account_journal_lock_date
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_account_journal__id
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_account_move__id
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_update_journal_lock_dates_wizard__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: account_journal_lock_date
+#: model:ir.model,name:account_journal_lock_date.model_account_journal
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: account_journal_lock_date
+#: model:ir.model,name:account_journal_lock_date.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: account_journal_lock_date
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_update_journal_lock_dates_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: account_journal_lock_date
+#: model:ir.model.fields,field_description:account_journal_lock_date.field_update_journal_lock_dates_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
+
+#. module: account_journal_lock_date
 #: model:ir.model.fields,field_description:account_journal_lock_date.field_account_journal__fiscalyear_lock_date
 #: model:ir.model.fields,field_description:account_journal_lock_date.field_update_journal_lock_dates_wizard__fiscalyear_lock_date
 msgid "Lock Date"
@@ -356,9 +405,20 @@ msgid "Only users with the 'Adviser' role can edit accounts prior to and inclusi
 msgstr "Bu yevmiye için bu tarihten önceki ve bu tarih dahil kayıtları yalnızca 'Danışman' rolüne sahip kullanıcılar düzenleyebilir. Örneğin, bu yevmiye için açık bir mali yıl içinde dönem kilitlemek amacıyla kullanabilirsiniz."
 
 #. module: account_journal_lock_date
+#: model_terms:ir.ui.view,arch_db:account_journal_lock_date.update_journal_lock_dates_wizard_view_form
+msgid "Update"
+msgstr "Güncelle"
+
+#. module: account_journal_lock_date
 #: model:ir.actions.act_window,name:account_journal_lock_date.update_journal_lock_dates_wizard_action
 msgid "Update journals lock dates"
 msgstr "Yevmiye kilit tarihlerini güncelle"
+
+#. module: account_journal_lock_date
+#. odoo-python
+#: code:addons/account_journal_lock_date/wizards/update_journal_lock_dates.py:0
+msgid "You are not allowed to execute this action."
+msgstr "Bu işlemi yapmaya yetkiniz yok."
 
 #. module: account_journal_lock_date
 #. odoo-python
