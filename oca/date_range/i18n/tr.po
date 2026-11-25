@@ -436,9 +436,22 @@ msgid "A date range type must be unique per company !"
 msgstr "Bir tarih aralığı türü, firma başına benzersiz olmalıdır!"
 
 #. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__active
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: date_range
 #: model:ir.model.fields,field_description:date_range.field_date_range_type__allow_overlap
 msgid "Allow Overlap"
 msgstr "Çakışmaya İzin Ver"
+
+#. module: date_range
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_form_view
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_search
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_type_search
+msgid "Archived"
+msgstr "Arşivlendi"
 
 #. module: date_range
 #: model:ir.actions.server,name:date_range.ir_cron_autocreate_ir_actions_server
@@ -466,14 +479,58 @@ msgid "Autogeneration Unit"
 msgstr "Otomatik Oluşturma Birimi"
 
 #. module: date_range
+#: model_terms:ir.ui.view,arch_db:date_range.date_range_generator_view_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__company_id
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__company_id
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__company_id
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_search
+msgid "Company"
+msgstr "Firma"
+
+#. module: date_range
 #: model_terms:ir.ui.view,arch_db:date_range.view_date_range_type_form_view
 msgid "Configuration"
 msgstr "Yapılandırma"
 
 #. module: date_range
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_type_form_view
+msgid "Create"
+msgstr "Oluştur"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__create_uid
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__create_uid
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__create_date
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__create_date
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: date_range
+#: model:ir.model,name:date_range.model_date_range
+#: model:ir.module.module,shortdesc:base.module_date_range
+msgid "Date Range"
+msgstr "Tarih Aralığı"
+
+#. module: date_range
 #: model:ir.model,name:date_range.model_date_range_generator
 msgid "Date Range Generator"
 msgstr "Tarih Aralığı Oluşturucu"
+
+#. module: date_range
+#: model:ir.model,name:date_range.model_date_range_type
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_type_form_view
+msgid "Date Range Type"
+msgstr "Tarih Aralığı Türü"
 
 #. module: date_range
 #: model:ir.actions.act_window,name:date_range.date_range_type_action
@@ -501,6 +558,31 @@ msgstr "Tarih Aralıkları"
 #: model_terms:ir.ui.view,arch_db:date_range.view_date_range_type_form_view
 msgid "Defaults for generating date ranges"
 msgstr "Tarih aralıkları oluşturma için varsayılanlar"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__display_name
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__display_name
+#: model:ir.model.fields,field_description:date_range.field_date_range_search_mixin__display_name
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__duration_count
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__duration_count
+msgid "Duration"
+msgstr "Süre"
+
+#. module: date_range
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_search
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__date_end
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__date_end
+msgid "End date"
+msgstr "Bitiş tarihi"
 
 #. module: date_range
 #: model:ir.model.fields,help:date_range.field_date_range_generator__name_expr
@@ -535,6 +617,14 @@ msgid "Generation"
 msgstr "Oluşturma"
 
 #. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__id
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__id
+#: model:ir.model.fields,field_description:date_range.field_date_range_search_mixin__id
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: date_range
 #: model:ir.model.fields,help:date_range.field_date_range_type__allow_overlap
 msgid "If set, date ranges of same type must not overlap."
 msgstr "Belirlenmişse, aynı türdeki tarih aralıkları çakışmamalıdır."
@@ -546,6 +636,20 @@ msgid "Invalid name expression: %s"
 msgstr "Geçersiz ad ifadesi: %s"
 
 #. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__write_uid
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__write_uid
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__write_date
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__write_date
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
+
+#. module: date_range
 #: model:ir.module.module,summary:base.module_date_range
 msgid "Manage all kind of date range"
 msgstr "Her türlü tarih aralığını yönetin"
@@ -554,6 +658,12 @@ msgstr "Her türlü tarih aralığını yönetin"
 #: model:ir.model,name:date_range.model_date_range_search_mixin
 msgid "Mixin class to add a Many2one style period search field"
 msgstr "Many2one tarzı bir dönem arama alanı eklemek için mixin sınıfı"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__name
+#: model:ir.model.fields,field_description:date_range.field_date_range_type__name
+msgid "Name"
+msgstr "Ad"
 
 #. module: date_range
 #. odoo-python
@@ -575,6 +685,12 @@ msgstr "Sadece bu türde tarih aralığı henüz yoksa uygulanır"
 #: model_terms:ir.ui.view,arch_db:date_range.date_range_generator_view_form
 msgid "Parameters"
 msgstr "Parametreler"
+
+#. module: date_range
+#. odoo-python
+#: code:addons/date_range/models/date_range_search_mixin.py:0
+msgid "Period"
+msgstr "Dönem"
 
 #. module: date_range
 #. odoo-python
@@ -612,6 +728,17 @@ msgid "Ranges"
 msgstr "Aralıklar"
 
 #. module: date_range
+#: model_terms:ir.ui.view,arch_db:date_range.view_date_range_search
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__date_start
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__date_start
+msgid "Start date"
+msgstr "Başlangıç tarihi"
+
+#. module: date_range
 #. odoo-python
 #: code:addons/date_range/wizard/date_range_generator.py:0
 msgid "The Company in the Date Range Generator and in Date Range Type must be the same."
@@ -626,6 +753,12 @@ msgstr "Etkin alanı, tarih aralığı türünü kaldırmadan gizlemenize olanak
 #: model:ir.model.fields,help:date_range.field_date_range__active
 msgid "The active field allows you to hide the date range without removing it."
 msgstr "Etkin alanı, tarih aralığını kaldırmadan gizlemenize olanak tanır."
+
+#. module: date_range
+#: model:ir.model.fields,field_description:date_range.field_date_range__type_id
+#: model:ir.model.fields,field_description:date_range.field_date_range_generator__type_id
+msgid "Type"
+msgstr "Tür"
 
 #. module: date_range
 #: model:ir.model.fields,field_description:date_range.field_date_range_generator__unit_of_time
