@@ -1,4 +1,4 @@
-import {onWillStart, proxy} from "@odoo/owl";
+import {onMounted, onWillStart, proxy} from "@odoo/owl";
 import {render, useSubEnv} from "@web/owl2/utils";
 import {useBus, useService} from "@web/core/utils/hooks";
 import {KanbanController} from "@web/views/kanban/kanban_controller";
@@ -38,6 +38,13 @@ export class ReconcileController extends KanbanController {
         });
         onWillStart(() => {
             this.updateJournalInfo();
+        });
+        // Odoo 20: RelationalModel.load() sends no "update". Some later
+        // notification selected a line on the action's first opening, none
+        // on a second opening or after a reload: select one once mounted.
+        onMounted(async () => {
+            await this.selectRecord();
+            this.initialLoad = false;
         });
     }
     get journalId() {

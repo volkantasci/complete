@@ -45,7 +45,15 @@ test("Check Kanban View", async () => {
         "value 1",
         "value 2",
     ]);
-    expect(".o_account_reconcile_oca_info .o_form_view").toHaveCount(0);
+    // Odoo 20: the controller selects the first line once mounted (the model
+    // sends no "update" after its load, see the controller).
+    await animationFrame();
+    expect(".o_account_reconcile_oca_info .o_form_view").toHaveCount(1);
+    expect(
+        queryAllTexts(
+            ".o_kanban_record.o_kanban_record_reconcile_oca_selected .o_kanban_record_title"
+        )
+    ).toEqual(["value 1"]);
     await click(".o_kanban_record .o_kanban_record_title");
     await animationFrame();
     expect(".o_account_reconcile_oca_info .o_form_view").toHaveCount(1);
