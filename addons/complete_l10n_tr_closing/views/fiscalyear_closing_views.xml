@@ -89,10 +89,7 @@
         <field name="context">{'default_closing_template_id': ref('tr_year_end_template')}</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Start the year-end closing</p>
-            <p>The year-end entries of the uniform chart, step by step: reflection of the cost
-                accounts, closing of the income statement to 690, tax provision and net result,
-                transfer to 590 or 591, the closing entry and the opening entry. Each step makes
-                a draft entry for review that you post yourself.</p>
+            <p>The year-end entries of the uniform chart, step by step: reflection of the cost accounts, closing of the income statement to 690, tax provision and net result, transfer to 590 or 591, the closing entry and the opening entry. Each step makes a draft entry for review that you post yourself.</p>
         </field>
     </record>
 

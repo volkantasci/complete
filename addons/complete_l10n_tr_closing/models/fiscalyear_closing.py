@@ -395,7 +395,7 @@ class AccountFiscalyearClosingConfig(models.Model):
     _inherit = 'account.fiscalyear.closing.config'
 
     tr_step = fields.Selection(TR_STEPS, string='Turkish step', readonly=True)
-    tr_empty = fields.Boolean(readonly=True, copy=False)
+    tr_empty = fields.Boolean(string='Nothing to close', readonly=True, copy=False)
     tr_state = fields.Selection(TR_STEP_STATES, string='Step state', compute='_compute_tr_state')
 
     @api.depends('tr_empty', 'move_id.state', 'move_id.reversal_move_ids.state')

@@ -39,8 +39,7 @@
         <field name="view_mode">list</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No cost reflection rule yet</p>
-            <p>Each rule closes a cost group of class 7 through its reflection account to the
-                account the uniform chart names. Load the default rules to start.</p>
+            <p>Each rule closes a cost group of class 7 through its reflection account to the account the uniform chart names. Load the default rules to start.</p>
         </field>
     </record>
 
