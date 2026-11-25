@@ -124,7 +124,8 @@
                                     </td>
                                     <td class="text-end">
                                         <strong
-                                            t-out="formatLang(env, total_amount, currency_obj=doc.company_currency_id)"
+                                            t-out="total_amount"
+                                            t-options="{'widget': 'monetary', 'display_currency': doc.company_currency_id}"
                                         />
                                     </td>
                                 </tr>

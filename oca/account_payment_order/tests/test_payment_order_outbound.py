@@ -5,10 +5,12 @@
 
 from datetime import date, datetime, timedelta
 
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import Form, tagged
-from odoo.tools import mute_logger
+from odoo.tools import format_amount, mute_logger
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
@@ -556,3 +558,26 @@ class TestPaymentOrderOutbound(TestPaymentOrderOutboundBase):
         self.assertIn(payment_order.name, html)
         self.assertIn(self.partner.name, html)
         self.assertIn("Partner Test Bank", html)
+
+    def test_print_payment_order_report_total(self):
+        # 20.0 port: the total is shown with the monetary widget; the report no
+        # longer calls formatLang, which 20.0's QWeb refuses as an unsafe
+        # function ("Unsafe function access: formatLang")
+        self.invoice.action_post()
+        self.env["account.invoice.payment.line.multi"].with_context(
+            active_model="account.move",
+            active_ids=self.invoice.ids,
+        ).create({}).run()
+        payment_order = self.env["account.payment.order"].search(self.domain)
+        payment_order.journal_id = self.bank_journal
+        self.assertTrue(payment_order.payment_line_ids)
+        report = self.env.ref("account_payment_order.action_print_payment_order")
+        with self.assertNoLogs("odoo.tools.safe_eval.runtime", level="WARNING"):
+            html = report._render_qweb_html(report.id, payment_order.ids)[0]
+        total_cells = etree.HTML(html).xpath("//tr[contains(concat(' ', @class, ' '), ' o_total ')]/td[2]")
+        self.assertEqual(len(total_cells), 1)
+        shown = " ".join(total_cells[0].xpath("string()").split())
+        total = sum(payment_order.payment_line_ids.mapped("amount_currency"))
+        expected = format_amount(self.env, total, payment_order.company_currency_id)
+        self.assertEqual(shown, " ".join(expected.split()))
+        self.assertIn(payment_order.company_currency_id.symbol, shown)
