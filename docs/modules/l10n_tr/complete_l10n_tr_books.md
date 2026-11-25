@@ -47,8 +47,15 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
   stored-until date of the company only moves forward; lowering the lock date later does not
   unstore numbers. Storing locks the company row (one storing at a time) and only fills empty
   numbers. The stored fields cannot be written from outside the module (nor set at creation).
-- **Fiscal years after storing**: a fiscal year (account_fiscal_year) that starts on or before
-  the stored date cannot be created, changed or deleted, since it would renumber printed books.
+- **Fiscal years after storing**: a change of fiscal years (account_fiscal_year: create, change,
+  delete) is refused when it would move the fiscal year of a day that holds stored entries, since
+  it would renumber printed books; one that leaves those years as they are (defining the calendar
+  year the company already used) is allowed.
+- **Limits**: storing runs in the transaction that moves the lock date. An entry dated inside the
+  new lock that another transaction posts at the same moment, not yet committed, is not seen: it
+  is numbered after the stored numbers of its year (its number stays unique, but out of date
+  order). The lock date that counts is the root company's: a lock set only on a branch closes
+  that branch for Community but stores nothing, as the books are the legal entity's.
 - **A late entry in a locked period**: Community does not let an entry be dated in a locked period.
   It refuses to change the date of a posted entry into a locked period, to reset such an entry to
   draft, or to write a posted entry there (`_check_fiscal_lock_dates`); when an entry dated in a
@@ -76,7 +83,8 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
 - **Mizan totals**: by Turkish practice the debit and credit totals are cumulative from the first
   day of the fiscal year (opening entry included) to the end date; this is the default, and
   balances brought forward from earlier years (opening "all") count in them like an opening
-  entry. The option "period only" gives the totals of the chosen period with the balance before
+  entry; the profit and loss of earlier years goes to the company's "Current Year Earnings"
+  account, and without one the book stops with a clear message. The option "period only" gives the totals of the chosen period with the balance before
   it in opening columns. For a year from its first day the journal's totals equal the Mizan's.
   With "hide accounts without amounts" unticked, every active account of the entity is listed.
 - **Three-digit level**: an account belongs to the ledger account of its first three code
