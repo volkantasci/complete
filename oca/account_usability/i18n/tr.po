@@ -434,6 +434,11 @@ msgid "Accounting Tags"
 msgstr "Muhasebe Etiketleri"
 
 #. module: account_usability
+#: model:ir.model.fields,field_description:account_usability.field_account_account_tag__account_ids
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. module: account_usability
 #: model:ir.module.module,summary:base.module_account_usability
 msgid "Adds missing menu entries for Account module and adds the option to enable Saxon Accounting"
 msgstr "Hesap modülü için eksik menü girişlerini ekler ve Saxon Muhasebesini etkinleştirme seçeneği sunar"
@@ -447,6 +452,23 @@ msgstr "Anglo-Saxon Muhasebe"
 #: model:ir.ui.menu,name:account_usability.menu_accounting_statement_bank
 msgid "Bank Statements"
 msgstr "Banka Hesap Ekstreleri"
+
+#. module: account_usability
+#: model:ir.ui.menu,name:account_usability.menu_accounting_bank_and_cash
+msgid "Bank and Cash"
+msgstr "Banka ve Kasa"
+
+#. module: account_usability
+#: model:ir.model,name:account_usability.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: account_usability
+#: model:ir.model.fields,field_description:account_usability.field_account_account_tag__display_name
+#: model:ir.model.fields,field_description:account_usability.field_account_tax_group__display_name
+#: model:ir.model.fields,field_description:account_usability.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
 
 #. module: account_usability
 #: model_terms:ir.ui.view,arch_db:account_usability.res_config_settings_view_form
@@ -464,6 +486,13 @@ msgid "Fiscalyear Last Month"
 msgstr "Mali Yıl Son Ayı"
 
 #. module: account_usability
+#: model:ir.model.fields,field_description:account_usability.field_account_account_tag__id
+#: model:ir.model.fields,field_description:account_usability.field_account_tax_group__id
+#: model:ir.model.fields,field_description:account_usability.field_res_config_settings__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: account_usability
 #: model_terms:ir.ui.view,arch_db:account_usability.res_config_settings_view_form
 msgid "Record the cost of a good as an expense when this good is invoiced to a final customer (instead of recording the cost as soon as the product is received in stock)."
 msgstr "Bir malın maliyetini, ürün stoğa girer girmez kaydetmek yerine, bu mal son müşteriye faturalandığında gider olarak kaydet."
@@ -477,6 +506,16 @@ msgstr "Bir malın maliyetini, bu mal son müşteriye faturalandığında gider 
 #: model:ir.ui.menu,name:account_usability.menu_accounting_statement_cash
 msgid "Statements"
 msgstr "Ekstreler"
+
+#. module: account_usability
+#: model:ir.model,name:account_usability.model_account_tax_group
+msgid "Tax Group"
+msgstr "Vergi Grubu"
+
+#. module: account_usability
+#: model:ir.model.fields,field_description:account_usability.field_account_tax_group__tax_ids
+msgid "Taxes"
+msgstr "Vergiler"
 
 #. module: account_usability
 #: model:ir.model.fields,field_description:account_usability.field_res_config_settings__anglo_saxon_accounting
