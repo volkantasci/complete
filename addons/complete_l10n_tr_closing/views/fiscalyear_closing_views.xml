@@ -51,6 +51,12 @@
                         class="btn-link" invisible="tr_state not in ('posted', 'empty')"
                         confirm="This posts a reversing entry for this step. Continue?"/>
             </xpath>
+            <xpath expr="//sheet//field[@name='year']" position="attributes">
+                <attribute name="options">{'enable_formatting': false}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/list/field[@name='journal_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
             <xpath expr="//field[@name='move_config_ids']/list/field[@name='code']" position="attributes">
                 <attribute name="column_invisible">parent.tr_stepwise</attribute>
             </xpath>
@@ -86,7 +92,7 @@
         <field name="res_model">account.fiscalyear.closing</field>
         <field name="view_mode">list,form</field>
         <field name="domain">[('closing_template_id.tr_stepwise', '=', True)]</field>
-        <field name="context">{'default_closing_template_id': ref('tr_year_end_template')}</field>
+        <field name="context" eval="{'default_closing_template_id': ref('tr_year_end_template')}"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Start the year-end closing</p>
             <p>The year-end entries of the uniform chart, step by step: reflection of the cost accounts, closing of the income statement to 690, tax provision and net result, transfer to 590 or 591, the closing entry and the opening entry. Each step makes a draft entry for review that you post yourself.</p>

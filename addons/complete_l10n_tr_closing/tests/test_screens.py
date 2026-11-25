@@ -53,7 +53,10 @@ class TestTrClosingScreens(HttpCase):
         cls.company = cls.env.ref('base.demo_company_tr')
         cls.admin = cls.env.ref('base.user_admin')
         cls.admin.write({'company_id': cls.company.id,
-                         'company_ids': [(4, cls.company.id)], 'tour_enabled': False})
+                         'company_ids': [(4, cls.company.id)], 'tour_enabled': False,
+                         # the full accounting features (journal items, the Accounting menu)
+                         'group_ids': [(4, cls.env.ref('account.group_account_manager').id),
+                                       (4, cls.env.ref('account.group_account_user').id)]})
         cls.has_theme = 'color_scheme' in cls.env['res.users.settings']._fields
         year = fields.Date.today().year
         Closing = cls.env['account.fiscalyear.closing'].with_company(cls.company)
