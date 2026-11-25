@@ -312,6 +312,20 @@ msgid "Abstract XLSX Report"
 msgstr "Soyut XLSX Raporu"
 
 #. module: report_xlsx_helper
+#: model:ir.model.fields,field_description:report_xlsx_helper.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_abstract__display_name
+#: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_helper_test_partner_xlsx__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: report_xlsx_helper
+#: model:ir.model.fields,field_description:report_xlsx_helper.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_abstract__id
+#: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_helper_test_partner_xlsx__id
+msgid "ID"
+msgstr "Kimlik"
+
+#. module: report_xlsx_helper
 #. odoo-python
 #: code:addons/report_xlsx_helper/report/report_xlsx_abstract.py:0
 msgid ""
