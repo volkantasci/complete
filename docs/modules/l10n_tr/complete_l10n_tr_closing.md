@@ -43,7 +43,8 @@ counted twice.
   Ordinary entries are not looked at (no query unless the move, or the move it reverses, belongs
   to a fiscal year closing); the steps are looked up with sudo, and posting or reversing a
   Turkish step's entry is refused to anyone who is not an accounting administrator, the only
-  group the OCA closing models allow. An entry of a step that is already reversed is not
+  group the OCA closing models allow (a superuser environment, such as a scheduled action, is
+  let through). An entry of a step that is already reversed is not
   reversed a second time. The override calls `super()` first-hand and does not depend on the
   order of other `_post` overrides (complete_l10n_tr_books numbers entries after `super()`).
 - **Order**: a step refuses to generate or post while an earlier step is not posted (or found
