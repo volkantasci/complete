@@ -109,6 +109,45 @@ class TestFiscalYearDates(common.TransactionCase):
             self.assertEqual(res["date_from"], fields.Date.from_string("2017-02-01"))
             self.assertEqual(res["date_to"], fields.Date.from_string("2018-01-31"))
 
+    def test_fiscal_year_record_stays_in_the_caller_environment(self):
+        """The fiscal year is searched as superuser, but the caller does not get
+        that superuser record: a plain internal user, who may not read fiscal
+        years, gets the dates without a record; an accountant gets the record in
+        their own environment."""
+        to_date = fields.Date.to_date
+        fiscal_year = self.FiscalYear.create(
+            {
+                "name": "FY 2017 shifted",
+                "date_from": "2017-02-01",
+                "date_to": "2018-01-31",
+                "company_id": self.company.id,
+            }
+        )
+        plain_user = common.new_test_user(
+            self.env, login="fy_plain_user", groups="base.group_user"
+        )
+        accountant = common.new_test_user(
+            self.env,
+            login="fy_accountant",
+            groups="base.group_user,account.group_account_user",
+        )
+        for user in (plain_user, accountant):
+            with self.subTest(user=user.login):
+                bounds = self.company.with_user(user).compute_fiscalyear_dates(
+                    to_date("2017-06-01")
+                )
+                self.assertEqual(
+                    (bounds["date_from"], bounds["date_to"]),
+                    (to_date("2017-02-01"), to_date("2018-01-31")),
+                )
+                if user == plain_user:
+                    self.assertNotIn("record", bounds)
+                    continue
+                record = bounds["record"]
+                self.assertEqual(record, fiscal_year)
+                self.assertEqual(record.env.uid, user.id)
+                self.assertFalse(record.env.su)
+
     def test_fiscal_years_of_another_company_are_hidden(self):
         """The multi-company rule: a user reads the fiscal years of their
         company and not those of a company they are not allowed in."""

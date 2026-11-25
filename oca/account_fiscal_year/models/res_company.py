@@ -32,7 +32,8 @@ class ResCompany(models.Model):
 
         :param current_date: the day to place, as a ``date`` or a ``datetime``.
         :return: a dict with ``date_from`` and ``date_to``; it also holds the
-            ``record`` key when an account.fiscal.year covers that day.
+            ``record`` key when an account.fiscal.year covers that day and the
+            caller may read it. The record is in the caller's environment.
         """
         self.ensure_one()
 
@@ -46,11 +47,13 @@ class ResCompany(models.Model):
         # A fiscal year defined for the company wins over the yearly closing date.
         explicit = year_covering(current_date)
         if explicit:
-            return {
-                "date_from": explicit.date_from,
-                "date_to": explicit.date_to,
-                "record": explicit,
-            }
+            bounds = {"date_from": explicit.date_from, "date_to": explicit.date_to}
+            # The dates are for everyone; the record only for a caller who may
+            # read it, and never as the superuser record searched above.
+            record = explicit.with_env(self.env)
+            if record.has_access("read"):
+                bounds["record"] = record
+            return bounds
 
         start, end = date_utils.get_fiscal_year(
             current_date,
