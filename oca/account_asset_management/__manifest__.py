@@ -30,4 +30,9 @@
         "wizard/wiz_asset_move_reverse.xml",
         "report/account_asset_report_views.xml",
     ],
+    "assets": {
+        "web.assets_tests": [
+            "account_asset_management/static/tests/tours/*",
+        ],
+    },
 }
