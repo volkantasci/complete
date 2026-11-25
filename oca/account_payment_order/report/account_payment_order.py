@@ -2,7 +2,6 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
 from odoo import api, models
-from odoo.tools.misc import formatLang
 
 
 class AccountPaymentOrderReport(models.AbstractModel):
@@ -21,7 +20,6 @@ class AccountPaymentOrderReport(models.AbstractModel):
             "data": data,
             "env": self.env,
             "get_bank_account_name": self.get_bank_account_name,
-            "formatLang": formatLang,
         }
 
     @api.model
