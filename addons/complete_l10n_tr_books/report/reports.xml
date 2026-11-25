@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_tr_journal_book_pdf" model="ir.actions.report">
+        <field name="name">Journal (Yevmiye Defteri)</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_l10n_tr_books.report_journal_book</field>
+        <field name="paperformat_id" ref="account_financial_report.report_qweb_paperformat" />
+    </record>
+    <record id="action_tr_journal_book_html" model="ir.actions.report">
+        <field name="name">Journal (Yevmiye Defteri)</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">complete_l10n_tr_books.report_journal_book</field>
+    </record>
+    <record id="action_tr_ledger_book_pdf" model="ir.actions.report">
+        <field name="name">General Ledger (Defter-i Kebir)</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_l10n_tr_books.report_ledger_book</field>
+        <field name="paperformat_id" ref="account_financial_report.report_qweb_paperformat" />
+    </record>
+    <record id="action_tr_ledger_book_html" model="ir.actions.report">
+        <field name="name">General Ledger (Defter-i Kebir)</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">complete_l10n_tr_books.report_ledger_book</field>
+    </record>
+    <record id="action_tr_trial_book_pdf" model="ir.actions.report">
+        <field name="name">Trial Balance (Mizan)</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_l10n_tr_books.report_trial_book</field>
+        <field name="paperformat_id" ref="account_financial_report.report_qweb_paperformat" />
+    </record>
+    <record id="action_tr_trial_book_html" model="ir.actions.report">
+        <field name="name">Trial Balance (Mizan)</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">complete_l10n_tr_books.report_trial_book</field>
+    </record>
+    <record id="action_tr_book_xlsx" model="ir.actions.report">
+        <field name="name">Turkish Legal Book (XLSX)</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="report_type">xlsx</field>
+        <field name="report_name">complete_l10n_tr_books.report_book_xlsx</field>
+    </record>
+</odoo>

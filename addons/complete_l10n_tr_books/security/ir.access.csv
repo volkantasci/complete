@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_complete_tr_book_wizard,access_complete_tr_book_wizard,complete.tr.book.wizard,account.group_account_readonly,crud,
