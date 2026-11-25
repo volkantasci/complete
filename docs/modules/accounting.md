@@ -35,7 +35,7 @@ Accounting, and the same paths start there.
 - **account_statement_import_base**: remembers each imported transaction so that the same one is
   not imported twice. No menu.
 - **account_statement_import_file**: imports bank statement files through a wizard. Invoicing >
-  Accounting > Import Statement, or the import button of a bank journal on the dashboard.
+  Accounting > Import a Statement File, or the import button of a bank journal on the dashboard.
 - **account_statement_import_camt**: adds CAMT.053 and CAMT.054 files (also zipped) to that wizard.
 - **account_statement_import_sheet_file**: imports TXT, CSV and XLSX statements through a column
   mapping. Mappings under Invoicing > Configuration > Accounting > Statement Sheet Mappings; a
@@ -53,7 +53,7 @@ Accounting, and the same paths start there.
 ## Closing and controls
 
 - **account_fiscal_year**: fiscal years with any start and end, also longer or shorter first
-  years. Invoicing > Configuration > Accounting > Fiscal Years.
+  years. Invoicing > Configuration > Accounting > Defined Fiscal Years.
 - **account_fiscal_year_closing**: a wizard that writes the year's closing and opening entries
   from closing templates and checks for unbalanced entries. Invoicing > Accounting > Fiscal year
   closings; templates under Invoicing > Configuration > Fiscal Year Closing.
