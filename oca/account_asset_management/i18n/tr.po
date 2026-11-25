@@ -711,7 +711,7 @@ msgstr "Duran Varlıkları Hesapla"
 #. odoo-python
 #: code:addons/account_asset_management/wizard/account_asset_compute.py:0
 msgid "Compute Assets errors"
-msgstr "Duran Varlıkları Hesapla hataları"
+msgstr "Duran Varlık Hesaplama hataları"
 
 #. module: account_asset_management
 #. odoo-python
