@@ -436,11 +436,20 @@ class AccountFiscalyearClosing(models.Model):
     def _tr_step_lines(self, step):
         return [line for line in getattr(self, f'_tr_lines_{step.tr_step}')() if line]
 
-    @api.model
     def _tr_fingerprint(self, lines):
+        """A digest of the lines, each amount rounded with its currency's precision (the
+        company currency for the balance, the line currency for the amount in currency)."""
+        self.ensure_one()
+        company_digits = self.company_id.currency_id.decimal_places
+        Currency = self.env['res.currency']
+
+        def digits(line):
+            currency_id = line.get('currency_id')
+            return Currency.browse(currency_id).decimal_places if currency_id else company_digits
         rows = sorted(
             (line['account_id'], line.get('partner_id') or 0, line.get('currency_id') or 0,
-             round(line['debit'] - line['credit'], 2), round(line.get('amount_currency', 0.0), 2))
+             round(line['debit'] - line['credit'], company_digits),
+             round(line.get('amount_currency', 0.0), digits(line)))
             for line in lines)
         return hashlib.sha256(repr(rows).encode()).hexdigest()
 

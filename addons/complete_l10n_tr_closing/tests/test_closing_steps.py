@@ -901,3 +901,22 @@ class TestTrClosingSteps(TransactionCase):
         self.assertEqual(self.rows_of(self.lines_of(opening, '591')),
                          Counter({('591000', 6500.0, 0.0): 1}))
         self.assertFalse(self.lines_of(opening, '580'))
+
+    def test_c9_stale_draft_caught_in_three_decimals(self):
+        """A change of 0.001 behind a draft in a three-decimal company currency is stale."""
+        self.try_currency.sudo().rounding = 0.001
+        self.assertEqual(self.company.currency_id.decimal_places, 3)
+        self.profit_year()
+        closing = self.open_year()
+        self.run_steps(closing, until='reflect')
+        result = self.step(closing, 'result')
+        result.action_tr_generate()
+        self.entry(f'{YEAR}-12-30', ('102', 0.001), ('600', -0.001))
+        with self.assertRaisesRegex(UserError, 'changed since'):
+            result.action_tr_post()
+        result.action_tr_discard()
+        result.action_tr_generate()
+        result.action_tr_post()
+        self.assertEqual(self.balance('600'), 0.0)
+        line_690 = self.lines_of(result.move_id, '690')
+        self.assertFalse(self.try_currency.compare_amounts(line_690.balance, -42200.001))
