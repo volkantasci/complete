@@ -1,15 +1,19 @@
 # complete_l10n_tr_closing
 
-Year-end closing entries of Türkiye: cost reflection, result, tax provision, closing and opening
+The year-end entries of Türkiye on the uniform chart, step by step.
 
 ## Scope
 
-Describe what this module does, in your own words.
+A closing template for the Turkish chart on the OCA fiscal year closing, with six steps that
+each make a draft entry for review: reflection of the cost accounts (7/A), closing of the
+income statement to 690, tax provision and net result, transfer to 590 or 591, the closing
+entry and the opening entry. Each step is posted, discarded or reversed on its own.
 
-## Provenance
+## Use
 
-Spec package: <slice id and spec checksum>. The provenance record is
-`provenance/complete_l10n_tr_closing.yaml`. See [docs/module-authoring.md](../../docs/module-authoring.md).
+Invoicing > Accounting > Year-end Closing (Türkiye). The cost reflection rules are under
+Invoicing > Configuration > Fiscal Year Closing > Cost Reflection Rules (7/A). Design:
+[docs/modules/l10n_tr/complete_l10n_tr_closing.md](../../docs/modules/l10n_tr/complete_l10n_tr_closing.md).
 
 ## Tests
 
