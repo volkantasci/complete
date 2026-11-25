@@ -116,6 +116,33 @@ the table says which word these modules use and why.
 | Accounting Tags | Muhasebe Etiketleri |
 | Settings / Configuration | Ayarlar / Yapılandırma |
 
+## Further terms
+
+Chosen while translating; the same word is used in every module.
+
+| English | Türkçe |
+|---|---|
+| Fiscal Position | Mali Koşul (Community's plural is Mali Koşullar) |
+| Tax base / Base amount | Matrah / Matrah Tutarı |
+| Tax Return | Vergi Beyannamesi |
+| Accumulated depreciation | Birikmiş Amortisman |
+| Degressive / Linear | Azalan / Doğrusal |
+| Prorata temporis | Kıst Amortisman (Prorata Temporis) |
+| Credit control run / line / communication | Alacak Takibi Çalıştırması / Satırı / Yazışması |
+| Reminder | Hatırlatma |
+| Overdue | Vadesi Geçmiş |
+| Payment promise | Ödeme Taahhüdü |
+| Payment communication | Açıklama |
+| Execution date (payment) | Ödeme Gerçekleştirme Tarihi |
+| Sheet mapping / Mapping | Sayfa Eşlemesi / Eşleme |
+| Hard lock date | Kesin Kilit Tarihi |
+| Adviser | Danışman |
+| Current year earnings | Dönem Kâr/Zararı |
+| Equity | Özkaynaklar |
+| Dashboard | Pano |
+| Aging bucket | Vade Grubu |
+| Un-reconciled | Mutabakatsız |
+
 ## Rules
 
 - Placeholders (`%s`, `%(name)s`, `{name}`), HTML tags and line breaks stay as in the source.
