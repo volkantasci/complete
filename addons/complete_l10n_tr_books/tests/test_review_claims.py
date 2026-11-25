@@ -91,7 +91,10 @@ class TestReviewGuards(TrBooksCase):
             line.date = date(2025, 4, 10)
         with self.assertRaisesRegex(UserError, "date cannot change"):
             line.date = date(2025, 3, 1)
+        # read back from the database, not from the cache
+        self.env.invalidate_all()
         self.assertEqual(move.date, date(2025, 3, 10))
+        self.assertEqual(move.tr_book_entry_no, 2)
         self.assertEqual(self.numbers(move), [2])
         # writing the same date is no redating
         line.date = date(2025, 3, 10)
