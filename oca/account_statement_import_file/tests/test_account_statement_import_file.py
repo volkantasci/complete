@@ -2,6 +2,9 @@
 # License AGPL-3 - See http://www.gnu.org/licenses/agpl-3.0.html
 
 import base64
+from unittest.mock import patch
+
+from lxml import etree
 
 import odoo.tests.common as common
 from odoo.exceptions import UserError
@@ -93,6 +96,69 @@ class TestAccountStatementImportFile(common.TransactionCase):
             import_wizard.with_context(journal_id=self.journal_2.id)._match_journal(
                 "2222222222", self.eur_currency
             )
+
+    def test_import_two_statements_in_file_order(self):
+        """A file with two statements gives both, in the order of the file."""
+        currency_code = (self.journal_1.currency_id or self.env.company.currency_id).name
+
+        def statement(name, day, unique_id):
+            return {
+                "name": name,
+                "date": day,
+                "transactions": [
+                    {
+                        "payment_ref": f"Payment {name}",
+                        "date": day,
+                        "amount": 10.0,
+                        "unique_import_id": unique_id,
+                    }
+                ],
+            }
+
+        parsed = (
+            currency_code,
+            "1111111111",
+            [
+                statement("Two-statements B", "2026-01-31", "two-st-b-1"),
+                statement("Two-statements A", "2026-02-28", "two-st-a-1"),
+            ],
+        )
+        Wizard = type(self.env["account.statement.import"])
+        with patch.object(Wizard, "_parse_file", autospec=True, return_value=parsed):
+            result = self.import_wizard._import_file()
+        statements = self.env["account.bank.statement"].browse(result["statement_ids"])
+        self.assertEqual(
+            statements.mapped("name"), ["Two-statements B", "Two-statements A"]
+        )
+        self.assertEqual(statements.journal_id, self.journal_1)
+
+    def test_journal_dashboard_import_button_groups(self):
+        """The dashboard's import button and link are for full accounting
+        users: the view of the journal dashboard leaves them out for a user
+        without account.group_account_user."""
+        view = self.env.ref("account.account_journal_dashboard_kanban_view")
+        billing_user = common.new_test_user(
+            self.env,
+            login="import_file_billing",
+            groups="base.group_user,account.group_account_invoice",
+        )
+        accountant = common.new_test_user(
+            self.env,
+            login="import_file_accountant",
+            groups="base.group_user,account.group_account_user",
+        )
+        for user, expected in ((billing_user, 0), (accountant, 1)):
+            with self.subTest(user=user.login):
+                views = (
+                    self.env["account.journal"]
+                    .with_user(user)
+                    .get_views([(view.id, "kanban")])
+                )
+                arch = etree.fromstring(views["views"]["kanban"]["arch"])
+                buttons = arch.xpath("//button[@name='import_account_statement']")
+                links = arch.xpath("//a[@name='import_account_statement']")
+                self.assertEqual(len(buttons), expected)
+                self.assertEqual(len(links), expected)
 
     def test_import_single_statement(self):
         import_wizard = self.import_wizard
