@@ -61,4 +61,10 @@
             ]}"
         />
     </function>
+
+    <!-- The writes above set the English names only; the translated names
+         (Turkish from docs/modules/accounting-terms-tr.md) are set for the
+         installed languages here, and again whenever the account terms are
+         loaded (see models/ir_module.py and models/res_groups.py). -->
+    <function model="res.groups" name="_account_usability_translate_group_names" />
 </odoo>
