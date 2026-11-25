@@ -20,7 +20,7 @@ msgstr ""
 #. module: account_fiscal_year
 #: model_terms:ir.actions.act_window,help:account_fiscal_year.actions_account_fiscal_year
 msgid "Create a fiscal year to fix its first and last days."
-msgstr "Ustvari novo fiskalno leto."
+msgstr ""
 
 #. module: account_fiscal_year
 #: model:ir.model,name:account_fiscal_year.model_res_company
