@@ -6,7 +6,10 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import format_date
 
+from .res_company import BOOK_WRITE_FLAG
+
 POSTING_SEQUENCE = "complete_l10n_tr_books_posting_seq"
+PROTECTED_FIELDS = {"tr_book_entry_no", "tr_book_posting_seq"}
 
 
 class AccountMove(models.Model):
@@ -41,41 +44,81 @@ class AccountMove(models.Model):
 
     @api.depends("state", "date", "tr_book_entry_no")
     def _compute_tr_book_entry_number(self):
-        found = {}
-        for move in self:
-            if move.tr_book_entry_no:
-                move.tr_book_entry_number = move.tr_book_entry_no
-                continue
-            if move.state != "posted" or not move.id or not move.date:
-                move.tr_book_entry_number = 0
-                continue
-            company = move.company_id
-            bounds = company.compute_fiscalyear_dates(move.date)
-            key = (company.id, bounds["date_from"], bounds["date_to"])
-            if key not in found:
-                found[key] = company._tr_book_entry_numbers(bounds["date_from"], bounds["date_to"])
-            move.tr_book_entry_number = found[key].get(move.id, 0)
+        todo = self.filtered(
+            lambda m: not m.tr_book_entry_no and m.state == "posted" and m.id and m.date
+        )
+        for move in self - todo:
+            move.tr_book_entry_number = move.tr_book_entry_no
+        if len(todo) == 1:
+            todo.tr_book_entry_number = todo.company_id._tr_book_entry_number_of(todo)
+            return
+        years = {}
+        for move in todo:
+            root = move.company_id._tr_book_root()
+            key = (root, *root._tr_book_fiscal_year(move.date))
+            years.setdefault(key, self.browse())
+            years[key] |= move
+        for (root, date_from, date_to), moves in years.items():
+            numbers = root._tr_book_entry_numbers(date_from, date_to, move_ids=moves.ids)
+            for move in moves:
+                move.tr_book_entry_number = numbers.get(move.id, 0)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.context.get(BOOK_WRITE_FLAG):
+            for vals in vals_list:
+                self._tr_book_check_protected(vals)
+        moves = super().create(vals_list)
+        # an entry may be created posted (without _post): it takes its place and is checked
+        posted = moves.filtered(lambda m: m.state == "posted")
+        if posted:
+            posted._tr_book_take_posting_places()
+            posted._tr_book_check_stored_period()
+        return moves
 
     def _post(self, soft=True):
         posted = super()._post(soft=soft)
         posted._tr_book_take_posting_places()
         return posted
 
+    def _tr_book_check_protected(self, vals):
+        protected = PROTECTED_FIELDS & set(vals)
+        if protected:
+            raise UserError(
+                self.env._(
+                    "The legal book fields %(fields)s are set by the books themselves.",
+                    fields=", ".join(sorted(protected)),
+                )
+            )
+
     def _tr_book_take_posting_places(self):
-        """Give each entry the next place in the posting order, in the order of ``self``."""
+        """Give the entries the next places in the posting order, in the order of ``self``,
+        in one statement."""
         if not self:
             return
-        cr = self.env.cr
-        for move in self:
-            cr.execute(
-                f"UPDATE account_move SET tr_book_posting_seq = nextval('{POSTING_SEQUENCE}') "
-                "WHERE id = %s",
-                [move.id],
-            )
+        self.env.cr.execute(
+            f"""
+            UPDATE account_move AS move
+               SET tr_book_posting_seq = placed.place
+              FROM (
+                    SELECT id, nextval('{POSTING_SEQUENCE}') AS place
+                      FROM (
+                            SELECT id, ord
+                              FROM unnest(%s::int[]) WITH ORDINALITY AS given(id, ord)
+                          ORDER BY ord
+                           ) AS ordered
+                   ) AS placed
+             WHERE move.id = placed.id
+            """,
+            [self.ids],
+        )
         self.invalidate_recordset(["tr_book_posting_seq", "tr_book_entry_number"])
 
     def write(self, vals):
-        if "state" in vals and vals["state"] != "posted":
+        if not self.env.context.get(BOOK_WRITE_FLAG):
+            self._tr_book_check_protected(vals)
+        reset = "state" in vals and vals["state"] != "posted"
+        if reset:
             stored = self.filtered("tr_book_entry_no")
             if stored:
                 raise UserError(
@@ -88,6 +131,15 @@ class AccountMove(models.Model):
                     )
                 )
         res = super().write(vals)
+        if reset:
+            # a reset entry leaves the posting order; posting it again gives a new place
+            self.flush_recordset(["state"])
+            self.env.cr.execute(
+                "UPDATE account_move SET tr_book_posting_seq = NULL "
+                "WHERE id = ANY(%s) AND state != 'posted'",
+                [self.ids],
+            )
+            self.invalidate_recordset(["tr_book_posting_seq", "tr_book_entry_number"])
         if "state" in vals or "date" in vals:
             self._tr_book_check_stored_period()
         return res
@@ -97,14 +149,14 @@ class AccountMove(models.Model):
         for move in self:
             if move.state != "posted" or move.tr_book_entry_no:
                 continue
-            until = move.company_id.sudo().tr_book_stored_until
+            until = move.company_id._tr_book_stored_date()
             if until and move.date <= until:
                 raise UserError(
                     self.env._(
                         "The legal books of %(company)s are numbered and stored up to "
                         "%(until)s: the entry %(entry)s dated %(date)s cannot be posted in that "
                         "period. Date it in an open period.",
-                        company=move.company_id.display_name,
+                        company=move.company_id._tr_book_root().display_name,
                         until=format_date(self.env, until),
                         entry=move.display_name,
                         date=format_date(self.env, move.date),

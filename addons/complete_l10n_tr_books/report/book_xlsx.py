@@ -3,12 +3,19 @@
 """The spreadsheet of each book (report_xlsx)."""
 
 from odoo import models
+from odoo.tools import format_date
 
 
 class CompleteTrBookXlsx(models.AbstractModel):
     _name = "report.complete_l10n_tr_books.report_book_xlsx"
     _inherit = "report.report_xlsx.abstract"
     _description = "Turkish Legal Book Spreadsheet"
+
+    def get_workbook_options(self):
+        # a label starting with "=" is text, never a formula
+        options = super().get_workbook_options()
+        options.update({"strings_to_formulas": False, "strings_to_urls": False})
+        return options
 
     def _tr_formats(self, workbook, currency):
         money = self._report_xlsx_currency_format(currency)
@@ -45,21 +52,27 @@ class CompleteTrBookXlsx(models.AbstractModel):
 
     def _tr_write_header(self, sheet, book, formats):
         _ = self.env._
-        sheet.write(0, 0, book["title"], formats["title"])
-        sheet.write(1, 0, book["company"], formats["bold"])
+        sheet.write_string(0, 0, book["title"], formats["title"])
+        sheet.write_string(1, 0, book["company"], formats["bold"])
         if book["vat"]:
-            sheet.write(1, 3, _("Tax ID: %(vat)s", vat=book["vat"]))
-        sheet.write(2, 0, _("Period"))
+            sheet.write_string(1, 3, _("Tax ID: %(vat)s", vat=book["vat"]))
+        if book.get("cumulative"):
+            sheet.write_string(
+                2,
+                3,
+                _("Cumulative totals from %(day)s", day=format_date(self.env, book["totals_from"])),
+            )
+        sheet.write_string(2, 0, _("Period"))
         sheet.write_datetime(2, 1, book["date_from"], formats["date"])
         sheet.write_datetime(2, 2, book["date_to"], formats["date"])
-        sheet.write(3, 0, _("Fiscal Year"))
+        sheet.write_string(3, 0, _("Fiscal Year"))
         sheet.write_datetime(3, 1, book["fiscal_year_from"], formats["date"])
         sheet.write_datetime(3, 2, book["fiscal_year_to"], formats["date"])
         return 5
 
     def _tr_heads(self, sheet, row, heads, widths, formats):
         for col, (head, width) in enumerate(zip(heads, widths, strict=True)):
-            sheet.write(row, col, head, formats["head"])
+            sheet.write_string(row, col, head, formats["head"])
             sheet.set_column(col, col, width)
         return row + 1
 
@@ -80,14 +93,19 @@ class CompleteTrBookXlsx(models.AbstractModel):
             for line in entry["lines"]:
                 sheet.write_number(row, 0, entry["number"])
                 sheet.write_datetime(row, 1, entry["date"], formats["date"])
-                sheet.write(row, 2, entry["move"])
-                sheet.write(row, 3, line["code"])
-                sheet.write(row, 4, line["account"])
-                sheet.write(row, 5, line["label"])
+                sheet.write_string(row, 2, entry["move"])
+                sheet.write_string(row, 3, line["code"])
+                sheet.write_string(row, 4, line["account"])
+                sheet.write_string(row, 5, line["label"])
                 sheet.write_number(row, 6, line["debit"], formats["money"])
                 sheet.write_number(row, 7, line["credit"], formats["money"])
                 row += 1
-        sheet.write(row, 5, _("Total"), formats["bold"])
+            sheet.write_number(row, 0, entry["number"], formats["bold"])
+            sheet.write_string(row, 5, _("Entry total"), formats["bold"])
+            sheet.write_number(row, 6, entry["debit"], formats["money_bold"])
+            sheet.write_number(row, 7, entry["credit"], formats["money_bold"])
+            row += 1
+        sheet.write_string(row, 5, _("Total"), formats["bold"])
         sheet.write_number(row, 6, book["debit"], formats["money_bold"])
         sheet.write_number(row, 7, book["credit"], formats["money_bold"])
 
@@ -105,10 +123,10 @@ class CompleteTrBookXlsx(models.AbstractModel):
         ]
         row = self._tr_heads(sheet, row, heads, [11, 9, 18, 12, 40, 15, 15, 15], formats)
         for account in book["accounts"]:
-            sheet.write(row, 0, account["code"], formats["bold"])
-            sheet.write(row, 2, account["name"], formats["bold"])
+            sheet.write_string(row, 0, account["code"], formats["bold"])
+            sheet.write_string(row, 2, account["name"], formats["bold"])
             row += 1
-            sheet.write(row, 4, _("Opening balance"))
+            sheet.write_string(row, 4, _("Opening balance"))
             sheet.write_number(row, 5, account["opening_debit"], formats["money"])
             sheet.write_number(row, 6, account["opening_credit"], formats["money"])
             sheet.write_number(row, 7, account["opening"], formats["money"])
@@ -116,19 +134,19 @@ class CompleteTrBookXlsx(models.AbstractModel):
             for line in account["rows"]:
                 sheet.write_datetime(row, 0, line["date"], formats["date"])
                 sheet.write_number(row, 1, line["number"])
-                sheet.write(row, 2, line["move"])
-                sheet.write(row, 3, line["code"])
-                sheet.write(row, 4, line["label"])
+                sheet.write_string(row, 2, line["move"])
+                sheet.write_string(row, 3, line["code"])
+                sheet.write_string(row, 4, line["label"])
                 sheet.write_number(row, 5, line["debit"], formats["money"])
                 sheet.write_number(row, 6, line["credit"], formats["money"])
                 sheet.write_number(row, 7, line["balance"], formats["money"])
                 row += 1
-            sheet.write(row, 4, _("Account total"), formats["bold"])
+            sheet.write_string(row, 4, _("Account total"), formats["bold"])
             sheet.write_number(row, 5, account["debit"], formats["money_bold"])
             sheet.write_number(row, 6, account["credit"], formats["money_bold"])
             sheet.write_number(row, 7, account["balance"], formats["money_bold"])
             row += 2
-        sheet.write(row, 4, _("Total"), formats["bold"])
+        sheet.write_string(row, 4, _("Total"), formats["bold"])
         sheet.write_number(row, 5, book["debit"], formats["money_bold"])
         sheet.write_number(row, 6, book["credit"], formats["money_bold"])
 
@@ -145,11 +163,11 @@ class CompleteTrBookXlsx(models.AbstractModel):
         for line in book["rows"]:
             text = formats["bold"] if line["level"] == 0 else formats["text"]
             money = formats["money_bold"] if line["level"] == 0 else formats["money"]
-            sheet.write(row, 0, line["code"], text)
-            sheet.write(row, 1, line["name"], text)
+            sheet.write_string(row, 0, line["code"], text)
+            sheet.write_string(row, 1, line["name"], text)
             for col, key in enumerate(amounts, start=2):
                 sheet.write_number(row, col, line[key], money)
             row += 1
-        sheet.write(row, 1, _("Total"), formats["bold"])
+        sheet.write_string(row, 1, _("Total"), formats["bold"])
         for col, key in enumerate(amounts, start=2):
             sheet.write_number(row, col, book["totals"][key], formats["money_bold"])
