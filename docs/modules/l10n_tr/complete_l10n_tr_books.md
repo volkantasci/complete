@@ -98,7 +98,10 @@ Books** (a group of its own, beside "OCA accounting reports"), with one entry pe
   the journal's total.
 - **Currency**: the books are made in the legal entity's currency. When it is not the Turkish
   lira, the wizard and the head of each book say so (VUK art. 215 asks for Turkish lira unless
-  the company is allowed otherwise); the books are not refused.
+  the company is allowed otherwise); the books are not refused. Every amount, in the PDF and
+  the spreadsheet, the brought-forward note's amount included, has the decimals of that
+  currency. In the spreadsheet the notes above the Mizan each have their own cell in column D:
+  "Cumulative totals from" on the third row, the brought-forward note on the fourth.
   With "hide accounts without amounts" unticked, every active account of the entity is listed.
 - **Three-digit level**: an account belongs to the ledger account of its first three code
   characters, read in the report company (so 1200001, a seventh-digit sub-account, is under 120).

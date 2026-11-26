@@ -364,3 +364,43 @@ class TestReviewAmounts(TrBooksDataCase):
         )
         total = next(row for row in rows if row[5] == "Total")
         self.assertEqual((total[6], total[7]), (16750.0, 16750.0))
+
+
+@tagged("post_install_l10n", "post_install", "-at_install")
+class TestBroughtForwardNote(TrBooksCase):
+    """Claim K1 of the Türkiye 2 review: the cumulative Mizan of 2026, 2025 not closed and its
+    balances brought forward, in a currency of three decimals (the lira made so for the test)."""
+
+    def setUp(self):
+        super().setUp()
+        self.company.currency_id.rounding = 0.001
+        self.entry(date(2025, 1, 2), self.cash, self.capital, 10000.125, label="Capital")
+        self.entry(date(2025, 6, 1), self.cash, self.sales, 1200.0, label="Sale 2025")
+        self.entry(date(2026, 2, 1), self.bank, self.cash, 300.0, label="Deposit 2026")
+
+    def mizan(self):
+        return self.wizard(
+            "trial", date(2026, 1, 1), date(2026, 12, 31), trial_level="detail", opening_mode="all"
+        )
+
+    def test_k1_note_own_cell_currency_decimals(self):
+        wizard = self.mizan()
+        self.assertEqual(round(wizard._tr_trial_data()["brought_forward"], 3), 11200.125)
+        note = (
+            "The totals include the balances brought forward from earlier years, which are "
+            "not in the journal: 11,200.125"
+        )
+        sheet = render_xlsx(wizard)
+        self.assertEqual(sheet["D3"].value, "Cumulative totals from 01/01/2026")
+        self.assertEqual(sheet["D4"].value, note)
+        self.assertEqual(sheet["A4"].value, "Fiscal Year")
+        cash = next(row for row in sheet.iter_rows() if row[0].value == self.cash.code)
+        self.assertEqual([cell.value for cell in cash[2:6]], [11200.125, 300.0, 10900.125, 0.0])
+        self.assertIn("#,##0.000", cash[2].number_format)
+        html = render_html(wizard)
+        self.assertRegex(
+            html, r"<span>Cumulative totals from</span>\s*<span [^>]*>01/01/2026</span>\s*</div>"
+        )
+        self.assertRegex(html, r"not in the journal:</span>\s*11,200\.125\s*</div>")
+        self.assertIn("10,900.125", html)
+        self.assertNotIn("11,200.13", html)
