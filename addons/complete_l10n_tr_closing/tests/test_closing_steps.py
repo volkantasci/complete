@@ -645,7 +645,7 @@ class TestTrClosingSteps(TransactionCase):
         closing = self.open_year(tr_tax_provision=8440)
         self.run_steps(closing, until='closing')
         following = self.env['account.fiscalyear.closing']._tr_open_year(YEAR + 1, self.company)
-        following.check_draft_moves = False  # the step's own check, not the draft check
+        self.assertTrue(following.check_draft_moves)  # the default: the C3 message comes first
         reflect = self.step(following, 'reflect')
         with self.assertRaisesRegex(UserError, f'Opening entry.*{YEAR}'):
             reflect.action_tr_generate()
@@ -656,6 +656,42 @@ class TestTrClosingSteps(TransactionCase):
         opening.action_tr_post()
         reflect.action_tr_generate()
         self.assertEqual(reflect.tr_state, 'empty')
+
+    def test_c3_cancelled_previous_closing_does_not_block(self):
+        previous = self.open_year()
+        previous.button_cancel()
+        self.assertEqual(previous.state, 'cancelled')
+        following = self.env['account.fiscalyear.closing']._tr_open_year(YEAR + 1, self.company)
+        reflect = self.step(following, 'reflect')
+        reflect.action_tr_generate()
+        self.assertEqual(reflect.tr_state, 'empty')
+
+    def test_c3_other_company_opening_does_not_block(self):
+        other = self.env['res.company'].sudo().create({
+            'name': 'Başka Şirket A.Ş.', 'country_id': self.env.ref('base.tr').id,
+            'currency_id': self.try_currency.id})
+        self.env.user.sudo().company_ids |= other
+        self.env = self.env(context=dict(self.env.context,
+                                         allowed_company_ids=[self.company.id, other.id]))
+        self.env['account.chart.template'].sudo().try_loading('tr', company=other,
+                                                             install_demo=False)
+        Closing = self.env['account.fiscalyear.closing']
+        other_closing = Closing._tr_open_year(YEAR, other)
+        self.assertEqual(self.step(other_closing, 'opening').tr_state, 'todo')
+        following = Closing._tr_open_year(YEAR + 1, self.company)
+        reflect = self.step(following, 'reflect')
+        reflect.action_tr_generate()
+        self.assertEqual(reflect.tr_state, 'empty')
+
+    def test_c4_reset_to_draft_refused_to_non_administrators(self):
+        self.profit_year()
+        closing = self.open_year()
+        self.run_steps(closing, until='reflect')
+        reflect = self.step(closing, 'reflect')
+        accountant = self.company_user('tr_cl_draft_accountant', 'account.group_account_user')
+        with self.assertRaises(AccessError):
+            reflect.move_id.with_user(accountant).button_draft()
+        self.assertEqual(reflect.tr_state, 'posted')
 
     def test_c4_reset_to_draft_refused_while_a_later_step_runs(self):
         """Two steps' drafts never exist at once: a step generates only after the earlier steps
