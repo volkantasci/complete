@@ -218,9 +218,9 @@ msgstr ""
 "   :target: https://odoo-community.org/get-involved?utm_source=readme\n"
 "   :alt: Odoo Community Association\n"
 "\n"
-"=========================================\n"
-"Hesap - Eksik Menüler ve Saxon Muhasebesi\n"
-"=========================================\n"
+"================================================\n"
+"Hesap - Eksik Menüler ve Anglo-Sakson Muhasebesi\n"
+"================================================\n"
 "\n"
 ".. \n"
 "   !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n"
@@ -262,7 +262,7 @@ msgstr ""
 "   - Vergi Şablonları\n"
 "   - Mali Koşul Şablonları\n"
 "\n"
-"2) Bu modül ayrıca Anglo-Saxon muhasebesini Hesap Planı Şablonu form\n"
+"2) Bu modül ayrıca Anglo-Sakson muhasebesini Hesap Planı Şablonu form\n"
 "   görünümünde ve Faturalama Ayarlarında etkinleştirme veya devre dışı\n"
 "   bırakma seçeneğini sağlar.\n"
 "3) Odoo CE'de 'Tam Muhasebe Özelliklerini Göster' grubu gizlidir. Bu modül\n"
@@ -415,7 +415,7 @@ msgstr ""
 #. module: account_usability
 #: model:ir.module.module,shortdesc:base.module_account_usability
 msgid "Account - Missing Menus & Saxon Accounting"
-msgstr "Hesap - Eksik Menüler ve Saxon Muhasebesi"
+msgstr "Hesap - Eksik Menüler ve Anglo-Sakson Muhasebesi"
 
 #. module: account_usability
 #: model:ir.model,name:account_usability.model_account_account_tag
@@ -441,12 +441,12 @@ msgstr "Hesaplar"
 #. module: account_usability
 #: model:ir.module.module,summary:base.module_account_usability
 msgid "Adds missing menu entries for Account module and adds the option to enable Saxon Accounting"
-msgstr "Hesap modülü için eksik menü girişlerini ekler ve Saxon Muhasebesini etkinleştirme seçeneği sunar"
+msgstr "Hesap modülü için eksik menü girişlerini ekler ve Anglo-Sakson Muhasebesini etkinleştirme seçeneği sunar"
 
 #. module: account_usability
 #: model_terms:ir.ui.view,arch_db:account_usability.res_config_settings_view_form
 msgid "Anglo-Saxon Accounting"
-msgstr "Anglo-Saxon Muhasebe"
+msgstr "Anglo-Sakson Muhasebe"
 
 #. module: account_usability
 #: model:ir.ui.menu,name:account_usability.menu_accounting_statement_bank
@@ -468,7 +468,7 @@ msgstr "Yapılandırma Ayarları"
 #: model:ir.model.fields,field_description:account_usability.field_account_tax_group__display_name
 #: model:ir.model.fields,field_description:account_usability.field_res_config_settings__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_usability
 #: model_terms:ir.ui.view,arch_db:account_usability.res_config_settings_view_form
@@ -490,7 +490,7 @@ msgstr "Mali Yıl Son Ayı"
 #: model:ir.model.fields,field_description:account_usability.field_account_tax_group__id
 #: model:ir.model.fields,field_description:account_usability.field_res_config_settings__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: account_usability
 #: model_terms:ir.ui.view,arch_db:account_usability.res_config_settings_view_form
@@ -520,4 +520,4 @@ msgstr "Vergiler"
 #. module: account_usability
 #: model:ir.model.fields,field_description:account_usability.field_res_config_settings__anglo_saxon_accounting
 msgid "Use anglo-saxon accounting"
-msgstr "Anglo-Saxon muhasebe kullan"
+msgstr "Anglo-Sakson muhasebe kullan"
