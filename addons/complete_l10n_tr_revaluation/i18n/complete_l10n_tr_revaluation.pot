@@ -164,6 +164,12 @@ msgid "Create Entry"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "Create the entry of the run \"%s\" and review it before posting."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__credit
 msgid "Credit difference"
 msgstr ""
@@ -521,13 +527,7 @@ msgstr ""
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
-msgid "The draft entry of \"%(run)s\" no longer books %(line)s as computed. Discard the draft entry and create it again."
-msgstr ""
-
-#. module: complete_l10n_tr_revaluation
-#. odoo-python
-#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
-msgid "The draft entry of \"%s\" was changed: discard it and create it again."
+msgid "The draft entry of \"%s\" is not the one the run made (its date, journal, accounts, partners, currencies or amounts were changed): discard it and create it again."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -544,7 +544,13 @@ msgstr ""
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
-msgid "The rate is changed only on a draft run without an entry."
+msgid "The lines are changed only on a draft run without an entry."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "The lines are deleted only on a draft run without an entry."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -556,7 +562,19 @@ msgstr ""
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "The run \"%s\" has an entry: discard the draft entry to change it, or reverse the posted run."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
 msgid "The run \"%s\" is already posted."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "The status, the entries and the accounts of a valuation run are set by its actions (%s)."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -664,4 +682,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_res_company__tr_reval_prefixes
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_res_config_settings__tr_reval_prefixes
 msgid "Valued account prefixes"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__total_gain
+msgid "What the entry books to 646, gross; before the entry, the gains of the lines."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__total_loss
+msgid "What the entry books to 656, gross; before the entry, the losses of the lines."
 msgstr ""

@@ -32,9 +32,16 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   partner and currency (`complete.tr.revaluation.line`: amount in currency, book balance in
   liras, rate kind, rate, revalued liras, difference). "Compute" fills the lines; the rate of
   each line is editable while no entry exists, and changing it recomputes the revalued amount
-  and the difference. "Create Entry" makes the draft entry in the company's exchange difference
-  journal, dated on the valuation date; posting it (from the run or from the entry) posts the
-  run. Groups whose difference rounds to zero are not proposed.
+  and the difference. "Create Entry" makes the draft entry in the run's journal (the company's
+  exchange difference journal by default; any general journal of the company may be chosen
+  instead, and the corrections later use the journal the entry was made in), dated on the
+  valuation date; posting it (from the run or from the entry) posts the run. "Post" needs that
+  draft: an entry is always made for review first. Groups whose difference rounds to zero are not
+  proposed, except on a reconcilable account whose open items differ from the rate in both
+  directions (an invoice at 31 and one at 33 valued at 32): the line shows a difference of 0 and
+  the entry books each item's own valuation, a debit and a credit, so that their later payments
+  come out right. The run's totals are what the entry books to 646 and 656, gross; before the
+  entry is made, the sum of the lines' gains and of their losses.
 - **Rates**: Döviz Alış (`forex_buying`) for every valued account, Efektif Alış
   (`banknote_buying`) for the cash prefixes (default 100), from the latest TCMB bulletin dated on
   or before the valuation date (`_tr_lira_per_unit`). No bulletin or no published amount gives a
@@ -106,8 +113,13 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   reversed with it. A run whose items were settled after it was posted is not reversed: undo
   that reconciliation first. Corrections are not reversed by hand.
 - **Guards**: the draft is checked again at posting; a run whose balances changed meanwhile
-  must be computed again. A posted run's entries are not reset to draft (reverse the run), nor
-  is a valued invoice. The run and the settings warn when the company's exchange gain and loss
+  must be computed again, and a draft that is not the one the run would make now (its date,
+  journal, accounts, partners, currencies or amounts, the 646 and 656 lines included) is refused:
+  discard it and create it again. A posted run's entries are not reset to draft (reverse the
+  run), nor is a valued invoice. On the server as in the screens, a run's status, entries and
+  646/656 accounts are set by its actions only; once a run has an entry, neither the run (but
+  its reversal date, while posted) nor its lines are changed, and no line is deleted. Only a
+  posted run is reversed. The run and the settings warn when the company's exchange gain and loss
   accounts are not 646 and 656.
 - **Menus and groups**: Invoicing > Accounting > Currency Valuation (Türkiye) lists the runs;
   the prefixes are in Invoicing > Configuration > Settings, section "Currency valuation
