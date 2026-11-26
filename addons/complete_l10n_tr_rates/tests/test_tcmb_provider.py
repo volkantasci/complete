@@ -8,6 +8,7 @@ from datetime import date
 from unittest import mock
 
 from freezegun import freeze_time
+from odoo.exceptions import AccessError
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
@@ -20,12 +21,15 @@ URLS = {
 }
 
 
-def tr_fake_download(today_file=None):
-    """A stand-in for the HTTP fetch: the recorded files by address, None (404) otherwise."""
+def tr_fake_download(today_file=None, served=None):
+    """A stand-in for the HTTP fetch: the recorded files by address, None (404) otherwise;
+    ``served`` maps an address to bytes answered instead."""
     calls = []
 
     def download(url):
         calls.append(url)
+        if served and url in served:
+            return served[url]
         if url.endswith('/today.xml'):
             name = today_file
         else:
@@ -35,9 +39,9 @@ def tr_fake_download(today_file=None):
     return download, calls
 
 
-def tr_load(provider, date_from, date_to, today_file=None):
+def tr_load(provider, date_from, date_to, today_file=None, served=None):
     """Run the OCA "Update Rates Now" wizard on ``provider`` with the fetch patched."""
-    download, calls = tr_fake_download(today_file)
+    download, calls = tr_fake_download(today_file, served)
     with mock.patch.object(tcmb_provider, 'tr_tcmb_download', side_effect=download):
         wizard = provider.env['res.currency.rate.update.wizard'].create({
             'date_from': date_from, 'date_to': date_to, 'provider_ids': [(6, 0, provider.ids)]})
@@ -302,3 +306,86 @@ class TestTcmbProvider(TransactionCase):
         self.assertEqual(parsed['lines'][0]['forex_buying'], 0.0)
         with self.assertRaises(ValueError):
             tcmb_provider.tr_tcmb_parse(b'<html><body>Service unavailable</body></html>')
+
+    def test_parse_refuses_non_finite(self):
+        """nan, inf and negative amounts are not a bulletin."""
+        recorded = (DATA / 'tcmb_25112026.xml').read_bytes()
+        for bad in (b'nan', b'inf', b'-1.5'):
+            with self.assertRaises(ValueError, msg=bad):
+                tcmb_provider.tr_tcmb_parse(recorded.replace(b'50.5531', bad))
+
+    def test_range_survives_a_bad_file(self):
+        """A day answering 200 with something that is not a bulletin is reported on the
+        provider and skipped; the other days of the range load."""
+        bad = 'https://www.tcmb.gov.tr/kurlar/202611/24112026.xml'
+        tr_load(self.provider, date(2026, 11, 23), date(2026, 11, 25),
+                served={bad: b'<html><body>Service unavailable</body></html>'})
+        self.assertEqual(self.Bulletin.search([('date', '>=', '2026-11-23')]).mapped('date'),
+                         [date(2026, 11, 25), date(2026, 11, 23)])
+        self.assertAlmostEqual(self.lira_of(self.usd, date(2026, 11, 26)), 50.5531, places=9)
+        bodies = ' '.join(self.provider.message_ids.mapped('body'))
+        self.assertIn('is not a bulletin and was skipped', bodies)
+        self.assertIn('24112026.xml', bodies)
+        # a nan amount is refused the same way
+        nan = (DATA / 'tcmb_24112026.xml').read_bytes().replace(b'50.5000', b'NaN')
+        tr_load(self.provider, date(2026, 11, 24), date(2026, 11, 24), served={bad: nan})
+        self.assertFalse(self.Bulletin.search([('date', '=', '2026-11-24')]))
+
+    def test_company_currency_not_in_bulletin(self):
+        """A bulletin without the company currency's rate fails the update with a message on
+        the provider (the OCA update catches the error) and writes no rate."""
+        chf = self.env.ref('base.CHF')
+        chf.active = True
+        company = self.env['res.company'].create({'name': 'TR rates franc',
+                                                  'currency_id': chf.id})
+        provider = self.env['res.currency.rate.provider'].create({
+            'company_id': company.id, 'service': 'TR_TCMB',
+            'currency_ids': [(6, 0, (self.usd | self.lira).ids)]})
+        tr_load(provider, date(2026, 11, 25), date(2026, 11, 25))
+        self.assertFalse(self.env['res.currency.rate'].search([('company_id', '=', company.id)]))
+        bodies = ' '.join(provider.message_ids.mapped('body'))
+        self.assertIn('failed to obtain data', bodies)
+        self.assertIn('gives no Forex Buying rate for CHF', bodies)
+        # the bulletin itself is stored all the same
+        self.assertTrue(self.Bulletin.search([('date', '=', '2026-11-25')]))
+
+    def test_lira_per_unit_latest_bulletin_only(self):
+        """The latest bulletin on or before the date is read; a currency it lacks gives 0.0,
+        not an earlier bulletin's amount."""
+        tr_load(self.provider, date(2026, 11, 23), date(2026, 11, 23))
+        self.Bulletin.create({'date': '2026-11-24', 'bulletin_number': 'test',
+                              'rate_ids': [(0, 0, {'currency_id': self.usd.id, 'unit': 1,
+                                                   'forex_buying': 50.5})]})
+        rate = self.Rate._tr_lira_per_unit
+        self.assertEqual(rate(self.jpy, date(2026, 11, 23), 'forex_buying'), 0.316)
+        self.assertEqual(rate(self.jpy, date(2026, 11, 24), 'forex_buying'), 0.0)
+        self.assertEqual(rate(self.jpy, date(2026, 11, 30), 'forex_buying'), 0.0)
+        self.assertEqual(rate(self.usd, date(2026, 11, 24), 'forex_selling'), 0.0)
+        self.assertEqual(rate(self.usd, date(2026, 11, 30), 'forex_buying'), 50.5)
+
+    def test_today_in_istanbul(self):
+        """today.xml is chosen by the date in Türkiye: at 22:30 UTC on the 24th it is already
+        the 25th in Istanbul, whatever the user's timezone."""
+        self.env.user.tz = 'America/New_York'
+        with freeze_time('2026-11-24 22:30:00'):
+            calls = tr_load(self.provider, date(2026, 11, 24), date(2026, 11, 25),
+                            today_file='tcmb_25112026.xml')
+        self.assertEqual(calls, ['https://www.tcmb.gov.tr/kurlar/202611/24112026.xml',
+                                 'https://www.tcmb.gov.tr/kurlar/today.xml'])
+        self.assertTrue(self.Bulletin.search([('date', '=', '2026-11-25')]))
+
+    def test_accountants_read_only(self):
+        """Accounting managers read the bulletins but cannot change the published amounts."""
+        tr_load(self.provider, date(2026, 11, 25), date(2026, 11, 25))
+        manager = self.env['res.users'].create({
+            'name': 'TR rates manager', 'login': 'tr_rates_manager',
+            'group_ids': [(6, 0, [self.env.ref('account.group_account_manager').id])]})
+        line = self.Rate.with_user(manager).search([('date', '=', '2026-11-25'),
+                                                    ('currency_id', '=', self.usd.id)])
+        self.assertEqual(line.forex_buying, 50.5531)
+        with self.assertRaises(AccessError):
+            line.write({'forex_buying': 1.0})
+        with self.assertRaises(AccessError):
+            line.bulletin_id.unlink()
+        with self.assertRaises(AccessError):
+            self.Bulletin.with_user(manager).create({'date': '2026-12-01'})

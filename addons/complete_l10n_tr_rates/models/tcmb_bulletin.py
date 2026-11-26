@@ -60,14 +60,15 @@ class L10nTrTcmbRate(models.Model):
     def _tr_lira_per_unit(self, currency, on_date, kind):
         """The price in liras of one unit of ``currency`` at the ``kind`` rate of the latest
         bulletin dated on or before ``on_date`` (the bulletin date is taken literally). 1.0 for
-        the lira; 0.0 without a bulletin or when the bulletin gives no amount of that kind."""
+        the lira; 0.0 without a bulletin, or when that bulletin lacks the currency or gives no
+        amount of that kind (an earlier bulletin is not looked at)."""
         if kind not in dict(TR_RATE_KINDS):
             raise ValueError(f'unknown TCMB rate kind: {kind!r}')
         if currency.name == 'TRY':
             return 1.0
-        line = self.sudo().search([('currency_id', '=', currency.id),
-                                   ('date', '<=', fields.Date.to_date(on_date))],
-                                  order='date desc', limit=1)
+        bulletin = self.env['l10n.tr.tcmb.bulletin'].sudo().search(
+            [('date', '<=', fields.Date.to_date(on_date))], order='date desc', limit=1)
+        line = bulletin.rate_ids.filtered(lambda rate: rate.currency_id == currency)[:1]
         return line._tr_lira_of(kind) if line else 0.0
 
     def _tr_lira_of(self, kind):

@@ -245,6 +245,18 @@ msgid "TCMB rates of the company"
 msgstr ""
 
 #. module: complete_l10n_tr_rates
+#. odoo-python
+#: code:addons/complete_l10n_tr_rates/models/tcmb_provider.py:0
+msgid "The TCMB bulletin of %(date)s gives no %(kind)s rate for %(currency)s, the currency of the company."
+msgstr ""
+
+#. module: complete_l10n_tr_rates
+#. odoo-python
+#: code:addons/complete_l10n_tr_rates/models/tcmb_provider.py:0
+msgid "The TCMB file for %(day)s (%(url)s) is not a bulletin and was skipped: %(error)s"
+msgstr ""
+
+#. module: complete_l10n_tr_rates
 #: model:ir.model.fields,help:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__unit
 msgid "The amounts are the price in liras of this many units."
 msgstr ""
