@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="tr_bordro_sequence" model="ir.sequence">
+        <field name="name">Cheque and note bordro</field>
+        <field name="code">complete.tr.cheque.bordro</field>
+        <field name="prefix">BRD/%(range_year)s/</field>
+        <field name="padding">5</field>
+        <field name="use_date_range">True</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

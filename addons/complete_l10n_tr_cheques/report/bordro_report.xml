@@ -1,0 +1,83 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_bordro_report" model="ir.actions.report">
+        <field name="name">Bordro</field>
+        <field name="model">complete.tr.cheque.bordro</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_l10n_tr_cheques.tr_bordro_document</field>
+        <field name="print_report_name">'Bordro - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_complete_tr_cheque_bordro"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="tr_bordro_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="bordro">
+                <t t-call="web.external_layout">
+                    <t t-set="company" t-value="bordro.company_id"/>
+                    <div class="page">
+                        <h2>
+                            <span>Bordro</span>
+                            <span t-field="bordro.name"/>
+                        </h2>
+                        <div class="row mt-3 mb-3">
+                            <div class="col-6">
+                                <strong>Operation: </strong><span t-field="bordro.operation"/><br/>
+                                <strong>Date: </strong><span t-field="bordro.date"/><br/>
+                                <t t-if="bordro.partner_id">
+                                    <strong>Partner: </strong><span t-field="bordro.partner_id"/><br/>
+                                </t>
+                                <t t-if="bordro.journal_id">
+                                    <strong>Bank or Cash: </strong><span t-field="bordro.journal_id"/><br/>
+                                </t>
+                            </div>
+                            <div class="col-6">
+                                <strong>Average due date: </strong><span t-field="bordro.average_due_date"/>
+                                (<span t-field="bordro.average_days"/> <span>days</span>)<br/>
+                                <t t-if="bordro.move_id">
+                                    <strong>Journal entry: </strong><span t-field="bordro.move_id"/><br/>
+                                </t>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Kind</th>
+                                    <th>Number</th>
+                                    <th>Drawer</th>
+                                    <th>Bank / Place of payment</th>
+                                    <th>Due date</th>
+                                    <th class="text-end">Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="bordro.document_ids.sorted(lambda d: (d.due_date, d.id))" t-as="doc">
+                                    <td><span t-field="doc.kind"/></td>
+                                    <td><span t-field="doc.name"/></td>
+                                    <td><span t-field="doc.drawer"/></td>
+                                    <td>
+                                        <t t-if="doc.kind == 'cheque'"><span t-field="doc.bank_name"/> <span t-field="doc.bank_branch"/></t>
+                                        <t t-else=""><span t-field="doc.payment_place"/></t>
+                                    </td>
+                                    <td><span t-field="doc.due_date"/></td>
+                                    <td class="text-end"><span t-field="doc.amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <table class="table table-sm w-50 ms-auto">
+                            <tr t-foreach="bordro._tr_totals()" t-as="row">
+                                <td><strong>Total</strong> (<span t-out="row[2]"/> <span>documents</span>)</td>
+                                <td class="text-end"><span t-out="row[1]" t-options="{'widget': 'monetary', 'display_currency': row[0]}"/></td>
+                            </tr>
+                        </table>
+                        <div class="row mt-5">
+                            <div class="col-6 text-center"><strong>Handed over by</strong></div>
+                            <div class="col-6 text-center"><strong>Received by</strong></div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

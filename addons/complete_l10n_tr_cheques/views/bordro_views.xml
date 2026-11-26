@@ -1,0 +1,125 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_bordro_list" model="ir.ui.view">
+        <field name="name">complete.tr.cheque.bordro.list</field>
+        <field name="model">complete.tr.cheque.bordro</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'reversed'" decoration-info="state == 'draft'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="operation"/>
+                <field name="partner_id"/>
+                <field name="journal_id" optional="hide"/>
+                <field name="document_count" string="Documents"/>
+                <field name="totals_text"/>
+                <field name="average_due_date"/>
+                <field name="move_id" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'posted'"
+                       decoration-info="state == 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tr_bordro_form" model="ir.ui.view">
+        <field name="name">complete.tr.cheque.bordro.form</field>
+        <field name="model">complete.tr.cheque.bordro</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_tr_post" type="object" string="Post" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_tr_print" type="object" string="Print"
+                            invisible="state == 'draft'"/>
+                    <button name="action_tr_reverse" type="object" string="Reverse"
+                            invisible="state != 'posted'"
+                            confirm="The entry of this bordro is reversed and its documents return to their earlier state. Continue?"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="operation" readonly="state != 'draft'"/>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="partner_id" readonly="state != 'draft'"
+                                   required="needs_partner"/>
+                            <field name="journal_id" readonly="state != 'draft'"
+                                   invisible="not journal_types" required="journal_types"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="state != 'draft'"/>
+                            <field name="direction" invisible="1"/>
+                            <field name="needs_partner" invisible="1"/>
+                            <field name="journal_types" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="totals_html"/>
+                            <field name="average_due_date"/>
+                            <field name="average_days"/>
+                            <field name="move_id" invisible="not move_id"/>
+                            <field name="reversal_move_id" invisible="not reversal_move_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Cheques and Notes" name="documents">
+                            <field name="candidate_ids" invisible="1"/>
+                            <field name="document_ids" readonly="state != 'draft'"
+                                   domain="[('id', 'in', candidate_ids)]"
+                                   context="{'default_direction': direction, 'default_company_id': company_id, 'default_partner_id': partner_id}">
+                                <list>
+                                    <field name="kind"/>
+                                    <field name="name"/>
+                                    <field name="partner_id"/>
+                                    <field name="drawer"/>
+                                    <field name="bank_name"/>
+                                    <field name="due_date"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="currency_id" groups="base.group_multi_currency"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="tr_bordro_search" model="ir.ui.view">
+        <field name="name">complete.tr.cheque.bordro.search</field>
+        <field name="model">complete.tr.cheque.bordro</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="document_ids"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+                <separator/>
+                <filter name="date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_operation" string="Operation" context="{'group_by': 'operation'}"/>
+                    <filter name="group_date" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tr_bordro_action" model="ir.actions.act_window">
+        <field name="name">Bordros</field>
+        <field name="path">tr-cheque-bordros</field>
+        <field name="res_model">complete.tr.cheque.bordro</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No bordro yet</p>
+            <p>A bordro applies one operation to several cheques or notes at once and posts one entry.</p>
+        </field>
+    </record>
+</odoo>
