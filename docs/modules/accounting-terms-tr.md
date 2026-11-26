@@ -154,7 +154,7 @@ Chosen while translating; the same word is used in every module.
 | Credit Lines (credit control) | Alacak Takibi Satırları |
 | Entries (journal entries, plain) | Yevmiye Kayıtları |
 | Anglo-Saxon accounting | Anglo-Sakson Muhasebe |
-| Domain (record filter) | Filtre |
+| Domain (record filter) | Filtre (Koşul where the text already says Filter, e.g. Filter Type Domain = Filtre Türü Koşulu) |
 | Due date | Vade Tarihi |
 | Start date / End date | Başlangıç Tarihi / Bitiş Tarihi |
 | Balance in currency (Ending / Initial / Cumulative) | Kapanış / Başlangıç / Kümülatif Bakiyesi (Döviz) |
