@@ -57,7 +57,7 @@
                                     </div>
                         </div>
                         <button name="action_tr_chq_create_defaults" type="object"
-                                string="Create the Default Accounts" class="btn-link" icon="oi-arrow-right"/>
+                                string="Create the Default Accounts" class="btn-link" icon="east"/>
                     </setting>
                     <setting id="tr_cheques_bank_direct" help="Collections and payments post to the bank or cash journal's own account (102, 100) rather than to its outstanding account.">
                         <field name="tr_chq_bank_direct"/>

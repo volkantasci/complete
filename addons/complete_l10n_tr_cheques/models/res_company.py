@@ -86,9 +86,8 @@ class ResCompany(models.Model):
         self.ensure_one()
         chart = self.env['account.chart.template'].with_company(self)
         Account = self.env['account.account'].with_company(self).with_context(active_test=False)
-        has_tr = bool(self.env['res.lang']._lang_get('tr_TR'))
         values = {}
-        for fname, code, ledger_ref, name, name_tr in TR_PORTFOLIO_ACCOUNTS:
+        for fname, code, ledger_ref, name, _name_tr in TR_PORTFOLIO_ACCOUNTS:
             if self[fname]:
                 continue
             account = Account.search(
@@ -102,8 +101,6 @@ class ResCompany(models.Model):
                     'reconcile': False, 'company_ids': [(6, 0, self.ids)],
                     'parent_id': ledger.parent_id.id if ledger else False,
                 })
-                if has_tr:
-                    account.update_field_translations('name', {'tr_TR': name_tr})
             if account:
                 values[fname] = account.id
         for fname, ledger_ref in TR_ISSUED_ACCOUNTS:
@@ -119,6 +116,22 @@ class ResCompany(models.Model):
                 values['tr_chq_journal_id'] = journal.id
         if values:
             self.write(values)
+        self._tr_chq_translate()
+
+    def _tr_chq_translate(self):
+        """The Turkish names of the default accounts and journal, when Turkish is installed:
+        at setup, and again when the language is installed later. A name the user changed, or
+        already translated, is kept."""
+        if not self.env['res.lang']._lang_get('tr_TR'):
+            return
+        records = [(self[fname], name, name_tr)
+                   for fname, _code, _ledger, name, name_tr in TR_PORTFOLIO_ACCOUNTS]
+        records.append((self.tr_chq_journal_id, *TR_JOURNAL_NAMES))
+        for record, name, name_tr in records:
+            record = record.sudo()
+            if record and record.with_context(lang='en_US').name == name \
+                    and record.with_context(lang='tr_TR').name == name:
+                record.update_field_translations('name', {'tr_TR': name_tr})
 
     def _tr_chq_adopt(self, account, types):
         """The existing account with a default code, when its type fits: reactivated if it
@@ -148,8 +161,6 @@ class ResCompany(models.Model):
                     'name': TR_JOURNAL_NAMES[0], 'code': code, 'type': 'general',
                     'company_id': self.id, 'show_on_dashboard': False,
                 })
-                if self.env['res.lang']._lang_get('tr_TR'):
-                    journal.update_field_translations('name', {'tr_TR': TR_JOURNAL_NAMES[1]})
                 return journal
             if journal.type == 'general':
                 if not journal.active:
@@ -169,3 +180,16 @@ class AccountChartTemplate(models.AbstractModel):
         if template_code == 'tr':
             (company or self.env.company)._tr_chq_setup()
         return result
+
+
+class IrModuleModule(models.Model):
+    _inherit = 'ir.module.module'
+
+    def _load_module_terms(self, modules, langs, overwrite=False):
+        """Turkish installed after the module: the default accounts and journal made in English
+        take their Turkish names."""
+        super()._load_module_terms(modules, langs, overwrite=overwrite)
+        if 'tr_TR' in langs and 'complete_l10n_tr_cheques' in modules:
+            for company in self.env['res.company'].sudo().search(
+                    [('chart_template', '=', 'tr')]):
+                company._tr_chq_translate()

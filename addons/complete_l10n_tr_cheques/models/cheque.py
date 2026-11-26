@@ -122,7 +122,7 @@ class CompleteTrCheque(models.Model):
         'bordro_id', string='Bordros', readonly=True, copy=False)
     move_count = fields.Integer(compute='_compute_move_count')
     color_index = fields.Integer(compute='_compute_color_index', store=True)
-    note = fields.Text()
+    note = fields.Text(string='Remarks')
 
     _amount_positive = models.Constraint(
         'CHECK(amount > 0)', 'The amount of a cheque or note must be positive.')
@@ -221,7 +221,8 @@ class CompleteTrCheque(models.Model):
             context['default_partner_id'] = partners.id
         return {
             'type': 'ir.actions.act_window',
-            'name': dict(TR_OPERATIONS)[operation],
+            'name': dict(self.env['complete.tr.cheque.bordro']._fields['operation']
+                         ._description_selection(self.env))[operation],
             'res_model': 'complete.tr.cheque.bordro',
             'view_mode': 'form',
             'target': 'current',

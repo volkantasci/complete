@@ -75,7 +75,7 @@ class CompleteTrChequeBordro(models.Model):
     average_days = fields.Integer(
         compute='_compute_average', help='Days from the bordro date to the average due date.')
     average_due_date = fields.Date(compute='_compute_average')
-    note = fields.Text()
+    note = fields.Text(string='Remarks')
 
     # -- computed -------------------------------------------------------------------------------
 
@@ -193,8 +193,11 @@ class CompleteTrChequeBordro(models.Model):
                     '%(currency)s has no rate for %(company)s on or before %(date)s.',
                     currency=document.currency_id.name, company=self.company_id.name,
                     date=format_date(self.env, self.date)))
-            if self.operation in ('receive', 'give') and document.partner_id \
-                    and document.partner_id != self.partner_id:
+            if (self.operation in ('receive', 'give') and document.partner_id
+                    and document.partner_id != self.partner_id) or (
+                    self.operation in ('return_customer', 'return_issued') and self.partner_id
+                    and self.partner_id.commercial_partner_id
+                    != document.partner_id.commercial_partner_id):
                 raise UserError(_('%(doc)s names another partner (%(partner)s).',
                                   doc=document.display_name,
                                   partner=document.partner_id.display_name))
@@ -365,6 +368,9 @@ class CompleteTrChequeBordro(models.Model):
                 values['holder_partner_id'] = False
             if self.journal_id:
                 values['bank_journal_id'] = self.journal_id.id
+            if self.operation == 'withdraw':
+                # back in the portfolio: at no bank any more
+                values['bank_journal_id'] = False
             document.sudo().write(values)
             document.message_post(body=self.env._(
                 '%(op)s with bordro %(bordro)s.', op=labels[self.operation], bordro=self.name))
