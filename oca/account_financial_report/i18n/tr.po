@@ -785,7 +785,7 @@ msgstr "Tüm Onaylanmış Yevmiye Kayıtları"
 #. module: account_financial_report
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_journal_ledger_journal_table_header
 msgid "Amount Cur."
-msgstr "Dövizli Tut."
+msgstr "Dövizli Tutar"
 
 #. module: account_financial_report
 #. odoo-python
@@ -798,7 +798,7 @@ msgstr "Dövizli Tutar"
 #: code:addons/account_financial_report/report/general_ledger_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_general_ledger_lines
 msgid "Amount cur."
-msgstr "Dövizli tut."
+msgstr "Dövizli tutar"
 
 #. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_account_move_line__analytic_account_ids
@@ -841,13 +841,13 @@ msgstr "Matrah Bakiyesi"
 #. odoo-python
 #: code:addons/account_financial_report/report/journal_ledger_xlsx.py:0
 msgid "Base Credit"
-msgstr "Matrah Alacak"
+msgstr "Alacak Matrahı"
 
 #. module: account_financial_report
 #. odoo-python
 #: code:addons/account_financial_report/report/journal_ledger_xlsx.py:0
 msgid "Base Debit"
-msgstr "Matrah Borç"
+msgstr "Borç Matrahı"
 
 #. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_vat_report_wizard__based_on
@@ -932,7 +932,7 @@ msgstr "Yapılandırmalar"
 #: model:ir.model.fields,field_description:account_financial_report.field_trial_balance_report_wizard__create_uid
 #: model:ir.model.fields,field_description:account_financial_report.field_vat_report_wizard__create_uid
 msgid "Created by"
-msgstr "Oluşturan"
+msgstr "Tarafından oluşturuldu"
 
 #. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_account_age_report_configuration__create_date
@@ -944,7 +944,7 @@ msgstr "Oluşturan"
 #: model:ir.model.fields,field_description:account_financial_report.field_trial_balance_report_wizard__create_date
 #: model:ir.model.fields,field_description:account_financial_report.field_vat_report_wizard__create_date
 msgid "Created on"
-msgstr "Oluşturulma Tarihi"
+msgstr "Oluşturuldu"
 
 #. module: account_financial_report
 #. odoo-python
@@ -964,14 +964,14 @@ msgstr "Alacak"
 #: code:addons/account_financial_report/report/general_ledger_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_general_ledger_lines
 msgid "Cumul cur."
-msgstr "Küm. döviz bak."
+msgstr "Kümülatif döviz bakiyesi"
 
 #. module: account_financial_report
 #. odoo-python
 #: code:addons/account_financial_report/report/general_ledger_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_general_ledger_lines
 msgid "Cumul. Bal."
-msgstr "Küm. Bak."
+msgstr "Kümülatif Bakiye"
 
 #. module: account_financial_report
 #. odoo-python
@@ -1138,7 +1138,7 @@ msgstr "Vergi Ayrıntıları"
 #: model:ir.model.fields,field_description:account_financial_report.field_trial_balance_report_wizard__display_name
 #: model:ir.model.fields,field_description:account_financial_report.field_vat_report_wizard__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_financial_report
 #: model:ir.model.fields,help:account_financial_report.field_general_ledger_report_wizard__foreign_currency
@@ -1220,8 +1220,8 @@ msgid ""
 "Ending balance\n"
 "                        cur."
 msgstr ""
-"Kapanış döviz\n"
-"                        bak."
+"Kapanış Bakiyesi\n"
+"                        (Döviz)"
 
 #. module: account_financial_report
 #. odoo-python
@@ -1508,8 +1508,8 @@ msgid ""
 "Initial\n"
 "                        balance cur."
 msgstr ""
-"Başlangıç\n"
-"                        bak. (döviz)"
+"Başlangıç Bakiyesi\n"
+"                        (Döviz)"
 
 #. module: account_financial_report
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_trial_balance_lines_header
@@ -1632,7 +1632,7 @@ msgstr "Son Güncelleyen"
 #: model:ir.model.fields,field_description:account_financial_report.field_trial_balance_report_wizard__write_date
 #: model:ir.model.fields,field_description:account_financial_report.field_vat_report_wizard__write_date
 msgid "Last Updated on"
-msgstr "Son Güncelleme Tarihi"
+msgstr "Son Güncelleme"
 
 #. module: account_financial_report
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_trial_balance_filters
@@ -1934,7 +1934,7 @@ msgstr "Onaylanmış"
 #: code:addons/account_financial_report/report/general_ledger_xlsx.py:0
 #: model_terms:ir.ui.view,arch_db:account_financial_report.report_general_ledger_lines
 msgid "Rec."
-msgstr "Mut."
+msgstr "Mutabakat"
 
 #. module: account_financial_report
 #: model:ir.model.fields,field_description:account_financial_report.field_aged_partner_balance_report_wizard__receivable_accounts_only
@@ -2338,7 +2338,7 @@ msgstr "KDV Raporu XLSX"
 #: model_terms:ir.ui.view,arch_db:account_financial_report.trial_balance_wizard
 #: model_terms:ir.ui.view,arch_db:account_financial_report.vat_report_wizard
 msgid "View"
-msgstr "Görünüm"
+msgstr "Görüntüle"
 
 #. module: account_financial_report
 #: model:ir.model.fields,help:account_financial_report.field_trial_balance_report_wizard__hide_account_at_0
