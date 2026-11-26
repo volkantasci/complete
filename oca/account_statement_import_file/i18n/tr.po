@@ -355,18 +355,18 @@ msgstr "'%(partner_name)s' carisine bağlı '%(account_number)s' numaralı banka
 #. module: account_statement_import_file
 #: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__create_uid
 msgid "Created by"
-msgstr "Oluşturan"
+msgstr "Tarafından oluşturuldu"
 
 #. module: account_statement_import_file
 #: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__create_date
 msgid "Created on"
-msgstr "Oluşturulma Tarihi"
+msgstr "Oluşturuldu"
 
 #. module: account_statement_import_file
 #: model:ir.model.fields,field_description:account_statement_import_file.field_account_journal__display_name
 #: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_statement_import_file
 #: model:ir.model.fields,help:account_statement_import_file.field_account_statement_import__statement_file
@@ -377,7 +377,7 @@ msgstr "Banka hesap ekstresi dosyalarını bankanızdan indirip buraya yükleyin
 #: model:ir.model.fields,field_description:account_statement_import_file.field_account_journal__id
 #: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: account_statement_import_file
 #. odoo-python
@@ -428,7 +428,7 @@ msgstr "Son Güncelleyen"
 #. module: account_statement_import_file
 #: model:ir.model.fields,field_description:account_statement_import_file.field_account_statement_import__write_date
 msgid "Last Updated on"
-msgstr "Son Güncelleme Tarihi"
+msgstr "Son Güncelleme"
 
 #. module: account_statement_import_file
 #. odoo-python
