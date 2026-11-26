@@ -490,7 +490,7 @@ msgstr "Yevmiye Kaydı Oluştur"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__create_uid
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__create_uid
 msgid "Created by"
-msgstr "Oluşturan"
+msgstr "Tarafından oluşturuldu"
 
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template__create_date
@@ -498,7 +498,7 @@ msgstr "Oluşturan"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__create_date
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__create_date
 msgid "Created on"
-msgstr "Oluşturulma Tarihi"
+msgstr "Oluşturuldu"
 
 #. module: account_move_template
 #: model:ir.model.fields.selection,name:account_move_template.selection__account_move_template_line__move_line_type__cr
@@ -535,13 +535,13 @@ msgstr "Yön"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__display_name
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line__distribution_analytic_account_ids
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__distribution_analytic_account_ids
 msgid "Distribution Analytic Account"
-msgstr "Dağılım Analitik Hesabı"
+msgstr "Analitik Hesap Dağılımı"
 
 #. module: account_move_template
 #. odoo-python
@@ -565,7 +565,7 @@ msgstr "Yevmiye Kaydı Üret"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__id
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: account_move_template
 #. odoo-python
@@ -664,7 +664,7 @@ msgstr "Son Güncelleyen"
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_line_run__write_date
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template_run__write_date
 msgid "Last Updated on"
-msgstr "Son Güncelleme Tarihi"
+msgstr "Son Güncelleme"
 
 #. module: account_move_template
 #: model:ir.model.fields,field_description:account_move_template.field_account_move_template__line_ids
