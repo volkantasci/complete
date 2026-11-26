@@ -31,6 +31,10 @@ module `currency_rate_update`, extended from this module (oca/ untouched).
   not know are not stored. `_tr_lira_per_unit(currency, date, kind)` gives the price of one unit
   from the latest bulletin dated on or before the date (1.0 for the lira, 0.0 when nothing is
   published); it does not apply the day setting below.
+- **Loading a day again** rewrites its bulletin as the file now publishes it: the number and the
+  amounts are the file's, and the line of a currency the file no longer holds is removed. A
+  Community rate written earlier from that line stays (as after a change of the settings below)
+  and is deleted by hand.
 - **Which amount feeds Odoo** (company field `tr_tcmb_rate_kind`): forex buying (Döviz Alış)
   by default, the rate the tax practice names; forex selling, banknote buying or banknote selling
   on request. A currency whose chosen amount is 0.0 gets no rate that day (it keeps the last).
@@ -64,8 +68,11 @@ module `currency_rate_update`, extended from this module (oca/ untouched).
   deleted by hand.
 - **Companies and branches.** Odoo keeps rates on the root company: a provider's rates are
   written for its company, and a branch converts with its parent's rates.
-- **Access.** Every user reads the bulletins; only administrators may change them (the provider
-  writes with superuser rights), so accountants cannot edit published amounts.
+- **Access.** Every user reads the bulletins; accountants cannot change them. The screens are
+  read-only for everyone, administrators included: a published amount is corrected by loading
+  the day again, never typed in. The access rules let administrators create, change and delete
+  bulletins through the server (the provider writes with superuser rights), and an
+  administrator may delete a bulletin from the list.
 - **Ranges.** The OCA "Update Rates Now" wizard on the provider (from date, to date) loads the
   bulletins of a range of days; the dates of the wizard are bulletin dates. The scheduled update
   (OCA cron) remembers the last bulletin date loaded, so with "same day" the following run starts

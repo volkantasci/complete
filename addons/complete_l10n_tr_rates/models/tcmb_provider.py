@@ -184,8 +184,9 @@ class ResCurrencyRateProvider(models.Model):
         return bulletins.sorted('date')
 
     def _tr_tcmb_store(self, parsed):
-        """Create or update the bulletin of ``parsed``; currencies unknown to the database are
-        left out."""
+        """Create or update the bulletin of ``parsed``, kept as the file publishes it: the line
+        of a currency the file no longer holds is removed; currencies unknown to the database
+        are left out."""
         Bulletin = self.env['l10n.tr.tcmb.bulletin'].sudo()
         currencies = {
             currency.name: currency
@@ -199,6 +200,8 @@ class ResCurrencyRateProvider(models.Model):
             bulletin = Bulletin.create(
                 {'date': parsed['date'], 'bulletin_number': parsed['number']})
         existing = {line.currency_id.name: line for line in bulletin.rate_ids}
+        published = {line['code'] for line in parsed['lines']}
+        bulletin.rate_ids.filtered(lambda line: line.currency_id.name not in published).unlink()
         for line in parsed['lines']:
             currency = currencies.get(line['code'])
             if not currency:
