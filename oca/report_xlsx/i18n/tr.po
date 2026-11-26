@@ -336,7 +336,7 @@ msgstr "Temel XLSX raporu"
 #: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_abstract__display_name
 #: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_partner_xlsx__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: report_xlsx
 #: model:ir.model.fields,field_description:report_xlsx.field_ir_actions_report__report_type
@@ -348,7 +348,7 @@ msgstr "Biçim"
 #: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_abstract__id
 #: model:ir.model.fields,field_description:report_xlsx.field_report_report_xlsx_partner_xlsx__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: report_xlsx
 #: model:ir.model,name:report_xlsx.model_report_report_xlsx_partner_xlsx
