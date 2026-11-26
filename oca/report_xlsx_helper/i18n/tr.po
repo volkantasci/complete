@@ -316,14 +316,14 @@ msgstr "Soyut XLSX Raporu"
 #: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_abstract__display_name
 #: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_helper_test_partner_xlsx__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: report_xlsx_helper
 #: model:ir.model.fields,field_description:report_xlsx_helper.field_ir_actions_report__id
 #: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_abstract__id
 #: model:ir.model.fields,field_description:report_xlsx_helper.field_report_report_xlsx_helper_test_partner_xlsx__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: report_xlsx_helper
 #. odoo-python
