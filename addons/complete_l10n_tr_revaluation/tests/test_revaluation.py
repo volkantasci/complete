@@ -8,7 +8,7 @@ from datetime import timedelta
 
 from odoo import SUPERUSER_ID, Command, fields
 from odoo.exceptions import AccessError, UserError
-from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo.tests import Form, TransactionCase, new_test_user, tagged
 
 END = '2025-12-31'
 
@@ -647,6 +647,123 @@ class TestTrRevaluation(TransactionCase):
         self.company.sudo().income_currency_exchange_account_id = self.account('649')
         run.invalidate_recordset(['account_warning'])
         self.assertIn('646', run.account_warning)
+
+    def test_undone_year_end_payment_then_reversal(self):
+        """A correction reversed when its payment is undone is not reversed again with the
+        run."""
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        payment = self.pay(invoice, '2026-01-15', 100.0)
+        run = self.valuation()
+        self.post(run)
+        correction = run.correction_move_ids
+        self.assertEqual(len(correction), 1)
+        payment.move_id.line_ids.filtered(
+            lambda ml: ml.account_id == self.account('120')).remove_move_reconcile()
+        self.assertEqual(len(correction.reversal_move_ids), 1)
+        self.assertEqual(self.pnl(), -200.0)
+        run.action_tr_reverse()
+        self.assertEqual(run.state, 'reversed')
+        self.assertEqual(len(correction.reversal_move_ids), 1)
+        self.assertEqual(self.pnl(), 0.0)
+        line = self.receivable_line(invoice)
+        self.assertAlmostEqual(line.amount_residual, 3000.0, places=2)
+        self.assertAlmostEqual(line.amount_residual_currency, 100.0, places=2)
+
+    def test_undone_payment_after_lock_date(self):
+        """The reversal of a correction moves past a lock date, as the Community's does."""
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        payment = self.pay(invoice, '2026-01-15', 100.0)
+        correction = run.correction_move_ids
+        self.assertEqual(correction.date.isoformat(), '2026-01-31')
+        self.company.sudo().fiscalyear_lock_date = '2026-01-31'
+        payment.move_id.line_ids.filtered(
+            lambda ml: ml.account_id == self.account('120')).remove_move_reconcile()
+        self.assertEqual(correction.reversal_move_ids.date.isoformat(), '2026-02-01')
+        self.assertEqual(self.pnl(), -200.0)
+
+    def test_corrections_use_the_run_journal_and_accounts(self):
+        """A payment dated before the valuation date but entered after posting: the
+        correction lands in the old period, with the run's journal and accounts even if the
+        company's settings were emptied since."""
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        journal = run.move_id.journal_id
+        self.company.sudo().write({'currency_exchange_journal_id': False})
+        # paid on 20 December at 30, the invoice's rate: no Community exchange difference
+        self.pay(invoice, '2025-12-20', 100.0)
+        correction = run.correction_move_ids
+        self.assertEqual(correction.journal_id, journal)
+        self.assertLessEqual(correction.date.isoformat(), END)
+        self.assertEqual(self.pnl(date_to=END), 0.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_entry_refused_without_journal_or_accounts(self):
+        self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        run.journal_id = False
+        self.company.sudo().currency_exchange_journal_id = False
+        with self.assertRaises(UserError):
+            run.action_tr_create_entry()
+        run.journal_id = self.general
+        self.company.sudo().expense_currency_exchange_account_id = False
+        with self.assertRaises(UserError):
+            run.action_tr_create_entry()
+
+    def test_one_payment_settles_two_valued_invoices(self):
+        """300 USD at 33 for two invoices valued at 32: each partial's Community exchange
+        difference is offset by its own correction; January shows 300, 656 nothing."""
+        first = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        second = self.invoice(self.customer, self.usd, 200.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        self.pay(first | second, '2026-01-15', 300.0)
+        self.assertEqual(len(run.correction_move_ids), 2)
+        self.assertEqual(self.pnl(), -900.0)
+        self.assertEqual(self.pnl(date_from='2026-01-01'), -300.0)
+        self.assertEqual(self.balance(self.account('656')), 0.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_second_run_over_a_corrected_item(self):
+        """Valued at 32, half paid at 33 (corrected), valued again at 31, then paid."""
+        # receivables only: the payment in transit on 102 would be valued at 31 too
+        self.company.sudo().tr_reval_prefixes = '120'
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        self.post(self.valuation())
+        self.pay(invoice, '2026-01-15', 50.0)
+        self.assertEqual(self.pnl(), -250.0)
+        later = self.valuation('2026-01-31')
+        self.assert_line(self.line_of(later, '120', self.usd), 50.0, 1600.0, 31.0, 1550.0,
+                         -50.0)
+        self.post(later)
+        self.assertAlmostEqual(self.balance(self.account('120'), self.customer), 1550.0,
+                               places=2)
+        self.assertEqual(self.pnl(), -200.0)
+        self.pay(invoice, '2026-02-10', 50.0)
+        self.assertEqual(self.pnl(), -300.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_bank_statement_reconciliation(self):
+        """A statement line of 3300 TRY for 100 USD matched with the valued invoice in the
+        reconciliation widget of account_reconcile_oca: 300 in all."""
+        Line = self.env['account.bank.statement.line']
+        if 'add_account_move_line_id' not in Line._fields:
+            self.skipTest('account_reconcile_oca is not installed')
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        self.post(self.valuation())
+        statement_line = Line.create({
+            'journal_id': self.bank_journal.id, 'date': '2026-01-15', 'payment_ref': 'USD',
+            'partner_id': self.customer.id, 'amount': 3300.0, 'amount_currency': 100.0,
+            'foreign_currency_id': self.usd.id})
+        with Form(statement_line,
+                  view='account_reconcile_oca.bank_statement_line_form_reconcile_view') as form:
+            form.add_account_move_line_id = self.receivable_line(invoice)
+        statement_line.reconcile_bank_line()
+        self.assertEqual(self.pnl(), -300.0)
+        self.assertEqual(self.pnl(date_from='2026-01-01'), -100.0)
+        self.assert_settled(self.account('120'), self.customer)
 
     def test_stale_draft_refused(self):
         self.invoice(self.customer, self.usd, 100.0, '2025-12-01')

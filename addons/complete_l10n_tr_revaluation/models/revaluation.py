@@ -76,6 +76,10 @@ class CompleteTrRevaluation(models.Model):
         copy=False, help='Date of the reversing entry; the valuation date when empty.')
     reversal_move_id = fields.Many2one('account.move', string='Reversal', readonly=True,
                                        copy=False, check_company=True)
+    gain_account_id = fields.Many2one('account.account', string='Gain account', readonly=True,
+                                      copy=False, help='646, set when the entry is made.')
+    loss_account_id = fields.Many2one('account.account', string='Loss account', readonly=True,
+                                      copy=False, help='656, set when the entry is made.')
     total_gain = fields.Monetary(compute='_compute_tr_totals', currency_field='currency_id',
                                  string='Gains (646)')
     total_loss = fields.Monetary(compute='_compute_tr_totals', currency_field='currency_id',
@@ -162,7 +166,12 @@ class CompleteTrRevaluation(models.Model):
 
     def _tr_residuals_at_date(self, lines, excluded):
         """{line: (lira, currency)} open at the end of the date: the partials with an entry
-        dated after it do not count."""
+        dated after it do not count. The partials, their lines and the settlements their entries
+        follow are read once for all the lines."""
+        partials = lines.matched_debit_ids | lines.matched_credit_ids
+        others = partials.debit_move_id | partials.credit_move_id
+        others.move_id.exchange_diff_partial_ids.mapped('max_date')
+        others.move_id.tr_reval_partial_id.mapped('max_date')
         cache = {}
         result = {}
         for line in lines:
@@ -426,7 +435,8 @@ class CompleteTrRevaluation(models.Model):
         for values in shares:
             values['move_line_id'] = by_sign[(values['run_line_id'], values.pop('sign'))]
         self.env['complete.tr.revaluation.share'].sudo().create(shares)
-        self.move_id = move
+        self.write({'move_id': move.id, 'gain_account_id': gain_account.id,
+                    'loss_account_id': loss_account.id})
         return self.action_tr_open_move()
 
     def action_tr_open_move(self):
@@ -551,10 +561,11 @@ class CompleteTrRevaluation(models.Model):
         return late.sorted('id')
 
     def _tr_posting_corrections(self):
-        """Corrections made when the run was posted (settlements dated after its date)."""
+        """Corrections made when the run was posted (settlements dated after its date) and not
+        reversed since (an undone settlement reverses its correction)."""
         return self.env['account.move'].sudo().search([
             ('tr_revaluation_id', '=', self.id), ('tr_reval_kind', '=', 'correction'),
-            ('tr_reval_at_posting', '=', True)])
+            ('tr_reval_at_posting', '=', True), ('reversal_move_ids', '=', False)])
 
     def _tr_check_reversible(self):
         self.ensure_one()
@@ -719,19 +730,9 @@ class CompleteTrRevaluationShare(models.Model):
         profit or loss first offsets the Community's exchange difference of the same partial,
         the rest goes by side (debit to the loss account, credit to the gain account)."""
         company = partial.company_id
-        journal = company.currency_exchange_journal_id
-        gain_account = company.income_currency_exchange_account_id
-        loss_account = company.expense_currency_exchange_account_id
         exchange = partial.exchange_move_id
-        if exchange:
-            date = exchange.date
-        else:
-            date = journal.with_context(move_date=partial.max_date).accounting_date \
-                if journal else partial.max_date
-        community = defaultdict(float)
-        for line in exchange.line_ids:
-            if line.account_id in (gain_account | loss_account):
-                community[line.account_id] += line.balance
+        community_accounts = (company.income_currency_exchange_account_id
+                              | company.expense_currency_exchange_account_id)
         currency = company.currency_id
         at_posting = bool(self.env.context.get('tr_reval_at_posting'))
         by_run = defaultdict(list)
@@ -739,6 +740,18 @@ class CompleteTrRevaluationShare(models.Model):
             by_run[share.run_id].append((share, amount))
         moves = self.env['account.move']
         for run, run_pairs in by_run.items():
+            # the run's own journal and accounts, checked when its entry was made, so an
+            # ordinary payment never fails on a company setting changed since
+            journal = run.move_id.journal_id
+            gain_account, loss_account = run.gain_account_id, run.loss_account_id
+            if exchange:
+                date = exchange.date
+            else:
+                date = journal.with_context(move_date=partial.max_date).accounting_date
+            community = defaultdict(float)
+            for line in exchange.line_ids:
+                if line.account_id in (community_accounts | gain_account | loss_account):
+                    community[line.account_id] += line.balance
             commands = []
             for share, amount in run_pairs:
                 valuation = share.move_line_id

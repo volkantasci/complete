@@ -17,6 +17,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__gain_account_id
+msgid "646, set when the entry is made."
+msgstr "646; kayıt oluşturulurken belirlenir."
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__loss_account_id
+msgid "656, set when the entry is made."
+msgstr "656; kayıt oluşturulurken belirlenir."
+
+#. module: complete_l10n_tr_revaluation
 #: model_terms:ir.actions.act_window,help:complete_l10n_tr_revaluation.tr_reval_action
 msgid "A run values every balance carried in a foreign currency at the TCMB buying rate of its date and books the difference to 646 or 656 in a draft entry."
 msgstr "Bir değerleme, dövizle izlenen her bakiyeyi tarihindeki TCMB alış kuruyla değerler ve farkı taslak bir yevmiye kaydıyla 646 veya 656 hesabına kaydeder."
@@ -275,6 +285,11 @@ msgid "Forex Selling"
 msgstr "Döviz Satış"
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__gain_account_id
+msgid "Gain account"
+msgstr "Kâr Hesabı"
+
+#. module: complete_l10n_tr_revaluation
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_list
 msgid "Gains"
 msgstr "Kârlar"
@@ -299,6 +314,11 @@ msgstr "Satırlar"
 #: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__rate
 msgid "Liras for one unit of the currency."
 msgstr "Bir birim döviz için Türk lirası."
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__loss_account_id
+msgid "Loss account"
+msgstr "Zarar Hesabı"
 
 #. module: complete_l10n_tr_revaluation
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_list

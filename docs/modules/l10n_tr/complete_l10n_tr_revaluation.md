@@ -78,6 +78,15 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   - when the run is posted after settlements dated after its date (the year-end prepared in
     January), the same correction is made at posting for each such partial: the year gets the
     valuation at the date, the following period only the difference since it.
+  - a payment dated on or before the valuation date but entered after the run was posted gets
+    its correction dated with the settlement, so in the valued period: that period's result
+    changes after the fact, as it does for the Community's own exchange difference. Lock the
+    period once the valuation is final.
+  - a correction uses the run's journal and the 646 and 656 accounts recorded on the run when
+    its entry was made (the entry is refused while the journal or either account is missing),
+    so a later change of the company settings never makes a payment fail. When a settlement is
+    undone, the correction is reversed in its own period or, past a lock date, on the day after
+    it, as the Community reverses its exchange difference.
   Example (the test): 100 USD invoiced at 30.00, valued at 32.00 (gain 200 on 646), paid at
   33.00: the Community books 300 and the correction takes back 200, so the payment's period
   shows a gain of 100, 300 in all, and every receivable line ends at zero in liras and in USD.
