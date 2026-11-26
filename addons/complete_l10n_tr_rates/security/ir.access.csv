@@ -1,5 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 tr_tcmb_bulletin_reader,TCMB bulletins: users read,l10n.tr.tcmb.bulletin,base.group_user,r,
-tr_tcmb_bulletin_manager,TCMB bulletins: accounting managers,l10n.tr.tcmb.bulletin,account.group_account_manager,crud,
+tr_tcmb_bulletin_system,TCMB bulletins: administrators,l10n.tr.tcmb.bulletin,base.group_system,crud,
 tr_tcmb_rate_reader,TCMB rates: users read,l10n.tr.tcmb.rate,base.group_user,r,
-tr_tcmb_rate_manager,TCMB rates: accounting managers,l10n.tr.tcmb.rate,account.group_account_manager,crud,
+tr_tcmb_rate_system,TCMB rates: administrators,l10n.tr.tcmb.rate,base.group_system,crud,

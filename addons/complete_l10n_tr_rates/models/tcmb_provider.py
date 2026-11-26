@@ -3,7 +3,9 @@
 """The TCMB provider of the OCA currency rate update: fetches the daily bulletins of indicative
 rates, stores them whole, and gives the OCA update the company's rates of the chosen kind."""
 import logging
+import math
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 import requests
 from lxml import etree
@@ -46,9 +48,22 @@ def tr_tcmb_download(url):
     return response.content
 
 
+TR_TCMB_TZ = ZoneInfo('Europe/Istanbul')
+
+
+def tr_tcmb_today():
+    """Today in Türkiye, where the bulletins are dated (not the user's timezone)."""
+    return datetime.now(TR_TCMB_TZ).date()
+
+
 def _tr_amount(text):
     text = (text or '').strip()
-    return float(text) if text else 0.0
+    if not text:
+        return 0.0
+    amount = float(text)
+    if not math.isfinite(amount) or amount < 0:
+        raise ValueError(f'not a TCMB amount: {text!r}')
+    return amount
 
 
 def tr_tcmb_parse(content):
@@ -61,12 +76,21 @@ def tr_tcmb_parse(content):
         raise ValueError(f'not a TCMB bulletin: {error}') from error
     if root.tag != 'Tarih_Date' or not root.get('Tarih'):
         raise ValueError(f'not a TCMB bulletin: root element {root.tag!r}')
+    try:
+        return _tr_tcmb_read(root)
+    except (TypeError, ValueError) as error:
+        raise ValueError(f'not a TCMB bulletin: {error}') from error
+
+
+def _tr_tcmb_read(root):
     lines = []
     for node in root.iterfind('Currency'):
         code = (node.get('CurrencyCode') or node.get('Kod') or '').strip().upper()
         if not code:
             continue
         unit = int((node.findtext('Unit') or '').strip() or 1)
+        if unit <= 0:
+            raise ValueError(f'unit {unit} of {code}')
         line = {'code': code, 'unit': unit}
         for kind, tag in TR_TCMB_TAGS.items():
             line[kind] = _tr_amount(node.findtext(tag))
@@ -134,17 +158,28 @@ class ResCurrencyRateProvider(models.Model):
 
     def _tr_tcmb_fetch(self, date_from, date_to):
         """Download and store the bulletins of the days from ``date_from`` to ``date_to``; a
-        day answering 404 has no bulletin and is skipped. Returns the bulletins read."""
-        today = fields.Date.context_today(self)
+        day answering 404 has no bulletin and is skipped; a file that is not a bulletin is
+        reported on the provider and skipped. Returns the bulletins read."""
+        today = tr_tcmb_today()
         day = fields.Date.to_date(date_from)
         last = min(fields.Date.to_date(date_to), today)
         bulletins = self.env['l10n.tr.tcmb.bulletin']
         while day <= last:
-            content = tr_tcmb_download(tr_tcmb_url(day, today))
+            url = tr_tcmb_url(day, today)
+            content = tr_tcmb_download(url)
             if content is None:
                 _logger.info('TCMB: no bulletin for %s', day)
             else:
-                bulletins |= self._tr_tcmb_store(tr_tcmb_parse(content))
+                try:
+                    parsed = tr_tcmb_parse(content)
+                except ValueError as error:
+                    _logger.warning('TCMB: %s for %s: %s', url, day, error)
+                    # accounting managers only read providers; the OCA failure path posts too
+                    self.sudo().message_post(body=self.env._(
+                        'The TCMB file for %(day)s (%(url)s) is not a bulletin and was skipped: '
+                        '%(error)s', day=day, url=url, error=error))
+                else:
+                    bulletins |= self._tr_tcmb_store(parsed)
             day += timedelta(days=1)
         return bulletins.sorted('date')
 
@@ -185,9 +220,13 @@ class ResCurrencyRateProvider(models.Model):
         lira['TRY'] = 1.0
         base_lira = lira.get(base_currency)
         if not base_lira:
-            _logger.warning('TCMB: bulletin %s has no %s rate of %s', bulletin.date, kind,
-                            base_currency)
-            return {}
+            # raised so that the OCA update posts the failure on the provider
+            raise UserError(self.env._(
+                'The TCMB bulletin of %(date)s gives no %(kind)s rate for %(currency)s, the '
+                'currency of the company.', date=bulletin.date,
+                kind=dict(self.env['res.company']._fields['tr_tcmb_rate_kind']
+                          ._description_selection(self.env))[kind],
+                currency=base_currency))
         rates = {}
         for code in currencies:
             if code != base_currency and lira.get(code):

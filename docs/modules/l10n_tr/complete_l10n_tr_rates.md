@@ -48,10 +48,24 @@ module `currency_rate_update`, extended from this module (oca/ untouched).
   rate(TRY) = TRY per C, all at the chosen kind; when the bulletin has no amount for C the
   bulletin gives that company nothing.
 - **Fetching.** The day's file `https://www.tcmb.gov.tr/kurlar/YYYYMM/DDMMYYYY.xml` for each day
-  of the range, `today.xml` for today (stored under the date it prints). A 404 is a day without
-  a bulletin: skipped, the last rates carry. Other HTTP errors stop the run and are posted on the
-  provider's chatter by the OCA mechanism. Parsing with `lxml` without entity expansion or
-  network access.
+  of the range, `today.xml` for today, today being the date in Türkiye (Europe/Istanbul), not
+  the user's timezone; the file is stored under the date it prints. A 404 is a day without a
+  bulletin: skipped, the last rates carry. A file answered with 200 that is not a bulletin (an
+  error page, a non-finite or negative amount) is reported on the provider's chatter and
+  skipped; the other days of the range still load. Other HTTP errors stop the run and are
+  posted on the provider's chatter by the OCA mechanism, as is a bulletin without an amount of
+  the chosen kind for the company currency. A range is fetched day by day within the one
+  request, one download per day, so a long range takes as long. Parsing with `lxml` without
+  entity expansion or network access.
+- **Changing the settings.** Changing the rate kind or the day does not rewrite the rates
+  already written: earlier Community rates stay until their range is loaded again with "Update
+  Rates Now" (the bulletins are stored, so a reload gives the same amounts). A reload after
+  switching to "same day" writes under D-1, so a rate written earlier under D stays and is
+  deleted by hand.
+- **Companies and branches.** Odoo keeps rates on the root company: a provider's rates are
+  written for its company, and a branch converts with its parent's rates.
+- **Access.** Every user reads the bulletins; only administrators may change them (the provider
+  writes with superuser rights), so accountants cannot edit published amounts.
 - **Ranges.** The OCA "Update Rates Now" wizard on the provider (from date, to date) loads the
   bulletins of a range of days; the dates of the wizard are bulletin dates. The scheduled update
   (OCA cron) remembers the last bulletin date loaded, so with "same day" the following run starts
