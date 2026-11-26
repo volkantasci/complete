@@ -17,7 +17,7 @@ from collections import Counter, defaultdict
 
 from odoo import Command, api, fields, models
 from odoo.addons.complete_l10n_tr_rates.models.tcmb_bulletin import TR_RATE_KINDS
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import format_date
 
 from .res_company import tr_split_prefixes
@@ -123,8 +123,18 @@ class CompleteTrRevaluation(models.Model):
         for run in self:
             run.account_warning = run.company_id._tr_reval_account_warning()
 
+    @api.constrains('journal_id')
+    def _check_tr_general_journal(self):
+        for run in self:
+            if run.journal_id and run.journal_id.type != 'general':
+                raise ValidationError(self.env._(
+                    'The journal of a valuation run is a general journal, not "%s".',
+                    run.journal_id.display_name))
+
     def write(self, vals):
-        if not self.env.context.get('tr_reval_run_write'):
+        # the run's own actions write through sudo (``_tr_write``); a context key would be
+        # within any client's reach
+        if not self.env.su:
             protected = TR_RUN_PROTECTED & set(vals)
             if protected:
                 raise UserError(self.env._(
@@ -141,7 +151,7 @@ class CompleteTrRevaluation(models.Model):
         return super().write(vals)
 
     def _tr_write(self, vals):
-        return self.with_context(tr_reval_run_write=True).write(vals)
+        return self.sudo().write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _unlink_tr_only_drafts(self):
@@ -501,7 +511,12 @@ class CompleteTrRevaluation(models.Model):
 
     def action_tr_post(self):
         for run in self:
-            if run.state != 'draft' or not run.move_id:
+            if run.state == 'posted':
+                raise UserError(self.env._('The run "%s" is already posted.', run.name))
+            if run.state == 'reversed':
+                raise UserError(self.env._(
+                    'The run "%s" is reversed: compute a new run instead.', run.name))
+            if not run.move_id:
                 raise UserError(self.env._(
                     'Create the entry of the run "%s" and review it before posting.', run.name))
             if run.move_id.state == 'draft':
@@ -797,7 +812,8 @@ class CompleteTrRevaluationShare(models.Model):
         community_accounts = (company.income_currency_exchange_account_id
                               | company.expense_currency_exchange_account_id)
         currency = company.currency_id
-        at_posting = bool(self.env.context.get('tr_reval_at_posting'))
+        # set by the run's posting, which runs as superuser: not a client's context key
+        at_posting = bool(self.env.su and self.env.context.get('tr_reval_at_posting'))
         by_run = defaultdict(list)
         for share, amount in pairs:
             by_run[share.run_id].append((share, amount))
@@ -849,7 +865,7 @@ class CompleteTrRevaluationShare(models.Model):
                 'tr_revaluation_id': run.id, 'tr_reval_kind': 'correction',
                 'tr_reval_partial_id': partial.id, 'tr_reval_at_posting': at_posting,
                 'line_ids': commands})
-            move.with_context(tr_reval_internal=True).action_post()
+            move.action_post()
             account_lines = move.line_ids.filtered('tr_reval_line_id')
             for share, amount in run_pairs:
                 sign = 1 if share.move_line_id.balance > 0 else -1

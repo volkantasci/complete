@@ -537,6 +537,12 @@ msgid "The exchange gain and loss accounts of the company are %(gain)s and %(los
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "The journal of a valuation run is a general journal, not \"%s\"."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__journal_id
 msgid "The journal of the valuation entry; the company's exchange difference journal by default."
 msgstr ""
@@ -569,6 +575,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
 msgid "The run \"%s\" is already posted."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "The run \"%s\" is reversed: compute a new run instead."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation

@@ -33,8 +33,8 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   liras, rate kind, rate, revalued liras, difference). "Compute" fills the lines; the rate of
   each line is editable while no entry exists, and changing it recomputes the revalued amount
   and the difference. "Create Entry" makes the draft entry in the run's journal (the company's
-  exchange difference journal by default; any general journal of the company may be chosen
-  instead, and the corrections later use the journal the entry was made in), dated on the
+  exchange difference journal by default; any general journal of the company, and only a
+  general one, may be chosen instead, and the corrections later use the journal the entry was made in), dated on the
   valuation date; posting it (from the run or from the entry) posts the run. "Post" needs that
   draft: an entry is always made for review first. Groups whose difference rounds to zero are not
   proposed, except on a reconcilable account whose open items differ from the rate in both
