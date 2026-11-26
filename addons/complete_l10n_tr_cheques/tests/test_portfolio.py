@@ -443,6 +443,29 @@ class TestTrChequePortfolio(TransactionCase):
         ])
         self.assertEqual((own.state, own.carrying_balance), ('returned', 0.0))
 
+    def test_1c_return_bordro_of_two_partners(self):
+        first = self.received('C-1', 1000.0)
+        second = self.doc('C-2', 2000.0)
+        self.bordro('receive', second, partner_id=self.customer2.id)
+        # a partner set on the bordro: the other partner's document is refused
+        with self.assertRaisesRegex(
+                UserError, r'Cheque C-2 names another partner \(İkinci Alıcı Ltd\.\)'):
+            self.bordro('return_customer', first | second, partner_id=self.customer.id)
+        self.assertEqual((first | second).mapped('state'), ['portfolio', 'portfolio'])
+        # no partner: each document goes back to its own customer
+        returned = self.bordro('return_customer', first | second)
+        self.env.flush_all()
+        self.assertEqual(sorted(
+            (self.code(line.account_id), line.debit, line.credit, line.amount_currency,
+             line.partner_id.name) for line in returned.move_id.line_ids), [
+            ('101001', 0.0, 1000.0, -1000.0, 'Alıcı Ltd.'),
+            ('101001', 0.0, 2000.0, -2000.0, 'İkinci Alıcı Ltd.'),
+            ('120000', 1000.0, 0.0, 1000.0, 'Alıcı Ltd.'),
+            ('120000', 2000.0, 0.0, 2000.0, 'İkinci Alıcı Ltd.'),
+        ])
+        self.assertEqual([(d.state, d.carrying_balance) for d in first | second],
+                         [('returned', 0.0), ('returned', 0.0)])
+
     # -- refusals -------------------------------------------------------------------------------
 
     def test_20_refusals(self):
@@ -906,6 +929,13 @@ class TestTrChequePortfolio(TransactionCase):
         self.assertEqual(other.sudo().state, 'draft')
 
 
+TR_ACCOUNT_FIELDS = STATE_FIELDS[:8]
+TR_ACCOUNT_NAMES = [
+    'Portföydeki Çekler', 'Tahsile Verilen Çekler', 'Teminata Verilen Çekler',
+    'Karşılıksız Çekler', 'Portföydeki Senetler', 'Tahsile Verilen Senetler',
+    'Teminata Verilen Senetler', 'Protestolu Senetler']
+
+
 @tagged('post_install', '-at_install')
 class TestTrChequeTurkish(TransactionCase):
     """A database begun in English: Turkish is installed after the module and its chart."""
@@ -913,39 +943,45 @@ class TestTrChequeTurkish(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env['res.company'].create({
-            'name': 'Türkçe Deneme A.Ş.', 'country_id': cls.env.ref('base.tr').id,
-            'currency_id': cls.env.ref('base.TRY').id})
-        cls.env.user.company_ids |= cls.company
-        cls.env['account.chart.template'].try_loading('tr', company=cls.company,
-                                                      install_demo=False)
+        cls.had_turkish = bool(cls.env['res.lang']._lang_get('tr_TR'))
+        cls.company = cls._tr_company('Türkçe Deneme A.Ş.')
+        cls.company_b = cls._tr_company('İkinci Türkçe A.Ş.')
 
-    def test_turkish_installed_after_the_module(self):
-        self.assertFalse(self.env['res.lang']._lang_get('tr_TR'),
-                         'the test needs a database without Turkish')
-        company = self.company
-        journal = company.tr_chq_journal_id
-        portfolio = company.tr_chq_portfolio_account_id
-        self.assertEqual(portfolio.name, 'Cheques in portfolio')
-        # the language installed as Settings > Languages does
+    @classmethod
+    def _tr_company(cls, name):
+        company = cls.env['res.company'].create({
+            'name': name, 'country_id': cls.env.ref('base.tr').id,
+            'currency_id': cls.env.ref('base.TRY').id})
+        cls.env.user.company_ids |= company
+        cls.env['account.chart.template'].try_loading('tr', company=company,
+                                                      install_demo=False)
+        return company
+
+    def install_turkish(self):
+        """The language installed as Settings > Languages does (the terms of this module)."""
         self.env['res.lang']._activate_lang('tr_TR')
         self.env['ir.module.module'].search(
-            [('name', '=', 'complete_l10n_tr_cheques')]
-        )._update_translations(['tr_TR'])
+            [('name', '=', 'complete_l10n_tr_cheques')])._update_translations(['tr_TR'])
         self.env.invalidate_all()
+
+    def names(self, company, lang='tr_TR'):
+        env = self.env(context=dict(self.env.context, lang=lang))
+        return ([env['account.account'].browse(company[f].id).name for f in TR_ACCOUNT_FIELDS],
+                env['account.journal'].browse(company.tr_chq_journal_id.id).name)
+
+    def test_turkish_installed_after_the_module(self):
+        company = self.company
+        portfolio = company.tr_chq_portfolio_account_id
+        if not self.had_turkish:
+            # a database without Turkish: the defaults are made in English
+            self.assertEqual(portfolio.name, 'Cheques in portfolio')
+        self.install_turkish()
         tr = self.env(context=dict(self.env.context, lang='tr_TR',
                                    allowed_company_ids=company.ids))
-        self.assertEqual(
-            [tr['account.account'].browse(company[f].id).name for f in (
-                'tr_chq_portfolio_account_id', 'tr_chq_collection_account_id',
-                'tr_chq_collateral_account_id', 'tr_chq_unpaid_account_id',
-                'tr_note_portfolio_account_id', 'tr_note_collection_account_id',
-                'tr_note_collateral_account_id', 'tr_note_unpaid_account_id')],
-            ['Portföydeki Çekler', 'Tahsile Verilen Çekler', 'Teminata Verilen Çekler',
-             'Karşılıksız Çekler', 'Portföydeki Senetler', 'Tahsile Verilen Senetler',
-             'Teminata Verilen Senetler', 'Protestolu Senetler'])
-        self.assertEqual(tr['account.journal'].browse(journal.id).name,
-                         'Çek ve Senet İşlemleri')
+        self.assertEqual(self.names(company), (TR_ACCOUNT_NAMES, 'Çek ve Senet İşlemleri'))
+        # a second company on the chart too
+        self.assertEqual(self.names(self.company_b),
+                         (TR_ACCOUNT_NAMES, 'Çek ve Senet İşlemleri'))
         # English stays English
         self.assertEqual(portfolio.with_context(lang='en_US').name, 'Cheques in portfolio')
         # the title of an operation opened from a document
@@ -963,3 +999,33 @@ class TestTrChequeTurkish(TransactionCase):
         # the module's description page has a Turkish part
         module = tr['ir.module.module'].search([('name', '=', 'complete_l10n_tr_cheques')])
         self.assertIn('Türkiye çek ve senet portföyü', module.description_html)
+
+    def test_names_of_the_user_kept_and_hook_idempotent(self):
+        company = self.company_b
+        renamed = company.tr_chq_collection_account_id
+        translated = company.tr_chq_unpaid_account_id
+        journal = company.tr_chq_journal_id
+        # the user renamed an account in English, and translated another one himself
+        renamed.with_context(lang='en_US').name = 'Bankadaki Çekler'
+        self.env['res.lang']._activate_lang('tr_TR')
+        translated.update_field_translations(
+            'name', {'en_US': 'Cheques without funds', 'tr_TR': 'Karşılıksız Kalan Çekler'})
+        journal.update_field_translations(
+            'name', {'en_US': 'Cheque and Note Operations', 'tr_TR': 'Çek Senet Defteri'})
+        self.install_turkish()
+        accounts, journal_name = self.names(company)
+        expected = list(TR_ACCOUNT_NAMES)
+        expected[1] = 'Bankadaki Çekler'
+        expected[3] = 'Karşılıksız Kalan Çekler'
+        self.assertEqual((accounts, journal_name), (expected, 'Çek Senet Defteri'))
+        self.assertEqual(renamed.with_context(lang='en_US').name, 'Bankadaki Çekler')
+        # the other company is translated as usual
+        self.assertEqual(self.names(self.company)[0], TR_ACCOUNT_NAMES)
+        # a second run, by the hook or by the setup, changes nothing
+        before = (self.names(company), self.names(company, 'en_US'),
+                  self.names(self.company), self.names(self.company, 'en_US'))
+        self.install_turkish()
+        (company | self.company)._tr_chq_setup()
+        self.env.invalidate_all()
+        self.assertEqual((self.names(company), self.names(company, 'en_US'),
+                          self.names(self.company), self.names(self.company, 'en_US')), before)
