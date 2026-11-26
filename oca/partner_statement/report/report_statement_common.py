@@ -4,7 +4,7 @@
 from datetime import datetime, timedelta
 
 from odoo import api, fields, models
-from odoo.tools.misc import DEFAULT_SERVER_DATE_FORMAT
+from odoo.tools.misc import DEFAULT_SERVER_DATE_FORMAT, get_lang
 
 
 class ReportStatementCommon(models.AbstractModel):
@@ -393,8 +393,11 @@ class ReportStatementCommon(models.AbstractModel):
             """,
             {"partner_ids": tuple(partner_ids)},
         )
-        date_formats = {r[0]: r[1] for r in self.env.cr.fetchall()}
-        default_fmt = self.env["res.lang"]._lang_get(self.env.user.lang).date_format
+        # the user's language when active, else the one get_lang falls back to
+        # (_lang_get gave an empty record, whose date format is False); a
+        # partner without a language gets it too (the join gives NULL)
+        default_fmt = get_lang(self.env, self.env.user.lang).date_format or "%m/%d/%Y"
+        date_formats = {r[0]: r[1] or default_fmt for r in self.env.cr.fetchall()}
         currencies = {x.id: x for x in self.env["res.currency"].search([])}
 
         res = {}

@@ -5,6 +5,7 @@ import logging
 from collections import OrderedDict, defaultdict
 
 from odoo.exceptions import UserError
+from odoo.tools.misc import get_lang
 
 from .accounting_none import AccountingNone
 from .mis_kpi_data import ACC_SUM
@@ -146,8 +147,10 @@ class KpiMatrix:
         account_model="account.account",
     ):
         # cache language id for faster rendering
+        # the user's language when active, else the one get_lang falls back
+        # to: _lang_get gives an empty record for an inactive language
         lang_model = env["res.lang"]
-        self.lang = lang_model._lang_get(env.user.lang)
+        self.lang = lang_model._lang_get(get_lang(env, env.user.lang).code)
         self._style_model = env["mis.report.style"]
         self._account_model = env[account_model].with_context(active_test=False)
         self._companies = companies

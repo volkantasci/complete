@@ -598,6 +598,57 @@ class TestMisReportInstance(common.HttpCase):
         )
         self.assertEqual(len(excel_workbook.sheetnames), 1)
 
+    def _deactivate_english(self):
+        """English inactive, Turkish active, as in a database set up in Turkish
+        (res.lang.write refuses it while users have English, hence SQL)."""
+        self.env["res.lang"]._activate_lang("tr_TR")
+        self.env.cr.execute("UPDATE res_lang SET active = FALSE WHERE code = 'en_US'")
+        self.env["res.lang"].invalidate_model(["active"])
+        self.env.transaction.invalidate_ormcache("stable")
+
+        def restore():
+            self.env.cr.execute(
+                "UPDATE res_lang SET active = TRUE WHERE code = 'en_US'"
+            )
+            self.env["res.lang"].invalidate_model(["active"])
+            self.env.transaction.invalidate_ormcache("stable")
+
+        self.addCleanup(restore)
+
+    def test_user_language_dates(self):
+        """Dates follow the user's language (Turkish here); a user whose
+        language is not active gets an active language's formats instead of
+        an error, in the period dates, the matrix and the XLSX footer."""
+        Lang = self.env["res.lang"]
+        Lang._activate_lang("tr_TR")
+        self.env.user.lang = "tr_TR"
+        self.assertEqual(self.report_instance._format_date("2025-07-15"), "15.07.2025")
+        # English, the user's and the context's language, inactive
+        self.report_instance.company_id.partner_id.lang = "tr_TR"
+        self.env.user.lang = "en_US"
+        self._deactivate_english()
+        context = dict(self.env.context, lang="en_US")
+        instance = self.report_instance.with_env(self.env(context=context))
+        self.assertEqual(instance._format_date("2025-07-15"), "15.07.2025")
+        self.assertTrue(instance.compute())
+        excel_workbook = try_xlsx_report(
+            self.env.cr,
+            self.env.uid,
+            "mis_builder.mis_report_instance_xlsx",
+            [self.report_instance.id],
+            context=context,
+            report_type="xlsx",
+        )
+        sheet = excel_workbook[excel_workbook.sheetnames[0]]
+        footer = [
+            cell.value
+            for row in sheet.iter_rows()
+            for cell in row
+            if isinstance(cell.value, str) and cell.value.startswith("Generated on")
+        ]
+        self.assertEqual(len(footer), 1)
+        self.assertRegex(footer[0], r"\d\d\.\d\d\.\d{4} at \d\d:\d\d:\d\d$")
+
     def test_xlsx_multiple_instances(self):
         self.report_instance.export_xls()  # get action
         excel_workbook = try_xlsx_report(

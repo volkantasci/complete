@@ -11,6 +11,7 @@ from dateutil.relativedelta import relativedelta
 from odoo import api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.fields import Domain
+from odoo.tools.misc import get_lang
 
 from .aep import AccountingExpressionProcessor as AEP
 from .expression_evaluator import ExpressionEvaluator
@@ -682,10 +683,10 @@ class MisReportInstance(models.Model):
         return super().copy(default)
 
     def _format_date(self, date):
-        # format date following user language
-        lang_model = self.env["res.lang"]
-        lang = lang_model._lang_get(self.env.user.lang)
-        date_format = lang.date_format
+        # format date following user language, or the active language
+        # get_lang falls back to when the user's one is not active
+        lang = get_lang(self.env, self.env.user.lang)
+        date_format = lang.date_format or "%m/%d/%Y"
         return datetime.datetime.strftime(fields.Date.from_string(date), date_format)
 
     @api.depends("date_from")
