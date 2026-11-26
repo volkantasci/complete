@@ -1,0 +1,86 @@
+# complete_l10n_tr_rates: the indicative rates of the Central Bank of Türkiye (TCMB)
+
+The daily bulletin of indicative exchange rates (gösterge niteliğindeki kurlar) of the Türkiye
+Cumhuriyet Merkez Bankası, loaded into Odoo: every bulletin is kept as published, with the four
+amounts of each currency, and one of them feeds the Community currency rates of each company. A
+provider "Central Bank of the Republic of Türkiye (TCMB)" (key `TR_TCMB`) for the ported OCA
+module `currency_rate_update`, extended from this module (oca/ untouched).
+
+## What the regulation and the practice ask
+
+- **The source.** The TCMB announces each working day at 15:30 the bulletin of indicative rates:
+  for each currency the forex buying and selling rates (döviz alış, döviz satış) and the banknote
+  buying and selling rates (efektif alış, efektif satış), each the price in liras of `Unit` units
+  (100 for the yen). Days without a bulletin (weekends, public holidays) have no file.
+- **Valuation of transactions.** Tax practice values a document in foreign currency at the TCMB
+  forex buying rate (VAT on imports and foreign-currency invoices; VUK valuation of receivables
+  and payables). Since the bulletin of a day is only known that afternoon, the bulletin dated D is
+  applied to the transactions of D+1 and of the days until the next bulletin: a document is
+  valued at the rate announced on the last working day before its date.
+- **Year-end valuation (VUK art. 280).** Foreign currency balances are valued at the buying rate
+  the TCMB announces on the valuation day; cash in foreign currency (banknotes) at the banknote
+  buying rate. The valuation module (`complete_l10n_tr_revaluation`) reads the stored bulletins
+  for that, so all four amounts are kept, not only the one that feeds Odoo's rates.
+
+## Choices
+
+- **Storage (the shared rates contract).** `l10n.tr.tcmb.bulletin`: one record per bulletin, not
+  per company (the bulletin is public): date printed (`Tarih`), number (`Bulten_No`). Its lines
+  `l10n.tr.tcmb.rate`: currency, unit, the four amounts exactly as published (digits 16, 6),
+  0.0 where the bulletin gives none (XDR has no banknote rates). Currencies the database does
+  not know are not stored. `_tr_lira_per_unit(currency, date, kind)` gives the price of one unit
+  from the latest bulletin dated on or before the date (1.0 for the lira, 0.0 when nothing is
+  published); it does not apply the day setting below.
+- **Which amount feeds Odoo** (company field `tr_tcmb_rate_kind`): forex buying (Döviz Alış)
+  by default, the rate the tax practice names; forex selling, banknote buying or banknote selling
+  on request. A currency whose chosen amount is 0.0 gets no rate that day (it keeps the last).
+- **Which day** (company field `tr_tcmb_rate_day`): default **next day**: the bulletin dated D
+  writes the Community rate dated D+1 (calendar day), and Odoo uses a rate until the next one, so
+  Monday's documents use Friday's bulletin and a holiday's documents use the bulletin of the last
+  working day before it. **Same day** writes it dated D, for a company that values the day's
+  documents after 15:30 at the day's own bulletin.
+- **Community rate.** `res.currency.rate.rate` is the number of units of the currency per one
+  unit of the company currency. A lira company: rate = unit / amount (1 USD = 50.5531 TRY gives
+  1 / 50.5531; 100 JPY = 31.6512 TRY gives 1 / 0.316512). A company in another currency gets its
+  rates through the lira: with C its currency, rate(X) = (TRY per C) / (TRY per X) and
+  rate(TRY) = TRY per C, all at the chosen kind; when the bulletin has no amount for C the
+  bulletin gives that company nothing.
+- **Fetching.** The day's file `https://www.tcmb.gov.tr/kurlar/YYYYMM/DDMMYYYY.xml` for each day
+  of the range, `today.xml` for today (stored under the date it prints). A 404 is a day without
+  a bulletin: skipped, the last rates carry. Other HTTP errors stop the run and are posted on the
+  provider's chatter by the OCA mechanism. Parsing with `lxml` without entity expansion or
+  network access.
+- **Ranges.** The OCA "Update Rates Now" wizard on the provider (from date, to date) loads the
+  bulletins of a range of days; the dates of the wizard are bulletin dates. The scheduled update
+  (OCA cron) remembers the last bulletin date loaded, so with "next day" the following run starts
+  the day after that bulletin, not after the rate date.
+- **Screens.** Invoicing > Configuration > Accounting > TCMB Bulletins (list, form with the
+  rates, search by date and currency) and > TCMB Rates (one line per currency and day), next to
+  the OCA "Currency Rates Providers". The rate kind and the day are in Invoicing > Configuration >
+  Settings > Currencies, under the OCA automatic rates setting, and on the provider form when the
+  provider is TCMB.
+
+## Test fixtures
+
+`tests/data/tcmb_25112026.xml` is the bulletin of 25.11.2026 as read by the coordinator (USD,
+EUR, JPY) with XDR added in the real file's form (empty banknote elements). The files for 20, 23
+and 24 November 2026 are **made-up test fixtures** with invented amounts, marked so in a comment;
+21 and 22 November answer 404 in the tests as they do at the TCMB.
+
+## Left open
+
+- The Community rate of the half-day bulletins before a religious holiday follows the same rule;
+  nothing special is done.
+- Cross rates of the bulletin (`CrossRateUSD`, `CrossRateOther`) are not stored.
+- XDR is not a Community currency: its rates are stored only where the user created it.
+
+## Questions for an accountant
+
+1. Is a document valued at the forex buying rate of the last working day before its date (the
+   default "next day")?
+2. Is the forex buying rate (Döviz Alış) the right default for every document, sales and purchases
+   alike?
+3. Should purchases in foreign currency use the forex selling rate (Döviz Satış) instead?
+4. Is cash in foreign currency valued at the year end at the banknote buying rate (Efektif Alış)?
+5. Should a document dated on a working day after 15:30 still use the previous day's bulletin?
+6. Should a company whose currency is not the lira take its rates from the TCMB at all?
