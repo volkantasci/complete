@@ -270,12 +270,12 @@ msgstr "İlk ve son günlerini sabitlemek için bir mali yıl oluşturun."
 #. module: account_fiscal_year
 #: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__create_uid
 msgid "Created by"
-msgstr "Oluşturan"
+msgstr "Tarafından oluşturuldu"
 
 #. module: account_fiscal_year
 #: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__create_date
 msgid "Created on"
-msgstr "Oluşturulma Tarihi"
+msgstr "Oluşturuldu"
 
 #. module: account_fiscal_year
 #: model:ir.actions.act_window,name:account_fiscal_year.actions_account_fiscal_year
@@ -287,7 +287,7 @@ msgstr "Tanımlı Mali Yıllar"
 #: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__display_name
 #: model:ir.model.fields,field_description:account_fiscal_year.field_res_company__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_fiscal_year
 #: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__date_to
@@ -328,7 +328,7 @@ msgstr "Son Güncelleyen"
 #. module: account_fiscal_year
 #: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__write_date
 msgid "Last Updated on"
-msgstr "Son Güncelleme Tarihi"
+msgstr "Son Güncelleme"
 
 #. module: account_fiscal_year
 #: model:ir.model.fields,field_description:account_fiscal_year.field_account_fiscal_year__name
