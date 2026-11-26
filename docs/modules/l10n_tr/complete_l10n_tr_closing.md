@@ -53,9 +53,13 @@ counted twice.
   has a step generated (decision: the next year's steps are built on this opening, so they are
   reversed first). For the same reason no step of a year generates or posts while the previous
   year's Turkish closing (not cancelled) has its opening entry unposted; the message names that
-  entry and its date. A step's posted entry is reset to draft from the entry form only when it
-  could be reversed (same checks), so the drafts of two steps never exist at the same time and a
-  bulk Post never meets an order it cannot resolve.
+  entry and its date. A previous-year Turkish closing that was created but never run blocks the
+  next year in the same way; cancel it if the year is not closed in Odoo. Cancelled closings and
+  other companies' closings do not block. A step's posted entry is reset to draft from the entry
+  form only when it could be reversed (same checks), so the drafts of two steps never exist at
+  the same time and a bulk Post never meets an order it cannot resolve; like posting and
+  reversing, resetting a step's entry to draft is refused to anyone who is not an accounting
+  administrator.
 - **Second run**: a step whose entry is generated or posted refuses to run again for the same
   year. After a reversal (a posted reversing entry on the same date) it may be generated again;
   the old entry and its reversal stay in the Yevmiye Defteri as the audit trail. A draft can be
