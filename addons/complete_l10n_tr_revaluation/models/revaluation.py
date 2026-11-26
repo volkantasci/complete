@@ -2,11 +2,16 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """The valuation of foreign-currency balances at a period end (Kur Değerlemesi, VUK 280).
 
-A run collects, at its date, every balance carried in a foreign currency on the valued accounts,
-by account, partner and currency, values it at the TCMB buying rate and books the difference to
-646 Kambiyo Kârları or 656 Kambiyo Zararları in a draft entry. On reconcilable accounts the
-difference is split over the open items (shares) so that a later payment's exchange difference
-is counted from the valued amount (see ``complete.tr.revaluation.share``).
+A run collects every balance carried in a foreign currency on the valued accounts as it stood at
+the end of its date, by account, partner and currency, values it at the TCMB buying rate and
+books the difference to 646 Kambiyo Kârları or 656 Kambiyo Zararları in a draft entry.
+
+On reconcilable accounts the difference is split over the open items (shares, see
+``complete.tr.revaluation.share``). A share that lowers an item is matched with it when the run
+is posted. A share that raises it stays open, and whenever part of the item is settled (when
+the run is posted, for settlements dated after the valuation date, or later) a correction entry
+takes the settled part of the share back, so that the Community's exchange difference of the
+settlement plus the correction is exactly the difference since the valuation.
 """
 from collections import defaultdict
 
@@ -23,6 +28,13 @@ def tr_format_rate(rate):
     text = f'{rate:.6f}'.rstrip('0')
     whole, _dot, decimals = text.partition('.')
     return f'{whole}.{decimals.ljust(4, "0")}'
+
+
+def tr_item_side_currency(partial, item):
+    """The amount in currency a partial takes from ``item`` (absolute)."""
+    if partial.debit_move_id == item:
+        return abs(partial.debit_amount_currency)
+    return abs(partial.credit_amount_currency)
 
 
 class CompleteTrRevaluation(models.Model):
@@ -53,6 +65,13 @@ class CompleteTrRevaluation(models.Model):
     move_id = fields.Many2one('account.move', string='Entry', readonly=True, copy=False,
                               check_company=True, index='btree_not_null')
     move_state = fields.Selection(related='move_id.state', string='Entry status')
+    correction_move_ids = fields.One2many(
+        'account.move', 'tr_revaluation_id', string='Corrections', readonly=True,
+        domain=[('tr_reval_kind', '=', 'correction')],
+        help='Entries that take back the part of the valuation of an item settled after the '
+             'valuation date.')
+    correction_count = fields.Integer(compute='_compute_tr_correction_count',
+                                      string='Corrections count')
     reversal_date = fields.Date(
         copy=False, help='Date of the reversing entry; the valuation date when empty.')
     reversal_move_id = fields.Many2one('account.move', string='Reversal', readonly=True,
@@ -61,6 +80,8 @@ class CompleteTrRevaluation(models.Model):
                                  string='Gains (646)')
     total_loss = fields.Monetary(compute='_compute_tr_totals', currency_field='currency_id',
                                  string='Losses (656)')
+    account_warning = fields.Char(compute='_compute_tr_account_warning',
+                                  string='Exchange accounts warning')
 
     @api.depends('date')
     def _compute_tr_name(self):
@@ -75,6 +96,17 @@ class CompleteTrRevaluation(models.Model):
             run.total_gain = sum(d for d in differences if d > 0)
             run.total_loss = -sum(d for d in differences if d < 0)
 
+    @api.depends('correction_move_ids')
+    def _compute_tr_correction_count(self):
+        for run in self:
+            run.correction_count = len(run.correction_move_ids)
+
+    @api.depends('company_id.income_currency_exchange_account_id',
+                 'company_id.expense_currency_exchange_account_id')
+    def _compute_tr_account_warning(self):
+        for run in self:
+            run.account_warning = run.company_id._tr_reval_account_warning()
+
     @api.ondelete(at_uninstall=False)
     def _unlink_tr_only_drafts(self):
         for run in self:
@@ -83,7 +115,7 @@ class CompleteTrRevaluation(models.Model):
                     'Only a draft valuation run is deleted; reverse a posted one.'))
         self.move_id.filtered(lambda m: m.state == 'draft').unlink()
 
-    # -- collecting the balances ------------------------------------------------------------
+    # -- collecting the balances at the date --------------------------------------------------
 
     def _tr_valued_accounts(self):
         """The company's accounts whose code starts with a valued prefix."""
@@ -101,110 +133,146 @@ class CompleteTrRevaluation(models.Model):
         code = account.with_company(self.company_id).code or ''
         return 'banknote_buying' if cash and code.startswith(cash) else 'forex_buying'
 
-    def _tr_line_domain(self, accounts):
-        return [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'),
-                ('date', '<=', self.date), ('account_id', 'in', accounts.ids),
-                ('currency_id', '!=', self.company_id.currency_id.id)]
+    def _tr_excluded_moves(self):
+        """The entries of reversed runs (valuation, corrections, reversals): a reversed run
+        counts as never posted, whatever the date of its reversal."""
+        runs = self.sudo().search([('company_id', '=', self.company_id.id),
+                                   ('state', '=', 'reversed')])
+        if not runs:
+            return self.env['account.move']
+        return self.env['account.move'].sudo().search([('tr_revaluation_id', 'in', runs.ids)])
+
+    def _tr_line_domain(self, accounts, excluded):
+        domain = [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'),
+                  ('date', '<=', self.date), ('account_id', 'in', accounts.ids),
+                  ('currency_id', '!=', self.company_id.currency_id.id)]
+        if excluded:
+            domain.append(('move_id', 'not in', excluded.ids))
+        return domain
+
+    def _tr_effective_date(self, line, cache):
+        """The date a matching counts from: an exchange difference entry, and a correction of
+        the valuation, follow the reconciliation they belong to (the Community dates its
+        exchange difference at the end of the month)."""
+        move = line.move_id
+        if move not in cache:
+            partials = move.exchange_diff_partial_ids or move.tr_reval_partial_id
+            cache[move] = max(partials.mapped('max_date')) if partials else move.date
+        return cache[move]
+
+    def _tr_residuals_at_date(self, lines, excluded):
+        """{line: (lira, currency)} open at the end of the date: the partials with an entry
+        dated after it do not count."""
+        cache = {}
+        result = {}
+        for line in lines:
+            residual, residual_currency = line.balance, line.amount_currency
+            for partial in line.matched_debit_ids:
+                other = partial.debit_move_id
+                if other.move_id in excluded or self._tr_effective_date(other, cache) > self.date:
+                    continue
+                residual += partial.amount
+                residual_currency += partial.credit_amount_currency
+            for partial in line.matched_credit_ids:
+                other = partial.credit_move_id
+                if other.move_id in excluded or self._tr_effective_date(other, cache) > self.date:
+                    continue
+                residual -= partial.amount
+                residual_currency -= partial.debit_amount_currency
+            result[line] = (self.currency_id.round(residual),
+                            line.currency_id.round(residual_currency))
+        return result
 
     def _tr_collect(self):
         """{(account, partner, currency): {'amount_currency', 'book', 'reconcile', 'items'}}.
 
         Accounts that are not reconcilable: the posted lines up to the date. Reconcilable
-        accounts: the open amounts of those lines; ``items`` are the lines open in currency."""
+        accounts: the amounts open at the end of the date, also of items settled since;
+        ``items`` are [(line, lira, currency)] of the lines open in currency at the date."""
         self.ensure_one()
         accounts = self._tr_valued_accounts()
+        excluded = self._tr_excluded_moves()
         Line = self.env['account.move.line'].with_company(self.company_id)
         collected = {}
         plain = accounts.filtered(lambda a: not a.reconcile)
         if plain:
             groups = Line._read_group(
-                self._tr_line_domain(plain), ['account_id', 'partner_id', 'currency_id'],
+                self._tr_line_domain(plain, excluded), ['account_id', 'partner_id', 'currency_id'],
                 ['balance:sum', 'amount_currency:sum'])
             for account, partner, currency, balance, amount_currency in groups:
                 collected[(account, partner, currency)] = {
                     'amount_currency': currency.round(amount_currency),
-                    'book': self.currency_id.round(balance), 'reconcile': False,
-                    'items': Line.browse()}
+                    'book': self.currency_id.round(balance), 'reconcile': False, 'items': []}
         matched = accounts - plain
         if matched:
-            lines = Line.search(self._tr_line_domain(matched) + [('reconciled', '=', False)],
-                                order='date, id')
-            for line in lines:
+            domain = self._tr_line_domain(matched, excluded)
+            late = self.env['account.partial.reconcile'].sudo().search([
+                ('company_id', '=', self.company_id.id), ('max_date', '>', self.date),
+                '|', ('debit_move_id.account_id', 'in', matched.ids),
+                ('credit_move_id.account_id', 'in', matched.ids)])
+            late_ids = (late.debit_move_id | late.credit_move_id).ids
+            lines = Line.search(domain + ['|', ('reconciled', '=', False),
+                                          ('id', 'in', late_ids)], order='date, id')
+            for line, (residual, residual_currency) in self._tr_residuals_at_date(
+                    lines, excluded).items():
+                if self.currency_id.is_zero(residual) and line.currency_id.is_zero(
+                        residual_currency):
+                    continue
                 key = (line.account_id, line.partner_id, line.currency_id)
                 data = collected.setdefault(key, {
-                    'amount_currency': 0.0, 'book': 0.0, 'reconcile': True,
-                    'items': Line.browse()})
-                data['amount_currency'] += line.amount_residual_currency
-                data['book'] += line.amount_residual
-                if not line.currency_id.is_zero(line.amount_residual_currency):
-                    data['items'] |= line
+                    'amount_currency': 0.0, 'book': 0.0, 'reconcile': True, 'items': []})
+                data['amount_currency'] += residual_currency
+                data['book'] += residual
+                if not line.currency_id.is_zero(residual_currency):
+                    data['items'].append((line, residual, residual_currency))
             for (_account, _partner, currency), data in collected.items():
                 if data['reconcile']:
                     data['amount_currency'] = currency.round(data['amount_currency'])
                     data['book'] = self.currency_id.round(data['book'])
         return collected
 
-    def _tr_settled_after(self):
-        """Open items of the valued reconcilable accounts dated on or before the date that are
-        reconciled with an entry dated after it: their open amount at the date is not known
-        from the residuals, and their payment's exchange difference is already booked."""
-        self.ensure_one()
-        accounts = self._tr_valued_accounts().filtered('reconcile')
-        if not accounts:
-            return self.env['account.move.line']
-        partials = self.env['account.partial.reconcile'].search([
-            ('company_id', '=', self.company_id.id), ('max_date', '>', self.date),
-            '|', ('debit_move_id.account_id', 'in', accounts.ids),
-            ('credit_move_id.account_id', 'in', accounts.ids)])
-        company_currency = self.company_id.currency_id
-        early = self.env['account.move.line']
-        for partial in partials:
-            pair = (partial.debit_move_id, partial.credit_move_id)
-            for line, other in (pair, pair[::-1]):
-                # the Community dates an exchange difference of a past payment at the end of
-                # its month; that entry follows the payment and does not count
-                if (line.date <= self.date < other.date
-                        and line.currency_id != company_currency
-                        and line.parent_state == 'posted' and line.account_id in accounts
-                        and not other.move_id.exchange_diff_partial_ids):
-                    early |= line
-        return early
-
     # -- splitting a reconcilable line over its open items ----------------------------------
 
     def _tr_open_increase(self, items):
-        """{item: lira still open of earlier posted runs' shares that raise the item}."""
+        """{item: lira of earlier posted runs' raising shares still open at the date}."""
         shares = self.env['complete.tr.revaluation.share'].sudo().search([
             ('item_line_id', 'in', items.ids), ('side', '=', 'increase'),
-            ('amount_open', '>', 0), ('run_id.state', '=', 'posted')])
+            ('run_id.state', '=', 'posted'), ('run_id', '!=', self.id)])
+        cache = {}
         open_amounts = defaultdict(float)
         for share in shares:
-            open_amounts[share.item_line_id] += share.amount_open
+            amount = share.amount_open
+            # what a settlement after the date took back was still open at the date
+            for partial in share.partial_ids.filtered(lambda p: p.tr_reval_kind == 'consume'):
+                other = (partial.debit_move_id | partial.credit_move_id) - share.move_line_id
+                if other and self._tr_effective_date(other[:1], cache) > self.date:
+                    amount += partial.amount
+            open_amounts[share.item_line_id] += amount
         return open_amounts
 
     def _tr_split(self, data, rate):
-        """[(item or empty, difference)] over the open items of a reconcilable group, adding up
-        to the group's difference; the rounding rest goes to the largest item."""
+        """[(item, lira at the date, currency at the date, difference)] adding up to the
+        group's difference; the rounding rest goes to the largest item (item is empty when the
+        group has no item left open in currency)."""
         currency = self.currency_id
         items = data['items']
-        open_increase = self._tr_open_increase(items)
+        Line = self.env['account.move.line']
+        open_increase = self._tr_open_increase(Line.union(*[item for item, _r, _c in items]))
         parts = []
-        for item in items:
-            # an item's lira amount includes what earlier runs left open to raise it
-            current = item.amount_residual + (open_increase.get(item, 0.0)
-                                              if item.amount_residual_currency > 0
-                                              else -open_increase.get(item, 0.0))
-            target = currency.round(item.amount_residual_currency * rate)
-            parts.append([item, currency.round(target - current)])
+        for item, residual, residual_currency in items:
+            sign = 1 if residual_currency > 0 else -1
+            current = residual + sign * open_increase.get(item, 0.0)
+            target = currency.round(residual_currency * rate)
+            parts.append([item, residual, residual_currency, currency.round(target - current)])
         total = currency.round(currency.round(data['amount_currency'] * rate) - data['book'])
-        rest = currency.round(total - sum(d for _item, d in parts))
+        rest = currency.round(total - sum(part[3] for part in parts))
         if not currency.is_zero(rest):
             if parts:
-                biggest = max(parts, key=lambda p: abs(p[0].amount_residual_currency))
-                biggest[1] = currency.round(biggest[1] + rest)
+                biggest = max(parts, key=lambda p: abs(p[2]))
+                biggest[3] = currency.round(biggest[3] + rest)
             else:
-                parts.append([items, rest])
-        return [(item, d) for item, d in parts if not currency.is_zero(d)]
+                parts.append([Line, 0.0, 0.0, rest])
+        return [tuple(part) for part in parts if not currency.is_zero(part[3])]
 
     # -- actions ------------------------------------------------------------------------------
 
@@ -214,22 +282,23 @@ class CompleteTrRevaluation(models.Model):
                 raise UserError(self.env._(
                     'The run "%s" has an entry: discard the draft entry first.', run.name))
 
-    def _tr_refuse_settled(self):
-        settled = self._tr_settled_after()
-        if settled:
-            names = ', '.join(sorted(set(settled.mapped('move_id.display_name')))[:10])
+    def _tr_refuse_later(self):
+        """A run is valued on what the books held at its date, earlier posted runs included;
+        a posted run dated after it would be counted twice."""
+        later = self.sudo().search([('company_id', '=', self.company_id.id),
+                                    ('state', '=', 'posted'), ('date', '>', self.date)])
+        if later:
             raise UserError(self.env._(
-                'These entries dated on or before %(date)s are reconciled with entries dated '
-                'after it: %(names)s. Undo that reconciliation, post the valuation, then '
-                'reconcile again, so that the exchange difference of the payment is counted '
-                'from the valued amount.', date=format_date(self.env, self.date), names=names))
+                'A valuation run dated after %(date)s is posted (%(runs)s): reverse it before '
+                'valuing an earlier date.', date=format_date(self.env, self.date),
+                runs=', '.join(later.mapped('name'))))
 
     def action_tr_compute(self):
         """Fill the lines: one per account, partner and currency with a difference."""
         Rate = self.env['l10n.tr.tcmb.rate']
         for run in self:
             run._tr_check_draft()
-            run._tr_refuse_settled()
+            run._tr_refuse_later()
             run.line_ids.unlink()
             values = []
             for (account, partner, currency), data in run._tr_collect().items():
@@ -250,7 +319,8 @@ class CompleteTrRevaluation(models.Model):
         return True
 
     def _tr_stale_lines(self):
-        """Names of the groups whose balances changed since the lines were computed."""
+        """Names of the groups whose balances at the date changed since the lines were
+        computed."""
         self.ensure_one()
         collected = self._tr_collect()
         stale = []
@@ -296,7 +366,7 @@ class CompleteTrRevaluation(models.Model):
             raise UserError(self.env._(
                 'There is no rate for %s: enter the rate on the line (the TCMB bulletin of '
                 'the date may be missing).', ', '.join(missing.mapped('display_name'))))
-        self._tr_refuse_settled()
+        self._tr_refuse_later()
         collected = self._tr_refuse_stale()
         company = self.company_id
         journal = self.journal_id or company.currency_exchange_journal_id
@@ -311,48 +381,50 @@ class CompleteTrRevaluation(models.Model):
                 'Set the exchange gain and loss accounts (646 and 656) in the settings.'))
         commands = []
         shares = []
+        # gains and losses are kept apart (646 and 656 gross), by currency and rate
         counterparts = defaultdict(float)
         for line in self.line_ids:
             label = line._tr_label()
-            sides = []
+            amounts = defaultdict(float)
             if line.reconcilable:
-                parts = self._tr_split(collected[line._tr_key()], line.rate)
-                for side in ('increase', 'decrease'):
-                    chosen = [(item, d) for item, d in parts
-                              if line._tr_side_of(item, d) == side]
-                    amount = self.currency_id.round(sum(d for _item, d in chosen))
-                    if chosen and not self.currency_id.is_zero(amount):
-                        sides.append((side, amount))
-                        shares += [{
-                            'run_line_id': line.id, 'item_line_id': item.id, 'side': side,
-                            'amount': abs(d)} for item, d in chosen if item]
+                for item, _residual, residual_currency, difference in self._tr_split(
+                        collected[line._tr_key()], line.rate):
+                    sign = 'debit' if difference > 0 else 'credit'
+                    amounts[sign] += difference
+                    if item:
+                        shares.append({
+                            'run_line_id': line.id, 'item_line_id': item.id, 'sign': sign,
+                            'side': ('increase' if difference * residual_currency > 0
+                                     else 'decrease'),
+                            'amount': abs(difference),
+                            'item_residual_currency': residual_currency})
             elif not self.currency_id.is_zero(line.difference):
-                sides.append(('plain', line.difference))
-            for side, amount in sides:
+                amounts['debit' if line.difference > 0 else 'credit'] += line.difference
+            for sign, amount in amounts.items():
+                amount = self.currency_id.round(amount)
+                if self.currency_id.is_zero(amount):
+                    continue
                 commands.append(Command.create({
                     'name': label, 'account_id': line.account_id.id,
                     'partner_id': line.partner_id.id, 'currency_id': line.currency_id.id,
                     'amount_currency': 0.0, 'balance': amount,
-                    'tr_reval_line_id': line.id, 'tr_reval_side': side}))
-                counterparts[(line.currency_id, line.rate_kind, line.rate, label)] -= amount
-        for (currency, _kind, _rate, label), amount in counterparts.items():
-            for part in (min(amount, 0.0), max(amount, 0.0)):
-                if self.currency_id.is_zero(part):
-                    continue
-                commands.append(Command.create({
-                    'name': label, 'account_id': (gain_account if part < 0 else loss_account).id,
-                    'currency_id': currency.id, 'amount_currency': 0.0, 'balance': part}))
+                    'tr_reval_line_id': line.id, 'tr_reval_side': sign}))
+                counterparts[(line.currency_id, line.rate_kind, line.rate, label,
+                              amount > 0)] -= amount
+        for (currency, _kind, _rate, label, _gain), amount in counterparts.items():
+            commands.append(Command.create({
+                'name': label, 'account_id': (gain_account if amount < 0 else loss_account).id,
+                'currency_id': currency.id, 'amount_currency': 0.0, 'balance': amount}))
         if not commands:
             raise UserError(self.env._('There is no difference to book.'))
         move = self.env['account.move'].with_company(company).create({
             'move_type': 'entry', 'journal_id': journal.id, 'date': self.date,
-            'ref': self.name, 'tr_revaluation_id': self.id, 'line_ids': commands})
-        by_side = {(ml.tr_reval_line_id, ml.tr_reval_side): ml
+            'ref': self.name, 'tr_revaluation_id': self.id, 'tr_reval_kind': 'valuation',
+            'line_ids': commands})
+        by_sign = {(ml.tr_reval_line_id.id, ml.tr_reval_side): ml.id
                    for ml in move.line_ids if ml.tr_reval_line_id}
-        RunLine = self.env['complete.tr.revaluation.line']
         for values in shares:
-            values['move_line_id'] = by_side[(RunLine.browse(values['run_line_id']),
-                                              values['side'])].id
+            values['move_line_id'] = by_sign[(values['run_line_id'], values.pop('sign'))]
         self.env['complete.tr.revaluation.share'].sudo().create(shares)
         self.move_id = move
         return self.action_tr_open_move()
@@ -362,6 +434,13 @@ class CompleteTrRevaluation(models.Model):
         return {
             'type': 'ir.actions.act_window', 'res_model': 'account.move',
             'res_id': self.move_id.id, 'view_mode': 'form', 'target': 'current'}
+
+    def action_tr_open_corrections(self):
+        self.ensure_one()
+        return {
+            'type': 'ir.actions.act_window', 'res_model': 'account.move',
+            'name': self.env._('Corrections'), 'view_mode': 'list,form',
+            'domain': [('id', 'in', self.correction_move_ids.ids)]}
 
     def action_tr_discard_entry(self):
         for run in self:
@@ -380,7 +459,6 @@ class CompleteTrRevaluation(models.Model):
 
     def action_tr_reverse(self):
         for run in self:
-            run._tr_check_reversible()
             run.move_id._reverse_moves(
                 [{'date': run.reversal_date or run.date,
                   'ref': self.env._('Reversal of %s', run.name)}], cancel=True)
@@ -393,13 +471,14 @@ class CompleteTrRevaluation(models.Model):
         for run in self:
             if run.state != 'draft':
                 raise UserError(self.env._('The run "%s" is already posted.', run.name))
-            run._tr_refuse_settled()
+            run._tr_refuse_later()
             run._tr_refuse_stale()
             move_lines = run.move_id.line_ids
+            booked = defaultdict(float)
+            for move_line in move_lines.filtered('tr_reval_line_id'):
+                booked[move_line.tr_reval_line_id] += move_line.balance
             for line in run.line_ids:
-                booked = sum(move_lines.filtered(lambda ml, line=line: ml.tr_reval_line_id == line)
-                             .mapped('balance'))
-                if run.currency_id.compare_amounts(booked, line.difference):
+                if run.currency_id.compare_amounts(booked[line], line.difference):
                     raise UserError(self.env._(
                         'The draft entry of "%(run)s" no longer books %(line)s as computed. '
                         'Discard the draft entry and create it again.',
@@ -413,68 +492,113 @@ class CompleteTrRevaluation(models.Model):
                         run.name))
 
     def _tr_after_post(self):
-        """Match the shares that lower an open item now; keep the others open."""
+        """Settle the shares: the part of an item settled after the date is taken back by a
+        correction; a lowering share's open part is matched with the item, a raising share's
+        open part stays open."""
         Share = self.env['complete.tr.revaluation.share'].sudo()
         for run in self:
+            currency = run.currency_id
+            cache = {}
             shares = Share.search([('run_id', '=', run.id)])
-            for share in shares.filtered(lambda s: s.side == 'decrease'):
-                left = share.amount
-                earlier = Share.search([
-                    ('item_line_id', '=', share.item_line_id.id), ('side', '=', 'increase'),
-                    ('amount_open', '>', 0), ('run_id.state', '=', 'posted'),
-                    ('run_id', '!=', run.id)], order='id')
-                for older in earlier:
-                    used = min(older.amount_open, left)
-                    Share._tr_match(older.move_line_id, share.move_line_id, used, older)
-                    older.amount_open = run.currency_id.round(older.amount_open - used)
-                    left = run.currency_id.round(left - used)
-                    if run.currency_id.is_zero(left):
-                        break
-                if not run.currency_id.is_zero(left):
-                    Share._tr_match(share.move_line_id, share.item_line_id, left, share)
             for share in shares:
-                share.write({
-                    'amount_open': share.amount if share.side == 'increase' else 0.0,
-                    'item_residual_currency': share.item_line_id.amount_residual_currency,
-                })
+                item = share.item_line_id
+                at_date = abs(share.item_residual_currency)
+                late = run._tr_late_partials(item, cache)
+                settled_all = item.currency_id.is_zero(item.amount_residual_currency)
+                taken = 0.0
+                for index, partial in enumerate(late):
+                    if settled_all and index == len(late) - 1:
+                        part = currency.round(share.amount - taken)
+                    else:
+                        part = currency.round(share.amount * min(
+                            1.0, tr_item_side_currency(partial, item) / at_date))
+                    part = min(part, currency.round(share.amount - taken))
+                    if part > 0:
+                        Share.with_context(tr_reval_at_posting=True)._tr_correct(
+                            partial, [(share, part)])
+                        taken = currency.round(taken + part)
+                left = currency.round(share.amount - taken)
+                values = {'item_residual_posted': item.amount_residual_currency,
+                          'amount_open': left if share.side == 'increase' else 0.0}
+                if share.side == 'decrease' and left > 0:
+                    earlier = Share.search([
+                        ('item_line_id', '=', item.id), ('side', '=', 'increase'),
+                        ('amount_open', '>', 0), ('run_id.state', '=', 'posted'),
+                        ('run_id', '!=', run.id), ('company_id', '=', run.company_id.id)],
+                        order='id')
+                    for older in earlier:
+                        used = min(older.amount_open, left)
+                        Share._tr_match(older.move_line_id, share.move_line_id, used, older,
+                                        'consume')
+                        older.amount_open = currency.round(older.amount_open - used)
+                        left = currency.round(left - used)
+                        if currency.is_zero(left):
+                            break
+                    left = min(left, currency.round(abs(item.amount_residual)))
+                    if left > 0:
+                        Share._tr_match(share.move_line_id, item, left, share, 'item')
+                share.write(values)
             run.state = 'posted'
+
+    def _tr_late_partials(self, item, cache):
+        """The partials that settled part of ``item`` in currency after the date."""
+        late = self.env['account.partial.reconcile']
+        for partial in item.matched_debit_ids | item.matched_credit_ids:
+            other = (partial.debit_move_id | partial.credit_move_id) - item
+            if tr_item_side_currency(partial, item) and other \
+                    and self._tr_effective_date(other, cache) > self.date:
+                late |= partial
+        return late.sorted('id')
+
+    def _tr_posting_corrections(self):
+        """Corrections made when the run was posted (settlements dated after its date)."""
+        return self.env['account.move'].sudo().search([
+            ('tr_revaluation_id', '=', self.id), ('tr_reval_kind', '=', 'correction'),
+            ('tr_reval_at_posting', '=', True)])
 
     def _tr_check_reversible(self):
         self.ensure_one()
         if self.state != 'posted' or not self.move_id:
             raise UserError(self.env._('Only a posted valuation run is reversed.'))
-        later = self.search([('company_id', '=', self.company_id.id), ('state', '=', 'posted'),
-                             ('id', '!=', self.id), ('date', '>=', self.date)])
+        later = self.sudo().search([('company_id', '=', self.company_id.id),
+                                    ('state', '=', 'posted'), ('id', '!=', self.id),
+                                    ('date', '>=', self.date)])
         later = later.filtered(lambda r: r.date > self.date or r.id > self.id)
         if later:
             raise UserError(self.env._(
                 'Reverse the later valuation runs first: %s.', ', '.join(later.mapped('name'))))
-        Share = self.env['complete.tr.revaluation.share'].sudo()
-        shares = Share.search([('run_id', '=', self.id)])
-        for move_line in self.move_id.line_ids.filtered('tr_reval_line_id'):
-            mine = shares.filtered(lambda s, ml=move_line: s.move_line_id == ml)
-            allowed = mine.filtered(lambda s: s.side == 'decrease').item_line_id
+        shares = self.env['complete.tr.revaluation.share'].sudo().search(
+            [('run_id', '=', self.id)])
+        valuation_lines = self.move_id.line_ids.filtered('tr_reval_line_id')
+        # what this run's lines may be matched with: the items its lowering shares lowered,
+        # the earlier runs' lines they used up, and its own corrections made at posting
+        allowed = shares.filtered(lambda s: s.side == 'decrease').item_line_id
+        consumed = self.env['account.partial.reconcile'].sudo().search([
+            ('tr_reval_kind', '=', 'consume'), ('tr_reval_share_id.run_id', '!=', self.id),
+            '|', ('debit_move_id', 'in', valuation_lines.ids),
+            ('credit_move_id', 'in', valuation_lines.ids)])
+        allowed |= (consumed.debit_move_id | consumed.credit_move_id) - valuation_lines
+        allowed |= self._tr_posting_corrections().line_ids
+        refused = self.env._(
+            'The valued items of "%s" were settled after the valuation was posted (a payment '
+            'or a credit note): undo that reconciliation before reversing the valuation.',
+            self.name)
+        for move_line in valuation_lines:
             matched = (move_line.matched_debit_ids.debit_move_id
                        | move_line.matched_credit_ids.credit_move_id)
-            # the earlier runs' lines this run's lowering shares used up are allowed too
-            older = Share.search([('side', '=', 'increase'),
-                                  ('run_id', '!=', self.id)]).move_line_id
-            if matched - allowed - older:
-                raise UserError(self.env._(
-                    'The valued items of "%s" were reconciled since (a payment): undo that '
-                    'reconciliation before reversing the valuation.', self.name))
+            if matched - allowed:
+                raise UserError(refused)
         for share in shares.filtered(lambda s: s.side == 'decrease'):
             if share.item_line_id.currency_id.compare_amounts(
-                    share.item_line_id.amount_residual_currency, share.item_residual_currency):
-                raise UserError(self.env._(
-                    'The valued items of "%s" were reconciled since (a payment): undo that '
-                    'reconciliation before reversing the valuation.', self.name))
+                    share.item_line_id.amount_residual_currency, share.item_residual_posted):
+                raise UserError(refused)
 
-    def _tr_after_reverse(self, reversal):
+    def _tr_after_reverse(self, moves, reversals):
         Share = self.env['complete.tr.revaluation.share'].sudo()
-        for run in self:
-            Share.search([('run_id', '=', run.id)]).amount_open = 0.0
-            run.write({'state': 'reversed', 'reversal_move_id': reversal.id})
+        reversals.sudo().write({'tr_revaluation_id': self.id, 'tr_reval_kind': 'reversal'})
+        Share.search([('run_id', '=', self.id)]).amount_open = 0.0
+        reversal = reversals.filtered(lambda m: m.reversed_entry_id == self.move_id)
+        self.write({'state': 'reversed', 'reversal_move_id': reversal[:1].id})
 
 
 class CompleteTrRevaluationLine(models.Model):
@@ -541,27 +665,20 @@ class CompleteTrRevaluationLine(models.Model):
                           currency=self.currency_id.name, rate=tr_format_rate(self.rate),
                           kind=kind)
 
-    def _tr_side_of(self, item, difference):
-        """'increase' when the difference raises the item's open amount (same sign), which
-        cannot be matched with it now; 'decrease' otherwise (also without an item)."""
-        if item and len(item) == 1 and item.amount_residual_currency * difference > 0:
-            return 'increase'
-        return 'decrease'
-
 
 class CompleteTrRevaluationShare(models.Model):
     """The part of a valuation line that belongs to one open item.
 
     A share that lowers the item's lira amount is matched with the item when the run is posted.
-    A share that raises it stays open on the valuation line (``amount_open``) and is matched with
-    the item's counterpart when the item is reconciled later, in proportion to the part settled.
+    A share that raises it stays open on the valuation line (``amount_open``); whenever part of
+    the item is settled, a correction entry takes back that part of the share and is matched
+    with the valuation line.
     """
     _name = 'complete.tr.revaluation.share'
     _description = 'Currency valuation share of an open item (Türkiye)'
 
     run_line_id = fields.Many2one('complete.tr.revaluation.line', string='Valuation line',
-                                  required=True,
-                                  ondelete='cascade', index=True)
+                                  required=True, ondelete='cascade', index=True)
     run_id = fields.Many2one(related='run_line_id.run_id', store=True, index=True)
     company_id = fields.Many2one(related='run_line_id.company_id', store=True)
     item_line_id = fields.Many2one('account.move.line', string='Open item', required=True,
@@ -572,12 +689,15 @@ class CompleteTrRevaluationShare(models.Model):
                             required=True)
     amount = fields.Float(digits=(16, 2), required=True)
     amount_open = fields.Float(string='Amount still open', digits=(16, 2))
-    rate = fields.Float(related='run_line_id.rate')
-    item_residual_currency = fields.Float(string='Open amount in currency at posting',
+    item_residual_currency = fields.Float(string='Open amount in currency at the date',
                                           digits=(16, 6))
+    item_residual_posted = fields.Float(string='Open amount in currency at posting',
+                                        digits=(16, 6))
+    partial_ids = fields.One2many('account.partial.reconcile', 'tr_reval_share_id',
+                                  string='Matchings')
 
     @api.model
-    def _tr_match(self, first, second, amount, share):
+    def _tr_match(self, first, second, amount, share, kind):
         """A partial between two lines for ``amount`` liras only (no amount in currency, as the
         Community's own exchange difference lines are matched)."""
         if amount <= 0:
@@ -589,55 +709,136 @@ class CompleteTrRevaluationShare(models.Model):
             'debit_move_id': debit.id, 'credit_move_id': credit.id, 'amount': amount,
             'debit_amount_currency': amount if debit.currency_id == company_currency else 0.0,
             'credit_amount_currency': amount if credit.currency_id == company_currency else 0.0,
-            'tr_reval_share_id': share.id,
+            'tr_reval_share_id': share.id, 'tr_reval_kind': kind,
         })
 
     @api.model
-    def _tr_consume(self, lines):
-        """Before ``lines`` are reconciled: for each open item among them that a posted run
-        raised, match the open share with the item's counterparts, in proportion to the part of
-        the item they settle. The Community then counts the exchange difference from the valued
-        amount."""
+    def _tr_correct(self, partial, pairs):
+        """Take back ``pairs`` [(share, liras)] because ``partial`` settled part of their item:
+        one entry per run, dated with the settlement, matched with the valuation lines. Its
+        profit or loss first offsets the Community's exchange difference of the same partial,
+        the rest goes by side (debit to the loss account, credit to the gain account)."""
+        company = partial.company_id
+        journal = company.currency_exchange_journal_id
+        gain_account = company.income_currency_exchange_account_id
+        loss_account = company.expense_currency_exchange_account_id
+        exchange = partial.exchange_move_id
+        if exchange:
+            date = exchange.date
+        else:
+            date = journal.with_context(move_date=partial.max_date).accounting_date \
+                if journal else partial.max_date
+        community = defaultdict(float)
+        for line in exchange.line_ids:
+            if line.account_id in (gain_account | loss_account):
+                community[line.account_id] += line.balance
+        currency = company.currency_id
+        at_posting = bool(self.env.context.get('tr_reval_at_posting'))
+        by_run = defaultdict(list)
+        for share, amount in pairs:
+            by_run[share.run_id].append((share, amount))
+        moves = self.env['account.move']
+        for run, run_pairs in by_run.items():
+            commands = []
+            for share, amount in run_pairs:
+                valuation = share.move_line_id
+                sign = 1 if valuation.balance > 0 else -1
+                label = self.env._('Settled since the valuation: %s',
+                                   share.run_line_id._tr_label())
+                commands.append(Command.create({
+                    'name': label, 'account_id': valuation.account_id.id,
+                    'partner_id': valuation.partner_id.id,
+                    'currency_id': valuation.currency_id.id, 'amount_currency': 0.0,
+                    'balance': -sign * amount, 'tr_reval_line_id': share.run_line_id.id}))
+                profit = sign * amount   # debit-positive amount on the profit and loss
+                for account, booked in community.items():
+                    if booked * profit >= 0:
+                        continue
+                    offset = min(abs(profit), abs(booked)) * (1 if profit > 0 else -1)
+                    commands.append(Command.create({
+                        'name': label, 'account_id': account.id,
+                        'currency_id': valuation.currency_id.id, 'amount_currency': 0.0,
+                        'balance': currency.round(offset)}))
+                    community[account] = currency.round(booked + offset)
+                    profit = currency.round(profit - offset)
+                if not currency.is_zero(profit):
+                    commands.append(Command.create({
+                        'name': label,
+                        'account_id': (loss_account if profit > 0 else gain_account).id,
+                        'currency_id': valuation.currency_id.id, 'amount_currency': 0.0,
+                        'balance': profit}))
+            move = self.env['account.move'].sudo().with_company(company).create({
+                'move_type': 'entry', 'journal_id': journal.id, 'date': date,
+                'ref': self.env._('Settled since %s', run.name),
+                'tr_revaluation_id': run.id, 'tr_reval_kind': 'correction',
+                'tr_reval_partial_id': partial.id, 'tr_reval_at_posting': at_posting,
+                'line_ids': commands})
+            move.with_context(tr_reval_internal=True).action_post()
+            account_lines = move.line_ids.filtered('tr_reval_line_id')
+            for share, amount in run_pairs:
+                sign = 1 if share.move_line_id.balance > 0 else -1
+                account_line = account_lines.filtered(
+                    lambda ml, share=share, amount=amount, sign=sign: (
+                        ml.tr_reval_line_id == share.run_line_id
+                        and not currency.compare_amounts(ml.balance, -sign * amount)))[:1]
+                account_lines -= account_line
+                self._tr_match(share.move_line_id, account_line, amount, share, 'consume')
+                if share.side == 'increase':
+                    share.amount_open = currency.round(max(share.amount_open - amount, 0.0))
+            moves |= move
+        return moves
+
+    @api.model
+    def _tr_before_reconcile(self, lines):
+        """What is needed to correct the valuation after ``lines`` are reconciled: the open
+        raising shares of the items among them, their open amounts in currency, and the last
+        partial id. None when nothing of a posted valuation is involved."""
+        foreign = lines.filtered(lambda line: line.currency_id != line.company_currency_id)
+        if not foreign:
+            return None
         shares = self.sudo().search([
-            ('item_line_id', 'in', lines.ids), ('side', '=', 'increase'),
+            ('item_line_id', 'in', foreign.ids), ('side', '=', 'increase'),
             ('amount_open', '>', 0), ('run_id.state', '=', 'posted')], order='id')
         if not shares:
-            return
-        valuation_lines = shares.move_line_id
-        capacity = {}
-        for item in shares.item_line_id:
-            residual_currency = item.amount_residual_currency
-            if item.currency_id.is_zero(residual_currency):
+            return None
+        before = {item: abs(item.amount_residual_currency) for item in shares.item_line_id}
+        last = self.env['account.partial.reconcile'].sudo().search(
+            [], order='id desc', limit=1).id or 0
+        return shares, before, last
+
+    @api.model
+    def _tr_after_reconcile(self, state):
+        """Take back the part of each raising share that the new partials settled, in
+        proportion to the amount in currency each partial took from the item (what the
+        Community actually allocated)."""
+        shares, before, last = state
+        items = shares.item_line_id
+        items.invalidate_recordset(['amount_residual', 'amount_residual_currency',
+                                    'matched_debit_ids', 'matched_credit_ids'])
+        for item in items:
+            if not before[item]:
                 continue
-            sign = 1 if residual_currency > 0 else -1
-            counterparts = lines.filtered(lambda ml, item=item, sign=sign: (
-                ml != item and ml not in valuation_lines and not ml.reconciled
-                and ml.account_id == item.account_id
-                and (ml.amount_residual * sign < 0 or ml.amount_residual_currency * sign < 0)))
-            if not counterparts:
+            new = (item.matched_debit_ids | item.matched_credit_ids).filtered(
+                lambda p, item=item: p.id > last and tr_item_side_currency(p, item)
+            ).sorted('id')
+            if not new:
                 continue
             item_shares = shares.filtered(lambda s, item=item: s.item_line_id == item)
-            rate = item_shares[:1].rate or 1.0
-            covered = 0.0
-            for counterpart in counterparts:
-                if counterpart.currency_id == item.currency_id:
-                    covered += abs(counterpart.amount_residual_currency)
-                else:
-                    covered += abs(counterpart.amount_residual) / rate
-            fraction = min(1.0, covered / abs(residual_currency))
-            for share in item_shares:
-                wanted = share.amount_open if fraction >= 1.0 else \
-                    item.company_currency_id.round(share.amount_open * fraction)
-                for counterpart in counterparts:
-                    if wanted <= 0:
-                        break
-                    room = capacity.setdefault(counterpart, abs(counterpart.amount_residual))
-                    used = item.company_currency_id.round(min(room, wanted))
-                    if used <= 0:
-                        continue
-                    self._tr_match(share.move_line_id, counterpart, used, share)
-                    capacity[counterpart] = room - used
-                    wanted -= used
-                    share.amount_open = item.company_currency_id.round(share.amount_open - used)
-        lines.invalidate_recordset(['amount_residual', 'amount_residual_currency', 'reconciled',
-                                    'matched_debit_ids', 'matched_credit_ids'])
+            start = {share: share.amount_open for share in item_shares}
+            taken = defaultdict(float)
+            settled_all = item.currency_id.is_zero(item.amount_residual_currency)
+            currency = item.company_currency_id
+            for index, partial in enumerate(new):
+                fraction = min(1.0, tr_item_side_currency(partial, item) / before[item])
+                pairs = []
+                for share in item_shares:
+                    left = currency.round(start[share] - taken[share])
+                    if settled_all and index == len(new) - 1:
+                        part = left
+                    else:
+                        part = min(left, currency.round(start[share] * fraction))
+                    if part > 0:
+                        pairs.append((share, part))
+                        taken[share] += part
+                if pairs:
+                    self._tr_correct(partial, pairs)

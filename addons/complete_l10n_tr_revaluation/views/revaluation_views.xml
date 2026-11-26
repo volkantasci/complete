@@ -40,8 +40,16 @@
                             confirm="This posts a reversing entry of the valuation. Continue?"/>
                     <field name="state" widget="statusbar"/>
                 </header>
+                <div class="alert alert-warning mb-0" role="alert" invisible="not account_warning">
+                    <field name="account_warning"/>
+                </div>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
+                        <button name="action_tr_open_corrections" type="object"
+                                class="oe_stat_button" icon="fa-exchange"
+                                invisible="not correction_count">
+                            <field name="correction_count" widget="statinfo" string="Corrections"/>
+                        </button>
                         <button name="action_tr_open_move" type="object" class="oe_stat_button"
                                 icon="fa-book" invisible="not move_id">
                             <field name="move_state" widget="statinfo" string="Entry"/>
@@ -133,6 +141,9 @@
                          company_dependent="1"
                          help="The accounts whose foreign-currency balances are valued at a period end, by code prefix">
                     <div class="content-group">
+                        <div class="text-warning" invisible="not tr_reval_account_warning">
+                            <field name="tr_reval_account_warning"/>
+                        </div>
                         <div class="row mt8">
                             <label for="tr_reval_prefixes" class="col-lg-4 o_light_label"/>
                             <field name="tr_reval_prefixes"/>
