@@ -84,7 +84,8 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
 - **Guards**: an entry is refused while a valued open item dated on or before the date has been
   reconciled with an entry dated after it (valued in January for December after a January
   payment: unreconcile the payment, post the valuation, reconcile again, so the payment's
-  exchange difference is computed from the valued amount). The draft is checked again at
+  exchange difference is computed from the valued amount). The Community's exchange difference
+  entries, which it dates at the end of the month of a past-dated payment, do not count. The draft is checked again at
   posting; a run whose balances changed meanwhile must be computed again. A posted run's entry
   is not reset to draft (reverse the run).
 - **Menus and groups**: Invoicing > Accounting > Currency Valuation (Türkiye) lists the runs;

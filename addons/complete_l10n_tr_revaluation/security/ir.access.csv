@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+tr_reval_run_user,Currency valuation runs: accountants,complete.tr.revaluation,account.group_account_user,crud,
+tr_reval_run_reader,Currency valuation runs: auditors read,complete.tr.revaluation,account.group_account_readonly,r,
+tr_reval_run_company,Currency valuation runs: own companies,complete.tr.revaluation,,crud,"[('company_id', 'in', company_ids)]"
+tr_reval_line_user,Currency valuation lines: accountants,complete.tr.revaluation.line,account.group_account_user,crud,
+tr_reval_line_reader,Currency valuation lines: auditors read,complete.tr.revaluation.line,account.group_account_readonly,r,
+tr_reval_line_company,Currency valuation lines: own companies,complete.tr.revaluation.line,,crud,"[('company_id', 'in', company_ids)]"
+tr_reval_share_user,Currency valuation shares: accountants read,complete.tr.revaluation.share,account.group_account_user,r,
+tr_reval_share_reader,Currency valuation shares: auditors read,complete.tr.revaluation.share,account.group_account_readonly,r,
+tr_reval_share_company,Currency valuation shares: own companies,complete.tr.revaluation.share,,crud,"[('company_id', 'in', company_ids)]"
