@@ -455,12 +455,12 @@ msgstr "Oluştur"
 #. module: account_reconcile_oca
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_account_account_reconcile_data__create_uid
 msgid "Created by"
-msgstr "Oluşturan"
+msgstr "Tarafından oluşturuldu"
 
 #. module: account_reconcile_oca
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_account_account_reconcile_data__create_date
 msgid "Created on"
-msgstr "Oluşturulma Tarihi"
+msgstr "Oluşturuldu"
 
 #. module: account_reconcile_oca
 #. odoo-javascript
@@ -509,7 +509,7 @@ msgstr "Borç"
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_res_company__display_name
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_res_config_settings__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_reconcile_oca
 #: model:ir.actions.act_window,name:account_reconcile_oca.account_bank_statement_action_edit
@@ -557,7 +557,7 @@ msgstr "Genel Bakiye"
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_res_company__id
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_res_config_settings__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: account_reconcile_oca
 #: model_terms:ir.ui.view,arch_db:account_reconcile_oca.bank_statement_line_form_reconcile_view
@@ -614,7 +614,7 @@ msgstr "Son Güncelleyen"
 #. module: account_reconcile_oca
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_account_account_reconcile_data__write_date
 msgid "Last Updated on"
-msgstr "Son Güncelleme Tarihi"
+msgstr "Son Güncelleme"
 
 #. module: account_reconcile_oca
 #: model:ir.model.fields,field_description:account_reconcile_oca.field_account_bank_statement_line__manual_account_id
