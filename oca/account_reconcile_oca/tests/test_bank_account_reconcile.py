@@ -1668,6 +1668,8 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
 
     def test_reconcile_aggregate_day(self):
         self.bank_journal_euro.reconcile_aggregate = "day"
+        # A database set up in another language has English inactive.
+        self.env["res.lang"]._activate_lang("en_US")
         self.env.user.lang = "en_US"
         date = time.strftime("2025-07-15")
         bank_stmt = self.acc_bank_stmt_model.create(
@@ -1691,6 +1693,8 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
 
     def test_reconcile_aggregate_week(self):
         self.bank_journal_euro.reconcile_aggregate = "week"
+        # A database set up in another language has English inactive.
+        self.env["res.lang"]._activate_lang("en_US")
         self.env.user.lang = "en_US"
         date = time.strftime("2025-07-15")
         bank_stmt = self.acc_bank_stmt_model.create(
@@ -1714,6 +1718,8 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
 
     def test_reconcile_aggregate_month(self):
         self.bank_journal_euro.reconcile_aggregate = "month"
+        # A database set up in another language has English inactive.
+        self.env["res.lang"]._activate_lang("en_US")
         self.env.user.lang = "en_US"
         date = time.strftime("2025-07-15")
         bank_stmt = self.acc_bank_stmt_model.create(
@@ -1734,6 +1740,77 @@ class TestReconciliationWidget(TestAccountReconciliationCommon):
         )
         self.assertEqual(bank_stmt_line.aggregate_id, 739433)
         self.assertEqual(bank_stmt_line.aggregate_name, "07/01/2025")
+
+    def _aggregate_line(self, aggregate):
+        self.bank_journal_euro.reconcile_aggregate = aggregate
+        bank_stmt = self.acc_bank_stmt_model.create(
+            {
+                "journal_id": self.bank_journal_euro.id,
+                "date": "2025-07-15",
+                "name": "test",
+            }
+        )
+        return self.acc_bank_stmt_line_model.create(
+            {
+                "name": "testLine",
+                "journal_id": self.bank_journal_euro.id,
+                "statement_id": bank_stmt.id,
+                "amount": 50,
+                "date": "2025-07-15",
+            }
+        )
+
+    def test_reconcile_aggregate_turkish_user(self):
+        """A user working in Turkish gets Turkish dates, weeks from Monday."""
+        self.env["res.lang"]._activate_lang("tr_TR")
+        self.env.user.lang = "tr_TR"
+        expected = {
+            "day": (739447, "15.07.2025"),
+            "week": (739446, "14.07.2025"),
+            "month": (739433, "01.07.2025"),
+        }
+        for aggregate, (aggregate_id, aggregate_name) in expected.items():
+            with self.subTest(aggregate=aggregate):
+                line = self._aggregate_line(aggregate)
+                self.assertEqual(line.aggregate_id, aggregate_id)
+                self.assertEqual(line.aggregate_name, aggregate_name)
+
+    def _deactivate_english(self):
+        """English inactive, Turkish active, as in a database set up in Turkish
+        (res.lang.write refuses it while users have English, hence SQL)."""
+        self.env["res.lang"]._activate_lang("tr_TR")
+        self.env.cr.execute("UPDATE res_lang SET active = FALSE WHERE code = 'en_US'")
+        self.env["res.lang"].invalidate_model(["active"])
+        self.env.transaction.invalidate_ormcache("stable")
+
+        def restore():
+            self.env.cr.execute(
+                "UPDATE res_lang SET active = TRUE WHERE code = 'en_US'"
+            )
+            self.env["res.lang"].invalidate_model(["active"])
+            self.env.transaction.invalidate_ormcache("stable")
+
+        self.addCleanup(restore)
+
+    def test_reconcile_aggregate_user_language_not_active(self):
+        """A user whose language is not active (English in a database set up
+        in Turkish) gets the dates of an active language instead of an error:
+        the company's language here, as the context's is English too."""
+        self.env["res.lang"]._activate_lang("tr_TR")
+        self.env.user.lang = "en_US"
+        self.env.company.partner_id.lang = "tr_TR"
+        self._deactivate_english()
+        self.assertFalse(self.env["res.lang"]._lang_get("en_US"))
+        expected = {
+            "day": (739447, "15.07.2025"),
+            "week": (739446, "14.07.2025"),
+            "month": (739433, "01.07.2025"),
+        }
+        for aggregate, (aggregate_id, aggregate_name) in expected.items():
+            with self.subTest(aggregate=aggregate):
+                line = self._aggregate_line(aggregate)
+                self.assertEqual(line.aggregate_id, aggregate_id)
+                self.assertEqual(line.aggregate_name, aggregate_name)
 
     def test_add_statement(self):
         bank_stmt_line_01 = self.acc_bank_stmt_line_model.create(
