@@ -1,0 +1,113 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_tcmb_rate_view_list" model="ir.ui.view">
+        <field name="name">l10n.tr.tcmb.rate.list</field>
+        <field name="model">l10n.tr.tcmb.rate</field>
+        <field name="arch" type="xml">
+            <list string="TCMB Rates" create="false" edit="false">
+                <field name="date"/>
+                <field name="currency_id"/>
+                <field name="unit"/>
+                <field name="forex_buying"/>
+                <field name="forex_selling"/>
+                <field name="banknote_buying"/>
+                <field name="banknote_selling"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tr_tcmb_rate_view_search" model="ir.ui.view">
+        <field name="name">l10n.tr.tcmb.rate.search</field>
+        <field name="model">l10n.tr.tcmb.rate</field>
+        <field name="arch" type="xml">
+            <search string="TCMB Rates">
+                <field name="currency_id"/>
+                <field name="date"/>
+                <field name="bulletin_id"/>
+                <filter name="filter_date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_currency" string="Currency" context="{'group_by': 'currency_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="tr_tcmb_rate_action" model="ir.actions.act_window">
+        <field name="name">TCMB Rates</field>
+        <field name="res_model">l10n.tr.tcmb.rate</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No TCMB rate loaded yet</p>
+            <p>Add the TCMB provider under Currency Rates Providers and update the rates.</p>
+        </field>
+    </record>
+
+    <record id="tr_tcmb_bulletin_view_list" model="ir.ui.view">
+        <field name="name">l10n.tr.tcmb.bulletin.list</field>
+        <field name="model">l10n.tr.tcmb.bulletin</field>
+        <field name="arch" type="xml">
+            <list string="TCMB Bulletins" create="false" edit="false">
+                <field name="date"/>
+                <field name="bulletin_number"/>
+                <field name="rate_count"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tr_tcmb_bulletin_view_form" model="ir.ui.view">
+        <field name="name">l10n.tr.tcmb.bulletin.form</field>
+        <field name="model">l10n.tr.tcmb.bulletin</field>
+        <field name="arch" type="xml">
+            <form string="TCMB Bulletin" create="false" edit="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="date"/></h1>
+                    </div>
+                    <group>
+                        <field name="bulletin_number"/>
+                    </group>
+                    <field name="rate_ids">
+                        <list>
+                            <field name="currency_id"/>
+                            <field name="unit"/>
+                            <field name="forex_buying"/>
+                            <field name="forex_selling"/>
+                            <field name="banknote_buying"/>
+                            <field name="banknote_selling"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tr_tcmb_bulletin_view_search" model="ir.ui.view">
+        <field name="name">l10n.tr.tcmb.bulletin.search</field>
+        <field name="model">l10n.tr.tcmb.bulletin</field>
+        <field name="arch" type="xml">
+            <search string="TCMB Bulletins">
+                <field name="date"/>
+                <field name="bulletin_number"/>
+                <field name="rate_ids" string="Currency" filter_domain="[('rate_ids.currency_id', 'ilike', self)]"/>
+                <filter name="filter_date" string="Date" date="date"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="tr_tcmb_bulletin_action" model="ir.actions.act_window">
+        <field name="name">TCMB Bulletins</field>
+        <field name="res_model">l10n.tr.tcmb.bulletin</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No TCMB bulletin loaded yet</p>
+            <p>Add the TCMB provider under Currency Rates Providers and update the rates.</p>
+        </field>
+    </record>
+
+    <menuitem id="tr_tcmb_bulletin_menu" action="tr_tcmb_bulletin_action"
+              parent="account.account_account_menu" sequence="31"/>
+    <menuitem id="tr_tcmb_rate_menu" action="tr_tcmb_rate_action"
+              parent="account.account_account_menu" sequence="32"/>
+</odoo>

@@ -1,0 +1,323 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_rates
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261106\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 00:30+0000\n"
+"PO-Revision-Date: 2026-11-26 00:30+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.module.module,description:base.module_complete_l10n_tr_rates
+msgid ""
+"# complete_l10n_tr_rates\n"
+"\n"
+"The daily indicative exchange rates of the Central Bank of the Republic of Türkiye (TCMB).\n"
+"\n"
+"## Scope\n"
+"\n"
+"A rate provider \"Central Bank of the Republic of Türkiye (TCMB)\" for the OCA currency rate\n"
+"update. Every bulletin is stored with the four amounts of each currency (forex buying and\n"
+"selling, banknote buying and selling); the amount the company chooses feeds the Community\n"
+"currency rates, dated the bulletin's day or the day after, through the lira for a company in\n"
+"another currency.\n"
+"\n"
+"## Use\n"
+"\n"
+"Invoicing > Configuration > Accounting > Currency Rates Providers: add the TCMB provider and use\n"
+"\"Update Rates Now\" for a range of days. The bulletins and their rates are under Invoicing >\n"
+"Configuration > Accounting > TCMB Bulletins and TCMB Rates; the rate kind and the day are in the\n"
+"Invoicing settings (Currencies). Design:\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_rates.md](../../docs/modules/l10n_tr/complete_l10n_tr_rates.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_rates\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`.\n"
+msgstr ""
+"# complete_l10n_tr_rates\n"
+"\n"
+"Türkiye Cumhuriyet Merkez Bankası'nın (TCMB) günlük gösterge niteliğindeki döviz kurları.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"OCA kur güncellemesi için \"Türkiye Cumhuriyet Merkez Bankası (TCMB)\" kur sağlayıcısı. Her bülten,\n"
+"her para biriminin dört tutarıyla (döviz alış ve satış, efektif alış ve satış) saklanır; şirketin\n"
+"seçtiği tutar, bülten günü veya ertesi gün için Community döviz kurlarını belirler; Türk lirası\n"
+"dışında para birimi olan şirkette kurlar lira üzerinden çapraz hesaplanır.\n"
+"\n"
+"## Kullanım\n"
+"\n"
+"Faturalama > Yapılandırma > Muhasebe > Kur Sağlayıcılar: TCMB sağlayıcısını ekleyin ve bir gün\n"
+"aralığı için \"Kurları Şimdi Güncelle\"yi kullanın. Bültenler ve kurları Faturalama > Yapılandırma >\n"
+"Muhasebe > TCMB Bültenleri ve TCMB Kurları altındadır; kur türü ve gün Faturalama ayarlarındadır\n"
+"(Para Birimleri). Tasarım:\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_rates.md](../../docs/modules/l10n_tr/complete_l10n_tr_rates.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_rates\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda `make test` yerine\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu kullanın.\n"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.constraint,message:complete_l10n_tr_rates.constraint_l10n_tr_tcmb_rate_tr_rate_currency_unique
+msgid "A currency appears once in a bulletin."
+msgstr "Bir para birimi bültende bir kez yer alır."
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_rates.tr_tcmb_bulletin_action
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_rates.tr_tcmb_rate_action
+msgid "Add the TCMB provider under Currency Rates Providers and update the rates."
+msgstr "Kur Sağlayıcılar altında TCMB sağlayıcısını ekleyin ve kurları güncelleyin."
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__banknote_buying
+#: model:ir.model.fields.selection,name:complete_l10n_tr_rates.selection__res_company__tr_tcmb_rate_kind__banknote_buying
+msgid "Banknote Buying"
+msgstr "Efektif Alış"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__banknote_selling
+#: model:ir.model.fields.selection,name:complete_l10n_tr_rates.selection__res_company__tr_tcmb_rate_kind__banknote_selling
+msgid "Banknote Selling"
+msgstr "Efektif Satış"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__bulletin_id
+msgid "Bulletin"
+msgstr "Bülten"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__bulletin_number
+msgid "Bulletin Number"
+msgstr "Bülten No"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields.selection,name:complete_l10n_tr_rates.selection__res_currency_rate_provider__service__tr_tcmb
+msgid "Central Bank of the Republic of Türkiye (TCMB)"
+msgstr "Türkiye Cumhuriyet Merkez Bankası (TCMB)"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__create_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__create_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__create_date
+msgid "Created on"
+msgstr "Oluşturulma"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__rate_count
+msgid "Currencies"
+msgstr "Para Birimleri"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__currency_id
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_bulletin_view_search
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_rate_view_search
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__date
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__date
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_bulletin_view_search
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_rate_view_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_provider_view_form
+msgid "Every bulletin is stored with its four amounts (TCMB Bulletins); the kind chosen here gives the currency rates. The dates of \"Update Rates Now\" are bulletin dates."
+msgstr "Her bülten dört tutarıyla saklanır (TCMB Bültenleri); burada seçilen tür döviz kurlarını belirler. \"Kurları Şimdi Güncelle\" tarihleri bülten tarihleridir."
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__forex_buying
+#: model:ir.model.fields.selection,name:complete_l10n_tr_rates.selection__res_company__tr_tcmb_rate_kind__forex_buying
+msgid "Forex Buying"
+msgstr "Döviz Alış"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__forex_selling
+#: model:ir.model.fields.selection,name:complete_l10n_tr_rates.selection__res_company__tr_tcmb_rate_kind__forex_selling
+msgid "Forex Selling"
+msgstr "Döviz Satış"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__id
+msgid "ID"
+msgstr "ID"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.module.module,summary:base.module_complete_l10n_tr_rates
+msgid "Indicative exchange rates of the Central Bank of the Republic of Türkiye (TCMB)"
+msgstr "Türkiye Cumhuriyet Merkez Bankası (TCMB) gösterge niteliğindeki döviz kurları"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__write_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__write_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields.selection,name:complete_l10n_tr_rates.selection__res_company__tr_tcmb_rate_day__next_day
+msgid "Next day: a document uses the bulletin of the previous working day"
+msgstr "Ertesi gün: belge bir önceki iş gününün bültenini kullanır"
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_rates.tr_tcmb_bulletin_action
+msgid "No TCMB bulletin loaded yet"
+msgstr "Henüz TCMB bülteni yüklenmedi"
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_rates.tr_tcmb_rate_action
+msgid "No TCMB rate loaded yet"
+msgstr "Henüz TCMB kuru yüklenmedi"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__rate_ids
+msgid "Rates"
+msgstr "Kurlar"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields.selection,name:complete_l10n_tr_rates.selection__res_company__tr_tcmb_rate_day__same_day
+msgid "Same day: the bulletin of a day gives the rate of that day"
+msgstr "Aynı gün: bir günün bülteni o günün kurunu verir"
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_bulletin_view_form
+msgid "TCMB Bulletin"
+msgstr "TCMB Bülteni"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.actions.act_window,name:complete_l10n_tr_rates.tr_tcmb_bulletin_action
+#: model:ir.ui.menu,name:complete_l10n_tr_rates.tr_tcmb_bulletin_menu
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_bulletin_view_list
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_bulletin_view_search
+msgid "TCMB Bulletins"
+msgstr "TCMB Bültenleri"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.actions.act_window,name:complete_l10n_tr_rates.tr_tcmb_rate_action
+#: model:ir.ui.menu,name:complete_l10n_tr_rates.tr_tcmb_rate_menu
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_rate_view_list
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_rate_view_search
+msgid "TCMB Rates"
+msgstr "TCMB Kurları"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model,name:complete_l10n_tr_rates.model_l10n_tr_tcmb_bulletin
+msgid "TCMB bulletin of indicative rates"
+msgstr "TCMB gösterge niteliğindeki kurlar bülteni"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model,name:complete_l10n_tr_rates.model_l10n_tr_tcmb_rate
+msgid "TCMB indicative rate of a currency"
+msgstr "Bir para biriminin TCMB gösterge kuru"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_res_company__tr_tcmb_rate_day
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_res_config_settings__tr_tcmb_rate_day
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_res_currency_rate_provider__tr_tcmb_rate_day
+msgid "TCMB rate day"
+msgstr "TCMB kur günü"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_res_company__tr_tcmb_rate_kind
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_res_config_settings__tr_tcmb_rate_kind
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_res_currency_rate_provider__tr_tcmb_rate_kind
+msgid "TCMB rate kind"
+msgstr "TCMB kur türü"
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_res_config_settings_view_form
+msgid "TCMB rates"
+msgstr "TCMB kurları"
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_provider_view_form
+msgid "TCMB rates of the company"
+msgstr "Şirketin TCMB kurları"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__unit
+msgid "The amounts are the price in liras of this many units."
+msgstr "Tutarlar bu kadar birimin Türk lirası karşılığıdır."
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_res_company__tr_tcmb_rate_day
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_res_config_settings__tr_tcmb_rate_day
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_res_currency_rate_provider__tr_tcmb_rate_day
+msgid "The bulletin is announced at 15:30. \"Next day\": a document of date X is valued at the bulletin of the last working day before X. \"Same day\": a document of date X is valued at the bulletin dated X."
+msgstr "Bülten saat 15:30'da ilan edilir. \"Ertesi gün\": X tarihli bir belge, X'ten önceki son iş gününün bülteniyle değerlenir. \"Aynı gün\": X tarihli bir belge, X tarihli bültenle değerlenir."
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_l10n_tr_tcmb_bulletin__date
+msgid "The date printed on the bulletin."
+msgstr "Bültende yazılı tarih."
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.constraint,message:complete_l10n_tr_rates.constraint_l10n_tr_tcmb_bulletin_tr_bulletin_date_unique
+msgid "There is one bulletin per date."
+msgstr "Her tarih için tek bülten vardır."
+
+#. module: complete_l10n_tr_rates
+#: model:ir.module.module,shortdesc:base.module_complete_l10n_tr_rates
+msgid "Türkiye - TCMB Exchange Rates"
+msgstr "Türkiye - TCMB Döviz Kurları"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,field_description:complete_l10n_tr_rates.field_l10n_tr_tcmb_rate__unit
+msgid "Unit"
+msgstr "Birim"
+
+#. module: complete_l10n_tr_rates
+#. odoo-python
+#: code:addons/complete_l10n_tr_rates/models/tcmb_provider.py:0
+msgid "Unknown TCMB rate kind: %s"
+msgstr "Bilinmeyen TCMB kur türü: %s"
+
+#. module: complete_l10n_tr_rates
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_rates.tr_tcmb_res_config_settings_view_form
+msgid "Which amount of the bulletin of the Central Bank of the Republic of Türkiye gives the currency rates, and for which day"
+msgstr "Türkiye Cumhuriyet Merkez Bankası bülteninin hangi tutarının döviz kurlarını, hangi gün için belirlediği"
+
+#. module: complete_l10n_tr_rates
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_res_company__tr_tcmb_rate_kind
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_res_config_settings__tr_tcmb_rate_kind
+#: model:ir.model.fields,help:complete_l10n_tr_rates.field_res_currency_rate_provider__tr_tcmb_rate_kind
+msgid "Which of the four amounts of the TCMB bulletin gives the company's currency rates."
+msgstr "TCMB bülteninin dört tutarından hangisinin şirketin döviz kurlarını belirlediği."

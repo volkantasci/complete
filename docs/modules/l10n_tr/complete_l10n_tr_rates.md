@@ -34,11 +34,13 @@ module `currency_rate_update`, extended from this module (oca/ untouched).
 - **Which amount feeds Odoo** (company field `tr_tcmb_rate_kind`): forex buying (Döviz Alış)
   by default, the rate the tax practice names; forex selling, banknote buying or banknote selling
   on request. A currency whose chosen amount is 0.0 gets no rate that day (it keeps the last).
-- **Which day** (company field `tr_tcmb_rate_day`): default **next day**: the bulletin dated D
-  writes the Community rate dated D+1 (calendar day), and Odoo uses a rate until the next one, so
-  Monday's documents use Friday's bulletin and a holiday's documents use the bulletin of the last
-  working day before it. **Same day** writes it dated D, for a company that values the day's
-  documents after 15:30 at the day's own bulletin.
+- **Which day** (company field `tr_tcmb_rate_day`): default **next day**: a document of date X
+  is valued at the bulletin of the last working day before X, so Monday's documents use Friday's
+  bulletin and a holiday's documents the bulletin of the last working day before it. **Same day**
+  values the documents of D at the bulletin dated D, for a company that books the day's documents
+  after 15:30. Odoo 20 converts a document of date X at the latest rate dated strictly before X
+  (`res.currency._get_rates`), so "next day" writes the Community rate under the bulletin's own
+  date D and "same day" under D-1 (the rate list then shows Monday's bulletin on Sunday).
 - **Community rate.** `res.currency.rate.rate` is the number of units of the currency per one
   unit of the company currency. A lira company: rate = unit / amount (1 USD = 50.5531 TRY gives
   1 / 50.5531; 100 JPY = 31.6512 TRY gives 1 / 0.316512). A company in another currency gets its
@@ -52,7 +54,7 @@ module `currency_rate_update`, extended from this module (oca/ untouched).
   network access.
 - **Ranges.** The OCA "Update Rates Now" wizard on the provider (from date, to date) loads the
   bulletins of a range of days; the dates of the wizard are bulletin dates. The scheduled update
-  (OCA cron) remembers the last bulletin date loaded, so with "next day" the following run starts
+  (OCA cron) remembers the last bulletin date loaded, so with "same day" the following run starts
   the day after that bulletin, not after the rate date.
 - **Screens.** Invoicing > Configuration > Accounting > TCMB Bulletins (list, form with the
   rates, search by date and currency) and > TCMB Rates (one line per currency and day), next to
@@ -65,7 +67,9 @@ module `currency_rate_update`, extended from this module (oca/ untouched).
 `tests/data/tcmb_25112026.xml` is the bulletin of 25.11.2026 as read by the coordinator (USD,
 EUR, JPY) with XDR added in the real file's form (empty banknote elements). The files for 20, 23
 and 24 November 2026 are **made-up test fixtures** with invented amounts, marked so in a comment;
-21 and 22 November answer 404 in the tests as they do at the TCMB.
+21 and 22 November answer 404 in the tests as they do at the TCMB. The files carry the project's
+licence header in place of the XML declaration (the header check needs it on the first lines); a
+test reads the 25 November file with the declaration put back, as the TCMB serves it.
 
 ## Left open
 
@@ -84,3 +88,10 @@ and 24 November 2026 are **made-up test fixtures** with invented amounts, marked
 4. Is cash in foreign currency valued at the year end at the banknote buying rate (Efektif Alış)?
 5. Should a document dated on a working day after 15:30 still use the previous day's bulletin?
 6. Should a company whose currency is not the lira take its rates from the TCMB at all?
+
+## Screens
+
+Taken on demand by `tests/test_screens.py` (`TR2_SCREENS=1`, tag
+`complete_l10n_tr_rates_screens`): the Turkish demo company, the recorded bulletins of 20 to 25
+November 2026 loaded through the provider with the fetch patched, inside the test's transaction.
+Screen `30-tcmb-rates`: Invoicing > Configuration > Accounting > TCMB Rates.

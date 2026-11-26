@@ -16,6 +16,6 @@ class ResCompany(models.Model):
         [('same_day', 'Same day: the bulletin of a day gives the rate of that day'),
          ('next_day', 'Next day: a document uses the bulletin of the previous working day')],
         string='TCMB rate day', default='next_day', required=True,
-        help='The bulletin is announced at 15:30. With "Next day" the bulletin dated D gives '
-             'the currency rate dated D+1, used until the next bulletin, so a document is '
-             'valued at the rate announced on the last working day before its date.')
+        help='The bulletin is announced at 15:30. "Next day": a document of date X is valued at '
+             'the bulletin of the last working day before X. "Same day": a document of date '
+             'X is valued at the bulletin dated X.')
