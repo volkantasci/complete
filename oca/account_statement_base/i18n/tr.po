@@ -284,14 +284,14 @@ msgstr "Tarih"
 #: model:ir.model.fields,field_description:account_statement_base.field_account_bank_statement_line__display_name
 #: model:ir.model.fields,field_description:account_statement_base.field_account_journal__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_statement_base
 #: model:ir.model.fields,field_description:account_statement_base.field_account_bank_statement__id
 #: model:ir.model.fields,field_description:account_statement_base.field_account_bank_statement_line__id
 #: model:ir.model.fields,field_description:account_statement_base.field_account_journal__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: account_statement_base
 #: model:ir.model,name:account_statement_base.model_account_journal
