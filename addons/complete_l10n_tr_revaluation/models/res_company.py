@@ -35,6 +35,29 @@ class ResCompany(models.Model):
         help='Comma-separated code prefixes of the valued accounts holding banknotes, valued at '
              'the banknote buying rate (Efektif Alış) instead of the forex buying rate.')
 
+    tr_reval_account_warning = fields.Char(compute='_compute_tr_reval_account_warning',
+                                           string='Exchange accounts warning')
+
+    @api.depends('income_currency_exchange_account_id', 'expense_currency_exchange_account_id')
+    def _compute_tr_reval_account_warning(self):
+        for company in self:
+            company.tr_reval_account_warning = company._tr_reval_account_warning()
+
+    def _tr_reval_account_warning(self):
+        """A warning when the exchange gain and loss accounts are not 646 and 656."""
+        self.ensure_one()
+        if self.chart_template != 'tr':
+            return False
+        gain = self.income_currency_exchange_account_id.with_company(self).code or ''
+        loss = self.expense_currency_exchange_account_id.with_company(self).code or ''
+        if gain.startswith('646') and loss.startswith('656'):
+            return False
+        return self.env._(
+            'The exchange gain and loss accounts of the company are %(gain)s and %(loss)s; the '
+            'uniform chart books exchange gains to 646 Kambiyo Kârları and losses to 656 '
+            'Kambiyo Zararları. Change them in the accounting settings (Default Accounts).',
+            gain=gain or '-', loss=loss or '-')
+
     @api.constrains('tr_reval_prefixes', 'tr_reval_cash_prefixes')
     def _check_tr_reval_prefixes(self):
         for company in self:

@@ -99,7 +99,7 @@ class TestTrRevaluation(TransactionCase):
     def pay(self, invoice, day, amount, currency=None):
         wizard = self.env['account.payment.register'].with_context(
             active_model='account.move', active_ids=invoice.ids).create({
-                'payment_date': day, 'amount': amount,
+                'payment_date': day, 'amount': amount, 'group_payment': True,
                 'currency_id': (currency or invoice.currency_id).id,
                 'journal_id': self.bank_journal.id})
         return wizard._create_payments()
@@ -156,6 +156,20 @@ class TestTrRevaluation(TransactionCase):
             domain.append(('partner_id', '=', partner.id))
         return round(sum(self.env['account.move.line'].search(domain).mapped('balance')), 2)
 
+    def pnl(self, date_from=None, date_to=None, company=None):
+        """The exchange result (646 and 656) of the period, debit-positive."""
+        domain = [('company_id', '=', (company or self.company).id),
+                  ('parent_state', '=', 'posted'),
+                  ('account_id', 'in', (self.account('646') | self.account('656')).ids)]
+        if date_from:
+            domain.append(('date', '>=', date_from))
+        if date_to:
+            domain.append(('date', '<=', date_to))
+        return round(sum(self.env['account.move.line'].search(domain).mapped('balance')), 2)
+
+    def receivable_line(self, move):
+        return move.line_ids.filtered(lambda ml: ml.account_id == self.account('120'))
+
     def assert_settled(self, account, partner):
         lines = self.env['account.move.line'].search([
             ('company_id', '=', self.company.id), ('parent_state', '=', 'posted'),
@@ -187,12 +201,11 @@ class TestTrRevaluation(TransactionCase):
         self.assertEqual(self.balance(gain), -200.0)
         self.pay(invoice, '2026-01-15', 100.0)
         self.assertEqual(self.balance(gain), -300.0)
-        exchange = self.env['account.move'].search([
-            ('company_id', '=', self.company.id), ('state', '=', 'posted'),
-            ('journal_id', '=', self.company.currency_exchange_journal_id.id),
-            ('tr_revaluation_id', '=', False)])
-        self.assertEqual(round(sum(exchange.line_ids.filtered(
-            lambda ml: ml.account_id == gain).mapped('balance')), 2), -100.0)
+        # the year's result is the valuation, the payment's the difference since it
+        self.assertEqual(self.pnl(date_to=END), -200.0)
+        self.assertEqual(self.pnl(date_from='2026-01-01'), -100.0)
+        self.assertEqual(self.balance(self.account('656')), 0.0)
+        self.assertEqual(len(run.correction_move_ids), 1)
         self.assert_settled(receivable, self.customer)
         self.assertIn(invoice.payment_state, ('paid', 'in_payment'))
 
@@ -436,12 +449,204 @@ class TestTrRevaluation(TransactionCase):
         self.assert_line(self.line_of(run, '159'), 100.0, 3000.0, 32.0, 3200.0, 200.0)
         self.assert_line(self.line_of(run, '340'), -100.0, -3500.0, 36.0, -3600.0, -100.0)
 
-    def test_settled_after_the_date_refused(self):
+    def test_year_end_after_payment(self):
+        """Valued for 31 December after a January payment: the year gets 200, January 100."""
         invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
         self.pay(invoice, '2026-01-15', 100.0)
+        self.assertEqual(self.pnl(), -300.0)
+        run = self.valuation()
+        self.assert_line(self.line_of(run, '120', self.usd), 100.0, 3000.0, 32.0, 3200.0, 200.0)
+        self.post(run)
+        self.assertEqual(self.pnl(date_to=END), -200.0)
+        self.assertEqual(self.pnl(date_from='2026-01-01'), -100.0)
+        correction = run.correction_move_ids
+        self.assertEqual(len(correction), 1)
+        self.assertGreater(correction.date.isoformat(), END)
+        self.assert_settled(self.account('120'), self.customer)
+        # the corrections made at posting are reversed with the run
+        run.action_tr_reverse()
+        self.assertEqual(self.pnl(), -300.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_year_end_after_partial_payment(self):
+        """40 of 100 USD paid in January before the run: 80 taken back, 120 stays open."""
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        self.pay(invoice, '2026-01-15', 40.0)
+        run = self.valuation()
+        self.assert_line(self.line_of(run, '120', self.usd), 100.0, 3000.0, 32.0, 3200.0, 200.0)
+        self.post(run)
+        self.assertEqual(self.pnl(date_to=END), -200.0)
+        # 40 x (33 - 32) in January
+        self.assertEqual(self.pnl(date_from='2026-01-01'), -40.0)
+        # the rest carried at the valued rate: 60 x 32
+        self.assertAlmostEqual(self.balance(self.account('120'), self.customer), 1920.0, places=2)
+        self.pay(invoice, '2026-02-10', 60.0)
+        self.assertEqual(self.pnl(), -300.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_reversal_dated_later_does_not_block(self):
+        """A run reversed on 10 January counts as never posted for a run of 5 January."""
+        self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        run.reversal_date = '2026-01-10'
+        run.action_tr_reverse()
+        self.assertEqual(run.reversal_move_id.date.isoformat(), '2026-01-10')
+        later = self.valuation('2026-01-05')
+        self.assert_line(self.line_of(later, '120', self.usd), 100.0, 3000.0, 32.0, 3200.0,
+                         200.0)
+        self.post(later)
+        self.assertEqual(self.pnl(), -200.0)
+
+    def test_payment_for_two_invoices(self):
+        """150 USD at 33 for invoices of 100 and 200 USD valued at 32: the Community settles
+        the first and a quarter of the second; each valuation is taken back as settled."""
+        first = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        second = self.invoice(self.customer, self.usd, 200.0, '2025-12-01')
+        self.post(self.valuation())
+        self.assertEqual(self.pnl(), -600.0)
+        self.pay(first | second, '2026-01-15', 150.0)
+        settled = [abs(self.receivable_line(m).amount_residual_currency) for m in first | second]
+        self.assertEqual(sorted(settled), [0.0, 150.0])
+        # 150 settled at 33, 150 open at 32: 600 + 150 x (33 - 32)
+        self.assertEqual(self.pnl(), -750.0)
+        self.assertAlmostEqual(self.balance(self.account('120'), self.customer), 4800.0, places=2)
+        self.pay(second, '2026-02-10', 150.0)
+        self.assertEqual(self.pnl(), -900.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_partial_payment_for_two_invoices(self):
+        first = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        second = self.invoice(self.customer, self.usd, 200.0, '2025-12-01')
+        self.post(self.valuation())
+        self.pay(first | second, '2026-01-15', 50.0)
+        # 50 settled at 33, 250 open at 32
+        self.assertEqual(self.pnl(), -650.0)
+        self.assertAlmostEqual(self.balance(self.account('120'), self.customer), 8000.0, places=2)
+
+    def test_credit_note_and_invoice(self):
+        """A valued credit note of 40 USD (at 31) matched with a valued invoice of 100 (at 30):
+        what stays open is 60 USD at 32, and the result is what the books show for it."""
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        credit_note = self.invoice(self.customer, self.usd, 40.0, '2025-12-10', 'out_refund')
+        run = self.valuation()
+        self.assert_line(self.line_of(run, '120', self.usd), 60.0, 1760.0, 32.0, 1920.0, 160.0)
+        move = self.post(run)
+        self.assertEqual(sorted(self.receivable_line(move).mapped('balance')), [-40.0, 200.0])
+        (self.receivable_line(invoice) | self.receivable_line(credit_note)).reconcile()
+        # 3000 invoiced, 1240 credited, 60 USD open worth 1920
+        self.assertEqual(self.pnl(), -160.0)
+        self.assertAlmostEqual(self.balance(self.account('120'), self.customer), 1920.0, places=2)
+        self.pay(invoice, '2026-01-15', 60.0)
+        self.assertEqual(self.pnl(), -220.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_payment_in_lira_for_a_usd_invoice(self):
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        self.post(self.valuation())
+        self.pay(invoice, '2026-01-15', 3300.0, self.try_currency)
+        self.assertEqual(self.pnl(), -300.0)
+        self.assertEqual(self.pnl(date_from='2026-01-01'), -100.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_payment_in_euro_for_a_usd_invoice(self):
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        valuation_line = self.receivable_line(run.move_id)
+        self.pay(invoice, '2026-01-15', 90.0, self.eur)
+        line = self.receivable_line(invoice)
+        self.assertAlmostEqual(line.amount_residual_currency, 0.0, places=2)
+        self.assertAlmostEqual(valuation_line.amount_residual, 0.0, places=2)
+        # the whole valuation is taken back: the invoice is settled whatever the currency
+        self.assertEqual(len(run.correction_move_ids), 1)
+        correction = run.correction_move_ids.line_ids.filtered(
+            lambda ml: ml.account_id == self.account('120'))
+        self.assertEqual(correction.balance, -200.0)
+        community = self.env['account.move'].search([
+            ('company_id', '=', self.company.id), ('state', '=', 'posted'),
+            ('journal_id', '=', self.company.currency_exchange_journal_id.id),
+            ('tr_revaluation_id', '=', False)])
+        community_result = round(sum(community.line_ids.filtered(
+            lambda ml: ml.account_id in (self.account('646') | self.account('656'))).mapped(
+            'balance')), 2)
+        self.assertEqual(self.pnl(), community_result)
+
+    def test_credit_note_cancelling_a_valued_invoice(self):
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        self.post(self.valuation())
+        # the credit note takes the invoice's amounts (3000 for 100 USD)
+        invoice._reverse_moves([{'date': '2026-01-15', 'invoice_date': '2025-12-01'}],
+                               cancel=True)
+        self.assertEqual(self.pnl(), 0.0)
+        self.assertEqual(self.balance(self.account('600')), 0.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_unreconcile_then_other_invoice(self):
+        """A billing user undoes the payment of a valued invoice and uses it for another."""
+        valued = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        self.post(self.valuation())
+        other = self.invoice(self.customer, self.usd, 100.0, '2026-01-15')
+        payment = self.pay(valued, '2026-01-15', 100.0)
+        self.assertEqual(self.pnl(), -300.0)
+        billing = new_test_user(
+            self.env, login='tr_reval_billing',
+            groups='base.group_user,account.group_account_invoice',
+            company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        payment_line = payment.move_id.line_ids.filtered(
+            lambda ml: ml.account_id == self.account('120'))
+        payment_line.with_user(billing).remove_move_reconcile()
+        self.assertEqual(self.pnl(), -200.0)
+        line = self.receivable_line(valued)
+        self.assertAlmostEqual(line.amount_residual, 3000.0, places=2)
+        self.assertAlmostEqual(line.amount_residual_currency, 100.0, places=2)
+        payment_line.invalidate_recordset()
+        (payment_line | self.receivable_line(other)).reconcile()
+        self.assertEqual(self.pnl(), -200.0)
+        share = self.env['complete.tr.revaluation.share'].sudo().search(
+            [('item_line_id', '=', line.id)])
+        self.assertEqual(share.amount_open, 200.0)
+        # the valued invoice and its valuation are what is left: 100 USD at 32
+        self.assertAlmostEqual(self.balance(self.account('120'), self.customer), 3200.0,
+                               places=2)
+        self.pay(valued, '2026-02-10', 100.0)
+        self.assertEqual(self.pnl(), -300.0)
+        self.assert_settled(self.account('120'), self.customer)
+
+    def test_matching_other_lines_leaves_the_valuation_alone(self):
+        """Closing and opening lines of the same partner and currency matched together (as
+        the year-end closing does) do not take the valuation back."""
+        self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        receivable = self.account('120')
+        closing = self.entry('2025-12-31', (receivable, -3200.0, self.usd, -100.0, self.customer),
+                             (self.account('690'), 3200.0, self.try_currency, 3200.0))
+        opening = self.entry('2026-01-01', (receivable, 3200.0, self.usd, 100.0, self.customer),
+                             (self.account('690'), -3200.0, self.try_currency, -3200.0))
+        (closing.line_ids | opening.line_ids).filtered(
+            lambda ml: ml.account_id == receivable).reconcile()
+        self.assertFalse(run.correction_move_ids)
+        share = self.env['complete.tr.revaluation.share'].sudo().search([('run_id', '=', run.id)])
+        self.assertEqual(share.amount_open, 200.0)
+
+    def test_gains_and_losses_kept_apart(self):
+        """One partner's gain and another's loss in the same currency go to 646 and 656."""
+        self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        self.set_rate(self.usd, '2025-12-05', 33.0, self.company)
+        self.invoice(self.supplier, self.usd, 100.0, '2025-12-05')
+        move = self.post(self.valuation())
+        self.assertEqual(move.line_ids.filtered(
+            lambda ml: ml.account_id == self.account('646')).balance, -200.0)
+        self.assertEqual(move.line_ids.filtered(
+            lambda ml: ml.account_id == self.account('656')).balance, 100.0)
+
+    def test_exchange_accounts_warning(self):
         run = self.env['complete.tr.revaluation'].create({'date': END})
-        with self.assertRaises(UserError):
-            run.action_tr_compute()
+        self.assertFalse(run.account_warning)
+        self.company.sudo().income_currency_exchange_account_id = self.account('649')
+        run.invalidate_recordset(['account_warning'])
+        self.assertIn('646', run.account_warning)
 
     def test_stale_draft_refused(self):
         self.invoice(self.customer, self.usd, 100.0, '2025-12-01')

@@ -20,6 +20,12 @@ msgid "A run values every balance carried in a foreign currency at the TCMB buyi
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "A valuation run dated after %(date)s is posted (%(runs)s): reverse it before valuing an earlier date."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__account_id
 msgid "Account"
 msgstr ""
@@ -46,8 +52,15 @@ msgid "An account prefix is made of digits only, not \"%s\"."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__plain
-msgid "Balance"
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
+msgid "An entry of a posted currency valuation is not reset to draft: reverse the valuation run instead."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
+msgid "An entry that corrects a valuation for a settlement is reversed by undoing that reconciliation."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -118,8 +131,31 @@ msgid "Compute Again"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move__tr_reval_at_posting
+msgid "Corrected at posting"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__correction_move_ids
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
+msgid "Corrections"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__correction_count
+msgid "Corrections count"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
 msgid "Create Entry"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__credit
+msgid "Credit difference"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -183,6 +219,11 @@ msgid "Date of the reversing entry; the valuation date when empty."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__debit
+msgid "Debit difference"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__difference
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
 msgid "Difference"
@@ -200,6 +241,11 @@ msgid "Draft"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__correction_move_ids
+msgid "Entries that take back the part of the valuation of an item settled after the valuation date."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__move_id
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
 msgid "Entry"
@@ -208,6 +254,12 @@ msgstr ""
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__move_state
 msgid "Entry status"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_res_company__tr_reval_account_warning
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__account_warning
+msgid "Exchange accounts warning"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -257,13 +309,13 @@ msgid "Losses (656)"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__decrease
-msgid "Lowers open items"
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__complete_tr_revaluation_share__side__decrease
+msgid "Lowers the item"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__complete_tr_revaluation_share__side__decrease
-msgid "Lowers the item"
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__partial_ids
+msgid "Matchings"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -290,8 +342,13 @@ msgid "Only a posted valuation run is reversed."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__item_residual_currency
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__item_residual_posted
 msgid "Open amount in currency at posting"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__item_residual_currency
+msgid "Open amount in currency at the date"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -316,18 +373,12 @@ msgid "Posted"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__increase
-msgid "Raises open items"
-msgstr ""
-
-#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__complete_tr_revaluation_share__side__increase
 msgid "Raises the item"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__rate
-#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__rate
 msgid "Rate"
 msgstr ""
 
@@ -348,6 +399,7 @@ msgid "Revalued"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move__tr_reval_kind__reversal
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__reversal_move_id
 msgid "Reversal"
 msgstr ""
@@ -359,6 +411,7 @@ msgstr ""
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
 msgid "Reversal of %s"
 msgstr ""
@@ -389,6 +442,28 @@ msgstr ""
 #. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
 msgid "Set the exchange gain and loss accounts (646 and 656) in the settings."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "Settled since %s"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move__tr_reval_kind__correction
+msgid "Settled since the valuation"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "Settled since the valuation: %s"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move__tr_reval_partial_id
+msgid "Settlement corrected"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -437,8 +512,8 @@ msgstr ""
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
-#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
-msgid "The entry of a posted currency valuation is not reset to draft: reverse the valuation run instead."
+#: code:addons/complete_l10n_tr_revaluation/models/res_company.py:0
+msgid "The exchange gain and loss accounts of the company are %(gain)s and %(loss)s; the uniform chart books exchange gains to 646 Kambiyo Kârları and losses to 656 Kambiyo Zararları. Change them in the accounting settings (Default Accounts)."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -467,7 +542,7 @@ msgstr ""
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
-msgid "The valued items of \"%s\" were reconciled since (a payment): undo that reconciliation before reversing the valuation."
+msgid "The valued items of \"%s\" were settled after the valuation was posted (a payment or a credit note): undo that reconciliation before reversing the valuation."
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -490,12 +565,6 @@ msgstr ""
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
-#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
-msgid "These entries dated on or before %(date)s are reconciled with entries dated after it: %(names)s. Undo that reconciliation, post the valuation, then reconcile again, so that the exchange difference of the payment is counted from the valued amount."
-msgstr ""
-
-#. module: complete_l10n_tr_revaluation
-#. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
 msgid "This entry is valued by the currency valuation \"%s\": reverse that valuation before resetting the entry to draft."
 msgstr ""
@@ -506,8 +575,18 @@ msgid "This posts a reversing entry of the valuation. Continue?"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move__tr_reval_kind__valuation
+msgid "Valuation"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__date
 msgid "Valuation date"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move__tr_reval_kind
+msgid "Valuation entry kind"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -518,6 +597,16 @@ msgstr ""
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__run_line_id
 msgid "Valuation line"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_partial_reconcile__tr_reval_kind
+msgid "Valuation matching"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_partial_reconcile__tr_reval_kind__item
+msgid "Valuation of the item"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
@@ -539,6 +628,11 @@ msgstr ""
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move_line__tr_reval_side
 msgid "Valuation side"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_partial_reconcile__tr_reval_kind__consume
+msgid "Valuation taken back"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation

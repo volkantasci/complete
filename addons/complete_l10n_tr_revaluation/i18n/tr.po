@@ -22,6 +22,12 @@ msgid "A run values every balance carried in a foreign currency at the TCMB buyi
 msgstr "Bir değerleme, dövizle izlenen her bakiyeyi tarihindeki TCMB alış kuruyla değerler ve farkı taslak bir yevmiye kaydıyla 646 veya 656 hesabına kaydeder."
 
 #. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "A valuation run dated after %(date)s is posted (%(runs)s): reverse it before valuing an earlier date."
+msgstr "%(date)s sonrasına tarihli bir kur değerlemesi onaylanmış (%(runs)s): daha önceki bir tarihi değerlemeden önce onun ters kaydını alın."
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__account_id
 msgid "Account"
 msgstr "Hesap"
@@ -48,9 +54,16 @@ msgid "An account prefix is made of digits only, not \"%s\"."
 msgstr "Hesap öneki yalnızca rakamlardan oluşur, \"%s\" olamaz."
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__plain
-msgid "Balance"
-msgstr "Bakiye"
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
+msgid "An entry of a posted currency valuation is not reset to draft: reverse the valuation run instead."
+msgstr "Onaylanmış bir kur değerlemesinin kaydı taslağa döndürülmez; bunun yerine değerlemenin ters kaydını alın."
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
+msgid "An entry that corrects a valuation for a settlement is reversed by undoing that reconciliation."
+msgstr "Bir mahsup için değerlemeyi düzelten kaydın ters kaydı, o mutabakat geri alınarak oluşur."
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__complete_tr_revaluation_line__rate_kind__banknote_buying
@@ -120,9 +133,32 @@ msgid "Compute Again"
 msgstr "Yeniden Hesapla"
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move__tr_reval_at_posting
+msgid "Corrected at posting"
+msgstr "Onayda düzeltildi"
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__correction_move_ids
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
+msgid "Corrections"
+msgstr "Düzeltmeler"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__correction_count
+msgid "Corrections count"
+msgstr "Düzeltme Sayısı"
+
+#. module: complete_l10n_tr_revaluation
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
 msgid "Create Entry"
 msgstr "Kayıt Oluştur"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__credit
+msgid "Credit difference"
+msgstr "Alacak farkı"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__currency_id
@@ -185,6 +221,11 @@ msgid "Date of the reversing entry; the valuation date when empty."
 msgstr "Ters kaydın tarihi; boşsa değerleme tarihi."
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__debit
+msgid "Debit difference"
+msgstr "Borç farkı"
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__difference
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
 msgid "Difference"
@@ -202,6 +243,11 @@ msgid "Draft"
 msgstr "Taslak"
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__correction_move_ids
+msgid "Entries that take back the part of the valuation of an item settled after the valuation date."
+msgstr "Değerleme tarihinden sonra mahsup edilen bir kalemin değerlemesindeki payı geri alan kayıtlar."
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__move_id
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_form
 msgid "Entry"
@@ -211,6 +257,12 @@ msgstr "Kayıt"
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__move_state
 msgid "Entry status"
 msgstr "Kayıt Durumu"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_res_company__tr_reval_account_warning
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__account_warning
+msgid "Exchange accounts warning"
+msgstr "Kur farkı hesapları uyarısı"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__complete_tr_revaluation_line__rate_kind__forex_buying
@@ -259,14 +311,14 @@ msgid "Losses (656)"
 msgstr "Kambiyo Zararları (656)"
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__decrease
-msgid "Lowers open items"
-msgstr "Açık kalemleri azaltır"
-
-#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__complete_tr_revaluation_share__side__decrease
 msgid "Lowers the item"
 msgstr "Kalemi azaltır"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__partial_ids
+msgid "Matchings"
+msgstr "Eşleştirmeler"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__name
@@ -292,9 +344,14 @@ msgid "Only a posted valuation run is reversed."
 msgstr "Yalnızca onaylanmış değerlemenin ters kaydı alınır."
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__item_residual_currency
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__item_residual_posted
 msgid "Open amount in currency at posting"
 msgstr "Onay anındaki açık dövizli tutar"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__item_residual_currency
+msgid "Open amount in currency at the date"
+msgstr "Tarihteki açık dövizli tutar"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__item_line_id
@@ -318,18 +375,12 @@ msgid "Posted"
 msgstr "Onaylanmış"
 
 #. module: complete_l10n_tr_revaluation
-#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move_line__tr_reval_side__increase
-msgid "Raises open items"
-msgstr "Açık kalemleri artırır"
-
-#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__complete_tr_revaluation_share__side__increase
 msgid "Raises the item"
 msgstr "Kalemi artırır"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__rate
-#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__rate
 msgid "Rate"
 msgstr "Kur"
 
@@ -350,6 +401,7 @@ msgid "Revalued"
 msgstr "Değerlenmiş Tutar"
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move__tr_reval_kind__reversal
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__reversal_move_id
 msgid "Reversal"
 msgstr "Ters Kayıt"
@@ -361,6 +413,7 @@ msgstr "Ters Kayıt Tarihi"
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
 msgid "Reversal of %s"
 msgstr "%s ters kaydı"
@@ -392,6 +445,28 @@ msgstr "Değerlemenin kaydı var"
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
 msgid "Set the exchange gain and loss accounts (646 and 656) in the settings."
 msgstr "Kur farkı kâr ve zarar hesaplarını (646 ve 656) ayarlarda belirleyin."
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "Settled since %s"
+msgstr "%s sonrasında mahsup edilen"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move__tr_reval_kind__correction
+msgid "Settled since the valuation"
+msgstr "Değerlemeden sonra mahsup edilen"
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "Settled since the valuation: %s"
+msgstr "Değerlemeden sonra mahsup edilen: %s"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move__tr_reval_partial_id
+msgid "Settlement corrected"
+msgstr "Düzeltilen Mahsup"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__side
@@ -439,9 +514,9 @@ msgstr "\"%s\" taslak kaydı değiştirilmiş: silin ve yeniden oluşturun."
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
-#: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
-msgid "The entry of a posted currency valuation is not reset to draft: reverse the valuation run instead."
-msgstr "Onaylanmış bir kur değerlemesinin kaydı taslağa döndürülmez; bunun yerine değerlemenin ters kaydını alın."
+#: code:addons/complete_l10n_tr_revaluation/models/res_company.py:0
+msgid "The exchange gain and loss accounts of the company are %(gain)s and %(loss)s; the uniform chart books exchange gains to 646 Kambiyo Kârları and losses to 656 Kambiyo Zararları. Change them in the accounting settings (Default Accounts)."
+msgstr "Firmanın kur farkı kâr ve zarar hesapları %(gain)s ve %(loss)s; Tekdüzen Hesap Planı kur kârlarını 646 Kambiyo Kârları, zararlarını 656 Kambiyo Zararları hesabına kaydeder. Bunları muhasebe ayarlarında (Varsayılan Hesaplar) değiştirin."
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__journal_id
@@ -469,8 +544,8 @@ msgstr "\"%s\" değerlemesi zaten onaylanmış."
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
-msgid "The valued items of \"%s\" were reconciled since (a payment): undo that reconciliation before reversing the valuation."
-msgstr "\"%s\" değerlemesindeki kalemlerle o zamandan beri mutabakat yapılmış (bir ödeme): ters kayıttan önce bu mutabakatı geri alın."
+msgid "The valued items of \"%s\" were settled after the valuation was posted (a payment or a credit note): undo that reconciliation before reversing the valuation."
+msgstr "\"%s\" değerlemesindeki kalemler değerleme onaylandıktan sonra mahsup edilmiş (bir ödeme veya iade faturası): değerlemenin ters kaydını almadan önce o mutabakatı geri alın."
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
@@ -492,12 +567,6 @@ msgstr "Değerlenecek bir şey yok: önce değerlemeyi hesaplayın."
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
-#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
-msgid "These entries dated on or before %(date)s are reconciled with entries dated after it: %(names)s. Undo that reconciliation, post the valuation, then reconcile again, so that the exchange difference of the payment is counted from the valued amount."
-msgstr "%(date)s veya öncesine tarihli şu kayıtlarla sonraki tarihli kayıtlar arasında mutabakat yapılmış: %(names)s. Ödemenin kur farkı değerlenmiş tutardan hesaplansın diye bu mutabakatı geri alın, değerlemeyi onaylayın, sonra yeniden mutabakat yapın."
-
-#. module: complete_l10n_tr_revaluation
-#. odoo-python
 #: code:addons/complete_l10n_tr_revaluation/models/account_move.py:0
 msgid "This entry is valued by the currency valuation \"%s\": reverse that valuation before resetting the entry to draft."
 msgstr "Bu kayıt \"%s\" kur değerlemesiyle değerlenmiş: kaydı taslağa döndürmeden önce o değerlemenin ters kaydını alın."
@@ -508,9 +577,19 @@ msgid "This posts a reversing entry of the valuation. Continue?"
 msgstr "Bu işlem değerlemenin ters kaydını onaylar. Devam edilsin mi?"
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_move__tr_reval_kind__valuation
+msgid "Valuation"
+msgstr "Değerleme"
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__date
 msgid "Valuation date"
 msgstr "Değerleme Tarihi"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move__tr_reval_kind
+msgid "Valuation entry kind"
+msgstr "Değerleme Kaydı Türü"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__move_line_id
@@ -521,6 +600,16 @@ msgstr "Değerleme Yevmiye Kalemi"
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__run_line_id
 msgid "Valuation line"
 msgstr "Değerleme Satırı"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_partial_reconcile__tr_reval_kind
+msgid "Valuation matching"
+msgstr "Değerleme Eşleştirmesi"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_partial_reconcile__tr_reval_kind__item
+msgid "Valuation of the item"
+msgstr "Kalemin değerlemesi"
 
 #. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__run_id
@@ -542,6 +631,11 @@ msgstr "Değerleme Payları"
 #: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_account_move_line__tr_reval_side
 msgid "Valuation side"
 msgstr "Değerleme Yönü"
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields.selection,name:complete_l10n_tr_revaluation.selection__account_partial_reconcile__tr_reval_kind__consume
+msgid "Valuation taken back"
+msgstr "Geri alınan değerleme"
 
 #. module: complete_l10n_tr_revaluation
 #: model_terms:ir.actions.act_window,help:complete_l10n_tr_revaluation.tr_reval_action

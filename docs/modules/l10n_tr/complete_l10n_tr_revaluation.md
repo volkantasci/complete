@@ -48,46 +48,58 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   and their provisions, question 2), 159, 340, 349 (advances), 302, 402 (deferred leasing
   costs). Cash prefixes (Efektif Alış): 100. Only lines whose currency is not the company
   currency are valued.
-- **Book balance**: on an account that is not reconcilable (bank, cash, notes, loans) the sum
-  of the posted lines up to the date, by account, partner and currency (balance and amount in
-  currency). On a reconcilable account (120, 320, 102997, 103 ...) the open amounts (residual in
-  liras and in currency) of the posted lines up to the date, so a USD invoice paid by a payment
-  in liras is not valued twice.
-- **Later payments come out right.** The Community books the exchange difference of a payment
-  against the rate between the open item's amount in currency and its amount in liras. The run
-  therefore splits each line's difference over the open items it covers (shares, kept on
-  `complete.tr.revaluation.share`):
-  - a share that lowers the open item's lira amount (a loss on a receivable, a gain on a
-    payable) is reconciled with the item when the entry is posted (a partial in liras only, as
-    the Community's own exchange difference lines are), so the item's lira residual is the
-    valued amount;
-  - a share that raises it (a gain on a receivable, a loss on a payable) cannot be reconciled
-    with an item of the same side; it stays open with the item's currency and zero amount in
-    currency, and when the item is later reconciled (payment, credit note, statement) the module
-    first reconciles the share with the counterpart, in proportion to the part of the item that
-    is settled. The Community then books only the difference since the valuation.
+- **Book balance at the date**: on an account that is not reconcilable (bank, cash, notes,
+  loans) the sum of the posted lines up to the date, by account, partner and currency. On a
+  reconcilable account (120, 320, 102997, 103 ...) the amounts open at the end of the date:
+  each line's balance less the partials with entries dated on or before the date (an exchange
+  difference entry, which the Community dates at the end of the month, and a correction below
+  count from the date of the reconciliation they belong to). Items paid after the date are
+  therefore valued as they stood at the date, so a December valuation can be prepared in
+  January after January payments. A USD invoice paid in liras is not valued twice. The entries
+  of a reversed run (valuation, corrections and reversals) are left out whatever the reversal's
+  date: a reversed run counts as never posted.
+- **Later settlements come out right.** The Community books the exchange difference of a
+  settlement from the rate between the open item's amount in currency and in liras. The run
+  splits each line's difference over the open items (shares, `complete.tr.revaluation.share`):
+  - a share that lowers the item's lira amount (a loss on a receivable, a gain on a payable) is
+    matched with the item when the run is posted (a partial in liras only, as the Community's
+    own exchange difference lines are), so the item carries the valued amount;
+  - a share that raises it (a gain on a receivable, a loss on a payable) cannot be matched with
+    an item of the same side and stays open. After every reconciliation the module looks at the
+    new partials of each valued item and, in proportion to the amount in currency each partial
+    took from the item, takes that part of the share back with a correction entry ("Settled
+    since the valuation"), matched with the valuation line and dated with the settlement (the
+    date of the Community's exchange difference entry). Measuring what each item actually
+    received, rather than predicting it, keeps a payment for several invoices, a credit note, a
+    payment in liras or in a third currency, and a credit note that cancels the invoice exact.
+    The correction's profit or loss first offsets the Community's exchange difference of the
+    same partial, so a payment shows only the difference since the valuation; what is left goes
+    by side, a debit to 656 and a credit to 646.
+  - when the run is posted after settlements dated after its date (the year-end prepared in
+    January), the same correction is made at posting for each such partial: the year gets the
+    valuation at the date, the following period only the difference since it.
   Example (the test): 100 USD invoiced at 30.00, valued at 32.00 (gain 200 on 646), paid at
-  33.00: the payment books a further gain of 100, 300 in all, and every receivable line ends at
-  zero in liras and in USD.
-  The valuation line on the account carries the partner, the currency, no amount in currency and
-  the lira difference; a run line with shares in both directions (two invoices of one partner at
-  rates on both sides of the valuation rate) gives two entry lines, one each way, so that each
-  can be matched; the gain or loss goes net to 646 or 656, one line per currency and side.
+  33.00: the Community books 300 and the correction takes back 200, so the payment's period
+  shows a gain of 100, 300 in all, and every receivable line ends at zero in liras and in USD.
+  The valuation line carries the partner, the currency, no amount in currency and the lira
+  difference; a group with differences of both signs (an invoice and a credit note, or invoices
+  at rates on both sides of the valuation rate) gives one debit and one credit entry line.
+  Gains and losses are booked gross: 646 and 656 lines by currency, rate and side, never netted
+  between partners.
+- **Undoing a settlement**: when a partial of a valued item is removed (unreconcile, by any user
+  who may do so), its corrections are reversed and the share is open again; a lowering share's
+  matching with the item is restored, since undoing a payment does not undo the valuation.
 - **Second run** on the same date: the posted run's lines are in the book balance (and its open
-  shares in the open items' amounts), so only what changed is proposed; with no change there is
-  nothing to post.
-- **Reversal**: a posted run is reversed by a reversing entry (Community reversal with cancel:
-  the run's partials are undone, its lines reconciled with their reversal), dated on the run's
-  date by default; the run is then reversed. A run whose valued items have been reconciled since
-  (paid) is not reversed: reverse the payment's reconciliation first. Reversing the run's entry
-  from the entry form goes the same way.
-- **Guards**: an entry is refused while a valued open item dated on or before the date has been
-  reconciled with an entry dated after it (valued in January for December after a January
-  payment: unreconcile the payment, post the valuation, reconcile again, so the payment's
-  exchange difference is computed from the valued amount). The Community's exchange difference
-  entries, which it dates at the end of the month of a past-dated payment, do not count. The draft is checked again at
-  posting; a run whose balances changed meanwhile must be computed again. A posted run's entry
-  is not reset to draft (reverse the run).
+  shares in the open items' amounts), so only what changed is proposed. A run is refused while a
+  posted run dated after it exists (it would be counted twice).
+- **Reversal**: a posted run is reversed by a reversing entry (Community reversal with cancel),
+  dated on the run's date or on the reversal date given; the corrections made at posting are
+  reversed with it. A run whose items were settled after it was posted is not reversed: undo
+  that reconciliation first. Corrections are not reversed by hand.
+- **Guards**: the draft is checked again at posting; a run whose balances changed meanwhile
+  must be computed again. A posted run's entries are not reset to draft (reverse the run), nor
+  is a valued invoice. The run and the settings warn when the company's exchange gain and loss
+  accounts are not 646 and 656.
 - **Menus and groups**: Invoicing > Accounting > Currency Valuation (Türkiye) lists the runs;
   the prefixes are in Invoicing > Configuration > Settings, section "Currency valuation
   (Türkiye)". Accountants (`account.group_account_user`) create, compute, post and reverse runs;
@@ -101,6 +113,9 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   practice of some companies, ters kayıt) is not built: the open shares already make payments
   come out right.
 - Partner-level netting across accounts is not done; each account is valued on its own.
+- When one reconciliation settles two valued items against the same Community exchange
+  difference entry, both corrections offset that entry; the result is right, only the split
+  between 646 and 656 may differ from a manual entry.
 
 ## Questions for an accountant
 
@@ -111,8 +126,9 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
 5. Is the valuation rate the bulletin dated on the valuation day (31 December), not the
    bulletin of the previous working day? (yes = as built)
 6. Are loans (300, 303, 400) valued with their partner (the bank) kept on the line? (yes)
-7. Should the gain and the loss of one account be shown gross (646 and 656 both) rather than
-   net per account, partner and currency? (no = net, as built)
+7. When a valued item is settled, may the correction of the valuation offset the
+   Community's exchange difference on 646 or 656 rather than be shown separately? (yes = as
+   built)
 8. Are deposits and guarantees given and taken (126, 226, 326, 426) valued? (yes = as built)
 9. Should a run reverse itself automatically on the first day of the next period? (no)
 10. Are long-term receivables and payables (220-236, 400-436) valued like short-term ones? (yes)

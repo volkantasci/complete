@@ -9,3 +9,4 @@ class ResConfigSettings(models.TransientModel):
     tr_reval_prefixes = fields.Char(related='company_id.tr_reval_prefixes', readonly=False)
     tr_reval_cash_prefixes = fields.Char(related='company_id.tr_reval_cash_prefixes',
                                          readonly=False)
+    tr_reval_account_warning = fields.Char(related='company_id.tr_reval_account_warning')
