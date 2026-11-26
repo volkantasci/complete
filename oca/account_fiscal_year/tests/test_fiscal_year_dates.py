@@ -113,7 +113,9 @@ class TestFiscalYearDates(common.TransactionCase):
         """The fiscal year is searched as superuser, but the caller does not get
         that superuser record: a plain internal user, who may not read fiscal
         years, gets the dates without a record; an accountant gets the record in
-        their own environment."""
+        their own environment; an accountant of another company, who may read
+        fiscal years but not this company's (the multi-company rule hides it),
+        gets the dates without a record."""
         to_date = fields.Date.to_date
         fiscal_year = self.FiscalYear.create(
             {
@@ -131,7 +133,20 @@ class TestFiscalYearDates(common.TransactionCase):
             login="fy_accountant",
             groups="base.group_user,account.group_account_user",
         )
-        for user in (plain_user, accountant):
+        other_company = self.env["res.company"].create({"name": "FY Other Co"})
+        other_accountant = common.new_test_user(
+            self.env,
+            login="fy_other_accountant",
+            groups="base.group_user,account.group_account_user",
+            company_id=other_company.id,
+            company_ids=[Command.set(other_company.ids)],
+        )
+        self.assertTrue(
+            self.FiscalYear.with_user(other_accountant).has_access("read"),
+            "the other company's accountant may read fiscal years",
+        )
+        self.assertFalse(fiscal_year.with_user(other_accountant).has_access("read"))
+        for user in (plain_user, accountant, other_accountant):
             with self.subTest(user=user.login):
                 bounds = self.company.with_user(user).compute_fiscalyear_dates(
                     to_date("2017-06-01")
@@ -140,7 +155,7 @@ class TestFiscalYearDates(common.TransactionCase):
                     (bounds["date_from"], bounds["date_to"]),
                     (to_date("2017-02-01"), to_date("2018-01-31")),
                 )
-                if user == plain_user:
+                if user != accountant:
                     self.assertNotIn("record", bounds)
                     continue
                 record = bounds["record"]

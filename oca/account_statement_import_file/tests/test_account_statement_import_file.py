@@ -97,8 +97,10 @@ class TestAccountStatementImportFile(common.TransactionCase):
                 "2222222222", self.eur_currency
             )
 
-    def test_import_two_statements_in_file_order(self):
-        """A file with two statements gives both, in the order of the file."""
+    def test_import_statements_in_file_order(self):
+        """A file with three statements gives them all, in the order of the
+        file: B, C, A, which is neither their date order (C, B, A; or A, B, C
+        backwards) nor their name order (A, B, C; or C, B, A backwards)."""
         currency_code = (self.journal_1.currency_id or self.env.company.currency_id).name
 
         def statement(name, day, unique_id):
@@ -119,8 +121,9 @@ class TestAccountStatementImportFile(common.TransactionCase):
             currency_code,
             "1111111111",
             [
-                statement("Two-statements B", "2026-01-31", "two-st-b-1"),
-                statement("Two-statements A", "2026-02-28", "two-st-a-1"),
+                statement("File-order B", "2026-02-28", "file-order-b-1"),
+                statement("File-order C", "2026-01-31", "file-order-c-1"),
+                statement("File-order A", "2026-03-31", "file-order-a-1"),
             ],
         )
         Wizard = type(self.env["account.statement.import"])
@@ -128,7 +131,17 @@ class TestAccountStatementImportFile(common.TransactionCase):
             result = self.import_wizard._import_file()
         statements = self.env["account.bank.statement"].browse(result["statement_ids"])
         self.assertEqual(
-            statements.mapped("name"), ["Two-statements B", "Two-statements A"]
+            statements.mapped("name"), ["File-order B", "File-order C", "File-order A"]
+        )
+        # neither the date order nor the name order, either way
+        self.assertNotIn(
+            statements.ids,
+            [
+                statements.sorted("date").ids,
+                statements.sorted("date", reverse=True).ids,
+                statements.sorted("name").ids,
+                statements.sorted("name", reverse=True).ids,
+            ],
         )
         self.assertEqual(statements.journal_id, self.journal_1)
 
