@@ -13,7 +13,7 @@ the run is posted, for settlements dated after the valuation date, or later) a c
 takes the settled part of the share back, so that the Community's exchange difference of the
 settlement plus the correction is exactly the difference since the valuation.
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 from odoo import Command, api, fields, models
 from odoo.addons.complete_l10n_tr_rates.models.tcmb_bulletin import TR_RATE_KINDS
@@ -28,6 +28,11 @@ def tr_format_rate(rate):
     text = f'{rate:.6f}'.rstrip('0')
     whole, _dot, decimals = text.partition('.')
     return f'{whole}.{decimals.ljust(4, "0")}'
+
+
+# set by the run's own actions; a user does not write them
+TR_RUN_PROTECTED = frozenset(('state', 'move_id', 'reversal_move_id', 'gain_account_id',
+                              'loss_account_id', 'company_id'))
 
 
 def tr_item_side_currency(partial, item):
@@ -80,10 +85,12 @@ class CompleteTrRevaluation(models.Model):
                                       copy=False, help='646, set when the entry is made.')
     loss_account_id = fields.Many2one('account.account', string='Loss account', readonly=True,
                                       copy=False, help='656, set when the entry is made.')
-    total_gain = fields.Monetary(compute='_compute_tr_totals', currency_field='currency_id',
-                                 string='Gains (646)')
-    total_loss = fields.Monetary(compute='_compute_tr_totals', currency_field='currency_id',
-                                 string='Losses (656)')
+    total_gain = fields.Monetary(
+        compute='_compute_tr_totals', currency_field='currency_id', string='Gains (646)',
+        help='What the entry books to 646, gross; before the entry, the gains of the lines.')
+    total_loss = fields.Monetary(
+        compute='_compute_tr_totals', currency_field='currency_id', string='Losses (656)',
+        help='What the entry books to 656, gross; before the entry, the losses of the lines.')
     account_warning = fields.Char(compute='_compute_tr_account_warning',
                                   string='Exchange accounts warning')
 
@@ -93,12 +100,17 @@ class CompleteTrRevaluation(models.Model):
             run.name = self.env._('Currency valuation %s', format_date(self.env, run.date)) \
                 if run.date else self.env._('Currency valuation')
 
-    @api.depends('line_ids.difference')
+    @api.depends('line_ids.difference', 'move_id.line_ids.balance')
     def _compute_tr_totals(self):
         for run in self:
-            differences = run.line_ids.mapped('difference')
-            run.total_gain = sum(d for d in differences if d > 0)
-            run.total_loss = -sum(d for d in differences if d < 0)
+            if run.move_id:
+                # the 646 and 656 lines of the entry: gains and losses gross, as booked
+                differences = [-ml.balance for ml in run.move_id.line_ids
+                               if not ml.tr_reval_line_id]
+            else:
+                differences = run.line_ids.mapped('difference')
+            run.total_gain = run.currency_id.round(sum(d for d in differences if d > 0))
+            run.total_loss = run.currency_id.round(-sum(d for d in differences if d < 0))
 
     @api.depends('correction_move_ids')
     def _compute_tr_correction_count(self):
@@ -110,6 +122,26 @@ class CompleteTrRevaluation(models.Model):
     def _compute_tr_account_warning(self):
         for run in self:
             run.account_warning = run.company_id._tr_reval_account_warning()
+
+    def write(self, vals):
+        if not self.env.context.get('tr_reval_run_write'):
+            protected = TR_RUN_PROTECTED & set(vals)
+            if protected:
+                raise UserError(self.env._(
+                    'The status, the entries and the accounts of a valuation run are set by '
+                    'its actions (%s).', ', '.join(sorted(protected))))
+            for run in self:
+                if run.state == 'draft' and not run.move_id:
+                    continue
+                allowed = {'reversal_date'} if run.state == 'posted' else set()
+                if set(vals) - allowed:
+                    raise UserError(self.env._(
+                        'The run "%s" has an entry: discard the draft entry to change it, or '
+                        'reverse the posted run.', run.name))
+        return super().write(vals)
+
+    def _tr_write(self, vals):
+        return self.with_context(tr_reval_run_write=True).write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _unlink_tr_only_drafts(self):
@@ -388,6 +420,27 @@ class CompleteTrRevaluation(models.Model):
         if not gain_account or not loss_account:
             raise UserError(self.env._(
                 'Set the exchange gain and loss accounts (646 and 656) in the settings.'))
+        lines, shares = self._tr_entry_values(collected, gain_account, loss_account)
+        if not lines:
+            raise UserError(self.env._('There is no difference to book.'))
+        commands = [Command.create(values) for values in lines]
+        move = self.env['account.move'].with_company(company).create({
+            'move_type': 'entry', 'journal_id': journal.id, 'date': self.date,
+            'ref': self.name, 'tr_revaluation_id': self.id, 'tr_reval_kind': 'valuation',
+            'line_ids': commands})
+        by_sign = {(ml.tr_reval_line_id.id, ml.tr_reval_side): ml.id
+                   for ml in move.line_ids if ml.tr_reval_line_id}
+        for values in shares:
+            values['move_line_id'] = by_sign[(values['run_line_id'], values.pop('sign'))]
+        self.env['complete.tr.revaluation.share'].sudo().create(shares)
+        self._tr_write({'move_id': move.id, 'journal_id': journal.id,
+                        'gain_account_id': gain_account.id, 'loss_account_id': loss_account.id})
+        return self.action_tr_open_move()
+
+    def _tr_entry_values(self, collected, gain_account, loss_account):
+        """([journal item values], [share values]) of the run's entry: by line and side on the
+        valued accounts, 646 and 656 gross by currency, rate and side."""
+        self.ensure_one()
         commands = []
         shares = []
         # gains and losses are kept apart (646 and 656 gross), by currency and rate
@@ -413,31 +466,18 @@ class CompleteTrRevaluation(models.Model):
                 amount = self.currency_id.round(amount)
                 if self.currency_id.is_zero(amount):
                     continue
-                commands.append(Command.create({
+                commands.append({
                     'name': label, 'account_id': line.account_id.id,
                     'partner_id': line.partner_id.id, 'currency_id': line.currency_id.id,
                     'amount_currency': 0.0, 'balance': amount,
-                    'tr_reval_line_id': line.id, 'tr_reval_side': sign}))
+                    'tr_reval_line_id': line.id, 'tr_reval_side': sign})
                 counterparts[(line.currency_id, line.rate_kind, line.rate, label,
                               amount > 0)] -= amount
         for (currency, _kind, _rate, label, _gain), amount in counterparts.items():
-            commands.append(Command.create({
+            commands.append({
                 'name': label, 'account_id': (gain_account if amount < 0 else loss_account).id,
-                'currency_id': currency.id, 'amount_currency': 0.0, 'balance': amount}))
-        if not commands:
-            raise UserError(self.env._('There is no difference to book.'))
-        move = self.env['account.move'].with_company(company).create({
-            'move_type': 'entry', 'journal_id': journal.id, 'date': self.date,
-            'ref': self.name, 'tr_revaluation_id': self.id, 'tr_reval_kind': 'valuation',
-            'line_ids': commands})
-        by_sign = {(ml.tr_reval_line_id.id, ml.tr_reval_side): ml.id
-                   for ml in move.line_ids if ml.tr_reval_line_id}
-        for values in shares:
-            values['move_line_id'] = by_sign[(values['run_line_id'], values.pop('sign'))]
-        self.env['complete.tr.revaluation.share'].sudo().create(shares)
-        self.write({'move_id': move.id, 'gain_account_id': gain_account.id,
-                    'loss_account_id': loss_account.id})
-        return self.action_tr_open_move()
+                'currency_id': currency.id, 'amount_currency': 0.0, 'balance': amount})
+        return commands, shares
 
     def action_tr_open_move(self):
         self.ensure_one()
@@ -461,14 +501,16 @@ class CompleteTrRevaluation(models.Model):
 
     def action_tr_post(self):
         for run in self:
-            if not run.move_id:
-                run.action_tr_create_entry()
+            if run.state != 'draft' or not run.move_id:
+                raise UserError(self.env._(
+                    'Create the entry of the run "%s" and review it before posting.', run.name))
             if run.move_id.state == 'draft':
                 run.move_id.action_post()
         return True
 
     def action_tr_reverse(self):
         for run in self:
+            run._tr_check_reversible()
             run.move_id._reverse_moves(
                 [{'date': run.reversal_date or run.date,
                   'ref': self.env._('Reversal of %s', run.name)}], cancel=True)
@@ -482,24 +524,39 @@ class CompleteTrRevaluation(models.Model):
             if run.state != 'draft':
                 raise UserError(self.env._('The run "%s" is already posted.', run.name))
             run._tr_refuse_later()
-            run._tr_refuse_stale()
-            move_lines = run.move_id.line_ids
-            booked = defaultdict(float)
-            for move_line in move_lines.filtered('tr_reval_line_id'):
-                booked[move_line.tr_reval_line_id] += move_line.balance
-            for line in run.line_ids:
-                if run.currency_id.compare_amounts(booked[line], line.difference):
-                    raise UserError(self.env._(
-                        'The draft entry of "%(run)s" no longer books %(line)s as computed. '
-                        'Discard the draft entry and create it again.',
-                        run=run.name, line=line.display_name))
-            for share_line in move_lines.filtered('tr_reval_share_ids'):
-                if run.currency_id.compare_amounts(
+            collected = run._tr_refuse_stale()
+            move = run.move_id
+            changed = self.env._(
+                'The draft entry of "%s" is not the one the run made (its date, journal, '
+                'accounts, partners, currencies or amounts were changed): discard it and create '
+                'it again.', run.name)
+            if move.date != run.date or move.journal_id != run.journal_id:
+                raise UserError(changed)
+            expected, shares = run._tr_entry_values(
+                collected, run.gain_account_id, run.loss_account_id)
+            currency = run.currency_id
+
+            def key(account, partner, line_currency, balance, amount_currency, run_line,
+                    currency=currency):
+                return (account, partner or False, line_currency, currency.round(balance),
+                        line_currency and round(amount_currency, 6), run_line or False)
+            wanted = Counter(key(v['account_id'], v.get('partner_id'), v['currency_id'],
+                                 v['balance'], v['amount_currency'], v.get('tr_reval_line_id'))
+                             for v in expected)
+            booked = Counter(key(ml.account_id.id, ml.partner_id.id, ml.currency_id.id,
+                                 ml.balance, ml.amount_currency, ml.tr_reval_line_id.id)
+                             for ml in move.line_ids)
+            if wanted != booked:
+                raise UserError(changed)
+            made = self.env['complete.tr.revaluation.share'].sudo().search(
+                [('run_id', '=', run.id)])
+            if len(made) != len(shares):
+                raise UserError(changed)
+            for share_line in move.line_ids.filtered('tr_reval_share_ids'):
+                if currency.compare_amounts(
                         sum(share_line.tr_reval_share_ids.mapped('amount')),
                         abs(share_line.balance)):
-                    raise UserError(self.env._(
-                        'The draft entry of "%s" was changed: discard it and create it again.',
-                        run.name))
+                    raise UserError(changed)
 
     def _tr_after_post(self):
         """Settle the shares: the part of an item settled after the date is taken back by a
@@ -548,7 +605,7 @@ class CompleteTrRevaluation(models.Model):
                     if left > 0:
                         Share._tr_match(share.move_line_id, item, left, share, 'item')
                 share.write(values)
-            run.state = 'posted'
+            run._tr_write({'state': 'posted'})
 
     def _tr_late_partials(self, item, cache):
         """The partials that settled part of ``item`` in currency after the date."""
@@ -609,7 +666,7 @@ class CompleteTrRevaluation(models.Model):
         reversals.sudo().write({'tr_revaluation_id': self.id, 'tr_reval_kind': 'reversal'})
         Share.search([('run_id', '=', self.id)]).amount_open = 0.0
         reversal = reversals.filtered(lambda m: m.reversed_entry_id == self.move_id)
-        self.write({'state': 'reversed', 'reversal_move_id': reversal[:1].id})
+        self._tr_write({'state': 'reversed', 'reversal_move_id': reversal[:1].id})
 
 
 class CompleteTrRevaluationLine(models.Model):
@@ -660,12 +717,18 @@ class CompleteTrRevaluationLine(models.Model):
                 line.currency_id.name)))
 
     def write(self, vals):
-        if 'rate' in vals:
-            for line in self:
-                if line.run_id.state != 'draft' or line.run_id.move_id:
-                    raise UserError(self.env._(
-                        'The rate is changed only on a draft run without an entry.'))
+        for line in self:
+            if line.run_id.state != 'draft' or line.run_id.move_id:
+                raise UserError(self.env._(
+                    'The lines are changed only on a draft run without an entry.'))
         return super().write(vals)
+
+    @api.ondelete(at_uninstall=False)
+    def _unlink_tr_only_open_runs(self):
+        for line in self:
+            if line.run_id.state != 'draft' or line.run_id.move_id.exists():
+                raise UserError(self.env._(
+                    'The lines are deleted only on a draft run without an entry.'))
 
     def _tr_key(self):
         return (self.account_id, self.partner_id, self.currency_id)

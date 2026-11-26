@@ -46,12 +46,12 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_tr_open_corrections" type="object"
-                                class="oe_stat_button" icon="fa-exchange"
+                                class="oe_stat_button" icon="swap_horiz"
                                 invisible="not correction_count">
                             <field name="correction_count" widget="statinfo" string="Corrections"/>
                         </button>
                         <button name="action_tr_open_move" type="object" class="oe_stat_button"
-                                icon="fa-book" invisible="not move_id">
+                                icon="book" invisible="not move_id">
                             <field name="move_state" widget="statinfo" string="Entry"/>
                         </button>
                     </div>
