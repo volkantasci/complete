@@ -90,7 +90,9 @@ module leaves to the accountant.
   document entered it (its carrying value, kept on the document), so no lira balance stays on a
   sub-account after the document left it. The difference goes to the company's exchange gain or
   loss account (646 Kambiyo Kârları, 656 Kambiyo Zararları). Moves between two state accounts
-  keep the carrying value.
+  keep the carrying value. "The rate of the operation date" is what the Community returns for
+  that date (`res.currency._convert`); in Odoo 20 a rate record dated D applies to the days
+  after D, so the rates module decides which bulletin feeds which day.
 - **Bordro.** Operation, date, partner (receiving, endorsing, giving, returning), journal
   (collected, paid; the bank for collection and collateral), documents. Totals by currency and
   the average due date (ortalama vade):
@@ -111,7 +113,27 @@ module leaves to the accountant.
 ## Menus
 
 Invoicing > Cheques and Notes (Türkiye) > Portfolio, Bordros, Due Calendar, Analysis;
-Invoicing > Configuration > Cheques and Notes (Türkiye) opens the settings.
+Invoicing > Configuration > Cheques and Notes (Türkiye) opens the Invoicing settings, block
+"Cheques and Notes (Türkiye)" (accounts, journal, a button that creates the defaults). The
+portfolio opens as a list grouped by state (open documents), with kanban by state, calendar of
+due dates, pivot (state by currency) and graph (due month by currency) views; the list sums the
+amount per group.
+
+## Differences from the dispatch
+
+- **Exchange differences at each operation.** The dispatch asks for lira at the rate of the
+  operation date on every line. VUK art. 280 values foreign currency at the rate of the
+  transaction for a transaction with a third party, but a sub-account must not keep a lira
+  balance once the document has left it; so the line leaving a state account takes the carrying
+  value and the difference goes to 646/656 (question 3, 4).
+- **Taken back from the bank** is an operation of its own (collection or collateral back to the
+  portfolio), and an endorsed cheque can come back unpaid from the supplier: both are needed in
+  practice and were not listed.
+
+## Screens
+
+On demand (`TR2_SCREENS=1`, tag `complete_l10n_tr_cheques_screens`), in the Turkish demo
+company: 32 a receiving bordro with two cheques, 33 the portfolio grouped by state.
 
 ## Left open (later)
 

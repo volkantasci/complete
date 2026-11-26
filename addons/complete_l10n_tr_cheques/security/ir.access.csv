@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+tr_cheque_billing,Cheques and notes: billing,complete.tr.cheque,account.group_account_invoice,crud,
+tr_cheque_reader,Cheques and notes: readers,complete.tr.cheque,account.group_account_readonly,r,
+tr_cheque_company,Cheques and notes: own companies,complete.tr.cheque,,crud,"[('company_id', 'in', company_ids)]"
+tr_cheque_operation_billing,Cheque operations: billing,complete.tr.cheque.operation,account.group_account_invoice,cru,
+tr_cheque_operation_reader,Cheque operations: readers,complete.tr.cheque.operation,account.group_account_readonly,r,
+tr_cheque_operation_company,Cheque operations: own companies,complete.tr.cheque.operation,,crud,"[('company_id', 'in', company_ids)]"
+tr_bordro_billing,Bordros: billing,complete.tr.cheque.bordro,account.group_account_invoice,crud,
+tr_bordro_reader,Bordros: readers,complete.tr.cheque.bordro,account.group_account_readonly,r,
+tr_bordro_company,Bordros: own companies,complete.tr.cheque.bordro,,crud,"[('company_id', 'in', company_ids)]"

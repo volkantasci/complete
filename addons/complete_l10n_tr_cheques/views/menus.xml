@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="tr_cheque_menu_root" name="Cheques and Notes (Türkiye)"
+              parent="account.menu_finance" sequence="3"
+              groups="account.group_account_invoice,account.group_account_readonly"/>
+    <menuitem id="tr_cheque_menu_portfolio" parent="tr_cheque_menu_root" sequence="10"
+              action="tr_cheque_action"/>
+    <menuitem id="tr_cheque_menu_bordro" parent="tr_cheque_menu_root" sequence="20"
+              action="tr_bordro_action"/>
+    <menuitem id="tr_cheque_menu_calendar" parent="tr_cheque_menu_root" sequence="30"
+              action="tr_cheque_calendar_action"/>
+    <menuitem id="tr_cheque_menu_analysis" parent="tr_cheque_menu_root" sequence="40"
+              action="tr_cheque_analysis_action"/>
+
+    <record id="tr_cheque_settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'account'}</field>
+    </record>
+    <menuitem id="tr_cheque_menu_settings" name="Cheques and Notes (Türkiye)"
+              parent="account.menu_finance_configuration" sequence="5"
+              action="tr_cheque_settings_action" groups="account.group_account_manager"/>
+</odoo>

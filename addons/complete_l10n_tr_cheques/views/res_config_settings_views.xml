@@ -1,0 +1,66 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_cheque_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.tr.cheques</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='bank_cash']/.." position="after">
+                <block title="Cheques and Notes (Türkiye)" id="tr_cheques_settings">
+                    <setting id="tr_cheques_accounts" string="Accounts of each state"
+                             help="The account of each place of a cheque or note, and the journal of their entries.">
+                        <div class="content-group">
+                                    <div class="row mt8">
+                                        <label for="tr_chq_portfolio_account_id" class="col-lg-5 o_light_label" string="Cheques in portfolio"/>
+                                        <field name="tr_chq_portfolio_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_chq_collection_account_id" class="col-lg-5 o_light_label" string="Cheques sent for collection"/>
+                                        <field name="tr_chq_collection_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_chq_collateral_account_id" class="col-lg-5 o_light_label" string="Cheques given as collateral"/>
+                                        <field name="tr_chq_collateral_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_chq_unpaid_account_id" class="col-lg-5 o_light_label" string="Unpaid cheques"/>
+                                        <field name="tr_chq_unpaid_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_note_portfolio_account_id" class="col-lg-5 o_light_label" string="Notes in portfolio"/>
+                                        <field name="tr_note_portfolio_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_note_collection_account_id" class="col-lg-5 o_light_label" string="Notes sent for collection"/>
+                                        <field name="tr_note_collection_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_note_collateral_account_id" class="col-lg-5 o_light_label" string="Notes given as collateral"/>
+                                        <field name="tr_note_collateral_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_note_unpaid_account_id" class="col-lg-5 o_light_label" string="Protested notes"/>
+                                        <field name="tr_note_unpaid_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_chq_issued_account_id" class="col-lg-5 o_light_label" string="Issued cheques"/>
+                                        <field name="tr_chq_issued_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_note_issued_account_id" class="col-lg-5 o_light_label" string="Issued notes"/>
+                                        <field name="tr_note_issued_account_id"/>
+                                    </div>
+                                    <div class="row mt8">
+                                        <label for="tr_chq_journal_id" class="col-lg-5 o_light_label" string="Journal"/>
+                                        <field name="tr_chq_journal_id"/>
+                                    </div>
+                        </div>
+                        <button name="action_tr_chq_create_defaults" type="object"
+                                string="Create the Default Accounts" class="btn-link" icon="oi-arrow-right"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
