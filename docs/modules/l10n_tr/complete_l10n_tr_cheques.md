@@ -1,0 +1,144 @@
+# complete_l10n_tr_cheques: the cheque and note portfolio of Türkiye
+
+The portfolio (Çek ve Senet Portföyü) of a Turkish company: cheques and notes (bono, emre
+muharrer senet) received from customers and given to suppliers, each followed from state to
+state with an entry for every move, on the uniform chart (Tekdüzen Hesap Planı) of the MSUGT and
+the Community chart `tr` (six-digit codes: 101 becomes 101000 on a company). The cheque and the
+note are those of the Turkish Commercial Code (TTK art. 776 ff. for the note, 780 ff. for the
+cheque); a cheque is payable at sight, so a post-dated cheque is followed by its due date (vade)
+as the trade does.
+
+## What the regulation and the practice ask
+
+| Document | Ledger (MSUGT) | Side |
+|---|---|---|
+| Cheque received | 101 Alınan Çekler | asset |
+| Cheque issued (own, also post-dated) | 103 Verilen Çekler ve Ödeme Emirleri (-) | contra-asset, credit |
+| Note received | 121 Alacak Senetleri | asset |
+| Note issued | 321 Borç Senetleri | liability |
+
+The trade follows each received document in sub-accounts by where it is: in the portfolio, at
+a bank for collection (tahsile verilen), at a bank as collateral (teminata verilen), and, when
+unpaid, as a doubtful receivable. Textbook MSUGT practice moves a cheque without funds
+(karşılıksız) and a protested note (protestolu) to 128 Şüpheli Ticari Alacaklar; a provision
+(129, 654) is set aside only once the conditions of VUK art. 323 are met (litigation), which this
+module leaves to the accountant.
+
+## Choices
+
+- **Own model, not `account.payment` nor `l10n_latam_check`.** `l10n_latam_check` depends only
+  on `account`, so it would be installable, but it follows a cheque by the journal of its last
+  payment (a cash journal per place), knows no collateral, protest or note, creates its journals
+  only for Argentina and validates the drawer by the company country's VAT rules. In Odoo 20 an
+  `account.payment` posts no entry unless its method line has an outstanding account; making
+  each state a journal with payments would put four journals per kind in the dashboard and
+  still not give a state machine. The module therefore has its own documents
+  (`complete.tr.cheque`), history lines and bordros, and posts ordinary journal entries.
+- **Every operation is a bordro.** A bordro (`complete.tr.cheque.bordro`) applies one
+  operation to one or more documents on one date and posts one entry; the buttons of a
+  document's form open a bordro with that document. The history of a document lists every
+  operation with its date, state before and after, bordro and entry; the chatter (mail.thread)
+  tracks the state.
+- **States and operations.** Received cheques and notes: draft, portfolio, sent for collection,
+  given as collateral, endorsed, collected, unpaid, returned. Issued: draft, given, paid,
+  returned. An operation the state does not allow is refused with a UserError naming the
+  document, its state and the operation.
+
+| Operation | From | To | Entry (received: debit new place, credit old place) |
+|---|---|---|---|
+| Received from a customer | draft | portfolio | 101/121 portfolio / 120 customer |
+| Returned to the customer | portfolio, unpaid | returned | 120 customer / state account |
+| Endorsed to a supplier (ciro) | portfolio | endorsed | 320 supplier / portfolio |
+| Sent to a bank for collection | portfolio | sent for collection | collection / portfolio |
+| Given to a bank as collateral | portfolio | collateral | collateral / portfolio |
+| Taken back from the bank | collection, collateral | portfolio | portfolio / collection or collateral |
+| Collected in cash | portfolio, unpaid | collected | cash journal account / state account |
+| Collected at the bank | portfolio, collection, collateral, unpaid | collected | bank account / state account |
+| Unpaid (karşılıksız, protestolu) | portfolio, collection, collateral, endorsed | unpaid | 128 sub-account / state account (endorsed: the supplier's payable, who hands it back) |
+| Own document given to a supplier | draft | given | 320 supplier / 103 or 321 |
+| Own document paid | given | paid | 103 or 321 / bank or cash account |
+| Own document returned to us | given | returned | 103 or 321 / 320 supplier |
+
+  The customer and supplier lines use the partner's receivable and payable accounts. Collected
+  and paid use the chosen journal's outstanding account (its payment method line, as
+  `account.payment` does) when it has one, else the journal's default account, so a company that
+  imports bank statements can match the statement line against the outstanding account.
+- **Accounts of each state** are company settings (Invoicing > Configuration > Settings,
+  block Cheques and Notes (Türkiye)), with defaults made at install, and when the chart `tr` is
+  loaded later, for every company on that chart. Accounts are created only where the code is
+  missing in the company:
+
+| Setting | Default | Why |
+|---|---|---|
+| Cheques in portfolio | 101001 Portföydeki Çekler | sub-account of 101 by place, the trade's usual split |
+| Cheques sent for collection | 101002 Tahsile Verilen Çekler | idem |
+| Cheques given as collateral | 101003 Teminata Verilen Çekler | idem |
+| Unpaid cheques | 128001 Karşılıksız Çekler | MSUGT: doubtful trade receivables |
+| Notes in portfolio | 121001 Portföydeki Senetler | sub-account of 121 by place |
+| Notes sent for collection | 121002 Tahsile Verilen Senetler | idem |
+| Notes given as collateral | 121003 Teminata Verilen Senetler | idem |
+| Unpaid notes | 128002 Protestolu Senetler | MSUGT: doubtful trade receivables |
+| Issued cheques | 103000 (the chart's 103) | one account; the history keeps each cheque |
+| Issued notes | 321000 (the chart's 321) | idem |
+| Journal | Çek ve Senet İşlemleri (CSI, miscellaneous) | all entries of the portfolio in one journal |
+
+  The new accounts take the parent of their ledger account (101000's parent for 101001 ...),
+  type current assets, not reconcilable.
+- **Foreign currency.** A document has a currency; each line carries the amount in that
+  currency. A line on a third party (customer, supplier, bank, cash) is valued at the Community
+  rate of the operation date; a state account is credited with the lira value at which the
+  document entered it (its carrying value, kept on the document), so no lira balance stays on a
+  sub-account after the document left it. The difference goes to the company's exchange gain or
+  loss account (646 Kambiyo Kârları, 656 Kambiyo Zararları). Moves between two state accounts
+  keep the carrying value.
+- **Bordro.** Operation, date, partner (receiving, endorsing, giving, returning), journal
+  (collected, paid; the bank for collection and collateral), documents. Totals by currency and
+  the average due date (ortalama vade):
+  `days = round_half_up(sum(w_i × (due_i − bordro date)) / sum(w_i))`, the average due date is
+  the bordro date plus `days`; `w_i` is the amount when all documents share a currency, else the
+  amount converted to the company currency at the bordro date. A due date before the bordro
+  date counts negative. The bordro prints as a PDF (QWeb) with its documents, totals and average.
+- **Reversal.** Only the last operation of its documents is reversed: the bordro's entry is
+  reversed (a reversing entry on the date chosen, by default the bordro's date) and every
+  document returns to its earlier state, place and carrying value. A bordro of several
+  documents is reversed as a whole; it is refused when any of its documents had a later
+  operation.
+- **Companies.** Documents, bordros, history lines and accounts carry a company; record rules
+  keep companies apart and a bordro takes only its company's documents.
+- **Access.** Billing users (Invoicing) create and operate; accounting readers read;
+  configuration needs the accounting administrator.
+
+## Menus
+
+Invoicing > Cheques and Notes (Türkiye) > Portfolio, Bordros, Due Calendar, Analysis;
+Invoicing > Configuration > Cheques and Notes (Türkiye) opens the settings.
+
+## Left open (later)
+
+- Year-end rediscount (reeskont) of notes, 122 and 322 (VUK art. 281, 285).
+- Valuation of foreign-currency documents at the period end (another module does period-end
+  valuation).
+- Bank charges and commission on collection, discounting (iskonto) of notes at a bank, partial
+  collection, the provision for doubtful receivables (129, 654), and the reconciliation of the
+  customer and supplier lines with invoices (done by hand from the partner's open items).
+- A separate own-cheque account per bank (103 sub-accounts by bank journal).
+
+## Questions for an accountant
+
+1. Should an unpaid cheque or note go to 128 at once (yes), rather than to a 101/121 sub-account
+   until legal action starts (no)?
+2. Should a returned unpaid cheque be credited back to the customer's 120 (yes), rather than kept
+   on 128 until settled (no)?
+3. Should foreign-currency differences on collection be booked to 646/656 at each operation
+   (yes), rather than left to the period-end valuation (no)?
+4. Should moves between portfolio, collection and collateral keep the carrying lira value (yes)
+   rather than be revalued at the operation date (no)?
+5. Should issued cheques be kept in one 103 account (yes) or in sub-accounts by bank (no)?
+6. Should a cheque collected at the bank be debited to the bank journal's outstanding account
+   when it has one (yes), rather than straight to 102 (no)?
+7. Should the average due date round half days up (yes), rather than down (no)?
+8. Should a bordro of several currencies weigh its average due date by lira value at the bordro
+   date (yes)?
+9. Should a cheque given as collateral be collectable by the bank directly (yes)?
+10. Should the sub-account codes 101001 to 101003, 121001 to 121003, 128001 and 128002 be kept
+    (yes)?
