@@ -15,6 +15,16 @@ msgstr ""
 "Content-Transfer-Encoding: \n"
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__gain_account_id
+msgid "646, set when the entry is made."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__loss_account_id
+msgid "656, set when the entry is made."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model_terms:ir.actions.act_window,help:complete_l10n_tr_revaluation.tr_reval_action
 msgid "A run values every balance carried in a foreign currency at the TCMB buying rate of its date and books the difference to 646 or 656 in a draft entry."
 msgstr ""
@@ -273,6 +283,11 @@ msgid "Forex Selling"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__gain_account_id
+msgid "Gain account"
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_revaluation.tr_reval_list
 msgid "Gains"
 msgstr ""
@@ -296,6 +311,11 @@ msgstr ""
 #: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation_line__rate
 #: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation_share__rate
 msgid "Liras for one unit of the currency."
+msgstr ""
+
+#. module: complete_l10n_tr_revaluation
+#: model:ir.model.fields,field_description:complete_l10n_tr_revaluation.field_complete_tr_revaluation__loss_account_id
+msgid "Loss account"
 msgstr ""
 
 #. module: complete_l10n_tr_revaluation

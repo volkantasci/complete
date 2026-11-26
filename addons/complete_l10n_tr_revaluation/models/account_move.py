@@ -1,6 +1,8 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 """Hooks of the valuation on entries, journal items and their matching."""
+from datetime import timedelta
+
 from odoo import api, fields, models
 from odoo.exceptions import UserError
 
@@ -167,8 +169,14 @@ class AccountPartialReconcile(models.Model):
                     and debit.parent_state == 'posted' and credit.parent_state == 'posted':
                 Share._tr_match(debit, credit, amount, share, 'item')
         for correction in corrections.exists():
+            # dated as the Community dates the reversal of its exchange difference: in the
+            # correction's period, or just after a lock date
+            date = correction.date
+            if lock_dates := correction._get_violated_lock_dates(
+                    date, correction._affect_tax_report()):
+                date = lock_dates[-1][0] + timedelta(days=1)
             reversal = correction.with_context(tr_reval_internal=True)._reverse_moves(
-                [{'date': correction.date,
+                [{'date': date,
                   'ref': self.env._('Reversal of %s', correction.ref or correction.name)}],
                 cancel=True)
             reversal.write({'tr_revaluation_id': correction.tr_revaluation_id.id,
