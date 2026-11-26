@@ -122,6 +122,46 @@ class TestActivityStatement(TransactionCase):
         )
         self.assertEqual(res, "30/09/2018")
 
+    def _deactivate_english(self):
+        """English inactive, Turkish active, as in a database set up in Turkish
+        (res.lang.write refuses it while users have English, hence SQL)."""
+        self.env["res.lang"]._activate_lang("tr_TR")
+        self.env.cr.execute("UPDATE res_lang SET active = FALSE WHERE code = 'en_US'")
+        self.env["res.lang"].invalidate_model(["active"])
+        self.env.transaction.invalidate_ormcache("stable")
+
+        def restore():
+            self.env.cr.execute(
+                "UPDATE res_lang SET active = TRUE WHERE code = 'en_US'"
+            )
+            self.env["res.lang"].invalidate_model(["active"])
+            self.env.transaction.invalidate_ormcache("stable")
+
+        self.addCleanup(restore)
+
+    def test_dates_partner_without_language(self):
+        """A partner without a language gets the user's date format (Turkish
+        here); a user whose language is not active gets an active language's
+        format instead of an error."""
+        Lang = self.env["res.lang"]
+        Lang._activate_lang("tr_TR")
+        partner = self.partner.create({"name": "No Language", "lang": False})
+        self.env.user.lang = "tr_TR"
+        wizard = self.wiz.with_context(active_ids=[partner.id]).create({})
+        data = wizard._prepare_statement()
+        with freeze_time("2025-07-15"):
+            report = self.statement_model._get_report_values([partner.id], data)
+        self.assertEqual(report["data"][partner.id]["today"], "15.07.2025")
+        # English, the user's and the context's language, inactive
+        self.company.partner_id.lang = "tr_TR"
+        self.env.user.lang = "en_US"
+        self._deactivate_english()
+        context = dict(self.env.context, lang="en_US")
+        model = self.env(context=context)[self.statement_model._name]
+        with freeze_time("2025-07-15"):
+            report = model._get_report_values([partner.id], data)
+        self.assertEqual(report["data"][partner.id]["today"], "15.07.2025")
+
     @freeze_time("2024-05-01")
     def test_onchange_aging_type(self):
         """Test that partner data is filled accordingly"""

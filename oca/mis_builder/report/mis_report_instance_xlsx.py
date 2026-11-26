@@ -7,6 +7,7 @@ from collections import defaultdict
 from datetime import datetime
 
 from odoo import api, fields, models
+from odoo.tools.misc import get_lang
 
 from ..models.accounting_none import AccountingNone
 from ..models.data_error import DataError
@@ -169,16 +170,16 @@ class MisBuilderXlsx(models.AbstractModel):
         footer_format = workbook.add_format(
             {"italic": True, "font_color": "#202020", "font_size": 9}
         )
-        lang_model = self.env["res.lang"]
-        lang = lang_model._lang_get(self.env.user.lang)
+        # the user's language, or the active one get_lang falls back to
+        lang = get_lang(self.env, self.env.user.lang)
 
         now_tz = fields.Datetime.context_timestamp(
             self.env["res.users"], datetime.now()
         )
         create_date = self.env._(
             "Generated on %(gen_date)s at %(gen_time)s",
-            gen_date=now_tz.strftime(lang.date_format),
-            gen_time=now_tz.strftime(lang.time_format),
+            gen_date=now_tz.strftime(lang.date_format or "%m/%d/%Y"),
+            gen_time=now_tz.strftime(lang.time_format or "%H:%M:%S"),
         )
         sheet.write(row_pos, 0, create_date, footer_format)
 
