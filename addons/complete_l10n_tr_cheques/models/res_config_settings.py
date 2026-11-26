@@ -24,6 +24,7 @@ class ResConfigSettings(models.TransientModel):
     tr_note_unpaid_account_id = _related('tr_note_unpaid_account_id')
     tr_chq_issued_account_id = _related('tr_chq_issued_account_id')
     tr_note_issued_account_id = _related('tr_note_issued_account_id')
+    tr_chq_bank_direct = fields.Boolean(related='company_id.tr_chq_bank_direct', readonly=False)
     tr_chq_journal_id = fields.Many2one(
         related='company_id.tr_chq_journal_id', readonly=False,
         domain="[('type', '=', 'general'), ('company_id', '=', company_id)]")

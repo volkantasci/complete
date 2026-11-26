@@ -60,9 +60,11 @@ module leaves to the accountant.
 | Own document returned to us | given | returned | 103 or 321 / 320 supplier |
 
   The customer and supplier lines use the partner's receivable and payable accounts. Collected
-  and paid use the chosen journal's outstanding account (its payment method line, as
-  `account.payment` does) when it has one, else the journal's default account, so a company that
-  imports bank statements can match the statement line against the outstanding account.
+  and paid post straight to the chosen journal's own account (102, 100), as Turkish
+  accountants expect from the bank's slip (dekont). A company option ("Cheques Straight to the
+  Bank Account", on by default) can be turned off: collections and payments then post to the
+  journal's outstanding account (its payment method line, as `account.payment` does) when it
+  has one, so imported bank statements are matched against it instead of counted twice.
 - **Accounts of each state** are company settings (Invoicing > Configuration > Settings,
   block Cheques and Notes (Türkiye)), with defaults made at install, and when the chart `tr` is
   loaded later, for every company on that chart. Accounts are created only where the code is
@@ -83,7 +85,11 @@ module leaves to the accountant.
 | Journal | Çek ve Senet İşlemleri (CSI, miscellaneous) | all entries of the portfolio in one journal |
 
   The new accounts take the parent of their ledger account (101000's parent for 101001 ...),
-  type current assets, not reconcilable.
+  type current assets, not reconcilable. An existing account with the code (archived ones
+  included) is adopted only when its type fits (current assets; current liabilities for 321);
+  an archived one is reactivated; one of another type is left alone, a warning is logged and the
+  setting stays empty, so posting asks for it. The journal adopts code CSI only when it is a
+  miscellaneous journal; otherwise it uses CSI2.
 - **Foreign currency.** A document has a currency; each line carries the amount in that
   currency. A line on a third party (customer, supplier, bank, cash) is valued at the Community
   rate of the operation date; a state account is credited with the lira value at which the
@@ -100,15 +106,29 @@ module leaves to the accountant.
   the bordro date plus `days`; `w_i` is the amount when all documents share a currency, else the
   amount converted to the company currency at the bordro date. A due date before the bordro
   date counts negative. The bordro prints as a PDF (QWeb) with its documents, totals and average.
-- **Reversal.** Only the last operation of its documents is reversed: the bordro's entry is
-  reversed (a reversing entry on the date chosen, by default the bordro's date) and every
+  A bordro may mix cheques and notes, and currencies: each line keeps its document's currency.
+- **Dates and rates.** A bordro may not be dated before the last (not reversed) operation of
+  any of its documents; the last operation is the last one created. A document in a foreign
+  currency is refused when the currency has no rate for the company on or before the bordro
+  date (the Community would silently use 1.0). The states are checked again after the
+  documents are locked.
+- **Uniqueness.** A received document is unique per company, kind, bank, branch, account
+  number and number.
+- **Reversal.** Only the last operation of its documents is reversed, by an accountant
+  (`account.group_account_user`), in a small dialog that asks the reversal date (by default the
+  bordro's date, never earlier): the bordro's entry is reversed and every
   document returns to its earlier state, place and carrying value. A bordro of several
   documents is reversed as a whole; it is refused when any of its documents had a later
   operation.
 - **Companies.** Documents, bordros, history lines and accounts carry a company; record rules
   keep companies apart and a bordro takes only its company's documents.
-- **Access.** Billing users (Invoicing) create and operate; accounting readers read;
-  configuration needs the accounting administrator.
+- **Access.** Billing users (Invoicing) create documents and post bordros; accounting readers
+  read; accountants also reverse; configuration needs the accounting administrator. The state,
+  place, carrying value and history are written only by posting and reversal (in superuser
+  mode, after the user's own access was checked): users read the history and cannot write it,
+  cannot set a document's state, and cannot change a posted bordro. A document's number, kind,
+  side, partner, bank, due date, amount, currency and company are locked once it has an
+  operation that is not reversed; leaving the endorsed state clears the endorsee.
 
 ## Menus
 
@@ -116,8 +136,9 @@ Invoicing > Cheques and Notes (Türkiye) > Portfolio, Bordros, Due Calendar, Ana
 Invoicing > Configuration > Cheques and Notes (Türkiye) opens the Invoicing settings, block
 "Cheques and Notes (Türkiye)" (accounts, journal, a button that creates the defaults). The
 portfolio opens as a list grouped by state (open documents), with kanban by state, calendar of
-due dates, pivot (state by currency) and graph (due month by currency) views; the list sums the
-amount per group.
+due dates (coloured by state), pivot (state by currency) and graph (due month by currency)
+views. The list does not sum amounts of mixed currencies; the pivot gives the totals by
+currency.
 
 ## Differences from the dispatch
 
@@ -156,8 +177,8 @@ company: 32 a receiving bordro with two cheques, 33 the portfolio grouped by sta
 4. Should moves between portfolio, collection and collateral keep the carrying lira value (yes)
    rather than be revalued at the operation date (no)?
 5. Should issued cheques be kept in one 103 account (yes) or in sub-accounts by bank (no)?
-6. Should a cheque collected at the bank be debited to the bank journal's outstanding account
-   when it has one (yes), rather than straight to 102 (no)?
+6. Should collections and payments of cheques post straight to 102 or 100 (yes, the default),
+   rather than to the bank journal's outstanding account (no)?
 7. Should the average due date round half days up (yes), rather than down (no)?
 8. Should a bordro of several currencies weigh its average due date by lira value at the bordro
    date (yes)?

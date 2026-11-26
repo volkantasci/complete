@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261106\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 00:59+0000\n"
-"PO-Revision-Date: 2026-11-26 00:59+0000\n"
+"POT-Creation-Date: 2026-11-26 01:12+0000\n"
+"PO-Revision-Date: 2026-11-26 01:12+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: tr\n"
@@ -81,6 +81,13 @@ msgstr ""
 #. module: complete_l10n_tr_cheques
 #. odoo-python
 #: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%(currency)s has no rate for %(company)s on or before %(date)s."
+msgstr ""
+"%(currency)s için %(company)s firmasında %(date)s tarihinde veya öncesinde kur yok."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
 msgid "%(doc)s belongs to another company than the bordro."
 msgstr "%(doc)s bordrodan başka bir firmaya ait."
 
@@ -91,6 +98,14 @@ msgid ""
 "%(doc)s had a later operation (bordro %(later)s): reverse that one first."
 msgstr ""
 "%(doc)s için daha sonra bir işlem yapılmış (bordro %(later)s): önce onu geri alın."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid ""
+"%(doc)s had an operation on %(last)s: the bordro date cannot be earlier."
+msgstr ""
+"%(doc)s için %(last)s tarihinde bir işlem var: bordro tarihi daha önce olamaz."
 
 #. module: complete_l10n_tr_cheques
 #. odoo-python
@@ -134,6 +149,12 @@ msgstr "%s için borç hesabı tanımlı değil."
 #: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
 msgid "%s has no receivable account."
 msgstr "%s için alacak hesabı tanımlı değil."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "%s is already recorded with the same bank, branch and account number."
+msgstr "%s aynı banka, şube ve hesap numarasıyla zaten kayıtlı."
 
 #. module: complete_l10n_tr_cheques
 #: model:ir.actions.report,print_report_name:complete_l10n_tr_cheques.tr_bordro_report
@@ -210,6 +231,12 @@ msgid ""
 "A bordro applies one operation to several cheques or notes at once and posts one entry."
 msgstr ""
 "Bordro, tek bir işlemi birden çok çek veya senede aynı anda uygular ve tek bir yevmiye kaydı atar."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "A posted bordro cannot be changed."
+msgstr "Onaylanmış bir bordro değiştirilemez."
 
 #. module: complete_l10n_tr_cheques
 #: model:ir.model,name:complete_l10n_tr_cheques.model_account_chart_template
@@ -326,6 +353,7 @@ msgstr "Banka veya Kasa"
 #. module: complete_l10n_tr_cheques
 #: model:ir.actions.report,name:complete_l10n_tr_cheques.tr_bordro_report
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__bordro_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__bordro_id
 msgid "Bordro"
 msgstr "Bordro"
 
@@ -352,6 +380,11 @@ msgstr "Bordrolar"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_branch
 msgid "Branch"
 msgstr "Şube"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
+msgid "Cancel"
+msgstr "İptal"
 
 #. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__candidate_ids
@@ -417,6 +450,12 @@ msgstr "Teminata Verilen Çekler"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_collection_account_id
 msgid "Cheques Sent for Collection"
 msgstr "Tahsile Verilen Çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_bank_direct
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_bank_direct
+msgid "Cheques Straight to the Bank Account"
+msgstr "Çekler Doğrudan Banka Hesabına"
 
 #. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__document_ids
@@ -488,6 +527,26 @@ msgid "Collected in Cash"
 msgstr "Kasadan Tahsil Edildi"
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_bank_direct
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_bank_direct
+msgid ""
+"Collections and payments of cheques and notes post to the bank or cash journal's own account (102, 100). Without it they post to the journal's outstanding account when it has one, to be matched with the bank statement."
+msgstr ""
+"Çek ve senetlerin tahsilat ve ödemeleri banka veya kasa yevmiyesinin kendi hesabına (102, 100) kaydedilir. İşaretli değilse, varsa yevmiyenin bekleyen hesabına kaydedilir ve banka ekstresiyle eşleştirilir."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid ""
+"Collections and payments post to the bank or cash journal's own account (102, 100) rather than to its outstanding account."
+msgstr ""
+"Tahsilat ve ödemeler bekleyen hesap yerine banka veya kasa yevmiyesinin kendi hesabına (102, 100) kaydedilir."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__color_index
+msgid "Color Index"
+msgstr "Renk Endeksi"
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model,name:complete_l10n_tr_cheques.model_res_company
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__company_id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__company_id
@@ -515,6 +574,7 @@ msgstr "Varsayılan Hesapları Oluştur"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__create_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__create_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__create_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__create_uid
 msgid "Created by"
 msgstr "Oluşturan"
 
@@ -522,6 +582,7 @@ msgstr "Oluşturan"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__create_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__create_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__create_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__create_date
 msgid "Created on"
 msgstr "Oluşturulma"
 
@@ -556,6 +617,7 @@ msgstr "Yön"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__display_name
 msgid "Display Name"
@@ -711,6 +773,7 @@ msgstr "Önceki Hamil"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__id
 msgid "ID"
@@ -826,6 +889,7 @@ msgstr "Tür"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__write_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__write_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__write_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__write_uid
 msgid "Last Updated by"
 msgstr "Son Güncelleyen"
 
@@ -833,6 +897,7 @@ msgstr "Son Güncelleyen"
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__write_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__write_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__write_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__write_date
 msgid "Last Updated on"
 msgstr "Son Güncelleme"
 
@@ -994,6 +1059,12 @@ msgstr "Yalnızca geçmişi olmayan taslak bir çek veya senet silinebilir."
 #: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
 msgid "Only a posted bordro can be reversed."
 msgstr "Yalnızca onaylanmış bir bordro geri alınabilir."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Only accountants can reverse a bordro."
+msgstr "Bordroyu yalnızca muhasebeciler geri alabilir."
 
 #. module: complete_l10n_tr_cheques
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
@@ -1208,6 +1279,11 @@ msgid "Returned to the Customer"
 msgstr "Müşteriye İade Edildi"
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__date
+msgid "Reversal Date"
+msgstr "Ters Kayıt Tarihi"
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__reversal_move_id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__reversal_move_id
 msgid "Reversal Entry"
@@ -1220,9 +1296,21 @@ msgid "Reversal of %s"
 msgstr "%s ters kaydı"
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_complete_tr_cheque_reversal
+msgid "Reversal of a cheque and note bordro"
+msgstr "Çek ve senet bordrosunun geri alınması"
+
+#. module: complete_l10n_tr_cheques
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
 msgid "Reverse"
 msgstr "Geri Al"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Reverse Bordro"
+msgstr "Bordroyu Geri Al"
 
 #. module: complete_l10n_tr_cheques
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
@@ -1357,6 +1445,11 @@ msgid "The customer it came from, or the supplier it was given to."
 msgstr "Alındığı müşteri veya verildiği tedarikçi."
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__date
+msgid "The date of the reversing entry; by default the bordro date."
+msgstr "Ters kaydın tarihi; varsayılan olarak bordro tarihi."
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__issue_date
 msgid "The date written on the document (keşide tarihi)."
 msgstr "Evrakın üzerinde yazan tarih (keşide tarihi)."
@@ -1367,11 +1460,11 @@ msgid "The due date (vade) of the document."
 msgstr "Evrakın vade tarihi."
 
 #. module: complete_l10n_tr_cheques
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
 msgid ""
-"The entry of this bordro is reversed and its documents return to their earlier state. Continue?"
+"The entry of the bordro is reversed and its documents return to their earlier state."
 msgstr ""
-"Bu bordronun kaydı ters kayıtla geri alınacak ve evrakları önceki durumlarına dönecek. Devam edilsin mi?"
+"Bordronun kaydı ters kayıtla geri alınır ve evrakları önceki durumlarına döner."
 
 #. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_journal_id
@@ -1383,16 +1476,15 @@ msgstr "Çek ve senet işlemlerinin kayıtlarının yevmiyesi."
 #. odoo-python
 #: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
 msgid ""
-"The kind, side, amount, currency and company of a cheque or note can change only while it is a draft."
+"The number, kind, side, partner, bank, due date, amount, currency and company of a cheque or note can change only while it is a draft."
 msgstr ""
-"Çek veya senedin türü, yönü, tutarı, para birimi ve firması yalnızca taslakken değiştirilebilir."
+"Çek veya senedin numarası, türü, yönü, carisi, bankası, vadesi, tutarı, para birimi ve firması yalnızca taslakken değiştirilebilir."
 
 #. module: complete_l10n_tr_cheques
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
-msgid ""
-"The last operation of this document is reversed with its whole bordro and entry. Continue?"
-msgstr ""
-"Bu evrakın son işlemi, bordrosunun tamamı ve kaydıyla birlikte geri alınacak. Devam edilsin mi?"
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The number, state and entries of a bordro are set by posting."
+msgstr "Bordronun numarası, durumu ve kayıtları onaylamayla belirlenir."
 
 #. module: complete_l10n_tr_cheques
 #. odoo-python
@@ -1424,6 +1516,20 @@ msgid "The place of payment written on the note."
 msgstr "Senette yazan ödeme yeri."
 
 #. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The reversal cannot be dated before the bordro (%s)."
+msgstr "Ters kayıt bordrodan (%s) önceki bir tarihe atılamaz."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid ""
+"The state and place of a cheque or note are set by its operations only."
+msgstr ""
+"Çek veya senedin durumu ve bulunduğu yer yalnızca işlemleriyle belirlenir."
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__amount_total
 msgid "The total when the documents share a currency."
 msgstr "Evraklar aynı para biriminde olduğunda toplam."
@@ -1436,7 +1542,6 @@ msgstr ""
 "Evrakın, bulunduğu durumun hesabında firma para birimiyle kayıtlı değeri."
 
 #. module: complete_l10n_tr_cheques
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_list
 msgid "Total"
 msgstr "Toplam"
