@@ -11,6 +11,9 @@
     'depends': ['currency_rate_update', 'account'],
     'data': [
         'security/ir.access.csv',
+        'views/tcmb_bulletin_views.xml',
+        'views/res_currency_rate_provider_views.xml',
+        'views/res_config_settings_views.xml',
     ],
     'installable': True,
     'application': False,

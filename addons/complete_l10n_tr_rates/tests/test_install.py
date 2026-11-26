@@ -26,3 +26,19 @@ class TestInstall(TransactionCase):
         self.assertEqual(Rate._tr_lira_per_unit(usd, '2026-11-25', 'banknote_buying'), 0.0)
         self.assertEqual(Rate._tr_lira_per_unit(self.env.ref('base.TRY'), '2026-11-24',
                                                 'forex_selling'), 1.0)
+
+    def test_turkish_terms(self):
+        """The Turkish translation loads onto the fields, the selections and the menus."""
+        self.env['res.lang']._activate_lang('tr_TR')
+        self.env['ir.module.module']._load_module_terms(
+            ['complete_l10n_tr_rates'], ['tr_TR'], overwrite=True)
+        tr = self.env(context={'lang': 'tr_TR'})
+        field = tr['ir.model.fields']._get('l10n.tr.tcmb.rate', 'banknote_buying')
+        self.assertEqual(field.field_description, 'Efektif Alış')
+        kinds = dict(tr['res.company']._fields['tr_tcmb_rate_kind']._description_selection(tr))
+        self.assertEqual(kinds['forex_buying'], 'Döviz Alış')
+        menu = tr.ref('complete_l10n_tr_rates.tr_tcmb_bulletin_menu')
+        self.assertEqual(menu.name, 'TCMB Bültenleri')
+        service = tr['res.currency.rate.provider']._fields['service']
+        services = dict(service._description_selection(tr))
+        self.assertEqual(services['TR_TCMB'], 'Türkiye Cumhuriyet Merkez Bankası (TCMB)')

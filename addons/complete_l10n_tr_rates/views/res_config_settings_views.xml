@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_tcmb_res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.tcmb</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='update_exchange_rates']" position="after">
+                <setting id="tr_tcmb_rates" string="TCMB rates" company_dependent="1"
+                         help="Which amount of the bulletin of the Central Bank of the Republic of Türkiye gives the currency rates, and for which day">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="tr_tcmb_rate_kind" class="col-lg-4 o_light_label"/>
+                            <field name="tr_tcmb_rate_kind"/>
+                        </div>
+                        <div class="row">
+                            <label for="tr_tcmb_rate_day" class="col-lg-4 o_light_label"/>
+                            <field name="tr_tcmb_rate_day"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
