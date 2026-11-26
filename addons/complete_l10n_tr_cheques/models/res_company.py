@@ -2,7 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """The accounts of each state of the portfolio, a setting of the company, and their defaults on
 the uniform chart."""
+import logging
+
 from odoo import fields, models
+
+_logger = logging.getLogger(__name__)
 
 # (company field, code, ledger template id, English name, Turkish name)
 TR_PORTFOLIO_ACCOUNTS = (
@@ -62,6 +66,11 @@ class ResCompany(models.Model):
         'Issued Cheques', 'Own cheques given to suppliers and not yet paid (103).')
     tr_note_issued_account_id = _account_field(
         'Issued Notes', 'Own notes given to suppliers and not yet paid (321).')
+    tr_chq_bank_direct = fields.Boolean(
+        string='Cheques Straight to the Bank Account', default=True,
+        help='Collections and payments of cheques and notes post to the bank or cash '
+             "journal's own account (102, 100). Without it they post to the journal's "
+             'outstanding account when it has one, to be matched with the bank statement.')
     tr_chq_journal_id = fields.Many2one(
         'account.journal', string='Cheque and Note Journal', check_company=True,
         domain="[('type', '=', 'general')]",
@@ -76,7 +85,7 @@ class ResCompany(models.Model):
     def _tr_chq_setup_one(self):
         self.ensure_one()
         chart = self.env['account.chart.template'].with_company(self)
-        Account = self.env['account.account'].with_company(self)
+        Account = self.env['account.account'].with_company(self).with_context(active_test=False)
         has_tr = bool(self.env['res.lang']._lang_get('tr_TR'))
         values = {}
         for fname, code, ledger_ref, name, name_tr in TR_PORTFOLIO_ACCOUNTS:
@@ -84,7 +93,9 @@ class ResCompany(models.Model):
                 continue
             account = Account.search(
                 [('company_ids', 'parent_of', self.id), ('code', '=', code)], limit=1)
-            if not account:
+            if account:
+                account = self._tr_chq_adopt(account, ('asset_current',))
+            else:
                 ledger = chart.ref(ledger_ref, raise_if_not_found=False)
                 account = Account.with_context(lang='en_US').create({
                     'code': code, 'name': name, 'account_type': 'asset_current',
@@ -93,26 +104,61 @@ class ResCompany(models.Model):
                 })
                 if has_tr:
                     account.update_field_translations('name', {'tr_TR': name_tr})
-            values[fname] = account.id
+            if account:
+                values[fname] = account.id
         for fname, ledger_ref in TR_ISSUED_ACCOUNTS:
             if not self[fname]:
                 ledger = chart.ref(ledger_ref, raise_if_not_found=False)
+                fits = ('asset_current',) if ledger_ref == 'tr103' else ('liability_current',)
+                ledger = ledger and self._tr_chq_adopt(ledger, fits)
                 if ledger:
                     values[fname] = ledger.id
         if not self.tr_chq_journal_id:
-            Journal = self.env['account.journal']
-            journal = Journal.search(
-                [('company_id', '=', self.id), ('code', '=', TR_JOURNAL_CODE)], limit=1)
-            if not journal:
-                journal = Journal.with_context(lang='en_US').create({
-                    'name': TR_JOURNAL_NAMES[0], 'code': TR_JOURNAL_CODE, 'type': 'general',
-                    'company_id': self.id, 'show_on_dashboard': False,
-                })
-                if has_tr:
-                    journal.update_field_translations('name', {'tr_TR': TR_JOURNAL_NAMES[1]})
-            values['tr_chq_journal_id'] = journal.id
+            journal = self._tr_chq_journal()
+            if journal:
+                values['tr_chq_journal_id'] = journal.id
         if values:
             self.write(values)
+
+    def _tr_chq_adopt(self, account, types):
+        """The existing account with a default code, when its type fits: reactivated if it
+        was archived. An account of another type is not adopted; the setting stays empty
+        and posting asks for it."""
+        if account.account_type not in types:
+            _logger.warning(
+                'Company %s: account %s is of type %s, not adopted as a cheque and note '
+                'account; set the account in the settings.',
+                self.name, account.with_company(self).code, account.account_type)
+            return account.browse()
+        if not account.active:
+            _logger.info('Company %s: archived account %s reactivated for cheques and notes.',
+                         self.name, account.with_company(self).code)
+            account.active = True
+        return account
+
+    def _tr_chq_journal(self):
+        """The general journal of the portfolio: code CSI, or CSI2 when CSI is taken by a
+        journal of another type."""
+        Journal = self.env['account.journal'].with_context(active_test=False)
+        for code in (TR_JOURNAL_CODE, TR_JOURNAL_CODE + '2'):
+            journal = Journal.search([('company_id', '=', self.id), ('code', '=', code)],
+                                     limit=1)
+            if not journal:
+                journal = Journal.with_context(lang='en_US').create({
+                    'name': TR_JOURNAL_NAMES[0], 'code': code, 'type': 'general',
+                    'company_id': self.id, 'show_on_dashboard': False,
+                })
+                if self.env['res.lang']._lang_get('tr_TR'):
+                    journal.update_field_translations('name', {'tr_TR': TR_JOURNAL_NAMES[1]})
+                return journal
+            if journal.type == 'general':
+                if not journal.active:
+                    journal.active = True
+                return journal
+        _logger.warning('Company %s: journal codes %s and %s are taken by other journal types; '
+                        'set the cheque and note journal in the settings.',
+                        self.name, TR_JOURNAL_CODE, TR_JOURNAL_CODE + '2')
+        return Journal.browse()
 
 
 class AccountChartTemplate(models.AbstractModel):

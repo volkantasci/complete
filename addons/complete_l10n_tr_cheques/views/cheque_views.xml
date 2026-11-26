@@ -18,7 +18,7 @@
                 <field name="payment_place" optional="hide"/>
                 <field name="holder_partner_id" optional="hide"/>
                 <field name="bank_journal_id" optional="hide"/>
-                <field name="amount" sum="Total"/>
+                <field name="amount"/>
                 <field name="currency_id" groups="base.group_multi_currency"/>
                 <field name="carrying_balance" optional="hide" sum="Total"/>
                 <field name="state" widget="badge"
@@ -59,7 +59,7 @@
         <field name="name">complete.tr.cheque.calendar</field>
         <field name="model">complete.tr.cheque</field>
         <field name="arch" type="xml">
-            <calendar date_start="due_date" color="state" mode="month" quick_create="0" event_open_popup="1">
+            <calendar date_start="due_date" color="color_index" mode="month" quick_create="0" event_open_popup="1">
                 <field name="partner_id"/>
                 <field name="amount"/>
                 <field name="currency_id"/>
@@ -138,8 +138,8 @@
                             context="{'tr_operation': 'return_issued'}"
                             invisible="state != 'given'"/>
                     <button name="action_tr_reverse_last" type="object"
-                            string="Reverse Last Operation" invisible="state == 'draft' and not operation_ids"
-                            confirm="The last operation of this document is reversed with its whole bordro and entry. Continue?"/>
+                            string="Reverse Last Operation" groups="account.group_account_user"
+                            invisible="state == 'draft' and not operation_ids"/>
                     <field name="state" widget="statusbar"
                            statusbar_visible="draft,portfolio,collected"
                            invisible="direction != 'received'"/>

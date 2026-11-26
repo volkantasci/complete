@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0-20261106\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-26 00:59+0000\n"
-"PO-Revision-Date: 2026-11-26 00:59+0000\n"
+"POT-Creation-Date: 2026-11-26 01:12+0000\n"
+"PO-Revision-Date: 2026-11-26 01:12+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -52,6 +52,12 @@ msgstr ""
 #. module: complete_l10n_tr_cheques
 #. odoo-python
 #: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%(currency)s has no rate for %(company)s on or before %(date)s."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
 msgid "%(doc)s belongs to another company than the bordro."
 msgstr ""
 
@@ -60,6 +66,13 @@ msgstr ""
 #: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
 msgid ""
 "%(doc)s had a later operation (bordro %(later)s): reverse that one first."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid ""
+"%(doc)s had an operation on %(last)s: the bordro date cannot be earlier."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -103,6 +116,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
 msgid "%s has no receivable account."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "%s is already recorded with the same bank, branch and account number."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -177,6 +196,12 @@ msgstr ""
 msgid ""
 "A bordro applies one operation to several cheques or notes at once and posts"
 " one entry."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "A posted bordro cannot be changed."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -294,6 +319,7 @@ msgstr ""
 #. module: complete_l10n_tr_cheques
 #: model:ir.actions.report,name:complete_l10n_tr_cheques.tr_bordro_report
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__bordro_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__bordro_id
 msgid "Bordro"
 msgstr ""
 
@@ -319,6 +345,11 @@ msgstr ""
 #. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_branch
 msgid "Branch"
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
+msgid "Cancel"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -384,6 +415,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_collection_account_id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_collection_account_id
 msgid "Cheques Sent for Collection"
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_bank_direct
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_bank_direct
+msgid "Cheques Straight to the Bank Account"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -456,6 +493,27 @@ msgid "Collected in Cash"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_bank_direct
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_bank_direct
+msgid ""
+"Collections and payments of cheques and notes post to the bank or cash "
+"journal's own account (102, 100). Without it they post to the journal's "
+"outstanding account when it has one, to be matched with the bank statement."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid ""
+"Collections and payments post to the bank or cash journal's own account "
+"(102, 100) rather than to its outstanding account."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__color_index
+msgid "Color Index"
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model,name:complete_l10n_tr_cheques.model_res_company
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__company_id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__company_id
@@ -483,6 +541,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__create_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__create_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__create_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__create_uid
 msgid "Created by"
 msgstr ""
 
@@ -490,6 +549,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__create_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__create_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__create_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__create_date
 msgid "Created on"
 msgstr ""
 
@@ -524,6 +584,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__display_name
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__display_name
 msgid "Display Name"
@@ -679,6 +740,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__id
 msgid "ID"
@@ -794,6 +856,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__write_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__write_uid
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__write_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__write_uid
 msgid "Last Updated by"
 msgstr ""
 
@@ -801,6 +864,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__write_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__write_date
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__write_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__write_date
 msgid "Last Updated on"
 msgstr ""
 
@@ -961,6 +1025,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
 msgid "Only a posted bordro can be reversed."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Only accountants can reverse a bordro."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -1176,6 +1246,11 @@ msgid "Returned to the Customer"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__date
+msgid "Reversal Date"
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__reversal_move_id
 #: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__reversal_move_id
 msgid "Reversal Entry"
@@ -1188,8 +1263,20 @@ msgid "Reversal of %s"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_complete_tr_cheque_reversal
+msgid "Reversal of a cheque and note bordro"
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
 msgid "Reverse"
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Reverse Bordro"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -1322,6 +1409,11 @@ msgid "The customer it came from, or the supplier it was given to."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__date
+msgid "The date of the reversing entry; by default the bordro date."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__issue_date
 msgid "The date written on the document (keşide tarihi)."
 msgstr ""
@@ -1332,10 +1424,10 @@ msgid "The due date (vade) of the document."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
 msgid ""
-"The entry of this bordro is reversed and its documents return to their "
-"earlier state. Continue?"
+"The entry of the bordro is reversed and its documents return to their "
+"earlier state."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -1348,15 +1440,14 @@ msgstr ""
 #. odoo-python
 #: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
 msgid ""
-"The kind, side, amount, currency and company of a cheque or note can change "
-"only while it is a draft."
+"The number, kind, side, partner, bank, due date, amount, currency and "
+"company of a cheque or note can change only while it is a draft."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
-msgid ""
-"The last operation of this document is reversed with its whole bordro and "
-"entry. Continue?"
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The number, state and entries of a bordro are set by posting."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
@@ -1389,6 +1480,19 @@ msgid "The place of payment written on the note."
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The reversal cannot be dated before the bordro (%s)."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid ""
+"The state and place of a cheque or note are set by its operations only."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
 #: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__amount_total
 msgid "The total when the documents share a currency."
 msgstr ""
@@ -1401,7 +1505,6 @@ msgid ""
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_list
 msgid "Total"
 msgstr ""

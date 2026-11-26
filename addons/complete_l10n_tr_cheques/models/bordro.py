@@ -7,8 +7,8 @@ from datetime import timedelta
 
 from markupsafe import Markup, escape
 from odoo import api, fields, models
-from odoo.exceptions import UserError
-from odoo.tools import float_round, formatLang
+from odoo.exceptions import AccessError, UserError
+from odoo.tools import float_round, format_date, formatLang
 
 from .cheque import TR_INTERNAL_STATES, TR_OPERATION_RULES, TR_OPERATIONS
 
@@ -25,6 +25,9 @@ TR_PLACE_FIELDS = {
     ('note', 'unpaid'): 'tr_note_unpaid_account_id',
     ('note', 'given'): 'tr_note_issued_account_id',
 }
+
+
+TR_BORDRO_ENGINE_FIELDS = frozenset({'name', 'state', 'move_id', 'reversal_move_id'})
 
 
 class CompleteTrChequeBordro(models.Model):
@@ -179,6 +182,17 @@ class CompleteTrChequeBordro(models.Model):
                     '%(doc)s is %(state)s: the operation "%(op)s" is not allowed in this '
                     'state.', doc=document.display_name, state=state_labels[document.state],
                     op=labels[self.operation]))
+            last = document._tr_last_operation()
+            if last and self.date < last.date:
+                raise UserError(_(
+                    '%(doc)s had an operation on %(last)s: the bordro date cannot be earlier.',
+                    doc=document.display_name, last=format_date(self.env, last.date)))
+            if document.currency_id != self.company_id.currency_id \
+                    and not self._tr_has_rate(document.currency_id):
+                raise UserError(_(
+                    '%(currency)s has no rate for %(company)s on or before %(date)s.',
+                    currency=document.currency_id.name, company=self.company_id.name,
+                    date=format_date(self.env, self.date)))
             if self.operation in ('receive', 'give') and document.partner_id \
                     and document.partner_id != self.partner_id:
                 raise UserError(_('%(doc)s names another partner (%(partner)s).',
@@ -200,6 +214,12 @@ class CompleteTrChequeBordro(models.Model):
             raise UserError(_(
                 'Set the cheque and note journal of %s in the settings first.',
                 self.company_id.name))
+
+    def _tr_has_rate(self, currency):
+        root = self.company_id.root_id
+        return bool(self.env['res.currency.rate'].sudo().search_count([
+            ('currency_id', '=', currency.id), ('name', '<=', self.date),
+            ('company_id', 'in', (False, root.id))], limit=1))
 
     # -- the places of a document and the entry -------------------------------------------------
 
@@ -223,7 +243,9 @@ class CompleteTrChequeBordro(models.Model):
                 methods = journal.inbound_payment_method_line_ids
             else:
                 methods = journal.outbound_payment_method_line_ids
-            account = methods.payment_account_id[:1] or journal.default_account_id
+            account = journal.default_account_id
+            if not company.tr_chq_bank_direct:
+                account = methods.payment_account_id[:1] or account
             if not account:
                 raise UserError(_('Journal %s has no account.', journal.display_name))
             return account, document.partner_id, False
@@ -291,6 +313,7 @@ class CompleteTrChequeBordro(models.Model):
     # -- actions --------------------------------------------------------------------------------
 
     def action_tr_post(self):
+        self.check_access('write')
         for bordro in self:
             bordro._tr_post_one()
         return True
@@ -298,9 +321,14 @@ class CompleteTrChequeBordro(models.Model):
     def _tr_post_one(self):
         self._tr_check()
         self.document_ids.lock_for_update()
+        # the states read before the lock may have changed meanwhile
+        self.document_ids.invalidate_recordset()
+        self.env['complete.tr.cheque.operation'].invalidate_model()
+        self._tr_check()
+        engine = self.sudo()
         if self.name == '/':
-            self.name = self.env['ir.sequence'].with_company(self.company_id).next_by_code(
-                'complete.tr.cheque.bordro', sequence_date=self.date) or '/'
+            engine.name = self.env['ir.sequence'].with_company(self.company_id).sudo() \
+                .next_by_code('complete.tr.cheque.bordro', sequence_date=self.date) or '/'
         target = TR_OPERATION_RULES[self.operation][2]
         labels = dict(self._fields['operation']._description_selection(self.env))
         line_commands, carrying = [], {}
@@ -315,7 +343,7 @@ class CompleteTrChequeBordro(models.Model):
             'line_ids': line_commands,
         })
         move.action_post()
-        Operation = self.env['complete.tr.cheque.operation']
+        Operation = self.env['complete.tr.cheque.operation'].sudo()
         for document in self.document_ids:
             Operation.create({
                 'document_id': document.id, 'bordro_id': self.id, 'date': self.date,
@@ -333,23 +361,33 @@ class CompleteTrChequeBordro(models.Model):
                 values['partner_id'] = self.partner_id.id
             if self.operation == 'endorse':
                 values['holder_partner_id'] = self.partner_id.id
+            elif document.state == 'endorsed':
+                values['holder_partner_id'] = False
             if self.journal_id:
                 values['bank_journal_id'] = self.journal_id.id
-            document.write(values)
+            document.sudo().write(values)
             document.message_post(body=self.env._(
                 '%(op)s with bordro %(bordro)s.', op=labels[self.operation], bordro=self.name))
-        self.write({'state': 'posted', 'move_id': move.id})
+        engine.write({'state': 'posted', 'move_id': move.id})
 
     def action_tr_reverse(self):
-        """Reverse the bordro, the last operation of each of its documents: its entry is
-        reversed and the documents return to their earlier state."""
-        reversal_date = self.env.context.get('tr_reversal_date')
-        for bordro in self:
-            bordro._tr_reverse_one(reversal_date or bordro.date)
-        return True
+        """Open the reversal of the bordro, where the date of the reversing entry is chosen."""
+        self.ensure_one()
+        self._tr_check_can_reverse()
+        return {
+            'type': 'ir.actions.act_window',
+            'name': self.env._('Reverse Bordro'),
+            'res_model': 'complete.tr.cheque.reversal',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {'default_bordro_id': self.id, 'default_date': self.date},
+        }
 
-    def _tr_reverse_one(self, reversal_date):
+    def _tr_check_can_reverse(self):
         _ = self.env._
+        if not self.env.su and not self.env.user.has_group('account.group_account_user'):
+            raise AccessError(_('Only accountants can reverse a bordro.'))
+        self.check_access('write')
         if self.state != 'posted':
             raise UserError(_('Only a posted bordro can be reversed.'))
         operations = self.env['complete.tr.cheque.operation'].search(
@@ -361,12 +399,25 @@ class CompleteTrChequeBordro(models.Model):
                     '%(doc)s had a later operation (bordro %(later)s): reverse that one '
                     'first.', doc=operation.document_id.display_name,
                     later=last.bordro_id.name))
+        return operations
+
+    def _tr_reverse(self, reversal_date=None):
+        """Reverse the bordro, the last operation of each of its documents: its entry is
+        reversed on ``reversal_date`` (by default the bordro's date) and the documents return
+        to their earlier state."""
+        self.ensure_one()
+        _ = self.env._
+        reversal_date = reversal_date or self.date
+        operations = self._tr_check_can_reverse()
+        if reversal_date < self.date:
+            raise UserError(_('The reversal cannot be dated before the bordro (%s).',
+                              format_date(self.env, self.date)))
         operations.document_id.lock_for_update()
         reversal = self.move_id._reverse_moves(
             [{'date': reversal_date, 'ref': _('Reversal of %s', self.move_id.ref)}])
         reversal.action_post()
         for operation in operations:
-            operation.document_id.write({
+            operation.document_id.sudo().write({
                 'state': operation.state_from,
                 'carrying_balance': operation.carrying_before,
                 'partner_id': operation.partner_before_id.id,
@@ -375,13 +426,50 @@ class CompleteTrChequeBordro(models.Model):
             })
             operation.document_id.message_post(body=_(
                 'Bordro %s reversed.', self.name))
-        operations.write({'reversed': True})
-        self.write({'state': 'reversed', 'reversal_move_id': reversal.id})
+        operations.sudo().write({'reversed': True})
+        self.sudo().write({'state': 'reversed', 'reversal_move_id': reversal.id})
+        return True
 
     def action_tr_print(self):
         return self.env.ref('complete_l10n_tr_cheques.tr_bordro_report').report_action(self)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su:
+            for vals in vals_list:
+                if TR_BORDRO_ENGINE_FIELDS & {k for k, v in vals.items()
+                                              if v and not (k == 'name' and v == '/')
+                                              and not (k == 'state' and v == 'draft')}:
+                    raise UserError(self.env._(
+                        'The number, state and entries of a bordro are set by posting.'))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        if not self.env.su:
+            if TR_BORDRO_ENGINE_FIELDS & set(vals):
+                raise UserError(self.env._(
+                    'The number, state and entries of a bordro are set by posting.'))
+            changed = {k for k in vals if k != 'note'
+                       and not k.startswith(('message_', 'activity_'))}
+            if changed and any(b.state != 'draft' for b in self):
+                raise UserError(self.env._('A posted bordro cannot be changed.'))
+        return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
     def _tr_unlink_only_drafts(self):
         if any(bordro.state != 'draft' for bordro in self):
             raise UserError(self.env._('Only a draft bordro can be deleted.'))
+
+
+class CompleteTrChequeReversal(models.TransientModel):
+    _name = 'complete.tr.cheque.reversal'
+    _description = 'Reversal of a cheque and note bordro'
+
+    bordro_id = fields.Many2one('complete.tr.cheque.bordro', required=True, ondelete='cascade')
+    date = fields.Date(string='Reversal Date', required=True,
+                       help='The date of the reversing entry; by default the bordro date.')
+
+    def action_tr_confirm(self):
+        self.ensure_one()
+        self.bordro_id._tr_reverse(self.date)
+        return {'type': 'ir.actions.act_window_close'}

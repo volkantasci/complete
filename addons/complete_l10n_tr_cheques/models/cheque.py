@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 """A cheque or note of the portfolio, received or issued, and the history of its operations."""
 from odoo import api, fields, models
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 
 TR_STATES = [
     ('draft', 'Draft'),
@@ -50,6 +50,18 @@ TR_OPERATION_RULES = {
     'pay': ('issued', ('given',), 'paid', False, ('bank', 'cash')),
     'return_issued': ('issued', ('given',), 'returned', False, ()),
 }
+
+# the fields only the operations set (in superuser mode), and those frozen after the first
+# operation
+TR_ENGINE_FIELDS = frozenset({
+    'state', 'carrying_balance', 'holder_partner_id', 'bank_journal_id', 'operation_ids',
+    'bordro_ids'})
+TR_LOCKED_FIELDS = frozenset({
+    'name', 'kind', 'direction', 'partner_id', 'due_date', 'amount', 'currency_id',
+    'company_id', 'bank_name', 'bank_branch', 'bank_account_number'})
+TR_STATE_COLORS = {
+    'draft': 0, 'portfolio': 4, 'collection': 2, 'collateral': 3, 'endorsed': 8,
+    'collected': 10, 'unpaid': 1, 'given': 4, 'paid': 10, 'returned': 6}
 
 # the states whose place is an account of the company's settings
 TR_INTERNAL_STATES = ('portfolio', 'collection', 'collateral', 'unpaid', 'given')
@@ -109,6 +121,7 @@ class CompleteTrCheque(models.Model):
         'complete.tr.cheque.bordro', 'complete_tr_cheque_bordro_rel', 'document_id',
         'bordro_id', string='Bordros', readonly=True, copy=False)
     move_count = fields.Integer(compute='_compute_move_count')
+    color_index = fields.Integer(compute='_compute_color_index', store=True)
     note = fields.Text()
 
     _amount_positive = models.Constraint(
@@ -131,12 +144,50 @@ class CompleteTrCheque(models.Model):
         if self.direction == 'issued' and not self.drawer:
             self.drawer = self.company_id.name
 
+    @api.depends('state')
+    def _compute_color_index(self):
+        for document in self:
+            document.color_index = TR_STATE_COLORS.get(document.state, 0)
+
+    @api.constrains('company_id', 'kind', 'direction', 'bank_name', 'bank_branch',
+                    'bank_account_number', 'name')
+    def _tr_check_unique(self):
+        for document in self.filtered(lambda d: d.direction == 'received'):
+            twins = self.sudo().search_count([
+                ('id', '!=', document.id), ('company_id', '=', document.company_id.id),
+                ('kind', '=', document.kind), ('direction', '=', 'received'),
+                ('name', '=', document.name),
+                ('bank_name', '=', document.bank_name or False),
+                ('bank_branch', '=', document.bank_branch or False),
+                ('bank_account_number', '=', document.bank_account_number or False),
+            ], limit=1)
+            if twins:
+                raise ValidationError(self.env._(
+                    '%s is already recorded with the same bank, branch and account number.',
+                    document.display_name))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su:
+            for vals in vals_list:
+                for fname in TR_ENGINE_FIELDS:
+                    if vals.get(fname) and not (fname == 'state' and vals[fname] == 'draft'):
+                        raise UserError(self.env._(
+                            'The state and place of a cheque or note are set by its '
+                            'operations only.'))
+        return super().create(vals_list)
+
     def write(self, vals):
-        locked = {'kind', 'direction', 'amount', 'currency_id', 'company_id'}
-        if locked & set(vals) and any(d.state != 'draft' for d in self):
-            raise UserError(self.env._(
-                'The kind, side, amount, currency and company of a cheque or note can change '
-                'only while it is a draft.'))
+        if not self.env.su:
+            if TR_ENGINE_FIELDS & set(vals):
+                raise UserError(self.env._(
+                    'The state and place of a cheque or note are set by its operations only.'))
+            if TR_LOCKED_FIELDS & set(vals) and any(
+                    d.state != 'draft' or d.operation_ids.filtered(lambda op: not op.reversed)
+                    for d in self):
+                raise UserError(self.env._(
+                    'The number, kind, side, partner, bank, due date, amount, currency and '
+                    'company of a cheque or note can change only while it is a draft.'))
         return super().write(vals)
 
     @api.ondelete(at_uninstall=False)
@@ -149,8 +200,7 @@ class CompleteTrCheque(models.Model):
 
     def _tr_last_operation(self):
         self.ensure_one()
-        return self.operation_ids.filtered(lambda op: not op.reversed).sorted(
-            lambda op: (op.date, op.id))[-1:]
+        return self.operation_ids.filtered(lambda op: not op.reversed).sorted('id')[-1:]
 
     def action_tr_operation(self):
         """Buttons of the form: a new bordro of this operation with the selected documents."""
