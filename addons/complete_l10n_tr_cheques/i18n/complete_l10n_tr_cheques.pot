@@ -931,15 +931,11 @@ msgid "No cheque or note yet"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
-#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__note
-#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__note
 #: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__kind__note
 msgid "Note"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
-#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
 #: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
 msgid "Notes"
 msgstr ""
@@ -1213,6 +1209,14 @@ msgstr ""
 msgid ""
 "Record a cheque or note received from a customer or given to a supplier, "
 "then move it from state to state; each operation posts its entry."
+msgstr ""
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__note
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__note
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Remarks"
 msgstr ""
 
 #. module: complete_l10n_tr_cheques

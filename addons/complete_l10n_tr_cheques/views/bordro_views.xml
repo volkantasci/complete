@@ -81,7 +81,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Notes" name="notes">
+                        <page string="Remarks" name="notes">
                             <field name="note"/>
                         </page>
                     </notebook>

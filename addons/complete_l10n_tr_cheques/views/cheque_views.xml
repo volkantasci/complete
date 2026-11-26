@@ -149,7 +149,7 @@
                 <sheet>
                     <div class="oe_button_box" name="button_box">
                         <button name="action_tr_open_moves" type="object" class="oe_stat_button"
-                                icon="fa-bars" invisible="not move_count">
+                                icon="menu" invisible="not move_count">
                             <field name="move_count" widget="statinfo" string="Entries"/>
                         </button>
                     </div>
@@ -199,7 +199,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Notes" name="notes">
+                        <page string="Remarks" name="notes">
                             <field name="note"/>
                         </page>
                     </notebook>

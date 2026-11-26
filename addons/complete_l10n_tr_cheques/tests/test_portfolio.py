@@ -1,8 +1,10 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 """The cheque and note portfolio on a TRY company with the Community chart ``tr``."""
+import re
 from datetime import date
 
+from lxml import etree
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, new_test_user, tagged
@@ -116,6 +118,14 @@ class TestTrChequePortfolio(TransactionCase):
              line.amount_currency, line.currency_id.name)
             for line in move.line_ids)
 
+    def report_text(self, bordro):
+        """The printed bordro (its HTML, as wkhtmltopdf is not called in tests) as plain
+        text with the spaces collapsed."""
+        html = self.env['ir.actions.report'].sudo()._render_qweb_html(
+            'complete_l10n_tr_cheques.tr_bordro_report', bordro.ids)[0].decode()
+        text = re.sub(r'<[^>]+>', ' ', html).replace('&nbsp;', ' ').replace('\xa0', ' ')
+        return ' '.join(text.split()).replace('( ', '(').replace(' )', ')')
+
     def code(self, account, company=None):
         return account.with_company(company or self.company).code
 
@@ -226,13 +236,20 @@ class TestTrChequePortfolio(TransactionCase):
             ('101001', 1000.0, 0.0, 1000.0, 'TRY'),
             ('101002', 0.0, 1000.0, -1000.0, 'TRY'),
         ])
-        self.assertEqual(cheque.state, 'portfolio')
+        # back in the portfolio, the cheque is at no bank any more; the reversal restores it
+        self.assertEqual((cheque.state, cheque.bank_journal_id.id, cheque.carrying_balance),
+                         ('portfolio', False, 1000.0))
+        self.reverse(back)
+        self.assertEqual((cheque.state, cheque.bank_journal_id), ('collection', self.bank))
+        back = self.bordro('withdraw', cheque)
+        self.assertFalse(cheque.bank_journal_id)
         pledged = self.bordro('send_collateral', cheque, journal_id=self.bank.id)
         self.assertEqual(self.lines(pledged.move_id), [
             ('101001', 0.0, 1000.0, -1000.0, 'TRY'),
             ('101003', 1000.0, 0.0, 1000.0, 'TRY'),
         ])
-        self.assertEqual(cheque.state, 'collateral')
+        self.assertEqual((cheque.state, cheque.bank_journal_id, cheque.carrying_balance),
+                         ('collateral', self.bank, 1000.0))
 
     def test_13_collect_at_bank_and_in_cash(self):
         cheque = self.received('C-1')
@@ -250,6 +267,8 @@ class TestTrChequePortfolio(TransactionCase):
             ('100010', 2500.0, 0.0, 2500.0, 'TRY'),
             ('101001', 0.0, 2500.0, -2500.0, 'TRY'),
         ])
+        self.assertEqual((other.state, other.carrying_balance, other.bank_journal_id),
+                         ('collected', 0.0, self.cash))
 
     def test_14_unpaid_cheque_returned_to_customer(self):
         cheque = self.received()
@@ -266,7 +285,7 @@ class TestTrChequePortfolio(TransactionCase):
         ])
         self.assertEqual(returned.move_id.line_ids.filtered(lambda line: line.debit).partner_id,
                          self.customer)
-        self.assertEqual(cheque.state, 'returned')
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('returned', 0.0))
 
     def test_15_endorsed_cheque_comes_back_unpaid(self):
         cheque = self.received()
@@ -288,6 +307,7 @@ class TestTrChequePortfolio(TransactionCase):
             ('100010', 1000.0, 0.0, 1000.0, 'TRY'),
             ('128001', 0.0, 1000.0, -1000.0, 'TRY'),
         ])
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('collected', 0.0))
 
     def test_16_notes_received(self):
         note = self.doc('S-1', 750.0, date(2026, 6, 30), kind='note', payment_place='İzmir')
@@ -313,6 +333,8 @@ class TestTrChequePortfolio(TransactionCase):
             ('121001', 0.0, 400.0, -400.0, 'TRY'),
             ('121003', 400.0, 0.0, 400.0, 'TRY'),
         ])
+        self.assertEqual((note.state, note.carrying_balance), ('unpaid', 750.0))
+        self.assertEqual((other.state, other.carrying_balance), ('collateral', 400.0))
 
     def test_17_note_withdrawn_endorsed_and_collected(self):
         note = self.doc('S-1', 600.0, kind='note')
@@ -335,6 +357,9 @@ class TestTrChequePortfolio(TransactionCase):
             ('102010', 900.0, 0.0, 900.0, 'TRY'),
             ('121001', 0.0, 900.0, -900.0, 'TRY'),
         ])
+        self.assertEqual((note.state, note.carrying_balance, note.holder_partner_id),
+                         ('endorsed', 0.0, self.supplier))
+        self.assertEqual((other.state, other.carrying_balance), ('collected', 0.0))
 
     def test_18_own_cheque_given_paid_returned(self):
         cheque = self.doc('OC-1', 5000.0, date(2026, 5, 15), direction='issued')
@@ -349,7 +374,8 @@ class TestTrChequePortfolio(TransactionCase):
             ('102010', 0.0, 5000.0, -5000.0, 'TRY'),
             ('103000', 5000.0, 0.0, 5000.0, 'TRY'),
         ])
-        self.assertEqual(cheque.state, 'paid')
+        self.assertEqual((cheque.state, cheque.carrying_balance, cheque.bank_journal_id),
+                         ('paid', 0.0, self.bank))
         other = self.doc('OC-2', 1200.0, date(2026, 5, 15), direction='issued')
         self.bordro('give', other, partner_id=self.supplier.id)
         back = self.bordro('return_issued', other)
@@ -357,7 +383,7 @@ class TestTrChequePortfolio(TransactionCase):
             ('103000', 1200.0, 0.0, 1200.0, 'TRY'),
             ('320000', 0.0, 1200.0, -1200.0, 'TRY'),
         ])
-        self.assertEqual(other.state, 'returned')
+        self.assertEqual((other.state, other.carrying_balance), ('returned', 0.0))
 
     def test_19_own_note_given_and_paid_in_cash(self):
         note = self.doc('ON-1', 800.0, date(2026, 7, 1), kind='note', direction='issued')
@@ -371,6 +397,51 @@ class TestTrChequePortfolio(TransactionCase):
             ('100010', 0.0, 800.0, -800.0, 'TRY'),
             ('321000', 800.0, 0.0, 800.0, 'TRY'),
         ])
+        self.assertEqual((note.state, note.carrying_balance), ('paid', 0.0))
+
+    def test_1a_collateral_collected_and_unpaid_portfolio_returned(self):
+        collected = self.received('C-1')
+        self.bordro('send_collateral', collected, journal_id=self.bank.id)
+        at_bank = self.bordro('collect_bank', collected, day=DAY2, journal_id=self.bank.id)
+        self.assertEqual(self.lines(at_bank.move_id), [
+            ('101003', 0.0, 1000.0, -1000.0, 'TRY'),
+            ('102010', 1000.0, 0.0, 1000.0, 'TRY'),
+        ])
+        self.assertEqual((collected.state, collected.carrying_balance), ('collected', 0.0))
+        bounced = self.received('C-2', 700.0)
+        self.bordro('send_collateral', bounced, journal_id=self.bank.id)
+        unpaid = self.bordro('unpaid', bounced, day=DAY2)
+        self.assertEqual(self.lines(unpaid.move_id), [
+            ('101003', 0.0, 700.0, -700.0, 'TRY'),
+            ('128001', 700.0, 0.0, 700.0, 'TRY'),
+        ])
+        self.assertEqual((bounced.state, bounced.carrying_balance), ('unpaid', 700.0))
+        kept = self.received('C-3', 300.0)
+        returned = self.bordro('return_customer', kept, partner_id=self.customer.id)
+        self.assertEqual(self.lines(returned.move_id), [
+            ('101001', 0.0, 300.0, -300.0, 'TRY'),
+            ('120000', 300.0, 0.0, 300.0, 'TRY'),
+        ])
+        self.assertEqual(returned.move_id.line_ids.filtered(lambda line: line.debit).partner_id,
+                         self.customer)
+        self.assertEqual((kept.state, kept.carrying_balance), ('returned', 0.0))
+
+    def test_1b_returns_refuse_another_partner(self):
+        cheque = self.received()
+        with self.assertRaisesRegex(UserError, 'names another partner'):
+            self.bordro('return_customer', cheque, partner_id=self.customer2.id)
+        self.assertEqual(cheque.state, 'portfolio')
+        own = self.doc('OC-1', 500.0, direction='issued')
+        self.bordro('give', own, partner_id=self.supplier.id)
+        with self.assertRaisesRegex(UserError, 'names another partner'):
+            self.bordro('return_issued', own, partner_id=self.customer.id)
+        self.assertEqual(own.state, 'given')
+        back = self.bordro('return_issued', own, partner_id=self.supplier.id)
+        self.assertEqual(self.lines(back.move_id), [
+            ('103000', 500.0, 0.0, 500.0, 'TRY'),
+            ('320000', 0.0, 500.0, -500.0, 'TRY'),
+        ])
+        self.assertEqual((own.state, own.carrying_balance), ('returned', 0.0))
 
     # -- refusals -------------------------------------------------------------------------------
 
@@ -431,6 +502,22 @@ class TestTrChequePortfolio(TransactionCase):
             self.bordro('receive', cheque, day=date(2026, 2, 20), partner_id=self.customer.id)
         self.assertEqual(cheque.state, 'draft')
 
+    def test_22b_only_a_same_day_rate(self):
+        # only a rate dated on the bordro's date: with no earlier rate the Community converts
+        # at its earliest rate, the same-day one, not at 1.0
+        eur = self.env.ref('base.EUR')
+        eur.sudo().active = True
+        self.env['res.currency.rate'].sudo().search([('currency_id', '=', eur.id)]).unlink()
+        self.env['res.currency.rate'].sudo().create({
+            'name': DAY1, 'rate': 0.025, 'currency_id': eur.id, 'company_id': self.company.id})
+        cheque = self.doc('E-1', 1000.0, currency=eur)
+        received = self.bordro('receive', cheque, partner_id=self.customer.id)
+        self.assertEqual(self.lines(received.move_id), [
+            ('101001', 40000.0, 0.0, 1000.0, 'EUR'),
+            ('120000', 0.0, 40000.0, -1000.0, 'EUR'),
+        ])
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('portfolio', 40000.0))
+
     def test_23_billing_user_cannot_forge_the_portfolio(self):
         cheque = self.received()
         with self.assertRaisesRegex(UserError, 'set by its operations only'):
@@ -455,6 +542,9 @@ class TestTrChequePortfolio(TransactionCase):
             bordro.write({'state': 'draft'})
         with self.assertRaisesRegex(UserError, 'cannot be changed'):
             bordro.write({'date': DAY2})
+        # the remark of a posted bordro stays editable: it is not part of the entry
+        bordro.write({'note': 'handed over at the counter'})
+        self.assertEqual(bordro.note, 'handed over at the counter')
         self.assertEqual((cheque.state, cheque.carrying_balance), ('portfolio', 1000.0))
 
     def test_24_reader_cannot_post_billing_cannot_reverse(self):
@@ -478,6 +568,17 @@ class TestTrChequePortfolio(TransactionCase):
         self.doc('C-1', 200.0, bank_branch='Alsancak', bank_account_number='123')
         self.doc('C-1', 100.0, direction='issued')
         self.doc('C-1', 100.0, direction='issued')
+        # each part of the rule: the kind, the bank, the account number, the company
+        self.doc('C-1', 100.0, kind='note', bank_branch='Konak', bank_account_number='123')
+        self.doc('C-1', 100.0, bank_name='Garanti', bank_branch='Konak',
+                 bank_account_number='123')
+        self.doc('C-1', 100.0, bank_branch='Konak', bank_account_number='456')
+        self.env['complete.tr.cheque'].sudo().create({
+            'name': 'C-1', 'amount': 100.0, 'due_date': DUE, 'bank_name': 'Ziraat',
+            'bank_branch': 'Konak', 'bank_account_number': '123',
+            'company_id': self.company_b.id, 'currency_id': self.try_currency.id})
+        with self.assertRaisesRegex(ValidationError, 'already recorded'):
+            self.doc('C-1', 100.0, kind='note', bank_branch='Konak', bank_account_number='123')
 
     def test_26_through_the_outstanding_account(self):
         self.company.sudo().tr_chq_bank_direct = False
@@ -494,6 +595,28 @@ class TestTrChequePortfolio(TransactionCase):
             ('101001', 0.0, 1000.0, -1000.0, 'TRY'),
             ('102990', 1000.0, 0.0, 1000.0, 'TRY'),
         ])
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('collected', 0.0))
+
+    def test_27_paid_through_the_outstanding_account(self):
+        self.company.sudo().tr_chq_bank_direct = False
+        outstanding = self.env['account.account'].sudo().with_company(self.company).create({
+            'code': '102991', 'name': 'Bekleyen Ödemeler', 'account_type': 'asset_current',
+            'reconcile': True})
+        methods = self.bank.sudo().outbound_payment_method_line_ids
+        if not methods:
+            methods = self.env['account.payment.method.line'].sudo().create({
+                'journal_id': self.bank.id,
+                'payment_method_id': self.env.ref('account.account_payment_method_manual_out').id,
+            })
+        methods[:1].payment_account_id = outstanding
+        cheque = self.doc('OC-1', 5000.0, direction='issued')
+        self.bordro('give', cheque, partner_id=self.supplier.id)
+        paid = self.bordro('pay', cheque, day=DAY2, journal_id=self.bank.id)
+        self.assertEqual(self.lines(paid.move_id), [
+            ('102991', 0.0, 5000.0, -5000.0, 'TRY'),
+            ('103000', 5000.0, 0.0, 5000.0, 'TRY'),
+        ])
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('paid', 0.0))
 
     # -- bordro totals and average due date -----------------------------------------------------
 
@@ -512,6 +635,23 @@ class TestTrChequePortfolio(TransactionCase):
                            | self.doc('C-4', 500.0, date(2026, 3, 13)),
                            partner_id=self.customer.id, post=False)
         self.assertEqual((half.average_days, half.average_due_date), (11, date(2026, 3, 13)))
+        self.assertIn('Total (2 documents) 4,000.00', self.report_text(bordro))
+
+    def test_30b_due_dates_before_the_bordro_date(self):
+        # (1000 x -10 + 3000 x 10) / 4000 = 5 days after 2 March: 7 March
+        mixed = self.bordro('receive', self.doc('C-1', 1000.0, date(2026, 2, 20))
+                            | self.doc('C-2', 3000.0, date(2026, 3, 12)),
+                            partner_id=self.customer.id, post=False)
+        self.assertEqual((mixed.average_days, mixed.average_due_date), (5, date(2026, 3, 7)))
+        # (1000 x -5 + 1000 x -6) / 2000 = -5.5: half a day rounds away from the bordro date,
+        # to -6 days, 24 February
+        before = self.bordro('receive', self.doc('C-3', 1000.0, date(2026, 2, 25))
+                             | self.doc('C-4', 1000.0, date(2026, 2, 24)),
+                             partner_id=self.customer.id, post=False)
+        self.assertEqual((before.average_days, before.average_due_date),
+                         (-6, date(2026, 2, 24)))
+        before.action_tr_post()
+        self.assertEqual(before.average_due_date, date(2026, 2, 24))
 
     def test_31_mixed_currency_bordro(self):
         usd = self.doc('U-1', 100.0, date(2026, 3, 12), currency=self.usd)
@@ -538,6 +678,10 @@ class TestTrChequePortfolio(TransactionCase):
         self.assertIn(format_date(self.env, date(2026, 3, 19)), html)
         self.assertIn('U-1', html)
         self.assertIn('C-1', html)
+        # one total row per currency, sorted by currency
+        self.assertRegex(self.report_text(bordro),
+                         r'Total \(1 documents\) [^0-9]*2,000\.00[^0-9]*'
+                         r'Total \(1 documents\) [^0-9]*100\.00')
 
     def test_32_cheques_and_notes_in_one_bordro(self):
         cheque = self.doc('C-1', 1000.0)
@@ -556,6 +700,8 @@ class TestTrChequePortfolio(TransactionCase):
             ('121001', 0.0, 500.0, -500.0, 'TRY'),
             ('121002', 500.0, 0.0, 500.0, 'TRY'),
         ])
+        self.assertEqual([(d.state, d.carrying_balance) for d in cheque | note],
+                         [('collection', 1000.0), ('collection', 500.0)])
 
     # -- reversal -------------------------------------------------------------------------------
 
@@ -600,7 +746,11 @@ class TestTrChequePortfolio(TransactionCase):
         # a draft again: it can be corrected and received again
         first.amount = 1100.0
         again = self.bordro('receive', first, day=DAY2, partner_id=self.customer.id)
-        self.assertEqual(first.state, 'portfolio')
+        self.assertEqual(self.lines(again.move_id), [
+            ('101001', 1100.0, 0.0, 1100.0, 'TRY'),
+            ('120000', 0.0, 1100.0, -1100.0, 'TRY'),
+        ])
+        self.assertEqual((first.state, first.carrying_balance), ('portfolio', 1100.0))
         self.assertEqual(first._tr_last_operation().bordro_id, again)
         with self.assertRaisesRegex(UserError, 'no operation to reverse'):
             self.doc('C-9', 1.0).action_tr_reverse_last()
@@ -610,7 +760,8 @@ class TestTrChequePortfolio(TransactionCase):
         endorsed = self.bordro('endorse', cheque, partner_id=self.supplier.id)
         self.assertEqual(cheque.holder_partner_id, self.supplier)
         self.reverse(endorsed)
-        self.assertEqual((cheque.state, cheque.holder_partner_id.id), ('portfolio', False))
+        self.assertEqual((cheque.state, cheque.holder_partner_id.id, cheque.carrying_balance),
+                         ('portfolio', False, 1000.0))
         self.assertEqual(self.lines(endorsed.reversal_move_id), [
             ('101001', 1000.0, 0.0, 1000.0, 'TRY'),
             ('320000', 0.0, 1000.0, -1000.0, 'TRY'),
@@ -653,6 +804,7 @@ class TestTrChequePortfolio(TransactionCase):
             ('103000', 8000.0, 0.0, 200.0, 'USD'),
             ('656000', 2000.0, 0.0, 2000.0, 'TRY'),
         ])
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('paid', 0.0))
 
     def test_52_usd_endorsement(self):
         cheque = self.doc('U-1', 1000.0, currency=self.usd)
@@ -680,6 +832,54 @@ class TestTrChequePortfolio(TransactionCase):
             ('128001', 0.0, 40000.0, -1000.0, 'USD'),
             ('646000', 0.0, 10000.0, -10000.0, 'TRY'),
         ])
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('returned', 0.0))
+
+    def lower_rate(self):
+        # 1 USD = 40 TRY again from 1 May
+        self.env['res.currency.rate'].sudo().create({
+            'name': date(2026, 4, 30), 'rate': 0.025, 'currency_id': self.usd.id,
+            'company_id': self.company.id})
+
+    def test_54_usd_collected_and_returned_at_a_lower_rate(self):
+        self.lower_rate()
+        cheque = self.doc('U-1', 1000.0, currency=self.usd)
+        self.bordro('receive', cheque, day=DAY2, partner_id=self.customer.id)
+        self.assertEqual(cheque.carrying_balance, 50000.0)
+        # collected at 40 after it entered at 50: the loss goes to 656
+        collected = self.bordro('collect_bank', cheque, day=DUE, journal_id=self.bank.id)
+        self.assertEqual(self.lines(collected.move_id), [
+            ('101001', 0.0, 50000.0, -1000.0, 'USD'),
+            ('102010', 40000.0, 0.0, 1000.0, 'USD'),
+            ('656000', 10000.0, 0.0, 10000.0, 'TRY'),
+        ])
+        self.assertEqual((cheque.state, cheque.carrying_balance), ('collected', 0.0))
+        other = self.doc('U-2', 1000.0, currency=self.usd)
+        self.bordro('receive', other, day=DAY2, partner_id=self.customer.id)
+        returned = self.bordro('return_customer', other, day=DUE)
+        self.assertEqual(self.lines(returned.move_id), [
+            ('101001', 0.0, 50000.0, -1000.0, 'USD'),
+            ('120000', 40000.0, 0.0, 1000.0, 'USD'),
+            ('656000', 10000.0, 0.0, 10000.0, 'TRY'),
+        ])
+        self.assertEqual((other.state, other.carrying_balance), ('returned', 0.0))
+
+    def test_55_usd_endorsed_comes_back_unpaid_at_another_rate(self):
+        self.lower_rate()
+        cheque = self.doc('U-1', 1000.0, currency=self.usd)
+        self.bordro('receive', cheque, partner_id=self.customer.id)
+        self.bordro('endorse', cheque, day=DAY2, partner_id=self.supplier.id)
+        self.assertEqual(cheque.carrying_balance, 0.0)
+        # handed back on 4 May at 40: the supplier's payable is credited back at the day's
+        # rate, and the cheque enters 128 at that value
+        bounced = self.bordro('unpaid', cheque, day=DUE)
+        self.assertEqual(self.lines(bounced.move_id), [
+            ('128001', 40000.0, 0.0, 1000.0, 'USD'),
+            ('320000', 0.0, 40000.0, -1000.0, 'USD'),
+        ])
+        supplier_line = bounced.move_id.line_ids.filtered(lambda line: line.credit)
+        self.assertEqual(supplier_line.partner_id, self.supplier)
+        self.assertEqual((cheque.state, cheque.carrying_balance, cheque.holder_partner_id.id),
+                         ('unpaid', 40000.0, False))
 
     # -- companies ------------------------------------------------------------------------------
 
@@ -704,3 +904,62 @@ class TestTrChequePortfolio(TransactionCase):
                 'partner_id': self.customer.id, 'document_ids': [Command.set(other.ids)]})
             bordro.action_tr_post()
         self.assertEqual(other.sudo().state, 'draft')
+
+
+@tagged('post_install', '-at_install')
+class TestTrChequeTurkish(TransactionCase):
+    """A database begun in English: Turkish is installed after the module and its chart."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.company = cls.env['res.company'].create({
+            'name': 'Türkçe Deneme A.Ş.', 'country_id': cls.env.ref('base.tr').id,
+            'currency_id': cls.env.ref('base.TRY').id})
+        cls.env.user.company_ids |= cls.company
+        cls.env['account.chart.template'].try_loading('tr', company=cls.company,
+                                                      install_demo=False)
+
+    def test_turkish_installed_after_the_module(self):
+        self.assertFalse(self.env['res.lang']._lang_get('tr_TR'),
+                         'the test needs a database without Turkish')
+        company = self.company
+        journal = company.tr_chq_journal_id
+        portfolio = company.tr_chq_portfolio_account_id
+        self.assertEqual(portfolio.name, 'Cheques in portfolio')
+        # the language installed as Settings > Languages does
+        self.env['res.lang']._activate_lang('tr_TR')
+        self.env['ir.module.module'].search(
+            [('name', '=', 'complete_l10n_tr_cheques')]
+        )._update_translations(['tr_TR'])
+        self.env.invalidate_all()
+        tr = self.env(context=dict(self.env.context, lang='tr_TR',
+                                   allowed_company_ids=company.ids))
+        self.assertEqual(
+            [tr['account.account'].browse(company[f].id).name for f in (
+                'tr_chq_portfolio_account_id', 'tr_chq_collection_account_id',
+                'tr_chq_collateral_account_id', 'tr_chq_unpaid_account_id',
+                'tr_note_portfolio_account_id', 'tr_note_collection_account_id',
+                'tr_note_collateral_account_id', 'tr_note_unpaid_account_id')],
+            ['Portföydeki Çekler', 'Tahsile Verilen Çekler', 'Teminata Verilen Çekler',
+             'Karşılıksız Çekler', 'Portföydeki Senetler', 'Tahsile Verilen Senetler',
+             'Teminata Verilen Senetler', 'Protestolu Senetler'])
+        self.assertEqual(tr['account.journal'].browse(journal.id).name,
+                         'Çek ve Senet İşlemleri')
+        # English stays English
+        self.assertEqual(portfolio.with_context(lang='en_US').name, 'Cheques in portfolio')
+        # the title of an operation opened from a document
+        cheque = tr['complete.tr.cheque'].create({
+            'name': 'T-1', 'amount': 10.0, 'due_date': DUE, 'company_id': company.id,
+            'currency_id': company.currency_id.id})
+        action = cheque.with_context(tr_operation='receive').action_tr_operation()
+        self.assertEqual(action['name'], 'Müşteriden Alındı')
+        # the filter of the notes (senet) and the remark of a document
+        arch = tr['complete.tr.cheque'].get_views([(False, 'search')])['views']['search']['arch']
+        self.assertEqual(etree.fromstring(arch).xpath("//filter[@name='notes']")[0].get('string'),
+                         'Senetler')
+        self.assertEqual(tr['complete.tr.cheque']._fields['note'].get_description(tr)['string'],
+                         'Açıklama')
+        # the module's description page has a Turkish part
+        module = tr['ir.module.module'].search([('name', '=', 'complete_l10n_tr_cheques')])
+        self.assertIn('Türkiye çek ve senet portföyü', module.description_html)

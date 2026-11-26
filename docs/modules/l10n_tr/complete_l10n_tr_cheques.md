@@ -51,7 +51,7 @@ module leaves to the accountant.
 | Endorsed to a supplier (ciro) | portfolio | endorsed | 320 supplier / portfolio |
 | Sent to a bank for collection | portfolio | sent for collection | collection / portfolio |
 | Given to a bank as collateral | portfolio | collateral | collateral / portfolio |
-| Taken back from the bank | collection, collateral | portfolio | portfolio / collection or collateral |
+| Taken back from the bank | collection, collateral | portfolio (at no bank any more) | portfolio / collection or collateral |
 | Collected in cash | portfolio, unpaid | collected | cash journal account / state account |
 | Collected at the bank | portfolio, collection, collateral, unpaid | collected | bank account / state account |
 | Unpaid (karşılıksız, protestolu) | portfolio, collection, collateral, endorsed | unpaid | 128 sub-account / state account (endorsed: the supplier's payable, who hands it back) |
@@ -59,7 +59,9 @@ module leaves to the accountant.
 | Own document paid | given | paid | 103 or 321 / bank or cash account |
 | Own document returned to us | given | returned | 103 or 321 / 320 supplier |
 
-  The customer and supplier lines use the partner's receivable and payable accounts. Collected
+  The customer and supplier lines use the partner's receivable and payable accounts. The two
+  returns post to the document's own partner; a partner chosen on their bordro must be that
+  partner (its company), else the bordro is refused. Collected
   and paid post straight to the chosen journal's own account (102, 100), as Turkish
   accountants expect from the bank's slip (dekont). A company option ("Cheques Straight to the
   Bank Account", on by default) can be turned off: collections and payments then post to the
@@ -99,18 +101,22 @@ module leaves to the accountant.
   keep the carrying value. "The rate of the operation date" is what the Community returns for
   that date (`res.currency._convert`); in Odoo 20 a rate record dated D applies to the days
   after D, so the rates module decides which bulletin feeds which day.
-- **Bordro.** Operation, date, partner (receiving, endorsing, giving, returning), journal
+- **Bordro.** Operation, date, partner (receiving, endorsing, giving; on a return only a check),
+  journal
   (collected, paid; the bank for collection and collateral), documents. Totals by currency and
   the average due date (ortalama vade):
   `days = round_half_up(sum(w_i × (due_i − bordro date)) / sum(w_i))`, the average due date is
   the bordro date plus `days`; `w_i` is the amount when all documents share a currency, else the
   amount converted to the company currency at the bordro date. A due date before the bordro
-  date counts negative. The bordro prints as a PDF (QWeb) with its documents, totals and average.
+  date counts negative; half a day rounds away from the bordro date (10.5 days gives 11,
+  −5.5 gives −6). The bordro prints as a PDF (QWeb) with its documents, totals and average.
   A bordro may mix cheques and notes, and currencies: each line keeps its document's currency.
 - **Dates and rates.** A bordro may not be dated before the last (not reversed) operation of
   any of its documents; the last operation is the last one created. A document in a foreign
   currency is refused when the currency has no rate for the company on or before the bordro
-  date (the Community would silently use 1.0). The states are checked again after the
+  date (the Community would convert at its earliest later rate, or at 1.0 without any rate).
+  A rate dated on the bordro date alone is enough: with no earlier rate the Community converts
+  at its earliest rate, which is that one. The states are checked again after the
   documents are locked.
 - **Uniqueness.** A received document is unique per company, kind, bank, branch, account
   number and number.
@@ -126,9 +132,18 @@ module leaves to the accountant.
   read; accountants also reverse; configuration needs the accounting administrator. The state,
   place, carrying value and history are written only by posting and reversal (in superuser
   mode, after the user's own access was checked): users read the history and cannot write it,
-  cannot set a document's state, and cannot change a posted bordro. A document's number, kind,
+  cannot set a document's state, and cannot change a posted bordro except its remarks (a free
+  text that is not part of the entry). A document's number, kind,
   side, partner, bank, due date, amount, currency and company are locked once it has an
   operation that is not reversed; leaving the endorsed state clears the endorsee.
+
+## Turkish
+
+User texts are English in the source with a complete `i18n/tr.po`. The default accounts and the
+journal are created with their English names and the Turkish ones of the table above for
+`tr_TR`, at setup when Turkish is installed, and when Turkish is installed later (a name the
+user changed or already translated is kept). The description page (`static/description/
+index.html`, the only one Odoo 20.0 reads) carries an English and a Turkish part.
 
 ## Menus
 
@@ -185,3 +200,5 @@ company: 32 a receiving bordro with two cheques, 33 the portfolio grouped by sta
 9. Should a cheque given as collateral be collectable by the bank directly (yes)?
 10. Should the sub-account codes 101001 to 101003, 121001 to 121003, 128001 and 128002 be kept
     (yes)?
+11. When the average due date falls before the bordro date, should half a day round to the
+    earlier day, away from the bordro date (yes, as now), rather than to the later day (no)?
