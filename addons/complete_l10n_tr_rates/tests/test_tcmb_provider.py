@@ -284,6 +284,30 @@ class TestTcmbProvider(TransactionCase):
         self.assertEqual(len(bulletin), 1)
         self.assertEqual(len(bulletin.rate_ids), 4)
 
+    def test_reload_drops_a_currency_the_file_no_longer_holds(self):
+        """The bulletin is kept as the file publishes it: a day loaded again from a file without
+        the yen loses its yen line, the other lines take the file's amounts. The Community rate
+        written earlier from the yen line stays (removed by hand, as after a settings change)."""
+        day = date(2026, 11, 25)
+        tr_load(self.provider, day, day)
+        recorded = (DATA / 'tcmb_25112026.xml').read_bytes()
+        start = recorded.index(b'<Currency CrossOrder="5" Kod="JPY"')
+        end = recorded.index(b'</Currency>', start) + len(b'</Currency>')
+        without_yen = (recorded[:start] + recorded[end:]).replace(b'50.5531', b'50.5600')
+        url = 'https://www.tcmb.gov.tr/kurlar/202611/25112026.xml'
+        tr_load(self.provider, day, day, served={url: without_yen})
+        bulletin = self.Bulletin.search([('date', '=', day)])
+        self.assertEqual(len(bulletin), 1)
+        self.assertEqual(sorted(bulletin.rate_ids.mapped('currency_id.name')),
+                         ['EUR', 'USD', 'XDR'])
+        self.assertEqual(bulletin.rate_count, 3)
+        self.assertFalse(self.Rate.search([('date', '=', day), ('currency_id', '=', self.jpy.id)]))
+        usd = bulletin.rate_ids.filtered(lambda line: line.currency_id == self.usd)
+        self.assertEqual((usd.unit, usd.forex_buying, usd.forex_selling), (1, 50.56, 50.6441))
+        self.assertEqual(self.Rate._tr_lira_per_unit(self.jpy, day, 'forex_buying'), 0.0)
+        self.assertAlmostEqual(self.community_rate(self.usd, day).rate, 1 / 50.56, places=12)
+        self.assertAlmostEqual(self.community_rate(self.jpy, day).rate, 1 / 0.316512, places=12)
+
     def test_parse_with_declaration(self):
         """The real file starts with its XML declaration (the recorded files carry the project
         header instead): read the same."""
