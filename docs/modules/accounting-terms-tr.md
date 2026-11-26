@@ -150,9 +150,30 @@ Chosen while translating; the same word is used in every module.
 | Amount in currency | Dövizli Tutar |
 | Target moves (all / posted) | Hedef Kayıtlar |
 | Cash register | Kasa |
+| Base Debit / Base Credit / Base Balance | Borç Matrahı / Alacak Matrahı / Matrah Bakiyesi |
+| Credit Lines (credit control) | Alacak Takibi Satırları |
+| Entries (journal entries, plain) | Yevmiye Kayıtları |
+| Anglo-Saxon accounting | Anglo-Sakson Muhasebe |
+| Domain (record filter) | Filtre |
+| Due date | Vade Tarihi |
+| Start date / End date | Başlangıç Tarihi / Bitiş Tarihi |
+| Balance in currency (Ending / Initial / Cumulative) | Kapanış / Başlangıç / Kümülatif Bakiyesi (Döviz) |
+
+## Framework texts
+
+Texts that come from Community's own modules (fields every record has, the activity and message
+fields) use Community's Turkish word for word, looked up by the exact English text in
+`mail/i18n/tr.po` and `base/i18n/tr.po`, so one English text has one Turkish text in all modules:
+ID is `ID`; Display Name is `İsim Göster`; Created by is `Tarafından oluşturuldu`; Created on is
+`Oluşturuldu`; Last Updated on is `Son Güncelleme`; Active is `Etkin`; Archived is `Arşivlendi`;
+None is `Hiçbiri`; View is `Görüntüle`; Number is `Numara`; Action Needed is `Aksiyon Gerekiyor`;
+Activity Exception Decoration is `Etkinlik İstisna Dekorasyonu`; Message Delivery error is
+`Mesaj Teslim hatası`. Where Community's text translates a product name (Material Symbols), the
+name stays. The overdue status text uses the glossary's `Vadesi Geçmiş`.
 
 ## Rules
 
 - Placeholders (`%s`, `%(name)s`, `{name}`), HTML tags and line breaks stay as in the source.
 - Technical names (model names, codes, field names in code) are not translated.
 - Translate; do not transliterate.
+- Write words in full: no cut words such as `bak.` or `tut.` (column headings included).
