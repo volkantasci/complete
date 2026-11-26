@@ -506,14 +506,14 @@ msgstr "Oluştur"
 #: model:ir.model.fields,field_description:date_range.field_date_range_generator__create_uid
 #: model:ir.model.fields,field_description:date_range.field_date_range_type__create_uid
 msgid "Created by"
-msgstr "Oluşturan"
+msgstr "Tarafından oluşturuldu"
 
 #. module: date_range
 #: model:ir.model.fields,field_description:date_range.field_date_range__create_date
 #: model:ir.model.fields,field_description:date_range.field_date_range_generator__create_date
 #: model:ir.model.fields,field_description:date_range.field_date_range_type__create_date
 msgid "Created on"
-msgstr "Oluşturulma Tarihi"
+msgstr "Oluşturuldu"
 
 #. module: date_range
 #: model:ir.model,name:date_range.model_date_range
@@ -565,7 +565,7 @@ msgstr "Tarih aralıkları oluşturma için varsayılanlar"
 #: model:ir.model.fields,field_description:date_range.field_date_range_search_mixin__display_name
 #: model:ir.model.fields,field_description:date_range.field_date_range_type__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: date_range
 #: model:ir.model.fields,field_description:date_range.field_date_range_generator__duration_count
@@ -582,7 +582,7 @@ msgstr "Bitiş Tarihi"
 #: model:ir.model.fields,field_description:date_range.field_date_range__date_end
 #: model:ir.model.fields,field_description:date_range.field_date_range_generator__date_end
 msgid "End date"
-msgstr "Bitiş tarihi"
+msgstr "Bitiş Tarihi"
 
 #. module: date_range
 #: model:ir.model.fields,help:date_range.field_date_range_generator__name_expr
@@ -622,7 +622,7 @@ msgstr "Oluşturma"
 #: model:ir.model.fields,field_description:date_range.field_date_range_search_mixin__id
 #: model:ir.model.fields,field_description:date_range.field_date_range_type__id
 msgid "ID"
-msgstr "Kimlik"
+msgstr "ID"
 
 #. module: date_range
 #: model:ir.model.fields,help:date_range.field_date_range_type__allow_overlap
@@ -647,7 +647,7 @@ msgstr "Son Güncelleyen"
 #: model:ir.model.fields,field_description:date_range.field_date_range_generator__write_date
 #: model:ir.model.fields,field_description:date_range.field_date_range_type__write_date
 msgid "Last Updated on"
-msgstr "Son Güncelleme Tarihi"
+msgstr "Son Güncelleme"
 
 #. module: date_range
 #: model:ir.module.module,summary:base.module_date_range
@@ -736,7 +736,7 @@ msgstr "Başlangıç Tarihi"
 #: model:ir.model.fields,field_description:date_range.field_date_range__date_start
 #: model:ir.model.fields,field_description:date_range.field_date_range_generator__date_start
 msgid "Start date"
-msgstr "Başlangıç tarihi"
+msgstr "Başlangıç Tarihi"
 
 #. module: date_range
 #. odoo-python
