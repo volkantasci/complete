@@ -7,6 +7,12 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 
 
+def tr_internal(env, key):
+    """A context key set by this module's own code, which runs it as superuser; a client may
+    send any context key, but cannot reach the superuser."""
+    return env.su and env.context.get(key)
+
+
 def tr_plan_line_ids(plan):
     """The ids of all the journal items of a Community reconciliation plan (recordsets or
     nested lists), collected in one pass."""
@@ -68,7 +74,7 @@ class AccountMove(models.Model):
         tracked = self.filtered('tr_revaluation_id')
         if not tracked:
             return super()._reverse_moves(default_values_list=default_values_list, cancel=cancel)
-        if not self.env.context.get('tr_reval_internal'):
+        if not tr_internal(self.env, 'tr_reval_internal'):
             corrections = tracked.filtered(lambda m: m.tr_reval_kind == 'correction')
             if corrections:
                 raise UserError(self.env._(
@@ -87,7 +93,7 @@ class AccountMove(models.Model):
                 default_values_list.append({
                     'date': max(correction.date, run.reversal_date or run.date),
                     'ref': self.env._('Reversal of %s', correction.ref or correction.name)})
-        reversals = super(AccountMove, moves.with_context(
+        reversals = super(AccountMove, moves.sudo().with_context(
             tr_reval_reversing=True, tr_reval_internal=True))._reverse_moves(
             default_values_list=default_values_list, cancel=True)
         for run in runs:
@@ -113,7 +119,7 @@ class AccountMoveLine(models.Model):
     @api.model
     def _reconcile_plan(self, reconciliation_plan):
         state = None
-        if not self.env.context.get('tr_reval_reversing'):
+        if not tr_internal(self.env, 'tr_reval_reversing'):
             ids = tr_plan_line_ids(reconciliation_plan)
             if ids:
                 state = self.env['complete.tr.revaluation.share']._tr_before_reconcile(
@@ -136,7 +142,7 @@ class AccountPartialReconcile(models.Model):
 
     def unlink(self):
         partials = self.sudo()
-        reversing = self.env.context.get('tr_reval_reversing')
+        reversing = tr_internal(self.env, 'tr_reval_reversing')
         # a settlement undone: its corrections are reversed, giving the shares back
         corrections = self.env['account.move'].sudo().search([
             ('tr_reval_partial_id', 'in', self.ids), ('tr_reval_kind', '=', 'correction'),
@@ -175,7 +181,7 @@ class AccountPartialReconcile(models.Model):
             if lock_dates := correction._get_violated_lock_dates(
                     date, correction._affect_tax_report()):
                 date = lock_dates[-1][0] + timedelta(days=1)
-            reversal = correction.with_context(tr_reval_internal=True)._reverse_moves(
+            reversal = correction.sudo().with_context(tr_reval_internal=True)._reverse_moves(
                 [{'date': date,
                   'ref': self.env._('Reversal of %s', correction.ref or correction.name)}],
                 cancel=True)

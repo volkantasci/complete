@@ -8,7 +8,7 @@ from datetime import timedelta
 
 from lxml import etree
 from odoo import SUPERUSER_ID, Command, fields
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, TransactionCase, new_test_user, tagged
 
 END = '2025-12-31'
@@ -867,47 +867,100 @@ class TestTrRevaluation(TransactionCase):
 
     # -- review 3: guards ---------------------------------------------------------------------
 
-    def check_edited_draft(self, edit):
-        """The draft entry edited by ``edit`` is not posted, the run stays a draft, and the
-        draft made again is posted as computed."""
+    def check_edited_draft(self, edit, both_sides=False):
+        """The draft entry edited by ``edit(move, run)`` is not posted, the run stays a draft,
+        and the draft made again is posted as computed. ``both_sides``: 100 USD at 30 and 100
+        USD at 33 valued at 32 (120 +200 and -100, 646 -200, 656 +100)."""
         self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        if both_sides:
+            self.set_rate(self.usd, '2025-12-05', 33.0, self.company)
+            self.invoice(self.customer, self.usd, 100.0, '2025-12-05')
+        made = [('120', -100.0), ('120', 200.0), ('646', -200.0), ('656', 100.0)] \
+            if both_sides else [('120', 200.0), ('646', -200.0)]
         run = self.valuation()
         run.action_tr_create_entry()
-        edit(run.move_id)
-        with self.assertRaises(UserError):
+        self.assertEqual(self.lines_of(run.move_id), made)
+        edit(run.move_id, run)
+        with self.assertRaisesRegex(UserError, 'is not the one the run made'):
             run.move_id.action_post()
         self.assertEqual((run.state, run.move_id.state), ('draft', 'draft'))
         run.action_tr_discard_entry()
         move = self.post(run)
         self.assertEqual(move.date.isoformat(), END)
-        self.assertEqual(self.lines_of(move), [('120', 200.0), ('646', -200.0)])
-        self.assertRecordValues(self.receivable_line(move), [{
-            'partner_id': self.customer.id, 'currency_id': self.usd.id}])
+        self.assertEqual(self.lines_of(move), made)
+        self.assertEqual(self.receivable_line(move).partner_id, self.customer)
+        self.assertEqual(self.receivable_line(move).currency_id, self.usd)
+
+    def update_lines(self, move, *changes):
+        """Change the draft's lines in one write: (account prefix, balance or None, values)."""
+        commands = []
+        for prefix, balance, values in changes:
+            line = move.line_ids.filtered(lambda ml, prefix=prefix, balance=balance: (
+                ml.account_id.code.startswith(prefix)
+                and (balance is None or round(ml.balance, 2) == balance)))[:1]
+            self.assertTrue(line, prefix)
+            commands.append(Command.unlink(line.id) if values is None
+                            else Command.update(line.id, values))
+        move.write({'line_ids': commands})
+
+    def test_edited_draft_balance_refused(self):
+        """120 and 646 both raised by 50: balanced, yet not what the run computed."""
+        self.check_edited_draft(lambda move, run: self.update_lines(
+            move, ('120', None, {'balance': 250.0}), ('646', None, {'balance': -250.0})))
+
+    def test_edited_draft_amount_currency_refused(self):
+        self.check_edited_draft(lambda move, run: self.update_lines(
+            move, ('120', None, {'amount_currency': 10.0, 'balance': 200.0})))
+
+    def test_edited_draft_added_lines_refused(self):
+        self.check_edited_draft(lambda move, run: move.write({'line_ids': [
+            Command.create({'name': 'added', 'account_id': self.account(prefix).id,
+                            'currency_id': self.usd.id, 'amount_currency': 0.0,
+                            'balance': balance})
+            for prefix, balance in (('646', -10.0), ('656', 10.0))]}))
+
+    def test_edited_draft_deleted_lines_refused(self):
+        """The second invoice's -100 and its 656 deleted: balanced, the first's +200 kept."""
+        self.check_edited_draft(lambda move, run: self.update_lines(
+            move, ('120', -100.0, None), ('656', 100.0, None)), both_sides=True)
+
+    def test_edited_draft_journal_refused(self):
+        other = self.env['account.journal'].sudo().create({
+            'name': 'Değerleme 2', 'code': 'DGR2', 'type': 'general',
+            'company_id': self.company.id})
+        self.check_edited_draft(lambda move, run: move.write({'journal_id': other.id}))
+
+    def test_edited_draft_share_refused(self):
+        """A share of the draft deleted (the lines unchanged): the later payment would come out
+        wrong, so the draft is refused."""
+        self.check_edited_draft(lambda move, run: self.env['complete.tr.revaluation.share']
+                                .sudo().search([('run_id', '=', run.id)])[:1].unlink(),
+                                both_sides=True)
 
     def test_edited_draft_date_refused(self):
         """Moved from 31 December to 15 January, the gain would land in January."""
-        self.check_edited_draft(lambda move: move.write({'date': '2026-01-15'}))
+        self.check_edited_draft(lambda move, run: move.write({'date': '2026-01-15'}))
 
     def test_edited_draft_account_refused(self):
         """The 120 line moved to 320 would value a payable."""
-        self.check_edited_draft(lambda move: self.receivable_line(move).write(
+        self.check_edited_draft(lambda move, run: self.receivable_line(move).write(
             {'account_id': self.account('320').id}))
 
     def test_edited_draft_partner_refused(self):
-        self.check_edited_draft(lambda move: self.receivable_line(move).write(
+        self.check_edited_draft(lambda move, run: self.receivable_line(move).write(
             {'partner_id': self.supplier.id}))
 
     def test_edited_draft_currency_refused(self):
-        self.check_edited_draft(lambda move: self.receivable_line(move).write(
+        self.check_edited_draft(lambda move, run: self.receivable_line(move).write(
             {'currency_id': self.eur.id, 'amount_currency': 0.0, 'balance': 200.0}))
 
     def test_edited_draft_gain_account_refused(self):
-        self.check_edited_draft(lambda move: move.line_ids.filtered(
+        self.check_edited_draft(lambda move, run: move.line_ids.filtered(
             lambda ml: ml.account_id == self.account('646')).write(
             {'account_id': self.account('649').id}))
 
     def test_edited_draft_gain_to_loss_refused(self):
-        self.check_edited_draft(lambda move: move.line_ids.filtered(
+        self.check_edited_draft(lambda move, run: move.line_ids.filtered(
             lambda ml: ml.account_id == self.account('646')).write(
             {'account_id': self.account('656').id}))
 
@@ -1121,3 +1174,64 @@ class TestTrRevaluation(TransactionCase):
         self.assertEqual((self.balance(gain), self.balance(loss)), (-200.0, 200.0))
         self.assertEqual(self.pnl(date_to=END), 0.0)
         self.assert_settled(self.account('120'), self.customer)
+
+    # -- review 3, second pass ----------------------------------------------------------------
+
+    def test_context_keys_unlock_nothing(self):
+        """The context keys of the module's own code, sent by a user, unlock no guard and
+        change no result: they count only when the module's code runs as superuser."""
+        invoice = self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        with self.assertRaises(UserError):
+            run.with_context(tr_reval_run_write=True).write({'state': 'draft'})
+        with self.assertRaises(UserError):
+            run.line_ids.with_context(tr_reval_run_write=True).write({'book_balance': 0.0})
+        self.assertEqual(run.state, 'posted')
+        keys = {'tr_reval_reversing': True, 'tr_reval_internal': True,
+                'tr_reval_at_posting': True}
+        # a payment made with the keys is corrected as any other
+        wizard = self.env['account.payment.register'].with_context(
+            active_model='account.move', active_ids=invoice.ids, **keys).create({
+                'payment_date': '2026-01-15', 'amount': 100.0, 'group_payment': True,
+                'currency_id': self.usd.id, 'journal_id': self.bank_journal.id})
+        payment = wizard._create_payments()
+        correction = run.correction_move_ids
+        self.assertEqual(len(correction), 1)
+        self.assertFalse(correction.tr_reval_at_posting)
+        self.assertEqual(self.pnl(date_from='2026-01-01'), -100.0)
+        with self.assertRaisesRegex(UserError, 'undoing that reconciliation'):
+            correction.with_context(**keys)._reverse_moves([{'date': '2026-01-31'}], cancel=True)
+        # undone with the keys: the correction is reversed and the valuation matched again
+        payment.move_id.line_ids.filtered(
+            lambda ml: ml.account_id == self.account('120')).with_context(
+            **keys).remove_move_reconcile()
+        self.assertEqual(len(correction.reversal_move_ids), 1)
+        self.assertEqual(self.pnl(), -200.0)
+        line = self.receivable_line(invoice)
+        self.assertAlmostEqual(line.amount_residual, 3000.0, places=2)
+        # nothing is settled now: the run reverses, its status written by its own action
+        run.action_tr_reverse()
+        self.assertEqual(run.state, 'reversed')
+        self.assertEqual(self.pnl(), 0.0)
+
+    def test_post_of_a_posted_or_reversed_run(self):
+        self.invoice(self.customer, self.usd, 100.0, '2025-12-01')
+        run = self.valuation()
+        self.post(run)
+        with self.assertRaisesRegex(UserError, 'is already posted'):
+            run.action_tr_post()
+        run.action_tr_reverse()
+        with self.assertRaisesRegex(UserError, 'is reversed'):
+            run.action_tr_post()
+
+    def test_run_journal_is_general(self):
+        run = self.env['complete.tr.revaluation'].create({'date': END})
+        self.assertEqual(run.journal_id, self.company.currency_exchange_journal_id)
+        with self.assertRaises(ValidationError):
+            run.journal_id = self.bank_journal
+        with self.assertRaises(ValidationError):
+            self.env['complete.tr.revaluation'].create(
+                {'date': END, 'journal_id': self.bank_journal.id})
+        run.journal_id = self.general
+        self.assertEqual(run.journal_id, self.general)

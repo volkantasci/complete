@@ -539,6 +539,12 @@ msgid "The exchange gain and loss accounts of the company are %(gain)s and %(los
 msgstr "Firmanın kur farkı kâr ve zarar hesapları %(gain)s ve %(loss)s; Tekdüzen Hesap Planı kur kârlarını 646 Kambiyo Kârları, zararlarını 656 Kambiyo Zararları hesabına kaydeder. Bunları muhasebe ayarlarında (Varsayılan Hesaplar) değiştirin."
 
 #. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "The journal of a valuation run is a general journal, not \"%s\"."
+msgstr "Bir değerlemenin yevmiye defteri genel bir yevmiye defteridir, \"%s\" değil."
+
+#. module: complete_l10n_tr_revaluation
 #: model:ir.model.fields,help:complete_l10n_tr_revaluation.field_complete_tr_revaluation__journal_id
 msgid "The journal of the valuation entry; the company's exchange difference journal by default."
 msgstr "Değerleme kaydının yevmiyesi; varsayılan olarak firmanın kur farkı yevmiyesi."
@@ -572,6 +578,12 @@ msgstr "\"%s\" değerlemesinin kaydı var: değiştirmek için taslak kaydı sil
 #: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
 msgid "The run \"%s\" is already posted."
 msgstr "\"%s\" değerlemesi zaten onaylanmış."
+
+#. module: complete_l10n_tr_revaluation
+#. odoo-python
+#: code:addons/complete_l10n_tr_revaluation/models/revaluation.py:0
+msgid "The run \"%s\" is reversed: compute a new run instead."
+msgstr "\"%s\" değerlemesinin ters kaydı alınmış: bunun yerine yeni bir değerleme hesaplayın."
 
 #. module: complete_l10n_tr_revaluation
 #. odoo-python
