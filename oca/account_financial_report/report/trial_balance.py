@@ -790,14 +790,31 @@ class TrialBalanceReport(models.AbstractModel):
         )
         if not candidates:
             return {}
-        # only accounts that are parents of other accounts
+        # only accounts that are parents of other accounts of the company (a
+        # child of another company, possible under an account shared with
+        # it, does not make a group of this company's report)
         parents = Account.browse(
             parent.id
             for [parent] in Account._read_group(
-                [("parent_id", "in", candidates.ids)], ["parent_id"]
+                [
+                    ("parent_id", "in", candidates.ids),
+                    ("company_ids", "in", accounts.env.company.ids),
+                ],
+                ["parent_id"],
             )
         )
         return {parent.code: parent for parent in parents}
+
+    def _get_prefix_parent(self, account, prefix_parents):
+        """The parent account whose code is the longest proper prefix of at
+        least two characters of ``account``'s code, if any (see
+        ``_get_account_ancestors``)."""
+        code = account.code or ""
+        for size in range(len(code) - 1, 1, -1):
+            closest = prefix_parents.get(code[:size])
+            if closest:
+                return closest
+        return account.browse()
 
     def _get_account_ancestors(self, account, prefix_parents, is_parent=False):
         """Return the ancestors of ``account``, the root first.
@@ -808,9 +825,9 @@ class TrialBalanceReport(models.AbstractModel):
         inactive parent accounts), is placed under the parent account whose
         code is its longest proper prefix of at least two characters (a
         group, not a bare class: ``999999`` stays out of class ``9``), and
-        that account's own ancestors. An account without a parent that is
-        itself a parent (``is_parent``) stays a root, so that its children
-        stay below it. This applies to every chart and is close to, not the
+        that account's own ancestors. An account without a parent that holds
+        other rows of the report (``is_parent``, see ``_get_groups_data``)
+        stays a root, so that those rows stay below it. This applies to every chart and is close to, not the
         same as, 19.0's account groups, which held every account of their
         code prefix: here no one-character class takes an account, and only
         parent accounts of the report's company count; only the
@@ -822,12 +839,7 @@ class TrialBalanceReport(models.AbstractModel):
             return account.parent_ids - account
         if is_parent:
             return account.browse()
-        code = account.code or ""
-        for size in range(len(code) - 1, 1, -1):
-            closest = prefix_parents.get(code[:size])
-            if closest:
-                return closest.parent_ids
-        return account.browse()
+        return self._get_prefix_parent(account, prefix_parents).parent_ids
 
     # Charts read at the class, group and 3-digit ledger levels whose
     # ledgers are not all accounts (see _get_missing_ledger_prefix).
@@ -846,10 +858,12 @@ class TrialBalanceReport(models.AbstractModel):
         Such an account, longer than three characters, placed directly under
         the 2-character group of its code, gets a ledger row for its
         3-character prefix when no account carries that ledger: one whose
-        code is the prefix, active or parent of other accounts; or one whose
-        code is the prefix padded with zeros to the account's length, parent
-        of other accounts, or active with no other account of the prefix
-        beside it under the group (``120000`` is the ledger 120, but
+        code is the prefix, active or parent of other accounts of the
+        company; or one whose code is the prefix padded with zeros to the
+        account's length, parent of other accounts of the company, or active
+        with no other account of the prefix beside it under the group (one
+        whose parent is the group, or one without a parent, which the report
+        places under the group of its code) (``120000`` is the ledger 120, but
         ``702000`` "Basic Salary", next to ``702100``-``702500`` under
         group ``70``, is one of the ledger 702's accounts).
         """
@@ -869,7 +883,9 @@ class TrialBalanceReport(models.AbstractModel):
             )
             active_codes = set(ledgers.filtered("active").mapped("code"))
             cache[key] = bool(
-                Account.search_count([("parent_id", "in", ledgers.ids)], limit=1)
+                Account.search_count(
+                    company_domain + [("parent_id", "in", ledgers.ids)], limit=1
+                )
                 or prefix in active_codes
                 or padded in active_codes
                 and not Account.search_count(
@@ -886,16 +902,46 @@ class TrialBalanceReport(models.AbstractModel):
             )
         return False if cache[key] else prefix
 
-    def _get_ledger_prefix_name(self, prefix, company, padded=None):
+    def _get_chart_ledger_codes(self, company, cache=None):
+        """The account codes of the company's chart template as the template
+        writes them, before the chart pads the codes of its active accounts
+        with zeros (``601`` for ``601000``, ``702000`` for ``702000``)."""
+        cache = {} if cache is None else cache
+        key = ("chart_codes", company.chart_template)
+        if key not in cache:
+            codes = set()
+            if company.chart_template:
+                data = (
+                    self.env["account.chart.template"]
+                    .with_company(company)
+                    ._get_chart_template_data(company.chart_template)
+                )
+                codes = {
+                    vals["code"]
+                    for vals in data.get("account.account", {}).values()
+                    if vals.get("code")
+                }
+            cache[key] = codes
+        return cache[key]
+
+    def _get_ledger_prefix_name(self, prefix, company, padded=None, cache=None):
         """The label of a ledger row made for ``prefix``: the name of the
-        account whose code is the prefix, or the prefix padded with zeros
-        (``padded``), when the chart's ledger lost its place to accounts
-        beside it (a copy ``600001`` of ``600000``); not the name of an
-        account the chart defines under its full code (``702000`` "Basic
-        Salary", XML id ``tr702000``), which is one of the ledger's accounts.
-        Else what the company setup uses the prefix for (several joined by
-        " / " when the bank, cash or transfer prefixes are equal), else empty
-        (the code alone)."""
+        account that is that ledger: the account whose code is the prefix,
+        or the account whose code is the prefix padded with zeros
+        (``padded``) when the chart template defines the ledger as the bare
+        prefix, which the chart padded (``600`` became ``600000``, whose row
+        a copy ``600001`` beside it turned into a made-up one). Not the name
+        of an account the template defines under its full code (``702000``
+        "Basic Salary"), which is one of the ledger's accounts, nor of an
+        account the chart does not define (a user's ``100000``): neither is
+        the chart's ledger. Else what the company setup uses the prefix for
+        (several joined by " / " when the bank, cash or transfer prefixes
+        are equal), else empty (the code alone).
+
+        The rule reads the template's codes, not XML ids: an account a user
+        creates, imports or copies has none, and a template is free to name
+        its records, so an XML id says nothing reliable about the code the
+        template gave."""
         Account = self.env["account.account"].with_company(company)
         for code in (prefix, padded):
             if not code:
@@ -903,8 +949,10 @@ class TrialBalanceReport(models.AbstractModel):
             ledger = Account.with_context(active_test=False).search(
                 [("company_ids", "in", company.ids), ("code", "=", code)], limit=1
             )
-            xmlid = ledger.get_external_id().get(ledger.id) or ""
-            if ledger and not (len(code) > 3 and xmlid.endswith(code)):
+            if ledger and (
+                code == prefix
+                or prefix in self._get_chart_ledger_codes(company, cache)
+            ):
                 return ledger.name
         labels = [
             label
@@ -945,12 +993,21 @@ class TrialBalanceReport(models.AbstractModel):
         groups_data = {}
         ledger_cache = {}
         prefix_parents = self._get_prefix_parents(accounts)
+        # The accounts that hold rows of this report: the ancestors of its
+        # rows, and the parent accounts that take a row without a parent by
+        # its code prefix. A child that is no row of the report (of another
+        # company, archived or without amounts when those are hidden) does
+        # not keep an account without a parent out of the group of its code.
         parent_ids = {
-            parent.id
-            for [parent] in accounts._read_group(
-                [("parent_id", "in", accounts.ids)], ["parent_id"]
-            )
+            parent_id
+            for account in accounts
+            for parent_id in (account.parent_ids - account).ids
         }
+        parent_ids |= {
+            self._get_prefix_parent(account, prefix_parents).id
+            for account in accounts
+            if not account.parent_id and account.id not in parent_ids
+        } - {False}
         for account in accounts:
             ancestors = self._get_account_ancestors(
                 account, prefix_parents, is_parent=account.id in parent_ids
@@ -967,6 +1024,7 @@ class TrialBalanceReport(models.AbstractModel):
                             prefix,
                             accounts.env.company,
                             prefix.ljust(len(account.code), "0"),
+                            ledger_cache,
                         ),
                         "parent_id": ancestors[-1].id,
                         "type": "group_type",

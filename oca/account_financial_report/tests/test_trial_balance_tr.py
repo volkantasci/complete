@@ -30,6 +30,8 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
             raise unittest.SkipTest("l10n_tr is not installed")
         super().setUpClass()
         cls.company = cls.company_data["company"]
+        # a second company on the same chart: its accounts are no rows here
+        cls.company_data_2 = cls.setup_other_company()
         cls.cash = cls.company_data["default_journal_cash"].default_account_id
         cls.bank = cls.company_data["default_journal_bank"].default_account_id
         chart = cls.env["account.chart.template"].with_company(cls.company)
@@ -85,8 +87,43 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
 
     def _rows(self, wizard):
         data = wizard._prepare_report_data()
-        res = self.env["report.account_financial_report.trial_balance"]
+        # both companies active, the report's first, as a user of both has
+        res = self.env["report.account_financial_report.trial_balance"].with_context(
+            allowed_company_ids=(self.company | self.company_data_2["company"]).ids
+        )
         return res._get_report_values(wizard, data)["trial_balance"]
+
+    def _account(self, code, companies=None, **vals):
+        companies = companies or self.company
+        return (
+            self.env["account.account"]
+            .with_company(companies[0])
+            .create(
+                {
+                    "code": code,
+                    "name": f"Account {code}",
+                    "account_type": "liability_current",
+                    "company_ids": [Command.set(companies.ids)],
+                    **vals,
+                }
+            )
+        )
+
+    def _post(self, debit_account, credit_account, amount):
+        move = self.env["account.move"].create(
+            {
+                "move_type": "entry",
+                "date": fields.Date.today(),
+                "journal_id": self.company_data["default_journal_misc"].id,
+                "line_ids": [
+                    Command.create({"account_id": debit_account.id, "debit": amount}),
+                    Command.create(
+                        {"account_id": credit_account.id, "credit": amount}
+                    ),
+                ],
+            }
+        )
+        move.action_post()
 
     def _row(self, rows, code):
         found = [row for row in rows if row["code"] == code]
@@ -219,6 +256,169 @@ class TestTrialBalanceTurkishChart(AccountTestInvoicingCommon):
         )
         # 702000 is an account the chart defines, not the ledger: no name
         self.assertEqual(self._row(rows, "702")["name"], "")
+
+    # A row without a parent is a root only when it holds other rows of the
+    # report: then its subtotal stays whole below it. A child that is no row
+    # of the report (another company's, archived, or without amounts when
+    # those are hidden) leaves it in the group of its code, so that the
+    # group's subtotal holds it, as it holds every row shown under it.
+
+    def test_parentless_with_child_of_other_company(self):
+        company_2 = self.company_data_2["company"]
+        shared = self._account("320900", companies=self.company | company_2)
+        shared.with_company(company_2).code = "320910"
+        self._account("320911", companies=company_2, parent_id=shared.id)
+        self._post(self.income, shared, 50.0)
+        rows = self._rows(self._wizard())
+        row = self._row(rows, "320900")
+        self.assertEqual(row["complete_code"], "3 / 32 / 320900")
+        self.assertEqual(row["level"], 2)
+        self.assertAlmostEqual(self._row(rows, "32")["ending_balance"], -350.0)
+        self.assertAlmostEqual(self._row(rows, "3")["ending_balance"], -350.0)
+        self.assertFalse([row for row in rows if row["code"] == "320911"])
+
+    def test_parentless_with_archived_child(self):
+        head = self._account("320800")
+        self._account("320801", parent_id=head.id, active=False)
+        self._post(self.income, head, 50.0)
+        rows = self._rows(self._wizard())
+        self.assertEqual(self._row(rows, "320800")["complete_code"], "3 / 32 / 320800")
+        self.assertAlmostEqual(self._row(rows, "32")["ending_balance"], -350.0)
+
+    def test_parentless_with_child_without_amounts(self):
+        """Hidden at zero, the child is no row: the account sits in its
+        group. Shown at zero, the child is a row: the account is its root."""
+        head = self._account("320700")
+        self._account("320701", parent_id=head.id)
+        self._post(self.income, head, 50.0)
+        rows = self._rows(self._wizard())
+        self.assertEqual(self._row(rows, "320700")["complete_code"], "3 / 32 / 320700")
+        self.assertAlmostEqual(self._row(rows, "32")["ending_balance"], -350.0)
+        rows = self._rows(self._wizard(hide_account_at_0=False))
+        head_row = self._row(rows, "320700")
+        self.assertEqual(head_row["complete_code"], "320700")
+        self.assertEqual(head_row["level"], 0)
+        self.assertAlmostEqual(head_row["ending_balance"], -50.0)
+        self.assertEqual(
+            self._row(rows, "320701")["complete_code"], "320700 / 320701"
+        )
+        self.assertAlmostEqual(self._row(rows, "32")["ending_balance"], -300.0)
+
+    def test_prefix_parent_with_child_of_other_company(self):
+        """3209 is a parent only in the other company: 320950 without a
+        parent stays in group 32, not under 3209."""
+        company_2 = self.company_data_2["company"]
+        shared = self._account("3209", companies=self.company | company_2)
+        shared.with_company(company_2).code = "3219"
+        self._account("321901", companies=company_2, parent_id=shared.id)
+        orphan = self._account("320950")
+        self._post(self.income, orphan, 50.0)
+        rows = self._rows(self._wizard())
+        self.assertEqual(self._row(rows, "320950")["complete_code"], "3 / 32 / 320950")
+        self.assertFalse([row for row in rows if row["code"] == "3209"])
+        self.assertAlmostEqual(self._row(rows, "32")["ending_balance"], -350.0)
+
+    def test_ledger_row_with_child_of_other_company(self):
+        """702000 shared with the other company, with a child there: still
+        one of the ledger 702's accounts here, under the made-up row 702."""
+        company_2 = self.company_data_2["company"]
+        self.salary.with_company(company_2).code = "702990"
+        self.salary.company_ids = [Command.link(company_2.id)]
+        self._account(
+            "702991",
+            companies=company_2,
+            parent_id=self.salary.id,
+            account_type="expense",
+        )
+        rows = self._rows(self._wizard())
+        ledger = self._row(rows, "702")
+        self.assertEqual(ledger["level"], 2)
+        self.assertEqual(
+            sorted(ledger["account_ids"]), sorted((self.salary | self.transport).ids)
+        )
+        self.assertEqual(
+            self._row(rows, "702000")["complete_code"], "7 / 70 / 702 / 702000"
+        )
+
+    def test_parentless_account_beside_padded_ledger(self):
+        """An account of the prefix without a parent (601500) sits in group
+        60 beside 601000, so 601000 is one of the ledger 601's accounts: both
+        go under a made-up row 601 named after 601000, rather than a ledger
+        and one of its accounts side by side."""
+        extra = self._account("601500", account_type="income")
+        self._post(self.cash, extra, 100.0)
+        rows = self._rows(self._wizard())
+        ledger = self._row(rows, "601")
+        self.assertEqual(ledger["level"], 2)
+        self.assertEqual(ledger["name"], self.income.name)
+        self.assertEqual(sorted(ledger["account_ids"]), sorted((self.income | extra).ids))
+        self.assertAlmostEqual(ledger["ending_balance"], -1100.0)
+        self.assertEqual(
+            self._row(rows, "601000")["complete_code"], "6 / 60 / 601 / 601000"
+        )
+        self.assertEqual(
+            self._row(rows, "601500")["complete_code"], "6 / 60 / 601 / 601500"
+        )
+
+    def test_ledger_name_from_the_chart_codes(self):
+        """The made-up row's label follows the codes of the chart template,
+        not XML ids."""
+        # the chart's ledger 600 (padded 600000), here without an XML id
+        domestic = self.env["account.chart.template"].with_company(self.company).ref(
+            "tr600"
+        )
+        self.env["ir.model.data"].search(
+            [("model", "=", "account.account"), ("res_id", "=", domestic.id)]
+        ).unlink()
+        self._post(self.cash, domestic, 300.0)
+        rows = self._rows(self._wizard())
+        self.assertEqual(self._row(rows, "600")["name"], domestic.name)
+        # 702000, which the chart defines under its full code, keeps no name
+        # under another XML id
+        self.env["ir.model.data"].search(
+            [("model", "=", "account.account"), ("res_id", "=", self.salary.id)]
+        ).name = f"{self.company.id}_tr702_basic_salary"
+        # a user's 100000 (no XML id) beside 100001 is not the chart's ledger
+        till = self._account("100000", account_type="asset_cash", name="Till")
+        self._post(till, self.income, 70.0)
+        rows = self._rows(self._wizard())
+        self.assertEqual(self._row(rows, "702")["name"], "")
+        ledger_100 = self._row(rows, "100")
+        self.assertEqual(ledger_100["name"], "Cash")
+        self.assertEqual(sorted(ledger_100["account_ids"]), sorted((self.cash | till).ids))
+
+    def test_ledger_600_alone_then_copied(self):
+        """600000 alone under group 60 is the ledger 600: no made-up row; a
+        copy beside it makes the row 600, named after 600000."""
+        chart = self.env["account.chart.template"].with_company(self.company)
+        domestic = chart.ref("tr600")
+        Account = self.env["account.account"].with_context(active_test=False)
+        # the test setup's copies (600000.1, 600001; fiscal positions map
+        # them, so they cannot be deleted) leave the prefix 600
+        copies = Account.with_company(self.company).search(
+            [
+                ("company_ids", "in", self.company.ids),
+                ("code", "=like", "600%"),
+                ("id", "!=", domestic.id),
+            ]
+        )
+        for number, copy in enumerate(copies, start=1):
+            copy.code = f"6499{number:02d}"
+        self._post(self.cash, domestic, 300.0)
+        rows = self._rows(self._wizard())
+        self.assertFalse([row for row in rows if row["code"] == "600"])
+        row = self._row(rows, "600000")
+        self.assertEqual(row["level"], 2)
+        self.assertEqual(row["complete_code"], "6 / 60 / 600000")
+        self.assertAlmostEqual(self._row(rows, "60")["ending_balance"], -1300.0)
+        domestic.copy()
+        rows = self._rows(self._wizard())
+        ledger = self._row(rows, "600")
+        self.assertEqual(ledger["name"], domestic.name)
+        self.assertEqual(ledger["account_ids"], domestic.ids)
+        self.assertEqual(
+            self._row(rows, "600000")["complete_code"], "6 / 60 / 600 / 600000"
+        )
 
     def _html(self, wizard):
         data = wizard._prepare_report_data()
