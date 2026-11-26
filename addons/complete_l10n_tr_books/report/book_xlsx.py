@@ -3,7 +3,7 @@
 """The spreadsheet of each book (report_xlsx)."""
 
 from odoo import models
-from odoo.tools import format_date
+from odoo.tools import format_date, formatLang
 
 
 class CompleteTrBookXlsx(models.AbstractModel):
@@ -69,7 +69,9 @@ class CompleteTrBookXlsx(models.AbstractModel):
                 _(
                     "The totals include the balances brought forward from earlier years, which "
                     "are not in the journal: %(amount)s",
-                    amount=f"{book['brought_forward']:.2f}",
+                    amount=formatLang(
+                        self.env, book["brought_forward"], digits=book["currency"].decimal_places
+                    ),
                 ),
             )
         if book.get("level") == "both":
