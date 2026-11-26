@@ -13,40 +13,34 @@
                          group_account_readonly ⇨ group_account_user ⇨ group_account_manager
 
     Each group is written with res.groups.write, at install and at every
-    update of this module. Untouched here: group_account_invoice
+    update of this module; the names are set at the end of this file, only
+    where a group still carries Community's name or this module's (an
+    administrator's own name is kept). Untouched here: group_account_invoice
     (Invoicing, already under the Accounting privilege).
     -->
 
     <!-- group_account_readonly, "Show Accounting Features - Readonly" in the
-         account module: hidden there, it gets the Accounting privilege. It
-         still implies base.group_user only. -->
+         account module, named Auditor here: hidden there, it gets the
+         Accounting privilege. It still implies base.group_user only. -->
     <function model="res.groups" name="write">
         <value eval="[ref('account.group_account_readonly')]" />
         <value
-            eval="{
-                'name': 'Auditor',
-                'privilege_id': ref('account.res_groups_privilege_accounting'),
-            }"
+            eval="{'privilege_id': ref('account.res_groups_privilege_accounting')}"
         />
     </function>
 
-    <!-- group_account_basic, "Basic" in the account module: renamed only; it
-         implies group_account_invoice as before. -->
-    <function model="res.groups" name="write">
-        <value eval="[ref('account.group_account_basic')]" />
-        <value eval="{'name': 'Billing and Bank Journals'}" />
-    </function>
+    <!-- group_account_basic, "Basic" in the account module, named Billing and
+         Bank Journals here: renamed only; it implies group_account_invoice as
+         before. -->
 
     <!-- group_account_user, "Show Full Accounting Features" in the account
-         module: hidden there, it gets the Accounting privilege. It implies
-         group_account_basic and group_account_readonly as before. -->
+         module, named Full Accounting here: hidden there, it gets the
+         Accounting privilege. It implies group_account_basic and
+         group_account_readonly as before. -->
     <function model="res.groups" name="write">
         <value eval="[ref('account.group_account_user')]" />
         <value
-            eval="{
-                'name': 'Full Accounting',
-                'privilege_id': ref('account.res_groups_privilege_accounting'),
-            }"
+            eval="{'privilege_id': ref('account.res_groups_privilege_accounting')}"
         />
     </function>
 
@@ -62,9 +56,10 @@
         />
     </function>
 
-    <!-- The writes above set the English names only; the translated names
-         (Turkish from docs/modules/accounting-terms-tr.md) are set for the
-         installed languages here, and again whenever the account terms are
-         loaded (see models/ir_module.py and models/res_groups.py). -->
+    <!-- The names, in English and in the installed languages this module
+         names them in (Turkish from docs/modules/accounting-terms-tr.md), set
+         here and again whenever the account terms are loaded, only where the
+         group still carries Community's name or this module's (see
+         models/ir_module.py and models/res_groups.py). -->
     <function model="res.groups" name="_account_usability_translate_group_names" />
 </odoo>
