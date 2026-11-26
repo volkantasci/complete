@@ -357,7 +357,7 @@ msgstr "Bu ödeme yöntemi, müşterinizin veya tedarikçinizin banka hesap numa
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_method__active
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__active
 msgid "Active"
-msgstr "Aktif"
+msgstr "Etkin"
 
 #. module: account_payment_mode
 #: model:ir.module.module,summary:base.module_account_payment_mode
@@ -373,7 +373,7 @@ msgstr "İzin Verilen Banka Yevmiyeleri"
 #: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_method_form
 #: model_terms:ir.ui.view,arch_db:account_payment_mode.account_payment_mode_form
 msgid "Archived"
-msgstr "Arşivlenmiş"
+msgstr "Arşivlendi"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__bank_account_required
@@ -412,12 +412,12 @@ msgstr "Kontak"
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__create_uid
 msgid "Created by"
-msgstr "Oluşturan"
+msgstr "Tarafından oluşturuldu"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__create_date
 msgid "Created on"
-msgstr "Oluşturulma Tarihi"
+msgstr "Oluşturuldu"
 
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_res_partner__customer_payment_mode_id
@@ -436,7 +436,7 @@ msgstr "Müşteri Ödeme Şekli"
 #: model:ir.model.fields,field_description:account_payment_mode.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:account_payment_mode.field_res_partner__display_name
 msgid "Display Name"
-msgstr "Görünen Ad"
+msgstr "İsim Göster"
 
 #. module: account_payment_mode
 #: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__show_bank_account__first
@@ -528,7 +528,7 @@ msgstr "Son Güncelleyen"
 #. module: account_payment_mode
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_payment_mode__write_date
 msgid "Last Updated on"
-msgstr "Son Güncelleme Tarihi"
+msgstr "Son Güncelleme"
 
 #. module: account_payment_mode
 #: model:ir.model.fields.selection,name:account_payment_mode.selection__account_payment_mode__show_bank_account__last
@@ -595,7 +595,7 @@ msgstr "Giden"
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__partner_bank_filter_type_domain
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_move__partner_bank_filter_type_domain
 msgid "Partner Bank Filter Type Domain"
-msgstr "Cari Banka Filtre Türü Alanı"
+msgstr "Cari Banka Filtre Türü Filtresi"
 
 #. module: account_payment_mode
 #: model:ir.model,name:account_payment_mode.model_account_payment_method
@@ -623,7 +623,7 @@ msgstr "Ödeme Şekli"
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__payment_mode_filter_type_domain
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_move__payment_mode_filter_type_domain
 msgid "Payment Mode Filter Type Domain"
-msgstr "Ödeme Şekli Filtre Türü Alanı"
+msgstr "Ödeme Şekli Filtre Türü Filtresi"
 
 #. module: account_payment_mode
 #: model:ir.actions.act_window,name:account_payment_mode.account_payment_mode_action
