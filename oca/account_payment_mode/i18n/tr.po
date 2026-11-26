@@ -595,7 +595,7 @@ msgstr "Giden"
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__partner_bank_filter_type_domain
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_move__partner_bank_filter_type_domain
 msgid "Partner Bank Filter Type Domain"
-msgstr "Cari Banka Filtre Türü Filtresi"
+msgstr "Cari Banka Filtre Türü Koşulu"
 
 #. module: account_payment_mode
 #: model:ir.model,name:account_payment_mode.model_account_payment_method
@@ -623,7 +623,7 @@ msgstr "Ödeme Şekli"
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_bank_statement_line__payment_mode_filter_type_domain
 #: model:ir.model.fields,field_description:account_payment_mode.field_account_move__payment_mode_filter_type_domain
 msgid "Payment Mode Filter Type Domain"
-msgstr "Ödeme Şekli Filtre Türü Filtresi"
+msgstr "Ödeme Şekli Filtre Türü Koşulu"
 
 #. module: account_payment_mode
 #: model:ir.actions.act_window,name:account_payment_mode.account_payment_mode_action
