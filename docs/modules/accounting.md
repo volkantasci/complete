@@ -88,9 +88,9 @@ Accounting, and the same paths start there.
 
 ## Türkiye
 
-Three modules of our own make the books above Turkish. They need `l10n_tr` (the uniform chart,
+Six modules of our own make the books above Turkish. They need `l10n_tr` (the uniform chart,
 Tekdüzen Hesap Planı) and follow the General Communiqué on Accounting System Application (MSUGT)
-and the Tax Procedure Law (VUK). Each has a design page under [l10n_tr/](l10n_tr/), with the
+the Tax Procedure Law (VUK) and, for cheques and notes, the Turkish Commercial Code (TTK). Each has a design page under [l10n_tr/](l10n_tr/), with the
 choices it makes and the questions it leaves to an accountant. The screens are under
 [assets/l10n_tr/](../assets/l10n_tr/), light and dark.
 
@@ -121,3 +121,31 @@ choices it makes and the questions it leaves to an accountant. The screens are u
   into a stored period is refused; a branch is booked with its parent company. On the screen, in
   PDF or in Excel. Invoicing > Reporting > Turkish Legal Books > Journal, General Ledger or Trial
   Balance. [Design](l10n_tr/complete_l10n_tr_books.md).
+- **complete_l10n_tr_rates**: the indicative rates of the Central Bank of the Republic of Türkiye
+  (TCMB) as a provider of `currency_rate_update`. Each daily bulletin is stored with all four
+  rates of each currency (Döviz Alış, Döviz Satış, Efektif Alış, Efektif Satış), and the company
+  chooses which one feeds the currency rates (Döviz Alış by default) and whether a bulletin
+  serves the documents of the next day (the default, as in tax practice) or of its own day. Days
+  without a bulletin carry the last rates, a range of past days loads at once, and a company in
+  another currency gets its rates through the lira. Invoicing > Configuration > Accounting > TCMB
+  Bulletins and TCMB Rates; the provider under Currency Rates Providers; the settings under
+  Invoicing > Configuration > Settings > Currencies > TCMB rates.
+  [Design](l10n_tr/complete_l10n_tr_rates.md).
+- **complete_l10n_tr_revaluation**: the valuation of foreign-currency balances at a date (Kur
+  Değerlemesi, VUK 280): open receivables and payables, banks, cash, cheques and notes and loans
+  on the account prefixes the company sets, at Döviz Alış (Efektif Alış for cash), by account,
+  partner and currency, with gains to 646 and losses to 656. The run shows each rate, which can
+  be changed before the draft entry is created; the user posts it, and can reverse it. A valued
+  invoice paid later gets from the Community only the exchange difference since the valuation.
+  Invoicing > Accounting > Currency Valuation (Türkiye); the prefixes under Invoicing >
+  Configuration > Settings > Currencies > Currency valuation (Türkiye).
+  [Design](l10n_tr/complete_l10n_tr_revaluation.md).
+- **complete_l10n_tr_cheques**: the portfolio of cheques and notes received and issued (101, 103,
+  121, 321), with their number, bank, drawer (keşideci), due date and history. Each operation
+  (received, returned, endorsed, sent for collection or as collateral, collected, unpaid, our own
+  given, paid, returned to us) is a bordro of one or more documents with one entry, its totals and
+  its average due date, printed as PDF; an operation the state does not allow is refused, and the
+  last one can be reversed. The accounts of each state are company settings, created on the
+  Turkish chart. Invoicing > Cheques and Notes (Türkiye) > Portfolio, Bordros, Due Calendar and
+  Analysis; the accounts under Invoicing > Configuration > Cheques and Notes (Türkiye).
+  [Design](l10n_tr/complete_l10n_tr_cheques.md).
