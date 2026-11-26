@@ -12,6 +12,7 @@ from odoo import Command, api, fields, models, tools
 from odoo.exceptions import UserError
 from odoo.models import Query
 from odoo.tools import SQL, float_compare, float_is_zero
+from odoo.tools.misc import get_lang
 
 
 class AccountBankStatementLine(models.Model):
@@ -128,21 +129,26 @@ class AccountBankStatementLine(models.Model):
 
     @api.model
     def _reconcile_aggregate_map(self):
-        lang = self.env["res.lang"]._lang_get(self.env.user.lang)
-        week_start = rrule.weekday(int(lang.week_start) - 1)
+        # get_lang falls back to an active language (context, company, English,
+        # first installed) when the user's language is not active: _lang_get
+        # gave an empty record there, whose date format is False. The defaults
+        # are those of res.lang's fields, for a language without them.
+        lang = get_lang(self.env, self.env.user.lang)
+        date_format = lang.date_format or "%m/%d/%Y"
+        week_start = rrule.weekday(int(lang.week_start or "7") - 1)
         return {
             False: lambda s: (False, False),
             "statement": lambda s: (s.statement_id.id, s.statement_id.name),
-            "day": lambda s: (s.date.toordinal(), s.date.strftime(lang.date_format)),
+            "day": lambda s: (s.date.toordinal(), s.date.strftime(date_format)),
             "week": lambda s: (
                 (s.date + relativedelta(weekday=week_start(-1))).toordinal(),
                 (s.date + relativedelta(weekday=week_start(-1))).strftime(
-                    lang.date_format
+                    date_format
                 ),
             ),
             "month": lambda s: (
                 s.date.replace(day=1).toordinal(),
-                s.date.replace(day=1).strftime(lang.date_format),
+                s.date.replace(day=1).strftime(date_format),
             ),
         }
 
