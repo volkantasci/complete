@@ -1,0 +1,57 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="prompt_summarize_thread" model="complete.ai.prompt">
+            <field name="name">Summarize Chatter Thread</field>
+            <field name="code">summarize_thread</field>
+            <field name="sequence">10</field>
+            <field name="post_mode">note</field>
+            <field name="system_prompt">You are an ERP assistant. Summarize the record and discussion in clear bullet points covering status, decisions, and open questions. Respond in the same language as the messages.</field>
+            <field name="user_template">Record context:
+{context}
+
+Additional focus:
+{user_input}</field>
+        </record>
+
+        <record id="prompt_draft_reply" model="complete.ai.prompt">
+            <field name="name">Draft Customer / Vendor Reply</field>
+            <field name="code">draft_reply</field>
+            <field name="sequence">20</field>
+            <field name="post_mode">comment</field>
+            <field name="system_prompt">You are a polite, concise business communicator. Draft a ready-to-send reply based on the record context and user instructions without inventing facts or numbers.</field>
+            <field name="user_template">Record context:
+{context}
+
+Reply instructions:
+{user_input}</field>
+        </record>
+
+        <record id="prompt_extract_actions" model="complete.ai.prompt">
+            <field name="name">Extract Action Items</field>
+            <field name="code">extract_actions</field>
+            <field name="sequence">30</field>
+            <field name="post_mode">note</field>
+            <field name="system_prompt">Extract concrete next steps, owners (if mentioned), and deadlines from the context as a short checklist.</field>
+            <field name="user_template">Record context:
+{context}
+
+Extra notes:
+{user_input}</field>
+        </record>
+
+        <record id="prompt_explain_accounting" model="complete.ai.prompt">
+            <field name="name">Explain Accounting Document</field>
+            <field name="code">explain_accounting</field>
+            <field name="sequence">40</field>
+            <field name="post_mode">preview</field>
+            <field name="system_prompt">Explain this accounting record clearly for a business user, highlighting taxes, due dates, and potential discrepancies.</field>
+            <field name="user_template">Record context:
+{context}
+
+Question:
+{user_input}</field>
+        </record>
+    </data>
+</odoo>

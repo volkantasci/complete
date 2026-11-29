@@ -1,0 +1,187 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_ai_prompt_list" model="ir.ui.view">
+        <field name="name">complete.ai.prompt.list</field>
+        <field name="model">complete.ai.prompt</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="model_id"/>
+                <field name="post_mode"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_prompt_form" model="ir.ui.view">
+        <field name="name">complete.ai.prompt.form</field>
+        <field name="model">complete.ai.prompt</field>
+        <field name="arch" type="xml">
+            <form string="AI Prompt Template">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="post_mode"/>
+                            <field name="model_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Prompt Definition">
+                        <field name="system_prompt"/>
+                        <field name="user_template"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_prompt" model="ir.actions.act_window">
+        <field name="name">AI Prompt Templates</field>
+        <field name="res_model">complete.ai.prompt</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_complete_ai_log_list" model="ir.ui.view">
+        <field name="name">complete.ai.log.list</field>
+        <field name="model">complete.ai.log</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date"/>
+                <field name="operation"/>
+                <field name="endpoint_path"/>
+                <field name="status" widget="badge" decoration-success="status == 'success'" decoration-danger="status == 'error'"/>
+                <field name="duration_ms"/>
+                <field name="res_model"/>
+                <field name="res_id"/>
+                <field name="user_id"/>
+                <field name="summary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_log_form" model="ir.ui.view">
+        <field name="name">complete.ai.log.form</field>
+        <field name="model">complete.ai.log</field>
+        <field name="arch" type="xml">
+            <form string="AI Gateway Audit Log" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date"/>
+                            <field name="operation"/>
+                            <field name="endpoint_path"/>
+                            <field name="status"/>
+                            <field name="duration_ms"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="res_model"/>
+                            <field name="res_id"/>
+                        </group>
+                    </group>
+                    <group string="Details">
+                        <field name="summary"/>
+                        <field name="error_message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_log" model="ir.actions.act_window">
+        <field name="name">AI Gateway Logs</field>
+        <field name="res_model">complete.ai.log</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_complete_ai_request_list" model="ir.ui.view">
+        <field name="name">complete.ai.request.list</field>
+        <field name="model">complete.ai.request</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="create_date"/>
+                <field name="request_uuid"/>
+                <field name="state" widget="badge" decoration-info="state == 'pending'" decoration-success="state == 'done'" decoration-danger="state == 'error'"/>
+                <field name="callback_model"/>
+                <field name="callback_res_id"/>
+                <field name="user_id"/>
+                <field name="completed_at"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_ai_request_form" model="ir.ui.view">
+        <field name="name">complete.ai.request.form</field>
+        <field name="model">complete.ai.request</field>
+        <field name="arch" type="xml">
+            <form string="Async AI Request" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="request_uuid"/>
+                            <field name="state"/>
+                            <field name="completed_at"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="callback_model"/>
+                            <field name="callback_method"/>
+                            <field name="callback_res_id"/>
+                        </group>
+                    </group>
+                    <group string="Response">
+                        <field name="result_text"/>
+                        <field name="error_message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_request" model="ir.actions.act_window">
+        <field name="name">Async AI Requests</field>
+        <field name="res_model">complete.ai.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_ai_root"
+        name="AI Gateway"
+        parent="base.menu_administration"
+        sequence="55"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_complete_ai_prompts"
+        name="Prompt Templates"
+        parent="menu_complete_ai_root"
+        action="action_complete_ai_prompt"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_complete_ai_requests"
+        name="Async Requests"
+        parent="menu_complete_ai_root"
+        action="action_complete_ai_request"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_complete_ai_logs"
+        name="Audit Logs"
+        parent="menu_complete_ai_root"
+        action="action_complete_ai_log"
+        sequence="30"
+    />
+</odoo>

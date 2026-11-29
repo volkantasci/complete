@@ -1,0 +1,62 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_ai_assistant_wizard_form" model="ir.ui.view">
+        <field name="name">complete.ai.assistant.wizard.form</field>
+        <field name="model">complete.ai.assistant.wizard</field>
+        <field name="arch" type="xml">
+            <form string="AI Assistant">
+                <group>
+                    <group>
+                        <field name="record_display_name" invisible="not res_model"/>
+                        <field name="prompt_id"/>
+                        <field name="include_chatter" invisible="not res_model"/>
+                    </group>
+                    <group>
+                        <field name="post_as" invisible="not res_model"/>
+                        <field name="res_model" invisible="1"/>
+                        <field name="res_id" invisible="1"/>
+                    </group>
+                </group>
+                <group string="Prompt">
+                    <field name="system_prompt" placeholder="Optional system instruction"/>
+                    <field name="user_prompt" placeholder="Ask the AI assistant..."/>
+                </group>
+                <group string="Response" invisible="not response_text">
+                    <field name="response_text" nolabel="1"/>
+                </group>
+                <footer>
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Generate"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_post_to_chatter"
+                        type="object"
+                        string="Post to Chatter"
+                        class="btn-secondary"
+                        invisible="not response_text or not res_model or post_as == 'preview'"
+                    />
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_ai_assistant_wizard" model="ir.actions.act_window">
+        <field name="name">AI Assistant</field>
+        <field name="res_model">complete.ai.assistant.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_ai_assistant"
+        name="AI Assistant"
+        parent="menu_complete_ai_root"
+        action="action_complete_ai_assistant_wizard"
+        sequence="5"
+    />
+</odoo>

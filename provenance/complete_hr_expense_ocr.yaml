@@ -1,0 +1,38 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_hr_expense_ocr
+track: original
+design_doc: docs/modules/ai/complete_ocr.md
+public_sources:
+- 'odoo-ai-gateway /api/extract/expense/2/* structured expense receipt schema'
+- 'Odoo 20 Community hr_expense model and form view APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0326
+  longest_run: 2
+  reviewed_matches:
+  - file: addons/complete_hr_expense_ocr/models/hr_expense.py
+    line: 55
+    reason: generic Odoo account.tax purchase search domain boilerplate
+  - file: addons/complete_hr_expense_ocr/models/hr_expense.py
+    line: 56
+    reason: generic Odoo account.tax purchase search domain boilerplate
+  - file: addons/complete_hr_expense_ocr/tests/test_hr_expense_ocr.py
+    line: 50
+    reason: generic Odoo account.tax test search domain boilerplate
+  - file: addons/complete_hr_expense_ocr/tests/test_hr_expense_ocr.py
+    line: 70
+    reason: generic Odoo hr.expense test creation boilerplate
+  - file: addons/complete_hr_expense_ocr/tests/test_hr_expense_ocr.py
+    line: 72
+    reason: generic Odoo hr.expense test creation boilerplate
+  - file: addons/complete_hr_expense_ocr/tests/test_hr_expense_ocr.py
+    line: 142
+    reason: generic Odoo product.product test creation boilerplate
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 2 AI & OCR scope approved (2026-11-29)'
+- 'odoo_tests: PASS (3/3 tests on Odoo 20 Community with tr_TR active)'

@@ -44,7 +44,7 @@ REQUIRED_REGULATORY_KEYS = (
     "dates.verified",
     "approvals",
 )
-VALID_TRACKS = ("clean_room", "regulatory")
+VALID_TRACKS = ("clean_room", "regulatory", "original")
 MAX_RATIO = 0.05
 MAX_RUN = 5  # exclusive
 
@@ -89,12 +89,14 @@ def check_provenance(addons: Path, provenance: Path) -> list[str]:
             problems.append(f"{name}: unknown provenance track: {track!r}")
             continue
         required_keys = (
-            REQUIRED_REGULATORY_KEYS if track == "regulatory" else REQUIRED_PROVENANCE_KEYS
+            REQUIRED_REGULATORY_KEYS
+            if track in ("regulatory", "original")
+            else REQUIRED_PROVENANCE_KEYS
         )
         for key in required_keys:
             if not _lookup(record, key)[0]:
                 problems.append(f"{name}: provenance key missing: {key}")
-        if track == "regulatory":
+        if track in ("regulatory", "original"):
             found_doc, doc_val = _lookup(record, "design_doc")
             if found_doc and (not isinstance(doc_val, str) or not doc_val.strip()):
                 problems.append(f"{name}: design_doc must be a non-empty string")

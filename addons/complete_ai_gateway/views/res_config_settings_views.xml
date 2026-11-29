@@ -1,0 +1,71 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_complete_ai_gateway" model="ir.ui.view">
+        <field name="name">res.config.settings.form.complete.ai.gateway</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="after">
+                <block title="Complete AI Gateway" id="complete_ai_gateway_settings">
+                    <setting
+                        id="complete_ai_endpoint_setting"
+                        string="AI &amp; OCR Gateway Connection"
+                        help="Connect Odoo Community to your self-hosted odoo-ai-gateway for LLM completions, OLG chat, embeddings, and document OCR."
+                    >
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="complete_ai_endpoint" class="col-lg-4 o_light_label"/>
+                                <field
+                                    name="complete_ai_endpoint"
+                                    placeholder="http://odoo-ai-gateway:8000"
+                                />
+                            </div>
+                            <div class="row mt8">
+                                <label for="complete_ai_timeout" class="col-lg-4 o_light_label"/>
+                                <field name="complete_ai_timeout"/>
+                            </div>
+                            <div class="mt16">
+                                <button
+                                    name="action_complete_ai_test_connection"
+                                    type="object"
+                                    string="Test Connection"
+                                    class="btn btn-primary"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="complete_ai_webhook_setting"
+                        string="Async &amp; OCR Webhooks"
+                        help="Callback URL and HMAC-SHA256 secret used when the gateway posts completion results back to Odoo."
+                    >
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label
+                                    for="complete_ai_webhook_base_url"
+                                    class="col-lg-4 o_light_label"
+                                />
+                                <field
+                                    name="complete_ai_webhook_base_url"
+                                    placeholder="Defaults to web.base.url"
+                                />
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="complete_ai_webhook_secret"
+                                    class="col-lg-4 o_light_label"
+                                />
+                                <field
+                                    name="complete_ai_webhook_secret"
+                                    password="True"
+                                    placeholder="Auto-generated on first async request"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
