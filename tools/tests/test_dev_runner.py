@@ -4,18 +4,26 @@
 
 from __future__ import annotations
 
-from tools.dev_runner import evaluate_odoo_log, list_addon_modules, list_oca_modules, load_env
+from tools.dev_runner import (
+    evaluate_odoo_log,
+    list_accounting_modules,
+    list_addon_modules,
+    list_oca_modules,
+    load_env,
+)
 
 
 def test_list_addon_and_oca_modules(tmp_path):
     (tmp_path / "addons/complete_a").mkdir(parents=True)
+    (tmp_path / "addons/complete_l10n_tr_demo").mkdir(parents=True)
     (tmp_path / "addons/.hidden").mkdir(parents=True)
     (tmp_path / "oca/mod_b").mkdir(parents=True)
     (tmp_path / "oca/mod_b/__manifest__.py").write_text("{}\n", encoding="utf-8")
     (tmp_path / "oca/notes").mkdir(parents=True)
     (tmp_path / "oca/SOURCES.md").write_text("x\n", encoding="utf-8")
-    assert list_addon_modules(tmp_path) == ["complete_a"]
+    assert list_addon_modules(tmp_path) == ["complete_a", "complete_l10n_tr_demo"]
     assert list_oca_modules(tmp_path) == ["mod_b"]
+    assert list_accounting_modules(tmp_path) == ["complete_l10n_tr_demo", "mod_b"]
 
 
 def test_load_env_reads_versions_and_dotenv(tmp_path, monkeypatch):
