@@ -63,6 +63,26 @@ The verifier's outputs, `review.md` and `verification/`, live in the package dir
 
 A lint step rejects code in specs, copied text, and file paths of the reference sources before a package can be approved.
 
+## Additional delivery tracks
+
+Alongside the clean-room Enterprise-spec track above, Complete uses two additional tracks where Enterprise material is never consulted at all:
+
+### Track B: OCA module ports (`oca/`)
+
+Where the Odoo Community Association (OCA) already maintains an AGPL-3.0 or LGPL-3.0 module covering an accounting or ERP capability, Complete ports that upstream module to Odoo 20.0 under `oca/<module>/`.
+
+- Upstream module names, copyright notices, authors, licences, and `readme/` files are preserved.
+- Every module under `oca/` has one row in [oca/SOURCES.md](../oca/SOURCES.md) naming the upstream `OCA/<repo>`, branch, full 40-character commit SHA, port date, and summary of 20.0 changes (enforced by `python -m tools.check_sources` and `python -m tools.check_manifests`).
+- Porting details and 19.0→20.0 migration notes live in [oca-porting.md](oca-porting.md).
+- Verification is function-first: upstream tests pass on Odoo 20.0, combined installation with `l10n_tr` and `web_enterprise` succeeds, key flows balance, and screens are checked in light and dark themes.
+
+### Track C: Original modules from public regulations and standards (`addons/`, `track: regulatory`)
+
+Localisation and statutory modules (such as Türkiye financial statements, legal books, year-end closing, TCMB exchange rates, period-end revaluation, cheques/notes, e-declarations, and e-invoice/e-ledger) are designed and implemented directly from public statutes, tax communiqués, central-bank feeds, and official XML/XSD schemas — never from Enterprise source.
+
+- Each module ships a public design page documenting its statutory basis, design choices, and any open questions awaiting certified accountant review (for example under `docs/modules/l10n_tr/`).
+- Implementers remain isolated from Enterprise material, and each module carries a `provenance/<module>.yaml` record with `track: regulatory`, its `design_doc`, `public_sources`, `implementer_sessions`, overlap check results (same ≤ 5 % ratio and < 5 consecutive-line thresholds), dates, and approvals.
+
 ## Provenance records
 
 Each module has a public record at `provenance/<module>.yaml`. It holds the module and slice ids, checksums of the spec package and of the reference build it was written from, implementer and verifier session ids, the overlap result (ratio, longest verbatim run, reviewed matches), a checksum of the implementer audit log, the escape-test evidence id, dates, and approvals. The spec stays private; the record lets anyone confirm that a module came from a specific spec.

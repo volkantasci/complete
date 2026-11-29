@@ -1,0 +1,49 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_closing
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_closing.md
+public_sources:
+- MSUGT — Muhasebe Sistemi Uygulama Genel Tebliği Sıra No. 1 (7/A maliyet yansıtma,
+  690–692 dönem sonu, 590/591 ve kapanış/açılış kayıtları)
+- VUK — Vergi Usul Kanunu dönem sonu işlemleri
+- Odoo 20 Community l10n_tr and OCA account_fiscal_year_closing
+implementer_sessions:
+- 0ecd5e64-c6b2-4d0e-b4dc-ff012fad86e2
+overlap:
+  ratio: 0.0068
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
+    line: 15
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
+    line: 183
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
+    line: 349
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
+    line: 444
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/tests/test_closing_steps.py
+    line: 29
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/tests/test_closing_steps.py
+    line: 58
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/tests/test_closing_steps.py
+    line: 93
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/tests/test_closing_steps.py
+    line: 539
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/tests/test_screens.py
+    line: 54
+    reason: generic Odoo ORM or test boilerplate
+dates:
+  implemented: '2026-11-25'
+  verified: '2026-11-26'
+approvals:
+- 'owner: accounting sprint approved (2026-11-25)'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'

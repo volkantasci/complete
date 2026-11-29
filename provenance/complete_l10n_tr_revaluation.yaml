@@ -1,0 +1,45 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_revaluation
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_revaluation.md
+public_sources:
+- VUK — Vergi Usul Kanunu m. 280 yabancı para değerleme (646/656 kambiyo kâr ve zararları)
+- MSUGT — Tekdüzen Hesap Planı 646 ve 656 hesap işleyişi
+- Odoo 20 Community account and l10n_tr
+implementer_sessions:
+- 35bde689-e078-4fbb-8920-310bb017a96d
+overlap:
+  ratio: 0.0046
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_revaluation/models/revaluation.py
+    line: 83
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_revaluation/models/revaluation.py
+    line: 213
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_revaluation/models/revaluation.py
+    line: 476
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_revaluation/tests/test_install.py
+    line: 8
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_revaluation/tests/test_revaluation.py
+    line: 85
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_revaluation/tests/test_revaluation.py
+    line: 102
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_revaluation/tests/test_screens.py
+    line: 55
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_revaluation/views/revaluation_views.xml
+    line: 59
+    reason: generic Odoo ORM, view, or test boilerplate
+dates:
+  implemented: '2026-11-26'
+  verified: '2026-11-26'
+approvals:
+- 'owner: accounting sprint approved (2026-11-25)'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'

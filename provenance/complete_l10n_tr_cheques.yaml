@@ -1,0 +1,75 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_cheques
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_cheques.md
+public_sources:
+- TTK — Türk Ticaret Kanunu kıymetli evrak (çek ve bono/senet) hükümleri
+- MSUGT — Tekdüzen Hesap Planı 101, 103, 121, 128, 321 hesap işleyişi ve bordro uygulamaları
+- Odoo 20 Community account and l10n_tr
+implementer_sessions:
+- 35bde689-e078-4fbb-8920-310bb017a96d
+overlap:
+  ratio: 0.0104
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_cheques/models/bordro.py
+    line: 46
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/models/bordro.py
+    line: 64
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/models/bordro.py
+    line: 66
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/models/bordro.py
+    line: 106
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/models/bordro.py
+    line: 170
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/models/bordro.py
+    line: 311
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/models/bordro.py
+    line: 350
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/models/cheque.py
+    line: 245
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/tests/test_portfolio.py
+    line: 10
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/tests/test_portfolio.py
+    line: 43
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/tests/test_portfolio.py
+    line: 175
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/tests/test_portfolio.py
+    line: 632
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/tests/test_portfolio.py
+    line: 749
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/tests/test_screens.py
+    line: 54
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/views/bordro_views.xml
+    line: 34
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/views/bordro_views.xml
+    line: 80
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/views/cheque_views.xml
+    line: 77
+    reason: generic Odoo ORM, view, or test boilerplate
+  - file: addons/complete_l10n_tr_cheques/views/cheque_views.xml
+    line: 186
+    reason: generic Odoo ORM, view, or test boilerplate
+dates:
+  implemented: '2026-11-26'
+  verified: '2026-11-26'
+approvals:
+- 'owner: accounting sprint approved (2026-11-25)'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'
