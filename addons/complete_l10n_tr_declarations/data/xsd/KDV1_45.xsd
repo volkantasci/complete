@@ -1,0 +1,1704 @@
+<?xml version="1.0" encoding="ISO-8859-9"?>
+<!-- edited with XML Spy v4.4 U (http://www.xmlspy.com) by fatma (cs) -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+    <xs:include schemaLocation="EBYN.xsd"/>
+    <xs:complexType name="turkHavaKuvvetleriBildirim_type">
+        <xs:sequence>
+            <xs:element name="turkHavaKuvvetleri" type="turkHavaKuvvetleri_type"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="turkHavaKuvvetleri_type">
+        <xs:sequence>
+            <xs:element name="biletAdedi" type="adet_type"/>
+            <xs:element name="payTutari">
+                <xs:simpleType>
+                    <xs:restriction base="kesirliOran_type">
+                        <xs:enumeration value="0.05"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="toplamPayTutari" type="tutar_type"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="beyanname_type">
+        <xs:sequence>
+            <xs:element name="genel" type="genel_type"/>
+            <xs:choice>
+                <xs:element name="beyanimYok" type="beyanimYok_type">
+                    <xs:annotation>
+                        <xs:documentation>
+                            KDV1 Beyannamesinde beyan edilecek bilgi olmaması durumunda bu etiket kullanılır.
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ozel" type="ozel_type">
+                    <xs:annotation>
+                        <xs:documentation>
+                            KDV1 Beyannamesinde beyan edilecek bilgi olması durumunda bu etiket kullanılır, KDV1 Beyannamesine özel bilgiler bu etiket altında toplanmıştır.
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:choice>
+        </xs:sequence>
+        <xs:attribute name="kodVer" type="xs:string" use="required"/>
+        <xs:attribute name="paraBirimi" type="xs:string" use="optional"/>
+    </xs:complexType>
+    <xs:element name="beyanname" type="beyanname_type"/>
+    <xs:complexType name="ozel_type">
+        <xs:sequence>
+            <xs:element name="tevkifatUygulanmayanlar" type="tevkifatUygulanmayanlar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Tevkifat Uygulanmayan İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergiToplami" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tevkifat Uygulanmayan İşlemler tablosunda Vergi Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kismiTevkifatUygulananlar" type="kismiTevkifatUygulananlar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi Tevkifat Uygulanan İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kismiVergiToplami" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemler tablosunda Vergi Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ozelMatrahSekliTespitEdilenler" type="ozelMatrahSekliTespitEdilenler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Özel Matrah Şekli Tespit Edilenler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kanun7440KapsamindakiIslemler" type="kanun7440KapsamindakiIslemler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kanun7440KapsamindakiVergiToplami" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemler tablosunda Vergi Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="digerIslemler" type="digerIslemler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Diğer İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="digerVergiToplami" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İşlemler tablosunda Vergi Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="istegeBagliTamTevkifatUygulananlar" type="istegeBagliTamTevkifatUygulananlar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="istegeBagliTamTevkifatVergiToplami" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda Vergi Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamMatrah" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Toplam Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="hesaplananKDV" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Hesaplanan Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ilaveEdilecekKDV" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İlave Edilecek KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamKDV" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Toplam Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirimler" type="indirimler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        İndirimler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirimlerToplami" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirimler Toplamı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirilecekKDVODler" type="indirilecekKDVODler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu Döneme Ait İndirilecek KDV Tutarının Oranlara Göre Dağılımı tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirilecekKDVODToplamKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Bu Döneme Ait İndirilecek KDV Tutarının Oranlara Göre Dağılımı Toplam bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirimNedenleri" type="indirimNedenler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bir önceki dönem beyannamesinde sonraki döneme devreden tutar ile cari dönem beyannamesindeki önceki dönemden devreden indirim miktarlarının farklı olması durumunda doldurulması gereken tablo.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ihracKaydiylaTeslimler" type="ihracKaydiylaTeslimler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        İhraç Kaydıyla Teslimlere Ait Bildirim tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ihracKaydiylaTeslimBedelToplam" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İhraç Kaydıyla Teslim Bedeli Toplamı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tecilEdilebilirKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tecil Edilebilir KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ihracGerceklesmeyenTecilEdilemeyenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İhracatın Gerçekleştiği Dönemde İade Edilecek Tecil Edilemeyen KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kdvsizTeminEdilenlerIcinOdenmeyenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Yurtiçi ve Yurtdışı KDV Ödenmeksizin Temin Edilen Mallar İçin Ödenmeyen KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ihracatDonemindeIadeEdilecekKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İhracatın Gerçekleştiği Dönemde İade Edilecek KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="yuklenilenKDV" type="toplamTutar_type" minOccurs="0">
+            </xs:element>
+            <xs:element name="ihracVergiFark" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirimli Orana Tabi Malların İhraç Kaydıyla Teslimlerinde İhracatın Gerçekleştiği Dönemde İade Edilecek Yüklenilen Vergi Farkı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kismiIstisnalar" type="kismiIstisnalar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi İstisna Kapsamına Giren İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamKismiTeslimVeHizmetTutari" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi İstisna Kapsamına Giren İşlemler tablosunda Toplam Teslim ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamKismiYuklenilenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi İstisna Kapsamına Giren İşlemler tablosunda Toplam Yüklenilen KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tamIstisnalar" type="tamIstisnalar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Tam İstisna Kapsamına Giren İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamTamTeslimVeHizmetTutari" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam İstisna Kapsamına Giren İşlemler tablosunda Toplam Teslim ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamTamMalBedeliTutari" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam İstisna Kapsamına Giren İşlemler tablosunda Toplam KDV Ödenmeksizin Temin Edilen Mal Bedeli bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamTamYuklenilenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam İstisna Kapsamına Giren İşlemler tablosunda Toplam Yüklenilen KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="istisnaKapsamiTeslimVeHizmet" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İstisna Kapsamına Giren İşlemlere Ait Toplam Teslim Ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="istegeBagliTamIstisnalar" type="istegeBagliTamIstisnalar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        İsteğe Bağlı Tam Tevkifat Kapsamına Giren İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamIstegeBagliTeslimVeHizmetTutari" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Kapsamına Giren İşlemler tablosunda Toplam Teslim ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamIstegeBagliYuklenilenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Kapsamına Giren İşlemler tablosunda Toplam İadeye Konu Olan KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kismiTevkifatIslemler" type="kismiTevkifatIslemler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi TevkiatKapsamına Giren İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+
+            <xs:element name="digerIadeler" type="digerIadeler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Diğer İade Hakkı Doğuran İşlemler tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamDigerTeslimVeHizmetTutari" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İade Hakkı Doğuran İşlemler tablosunda Toplam Teslim ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamDigerYuklenilenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İade Hakkı Doğuran İşlemler tablosunda Toplam İadeye Konu Olan KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamIadeEdilebilirKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İade Edilebilir KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tecilEdilecekKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tecil Edilecek Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="odenmesiGerekenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Ödenmesi Gereken Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kanun7440OdenmesiGerekenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemler Nedeniyle Hesaplanan Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="buDonemdeOdenmesiGerekenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Bu Dönemde Ödenmesi Gereken Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tahakkukEdecek7440" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemlerde Ödeme Şekline göre Tahakkuk Edecek miktar bilgisini içerir (Ödeme Şekli Defatense ise Ödenecek Miktar, 3 Taksit ise Bu dönemde ödenmesi gereken KDV).
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="mahsupEdecek7440" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemlerde Ödeme Şekline göre Mahsup Edecek miktar bilgisini içerir (Ödeme Şekli Defatense ise 0, 3 Taksit ise 7440 Sayılı Kanun Kapsamındaki İşlemler vergi toplamı).
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="odemeSekli7440" type="odemeSekli7440_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemlerin Ödeme Şekli bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="iadeEdilmesiGerekenKDV" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İade Edilmesi Gereken Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="sonrakiDonemeDevredenKDV" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Sonraki Döneme Devreden Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrahaDahilOlmayanBedel" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Özel Matrah Şekline Tabi İşlemlerde Matraha Dahil Olmayan Bedel bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimVeHizmetleriTeskilEdenBedelAylik" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Teslim Ve Hizmetlerin Karşılığını Teşkil Eden Bedel (aylık) bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimVeHizmetleriTeskilEdenBedelKumulatif" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Teslim Ve Hizmetlerin Karşılığını Teşkil Eden Bedel (kümülatif) bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="krediKarti" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kredi Kartı İle Ödenen Teslim Ve Hizmetlerin Karşılığını Teşkil Eden Bedel bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="belgeBilgileri" type="belgeBilgileri_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamBelgesayisi" type="positiveinteger9_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kredi Kartı İle Ödenen Teslim Ve Hizmetlerin Karşılığını Teşkil Eden Bedel bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ekler" type="ekler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Eklere ilişkin bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatUygulanmayanlar_type">
+        <xs:sequence>
+            <xs:element name="tevkifatUygulanmayan" type="tevkifatUygulanmayan_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Tevkifat Uygulanmayan İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatUygulanmayan_type">
+        <xs:sequence>
+            <xs:element name="tevkifatUygulanmayanIslemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tevkifat Uygulanmayan İşlemler tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tevkifat Uygulanmayan İşlemler tablosunda her bir satırdaki KDV Oranı bilgisini içerir.
+                        Ref : TUI_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tevkifat Uygulanmayan İşlemler tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiTevkifatUygulananlar_type">
+        <xs:sequence>
+            <xs:element name="kismiTevkifatUygulanan" type="kismiTevkifatUygulanan_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiTevkifatUygulanan_type">
+        <xs:sequence>
+            <xs:element name="kismiTevkifatUygulananIslemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki KDV Oranı bilgisini içerir.
+                        Ref : TUI_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tevkifatOrani" type="tevkifatOrani_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki Tevkifat Oranı bilgisini içerir.
+                        Ref : TUI_TO
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ozelMatrahSekliTespitEdilenler_type">
+        <xs:sequence>
+            <xs:element name="ozelMatrahSekliTespitEdilen" type="ozelMatrahSekliTespitEdilen_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi Özel Matrah Şekli Tespit Edilen İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ozelMatrahSekliTespitEdilen_type">
+        <xs:sequence>
+            <xs:element name="ozelMatrahSekliTespitBildirimTuru" type="nonEmptyString_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ozelMatrahSekliTespitIslemTuru" type="turKodu_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="islemBedeli" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Özel Matrah Şekli Tespit Edilen İşlemler tablosunda her bir satırdaki İşlem Bedeli bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="islemBedDusulecekTutar" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Özel Matrah Şekli Tespit Edilen İşlemler tablosunda her bir satırdaki Matrahtan Düşülecek Tutar bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Özel Matrah Şekli Tespit Edilen İşlemler tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kdvOran" type="oran_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Özel Matrah Şekli Tespit Edilen İşlemler tablosunda her bir satırdaki KDV Oranı bilgisini içerir.
+                        Ref : TUI_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Özel Matrah Şekli Tespit Edilen İşlemler tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ozelMatrahaDahilOlmayan" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Özel Matrah Şekli Tespit Edilen İşlemler tablosunda her bir satırdaki Özel Matrah Şekline Tabi İşlemlerde Matraha Dahil Olmayan Bedel bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kanun7440KapsamindakiIslemler_type">
+        <xs:sequence>
+            <xs:element name="kanun7440KapsamindakiIslem" type="kanun7440KapsamindakiIslem_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kanun7440KapsamindakiIslem_type">
+        <xs:sequence>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemler tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemler tablosunda her bir satırdaki KDV Oranı bilgisini içerir.
+                        Ref : TUI_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, 7440 Sayılı Kanunun (6/2-a) Maddesi Kapsamındaki İşlemler tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="digerIslemler_type">
+        <xs:sequence>
+            <xs:element name="digerIslem" type="digerIslem_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Diğer İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="digerIslem_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İşlemler tablosunda her bir satırdaki İşlem Türü kodunu içerir.
+                        Ref : DISL
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type"  minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İşlemler tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İşlemler tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="aciklama" type="string255_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İşlemler tablosunda her bir satırdaki Açıklama bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulananlar_type">
+        <xs:sequence>
+            <xs:element name="istegeBagliTamTevkifatUygulanan" type="istegeBagliTamTevkifatUygulanan_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulanan_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki İşlem Türü kodunu içerir.
+                        Ref : DISL
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kdvOran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki KDV Oran bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="indirimler_type">
+        <xs:sequence>
+            <xs:element name="indirim" type="indirim_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        İndirimler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="indirim_type">
+        <xs:sequence>
+            <xs:element name="indirimTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirimler tablosunda her bir satırdaki İndirim Türü kodunu içerir.
+                        Ref : IND
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirimler tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="indirilecekKDVODler_type">
+        <xs:sequence>
+            <xs:element name="indirilecekKDVOD" type="indirilecekKDVOD_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu Döneme Ait İndirilecek KDV Tutarının Oranlara Göre Dağılımı tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="indirilecekKDVOD_type">
+        <xs:sequence>
+            <xs:element name="indirimTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Bu Döneme Ait İndirilecek KDV Tutarının Oranlara Göre Dağılımı tablosunda her bir satırdaki İndirim Türü kodunu içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Bu Döneme Ait İndirilecek KDV Tutarının Oranlara Göre Dağılımı tablosunda her bir satırdaki KDV Oranı kodunu içerir.
+                        Ref : TUI_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="bedel" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Bu Döneme Ait İndirilecek KDV Tutarının Oranlara Göre Dağılımı tablosunda her bir satırdaki Alınan Mal ve Hizmete Ait Bedel bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="KDVTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Bu Döneme Ait İndirilecek KDV Tutarının Oranlara Göre Dağılımı tablosunda her bir satırdaki KDV Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="indirimNedenler_type">
+        <xs:sequence>
+            <xs:element name="indirimNeden" type="indirimNeden_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        İndirim nedenleri tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="indirimNeden_type">
+        <xs:sequence>
+            <xs:element name="indirimNedenTur" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirim nedenleri tablosunda her bir satırdaki İndirim Neden Türü kodunu içerir.
+                        Ref : IND
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirimVKN" type="vergiNo_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirim nedenleri tablosunda her bir satırdaki vergi numarası kodunu içerir.
+                        Ref : IND
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirimAciklama" type="string255_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirim nedenleri tablosunda her bir satırdaki Açıklama bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirimMiktar" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İndirim nedenleri tablosunda her bir satırdaki Miktar bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ihracKaydiylaTeslimler_type">
+        <xs:sequence>
+            <xs:element name="ihracKaydiylaTeslim" type="ihracKaydiylaTeslim_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        İhraç Kaydıyla Teslimlere Ait Bildirim tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ihracKaydiylaTeslim_type">
+        <xs:sequence>
+            <xs:element name="ihracKayitliTeslimlerIslemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimBedeli" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İhraç Kaydıyla Teslimlere Ait Bildirim tablosunda her bir satırdaki Teslim Bedeli bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İhraç Kaydıyla Teslimlere Ait Bildirim tablosunda her bir satırdaki Oran bilgisini içerir.
+                        Ref : TUI_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="hesaplananKDV" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İhraç Kaydıyla Teslimlere Ait Bildirim tablosunda her bir satırdaki Hesaplanan KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiIstisnalar_type">
+        <xs:sequence>
+            <xs:element name="kismiIstisna" type="kismiIstisna_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiIstisna_type">
+        <xs:sequence>
+            <xs:element name="kod" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki İstisna Türü kodunu içerir.
+                        Ref : KIST
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimVeHizmetTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki Teslim ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="yuklenilenKDV" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki Yüklenilen KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tamIstisnalar_type">
+        <xs:sequence>
+            <xs:element name="tamIstisna" type="tamIstisna_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Tam İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tamIstisna_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki İstisna Türü kodunu içerir.
+                        Ref : TIST
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimVeHizmetTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki Teslim Ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kdvOdemeksizinMalBedeli" type="tutar_type" minOccurs="0" >
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki KDV Ödemeksizin Temin Edilen Mal Bedeli bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="yuklenilenKDV" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam İstisna Kapsamına Giren İşlemler tablosunda her bir satırdaki Yüklenilen KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiTevkifatIslemler_type">
+        <xs:sequence>
+            <xs:element name="kismiTevkifatIslem" type="kismiTevkifatIslem_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi Tevkifat Kapsamına Giren İşlemleri tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiTevkifatIslem_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Kapsamına Giren İşlemleri tablosunda her bir satırdaki İşlem Türü kodunu içerir.
+                        Ref : DIADE
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimVeHizmetTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Kapsamına Giren İşlemleri tablosunda her bir satırdaki Teslim Ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="iadeyeKonuOlanKDV" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Kapsamına Giren İşlemleri tablosunda her bir satırdaki İadeye Konu Olan KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamIstisnalar_type">
+        <xs:sequence>
+            <xs:element name="istegeBagliTamIstisna" type="istegeBagliTamIstisna_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        İsteğe bağlı tam tevkifat kapsamına giren işlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamIstisna_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe bağlı tam tevkifat kapsamına giren işlemler tablosunda her bir satırdaki İşlem Türü kodunu içerir.
+                        Ref : DIADE
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimVeHizmetTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe bağlı tam tevkifat kapsamına giren işlemler tablosunda her bir satırdaki Teslim Ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="iadeyeKonuOlanKDV" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe bağlı tam tevkifat kapsamına giren işlemler tablosunda her bir satırdaki İadeye Konu Olan KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="digerIadeler_type">
+        <xs:sequence>
+            <xs:element name="digerIade" type="digerIade_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Diğer İade Hakkı Doğuran İşlemler tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="digerIade_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İade Hakkı Doğuran İşlemler tablosunda her bir satırdaki İşlem Türü kodunu içerir.
+                        Ref : DIADE
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teslimVeHizmetTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İade Hakkı Doğuran İşlemler tablosunda her bir satırdaki Teslim Ve Hizmet Tutarı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="iadeyeKonuOlanKDV" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Diğer İade Hakkı Doğuran İşlemler tablosunda her bir satırdaki İadeye Konu Olan KDV bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ekler_type">
+        <xs:sequence>
+            <xs:element name="yukleniciFirmayaYapilanHizmetler" type="yukleniciFirmayaYapilanHizmetler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listesini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="turkHavaKuvvetleriBildirimi" type="turkHavaKuvvetleriBildirim_type" minOccurs="0"/>
+            <xs:element name="kismiTevkifatUygulananlarEk" type="kismiTevkifatUygulananlarEk_type" minOccurs="0"/>
+            <xs:element name="istegeBagliTamTevkifatUygulananlarEk" type="istegeBagliTamTevkifatUygulananlarEk_type" minOccurs="0"/>
+            <xs:element name="toplamIslemTutarIB" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda Islem Tutari Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="topVergiIB" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda Vergi Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="teknolojiGelistirmeBolgeleriEk" type="teknolojiGelistirmeBolgeleriEk_type" minOccurs="0"/>
+            <xs:element name="makinaTechizatSaticilarEk" type="makinaTechizatSaticilarEk_type" minOccurs="0"/>
+            <xs:element name="istisna3065" type="istisna3065_type" minOccurs="0"/>
+            <xs:element name="degersizAlacakBildirimleri" type="degersizAlacakBildirimleri_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        107 ve 111 Kodlu İndirim Türleri İçin Bildirimler ekindeki Değersiz Hale Gelen Alacaklara İlişkin Bildirimleri içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indirim107DonemBilgileri" type="indirim107DonemBilgileri_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        107 ve 111 Kodlu İndirim Türleri İçin Bildirimler ekindeki 107 Kod Numaralı Satır Aracılığıyla İndirim Konusu Yapılan KDV Alacağının Dönemi bilgilerini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tamVeKismiIstisnalar" type="tamVeKismiIstisnalar_type" minOccurs="0"/>
+            <xs:element name="yenilenmisCepTelefon" type="yenilenmisCepTelefon_type" minOccurs="0"/>
+            <xs:element name="kdv109sorumluSifatiylaOdenenBildirimler" type="kdv109sorumluSifatiylaOdenenBildirimler_type" minOccurs="0"/>
+            <xs:element name="devredenKDVBilgileri" type="devredenKDVBilgileri_type" minOccurs="0"/>
+
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="teknolojiGelistirmeBolgeleriEk_type">
+        <xs:sequence>
+            <xs:element name="teknolojiGelistirmeBolgesiEk" type="teknolojiGelistirmeBolgesiEk_type" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="teknolojiGelistirmeBolgesiEk_type">
+        <xs:sequence>
+            <xs:element name="ilIlce" type="mernisIlilce_type" />
+            <xs:element name="ruhsatTarih" type="tarih_type" />
+            <xs:element name="ruhsatNumara" type="nonEmptyString_type" />
+            <xs:element name="teslimHizmetBedeli" type="tutar_type" />
+            <xs:element name="yuklenilenKDV" type="tutar_type" />
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="makinaTechizatSaticilarEk_type">
+        <xs:sequence>
+            <xs:element name="makinaTechizatSaticiEk" type="makinaTechizatSaticiEk_type" maxOccurs="unbounded" />
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="makinaTechizatSaticiEk_type">
+        <xs:sequence>
+            <xs:element name="aliciUnvan" type="unvan_type" />
+            <xs:element name="aliciVKN" type="tcvkno_type" />
+            <xs:element name="aliciVD" type="vdKodu_type" />
+            <xs:element name="ytbTarih" type="tarih_type" />
+            <xs:element name="ytbSeriNo" type="nonEmptyString_type" minOccurs="0"/>
+            <xs:element name="ytbSayi" type="nonEmptyString_type" />
+            <xs:element name="satilanSiraNo" type="nonEmptyString_type" />
+            <xs:element name="satilanMalCins" type="malcinsi_type" />
+            <xs:element name="satilanOlcuKod" type="turKodu_type" />
+            <xs:element name="satilanMalMiktar" type="tutar_type" />
+            <xs:element name="satilanMalTutar" type="tutar_type" />
+            <xs:element name="faturaTuru" type="turKodu_type" />
+            <xs:element name="faturaBlgTarih" type="tarih_type" />
+            <xs:element name="faturaSeriSira" type="nonEmptyString_type" />
+            <xs:element name="sirketVergiNo" type="tcvkno_type"   minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiTevkifatUygulananlarEk_type">
+        <xs:sequence>
+            <xs:element name="kismiTevkifatUygulananEk" type="kismiTevkifatUygulananEk_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kismiTevkifatUygulananEk_type">
+        <xs:sequence>
+            <xs:element name="tckn" type="tcKimlikNo_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vkn" type="vergiNo_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="unvan" type="unvan_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaTuru" type="turKodu_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaBelgeTarihi" type="tarih_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="seriSiraNo" type="nonEmptyString_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kismiTevkifatUygulananIslemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="hesaplananKDV" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tevkifatOrani" type="tevkifatOrani_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulananlarEk_type">
+        <xs:sequence>
+            <xs:element name="istegeBagliTamTevkifatUygulananEk" type="istegeBagliTamTevkifatUygulananEk_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulananEk_type">
+        <xs:sequence>
+            <xs:element name="tckn" type="tcKimlikNo_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vkn" type="vergiNo_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="unvan" type="unvan_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaBelgeTarihi" type="tarih_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="seriSiraNo" type="nonEmptyString_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="islemTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kdvOran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="yukleniciFirmayaYapilanHizmetler_type">
+        <xs:sequence>
+            <xs:element name="yukleniciFirmayaYapilanHizmet" type="yukleniciFirmayaYapilanHizmet_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listesine ait etiketleri içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="yukleniciFirmayaYapilanHizmet_type">
+        <xs:sequence>
+            <xs:element name="duzenleyenVergiNo" type="vergiNo_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede İstisna Belgesini Düzenleyen Ulusal Güvenlik Kuruluşunun Vergi Kimlik Numarası bilgisinin içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="verilenTarih" type="tarih_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Ulusal Güvenlik Kuruluşu tarafından Verilen İstisna Belgesinin Tarihi bilgisinin içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="verilenSayisi">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Ulusal Güvenlik Kuruluşu tarafından Verilen İstisna Belgesinin Sayısı bilgisinin içerir
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="20"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="onaylananTarihi" type="tarih_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Ulusal Güvenlik Kuruluşu tarafından onaylanan Listenin Tarihi bilgisinin içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="onaylananSayisi">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Ulusal Güvenlik Kuruluşu tarafından onaylanan Listenin  Sayısı bilgisinin içerir
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="15"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="aliciUnvani" type="unvan_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Alıcı Firmanın Adı/Unvanı bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="aliciVergiNo" type="vergiNo_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Alıcı Firmanın Vergi Kimlik Numarası bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="hizmetSiraNo">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Malın/Hizmetin Liste Sıra No bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+                <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                        <xs:maxLength value="10"/>
+                    </xs:restriction>
+                </xs:simpleType>
+            </xs:element>
+            <xs:element name="hizmetCinsi" type="malcinsi_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Malın/Hizmetin Cinsi bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="hizmetOlcuBirimi" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Malın/Hizmetin Ölçü Birimi bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="hizmetMiktari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Malın/Hizmetin Miktarı bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Malın/Hizmetin Miktarı bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaTarihi" type="tarih_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede FaturaTarihi bilgisi içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="seriSiraNo" type="nonEmptyString_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Fatura No bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaBedeli" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, KDV Kanunun 13/f Maddesi Kapsamında Yüklenici Firmalara Yapılan Teslim ve Hizmetlere Ait Listede Fatura Bedeli bilgisini içerir
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:simpleType name="gbTescilNo_type">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:complexType name="belgeBilgileri_type">
+        <xs:sequence>
+            <xs:element name="belgeBilgisi" type="belgeBilgisi_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="belgeBilgisi_type">
+        <xs:sequence>
+            <xs:element name="belgeTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Belge Bilgileri tablosu Belge Türü alanı bilgilerini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="belgeSayisi" type="positiveinteger9_type" >
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Belge Bilgileri tablosu Sayısı alanı bilgilerini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istisna3065_type">
+        <xs:sequence>
+            <xs:element name="istisna3065Satir" type="istisna3065Satir_type"  maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istisna3065Satir_type">
+        <xs:sequence>
+            <xs:element name="aliciUnvan" type="unvan100_type" />
+            <xs:element name="aliciVKNTCKN" type="tcvkno_type"/>
+            <xs:element name="aliciUyruk" type="ulke_type" />
+            <xs:element name="aliciIzinUlke" type="ulke_type" minOccurs="0"/>
+            <xs:element name="aliciMerkezUlke" type="ulke_type" minOccurs="0"/>
+            <xs:element name="tasinmazIlIlce" type="mernisIlilce_type" />
+            <xs:element name="tasinmazNitelik" type="turKodu_type" />
+            <xs:element name="tasinmazAda" type="number10_type" />
+            <xs:element name="tasinmazParsel" type="number10_type" />
+            <xs:element name="tasinmazUAVT" type="number10_type" />
+            <xs:element name="tasinmazZemin" type="number10_type" />
+            <xs:element name="faturaTuru" type="turKodu_type" />
+            <xs:element name="satisTarih" type="tarih_type" />
+            <xs:element name="seriSiraNo" type="faturaNo_type" />
+            <xs:element name="satisTutar" type="tutar_type" />
+            <xs:element name="yuklenilenKdv" type="tutar_type" />
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="degersizAlacakBildirimleri_type">
+        <xs:sequence>
+            <xs:element name="degersizBildirim" type="degersizBildirim_type"  maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="degersizBildirim_type">
+        <xs:sequence>
+            <xs:element name="tcvkn" type="tcvkno_type"/>
+            <xs:element name="unvan" type="unvan_type"/>
+            <xs:element name="faturaTuru" type="turKodu_type" />
+            <xs:element name="faturaTarih" type="tarih_type"/>
+            <xs:element name="faturaSeriSira" type="faturaNo_type" minOccurs="0"/>
+            <xs:element name="tutar" type="tutar_type"/>
+            <xs:element name="kdv" type="tutar_type"/>
+            <xs:element name="degersizTarih" type="tarih_type"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="indirim107DonemBilgileri_type">
+        <xs:sequence>
+            <xs:element name="indirim107Bilgi" type="indirim107Bilgi_type"  maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tamVeKismiIstisnalar_type">
+        <xs:sequence>
+            <xs:element name="tamVeKismiIstisna" type="tamVeKismiIstisna_type"  maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tamVeKismiIstisna_type">
+        <xs:sequence>
+            <xs:element name="istisnaTuru" type="turKodu_type"/>
+            <xs:element name="bolge" type="turKodu_type"/>
+            <xs:element name="belgeNo" type="belgeNo_type"/>
+            <xs:element name="teslimBedel" type="tutar_type"/>
+            <xs:element name="tabiOran" type="payOrani_type"/>
+            <xs:element name="vkn" type="vergiNo_type"/>
+            <xs:element name="yuklenilenKDV" type="tutar_type"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="yenilenmisCepTelefon_type">
+        <xs:sequence>
+            <xs:element name="yenilenmisCepTel" type="yenilenmisCepTel_type"  maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="yenilenmisCepTel_type">
+        <xs:sequence>
+            <xs:element name="alisBelgeTur" type="turKodu_type"/>
+            <xs:element name="alisBelgeTarih" type="tarih_type"/>
+            <xs:element name="alisBelgeSeriNo" type="seriNo_type"/>
+            <xs:element name="satisKimlikTur" type="turKodu_type"/>
+            <xs:element name="satisKimlikNo" type="pasaportcvkno_type"/>
+            <xs:element name="saticiAdSoyad" type="unvan_type"/>
+            <xs:element name="alisBedel" type="tutar_type"/>
+            <xs:element name="odenenKdv" type="tutar_type"/>
+            <xs:element name="marka" type="str80_type"/>
+            <xs:element name="model" type="str80_type"/>
+            <xs:element name="imei" type="sos_guv_mes_tsk_type"/>
+            <xs:element name="satisBelgeTur" type="turKodu_type"/>
+            <xs:element name="satisBelgeTarih" type="tarih_type"/>
+            <xs:element name="satisBelgeSeriNo" type="seriNo_type"/>
+            <xs:element name="alisKimlikTur" type="turKodu_type"/>
+            <xs:element name="alisKimlikNo" type="pasaportcvkno_type"/>
+            <xs:element name="aliciAdSoyad" type="unvan_type"/>
+            <xs:element name="satisBedel" type="tutar_type"/>
+            <xs:element name="hesaplananKDV" type="tutar_type"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="kdv109sorumluSifatiylaOdenenBildirimler_type">
+        <xs:sequence>
+            <xs:element name="kdv109sorumluSifatiylaOdenenBildirim" type="kdv109sorumluSifatiylaOdenenBildirim_type"  maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kdv109sorumluSifatiylaOdenenBildirim_type">
+        <xs:sequence>
+            <xs:element name="odemeTur" type="turKodu_type"/>
+            <xs:element name="vergilendirmeDonemi" type="vergiDonem_type"/>
+            <xs:element name="odemeMahsupDilekceTarihi" type="tarih_type"/>
+            <xs:element name="tutar" type="tutar_type"/>
+            <xs:element name="mahsupVergiTur" type="turKodu_type" minOccurs="0"/>
+            <xs:element name="mahsupVergiDonem" type="vergiDonem_type" minOccurs="0"/>
+            <xs:element name="iadeTalepDosyaNo" type="iadeTalepDosyaNo_type" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="devredenKDVBilgileri_type">
+        <xs:sequence>
+            <xs:element name="devredenKDVBilgi" type="devredenKDVBilgi_type"  maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="devredenKDVBilgi_type">
+        <xs:sequence>
+            <xs:element name="tcvkn" type="tcvkno_type"/>
+            <xs:element name="vergilendirmeDonemi" type="vergiDonem_type"/>
+            <xs:element name="kdvHaricTutar" type="tutar_type"/>
+            <xs:element name="kdvTutar" type="tutar_type"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:complexType name="indirim107Bilgi_type">
+        <xs:sequence>
+            <xs:element name="fatDuzenAy" type="ay_type"/>
+            <xs:element name="fatDuzenYil" type="yil_type"/>
+            <xs:element name="fatKDV" type="tutar_type"/>
+            <xs:element name="kdv107Indirim" type="tutar_type" minOccurs="0"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="unvan100_type">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="100"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="number10_type">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="10"/>
+            <xs:pattern value="\d+"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="number30_type">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="1"/>
+            <xs:maxLength value="30"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="belgeNo_type">
+        <xs:restriction base="nonEmptyString_type">
+            <xs:maxLength value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="pasaportcvkno_type">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="9"/>
+            <xs:maxLength value="11"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="seriNo_type">
+        <xs:restriction base="nonEmptyString_type">
+            <xs:maxLength value="16"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="str80_type">
+        <xs:restriction base="nonEmptyString_type">
+            <xs:maxLength value="80"/>
+        </xs:restriction>
+    </xs:simpleType>
+    <xs:simpleType name="iadeTalepDosyaNo_type">
+        <xs:restriction base="nonEmptyString_type">
+            <xs:length value="20"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

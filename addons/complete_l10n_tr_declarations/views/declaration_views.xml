@@ -1,0 +1,168 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_declaration_view_list" model="ir.ui.view">
+        <field name="name">complete.tr.declaration.list</field>
+        <field name="model">complete.tr.declaration</field>
+        <field name="arch" type="xml">
+            <list string="Tax Declarations (Türkiye)">
+                <field name="name"/>
+                <field name="declaration_type"/>
+                <field name="period_type"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="total_base" sum="Total Base"/>
+                <field name="payable_tax" sum="Total Payable"/>
+                <field name="carried_forward_vat" optional="show"/>
+                <field name="xsd_valid" widget="boolean_toggle" readonly="1"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'computed'"
+                       decoration-success="state == 'confirmed'"
+                       decoration-muted="state == 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tr_declaration_view_form" model="ir.ui.view">
+        <field name="name">complete.tr.declaration.form</field>
+        <field name="model">complete.tr.declaration</field>
+        <field name="arch" type="xml">
+            <form string="Tax Declaration (Türkiye)">
+                <header>
+                    <button name="action_compute" string="Compute from Entries"
+                            type="object" class="btn-primary"
+                            invisible="state == 'confirmed'"/>
+                    <button name="action_generate_xml" string="Generate &amp; Validate XML"
+                            type="object" class="btn-secondary"
+                            invisible="state == 'confirmed'"/>
+                    <button name="action_confirm" string="Confirm"
+                            type="object" class="btn-primary"
+                            invisible="state != 'computed'"/>
+                    <button name="action_reset_to_draft" string="Reset to Draft"
+                            type="object" groups="account.group_account_manager"
+                            invisible="state != 'confirmed'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,computed,confirmed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Declaration Period">
+                            <field name="declaration_type" readonly="state == 'confirmed'"/>
+                            <field name="period_type" readonly="state == 'confirmed'"
+                                   invisible="declaration_type != 'muhsgk'"/>
+                            <field name="year" readonly="state == 'confirmed'"/>
+                            <field name="month" readonly="state == 'confirmed'"/>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"
+                                   readonly="state == 'confirmed'"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="GİB e-Beyanname XML">
+                            <field name="schema_version" readonly="1"/>
+                            <field name="xsd_valid" readonly="1"/>
+                            <field name="xml_filename" invisible="1"/>
+                            <field name="xml_file" filename="xml_filename" readonly="1"/>
+                            <field name="has_no_declaration" readonly="state == 'confirmed'"
+                                   invisible="declaration_type not in ('kdv2', 'muhsgk')"/>
+                        </group>
+                    </group>
+
+                    <group string="Summary Totals">
+                        <group>
+                            <field name="total_base" readonly="1"/>
+                            <field name="calculated_vat" readonly="1"/>
+                            <field name="additional_vat" readonly="state == 'confirmed'"
+                                   invisible="declaration_type != 'kdv1'"/>
+                            <field name="total_vat" readonly="1"
+                                   invisible="declaration_type != 'kdv1'"/>
+                            <field name="previous_period_carried_vat" readonly="state == 'confirmed'"
+                                   invisible="declaration_type != 'kdv1'"/>
+                            <field name="total_deductible_vat" readonly="1"
+                                   invisible="declaration_type != 'kdv1'"/>
+                        </group>
+                        <group>
+                            <field name="payable_tax" readonly="1"/>
+                            <field name="payable_stamp_tax" readonly="state == 'confirmed'"
+                                   invisible="declaration_type not in ('muhsgk', 'damga')"/>
+                            <field name="carried_forward_vat" readonly="1"
+                                   invisible="declaration_type != 'kdv1'"/>
+                            <field name="exempt_deliveries" readonly="1"
+                                   invisible="declaration_type != 'kdv1'"/>
+                            <field name="monthly_deliveries" readonly="1"
+                                   invisible="declaration_type != 'kdv1'"/>
+                            <field name="cumulative_deliveries" readonly="1"
+                                   invisible="declaration_type != 'kdv1'"/>
+                            <field name="credit_card_sales" readonly="state == 'confirmed'"
+                                   invisible="declaration_type != 'kdv1'"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Declaration Lines" name="lines">
+                            <field name="line_ids" readonly="state == 'confirmed'">
+                                <list editable="bottom">
+                                    <field name="section"/>
+                                    <field name="code"/>
+                                    <field name="description"/>
+                                    <field name="partner_id" optional="show"/>
+                                    <field name="document_date" optional="hide"/>
+                                    <field name="document_number" optional="hide"/>
+                                    <field name="document_type" optional="hide"/>
+                                    <field name="rate" optional="show"/>
+                                    <field name="withholding_rate" optional="show"/>
+                                    <field name="base_amount" sum="Base"/>
+                                    <field name="tax_amount" sum="Tax"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="GİB XSD Validation" name="xsd">
+                            <field name="xsd_validation_log" readonly="1"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" readonly="state == 'confirmed'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tr_declaration_view_search" model="ir.ui.view">
+        <field name="name">complete.tr.declaration.search</field>
+        <field name="model">complete.tr.declaration</field>
+        <field name="arch" type="xml">
+            <search string="Tax Declarations (Türkiye)">
+                <field name="name"/>
+                <field name="year"/>
+                <filter string="KDV-1" name="kdv1" domain="[('declaration_type', '=', 'kdv1')]"/>
+                <filter string="KDV-2" name="kdv2" domain="[('declaration_type', '=', 'kdv2')]"/>
+                <filter string="MUHSGK" name="muhsgk" domain="[('declaration_type', '=', 'muhsgk')]"/>
+                <filter string="Stamp Tax" name="damga" domain="[('declaration_type', '=', 'damga')]"/>
+                <separator/>
+                <filter string="Confirmed" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                <filter string="Draft / Computed" name="open" domain="[('state', '!=', 'confirmed')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="tr_declaration_action" model="ir.actions.act_window">
+        <field name="name">Tax Declarations (Türkiye)</field>
+        <field name="res_model">complete.tr.declaration</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_tr_declarations"
+        name="Tax Declarations (Türkiye)"
+        parent="account.menu_finance_reports"
+        action="tr_declaration_action"
+        sequence="95"
+        groups="account.group_account_user,account.group_account_readonly"
+    />
+</odoo>

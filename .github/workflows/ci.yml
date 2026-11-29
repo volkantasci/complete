@@ -51,15 +51,16 @@ jobs:
         run: >
           docker compose -f docker/compose.yaml run --rm -T odoo
           odoo -d ci -i base --stop-after-init
-      - name: Install and test the modules of addons/ and oca/
+      - name: Install and test the modules of addons/, oca/, and upstream/
         shell: bash
         run: |
           set -o pipefail
-          # The modules of addons/ (every directory) and of oca/ (every directory with a
-          # __manifest__.py; oca/SOURCES.md is not one) are installed and tested together.
+          # The modules of addons/ (every directory), oca/, and upstream/ (every directory
+          # with a __manifest__.py; SOURCES.md is not one) are installed and tested together.
           addons=$(find addons -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n')
           oca=$(find oca -mindepth 2 -maxdepth 2 -name __manifest__.py ! -path 'oca/.*' -printf '%h\n' | xargs -r -n1 basename)
-          modules=$(printf '%s\n' $addons $oca | sort -u | paste -sd, -)
+          upstream=$(if [ -d upstream ]; then find upstream -mindepth 2 -maxdepth 2 -name __manifest__.py ! -path 'upstream/.*' -printf '%h\n' | xargs -r -n1 basename; fi)
+          modules=$(printf '%s\n' $addons $oca $upstream | sort -u | paste -sd, -)
           if [ -z "$modules" ]; then
             echo "No modules in addons/ or oca/; skipping module tests."
             exit 0

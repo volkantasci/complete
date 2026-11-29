@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+tr_decl_user,Türkiye declarations: accountants,complete.tr.declaration,account.group_account_user,crud,
+tr_decl_reader,Türkiye declarations: auditors read,complete.tr.declaration,account.group_account_readonly,r,
+tr_decl_company,Türkiye declarations: own companies,complete.tr.declaration,,crud,"[('company_id', 'in', company_ids)]"
+tr_decl_line_user,Türkiye declaration lines: accountants,complete.tr.declaration.line,account.group_account_user,crud,
+tr_decl_line_reader,Türkiye declaration lines: auditors read,complete.tr.declaration.line,account.group_account_readonly,r,
+tr_decl_line_company,Türkiye declaration lines: own companies,complete.tr.declaration.line,,crud,"[('company_id', 'in', company_ids)]"

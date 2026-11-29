@@ -1,0 +1,163 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_edefter_view_list" model="ir.ui.view">
+        <field name="name">complete.tr.edefter.list</field>
+        <field name="model">complete.tr.edefter</field>
+        <field name="arch" type="xml">
+            <list string="e-Defter Packages (Türkiye)">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="period_code"/>
+                <field name="entry_count"/>
+                <field name="line_count"/>
+                <field name="total_debit"/>
+                <field name="total_credit"/>
+                <field name="validation_ok"/>
+                <field name="state" widget="badge"
+                       decoration-info="state == 'generated'"
+                       decoration-success="state in ('validated', 'locked')"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tr_edefter_view_form" model="ir.ui.view">
+        <field name="name">complete.tr.edefter.form</field>
+        <field name="model">complete.tr.edefter</field>
+        <field name="arch" type="xml">
+            <form string="e-Defter Monthly Package">
+                <header>
+                    <button
+                        name="action_generate"
+                        type="object"
+                        string="Generate XML &amp; Validate"
+                        class="oe_highlight"
+                        invisible="state in ('validated', 'locked')"
+                    />
+                    <button
+                        name="action_validate"
+                        type="object"
+                        string="Confirm Validated"
+                        class="oe_highlight"
+                        invisible="state != 'generated'"
+                    />
+                    <button
+                        name="action_lock_period"
+                        type="object"
+                        string="Lock Period &amp; Legal Books"
+                        class="btn-primary"
+                        invisible="state != 'validated'"
+                        groups="account.group_account_manager"
+                    />
+                    <button
+                        name="action_reset_draft"
+                        type="object"
+                        string="Reset to Draft"
+                        invisible="state in ('draft', 'locked')"
+                        groups="account.group_account_manager"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,generated,validated,locked"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group string="Period &amp; Options">
+                            <field name="company_id" readonly="state != 'draft'" groups="base.group_multi_company"/>
+                            <field name="year" readonly="state in ('validated', 'locked')"/>
+                            <field name="month" readonly="state in ('validated', 'locked')"/>
+                            <field name="part_number" readonly="state in ('validated', 'locked')"/>
+                            <field name="date_from" readonly="1"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="creation_date" readonly="state in ('validated', 'locked')"/>
+                            <field name="strict_no_drafts" readonly="state in ('validated', 'locked')"/>
+                        </group>
+                        <group string="Package Totals">
+                            <field name="entry_count" readonly="1"/>
+                            <field name="line_count" readonly="1"/>
+                            <field name="account_count" readonly="1"/>
+                            <field name="total_debit" readonly="1"/>
+                            <field name="total_credit" readonly="1"/>
+                            <field name="validation_ok" readonly="1"/>
+                            <field name="bundle_zip_filename" invisible="1"/>
+                            <field name="bundle_zip" filename="bundle_zip_filename" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Main Account Movements (Defter Raporu)" name="summary">
+                            <field name="summary_line_ids" readonly="1">
+                                <list>
+                                    <field name="account_main_id"/>
+                                    <field name="account_main_name"/>
+                                    <field name="debit_count"/>
+                                    <field name="debit_total" sum="Total Debit"/>
+                                    <field name="credit_count"/>
+                                    <field name="credit_total" sum="Total Credit"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="XML Files &amp; Digests" name="xml_files">
+                            <group>
+                                <group string="Ledgers (Defter)">
+                                    <field name="yevmiye_filename" invisible="1"/>
+                                    <field name="yevmiye_xml" filename="yevmiye_filename" readonly="1"/>
+                                    <field name="yevmiye_sha256" readonly="1"/>
+                                    <field name="kebir_filename" invisible="1"/>
+                                    <field name="kebir_xml" filename="kebir_filename" readonly="1"/>
+                                    <field name="kebir_sha256" readonly="1"/>
+                                </group>
+                                <group string="Certificates &amp; Report (Berat)">
+                                    <field name="yevmiye_berat_filename" invisible="1"/>
+                                    <field name="yevmiye_berat_xml" filename="yevmiye_berat_filename" readonly="1"/>
+                                    <field name="kebir_berat_filename" invisible="1"/>
+                                    <field name="kebir_berat_xml" filename="kebir_berat_filename" readonly="1"/>
+                                    <field name="defter_raporu_filename" invisible="1"/>
+                                    <field name="defter_raporu_xml" filename="defter_raporu_filename" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="GİB XSD &amp; Schematron Validation" name="validation">
+                            <field name="validation_log" readonly="1"/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="tr_edefter_view_search" model="ir.ui.view">
+        <field name="name">complete.tr.edefter.search</field>
+        <field name="model">complete.tr.edefter</field>
+        <field name="arch" type="xml">
+            <search string="e-Defter Packages">
+                <field name="name"/>
+                <field name="year"/>
+                <field name="period_code"/>
+                <filter string="Validated / Locked" name="confirmed" domain="[('state', 'in', ('validated', 'locked'))]"/>
+                <filter string="Draft / Generated" name="open" domain="[('state', 'in', ('draft', 'generated'))]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="tr_edefter_action" model="ir.actions.act_window">
+        <field name="name">e-Defter (Türkiye)</field>
+        <field name="res_model">complete.tr.edefter</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_tr_edefter"
+        name="e-Defter (Türkiye)"
+        parent="account.menu_finance_reports"
+        action="tr_edefter_action"
+        sequence="96"
+        groups="account.group_account_user,account.group_account_readonly"
+    />
+</odoo>

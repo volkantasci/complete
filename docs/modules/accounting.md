@@ -88,11 +88,13 @@ Accounting, and the same paths start there.
 
 ## Türkiye
 
-Six modules of our own make the books above Turkish. They need `l10n_tr` (the uniform chart,
-Tekdüzen Hesap Planı) and follow the General Communiqué on Accounting System Application (MSUGT)
-the Tax Procedure Law (VUK) and, for cheques and notes, the Turkish Commercial Code (TTK). Each has a design page under [l10n_tr/](l10n_tr/), with the
-choices it makes and the questions it leaves to an accountant. The screens are under
-[assets/l10n_tr/](../assets/l10n_tr/), light and dark.
+Eight modules of our own (`addons/`) plus three preserved LGPL-3 upstream Turkish e-document
+modules (`upstream/`, see [upstream/SOURCES.md](../../upstream/SOURCES.md)) make the books
+above Turkish. They need `l10n_tr` (the uniform chart, Tekdüzen Hesap Planı) and follow the
+General Communiqué on Accounting System Application (MSUGT), the Tax Procedure Law (VUK) and,
+for cheques and notes, the Turkish Commercial Code (TTK). Each original module has a design
+page under [l10n_tr/](l10n_tr/), with the choices it makes and the questions it leaves to an
+accountant. The screens are under [assets/l10n_tr/](../assets/l10n_tr/), light and dark.
 
 - **complete_l10n_tr_statements**: the detailed balance sheet (Ayrıntılı Bilanço) and the
   detailed income statement (Ayrıntılı Gelir Tablosu) in the communiqué's order, headings and
@@ -149,3 +151,22 @@ choices it makes and the questions it leaves to an accountant. The screens are u
   Turkish chart. Invoicing > Cheques and Notes (Türkiye) > Portfolio, Bordros, Due Calendar and
   Analysis; the accounts under Invoicing > Configuration > Cheques and Notes (Türkiye).
   [Design](l10n_tr/complete_l10n_tr_cheques.md).
+- **complete_l10n_tr_declarations**: Turkish tax declarations — KDV-1 (`KDV1_45`), KDV-2
+  (`KDV2_16`), MUHSGK income withholding (`MUHSGK_22`), and Stamp Tax (`DAMGA_5`) — computed
+  from posted `l10n_tr` entries with ISO-8859-9 GİB e-Beyanname BDP XML export, offline
+  validation against official GİB v134.0 XSD schemas, and printable PDF summaries. Invoicing >
+  Reporting > Tax Declarations (Türkiye); GİB identity settings under Invoicing > Configuration >
+  Settings > Tax Declarations — GİB e-Beyanname (Türkiye).
+  [Design](l10n_tr/complete_l10n_tr_declarations.md).
+- **complete_l10n_tr_edefter**: Turkish GİB e-Defter XBRL-GL 2006-10-25 monthly package
+  generator — Yevmiye (`Y`), Büyük Defter / Kebir (`K`), Yevmiye Beratı (`YB`), Kebir Beratı
+  (`KB`), and Defter Raporu Beratı (`DR`) — with gapless numbering from `complete_l10n_tr_books`,
+  canonical SHA-256 digests, GİB single-XML `.zip` bundles ready for Mali Mühür / e-İmza signing,
+  offline validation against official GİB `edefter.xsd` and Schematron rules, and period locking.
+  Invoicing > Reporting > e-Defter (Türkiye); taxpayer and SMMM settings under Invoicing >
+  Configuration > Settings > e-Defter — GİB XBRL-GL (Türkiye).
+  [Design](l10n_tr/complete_l10n_tr_edefter.md).
+- **l10n_tr_nilvera**, **l10n_tr_nilvera_einvoice**, **l10n_tr_nilvera_edispatch** (`upstream/`,
+  LGPL-3): preserved open-source UBL-TR 1.2 e-Invoice, e-Archive, and e-Dispatch integration
+  modules ported to Odoo 20 from `odoo/odoo@09fdbe5f`; see
+  [upstream/SOURCES.md](../../upstream/SOURCES.md).
