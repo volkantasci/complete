@@ -9,7 +9,7 @@ public_sources:
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
-  ratio: 0.0227
+  ratio: 0.0221
   longest_run: 1
   reviewed_matches:
   - file: addons/complete_account_ocr/models/account_move.py
@@ -38,4 +38,4 @@ dates:
   verified: '2026-11-29'
 approvals:
 - 'owner: Phase 2 AI & OCR scope approved (2026-11-29)'
-- 'odoo_tests: PASS (3/3 tests on Odoo 20 Community with tr_TR active)'
+- 'odoo_tests: PASS (4/4 tests on Odoo 20 Community with tr_TR active)'

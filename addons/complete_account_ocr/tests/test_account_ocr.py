@@ -213,3 +213,19 @@ class TestCompleteAccountOcr(TransactionCase):
         self.assertEqual(len(created_ids), 2)
         created_moves = self.env["account.move"].browse(created_ids)
         self.assertTrue(all(m.ocr_state == "processing" for m in created_moves))
+
+    def test_04_partner_matched_by_iban_sanitized_account_number(self):
+        iban_partner = self.env["res.partner"].create({"name": "IBAN Matched Tedarikci A.S."})
+        self.env["res.partner.bank"].create(
+            {
+                "account_number": "TR64 0006 2000 0000 1234 5678 90",
+                "partner_id": iban_partner.id,
+            }
+        )
+        bill = self.env["account.move"].create({"move_type": "in_invoice"})
+        matched = bill._ocr_match_partner(
+            vat_raw="9999999999",
+            iban_raw="TR640006200000001234567890",
+            name_raw="Unrelated Label",
+        )
+        self.assertEqual(matched, iban_partner)
