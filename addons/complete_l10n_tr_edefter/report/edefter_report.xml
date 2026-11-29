@@ -1,0 +1,126 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_report_tr_edefter_summary" model="ir.actions.report">
+        <field name="name">e-Defter Package Summary (PDF)</field>
+        <field name="model">complete.tr.edefter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_l10n_tr_edefter.report_edefter_summary</field>
+        <field name="binding_model_id" ref="model_complete_tr_edefter"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_edefter_summary">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>GİB e-Defter Package Summary</h2>
+                        <p>
+                            <strong>Package:</strong> <span t-out="doc.name"/><br/>
+                            <strong>Company:</strong> <span t-out="doc.company_id.name"/><br/>
+                            <strong>Period:</strong>
+                            <span t-out="doc.date_from"/> — <span t-out="doc.date_to"/>
+                            (<span t-out="doc.period_code"/>)<br/>
+                            <strong>Status:</strong> <span t-out="doc.state"/>
+                            | <strong>XSD &amp; Schematron:</strong>
+                            <span t-if="doc.validation_ok">PASS</span>
+                            <span t-else="">PENDING / FAILED</span>
+                        </p>
+
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Entries</th>
+                                    <th>Lines</th>
+                                    <th>Main Accounts</th>
+                                    <th class="text-end">Total Debit</th>
+                                    <th class="text-end">Total Credit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td t-out="doc.entry_count"/>
+                                    <td t-out="doc.line_count"/>
+                                    <td t-out="doc.account_count"/>
+                                    <td class="text-end">
+                                        <span t-out="doc.total_debit" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                    <td class="text-end">
+                                        <span t-out="doc.total_credit" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>Main Account Movements (Defter Raporu)</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Code</th>
+                                    <th>Main Account</th>
+                                    <th class="text-end">Debit Lines</th>
+                                    <th class="text-end">Debit Total</th>
+                                    <th class="text-end">Credit Lines</th>
+                                    <th class="text-end">Credit Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.summary_line_ids" t-as="ln">
+                                    <td t-out="ln.account_main_id"/>
+                                    <td t-out="ln.account_main_name"/>
+                                    <td class="text-end" t-out="ln.debit_count"/>
+                                    <td class="text-end">
+                                        <span t-out="ln.debit_total" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                    <td class="text-end" t-out="ln.credit_count"/>
+                                    <td class="text-end">
+                                        <span t-out="ln.credit_total" t-options='{"widget": "monetary", "display_currency": doc.currency_id}'/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4>File Manifest &amp; Canonical SHA-256 Digests</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Document</th>
+                                    <th>Filename</th>
+                                    <th>SHA-256 (Base64)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Yevmiye (Y)</td>
+                                    <td t-out="doc.yevmiye_filename"/>
+                                    <td t-out="doc.yevmiye_sha256"/>
+                                </tr>
+                                <tr>
+                                    <td>Kebir (K)</td>
+                                    <td t-out="doc.kebir_filename"/>
+                                    <td t-out="doc.kebir_sha256"/>
+                                </tr>
+                                <tr>
+                                    <td>Yevmiye Beratı (YB)</td>
+                                    <td t-out="doc.yevmiye_berat_filename"/>
+                                    <td t-out="doc.yevmiye_sha256"/>
+                                </tr>
+                                <tr>
+                                    <td>Kebir Beratı (KB)</td>
+                                    <td t-out="doc.kebir_berat_filename"/>
+                                    <td t-out="doc.kebir_sha256"/>
+                                </tr>
+                                <tr>
+                                    <td>Defter Raporu (DR)</td>
+                                    <td t-out="doc.defter_raporu_filename"/>
+                                    <td>—</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

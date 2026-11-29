@@ -1,0 +1,80 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_edefter_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.tr.edefter</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='bank_cash']/.." position="after">
+                <block title="e-Defter — GİB XBRL-GL (Türkiye)" id="tr_edefter_settings">
+                    <setting
+                        id="tr_edefter_entity_setting"
+                        string="Taxpayer &amp; Accountant Metadata"
+                        company_dependent="1"
+                        help="Mandatory GİB e-Defter metadata written into XBRL-GL entityInformation."
+                    >
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="tr_edefter_nace_code" class="col-lg-5 o_light_label"/>
+                                <field name="tr_edefter_nace_code" placeholder="62.01.01"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_edefter_building_no" class="col-lg-5 o_light_label"/>
+                                <field name="tr_edefter_building_no" placeholder="26/4"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_edefter_branch_no" class="col-lg-5 o_light_label"/>
+                                <field name="tr_edefter_branch_no" placeholder="0001"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_edefter_branch_name" class="col-lg-5 o_light_label"/>
+                                <field name="tr_edefter_branch_name"/>
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="tr_edefter_accountant_partner_id"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="tr_edefter_accountant_partner_id"/>
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="tr_edefter_accountant_contract"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field
+                                    name="tr_edefter_accountant_contract"
+                                    placeholder="SMMM sözleşmesi, 2026-01-01, M10120"
+                                />
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_edefter_creator_name" class="col-lg-5 o_light_label"/>
+                                <field name="tr_edefter_creator_name"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_edefter_software_vkn" class="col-lg-5 o_light_label"/>
+                                <field name="tr_edefter_software_vkn"/>
+                            </div>
+                            <div class="row mt8">
+                                <label
+                                    for="tr_edefter_software_vendor"
+                                    class="col-lg-5 o_light_label"
+                                />
+                                <field name="tr_edefter_software_vendor"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting
+                        id="tr_edefter_tax_detail_setting"
+                        string="Berat Tax Detail (391 / 191 / 600 / 601 / 602)"
+                        company_dependent="1"
+                        help="Keep enabled for all standard Turkish Uniform Chart taxpayers."
+                    >
+                        <field name="tr_edefter_include_tax_detail"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

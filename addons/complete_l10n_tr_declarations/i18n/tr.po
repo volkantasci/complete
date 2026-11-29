@@ -15,149 +15,247 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Tax Declarations (Türkiye)"
 msgstr "Vergi Beyannameleri (Türkiye)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Tax Declaration (Türkiye)"
 msgstr "Vergi Beyannamesi (Türkiye)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Tax Declaration Summary (Türkiye)"
 msgstr "Vergi Beyannamesi Özeti (Türkiye)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "KDV-1 (Value Added Tax)"
 msgstr "KDV-1 (Katma Değer Vergisi)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "KDV-2 (Withheld / Reverse-Charge VAT)"
 msgstr "KDV-2 (Sorumlu Sıfatıyla KDV)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "MUHSGK (Withholding Tax)"
 msgstr "MUHSGK (Muhtasar / Stopaj)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Damga Vergisi (Stamp Tax)"
 msgstr "Damga Vergisi Beyannamesi"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Monthly (Aylık)"
 msgstr "Aylık"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Quarterly (3 Aylık)"
 msgstr "3 Aylık"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Draft"
 msgstr "Taslak"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Computed"
 msgstr "Hesaplandı"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Confirmed"
 msgstr "Onaylandı"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Compute from Entries"
 msgstr "Kayıtlardan Hesapla"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Generate & Validate XML"
 msgstr "XML Üret ve Doğrula"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Confirm"
 msgstr "Onayla"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Reset to Draft"
 msgstr "Taslağa Çek"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Declaration Period"
 msgstr "Beyanname Dönemi"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "GİB e-Beyanname XML"
 msgstr "GİB e-Beyanname XML"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "GİB XSD Valid"
 msgstr "GİB XSD Geçerli"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "XSD Validation Result"
 msgstr "XSD Doğrulama Sonucu"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "GİB XSD Validation"
 msgstr "GİB XSD Doğrulama"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Summary Totals"
 msgstr "Özet Tutarlar"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Declaration Lines"
 msgstr "Beyanname Satırları"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Total Tax Base"
 msgstr "Toplam Matrah"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Calculated Tax"
 msgstr "Hesaplanan Vergi"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Total Tax (incl. Additional)"
 msgstr "Toplam KDV (İlave Dahil)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Total Deductible VAT"
 msgstr "Toplam İndirilecek KDV"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Payable Tax"
 msgstr "Ödenmesi Gereken Vergi"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Payable Stamp Tax"
 msgstr "Ödenecek Damga Vergisi"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Carried Forward to Next Period"
 msgstr "Sonraki Döneme Devreden KDV"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Carried Forward from Previous Period (101)"
 msgstr "Önceki Dönemden Devreden KDV (101)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Additional VAT (İlave Edilecek KDV)"
 msgstr "İlave Edilecek KDV"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Credit Card Sales (Kredi Kartı)"
 msgstr "Kredi Kartı ile Tahsil Edilen Teslimler"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Monthly Deliveries & Services"
 msgstr "Teslim ve Hizmetlerin Karşılığını Teşkil Eden Bedel (Aylık)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Cumulative YTD Deliveries"
 msgstr "Teslim ve Hizmetlerin Karşılığını Teşkil Eden Bedel (Kümülatif)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Exempt Deliveries"
 msgstr "İstisna Kapsamındaki Teslimler"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Nil Declaration (Beyanım Yok)"
 msgstr "Beyan Edilecek Bilgim Bulunmamaktadır"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "GİB Code"
 msgstr "GİB Kodu"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Base / Gross Amount"
 msgstr "Matrah / Gayrisafi Tutar"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Tax Amount"
 msgstr "Vergi Tutarı"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "GİB Tax Office Code (6 digits)"
 msgstr "GİB Vergi Dairesi Kodu (6 hane)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "GİB Phone Area Code"
 msgstr "GİB Telefon Alan Kodu"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "GİB Phone Number"
 msgstr "GİB Telefon Numarası"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Trade Registry Number"
 msgstr "Ticaret Sicil Numarası"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Declaration Preparer (SMMM / Düzenleyen)"
 msgstr "Beyannameyi Düzenleyen (SMMM)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Filing Capacity (Sıfat)"
 msgstr "Hukuki Sorumluluk Sıfatı"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "MUHSGK Branch Code (Şube No)"
 msgstr "MUHSGK Şube Kodu"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Tax Declarations — GİB e-Beyanname (Türkiye)"
 msgstr "Vergi Beyannameleri — GİB e-Beyanname (Türkiye)"
 
+#. module: complete_l10n_tr_declarations
+#: code:addons/complete_l10n_tr_declarations/models/declaration.py:0
 msgid "Türkiye GİB e-Beyanname Mapping"
 msgstr "Türkiye GİB e-Beyanname Eşlemesi"
