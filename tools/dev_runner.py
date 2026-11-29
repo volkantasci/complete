@@ -58,6 +58,12 @@ def list_oca_modules(root: Path) -> list[str]:
     )
 
 
+def list_accounting_modules(root: Path) -> list[str]:
+    """Return OCA modules plus complete_l10n_tr_* modules."""
+    tr_mods = [m for m in list_addon_modules(root) if m.startswith("complete_l10n_tr_")]
+    return sorted({*list_oca_modules(root), *tr_mods})
+
+
 def evaluate_odoo_log(log_text: str) -> tuple[bool, list[str], str | None]:
     """Apply the CI workflow's pass/fail criteria to an Odoo test log."""
     failures = [line for line in log_text.splitlines() if FAILURE_RE.search(line)]
@@ -306,17 +312,16 @@ def cmd_test_fast(args: argparse.Namespace) -> int:
             _cleanup_filestore(root, env, tmp_db)
 
 
-def cmd_test_all(args: argparse.Namespace) -> int:
+def _run_module_suite(modules: list[str], db_prefix: str, keep_db: bool) -> int:
     root = repo_root()
     env = load_env(root)
     _ensure_db_up(root, env)
-    modules = sorted({*list_addon_modules(root), *list_oca_modules(root)})
     if not modules:
-        print("No modules in addons/ or oca/.")
+        print("No modules matched.")
         return 0
     mod_arg = ",".join(modules)
     tags = ",".join(f"/{m}" for m in modules)
-    tmp_db = f"ci_local_{int(time.time())}"
+    tmp_db = f"{db_prefix}_{int(time.time())}"
     log_dir = root / ".cache"
     log_dir.mkdir(exist_ok=True)
     log_file = log_dir / f"{tmp_db}.log"
@@ -349,7 +354,7 @@ def cmd_test_all(args: argparse.Namespace) -> int:
         elapsed = time.monotonic() - t0
         log_file.write_text(proc.stdout, encoding="utf-8")
         ok, failures, summary = evaluate_odoo_log(proc.stdout)
-        print(f"All modules ({len(modules)}) | Elapsed: {elapsed:.1f}s | Exit: {proc.returncode}")
+        print(f"Modules ({len(modules)}) | Elapsed: {elapsed:.1f}s | Exit: {proc.returncode}")
         if summary:
             print(summary)
         if not ok or proc.returncode != 0:
@@ -359,9 +364,20 @@ def cmd_test_all(args: argparse.Namespace) -> int:
             return 1
         return 0
     finally:
-        if not args.keep_db:
+        if not keep_db:
             _drop_db(root, env, tmp_db)
             _cleanup_filestore(root, env, tmp_db)
+
+
+def cmd_test_all(args: argparse.Namespace) -> int:
+    root = repo_root()
+    modules = sorted({*list_addon_modules(root), *list_oca_modules(root)})
+    return _run_module_suite(modules, "ci_local", args.keep_db)
+
+
+def cmd_test_accounting(args: argparse.Namespace) -> int:
+    root = repo_root()
+    return _run_module_suite(list_accounting_modules(root), "ci_acct", args.keep_db)
 
 
 def cmd_clean_dbs(args: argparse.Namespace) -> int:
@@ -372,7 +388,8 @@ def cmd_clean_dbs(args: argparse.Namespace) -> int:
         root,
         env,
         "SELECT datname FROM pg_database "
-        "WHERE datname LIKE 'fast_%' OR datname LIKE 'test_%' OR datname LIKE 'ci_local_%';",
+        "WHERE datname LIKE 'fast_%' OR datname LIKE 'test_%' "
+        "OR datname LIKE 'ci_local_%' OR datname LIKE 'ci_acct_%';",
         capture=True,
     )
     names = [line.strip() for line in res.stdout.splitlines() if line.strip()]
@@ -407,6 +424,10 @@ def build_parser() -> argparse.ArgumentParser:
     all_p = sub.add_parser("test-all", help="run the full CI Odoo test suite locally")
     all_p.add_argument("--keep-db", action="store_true", help="do not drop the temporary DB")
     all_p.set_defaults(func=cmd_test_all)
+
+    acct_p = sub.add_parser("test-accounting", help="test all OCA + complete_l10n_tr_* modules")
+    acct_p.add_argument("--keep-db", action="store_true", help="do not drop the temporary DB")
+    acct_p.set_defaults(func=cmd_test_accounting)
 
     sub.add_parser("clean-dbs", help="drop stale fast_*/test_*/ci_local_* databases").set_defaults(
         func=cmd_clean_dbs

@@ -11,7 +11,7 @@ empty :=
 space := $(empty) $(empty)
 TEST_TAGS = $(subst $(space),$(comma),$(patsubst %,/%,$(subst $(comma),$(space),$(MODULES))))
 
-.PHONY: image up down test gate template-tr test-fast test-all clean-dbs
+.PHONY: image up down test gate template-tr test-fast test-accounting test-all clean-dbs
 
 image:
 	curl -fsI $(SOURCE_URL) | head -1 | grep -q ' 200'
@@ -36,6 +36,9 @@ template-tr:
 test-fast:
 	@test -n "$(MODULES)" || { echo "usage: make test-fast MODULES=mod_a,mod_b"; exit 2; }
 	$(PYTHON) -m tools.dev_runner test-fast "$(MODULES)"
+
+test-accounting:
+	$(PYTHON) -m tools.dev_runner test-accounting
 
 test-all:
 	$(PYTHON) -m tools.dev_runner test-all
