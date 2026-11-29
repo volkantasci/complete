@@ -1,0 +1,43 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="ticket_view_form_complete_ai" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.complete.ai</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk_mgmt.ticket_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_triage"
+                    type="object"
+                    string="AI Triage"
+                    class="btn-secondary"
+                    groups="helpdesk_mgmt.group_helpdesk_user_own"
+                />
+                <button
+                    name="action_ai_open_assistant"
+                    type="object"
+                    string="AI Assistant"
+                    class="btn-secondary"
+                    groups="helpdesk_mgmt.group_helpdesk_user_own"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="AI Assistant" name="ai_assistant">
+                    <group>
+                        <field name="ai_last_triage_date"/>
+                        <field name="ai_summary" placeholder="Click AI Triage to generate a summary..."/>
+                        <field name="ai_draft_reply" placeholder="Review and edit the suggested customer reply..."/>
+                    </group>
+                    <button
+                        name="action_ai_post_draft_reply"
+                        type="object"
+                        string="Send Draft Reply"
+                        class="btn-primary"
+                        invisible="not ai_draft_reply"
+                    />
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
