@@ -1,0 +1,150 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Statutory Parameter Views -->
+    <record id="view_tr_payroll_parameter_list" model="ir.ui.view">
+        <field name="name">complete.tr.payroll.parameter.list</field>
+        <field name="model">complete.tr.payroll.parameter</field>
+        <field name="arch" type="xml">
+            <list string="Türkiye Statutory Payroll Parameters">
+                <field name="year" />
+                <field name="name" />
+                <field name="min_wage_gross" />
+                <field name="sgk_ceiling" />
+                <field name="sgk_incentive_5510_rate" />
+                <field name="severance_ceiling" />
+                <field name="company_id" groups="base.group_multi_company" optional="show" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_tr_payroll_parameter_form" model="ir.ui.view">
+        <field name="name">complete.tr.payroll.parameter.form</field>
+        <field name="model">complete.tr.payroll.parameter</field>
+        <field name="arch" type="xml">
+            <form string="Türkiye Statutory Payroll Parameters">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Türkiye 2026 Statutory Parameters" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General &amp; Minimum Wage">
+                            <field name="year" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="min_wage_gross" />
+                            <field name="sgk_ceiling_multiplier" />
+                            <field name="sgk_ceiling" />
+                            <field name="severance_ceiling" />
+                            <field name="active" />
+                        </group>
+                        <group string="Rates &amp; Deductions">
+                            <field name="sgk_employee_rate" />
+                            <field name="unemployment_employee_rate" />
+                            <field name="sgk_employer_rate" />
+                            <field name="unemployment_employer_rate" />
+                            <field name="sgk_incentive_5510_rate" />
+                            <field name="sgdp_employee_rate" />
+                            <field name="sgdp_employer_rate" />
+                            <field name="stamp_tax_rate" />
+                            <field name="bes_rate" />
+                        </group>
+                    </group>
+                    <group string="GVK m.31 Disability Deductions (Monthly TRY)">
+                        <field name="disability_deduction_1" />
+                        <field name="disability_deduction_2" />
+                        <field name="disability_deduction_3" />
+                    </group>
+                    <notebook>
+                        <page string="Income Tax Brackets (GVK m.103)">
+                            <field name="bracket_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="upper_limit" />
+                                    <field name="rate_pct" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tr_payroll_parameter" model="ir.actions.act_window">
+        <field name="name">Türkiye Statutory Parameters</field>
+        <field name="res_model">complete.tr.payroll.parameter</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_tr_payroll_parameter"
+        name="Türkiye Statutory Parameters"
+        parent="payroll.payroll_menu_configuration"
+        action="action_tr_payroll_parameter"
+        sequence="35"
+    />
+
+    <!-- Contract / Version Form Extension -->
+    <record id="view_hr_version_form_tr_payroll" model="ir.ui.view">
+        <field name="name">hr.version.form.tr.payroll</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="payroll.hr_contract_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='contract']" position="after">
+                <group name="tr_payroll" string="Türkiye Statutory Payroll">
+                    <field name="tr_worker_type" />
+                    <field name="tr_muhsgk_code" />
+                    <field name="tr_disability_degree" />
+                    <field name="tr_apply_5510_incentive" />
+                    <field name="tr_bes_enrolled" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Payslip Form Extension -->
+    <record id="view_hr_payslip_form_tr_payroll" model="ir.ui.view">
+        <field name="name">hr.payslip.form.tr.payroll</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="tr_payroll" string="Türkiye Statutory">
+                    <group>
+                        <group string="SGK &amp; Tax Base">
+                            <field name="tr_sgk_days" readonly="state != 'draft'" />
+                            <field name="tr_sgk_base" readonly="1" />
+                        </group>
+                        <group string="Cumulative Income Tax (GVK m.103)">
+                            <field name="tr_prior_cum_gv_base" readonly="state != 'draft'" />
+                            <field name="tr_gv_base_month" readonly="1" />
+                            <field name="tr_cum_gv_base_after" readonly="1" />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Payslip Batch Form Extension (MUHSGK Bridge) -->
+    <record id="view_hr_payslip_run_form_tr_payroll" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form.tr.payroll</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="payroll.hr_payslip_run_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_populate_muhsgk_declaration"
+                    type="object"
+                    string="Populate MUHSGK"
+                    class="btn-secondary"
+                />
+            </xpath>
+            <xpath expr="//group[@name='other']" position="inside">
+                <field name="tr_declaration_id" readonly="1" />
+            </xpath>
+        </field>
+    </record>
+</odoo>

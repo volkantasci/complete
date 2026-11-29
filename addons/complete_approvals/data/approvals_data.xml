@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="seq_complete_approval_request" model="ir.sequence">
+            <field name="name">Approval Request</field>
+            <field name="code">complete.approval.request</field>
+            <field name="prefix">APR/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="approval_type_general" model="complete.approval.type">
+            <field name="name">General Approval</field>
+            <field name="code">GEN</field>
+            <field name="sequence">10</field>
+            <field name="amount_policy">optional</field>
+        </record>
+
+        <record id="approval_type_purchase" model="complete.approval.type">
+            <field name="name">Purchase Authorization</field>
+            <field name="code">PUR</field>
+            <field name="sequence">20</field>
+            <field name="amount_policy">required</field>
+            <field name="partner_policy">optional</field>
+        </record>
+
+        <record id="approval_type_travel" model="complete.approval.type">
+            <field name="name">Business Travel</field>
+            <field name="code">TRV</field>
+            <field name="sequence">30</field>
+            <field name="amount_policy">optional</field>
+            <field name="period_policy">required</field>
+        </record>
+    </data>
+</odoo>

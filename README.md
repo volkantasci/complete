@@ -19,7 +19,7 @@ Read the [process description](docs/process.md) to see how that works, the [lice
 | 4 — Services | 23 OCA 20.0 Services modules (Helpdesk + SLA + Portal + Rating + Merge, Field Service + Stock/Account/Timesheet/Calendar, Project & Timesheet extensions) + `complete_helpdesk_ai`, `complete_project_gantt`, `complete_planning` | Done: 26 Services modules co-installed and tested on Odoo 20 Community ([Services guide](docs/modules/services/services.md)) |
 | 5 — Productivity | Documents, Knowledge, Sign, meeting rooms | Planned |
 | 6 — Operations | 33 OCA 20.0 Operations modules (MRP/MPS `mrp_multi_level*`, Quality `quality_control*_oca`, Preventive Maintenance `maintenance_plan*`, Warehouse/WMS & Multi-Barcode) + `complete_mrp_gantt`, `complete_plm`, `complete_operations_ai` | Done: 36 Operations modules co-installed and tested on Odoo 20 Community ([Operations guide](docs/modules/operations/operations.md)) |
-| 7 — People | Payroll engine, appraisals, approvals, front desk | Planned |
+| 7 — People | 9 OCA 20.0 HR & Payroll modules (`payroll`, `payroll_account`, `hr_department_code`, `hr_employee_age`, `hr_employee_document`, `hr_employee_relative`, `hr_course`, `hr_employee_medical_examination`, `hr_job_category`) + `complete_approvals`, `complete_appraisal`, `complete_l10n_tr_payroll` | Done: 12 People & Türkiye Bordro modules co-installed and tested on Odoo 20 Community, including end-to-end MUHSGK GİB XSD validation ([People guide](docs/modules/people/people.md)) |
 | 8 — Growth | Subscriptions, rental, commissions, marketing automation, social, marketplaces, shipping, Point of Sale | Planned |
 | 9 — Studio | View, field, and automation editor | Planned |
 | Continuous | Localisation modules, performance, security | Planned |

@@ -1,0 +1,130 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_approval_request_list" model="ir.ui.view">
+        <field name="name">complete.approval.request.list</field>
+        <field name="model">complete.approval.request</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="reference"/>
+                <field name="title"/>
+                <field name="type_id"/>
+                <field name="requester_id"/>
+                <field name="amount"/>
+                <field name="decision_state" widget="badge" decoration-info="decision_state == 'submitted'" decoration-success="decision_state == 'approved'" decoration-danger="decision_state == 'refused'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_approval_request_form" model="ir.ui.view">
+        <field name="name">complete.approval.request.form</field>
+        <field name="model">complete.approval.request</field>
+        <field name="arch" type="xml">
+            <form string="Approval Request">
+                <header>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="decision_state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="not can_current_user_decide"/>
+                    <button name="action_refuse" type="object" string="Refuse" class="btn-danger" invisible="not can_current_user_decide"/>
+                    <button name="action_withdraw" type="object" string="Cancel" invisible="decision_state not in ('draft', 'submitted')"/>
+                    <button name="action_reopen" type="object" string="Reset to Draft" invisible="decision_state not in ('refused', 'cancelled')"/>
+                    <field name="decision_state" widget="statusbar" statusbar_visible="draft,submitted,approved"/>
+                </header>
+                <sheet>
+                    <field name="can_current_user_decide" invisible="1"/>
+                    <field name="amount_policy" invisible="1"/>
+                    <field name="period_policy" invisible="1"/>
+                    <field name="partner_policy" invisible="1"/>
+                    <field name="reference_policy" invisible="1"/>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="reference"/></span>
+                        <h1><field name="title" placeholder="Request subject..." readonly="decision_state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type_id" readonly="decision_state != 'draft'"/>
+                            <field name="requester_id" readonly="decision_state != 'draft'"/>
+                            <field name="employee_id" readonly="decision_state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="amount" invisible="amount_policy == 'none'" required="amount_policy == 'required'" readonly="decision_state != 'draft'"/>
+                            <field name="date_start" invisible="period_policy == 'none'" required="period_policy == 'required'" readonly="decision_state != 'draft'"/>
+                            <field name="date_end" invisible="period_policy == 'none'" required="period_policy == 'required'" readonly="decision_state != 'draft'"/>
+                            <field name="partner_id" invisible="partner_policy == 'none'" required="partner_policy == 'required'" readonly="decision_state != 'draft'"/>
+                            <field name="external_ref" invisible="reference_policy == 'none'" required="reference_policy == 'required'" readonly="decision_state != 'draft'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Reviewers" name="reviewers">
+                            <field name="reviewer_ids" readonly="decision_state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="user_id"/>
+                                    <field name="mandatory"/>
+                                    <field name="vote" widget="badge"/>
+                                    <field name="decided_at"/>
+                                    <field name="comment"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Details" name="details">
+                            <field name="justification" readonly="decision_state != 'draft'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_complete_approval_type_form" model="ir.ui.view">
+        <field name="name">complete.approval.type.form</field>
+        <field name="model">complete.approval.type</field>
+        <field name="arch" type="xml">
+            <form string="Approval Type">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="min_approvals"/>
+                            <field name="sequential_flow"/>
+                            <field name="include_manager"/>
+                        </group>
+                        <group>
+                            <field name="amount_policy"/>
+                            <field name="period_policy"/>
+                            <field name="partner_policy"/>
+                            <field name="reference_policy"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="default_reviewer_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="user_id"/>
+                            <field name="mandatory"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_approval_requests" model="ir.actions.act_window">
+        <field name="name">Approval Requests</field>
+        <field name="res_model">complete.approval.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_complete_approval_types" model="ir.actions.act_window">
+        <field name="name">Approval Types</field>
+        <field name="res_model">complete.approval.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_complete_approvals_root" name="Approvals" sequence="58" groups="base.group_user"/>
+    <menuitem id="menu_complete_approvals_requests" name="Requests" parent="menu_complete_approvals_root" action="action_complete_approval_requests" sequence="10"/>
+    <menuitem id="menu_complete_approvals_config" name="Configuration" parent="menu_complete_approvals_root" sequence="90" groups="complete_approvals.group_approvals_manager"/>
+    <menuitem id="menu_complete_approvals_types" name="Approval Types" parent="menu_complete_approvals_config" action="action_complete_approval_types" sequence="10"/>
+</odoo>
