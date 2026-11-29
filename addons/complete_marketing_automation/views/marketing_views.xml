@@ -1,0 +1,129 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_marketing_campaign_list" model="ir.ui.view">
+        <field name="name">complete.marketing.campaign.list</field>
+        <field name="model">complete.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <list string="Marketing Campaigns">
+                <field name="name" />
+                <field name="model_id" />
+                <field name="owner_id" />
+                <field name="enrolled_count" />
+                <field name="completed_count" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_marketing_campaign_form" model="ir.ui.view">
+        <field name="name">complete.marketing.campaign.form</field>
+        <field name="model">complete.marketing.campaign</field>
+        <field name="arch" type="xml">
+            <form string="Marketing Automation Campaign">
+                <header>
+                    <button
+                        name="action_start"
+                        type="object"
+                        string="Start Campaign"
+                        class="btn-primary"
+                        invisible="state != 'draft'"
+                    />
+                    <button
+                        name="action_sync_participants"
+                        type="object"
+                        string="Sync Audience"
+                        class="btn-secondary"
+                        invisible="state != 'running'"
+                    />
+                    <button
+                        name="action_execute_due_steps"
+                        type="object"
+                        string="Run Due Steps"
+                        class="btn-secondary"
+                        invisible="state != 'running'"
+                    />
+                    <button
+                        name="action_stop"
+                        type="object"
+                        string="Stop"
+                        invisible="state != 'running'"
+                    />
+                    <button
+                        name="action_reset_draft"
+                        type="object"
+                        string="Reset to Draft"
+                        invisible="state != 'stopped'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,running,stopped" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="state == 'running'" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" readonly="state == 'running'" />
+                            <field name="audience_domain" readonly="state == 'running'" />
+                        </group>
+                        <group>
+                            <field name="owner_id" />
+                            <field name="company_id" groups="base.group_multi_company" />
+                            <field name="enrolled_count" />
+                            <field name="completed_count" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Workflow Steps">
+                            <field name="step_ids" readonly="state == 'running'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="name" />
+                                    <field name="action_type" />
+                                    <field name="delay_value" />
+                                    <field name="delay_unit" />
+                                    <field name="message_subject" />
+                                    <field name="message_body" />
+                                    <field name="activity_user_id" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Participants">
+                            <field name="participant_ids" readonly="1">
+                                <list>
+                                    <field name="record_label" />
+                                    <field name="res_id" />
+                                    <field name="enrolled_at" />
+                                    <field name="state" widget="badge" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <record id="action_marketing_campaigns" model="ir.actions.act_window">
+        <field name="name">Campaigns</field>
+        <field name="res_model">complete.marketing.campaign</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_marketing_root"
+        name="Marketing Automation"
+        sequence="44"
+        groups="group_marketing_user"
+    />
+    <menuitem
+        id="menu_complete_marketing_campaigns"
+        name="Campaigns"
+        parent="menu_complete_marketing_root"
+        action="action_marketing_campaigns"
+        sequence="10"
+    />
+</odoo>

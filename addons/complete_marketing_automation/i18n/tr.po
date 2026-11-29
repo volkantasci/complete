@@ -1,0 +1,43 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_marketing_automation
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 14:00+0000\n"
+"PO-Revision-Date: 2026-11-29 14:00+0000\n"
+"Last-Translator: Complete Contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_marketing_automation
+#: model:ir.ui.menu,name:complete_marketing_automation.menu_complete_marketing_root
+msgid "Marketing Automation"
+msgstr "Pazarlama Otomasyonu"
+
+#. module: complete_marketing_automation
+#: model:ir.actions.act_window,name:complete_marketing_automation.action_marketing_campaigns
+#: model:ir.ui.menu,name:complete_marketing_automation.menu_complete_marketing_campaigns
+msgid "Campaigns"
+msgstr "Kampanyalar"
+
+#. module: complete_marketing_automation
+#: model_terms:ir.ui.view,arch_db:complete_marketing_automation.view_marketing_campaign_form
+msgid "Start Campaign"
+msgstr "Kampanyayı Başlat"
+
+#. module: complete_marketing_automation
+#: model_terms:ir.ui.view,arch_db:complete_marketing_automation.view_marketing_campaign_form
+msgid "Sync Audience"
+msgstr "Hedef Kitleyi Eşitle"
+
+#. module: complete_marketing_automation
+#: model_terms:ir.ui.view,arch_db:complete_marketing_automation.view_marketing_campaign_form
+msgid "Run Due Steps"
+msgstr "Zamanı Gelen Adımları Çalıştır"

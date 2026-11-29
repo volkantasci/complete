@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_rental_pricing_user,complete.rental.pricing user,complete.rental.pricing,group_rental_user,r,
+access_rental_pricing_manager,complete.rental.pricing manager,complete.rental.pricing,group_rental_manager,crud,
+access_rental_order_user,complete.rental.order user,complete.rental.order,group_rental_user,cru,
+access_rental_order_manager,complete.rental.order manager,complete.rental.order,group_rental_manager,crud,
+access_rental_line_user,complete.rental.line user,complete.rental.line,group_rental_user,crud,
+rule_rental_order_company,Rental Order Multi-Company,complete.rental.order,,crud,"[('company_id', 'in', company_ids)]"
