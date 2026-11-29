@@ -1,0 +1,78 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_studio_app_form_ai" model="ir.ui.view">
+        <field name="name">complete.studio.app.form.ai</field>
+        <field name="model">complete.studio.app</field>
+        <field name="inherit_id" ref="complete_studio.view_studio_app_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_design_app"
+                    type="object"
+                    string="AI Design Schema"
+                    class="btn-secondary"
+                    invisible="state == 'published'"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_architect" string="AI Architect">
+                    <field
+                        name="ai_prompt"
+                        placeholder="Describe your custom app in Turkish or English..."
+                    />
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_studio_extension_form_ai" model="ir.ui.view">
+        <field name="name">complete.studio.extension.form.ai</field>
+        <field name="model">complete.studio.extension</field>
+        <field name="inherit_id" ref="complete_studio.view_studio_extension_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_suggest_fields"
+                    type="object"
+                    string="AI Suggest Fields"
+                    class="btn-secondary"
+                    invisible="state == 'applied'"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_architect" string="AI Architect">
+                    <field
+                        name="ai_prompt"
+                        placeholder="Describe the fields you want to add to this model..."
+                    />
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_studio_automation_form_ai" model="ir.ui.view">
+        <field name="name">complete.studio.automation.form.ai</field>
+        <field name="model">complete.studio.automation</field>
+        <field name="inherit_id" ref="complete_studio.view_studio_automation_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_draft_automation"
+                    type="object"
+                    string="AI Draft Rule"
+                    class="btn-secondary"
+                    invisible="state == 'active'"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <group string="AI Automation Designer">
+                    <field
+                        name="ai_prompt"
+                        placeholder="Describe the automation trigger and action..."
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

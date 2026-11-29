@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_studio_app,complete.studio.app architect,complete.studio.app,group_studio_builder,crud,
+access_studio_app_field,complete.studio.app.field architect,complete.studio.app.field,group_studio_builder,crud,
+access_studio_extension,complete.studio.extension architect,complete.studio.extension,group_studio_builder,crud,
+access_studio_extension_field,complete.studio.extension.field architect,complete.studio.extension.field,group_studio_builder,crud,
+access_studio_automation,complete.studio.automation architect,complete.studio.automation,group_studio_builder,crud,
