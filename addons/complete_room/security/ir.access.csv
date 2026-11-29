@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_room_office_user,complete.room.office user,complete.room.office,group_room_user,r,
+access_room_office_manager,complete.room.office manager,complete.room.office,group_room_manager,crud,
+access_room_amenity_user,complete.room.amenity user,complete.room.amenity,group_room_user,r,
+access_room_amenity_manager,complete.room.amenity manager,complete.room.amenity,group_room_manager,crud,
+access_room_space_user,complete.room.space user,complete.room.space,group_room_user,r,
+access_room_space_manager,complete.room.space manager,complete.room.space,group_room_manager,crud,
+access_room_booking_user,complete.room.booking user,complete.room.booking,group_room_user,cru,
+access_room_booking_manager,complete.room.booking manager,complete.room.booking,group_room_manager,crud,
+rule_room_office_company,Room Office Multi-Company,complete.room.office,,crud,"[('company_id', 'in', company_ids)]"
+rule_room_space_company,Room Space Multi-Company,complete.room.space,,crud,"[('company_id', 'in', company_ids)]"
+rule_room_booking_company,Room Booking Multi-Company,complete.room.booking,,crud,"[('company_id', 'in', company_ids)]"

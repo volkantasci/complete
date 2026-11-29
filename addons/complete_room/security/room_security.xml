@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="module_category_complete_room" model="ir.module.category">
+        <field name="name">Meeting Rooms</field>
+        <field name="sequence">39</field>
+    </record>
+    <record id="privilege_complete_room" model="res.groups.privilege">
+        <field name="name">Meeting Rooms</field>
+        <field name="category_id" ref="module_category_complete_room" />
+    </record>
+    <record id="group_room_user" model="res.groups">
+        <field name="name">User</field>
+        <field name="privilege_id" ref="privilege_complete_room" />
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]" />
+    </record>
+    <record id="group_room_manager" model="res.groups">
+        <field name="name">Administrator</field>
+        <field name="privilege_id" ref="privilege_complete_room" />
+        <field name="implied_ids" eval="[(4, ref('group_room_user'))]" />
+        <field
+            name="user_ids"
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+        />
+    </record>
+</odoo>
