@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_account_ocr_upload_wizard_form" model="ir.ui.view">
+        <field name="name">complete.account.ocr.upload.wizard.form</field>
+        <field name="model">complete.account.ocr.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Upload &amp; Digitize Bills (OCR)">
+                <group>
+                    <field name="move_type"/>
+                    <field name="journal_id"/>
+                    <field name="auto_digitize"/>
+                    <field name="company_id" invisible="1"/>
+                </group>
+                <group string="Documents">
+                    <field name="attachment_ids" widget="many2many_binary" nolabel="1"/>
+                </group>
+                <footer>
+                    <button
+                        name="action_upload_and_digitize"
+                        type="object"
+                        string="Upload &amp; Digitize"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_complete_account_ocr_upload_wizard" model="ir.actions.act_window">
+        <field name="name">Upload &amp; Digitize Bills (OCR)</field>
+        <field name="res_model">complete.account.ocr.upload.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_account_ocr_upload"
+        name="Upload Bills (OCR)"
+        parent="account.menu_finance_payables"
+        action="action_complete_account_ocr_upload_wizard"
+        sequence="5"
+    />
+</odoo>

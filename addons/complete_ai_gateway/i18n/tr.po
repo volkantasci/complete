@@ -1,0 +1,59 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_ai_gateway
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"POT-Creation-Date: 2026-11-29 10:00+0000\n"
+"PO-Revision-Date: 2026-11-29 10:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: complete_ai_gateway
+msgid "AI Gateway"
+msgstr "Yapay Zeka Ağ Geçidi"
+
+#. module: complete_ai_gateway
+msgid "AI Gateway URL"
+msgstr "Yapay Zeka Ağ Geçidi URL'si"
+
+#. module: complete_ai_gateway
+msgid "Test Connection"
+msgstr "Bağlantıyı Test Et"
+
+#. module: complete_ai_gateway
+msgid "AI Gateway Connected"
+msgstr "Yapay Zeka Ağ Geçidi Bağlandı"
+
+#. module: complete_ai_gateway
+msgid "AI Gateway Connection Failed"
+msgstr "Yapay Zeka Ağ Geçidi Bağlantısı Başarısız"
+
+#. module: complete_ai_gateway
+msgid "AI Assistant"
+msgstr "Yapay Zeka Asistanı"
+
+#. module: complete_ai_gateway
+msgid "Prompt Templates"
+msgstr "İstem Şablonları"
+
+#. module: complete_ai_gateway
+msgid "Async Requests"
+msgstr "Asenkron İstekler"
+
+#. module: complete_ai_gateway
+msgid "Audit Logs"
+msgstr "Denetim Kayıtları"
+
+#. module: complete_ai_gateway
+msgid "Generate"
+msgstr "Oluştur"
+
+#. module: complete_ai_gateway
+msgid "Post to Chatter"
+msgstr "Günlüğe Gönder"

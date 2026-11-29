@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_move_form_complete_account_ocr" model="ir.ui.view">
+        <field name="name">account.move.form.complete.account.ocr</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="ocr_state" invisible="1"/>
+                <button
+                    name="action_ocr_digitize"
+                    type="object"
+                    string="Digitize with OCR"
+                    class="btn-secondary"
+                    groups="account.group_account_invoice"
+                    invisible="state != 'draft' or move_type not in ('in_invoice', 'in_refund', 'out_invoice', 'out_refund') or ocr_state == 'processing'"
+                />
+                <button
+                    name="action_ocr_refresh"
+                    type="object"
+                    string="Refresh OCR"
+                    class="btn-secondary"
+                    groups="account.group_account_invoice"
+                    invisible="ocr_state != 'processing'"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-info mb-0"
+                    role="status"
+                    invisible="ocr_state != 'processing'"
+                >
+                    OCR digitization is running via Complete AI Gateway. Results will appear automatically or when you click Refresh OCR.
+                </div>
+                <div
+                    class="alert alert-danger mb-0"
+                    role="alert"
+                    invisible="ocr_state != 'error'"
+                >
+                    OCR digitization failed: <field name="ocr_error" readonly="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
