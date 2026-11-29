@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+ai_prompt_user_read,AI Prompt: internal users read,complete.ai.prompt,base.group_user,r,
+ai_prompt_admin,AI Prompt: system admins,complete.ai.prompt,base.group_system,crud,
+ai_prompt_company,AI Prompt: own or shared company,complete.ai.prompt,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+ai_log_admin,AI Log: system admins,complete.ai.log,base.group_system,crud,
+ai_log_company,AI Log: own companies,complete.ai.log,,crud,"[('company_id', 'in', company_ids)]"
+ai_request_user_read,AI Request: internal users read,complete.ai.request,base.group_user,r,
+ai_request_admin,AI Request: system admins,complete.ai.request,base.group_system,crud,
+ai_request_company,AI Request: own companies,complete.ai.request,,crud,"[('company_id', 'in', company_ids)]"
+ai_assistant_wizard_user,AI Assistant Wizard: internal users,complete.ai.assistant.wizard,base.group_user,crud,

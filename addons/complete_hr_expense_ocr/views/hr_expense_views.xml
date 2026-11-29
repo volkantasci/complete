@@ -1,0 +1,44 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_expense_view_form_complete_ocr" model="ir.ui.view">
+        <field name="name">hr.expense.form.complete.ocr</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="ocr_state" invisible="1"/>
+                <button
+                    name="action_ocr_digitize"
+                    type="object"
+                    string="Digitize Receipt (OCR)"
+                    class="btn-secondary"
+                    invisible="state != 'draft' or nb_attachment == 0 or ocr_state == 'processing'"
+                />
+                <button
+                    name="action_ocr_refresh"
+                    type="object"
+                    string="Refresh OCR"
+                    class="btn-secondary"
+                    invisible="ocr_state != 'processing'"
+                />
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-info mb-0"
+                    role="status"
+                    invisible="ocr_state != 'processing'"
+                >
+                    Receipt OCR is running via Complete AI Gateway.
+                </div>
+                <div
+                    class="alert alert-danger mb-0"
+                    role="alert"
+                    invisible="ocr_state != 'error'"
+                >
+                    Receipt OCR failed: <field name="ocr_error" readonly="1"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

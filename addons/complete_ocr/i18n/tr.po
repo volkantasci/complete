@@ -1,0 +1,35 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_ocr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"POT-Creation-Date: 2026-11-29 10:00+0000\n"
+"PO-Revision-Date: 2026-11-29 10:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: complete_ocr
+msgid "OCR Jobs"
+msgstr "OCR İşleri"
+
+#. module: complete_ocr
+msgid "OCR Status"
+msgstr "OCR Durumu"
+
+#. module: complete_ocr
+msgid "Refresh Result"
+msgstr "Sonucu Yenile"
+
+#. module: complete_ocr
+msgid "Open Record"
+msgstr "Kaydı Aç"
+
+#. module: complete_ocr
+msgid "Document OCR completed."
+msgstr "Belge OCR işlemi tamamlandı."

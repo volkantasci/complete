@@ -235,3 +235,12 @@ def test_provenance_regulatory_track_valid_and_errors(tmp_path):
     assert any("complete_reg_track" in p and "unknown provenance track" in p for p in problems)
     assert any("complete_reg_over" in p and "overlap.ratio" in p for p in problems)
     assert any("complete_reg_over" in p and "overlap.longest_run" in p for p in problems)
+
+
+def test_provenance_original_track_valid(tmp_path):
+    (tmp_path / "addons/complete_orig_ok").mkdir(parents=True)
+    write(
+        tmp_path / "provenance/complete_orig_ok.yaml",
+        regulatory_record(module="complete_orig_ok", track="original"),
+    )
+    assert check_provenance(tmp_path / "addons", tmp_path / "provenance") == []

@@ -1,0 +1,41 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_account_ocr
+track: original
+design_doc: docs/modules/ai/complete_ocr.md
+public_sources:
+- 'odoo-ai-gateway /api/extract/invoice/2/* structured invoice schema'
+- 'Odoo 20 Community account and l10n_tr (VKN/TCKN/IBAN/KDV) conventions'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0227
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_account_ocr/models/account_move.py
+    line: 41
+    reason: generic Odoo multi-company partner domain boilerplate
+  - file: addons/complete_account_ocr/models/account_move.py
+    line: 111
+    reason: generic Odoo account.tax search domain boilerplate
+  - file: addons/complete_account_ocr/tests/test_account_ocr.py
+    line: 41
+    reason: generic Odoo account.tax test lookup boilerplate
+  - file: addons/complete_account_ocr/views/account_ocr_upload_wizard_views.xml
+    line: 25
+    reason: generic Odoo wizard footer button boilerplate
+  - file: addons/complete_account_ocr/wizard/account_ocr_upload_wizard.py
+    line: 66
+    reason: generic Odoo account.move creation boilerplate
+  - file: addons/complete_account_ocr/wizard/account_ocr_upload_wizard.py
+    line: 74
+    reason: generic Odoo ir.actions.act_window return dict boilerplate
+  - file: addons/complete_account_ocr/wizard/account_ocr_upload_wizard.py
+    line: 93
+    reason: generic Odoo ir.actions.act_window return dict boilerplate
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 2 AI & OCR scope approved (2026-11-29)'
+- 'odoo_tests: PASS (3/3 tests on Odoo 20 Community with tr_TR active)'
