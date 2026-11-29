@@ -1,0 +1,827 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_books
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261106\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 21:12+0000\n"
+"PO-Revision-Date: 2026-11-25 21:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_l10n_tr_books
+#: model:ir.module.module,description:base.module_complete_l10n_tr_books
+msgid ""
+"# complete_l10n_tr_books\n"
+"\n"
+"The legal books of Türkiye under the Tax Procedure Law (VUK): the journal (Yevmiye Defteri) with\n"
+"consecutive entry numbers (madde no) per fiscal year and page totals carried forward (nakli\n"
+"yekün), the general ledger (Defter-i Kebir) referring to those numbers, and the trial balance\n"
+"(Mizan) with total debit, total credit, debit balance and credit balance at the three-digit level\n"
+"and in detail. On screen, in PDF and in Excel.\n"
+"\n"
+"Menu: Invoicing > Reporting > Turkish Legal Books. The entry number also shows on a posted journal\n"
+"entry of a Turkish company.\n"
+"\n"
+"The numbers are computed in the order of date and then of posting until the period is locked\n"
+"(global or hard lock date); they are then stored on the entries and never change. An entry may\n"
+"not be posted, reset or redated into a stored period. The design is in\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_books.md](../../docs/modules/l10n_tr/complete_l10n_tr_books.md).\n"
+"\n"
+"Builds on `l10n_tr`, `account_fiscal_year` (fiscal years), `account_financial_report` (its\n"
+"abstract wizard, paper format and report layout) and `report_xlsx`.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_books\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`. The screenshots\n"
+"test (`complete_l10n_tr_books_screens`, with `TR1_SCREENS=1`) is described in\n"
+"`tests/test_screens.py`.\n"
+msgstr ""
+"# complete_l10n_tr_books\n"
+"\n"
+"Vergi Usul Kanunu (VUK) kapsamında Türkiye'nin yasal defterleri: hesap dönemi içinde birbirini\n"
+"izleyen madde numaralarıyla ve sayfadan sayfaya nakli yekünle Yevmiye Defteri, bu numaralara\n"
+"atıf yapan Defter-i Kebir ve üç haneli ana hesap düzeyinde ve ayrıntılı olarak borç toplamı,\n"
+"alacak toplamı, borç bakiyesi ve alacak bakiyesiyle Mizan. Ekranda, PDF olarak ve Excel'de.\n"
+"\n"
+"Menü: Faturalama > Raporlama > Türkiye Yasal Defterleri. Madde numarası bir Türk şirketinin\n"
+"kesinleşmiş yevmiye kaydında da görünür.\n"
+"\n"
+"Numaralar, dönem kilitlenene (genel veya kesin kilit tarihi) kadar tarih ve sonra\n"
+"kesinleştirme sırasına göre hesaplanır; ardından kayıtlarda saklanır ve bir daha değişmez.\n"
+"Saklanmış bir döneme kayıt kesinleştirilemez, taslağa döndürülemez veya o döneme\n"
+"tarihlenemez. Tasarım\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_books.md](../../docs/modules/l10n_tr/complete_l10n_tr_books.md)\n"
+"belgesindedir.\n"
+"\n"
+"`l10n_tr`, `account_fiscal_year` (hesap dönemleri), `account_financial_report` (soyut\n"
+"sihirbazı, kağıt biçimi ve rapor düzeni) ve `report_xlsx` üzerine kuruludur.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_books\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda `make test` yerine\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu kullanın.\n"
+"Ekran görüntüsü testi (`complete_l10n_tr_books_screens`, `TR1_SCREENS=1` ile)\n"
+"`tests/test_screens.py` dosyasında anlatılır.\n"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"%(company)s has no account of the type \"Current Year Earnings\" to carry "
+"the profit and loss of earlier years forward. Create one or bring the "
+"balances of the fiscal year only."
+msgstr "%(company)s şirketinde geçmiş yılların kâr ve zararını devretmek için \"Cari Yıl Kazançları\" türünde bir hesap yok. Bir hesap oluşturun veya yalnız hesap döneminin bakiyelerini devredin."
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "(continued)"
+msgstr "(devam)"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "- <span>Page</span>"
+msgstr "- <span>Sayfa</span>"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "- <span>Tax ID</span>:"
+msgstr "- <span>Vergi No</span>:"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "<span>-</span>"
+msgstr "<span>-</span>"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "<span>Cumulative totals from</span>"
+msgstr "<span>Kümülatif toplamların başlangıcı:</span>"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "<span>Entry No.</span>"
+msgstr "<span>Madde No</span>"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "<span>Entry total</span>"
+msgstr "<span>Madde toplamı</span>"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "<span>Fiscal Year</span>:"
+msgstr "<span>Hesap Dönemi</span>:"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "<span>Period</span>:"
+msgstr "<span>Dönem</span>:"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "A legal book covers one fiscal year: the period must end by %(end)s."
+msgstr "Bir yasal defter tek bir hesap dönemini kapsar: dönem en geç %(end)s tarihinde bitmelidir."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "A page holds at least 5 lines."
+msgstr "Bir sayfada en az 5 satır bulunur."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Account Code"
+msgstr "Hesap Kodu"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Account Name"
+msgstr "Hesap Adı"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Account Total"
+msgstr "Hesap Toplamı"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Account total"
+msgstr "Hesap toplamı"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__account_ids
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_level__detail
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "All accounts"
+msgstr "Tüm hesaplar"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__opening_mode__all
+msgid "All earlier entries (balances brought forward)"
+msgstr "Önceki tüm kayıtlar (devreden bakiyeler)"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Balance"
+msgstr "Bakiye"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Balances"
+msgstr "Bakiyeler"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Banks"
+msgstr "Bankalar"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__book
+msgid "Book"
+msgstr "Defter"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Brought Forward"
+msgstr "Nakli Yekün (önceki sayfadan)"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__ledger_level__detail
+msgid "By account"
+msgstr "Hesaba göre"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__ledger_level__three
+msgid "By ledger account (3 digits)"
+msgstr "Ana hesaba göre (3 hane)"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Carried Forward"
+msgstr "Nakli Yekün (sonraki sayfaya)"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Cash"
+msgstr "Kasa"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_res_company
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__company_id
+msgid "Company"
+msgstr "Şirket"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturulma Tarihi"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Credit"
+msgstr "Alacak"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Credit Balance"
+msgstr "Alacak Bakiye"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Cumulative totals from %(day)s"
+msgstr "Kümülatif toplamlar %(day)s tarihinden itibaren"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__trial_totals
+msgid ""
+"Cumulative: the debit and credit totals run from the first day of the fiscal"
+" year to the end date, as in Turkish practice. Period only: the totals of "
+"the chosen period, with the balance before it in opening columns."
+msgstr "Kümülatif: borç ve alacak toplamları, Türk uygulamasında olduğu gibi hesap döneminin ilk gününden bitiş tarihine kadar işler. Yalnız dönem: seçilen dönemin toplamları, önceki bakiye devir sütunlarında."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Date"
+msgstr "Tarih"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__date_range_id
+msgid "Date range"
+msgstr "Tarih aralığı"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Debit"
+msgstr "Borç"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Debit Balance"
+msgstr "Borç Bakiye"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_fiscal_year__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_book_base__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_book_xlsx__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_journal_book__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_ledger_book__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_trial_book__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_res_company__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__date_to
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__opening_mode__year
+msgid "Entries of the fiscal year before the start date"
+msgstr "Hesap döneminin başlangıç tarihinden önceki kayıtları"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Entry No."
+msgstr "Madde No"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Entry total"
+msgstr "Madde toplamı"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Export PDF"
+msgstr "PDF Olarak Dışa Aktar"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Export XLSX"
+msgstr "XLSX Olarak Dışa Aktar"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model:ir.model,name:complete_l10n_tr_books.model_account_fiscal_year
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Fiscal Year"
+msgstr "Hesap Dönemi"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__fiscal_year_to
+msgid "Fiscal Year End"
+msgstr "Hesap Dönemi Sonu"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__fiscal_year_from
+msgid "Fiscal Year Start"
+msgstr "Hesap Dönemi Başı"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_totals__cumulative
+msgid "From the start of the fiscal year"
+msgstr "Hesap döneminin başından itibaren"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "General Ledger"
+msgstr "Defter-i Kebir"
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.act_window,name:complete_l10n_tr_books.action_tr_ledger_book
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_ledger_book_html
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_ledger_book_pdf
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_ledger_book
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__book__ledger
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_ledger_book
+msgid "General Ledger (Defter-i Kebir)"
+msgstr "Defter-i Kebir"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Grand Total"
+msgstr "Genel Toplam"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__hide_empty
+msgid "Hide accounts without amounts"
+msgstr "Tutarı olmayan hesapları gizle"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_fiscal_year__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_book_base__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_book_xlsx__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_journal_book__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_ledger_book__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_trial_book__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_res_company__id
+msgid "ID"
+msgstr "ID"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Journal"
+msgstr "Yevmiye Defteri"
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.act_window,name:complete_l10n_tr_books.action_tr_journal_book
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_journal_book_html
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_journal_book_pdf
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_journal_book
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__book__journal
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_journal_book
+msgid "Journal (Yevmiye Defteri)"
+msgstr "Yevmiye Defteri"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_number
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__tr_book_entry_number
+msgid "Journal Entry No."
+msgstr "Yevmiye Madde No"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__label_text_limit
+msgid "Label Text Limit"
+msgstr "Açıklama Uzunluğu Sınırı"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme Tarihi"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__ledger_level
+msgid "Ledger Grouping"
+msgstr "Defter-i Kebir Gruplaması"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_level__three
+msgid "Ledger accounts (3 digits)"
+msgstr "Ana hesaplar (3 hane)"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_level__both
+msgid "Ledger accounts and their accounts"
+msgstr "Ana hesaplar ve alt hesapları"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_res_company__tr_book_stored_until
+msgid "Legal Book Numbers Stored Until"
+msgstr "Yasal Defter Numaralarının Saklandığı Son Tarih"
+
+#. module: complete_l10n_tr_books
+#: model:ir.module.module,summary:base.module_complete_l10n_tr_books
+msgid "Legal books of Türkiye: Yevmiye Defteri, Defter-i Kebir, Mizan"
+msgstr "Türkiye yasal defterleri: Yevmiye Defteri, Defter-i Kebir, Mizan"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__lines_per_page
+msgid "Lines Per Page"
+msgstr "Sayfa Başına Satır"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__lines_per_page
+msgid ""
+"Lines of the journal on each PDF page; each page ends with its total and the"
+" total carried forward."
+msgstr "Her PDF sayfasındaki yevmiye satırı sayısı; her sayfa kendi toplamı ve nakli yekün ile biter."
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__account_ids
+msgid "Only these accounts in the general ledger (all when empty)."
+msgstr "Defter-i Kebirde yalnız bu hesaplar (boşsa tümü)."
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__opening_mode
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Opening Balance"
+msgstr "Devir Bakiyesi"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Opening Credit"
+msgstr "Devir Alacak"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Opening Debit"
+msgstr "Devir Borç"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Opening balance"
+msgstr "Devir bakiyesi"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Options"
+msgstr "Seçenekler"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Page Total"
+msgstr "Sayfa Toplamı"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Period"
+msgstr "Dönem"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_totals__period
+msgid "Period only, with opening balances"
+msgstr "Yalnız dönem, devir bakiyeleriyle"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_posting_seq
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__tr_book_posting_seq
+msgid "Posting Order"
+msgstr "Kayıt Sırası"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Reference"
+msgstr "Fiş No"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_no
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_move__tr_book_entry_no
+msgid ""
+"Set when the period of the entry is locked; it does not change afterwards."
+msgstr "Kaydın dönemi kilitlendiğinde verilir; sonradan değişmez."
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__date_from
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_no
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__tr_book_entry_no
+msgid "Stored Journal Entry No."
+msgstr "Saklanan Yevmiye Madde No"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Tax ID: %(vat)s"
+msgstr "Vergi No: %(vat)s"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_number
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_move__tr_book_entry_number
+msgid ""
+"The article number of the entry in the journal (Yevmiye Defteri) of its "
+"fiscal year: stored once the period is locked, computed from the date and "
+"the posting order until then."
+msgstr "Kaydın kendi hesap döneminin Yevmiye Defterindeki madde numarası: dönem kilitlenince saklanır, o zamana kadar tarih ve kesinleştirme sırasından hesaplanır."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/res_company.py:0
+msgid "The date up to which the legal books are stored cannot be changed."
+msgstr "Yasal defterlerin saklandığı son tarih değiştirilemez."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "The end date is before the start date."
+msgstr "Bitiş tarihi başlangıç tarihinden önce."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid ""
+"The entry %(entry)s is printed in the legal books with the number "
+"%(number)s: it cannot be reset. Post a correcting entry in an open period "
+"instead."
+msgstr "%(entry)s kaydı yasal defterlere %(number)s madde numarasıyla geçmiştir: taslağa döndürülemez. Bunun yerine açık bir dönemde düzeltme kaydı yapın."
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_res_company__tr_book_stored_until
+msgid ""
+"The journal entry numbers of the legal books are stored up to this date, "
+"when the global or hard lock date reaches it; they do not change afterwards."
+msgstr "Yasal defterlerin yevmiye madde numaraları, genel veya kesin kilit tarihi bu tarihe ulaştığında bu tarihe kadar saklanır; sonradan değişmez."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid "The legal book fields %(fields)s are set by the books themselves."
+msgstr "%(fields)s yasal defter alanları defterlerin kendisi tarafından doldurulur."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid ""
+"The legal books of %(company)s are numbered and stored up to %(until)s: the "
+"entry %(entry)s dated %(date)s cannot be posted in that period. Date it in "
+"an open period."
+msgstr "%(company)s şirketinin yasal defterleri %(until)s tarihine kadar numaralanmış ve saklanmıştır: %(date)s tarihli %(entry)s kaydı bu döneme işlenemez. Kaydı açık bir döneme tarihleyin."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_fiscal_year.py:0
+msgid ""
+"The legal books of %(company)s are numbered and stored up to %(until)s: this"
+" change of fiscal years would move the fiscal year of the entries of %(day)s"
+" and change their numbering."
+msgstr "%(company)s şirketinin yasal defterleri %(until)s tarihine kadar numaralanmış ve saklanmıştır: hesap dönemlerindeki bu değişiklik %(day)s tarihli kayıtların hesap dönemini kaydırır ve numaralarını değiştirir."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"The legal books of %(root)s hold the entries of all its branches; you have "
+"no access to %(missing)s."
+msgstr "%(root)s yasal defterleri tüm şubelerinin kayıtlarını içerir; %(missing)s şirketine erişiminiz yok."
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__opening_mode
+msgid ""
+"The opening balance of the general ledger and the trial balance. With an "
+"opening entry posted on the first day of the year, keep the fiscal year."
+msgstr "Defter-i Kebir ve Mizanın devir bakiyesi. Yılın ilk günü açılış maddesi kaydedildiyse hesap dönemini seçili bırakın."
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_posting_seq
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_move__tr_book_posting_seq
+msgid ""
+"The place of the entry in the order of posting; the legal books number the "
+"entries of a same date in this order."
+msgstr "Kaydın kesinleştirilme sırasındaki yeri; yasal defterler aynı tarihli kayıtları bu sırayla numaralar."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Total"
+msgstr "Toplam"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Totals"
+msgstr "Toplamlar"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Trial Balance"
+msgstr "Mizan"
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.act_window,name:complete_l10n_tr_books.action_tr_trial_book
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_trial_book_html
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_trial_book_pdf
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_trial_book
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__book__trial
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_trial_book
+msgid "Trial Balance (Mizan)"
+msgstr "Mizan"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__trial_level
+msgid "Trial Balance Level"
+msgstr "Mizan Düzeyi"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__trial_totals
+msgid "Trial Balance Totals"
+msgstr "Mizan Toplamları"
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_book_xlsx
+msgid "Turkish Legal Book (XLSX)"
+msgstr "Türkiye Yasal Defteri (XLSX)"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_book_base
+msgid "Turkish Legal Book Report"
+msgstr "Türkiye Yasal Defter Raporu"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_book_xlsx
+msgid "Turkish Legal Book Spreadsheet"
+msgstr "Türkiye Yasal Defter Tablosu"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_complete_tr_book_wizard
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_legal_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Turkish Legal Books"
+msgstr "Türkiye Yasal Defterleri"
+
+#. module: complete_l10n_tr_books
+#: model:ir.module.module,shortdesc:base.module_complete_l10n_tr_books
+msgid "Türkiye - Legal Books"
+msgstr "Türkiye - Yasal Defterler"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "View"
+msgstr "Görüntüle"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__hide_empty
+msgid ""
+"When unticked, the general ledger and the trial balance list every active "
+"account of the company, also those without any entry."
+msgstr "İşaretlenmediğinde Defter-i Kebir ve Mizan, hiç kaydı olmayanlar da dahil şirketin tüm etkin hesaplarını listeler."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "You have no access to the company %(company)s."
+msgstr "%(company)s şirketine erişiminiz yok."
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid ""
+"<span>The totals include the balances brought forward from earlier years, "
+"which are not in the journal:</span>"
+msgstr "<span>Toplamlar, geçmiş yıllardan devreden ve yevmiye defterinde yer almayan bakiyeleri içerir:</span>"
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid ""
+"<span>Total: the sum of the accounts; the ledger account rows (in bold) are "
+"their subtotals and are not added again.</span>"
+msgstr "<span>Toplam: hesapların toplamıdır; kalın yazılan ana hesap satırları ara toplamlardır ve yeniden eklenmez.</span>"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__tr_currency_notice
+msgid "Currency Notice"
+msgstr "Para Birimi Uyarısı"
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__tr_currency_notice
+msgid "Shown when the legal entity's currency is not the Turkish lira."
+msgstr "Tüzel kişiliğin para birimi Türk lirası olmadığında gösterilir."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"The books of %(company)s are in %(currency)s, its currency, not in Turkish "
+"lira (TRY)."
+msgstr "%(company)s defterleri Türk lirası (TRY) ile değil, şirketin para birimi olan %(currency)s ile tutulmaktadır."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid ""
+"The entry %(entry)s is printed in the legal books with the number %(number)s"
+" on %(date)s: its date cannot change. Post a correcting entry in an open "
+"period instead."
+msgstr "%(entry)s kaydı yasal defterlere %(date)s tarihinde %(number)s madde numarasıyla geçmiştir: tarihi değiştirilemez. Bunun yerine açık bir dönemde düzeltme kaydı yapın."
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid ""
+"The totals include the balances brought forward from earlier years, which "
+"are not in the journal: %(amount)s"
+msgstr "Toplamlar, geçmiş yıllardan devreden ve yevmiye defterinde yer almayan bakiyeleri içerir: %(amount)s"
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid ""
+"Total: the sum of the accounts; the ledger account rows (in bold) are their "
+"subtotals and are not added again."
+msgstr "Toplam: hesapların toplamıdır; kalın yazılan ana hesap satırları ara toplamlardır ve yeniden eklenmez."

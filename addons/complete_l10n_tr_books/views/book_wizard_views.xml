@@ -1,0 +1,121 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_tr_book_wizard_form" model="ir.ui.view">
+        <field name="name">complete.tr.book.wizard.form</field>
+        <field name="model">complete.tr.book.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Turkish Legal Books">
+                <div
+                    class="alert alert-warning"
+                    role="status"
+                    invisible="not tr_currency_notice"
+                >
+                    <field name="tr_currency_notice" readonly="1" nolabel="1" />
+                </div>
+                <group>
+                    <group name="book">
+                        <field name="book" />
+                        <field name="company_id" groups="base.group_multi_company" />
+                    </group>
+                    <group name="period">
+                        <field name="date_range_id" />
+                        <field
+                            name="date_from"
+                            widget="daterange"
+                            options="{'end_date_field': 'date_to'}"
+                            string="Period"
+                        />
+                        <field name="date_to" invisible="1" />
+                        <label for="fiscal_year_from" string="Fiscal Year" />
+                        <div class="o_row">
+                            <field name="fiscal_year_from" readonly="1" />
+                            <span>-</span>
+                            <field name="fiscal_year_to" readonly="1" />
+                        </div>
+                    </group>
+                </group>
+                <group name="options" string="Options">
+                    <group>
+                        <field name="lines_per_page" invisible="book != 'journal'" />
+                        <field name="ledger_level" invisible="book != 'ledger'" />
+                        <field name="trial_level" invisible="book != 'trial'" />
+                        <field name="trial_totals" invisible="book != 'trial'" />
+                        <field name="opening_mode" invisible="book == 'journal'" />
+                        <field name="hide_empty" invisible="book == 'journal'" />
+                    </group>
+                    <group>
+                        <field name="label_text_limit" />
+                        <field
+                            name="account_ids"
+                            widget="many2many_tags"
+                            invisible="book != 'ledger'"
+                            placeholder="All accounts"
+                            options="{'no_create': True}"
+                        />
+                    </group>
+                </group>
+                <footer>
+                    <button
+                        name="button_export_html"
+                        string="View"
+                        type="object"
+                        class="btn-primary"
+                        default_focus="1"
+                    />
+                    <button name="button_export_pdf" string="Export PDF" type="object" />
+                    <button name="button_export_xlsx" string="Export XLSX" type="object" />
+                    <button string="Cancel" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tr_journal_book" model="ir.actions.act_window">
+        <field name="name">Journal (Yevmiye Defteri)</field>
+        <field name="res_model">complete.tr.book.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_book': 'journal'}</field>
+    </record>
+    <record id="action_tr_ledger_book" model="ir.actions.act_window">
+        <field name="name">General Ledger (Defter-i Kebir)</field>
+        <field name="res_model">complete.tr.book.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_book': 'ledger'}</field>
+    </record>
+    <record id="action_tr_trial_book" model="ir.actions.act_window">
+        <field name="name">Trial Balance (Mizan)</field>
+        <field name="res_model">complete.tr.book.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_book': 'trial'}</field>
+    </record>
+
+    <menuitem
+        id="menu_tr_legal_books"
+        name="Turkish Legal Books"
+        parent="account.menu_finance_reports"
+        sequence="90"
+        groups="account.group_account_readonly,account.group_account_invoice"
+    />
+    <menuitem
+        id="menu_tr_journal_book"
+        action="action_tr_journal_book"
+        parent="menu_tr_legal_books"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_tr_ledger_book"
+        action="action_tr_ledger_book"
+        parent="menu_tr_legal_books"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_tr_trial_book"
+        action="action_tr_trial_book"
+        parent="menu_tr_legal_books"
+        sequence="30"
+    />
+</odoo>

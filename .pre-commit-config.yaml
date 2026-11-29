@@ -1,6 +1,8 @@
 # Every hook is local and runs a tool that is already installed, so the hooks need no
 # network: sandboxed sessions cannot download hook repositories. ruff is the version
 # that requirements-dev.txt pins, run from the repository's .venv.
+# oca/ holds modules ported from the OCA; they keep their upstream style.
+exclude: ^oca/
 repos:
   - repo: local
     hooks:
@@ -19,6 +21,13 @@ repos:
       - id: check-manifests
         name: addon manifests
         entry: python -m tools.check_manifests
+        language: system
+        pass_filenames: false
+        always_run: true
+      # Runs although oca/ is excluded above: it takes no file names.
+      - id: check-sources
+        name: oca/SOURCES.md rows
+        entry: python -m tools.check_sources
         language: system
         pass_filenames: false
         always_run: true

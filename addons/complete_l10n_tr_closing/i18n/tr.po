@@ -1,0 +1,770 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_closing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261106\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 20:24+0000\n"
+"PO-Revision-Date: 2026-11-25 20:24+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.module.module,description:base.module_complete_l10n_tr_closing
+msgid ""
+"# complete_l10n_tr_closing\n"
+"\n"
+"The year-end entries of Türkiye on the uniform chart, step by step.\n"
+"\n"
+"## Scope\n"
+"\n"
+"A closing template for the Turkish chart on the OCA fiscal year closing, with six steps that\n"
+"each make a draft entry for review: reflection of the cost accounts (7/A), closing of the\n"
+"income statement to 690, tax provision and net result, transfer to 590 or 591, the closing\n"
+"entry and the opening entry. Each step is posted, discarded or reversed on its own.\n"
+"\n"
+"## Use\n"
+"\n"
+"Invoicing > Accounting > Year-end Closing (Türkiye). The cost reflection rules are under\n"
+"Invoicing > Configuration > Fiscal Year Closing > Cost Reflection Rules (7/A). Design:\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_closing.md](../../docs/modules/l10n_tr/complete_l10n_tr_closing.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_closing\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`.\n"
+msgstr ""
+"# complete_l10n_tr_closing\n"
+"\n"
+"Tekdüzen hesap planında Türkiye'nin yıl sonu kayıtları, adım adım.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"OCA mali yıl kapanışı üzerinde Türk hesap planı için bir kapanış şablonu; her biri incelemeye\n"
+"taslak bir kayıt hazırlayan altı adım: maliyet hesaplarının yansıtılması (7/A), gelir tablosu\n"
+"hesaplarının 690'a kapatılması, vergi karşılığı ve dönem net kârı, 590 veya 591'e aktarma,\n"
+"kapanış kaydı ve açılış kaydı. Her adım ayrı ayrı kaydedilir, silinir veya ters kayıtla iptal\n"
+"edilir.\n"
+"\n"
+"## Kullanım\n"
+"\n"
+"Faturalama > Muhasebe > Yıl Sonu Kapanışı (Türkiye). Maliyet yansıtma kuralları:\n"
+"Faturalama > Yapılandırma > Mali Yıl Kapanışı > Maliyet Yansıtma Kuralları (7/A). Tasarım:\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_closing.md](../../docs/modules/l10n_tr/complete_l10n_tr_closing.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_closing\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda `make test` yerine\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu kullanın.\n"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"A Turkish year-end closing runs its steps one by one: use the buttons of "
+"each step."
+msgstr "Türkiye yıl sonu kapanışı adımlarını tek tek çalıştırır: her adımın düğmelerini kullanın."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model,name:complete_l10n_tr_closing.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Hesap Planı Şablonu"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__active
+msgid "Active"
+msgstr "Etkin"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Another user is working on this step right now; try again in a moment."
+msgstr "Başka bir kullanıcı şu anda bu adım üzerinde çalışıyor; biraz sonra yeniden deneyin."
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_reflection_rule_search
+msgid "Archived"
+msgstr "Arşivlenmiş"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_profit_to_570
+msgid ""
+"By the uniform chart the net profit (590) waits for the general assembly's "
+"decision on its distribution; tick this to open it as previous years' "
+"profits (570) at once."
+msgstr "Tekdüzen hesap planına göre dönem net kârı (590) dağıtımı için genel kurul kararını bekler; açılışta hemen Geçmiş Yıllar Kârları (570) olarak açmak için işaretleyin."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Close the inflation adjustment accounts by their own rules first: %s."
+msgstr "Önce enflasyon düzeltme hesaplarını kendi kurallarına göre kapatın: %s."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Closed to 690 Net profit or loss"
+msgstr "690 Dönem Kârı veya Zararı hesabına kapatıldı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Closed to 692 Net profit or loss"
+msgstr "692 Dönem Net Kârı veya Zararı hesabına kapatıldı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Closed to the balance sheet"
+msgstr "Bilançoya kapatıldı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+#: model:account.fiscalyear.closing.config.template,name:complete_l10n_tr_closing.tr_step_closing
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_step__closing
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config_template__tr_step__closing
+msgid "Closing entry"
+msgstr "Kapanış Kaydı"
+
+#. module: complete_l10n_tr_closing
+#: model:account.fiscalyear.closing.config.template,name:complete_l10n_tr_closing.tr_step_result
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_step__result
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config_template__tr_step__result
+msgid "Closing of the income statement accounts"
+msgstr "Gelir Tablosu Hesaplarının Kapatılması"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_stepwise
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_account_fiscalyear_closing_template__tr_stepwise
+msgid ""
+"Closings made from this template run the Turkish year-end steps one by one."
+msgstr "Bu şablondan yapılan kapanışlar Türkiye yıl sonu adımlarını tek tek çalıştırır."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_complete_tr_reflection_rule__target_prefix
+msgid ""
+"Code prefix of the account that receives the costs (for example 632). Empty "
+"when the cost and reflection accounts must net to zero (700 and 701)."
+msgstr "Maliyetlerin aktarıldığı hesabın kod öneki (örneğin 632). Maliyet ve yansıtma hesaplarının birbirini sıfırlaması gerekiyorsa boş bırakılır (700 ve 701)."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_complete_tr_reflection_rule__reflection_prefix
+msgid "Code prefix of the reflection account (for example 771)."
+msgstr "Yansıtma hesabının kod öneki (örneğin 771)."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_complete_tr_reflection_rule__cost_prefixes
+msgid ""
+"Code prefixes of the cost accounts closed through the reflection account, "
+"separated by commas (for example 77,702). Accounts that begin with the "
+"reflection prefix are left out."
+msgstr "Yansıtma hesabı aracılığıyla kapatılan maliyet hesaplarının virgülle ayrılmış kod önekleri (örneğin 77,702). Yansıtma önekiyle başlayan hesaplar hariç tutulur."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__company_id
+msgid "Company"
+msgstr "Şirket"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_tax_provision
+msgid ""
+"Corporate tax and other legal liabilities on the period's profit, posted by "
+"the tax step to 691 against 370."
+msgstr "Dönem kârı üzerinden kurumlar vergisi ve diğer yasal yükümlülükler; vergi adımı 691 borç, 370 alacak olarak kaydeder."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.actions.act_window,name:complete_l10n_tr_closing.tr_reflection_rule_action
+#: model:ir.ui.menu,name:complete_l10n_tr_closing.tr_reflection_rule_menu
+msgid "Cost Reflection Rules (7/A)"
+msgstr "Maliyet Yansıtma Kuralları (7/A)"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Cost account closed to its reflection account"
+msgstr "Maliyet hesabı yansıtma hesabına kapatıldı"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__cost_prefixes
+msgid "Cost accounts"
+msgstr "Maliyet hesapları"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__name
+msgid "Cost group"
+msgstr "Maliyet grubu"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model,name:complete_l10n_tr_closing.model_complete_tr_reflection_rule
+msgid "Cost reflection rule (7/A)"
+msgstr "Maliyet yansıtma kuralı (7/A)"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__create_date
+msgid "Created on"
+msgstr "Oluşturulma"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_currency_id
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "Discard"
+msgstr "Sil"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config_template__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_template__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_move__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_state__draft
+msgid "Draft to review"
+msgstr "İncelenecek taslak"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_closing.tr_reflection_rule_action
+msgid ""
+"Each rule closes a cost group of class 7 through its reflection account to "
+"the account the uniform chart names. Load the default rules to start."
+msgstr "Her kural 7. sınıftaki bir maliyet grubunu yansıtma hesabı aracılığıyla tekdüzen hesap planının gösterdiği hesaba kapatır. Başlamak için varsayılan kuralları yükleyin."
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "Entry"
+msgstr "Kayıt"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model,name:complete_l10n_tr_closing.model_account_fiscalyear_closing
+msgid "Fiscal year closing"
+msgstr "Mali yıl kapanışı"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model,name:complete_l10n_tr_closing.model_account_fiscalyear_closing_config
+msgid "Fiscal year closing configuration"
+msgstr "Mali yıl kapanışı yapılandırması"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model,name:complete_l10n_tr_closing.model_account_fiscalyear_closing_config_template
+msgid "Fiscal year closing configuration template"
+msgstr "Mali yıl kapanışı yapılandırma şablonu"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model,name:complete_l10n_tr_closing.model_account_fiscalyear_closing_template
+msgid "Fiscal year closing template"
+msgstr "Mali yıl kapanışı şablonu"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "Generate"
+msgstr "Oluştur"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Generate a Turkish step with its own button."
+msgstr "Türkiye adımını kendi düğmesiyle oluşturun."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Generate and post the step \"%(step)s\" of %(year)s (the entry dated %(date)s) first: the closing of %(next)s starts from it."
+msgstr "Önce %(year)s yılının \"%(step)s\" adımını oluşturup onaylayın (%(date)s tarihli kayıt): %(next)s kapanışı bu kayıttan başlar."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__tr_fingerprint
+msgid "Generation fingerprint"
+msgstr "Oluşturma parmak izi"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_chart_template__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config_template__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_template__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_move__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__id
+msgid "ID"
+msgstr "ID"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model,name:complete_l10n_tr_closing.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Last year's net loss to previous years' losses"
+msgstr "Geçen yılın dönem net zararı Geçmiş Yıllar Zararlarına"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Last year's net profit to previous years' profits"
+msgstr "Geçen yılın dönem net kârı Geçmiş Yıllar Kârlarına"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"Lines of the opening entry are reconciled with other entries; undo those "
+"reconciliations first."
+msgstr "Açılış kaydının satırları başka kayıtlarla mutabakatlı; önce bu mutabakatları geri alın."
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_reflection_rule_list
+msgid "Load the Default Rules"
+msgstr "Varsayılan Kuralları Yükle"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_loss_to_580
+msgid "Move last year's loss to 580 at the opening"
+msgstr "Geçen yılın zararını açılışta 580 hesabına aktar"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_profit_to_570
+msgid "Move last year's profit to 570 at the opening"
+msgstr "Geçen yılın kârını açılışta 570 hesabına aktar"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Net loss for the period"
+msgstr "Dönem Net Zararı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Net profit for the period"
+msgstr "Dönem Net Kârı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Net profit or loss for the period"
+msgstr "Dönem Net Kârı veya Zararı"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_closing.tr_reflection_rule_action
+msgid "No cost reflection rule yet"
+msgstr "Henüz maliyet yansıtma kuralı yok"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__tr_empty
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_state__empty
+msgid "Nothing to close"
+msgstr "Kapatılacak bakiye yok"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Only a draft entry of a step can be discarded."
+msgstr "Yalnızca bir adımın taslak kaydı silinebilir."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Only a draft entry of a step can be posted."
+msgstr "Yalnızca bir adımın taslak kaydı onaylanabilir."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Only a posted step can be reversed."
+msgstr "Yalnızca onaylanmış bir adım ters kayıtla iptal edilebilir."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+#: model:account.fiscalyear.closing.config.template,name:complete_l10n_tr_closing.tr_step_opening
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_step__opening
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config_template__tr_step__opening
+msgid "Opening entry"
+msgstr "Açılış Kaydı"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "Post"
+msgstr "Onayla"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Post or delete the draft entries of the year first: %s."
+msgstr "Önce yılın taslak kayıtlarını onaylayın veya silin: %s."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Post the earlier steps first: %s."
+msgstr "Önce önceki adımları onaylayın: %s."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_state__posted
+msgid "Posted"
+msgstr "Onaylandı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Profit or loss for the period"
+msgstr "Dönem Kârı veya Zararı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Provision for taxes on the period's profit"
+msgstr "Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__target_prefix
+msgid "Reflected to"
+msgstr "Yansıtıldığı hesap"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__reflection_prefix
+msgid "Reflection account"
+msgstr "Yansıtma hesabı"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Reflection account closed against the cost accounts"
+msgstr "Yansıtma hesabı maliyet hesaplarıyla karşılıklı kapatıldı"
+
+#. module: complete_l10n_tr_closing
+#: model:account.fiscalyear.closing.config.template,name:complete_l10n_tr_closing.tr_step_reflect
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_step__reflect
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config_template__tr_step__reflect
+msgid "Reflection of the cost accounts"
+msgstr "Maliyet Hesaplarının Yansıtılması"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Reflection: %s"
+msgstr "Yansıtma: %s"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Reversal of %s"
+msgstr "%s için ters kayıt"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "Reverse"
+msgstr "Ters Kayıt"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Reverse or discard the steps of this closing before cancelling it."
+msgstr "Bu kapanışı iptal etmeden önce adımlarını ters kayıtla iptal edin veya silin."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Reverse the later steps first: %s."
+msgstr "Önce sonraki adımları ters kayıtla iptal edin: %s."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_state__reversed
+msgid "Reversed"
+msgstr "Ters kayıtla iptal edildi"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "Review"
+msgstr "İncele"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_complete_tr_reflection_rule__sequence
+msgid "Sequence"
+msgstr "Sıra"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_closing.tr_closing_action
+msgid "Start the year-end closing"
+msgstr "Yıl sonu kapanışını başlatın"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__tr_state
+msgid "Step state"
+msgstr "Adım durumu"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_tax_provision
+msgid "Tax provision"
+msgstr "Vergi karşılığı"
+
+#. module: complete_l10n_tr_closing
+#: model:account.fiscalyear.closing.config.template,name:complete_l10n_tr_closing.tr_step_tax
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_step__tax
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config_template__tr_step__tax
+msgid "Tax provision and net result"
+msgstr "Vergi Karşılığı ve Dönem Net Kârı veya Zararı"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_tax_locked
+msgid "Tax provision locked"
+msgstr "Vergi karşılığı kilitli"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The account %(code)s falls under two reflection rules: %(first)s and "
+"%(second)s."
+msgstr "%(code)s hesabı iki yansıtma kuralına giriyor: %(first)s ve %(second)s."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The accounts of \"%(rule)s\" do not net to zero (%(amount)s); they have no "
+"account to be reflected to."
+msgstr "\"%(rule)s\" hesapları birbirini sıfırlamıyor (%(amount)s); yansıtılacakları bir hesap yok."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The balances behind the step \"%s\" changed since its entry was generated: "
+"discard the draft and generate it again."
+msgstr "\"%s\" adımının dayandığı bakiyeler kaydı oluşturulduktan sonra değişti: taslağı silin ve yeniden oluşturun."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The closing %s has posted entries (and their reversals) in the journal; it "
+"cannot be deleted."
+msgstr "%s kapanışının yevmiye defterinde onaylanmış kayıtları (ve ters kayıtları) var; silinemez."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "The closing %s is cancelled: set it back to draft first."
+msgstr "%s kapanışı iptal edilmiş: önce taslağa geri alın."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "The closing of a later year has steps already; reverse those first."
+msgstr "Sonraki bir yılın kapanışında çalışmış adımlar var; önce onları ters kayıtla iptal edin."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The company %(company)s has no account whose code begins with %(prefix)s."
+msgstr "%(company)s şirketinde kodu %(prefix)s ile başlayan hesap yok."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/reflection_rule.py:0
+msgid ""
+"The cost and reflection prefixes of \"%(rule)s\" must be digits of class 7, "
+"not \"%(prefix)s\"."
+msgstr "\"%(rule)s\" kuralının maliyet ve yansıtma önekleri 7. sınıfın rakamları olmalı, \"%(prefix)s\" değil."
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,help:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_loss_to_580
+msgid ""
+"The opening entry opens the net loss of the period (591) as previous years' "
+"losses (580), as the uniform chart asks for the following period."
+msgstr "Açılış kaydı, tekdüzen hesap planının izleyen dönem için öngördüğü gibi dönem net zararını (591) Geçmiş Yıllar Zararları (580) olarak açar."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The step \"%(step)s\" already ran for %(year)s. Reverse it (or discard its "
+"draft) before running it again."
+msgstr "\"%(step)s\" adımı %(year)s için zaten çalıştı. Yeniden çalıştırmadan önce ters kayıtla iptal edin (veya taslağını silin)."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The step \"%s\" found nothing to close when it ran, but now it would: reset "
+"it with Reverse and run it again."
+msgstr "\"%s\" adımı çalıştığında kapatılacak bakiye bulmadı, ama şimdi bulur: Ters Kayıt ile sıfırlayıp yeniden çalıştırın."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/reflection_rule.py:0
+msgid ""
+"The target of \"%(rule)s\" must be an account outside class 7, not "
+"\"%(target)s\"."
+msgstr "\"%(rule)s\" kuralının hedefi 7. sınıf dışında bir hesap olmalı, \"%(target)s\" değil."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "The tax provision cannot be negative."
+msgstr "Vergi karşılığı negatif olamaz."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"The tax step is already generated: reverse it (or discard its draft) before "
+"changing the tax provision."
+msgstr "Vergi adımı zaten oluşturuldu: vergi karşılığını değiştirmeden önce adımı ters kayıtla iptal edin (veya taslağını silin)."
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_closing.tr_closing_action
+msgid ""
+"The year-end entries of the uniform chart, step by step: reflection of the "
+"cost accounts, closing of the income statement to 690, tax provision and net"
+" result, transfer to 590 or 591, the closing entry and the opening entry. "
+"Each step makes a draft entry for review that you post yourself."
+msgstr "Tekdüzen hesap planının yıl sonu kayıtları, adım adım: maliyet hesaplarının yansıtılması, gelir tablosunun 690'a kapatılması, vergi karşılığı ve dönem net kârı, 590 veya 591'e aktarma, kapanış kaydı ve açılış kaydı. Her adım incelemeniz için taslak bir kayıt hazırlar; onu siz onaylarsınız."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"These accounts of class 7 have a balance but no reflection rule: %s. Add "
+"them to a rule under Configuration > Fiscal Year Closing > Cost Reflection "
+"Rules (7/A)."
+msgstr "7. sınıfın bu hesaplarının bakiyesi var ama yansıtma kuralı yok: %s. Bunları Yapılandırma > Mali Yıl Kapanışı > Maliyet Yansıtma Kuralları (7/A) altında bir kurala ekleyin."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "These accounts of the 7/B alternative (790 to 799) have a balance: %s. This closing follows the 7/A alternative; 7/B is not supported. Close these accounts by hand before this step."
+msgstr "7/B seçeneğinin bu hesaplarının (790-799) bakiyesi var: %s. Bu kapanış 7/A seçeneğini izler; 7/B desteklenmez. Bu hesapları bu adımdan önce elle kapatın."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"These income statement or cost accounts got entries in %(year)s after the "
+"earlier steps were posted: %(accounts)s. Reverse the steps back to the first"
+" one concerned and run them again."
+msgstr "Bu gelir tablosu veya maliyet hesaplarına önceki adımlar onaylandıktan sonra %(year)s içinde kayıt girildi: %(accounts)s. İlgili ilk adıma kadar adımları ters kayıtla iptal edip yeniden çalıştırın."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid ""
+"These income statement or cost accounts still have a balance from before "
+"%(year)s (an earlier year was not closed): %(accounts)s."
+msgstr "Bu gelir tablosu veya maliyet hesaplarında %(year)s öncesinden kalan bakiye var (önceki bir yıl kapatılmamış): %(accounts)s."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "This configuration is no Turkish step."
+msgstr "Bu yapılandırma bir Türkiye adımı değil."
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "This posts a reversing entry for this step. Continue?"
+msgstr "Bu, adım için ters kayıt oluşturup onaylar. Devam edilsin mi?"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_state__todo
+msgid "To generate"
+msgstr "Oluşturulacak"
+
+#. module: complete_l10n_tr_closing
+#: model:account.fiscalyear.closing.config.template,name:complete_l10n_tr_closing.tr_step_transfer
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config__tr_step__transfer
+#: model:ir.model.fields.selection,name:complete_l10n_tr_closing.selection__account_fiscalyear_closing_config_template__tr_step__transfer
+msgid "Transfer of the net result"
+msgstr "Dönem Net Kârı veya Zararının Bilançoya Aktarılması"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config__tr_step
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_config_template__tr_step
+msgid "Turkish step"
+msgstr "Türkiye adımı"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing__tr_stepwise
+#: model:ir.model.fields,field_description:complete_l10n_tr_closing.field_account_fiscalyear_closing_template__tr_stepwise
+msgid "Turkish year-end steps"
+msgstr "Türkiye yıl sonu adımları"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.module.module,shortdesc:base.module_complete_l10n_tr_closing
+msgid "Türkiye - Year-end Closing"
+msgstr "Türkiye - Yıl Sonu Kapanışı"
+
+#. module: complete_l10n_tr_closing
+#: model:account.fiscalyear.closing.template,name:complete_l10n_tr_closing.tr_year_end_template
+msgid "Türkiye year-end closing (7/A)"
+msgstr "Türkiye yıl sonu kapanışı (7/A)"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.actions.act_window,name:complete_l10n_tr_closing.tr_closing_action
+#: model:ir.ui.menu,name:complete_l10n_tr_closing.tr_closing_menu
+msgid "Year-end Closing (Türkiye)"
+msgstr "Yıl Sonu Kapanışı (Türkiye)"
+
+#. module: complete_l10n_tr_closing
+#: model:ir.module.module,summary:base.module_complete_l10n_tr_closing
+msgid ""
+"Year-end entries of Türkiye: cost reflection, result, tax, closing, opening"
+msgstr "Türkiye yıl sonu kayıtları: maliyet yansıtma, dönem sonucu, vergi, kapanış, açılış"
+
+#. module: complete_l10n_tr_closing
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_closing.tr_closing_form
+msgid "Year-end steps (Türkiye)"
+msgstr "Yıl sonu adımları (Türkiye)"
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "Only an accounting administrator may post or reverse the year-end entries of Türkiye."
+msgstr "Türkiye yıl sonu kayıtlarını yalnızca bir muhasebe yöneticisi onaylayabilir veya ters kayıtla iptal edebilir."
+
+#. module: complete_l10n_tr_closing
+#. odoo-python
+#: code:addons/complete_l10n_tr_closing/models/fiscalyear_closing.py:0
+msgid "The year-end entry %s is already reversed."
+msgstr "%s yıl sonu kaydı zaten ters kayıtla iptal edildi."

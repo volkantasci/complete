@@ -1,0 +1,797 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_books
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261106\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 23:36+0000\n"
+"PO-Revision-Date: 2026-11-25 23:36+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: complete_l10n_tr_books
+#: model:ir.module.module,description:base.module_complete_l10n_tr_books
+msgid ""
+"# complete_l10n_tr_books\n"
+"\n"
+"The legal books of Türkiye under the Tax Procedure Law (VUK): the journal (Yevmiye Defteri) with\n"
+"consecutive entry numbers (madde no) per fiscal year and page totals carried forward (nakli\n"
+"yekün), the general ledger (Defter-i Kebir) referring to those numbers, and the trial balance\n"
+"(Mizan) with total debit, total credit, debit balance and credit balance at the three-digit level\n"
+"and in detail. On screen, in PDF and in Excel.\n"
+"\n"
+"Menu: Invoicing > Reporting > Turkish Legal Books. The entry number also shows on a posted journal\n"
+"entry of a Turkish company.\n"
+"\n"
+"The numbers are computed in the order of date and then of posting until the period is locked\n"
+"(global or hard lock date); they are then stored on the entries and never change. An entry may\n"
+"not be posted, reset or redated into a stored period. The design is in\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_books.md](../../docs/modules/l10n_tr/complete_l10n_tr_books.md).\n"
+"\n"
+"Builds on `l10n_tr`, `account_fiscal_year` (fiscal years), `account_financial_report` (its\n"
+"abstract wizard, paper format and report layout) and `report_xlsx`.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_books\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`. The screenshots\n"
+"test (`complete_l10n_tr_books_screens`, with `TR1_SCREENS=1`) is described in\n"
+"`tests/test_screens.py`.\n"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"%(company)s has no account of the type \"Current Year Earnings\" to carry "
+"the profit and loss of earlier years forward. Create one or bring the "
+"balances of the fiscal year only."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "(continued)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "- <span>Page</span>"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "- <span>Tax ID</span>:"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "<span>-</span>"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "<span>Cumulative totals from</span>"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "<span>Entry No.</span>"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "<span>Entry total</span>"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "<span>Fiscal Year</span>:"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.tr_book_sheet_head
+msgid "<span>Period</span>:"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid ""
+"<span>The totals include the balances brought forward from earlier years, "
+"which are not in the journal:</span>"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid ""
+"<span>Total: the sum of the accounts; the ledger account rows (in bold) are "
+"their subtotals and are not added again.</span>"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "A legal book covers one fiscal year: the period must end by %(end)s."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "A page holds at least 5 lines."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Account Code"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Account Name"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Account Total"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Account total"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__account_ids
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_level__detail
+msgid "Accounts"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "All accounts"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__opening_mode__all
+msgid "All earlier entries (balances brought forward)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Balance"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Balances"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Banks"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__book
+msgid "Book"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Brought Forward"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__ledger_level__detail
+msgid "By account"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__ledger_level__three
+msgid "By ledger account (3 digits)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Carried Forward"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Cash"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_res_company
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__company_id
+msgid "Company"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Credit"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Credit Balance"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Cumulative totals from %(day)s"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__trial_totals
+msgid ""
+"Cumulative: the debit and credit totals run from the first day of the fiscal"
+" year to the end date, as in Turkish practice. Period only: the totals of "
+"the chosen period, with the balance before it in opening columns."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__tr_currency_notice
+msgid "Currency Notice"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Date"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__date_range_id
+msgid "Date range"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Debit"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Debit Balance"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Description"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_fiscal_year__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_book_base__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_book_xlsx__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_journal_book__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_ledger_book__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_trial_book__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__date_to
+msgid "End Date"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__opening_mode__year
+msgid "Entries of the fiscal year before the start date"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Entry No."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Entry total"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Export PDF"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Export XLSX"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model:ir.model,name:complete_l10n_tr_books.model_account_fiscal_year
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Fiscal Year"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__fiscal_year_to
+msgid "Fiscal Year End"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__fiscal_year_from
+msgid "Fiscal Year Start"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_totals__cumulative
+msgid "From the start of the fiscal year"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "General Ledger"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.act_window,name:complete_l10n_tr_books.action_tr_ledger_book
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_ledger_book_html
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_ledger_book_pdf
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_ledger_book
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__book__ledger
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_ledger_book
+msgid "General Ledger (Defter-i Kebir)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Grand Total"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__hide_empty
+msgid "Hide accounts without amounts"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_fiscal_year__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_book_base__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_book_xlsx__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_journal_book__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_ledger_book__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_report_complete_l10n_tr_books_report_trial_book__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Journal"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.act_window,name:complete_l10n_tr_books.action_tr_journal_book
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_journal_book_html
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_journal_book_pdf
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_journal_book
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__book__journal
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_journal_book
+msgid "Journal (Yevmiye Defteri)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_number
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__tr_book_entry_number
+msgid "Journal Entry No."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__label_text_limit
+msgid "Label Text Limit"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__ledger_level
+msgid "Ledger Grouping"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_level__three
+msgid "Ledger accounts (3 digits)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_level__both
+msgid "Ledger accounts and their accounts"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_res_company__tr_book_stored_until
+msgid "Legal Book Numbers Stored Until"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.module.module,summary:base.module_complete_l10n_tr_books
+msgid "Legal books of Türkiye: Yevmiye Defteri, Defter-i Kebir, Mizan"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__lines_per_page
+msgid "Lines Per Page"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__lines_per_page
+msgid ""
+"Lines of the journal on each PDF page; each page ends with its total and the"
+" total carried forward."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__account_ids
+msgid "Only these accounts in the general ledger (all when empty)."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__opening_mode
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Opening Balance"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Opening Credit"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Opening Debit"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Opening balance"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Options"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_journal_book
+msgid "Page Total"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Period"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__trial_totals__period
+msgid "Period only, with opening balances"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_posting_seq
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__tr_book_posting_seq
+msgid "Posting Order"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+msgid "Reference"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_no
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_move__tr_book_entry_no
+msgid ""
+"Set when the period of the entry is locked; it does not change afterwards."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__tr_currency_notice
+msgid "Shown when the legal entity's currency is not the Turkish lira."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__date_from
+msgid "Start Date"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_no
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_account_move__tr_book_entry_no
+msgid "Stored Journal Entry No."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid "Tax ID: %(vat)s"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_entry_number
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_move__tr_book_entry_number
+msgid ""
+"The article number of the entry in the journal (Yevmiye Defteri) of its "
+"fiscal year: stored once the period is locked, computed from the date and "
+"the posting order until then."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"The books of %(company)s are in %(currency)s, its currency, not in Turkish "
+"lira (TRY)."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/res_company.py:0
+msgid "The date up to which the legal books are stored cannot be changed."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "The end date is before the start date."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid ""
+"The entry %(entry)s is printed in the legal books with the number %(number)s"
+" on %(date)s: its date cannot change. Post a correcting entry in an open "
+"period instead."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid ""
+"The entry %(entry)s is printed in the legal books with the number "
+"%(number)s: it cannot be reset. Post a correcting entry in an open period "
+"instead."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_res_company__tr_book_stored_until
+msgid ""
+"The journal entry numbers of the legal books are stored up to this date, "
+"when the global or hard lock date reaches it; they do not change afterwards."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid "The legal book fields %(fields)s are set by the books themselves."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_move.py:0
+msgid ""
+"The legal books of %(company)s are numbered and stored up to %(until)s: the "
+"entry %(entry)s dated %(date)s cannot be posted in that period. Date it in "
+"an open period."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/models/account_fiscal_year.py:0
+msgid ""
+"The legal books of %(company)s are numbered and stored up to %(until)s: this"
+" change of fiscal years would move the fiscal year of the entries of %(day)s"
+" and change their numbering."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid ""
+"The legal books of %(root)s hold the entries of all its branches; you have "
+"no access to %(missing)s."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__opening_mode
+msgid ""
+"The opening balance of the general ledger and the trial balance. With an "
+"opening entry posted on the first day of the year, keep the fiscal year."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_bank_statement_line__tr_book_posting_seq
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_account_move__tr_book_posting_seq
+msgid ""
+"The place of the entry in the order of posting; the legal books number the "
+"entries of a same date in this order."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid ""
+"The totals include the balances brought forward from earlier years, which "
+"are not in the journal: %(amount)s"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_ledger_book
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Total"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/report/book_xlsx.py:0
+msgid ""
+"Total: the sum of the accounts; the ledger account rows (in bold) are their "
+"subtotals and are not added again."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.report_trial_book
+msgid "Totals"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "Trial Balance"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.act_window,name:complete_l10n_tr_books.action_tr_trial_book
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_trial_book_html
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_trial_book_pdf
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_trial_book
+#: model:ir.model.fields.selection,name:complete_l10n_tr_books.selection__complete_tr_book_wizard__book__trial
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_trial_book
+msgid "Trial Balance (Mizan)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__trial_level
+msgid "Trial Balance Level"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,field_description:complete_l10n_tr_books.field_complete_tr_book_wizard__trial_totals
+msgid "Trial Balance Totals"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.actions.report,name:complete_l10n_tr_books.action_tr_book_xlsx
+msgid "Turkish Legal Book (XLSX)"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_book_base
+msgid "Turkish Legal Book Report"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_report_complete_l10n_tr_books_report_book_xlsx
+msgid "Turkish Legal Book Spreadsheet"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model,name:complete_l10n_tr_books.model_complete_tr_book_wizard
+#: model:ir.ui.menu,name:complete_l10n_tr_books.menu_tr_legal_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "Turkish Legal Books"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.module.module,shortdesc:base.module_complete_l10n_tr_books
+msgid "Türkiye - Legal Books"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_books.view_tr_book_wizard_form
+msgid "View"
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#: model:ir.model.fields,help:complete_l10n_tr_books.field_complete_tr_book_wizard__hide_empty
+msgid ""
+"When unticked, the general ledger and the trial balance list every active "
+"account of the company, also those without any entry."
+msgstr ""
+
+#. module: complete_l10n_tr_books
+#. odoo-python
+#: code:addons/complete_l10n_tr_books/wizard/book_wizard.py:0
+msgid "You have no access to the company %(company)s."
+msgstr ""

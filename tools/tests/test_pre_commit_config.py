@@ -51,6 +51,14 @@ def test_local_checks_are_unchanged():
         assert hook["always_run"] is True
 
 
+def test_sources_check_is_a_local_hook():
+    hook = _hooks()["check-sources"]
+    assert hook["entry"] == "python -m tools.check_sources"
+    assert hook["language"] == "system"
+    assert hook["pass_filenames"] is False
+    assert hook["always_run"] is True
+
+
 def test_ci_runs_the_strict_provenance_check():
     ci = (REPO / ".github/workflows/ci.yml").read_text()
     assert "- run: python -m tools.check_provenance\n" in ci

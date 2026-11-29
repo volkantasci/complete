@@ -1,0 +1,1683 @@
+# Turkish translation of complete_l10n_tr_statements.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_statements
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261106\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-25 21:00+0000\n"
+"PO-Revision-Date: 2026-11-25 21:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.module.module,description:base.module_complete_l10n_tr_statements
+msgid ""
+"# complete_l10n_tr_statements\n"
+"\n"
+"Detailed balance sheet and income statement of Türkiye (MSUGT) on MIS Builder.\n"
+"\n"
+"## Scope\n"
+"\n"
+"The detailed balance sheet (Ayrıntılı Bilanço) and the detailed income statement (Ayrıntılı Gelir\n"
+"Tablosu) in the order, headings and numbering of the MSUGT, computed from the uniform chart by\n"
+"account code prefix, as two MIS Builder report templates. Invoicing > Reporting > Financial\n"
+"Statements (Türkiye) opens a dialog (end date, company, posted or all entries) that shows the\n"
+"statement on the screen, as PDF or as a spreadsheet, with the previous and the current period\n"
+"side by side. Design: [docs/modules/l10n_tr/complete_l10n_tr_statements.md](../../docs/modules/l10n_tr/complete_l10n_tr_statements.md).\n"
+"\n"
+"The report data `data/mis_report_tr_statements.xml` is written from the line tables of the\n"
+"MSUGT formats; edit the lines there and keep `i18n/tr.po` in step.\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_statements\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`. The screenshots\n"
+"test runs only with `TR1_SCREENS=1` and the tag `complete_l10n_tr_statements_screens`.\n"
+msgstr ""
+"# complete_l10n_tr_statements\n"
+"\n"
+"Türkiye'nin ayrıntılı bilançosu ve ayrıntılı gelir tablosu (MSUGT), MIS Builder ile.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"MSUGT'nin Ayrıntılı Bilanço ve Ayrıntılı Gelir Tablosu, tebliğdeki sıra, başlık ve\n"
+"numaralarla, tekdüzen hesap planından hesap kodu önekine göre hesaplanır; iki MIS Builder\n"
+"rapor şablonudur. Faturalama > Raporlama > Mali Tablolar (Türkiye) bir pencere açar\n"
+"(bitiş tarihi, şirket, kesinleşmiş ya da tüm kayıtlar); tablo ekranda, PDF ya da hesap\n"
+"tablosu olarak, önceki dönem ve cari dönem yan yana gösterilir. Tasarım:\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_statements.md](../../docs/modules/l10n_tr/complete_l10n_tr_statements.md).\n"
+"\n"
+"Rapor verisi `data/mis_report_tr_statements.xml`, MSUGT biçimlerinin satır\n"
+"tablolarından yazılmıştır; satırları orada düzeltin ve `i18n/tr.po` dosyasını uyumlu\n"
+"tutun.\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_statements\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda `make test` yerine\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu\n"
+"kullanın. Ekran görüntüsü testi yalnızca `TR1_SCREENS=1` ve\n"
+"`complete_l10n_tr_statements_screens` etiketiyle çalışır.\n"
+""
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a340
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a440
+msgid "1. Advances Received for Orders"
+msgstr "1. Alınan Sipariş Avansları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a300
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a400
+msgid "1. Bank Loans"
+msgstr "1. Banka Kredileri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a500
+msgid "1. Capital"
+msgstr "1. Sermaye"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a100
+msgid "1. Cash"
+msgstr "1. Kasa"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a653
+msgid "1. Commission Expenses (-)"
+msgstr "1. Komisyon Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a620
+msgid "1. Cost of Finished Goods Sold (-)"
+msgstr "1. Satılan Mamuller Maliyeti (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a120
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a220
+msgid "1. Customers"
+msgstr "1. Alıcılar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a380
+msgid "1. Deferred Income for Following Months"
+msgstr "1. Gelecek Aylara Ait Gelirler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a480
+msgid "1. Deferred Income for Following Years"
+msgstr "1. Gelecek Yıllara Ait Gelirler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a640
+msgid "1. Dividend Income from Participations"
+msgstr "1. İştiraklerden Temettü Gelirleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a600
+msgid "1. Domestic Sales"
+msgstr "1. Yurtiçi Satışlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a271
+msgid "1. Exploration Costs"
+msgstr "1. Arama Giderleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a680
+msgid "1. Idle Capacity Expenses and Losses (-)"
+msgstr "1. Çalışmayan Kısım Gider ve Zararları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a250
+msgid "1. Land and Plots"
+msgstr "1. Arazi ve Arsalar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a540
+msgid "1. Legal Reserves"
+msgstr "1. Yasal Yedekler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a170
+msgid "1. Long-Term Construction and Repair Costs"
+msgstr "1. Yıllara Yaygın İnşaat ve Onarım Maliyetleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a350
+msgid "1. Long-Term Construction and Repair Progress Billings"
+msgstr "1. Yıllara Yaygın İnşaat ve Onarım Hakediş Bedelleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a240
+msgid "1. Long-Term Securities"
+msgstr "1. Bağlı Menkul Kıymetler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a590
+msgid "1. Net Profit for the Period"
+msgstr "1. Dönem Net Kârı"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a331
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a431
+msgid "1. Payables to Shareholders"
+msgstr "1. Ortaklara Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a180
+msgid "1. Prepaid Expenses for Following Months"
+msgstr "1. Gelecek Aylara Ait Giderler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a280
+msgid "1. Prepaid Expenses for Following Years"
+msgstr "1. Gelecek Yıllara Ait Giderler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a671
+msgid "1. Prior Period Income and Gains"
+msgstr "1. Önceki Dönem Gelir ve Kârları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a472
+msgid "1. Provision for Severance Pay"
+msgstr "1. Kıdem Tazminatı Karşılığı"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a370
+msgid "1. Provisions for Tax and Other Legal Liabilities on Period Profit"
+msgstr "1. Dönem Kârı Vergi ve Diğer Yasal Yükümlülük Karşılıkları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a150
+msgid "1. Raw Materials and Supplies"
+msgstr "1. İlk Madde ve Malzeme"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a131
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a231
+msgid "1. Receivables from Shareholders"
+msgstr "1. Ortaklardan Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a630
+msgid "1. Research and Development Expenses (-)"
+msgstr "1. Araştırma ve Geliştirme Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a260
+msgid "1. Rights"
+msgstr "1. Haklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a610
+msgid "1. Sales Returns (-)"
+msgstr "1. Satıştan İadeler (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a520
+msgid "1. Share Premiums"
+msgstr "1. Hisse Senedi İhraç Primleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a110
+msgid "1. Shares"
+msgstr "1. Hisse Senetleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a660
+msgid "1. Short-Term Borrowing Expenses (-)"
+msgstr "1. Kısa Vadeli Borçlanma Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a320
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a420
+msgid "1. Suppliers"
+msgstr "1. Satıcılar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a360
+msgid "1. Taxes and Funds Payable"
+msgstr "1. Ödenecek Vergi ve Fonlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a391
+msgid "1. VAT Calculated"
+msgstr "1. Hesaplanan KDV"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a190
+msgid "1. VAT Carried Forward"
+msgstr "1. Devreden KDV"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a291
+msgid "1. VAT Deductible in Following Years"
+msgstr "1. Gelecek Yıllarda İndirilecek KDV"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a492
+msgid "1. VAT Deferred to Following Years or Written Off"
+msgstr "1. Gelecek Yıllara Ertelenen veya Terkin Edilecek KDV"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a259
+msgid "10. Advances Given"
+msgstr "10. Verilen Avanslar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a649
+msgid "10. Other Ordinary Income and Gains"
+msgstr "10. Faaliyetle İlgili Diğer Olağan Gelir ve Kârlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a249
+msgid "10. Provision for Other Financial Fixed Assets (-)"
+msgstr "10. Diğer Mali Duran Varlıklar Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a101
+msgid "2. Cheques Received"
+msgstr "2. Alınan Çekler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a621
+msgid "2. Cost of Trade Goods Sold (-)"
+msgstr "2. Satılan Ticari Mallar Maliyeti (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a191
+msgid "2. Deductible VAT"
+msgstr "2. İndirilecek KDV"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a641
+msgid "2. Dividend Income from Subsidiaries"
+msgstr "2. Bağlı Ortaklıklardan Temettü Gelirleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a381
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a481
+msgid "2. Expense Accruals"
+msgstr "2. Gider Tahakkukları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a601
+msgid "2. Export Sales"
+msgstr "2. Yurtdışı Satışlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a301
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a401
+msgid "2. Finance Lease Payables"
+msgstr "2. Finansal Kiralama İşlemlerinden Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a521
+msgid "2. Gains on Cancellation of Shares"
+msgstr "2. Hisse Senedi İptal Kârları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a261
+msgid "2. Goodwill"
+msgstr "2. Şerefiye"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a181
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a281
+msgid "2. Income Accruals"
+msgstr "2. Gelir Tahakkukları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a251
+msgid "2. Land Improvements"
+msgstr "2. Yeraltı ve Yerüstü Düzenleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a661
+msgid "2. Long-Term Borrowing Expenses (-)"
+msgstr "2. Uzun Vadeli Borçlanma Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a178
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a358
+msgid "2. Long-Term Construction Inflation Adjustment"
+msgstr "2. Yıllara Yaygın İnşaat Enflasyon Düzeltme Hesabı"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a631
+msgid "2. Marketing, Selling and Distribution Expenses (-)"
+msgstr "2. Pazarlama, Satış ve Dağıtım Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a591
+msgid "2. Net Loss for the Period (-)"
+msgstr "2. Dönem Net Zararı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a321
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a421
+msgid "2. Notes Payable"
+msgstr "2. Borç Senetleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a121
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a221
+msgid "2. Notes Receivable"
+msgstr "2. Alacak Senetleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a349
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a449
+msgid "2. Other Advances Received"
+msgstr "2. Alınan Diğer Avanslar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a679
+msgid "2. Other Extraordinary Income and Gains"
+msgstr "2. Diğer Olağandışı Gelir ve Kârlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a479
+msgid "2. Other Provisions for Liabilities and Expenses"
+msgstr "2. Diğer Borç ve Gider Karşılıkları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a292
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a392
+msgid "2. Other VAT"
+msgstr "2. Diğer KDV"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a493
+msgid "2. Participation Shares in Facilities"
+msgstr "2. Tesise Katılma Payları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a332
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a432
+msgid "2. Payables to Participations"
+msgstr "2. İştiraklere Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a371
+msgid "2. Prepaid Tax and Other Liabilities on Period Profit (-)"
+msgstr "2. Dönem Kârının Peşin Ödenen Vergi ve Diğer Yükümlülükleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a272
+msgid "2. Preparation and Development Costs"
+msgstr "2. Hazırlık ve Geliştirme Giderleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a681
+msgid "2. Prior Period Expenses and Losses (-)"
+msgstr "2. Önceki Dönem Gider ve Zararları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a111
+msgid "2. Private Sector Bonds and Bills"
+msgstr "2. Özel Kesim Tahvil, Senet ve Bonoları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a654
+msgid "2. Provision Expenses (-)"
+msgstr "2. Karşılık Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a241
+msgid "2. Provision for Impairment of Long-Term Securities (-)"
+msgstr "2. Bağlı Menkul Kıymetler Değer Düşüklüğü Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a132
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a232
+msgid "2. Receivables from Participations"
+msgstr "2. İştiraklerden Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a611
+msgid "2. Sales Discounts (-)"
+msgstr "2. Satış İskontoları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a151
+msgid "2. Semi-Finished Goods"
+msgstr "2. Yarı Mamuller"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a361
+msgid "2. Social Security Withholdings Payable"
+msgstr "2. Ödenecek Sosyal Güvenlik Kesintileri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a541
+msgid "2. Statutory Reserves"
+msgstr "2. Statü Yedekleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a501
+msgid "2. Unpaid Capital (-)"
+msgstr "2. Ödenmemiş Sermaye (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a179
+msgid "3. Advances Given to Subcontractors"
+msgstr "3. Taşeronlara Verilen Avanslar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a102
+msgid "3. Banks"
+msgstr "3. Bankalar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a252
+msgid "3. Buildings"
+msgstr "3. Binalar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a622
+msgid "3. Cost of Services Sold (-)"
+msgstr "3. Satılan Hizmet Maliyeti (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a302
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a402
+msgid "3. Deferred Finance Lease Borrowing Costs (-)"
+msgstr "3. Ertelenmiş Finansal Kiralama Borçlanma Maliyetleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a322
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a422
+msgid "3. Discount on Notes Payable (-)"
+msgstr "3. Borç Senetleri Reeskontu (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a122
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a222
+msgid "3. Discount on Notes Receivable (-)"
+msgstr "3. Alacak Senetleri Reeskontu (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a542
+msgid "3. Extraordinary Reserves"
+msgstr "3. Olağanüstü Yedekler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a152
+msgid "3. Finished Goods"
+msgstr "3. Mamuller"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a262
+msgid "3. Formation and Organisation Expenses"
+msgstr "3. Kuruluş ve Örgütlenme Giderleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a632
+msgid "3. General Administrative Expenses (-)"
+msgstr "3. Genel Yönetim Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a393
+msgid "3. Head Office and Branches Current Account"
+msgstr "3. Merkez ve Şubeler Cari Hesabı"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a642
+msgid "3. Interest Income"
+msgstr "3. Faiz Gelirleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a293
+msgid "3. Inventories for Following Years"
+msgstr "3. Gelecek Yıllar İhtiyacı Stoklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a655
+msgid "3. Losses on Sale of Marketable Securities (-)"
+msgstr "3. Menkul Kıymet Satış Zararları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a277
+msgid "3. Other Assets Subject to Depletion"
+msgstr "3. Diğer Özel Tükenmeye Tabi Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a612
+msgid "3. Other Deductions (-)"
+msgstr "3. Diğer İndirimler (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a689
+msgid "3. Other Extraordinary Expenses and Losses (-)"
+msgstr "3. Diğer Olağandışı Gider ve Zararlar (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a499
+msgid "3. Other Miscellaneous Long-Term Liabilities"
+msgstr "3. Diğer Çeşitli Uzun Vadeli Yabancı Kaynaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a602
+msgid "3. Other Revenue"
+msgstr "3. Diğer Gelirler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a192
+msgid "3. Other VAT"
+msgstr "3. Diğer KDV"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a368
+msgid "3. Overdue, Deferred or Instalment Taxes and Other Liabilities"
+msgstr "3. Vadesi Geçmiş, Ertelenmiş veya Taksitlendirilmiş Vergi ve Diğer Yükümlülükler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a242
+msgid "3. Participations"
+msgstr "3. İştirakler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a333
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a433
+msgid "3. Payables to Subsidiaries"
+msgstr "3. Bağlı Ortaklıklara Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a502
+msgid "3. Positive Capital Adjustment Differences"
+msgstr "3. Sermaye Düzeltmesi Olumlu Farkları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a372
+msgid "3. Provision for Severance Pay"
+msgstr "3. Kıdem Tazminatı Karşılığı"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a112
+msgid "3. Public Sector Bonds and Bills"
+msgstr "3. Kamu Kesimi Tahvil, Senet ve Bonoları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a133
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a233
+msgid "3. Receivables from Subsidiaries"
+msgstr "3. Bağlı Ortaklıklardan Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a522
+msgid "3. Revaluation Increases of Tangible Fixed Assets"
+msgstr "3. M.D.V. Yeniden Değerleme Artışları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a278
+msgid "4. Accumulated Depletion (-)"
+msgstr "4. Birikmiş Tükenme Payları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a405
+msgid "4. Bonds Issued"
+msgstr "4. Çıkarılmış Tahviller"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a243
+msgid "4. Capital Commitments to Participations (-)"
+msgstr "4. İştiraklere Sermaye Taahhütleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a103
+msgid "4. Cheques Given and Payment Orders (-)"
+msgstr "4. Verilen Çekler ve Ödeme Emirleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a643
+msgid "4. Commission Income"
+msgstr "4. Komisyon Gelirleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a623
+msgid "4. Cost of Other Sales (-)"
+msgstr "4. Diğer Satışların Maliyeti (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a397
+msgid "4. Count and Delivery Surpluses"
+msgstr "4. Sayım ve Tesellüm Fazlaları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a303
+msgid "4. Current Instalments and Interest of Long-Term Loans"
+msgstr "4. Uzun Vadeli Kredilerin Anapara Taksitleri ve Faizleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a326
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a426
+msgid "4. Deposits and Guarantees Received"
+msgstr "4. Alınan Depozito ve Teminatlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a656
+msgid "4. Foreign Exchange Losses (-)"
+msgstr "4. Kambiyo Zararları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a294
+msgid "4. Inventories and Tangible Assets to Be Disposed of"
+msgstr "4. Elden Çıkarılacak Stoklar ve Maddi Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a503
+msgid "4. Negative Capital Adjustment Differences (-)"
+msgstr "4. Sermaye Düzeltmesi Olumsuz Farkları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a369
+msgid "4. Other Liabilities Payable"
+msgstr "4. Ödenecek Diğer Yükümlülükler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a118
+msgid "4. Other Marketable Securities"
+msgstr "4. Diğer Menkul Kıymetler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a436
+msgid "4. Other Miscellaneous Payables"
+msgstr "4. Diğer Çeşitli Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a548
+msgid "4. Other Profit Reserves"
+msgstr "4. Diğer Kâr Yedekleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a335
+msgid "4. Payables to Personnel"
+msgstr "4. Personele Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a253
+msgid "4. Plant, Machinery and Equipment"
+msgstr "4. Tesis, Makine ve Cihazlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a193
+msgid "4. Prepaid Taxes and Funds"
+msgstr "4. Peşin Ödenen Vergiler ve Fonlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a373
+msgid "4. Provision for Cost Expenses"
+msgstr "4. Maliyet Giderleri Karşılığı"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a135
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a235
+msgid "4. Receivables from Personnel"
+msgstr "4. Personelden Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a263
+msgid "4. Research and Development Costs"
+msgstr "4. Araştırma ve Geliştirme Giderleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a523
+msgid "4. Revaluation Increases of Participations"
+msgstr "4. İştirakler Yeniden Değerleme Artışları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a153
+msgid "4. Trade Goods"
+msgstr "4. Ticari Mallar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a124
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a224
+msgid "4. Unearned Finance Lease Interest Income (-)"
+msgstr "4. Kazanılmamış Finansal Kiralama Faiz Gelirleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a279
+msgid "5. Advances Given"
+msgstr "5. Verilen Avanslar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a524
+msgid "5. Cost Increase Fund"
+msgstr "5. Maliyet Artışları Fonu"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a126
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a226
+msgid "5. Deposits and Guarantees Given"
+msgstr "5. Verilen Depozito ve Teminatlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a657
+msgid "5. Discount Interest Expenses (-)"
+msgstr "5. Reeskont Faiz Giderleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a437
+msgid "5. Discount on Other Notes Payable (-)"
+msgstr "5. Diğer Borç Senetleri Reeskontu (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a195
+msgid "5. Job Advances"
+msgstr "5. İş Avansları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a264
+msgid "5. Leasehold Improvements"
+msgstr "5. Özel Maliyetler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a157
+msgid "5. Other Inventories"
+msgstr "5. Diğer Stoklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a108
+msgid "5. Other Liquid Assets"
+msgstr "5. Diğer Hazır Değerler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a399
+msgid "5. Other Miscellaneous Liabilities"
+msgstr "5. Diğer Çeşitli Yabancı Kaynaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a336
+msgid "5. Other Miscellaneous Payables"
+msgstr "5. Diğer Çeşitli Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a136
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a236
+msgid "5. Other Miscellaneous Receivables"
+msgstr "5. Diğer Çeşitli Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a379
+msgid "5. Other Provisions for Liabilities and Expenses"
+msgstr "5. Diğer Borç ve Gider Karşılıkları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a407
+msgid "5. Other Securities Issued"
+msgstr "5. Çıkarılmış Diğer Menkul Kıymetler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a329
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a429
+msgid "5. Other Trade Payables"
+msgstr "5. Diğer Ticari Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a295
+msgid "5. Prepaid Taxes and Funds"
+msgstr "5. Peşin Ödenen Vergiler ve Fonlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a304
+msgid "5. Principal, Instalments and Interest of Bonds"
+msgstr "5. Tahvil Anapara Borç, Taksit ve Faizleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a119
+msgid "5. Provision for Impairment of Marketable Securities (-)"
+msgstr "5. Menkul Kıymetler Değer Düşüklüğü Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a244
+msgid "5. Provision for Impairment of Participations (-)"
+msgstr "5. İştirakler Sermaye Payları Değer Düşüklüğü Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a644
+msgid "5. Provisions No Longer Required"
+msgstr "5. Konusu Kalmayan Karşılıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a549
+msgid "5. Special Funds"
+msgstr "5. Özel Fonlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a254
+msgid "5. Vehicles"
+msgstr "5. Taşıtlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a305
+msgid "6. Bills and Notes Issued"
+msgstr "6. Çıkarılmış Bonolar ve Senetler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a438
+msgid "6. Deferred or Instalment Liabilities to the State"
+msgstr "6. Kamuya Olan Ertelenmiş veya Taksitlendirilmiş Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a337
+msgid "6. Discount on Other Notes Payable (-)"
+msgstr "6. Diğer Borç Senetleri Reeskontu (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a137
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a237
+msgid "6. Discount on Other Notes Receivable (-)"
+msgstr "6. Diğer Alacak Senetleri Reeskontu (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a255
+msgid "6. Furniture and Fixtures"
+msgstr "6. Demirbaşlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a645
+msgid "6. Gains on Sale of Marketable Securities"
+msgstr "6. Menkul Kıymet Satış Kârları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a658
+msgid "6. Inflation Adjustment Losses (-)"
+msgstr "6. Enflasyon Düzeltmesi Zararları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a408
+msgid "6. Issue Discount on Securities (-)"
+msgstr "6. Menkul Kıymetler İhraç Farkı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a529
+msgid "6. Other Capital Reserves"
+msgstr "6. Diğer Sermaye Yedekleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a267
+msgid "6. Other Intangible Fixed Assets"
+msgstr "6. Diğer Maddi Olmayan Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a297
+msgid "6. Other Miscellaneous Non-Current Assets"
+msgstr "6. Diğer Çeşitli Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a127
+msgid "6. Other Trade Receivables"
+msgstr "6. Diğer Ticari Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a196
+msgid "6. Personnel Advances"
+msgstr "6. Personel Avansları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a229
+msgid "6. Provision for Doubtful Receivables (-)"
+msgstr "6. Şüpheli Alacaklar Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a158
+msgid "6. Provision for Impairment of Inventories (-)"
+msgstr "6. Stok Değer Düşüklüğü Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a245
+msgid "6. Subsidiaries"
+msgstr "6. Bağlı Ortaklıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a268
+msgid "7. Accumulated Amortisation (-)"
+msgstr "7. Birikmiş Amortismanlar (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a159
+msgid "7. Advances Given for Orders"
+msgstr "7. Verilen Sipariş Avansları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a246
+msgid "7. Capital Commitments to Subsidiaries (-)"
+msgstr "7. Bağlı Ortaklıklara Sermaye Taahhütleri (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a197
+msgid "7. Count and Delivery Shortages"
+msgstr "7. Sayım ve Tesellüm Noksanları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a128
+msgid "7. Doubtful Trade Receivables"
+msgstr "7. Şüpheli Ticari Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a646
+msgid "7. Foreign Exchange Gains"
+msgstr "7. Kambiyo Kârları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a138
+msgid "7. Other Doubtful Receivables"
+msgstr "7. Şüpheli Diğer Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a409
+msgid "7. Other Financial Liabilities"
+msgstr "7. Diğer Mali Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a659
+msgid "7. Other Ordinary Expenses and Losses (-)"
+msgstr "7. Diğer Olağan Gider ve Zararlar (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a306
+msgid "7. Other Securities Issued"
+msgstr "7. Çıkarılmış Diğer Menkul Kıymetler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a256
+msgid "7. Other Tangible Fixed Assets"
+msgstr "7. Diğer Maddi Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a298
+msgid "7. Provision for Impairment of Inventories (-)"
+msgstr "7. Stok Değer Düşüklüğü Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a239
+msgid "7. Provision for Other Doubtful Receivables (-)"
+msgstr "7. Şüpheli Diğer Alacaklar Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a257
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a299
+msgid "8. Accumulated Depreciation (-)"
+msgstr "8. Birikmiş Amortismanlar (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a269
+msgid "8. Advances Given"
+msgstr "8. Verilen Avanslar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a647
+msgid "8. Discount Interest Income"
+msgstr "8. Reeskont Faiz Gelirleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a308
+msgid "8. Issue Discount on Securities (-)"
+msgstr "8. Menkul Kıymetler İhraç Farkı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a198
+msgid "8. Other Miscellaneous Current Assets"
+msgstr "8. Diğer Çeşitli Dönen Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a129
+msgid "8. Provision for Doubtful Trade Receivables (-)"
+msgstr "8. Şüpheli Ticari Alacaklar Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a247
+msgid "8. Provision for Impairment of Subsidiaries (-)"
+msgstr "8. Bağlı Ortaklıklar Sermaye Payları Değer Düşüklüğü Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a139
+msgid "8. Provision for Other Doubtful Receivables (-)"
+msgstr "8. Şüpheli Diğer Alacaklar Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a258
+msgid "9. Construction in Progress"
+msgstr "9. Yapılmakta Olan Yatırımlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_a648
+msgid "9. Inflation Adjustment Gains"
+msgstr "9. Enflasyon Düzeltmesi Kârları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a248
+msgid "9. Other Financial Fixed Assets"
+msgstr "9. Diğer Mali Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a309
+msgid "9. Other Financial Liabilities"
+msgstr "9. Diğer Mali Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_a199
+msgid "9. Provision for Other Current Assets (-)"
+msgstr "9. Diğer Dönen Varlıklar Karşılığı (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g30
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g40
+msgid "A. Financial Liabilities"
+msgstr "A. Mali Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g60
+msgid "A. GROSS SALES"
+msgstr "A. BRÜT SATIŞLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g10
+msgid "A. Liquid Assets"
+msgstr "A. Hazır Değerler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g50
+msgid "A. Paid-in Capital"
+msgstr "A. Ödenmiş Sermaye"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g22
+msgid "A. Trade Receivables"
+msgstr "A. Ticari Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_h_assets
+msgid "ASSETS"
+msgstr "AKTİF (VARLIKLAR)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_out_assets
+msgid "Accounts outside the uniform chart (assets)"
+msgstr "Tekdüzen hesap planında yeri olmayan hesaplar (aktif)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_out_liabs
+msgid "Accounts outside the uniform chart (liabilities and equity)"
+msgstr "Tekdüzen hesap planında yeri olmayan hesaplar (pasif)"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__target_move__all
+msgid "All Entries"
+msgstr "Tüm Kayıtlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g52
+msgid "B. Capital Reserves"
+msgstr "B. Sermaye Yedekleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g11
+msgid "B. Marketable Securities"
+msgstr "B. Menkul Kıymetler"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g23
+msgid "B. Other Receivables"
+msgstr "B. Diğer Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g61
+msgid "B. SALES DEDUCTIONS (-)"
+msgstr "B. SATIŞ İNDİRİMLERİ (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g32
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g42
+msgid "B. Trade Payables"
+msgstr "B. Ticari Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__statement__balance
+#: model:ir.ui.menu,name:complete_l10n_tr_statements.tr_st_menu_balance
+msgid "Balance Sheet"
+msgstr "Bilanço"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.actions.act_window,name:complete_l10n_tr_statements.tr_st_action_balance
+msgid "Balance Sheet (Türkiye)"
+msgstr "Bilanço (Türkiye)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report,description:complete_l10n_tr_statements.tr_st_bs
+msgid "Balance sheet in the format of the MSUGT"
+msgstr "MSUGT biçiminde bilanço"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_complete_tr_statement_run__date_end
+msgid ""
+"Balance sheet: the balances up to this date. Income statement: the fiscal "
+"year up to this date, beside the same span of the previous year."
+msgstr "Bilanço: bu tarihe kadarki bakiyeler. Gelir tablosu: mali yılın başından bu tarihe kadar, önceki yılın aynı aralığıyla yan yana."
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_complete_tr_statement_run__previous
+msgid ""
+"Balance sheet: the previous period is the closing balance sheet of the "
+"previous fiscal year, or the balance sheet of the same date one year "
+"earlier."
+msgstr "Bilanço: önceki dönem, önceki mali yılın kapanış bilançosu ya da bir yıl önceki aynı tarihin bilançosudur."
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g24
+msgid "C. Financial Fixed Assets"
+msgstr "C. Mali Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_net_sales
+msgid "C. NET SALES"
+msgstr "C. NET SATIŞLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g33
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g43
+msgid "C. Other Payables"
+msgstr "C. Diğer Borçlar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g54
+msgid "C. Profit Reserves"
+msgstr "C. Kâr Yedekleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g12
+msgid "C. Trade Receivables"
+msgstr "C. Ticari Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__company_id
+msgid "Company"
+msgstr "Şirket"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__create_date
+msgid "Created on"
+msgstr "Oluşturulma"
+
+#. module: complete_l10n_tr_statements
+#. odoo-python
+#: code:addons/complete_l10n_tr_statements/wizard/statement_run.py:0
+msgid "Current Period"
+msgstr "Cari Dönem"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g34
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g44
+msgid "D. Advances Received"
+msgstr "D. Alınan Avanslar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g62
+msgid "D. COST OF SALES (-)"
+msgstr "D. SATIŞLARIN MALİYETİ (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g13
+msgid "D. Other Receivables"
+msgstr "D. Diğer Alacaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g57
+msgid "D. Retained Earnings of Previous Years"
+msgstr "D. Geçmiş Yıllar Kârları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g25
+msgid "D. Tangible Fixed Assets"
+msgstr "D. Maddi Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report,name:complete_l10n_tr_statements.tr_st_bs
+msgid "Detailed Balance Sheet (Türkiye)"
+msgstr "Ayrıntılı Bilanço"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report,name:complete_l10n_tr_statements.tr_st_is
+msgid "Detailed Income Statement (Türkiye)"
+msgstr "Ayrıntılı Gelir Tablosu"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.module.module,summary:base.module_complete_l10n_tr_statements
+msgid ""
+"Detailed balance sheet and income statement of Türkiye (MSUGT) on MIS "
+"Builder"
+msgstr "Türkiye'nin ayrıntılı bilançosu ve ayrıntılı gelir tablosu (MSUGT), MIS Builder ile"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_check
+msgid "Difference between assets and liabilities (check)"
+msgstr "Aktif ile pasif arasındaki fark (kontrol)"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_move__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_mis_report_instance__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g58
+msgid "E. Accumulated Losses of Previous Years (-)"
+msgstr "E. Geçmiş Yıllar Zararları (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g26
+msgid "E. Intangible Fixed Assets"
+msgstr "E. Maddi Olmayan Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g15
+msgid "E. Inventories"
+msgstr "E. Stoklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g35
+msgid "E. Long-Term Construction and Repair Progress Billings"
+msgstr "E. Yıllara Yaygın İnşaat ve Onarım Hakedişleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g63
+msgid "E. OPERATING EXPENSES (-)"
+msgstr "E. FAALİYET GİDERLERİ (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g47
+msgid "E. Provisions for Liabilities and Expenses"
+msgstr "E. Borç ve Gider Karşılıkları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_prior59
+msgid "Earlier years' result on 590/591 awaiting distribution"
+msgstr "590/591 hesaplarında dağıtım bekleyen geçmiş yıllar sonucu"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__date_end
+msgid "End Date"
+msgstr "Bitiş Tarihi"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__previous__fiscal_year_end
+msgid "End of the Previous Fiscal Year"
+msgstr "Önceki Mali Yılın Sonu"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__target_move
+msgid "Entries"
+msgstr "Kayıtlar"
+
+#. module: complete_l10n_tr_statements
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
+msgid "Excel"
+msgstr "Excel"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g27
+msgid "F. Assets Subject to Depletion"
+msgstr "F. Özel Tükenmeye Tabi Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g48
+msgid "F. Deferred Income and Expense Accruals for Following Years"
+msgstr "F. Gelecek Yıllara Ait Gelirler ve Gider Tahakkukları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g17
+msgid "F. Long-Term Construction and Repair Costs"
+msgstr "F. Yıllara Yaygın İnşaat ve Onarım Maliyetleri"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g59
+msgid "F. Net Profit (Loss) for the Period"
+msgstr "F. Dönem Net Kârı (Zararı)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g64
+msgid "F. ORDINARY INCOME AND GAINS FROM OTHER ACTIVITIES"
+msgstr "F. DİĞER FAALİYETLERDEN OLAĞAN GELİR VE KÂRLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g36
+msgid "F. Taxes and Other Liabilities Payable"
+msgstr "F. Ödenecek Vergi ve Diğer Yükümlülükler"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model,name:complete_l10n_tr_statements.model_complete_tr_statement_run
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
+msgid "Financial Statement of Türkiye"
+msgstr "Türkiye Mali Tablosu"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.ui.menu,name:complete_l10n_tr_statements.tr_st_menu_root
+msgid "Financial Statements (Türkiye)"
+msgstr "Mali Tablolar (Türkiye)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g65
+msgid "G. ORDINARY EXPENSES AND LOSSES FROM OTHER ACTIVITIES (-)"
+msgstr "G. DİĞER FAALİYETLERDEN OLAĞAN GİDER VE ZARARLAR (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g49
+msgid "G. Other Long-Term Liabilities"
+msgstr "G. Diğer Uzun Vadeli Yabancı Kaynaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g18
+msgid "G. Prepaid Expenses and Income Accruals for Following Months"
+msgstr "G. Gelecek Aylara Ait Giderler ve Gelir Tahakkukları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g28
+msgid "G. Prepaid Expenses and Income Accruals for Following Years"
+msgstr "G. Gelecek Yıllara Ait Giderler ve Gelir Tahakkukları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g37
+msgid "G. Provisions for Liabilities and Expenses"
+msgstr "G. Borç ve Gider Karşılıkları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_gross_profit
+msgid "GROSS PROFIT OR LOSS ON SALES"
+msgstr "BRÜT SATIŞ KÂRI VEYA ZARARI"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g38
+msgid "H. Deferred Income and Expense Accruals for Following Months"
+msgstr "H. Gelecek Aylara Ait Gelirler ve Gider Tahakkukları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g66
+msgid "H. FINANCE EXPENSES (-)"
+msgstr "H. FİNANSMAN GİDERLERİ (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g19
+msgid "H. Other Current Assets"
+msgstr "H. Diğer Dönen Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g29
+msgid "H. Other Non-Current Assets"
+msgstr "H. Diğer Duran Varlıklar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_c1
+msgid "I. CURRENT ASSETS"
+msgstr "I. DÖNEN VARLIKLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g67
+msgid "I. EXTRAORDINARY INCOME AND GAINS"
+msgstr "I. OLAĞANDIŞI GELİR VE KÂRLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_g39
+msgid "I. Other Short-Term Liabilities"
+msgstr "I. Diğer Kısa Vadeli Yabancı Kaynaklar"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_move__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_mis_report_instance__id
+msgid "ID"
+msgstr "ID"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_c2
+msgid "II. NON-CURRENT ASSETS"
+msgstr "II. DURAN VARLIKLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_c3
+msgid "III. SHORT-TERM LIABILITIES"
+msgstr "III. KISA VADELİ YABANCI KAYNAKLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_c4
+msgid "IV. LONG-TERM LIABILITIES"
+msgstr "IV. UZUN VADELİ YABANCI KAYNAKLAR"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__statement__income
+#: model:ir.ui.menu,name:complete_l10n_tr_statements.tr_st_menu_income
+msgid "Income Statement"
+msgstr "Gelir Tablosu"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.actions.act_window,name:complete_l10n_tr_statements.tr_st_action_income
+msgid "Income Statement (Türkiye)"
+msgstr "Gelir Tablosu (Türkiye)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report,description:complete_l10n_tr_statements.tr_st_is
+msgid "Income statement in the format of the MSUGT"
+msgstr "MSUGT biçiminde gelir tablosu"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g68
+msgid "J. EXTRAORDINARY EXPENSES AND LOSSES (-)"
+msgstr "J. OLAĞANDIŞI GİDER VE ZARARLAR (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model,name:complete_l10n_tr_statements.model_account_move
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_g69
+msgid "K. PROVISIONS FOR TAX AND OTHER LEGAL LIABILITIES ON PERIOD PROFIT (-)"
+msgstr "K. DÖNEM KÂRI VERGİ VE DİĞER YASAL YÜKÜMLÜLÜK KARŞILIKLARI (-)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_h_liabs
+msgid "LIABILITIES AND EQUITY"
+msgstr "PASİF (KAYNAKLAR)"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model,name:complete_l10n_tr_statements.model_mis_report_instance
+msgid "MIS Report Instance"
+msgstr "MIS Rapor Örneği"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_net_profit
+msgid "NET PROFIT OR LOSS FOR THE PERIOD"
+msgstr "DÖNEM NET KÂRI VEYA ZARARI"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_operating_profit
+msgid "OPERATING PROFIT OR LOSS"
+msgstr "FAALİYET KÂRI VEYA ZARARI"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_ordinary_profit
+msgid "ORDINARY PROFIT OR LOSS"
+msgstr "OLAĞAN KÂR VEYA ZARAR"
+
+#. module: complete_l10n_tr_statements
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
+msgid "PDF"
+msgstr "PDF"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_period_profit
+msgid "PROFIT OR LOSS FOR THE PERIOD"
+msgstr "DÖNEM KÂRI VEYA ZARARI"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__target_move__posted
+msgid "Posted Entries"
+msgstr "Kesinleşmiş Kayıtlar"
+
+#. module: complete_l10n_tr_statements
+#. odoo-python
+#: code:addons/complete_l10n_tr_statements/wizard/statement_run.py:0
+msgid "Previous Period"
+msgstr "Önceki Dönem"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__previous
+msgid "Previous Period Column"
+msgstr "Önceki Dönem Sütunu"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_bank_statement_line__tr_st_result_closing
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_account_move__tr_st_result_closing
+msgid "Result Closing Entry (Türkiye)"
+msgstr "Sonuç Kapanış Kaydı (Türkiye)"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_is_is_outside
+msgid "Result accounts outside the uniform chart"
+msgstr "Tekdüzen hesap planında yeri olmayan sonuç hesapları"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_prior
+msgid "Result of earlier years"
+msgstr "Geçmiş yıllar sonucu"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_res_prev
+msgid "Result of earlier years not yet closed"
+msgstr "Henüz kapatılmamış geçmiş yıllar sonucu"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_year_result
+msgid "Result of the year"
+msgstr "Dönem sonucu"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_cur59
+msgid "Result of the year closed to 590/591"
+msgstr "590/591 hesaplarına kapatılmış dönem sonucu"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_res_cur
+msgid "Result of the year not yet closed"
+msgstr "Henüz kapatılmamış dönem sonucu"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields.selection,name:complete_l10n_tr_statements.selection__complete_tr_statement_run__previous__same_date
+msgid "Same Date One Year Earlier"
+msgstr "Bir Yıl Önceki Aynı Tarih"
+
+#. module: complete_l10n_tr_statements
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
+msgid "Show"
+msgstr "Göster"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__show_all_lines
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_mis_report_instance__tr_st_show_all_lines
+msgid "Show All Lines"
+msgstr "Tüm Satırları Göster"
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_complete_tr_statement_run__show_all_lines
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_mis_report_instance__tr_st_show_all_lines
+msgid ""
+"Show the lines without amounts too, as the printed form of the communiqué "
+"does."
+msgstr "Tutarı olmayan satırları da göster; tebliğin basılı biçiminde olduğu gibi."
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,field_description:complete_l10n_tr_statements.field_complete_tr_statement_run__statement
+msgid "Statement"
+msgstr "Mali Tablo"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_total_assets
+msgid "TOTAL ASSETS"
+msgstr "AKTİF (VARLIKLAR) TOPLAMI"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_total_liabs
+msgid "TOTAL LIABILITIES AND EQUITY"
+msgstr "PASİF (KAYNAKLAR) TOPLAMI"
+
+#. module: complete_l10n_tr_statements
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
+msgid ""
+"The balance sheet shows the balances up to the end date, beside the previous\n"
+"                    period. The result of the year shows on Dönem Net Kârı (Zararı), also before\n"
+"                    the closing; last year's result awaiting distribution on Geçmiş Yıllar."
+msgstr ""
+"Bilanço, bitiş tarihine kadarki bakiyeleri önceki dönemle yan yana gösterir.\n"
+"                    Dönemin sonucu, kapanıştan önce de Dönem Net Kârı (Zararı) satırındadır;\n"
+"                    dağıtım bekleyen geçen yıl sonucu Geçmiş Yıllar satırlarındadır."
+
+#. module: complete_l10n_tr_statements
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_account_bank_statement_line__tr_st_result_closing
+#: model:ir.model.fields,help:complete_l10n_tr_statements.field_account_move__tr_st_result_closing
+msgid ""
+"The entry has a line on 690 or 692: it transfers the period's result and is "
+"left out of the income statement."
+msgstr "Kaydın 690 ya da 692 hesabında satırı var: dönem sonucunu aktarır ve gelir tablosuna alınmaz."
+
+#. module: complete_l10n_tr_statements
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_statements.tr_st_run_view_form
+msgid ""
+"The income statement covers the fiscal year up to the end date, beside the\n"
+"                    same span of the previous year. Closing entries (690, 692) are left out."
+msgstr ""
+"Gelir tablosu, mali yılın başından bitiş tarihine kadarki dönemi önceki yılın\n"
+"                    aynı aralığıyla yan yana gösterir. Kapanış kayıtları (690, 692) dahil edilmez."
+
+#. module: complete_l10n_tr_statements
+#: model:ir.module.module,shortdesc:base.module_complete_l10n_tr_statements
+msgid "Türkiye - Financial Statements"
+msgstr "Türkiye - Mali Tablolar"
+
+#. module: complete_l10n_tr_statements
+#: model:mis.report.kpi,description:complete_l10n_tr_statements.tr_st_bs_c5
+msgid "V. EQUITY"
+msgstr "V. ÖZ KAYNAKLAR"
+
+#. module: complete_l10n_tr_statements
+#. odoo-python
+#: code:addons/complete_l10n_tr_statements/wizard/statement_run.py:0
+msgid "You may not run the statement of %s."
+msgstr "%s şirketinin mali tablosunu alamazsınız."

@@ -1,0 +1,52 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_reflection_rule_list" model="ir.ui.view">
+        <field name="name">complete.tr.reflection.rule.list</field>
+        <field name="model">complete.tr.reflection.rule</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <header>
+                    <button name="action_tr_load_defaults" type="object" string="Load the Default Rules" display="always"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="cost_prefixes"/>
+                <field name="reflection_prefix"/>
+                <field name="target_prefix"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="tr_reflection_rule_search" model="ir.ui.view">
+        <field name="name">complete.tr.reflection.rule.search</field>
+        <field name="model">complete.tr.reflection.rule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="cost_prefixes"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="tr_reflection_rule_action" model="ir.actions.act_window">
+        <field name="name">Cost Reflection Rules (7/A)</field>
+        <field name="path">tr-cost-reflection-rules</field>
+        <field name="res_model">complete.tr.reflection.rule</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No cost reflection rule yet</p>
+            <p>Each rule closes a cost group of class 7 through its reflection account to the account the uniform chart names. Load the default rules to start.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="tr_reflection_rule_menu"
+        parent="account_fiscal_year_closing.menu_account_fiscalyear_closing_configuration"
+        sequence="20"
+        action="tr_reflection_rule_action"
+    />
+</odoo>

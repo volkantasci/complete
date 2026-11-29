@@ -1,0 +1,113 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_closing_form" model="ir.ui.view">
+        <field name="name">account.fiscalyear.closing.form.tr</field>
+        <field name="model">account.fiscalyear.closing</field>
+        <field name="inherit_id" ref="account_fiscal_year_closing.view_account_fiscalyear_closing_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_calculate']" position="attributes">
+                <attribute name="invisible">tr_stepwise or state not in ['draft']</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_recalculate']" position="attributes">
+                <attribute name="invisible">tr_stepwise or state not in ['calculated']</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_post']" position="attributes">
+                <attribute name="invisible">tr_stepwise or not move_config_ids or state not in ['calculated']</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='button_cancel']" position="attributes">
+                <attribute name="invisible">state not in ['calculated', 'posted'] or (tr_stepwise and state == 'posted')</attribute>
+            </xpath>
+            <xpath expr="//sheet/group[1]" position="after">
+                <field name="tr_stepwise" invisible="1"/>
+                <field name="tr_currency_id" invisible="1"/>
+                <field name="tr_tax_locked" invisible="1"/>
+                <group name="tr_options" string="Year-end steps (Türkiye)" invisible="not tr_stepwise">
+                    <group>
+                        <field name="tr_tax_provision" readonly="tr_tax_locked or state in ['posted', 'cancelled']"/>
+                    </group>
+                    <group>
+                        <field name="tr_loss_to_580" readonly="state in ['posted', 'cancelled']"/>
+                        <field name="tr_profit_to_570" readonly="state in ['posted', 'cancelled']"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/list/field[@name='journal_id']" position="after">
+                <field name="tr_step" column_invisible="not parent.tr_stepwise" optional="hide"
+                       readonly="1" force_save="1"/>
+                <field name="move_id" column_invisible="not parent.tr_stepwise" string="Entry"/>
+                <field name="tr_state" column_invisible="not parent.tr_stepwise" widget="badge"
+                       decoration-muted="tr_state == 'todo'" decoration-warning="tr_state == 'draft'"
+                       decoration-success="tr_state in ('posted', 'empty')"
+                       decoration-danger="tr_state == 'reversed'"/>
+                <button name="action_tr_generate" type="object" string="Generate" icon="settings"
+                        class="btn-link" context="{'tr_open_move': True}"
+                        invisible="not tr_step or tr_state not in ('todo', 'reversed')"/>
+                <button name="action_tr_open_move" type="object" string="Review" icon="search"
+                        class="btn-link" invisible="not move_id or tr_state != 'draft'"/>
+                <button name="action_tr_post" type="object" string="Post" icon="check"
+                        class="btn-link" invisible="tr_state != 'draft'"/>
+                <button name="action_tr_discard" type="object" string="Discard" icon="delete"
+                        class="btn-link" invisible="tr_state != 'draft'"/>
+                <button name="action_tr_reverse" type="object" string="Reverse" icon="undo"
+                        class="btn-link" invisible="tr_state not in ('posted', 'empty')"
+                        confirm="This posts a reversing entry for this step. Continue?"/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='year']" position="attributes">
+                <attribute name="options">{'enable_formatting': false}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/list/field[@name='journal_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/form//field[@name='move_type']" position="after">
+                <field name="tr_step" readonly="1" force_save="1" invisible="not tr_step"/>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/list/field[@name='code']" position="attributes">
+                <attribute name="column_invisible">parent.tr_stepwise</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/list/field[@name='inverse']" position="attributes">
+                <attribute name="column_invisible">parent.tr_stepwise</attribute>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/list/field[@name='move_type']" position="attributes">
+                <attribute name="column_invisible">parent.tr_stepwise</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tr_closing_template_form" model="ir.ui.view">
+        <field name="name">account.fiscalyear.closing.template.form.tr</field>
+        <field name="model">account.fiscalyear.closing.template</field>
+        <field name="inherit_id" ref="account_fiscal_year_closing.view_account_fiscalyear_closing_template_form"/>
+        <field name="arch" type="xml">
+            <field name="check_draft_moves" position="after">
+                <field name="tr_stepwise"/>
+            </field>
+            <xpath expr="//field[@name='move_config_ids']/list/field[@name='move_type']" position="after">
+                <field name="tr_step"/>
+            </xpath>
+            <xpath expr="//field[@name='move_config_ids']/form//field[@name='move_type']" position="after">
+                <field name="tr_step"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="tr_closing_action" model="ir.actions.act_window">
+        <field name="name">Year-end Closing (Türkiye)</field>
+        <field name="path">tr-year-end-closing</field>
+        <field name="res_model">account.fiscalyear.closing</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('closing_template_id.tr_stepwise', '=', True)]</field>
+        <field name="context" eval="{'default_closing_template_id': ref('tr_year_end_template')}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Start the year-end closing</p>
+            <p>The year-end entries of the uniform chart, step by step: reflection of the cost accounts, closing of the income statement to 690, tax provision and net result, transfer to 590 or 591, the closing entry and the opening entry. Each step makes a draft entry for review that you post yourself.</p>
+        </field>
+    </record>
+
+    <menuitem
+        id="tr_closing_menu"
+        parent="account.menu_finance_entries"
+        sequence="91"
+        action="tr_closing_action"
+    />
+</odoo>

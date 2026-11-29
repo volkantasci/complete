@@ -1,8 +1,8 @@
 # Complete
 
-Complete rebuilds the functionality and the look of Odoo Enterprise features as free modules for Odoo Community Edition. Every module is licensed AGPL-3.0-only, targets the latest Odoo release line (currently 20.0), and ships with tests, documentation, and Complete's own screenshots.
+Complete rebuilds the functionality and the look of Odoo Enterprise features as free modules for Odoo Community Edition, complemented by Odoo 20.0 ports of OCA modules (`oca/`) and original statutory modules built from public regulations (`addons/`). Every original module is licensed AGPL-3.0-only (ported OCA modules keep their upstream AGPL-3.0 or LGPL-3.0 licence), targets the latest Odoo release line (currently 20.0), and ships with tests, documentation, and Complete's own screenshots.
 
-Complete contains no Odoo Enterprise code; every module is written from behavioural specifications through a clean-room process.
+Complete contains no Odoo Enterprise code; every module comes from a clean-room behavioural spec, an upstream OCA repository, or public regulations and standards.
 
 Read the [process description](docs/process.md) to see how that works, the [licensing notes](docs/licensing.md) for what may and may not enter the repository, and [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
 
@@ -15,7 +15,7 @@ Read the [process description](docs/process.md) to see how that works, the [lice
 | Gateway admin UI | Administration UI for the AI and OCR gateway | Built; deployment pending |
 | 1 — Platform | Web shell, Gantt, grid, cohort and map views, spreadsheet, worksheet, data cleaning | In progress: the web shell's home menu, top bar and colour scheme, the theme with its dark scheme, the mobile bridge, and the Gantt view's read-only display, its creating, planning, opening and deleting of records, its moving, copying and resizing of pills, its selecting of several cells, creating of several records and side panel of records to schedule, its dependencies between records, with arrows, buffers and rescheduling, the Gantt view of the tracks of Events, the Gantt views of Attendances with their employee rows, their display and what a user does in them, and the Gantt views of Time Off, where a user opens, changes, approves, refuses, deletes, moves, resizes and splits leaves, with creating them there still to follow, are done |
 | 2 — AI and OCR | Gateway extensions, `complete_ai_gateway`, OCR, AI core and bridges | Planned |
-| 3 — Finance | Report engine, reconciliation, assets, budgets, payment files, bank imports, compliance | Planned |
+| 3 — Finance & Türkiye | 25 OCA 20.0 accounting modules (`oca/`) + Türkiye statutory modules (`complete_l10n_tr_*`: statements, closing, books, TCMB rates, revaluation, cheques; next: declarations, Nilvera e-Fatura/e-Arşiv, e-Defter) | In progress: 25 OCA modules (100 % Turkish) and 6 Türkiye modules built and tested (762 tests passing; Turkish statutory placements await certified accountant review); see the [accounting guide](docs/modules/accounting.md) |
 | 4 — Services | Helpdesk, Planning, Field Service, Project Enterprise, Timesheets, Appointments | Planned |
 | 5 — Productivity | Documents, Knowledge, Sign, meeting rooms | Planned |
 | 6 — Operations | Quality, PLM, barcode, work orders, MPS, maintenance, inventory | Planned |

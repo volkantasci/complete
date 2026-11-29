@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Validate addon manifests."""
+"""Validate the manifests of the modules in addons/ and oca/."""
 
 from __future__ import annotations
 
@@ -30,6 +30,7 @@ COMPATIBILITY_NAMES = frozenset({
     "hr_holidays_gantt",  # slice 002e-gantt-time-off-views
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
+OCA_AUTHOR = "Odoo Community Association"
 
 
 def addon_dirs(addons: Path) -> list[Path]:
@@ -48,6 +49,17 @@ def addon_dirs(addons: Path) -> list[Path]:
     return sorted(modules)
 
 
+def _load_manifest(manifest: Path) -> tuple[dict | None, str | None]:
+    """Return the manifest dict, or ``None`` and the reason it cannot be read."""
+    try:
+        data = ast.literal_eval(manifest.read_text(encoding="utf-8"))
+    except (ValueError, SyntaxError) as exc:
+        return None, f"manifest is not a literal dict ({exc})"
+    if not isinstance(data, dict):
+        return None, "manifest is not a dict"
+    return data, None
+
+
 def check_manifests(addons: Path) -> list[str]:
     problems = []
     known = tracked_files(addons)
@@ -59,13 +71,9 @@ def check_manifests(addons: Path) -> list[str]:
         if not manifest.is_file() or (known is not None and f"{name}/__manifest__.py" not in known):
             problems.append(f"{name}: __manifest__.py missing")
             continue
-        try:
-            data = ast.literal_eval(manifest.read_text(encoding="utf-8"))
-        except (ValueError, SyntaxError) as exc:
-            problems.append(f"{name}: manifest is not a literal dict ({exc})")
-            continue
-        if not isinstance(data, dict):
-            problems.append(f"{name}: manifest is not a dict")
+        data, error = _load_manifest(manifest)
+        if data is None:
+            problems.append(f"{name}: {error}")
             continue
         if not str(data.get("version", "")).startswith("20.0."):
             problems.append(f"{name}: version must start with 20.0.")
@@ -76,8 +84,58 @@ def check_manifests(addons: Path) -> list[str]:
     return problems
 
 
+def oca_module_dirs(oca: Path, *, include_untracked: bool = False) -> list[Path]:
+    """Return the module directories under ``oca/``: those that hold a ``__manifest__.py``.
+
+    With git, only a manifest that git knows (tracked or staged) counts, unless
+    ``include_untracked`` is set; files such as ``oca/SOURCES.md`` and dot
+    directories are skipped. A missing directory has no modules.
+    """
+    oca = Path(oca)
+    if not oca.is_dir():
+        return []
+    known = None if include_untracked else tracked_files(oca)
+    modules = []
+    for path in sorted(oca.iterdir()):
+        if not path.is_dir() or path.name.startswith("."):
+            continue
+        if not (path / "__manifest__.py").is_file():
+            continue
+        if known is not None and f"{path.name}/__manifest__.py" not in known:
+            continue
+        modules.append(path)
+    return modules
+
+
+def check_oca_manifests(oca: Path) -> list[str]:
+    """Check the manifests of the modules ported from the OCA.
+
+    Any module name is allowed (modules keep their upstream names). ``installable``
+    may be absent: Odoo then treats the module as installable, so absent counts as true.
+    """
+    problems = []
+    for module in oca_module_dirs(oca):
+        name = f"oca/{module.name}"
+        data, error = _load_manifest(module / "__manifest__.py")
+        if data is None:
+            problems.append(f"{name}: {error}")
+            continue
+        if not str(data.get("version", "")).startswith("20.0."):
+            problems.append(
+                f"{name}: version must start with 20.0. (20.0 + upstream's last three numbers)"
+            )
+        if data.get("license") not in LICENSES:
+            problems.append(f"{name}: license must be one of {sorted(LICENSES)}")
+        if data.get("installable", True) is not True:
+            problems.append(f"{name}: installable must be true (or absent)")
+        author = data.get("author")
+        if not isinstance(author, str) or OCA_AUTHOR not in author:
+            problems.append(f"{name}: author must name the {OCA_AUTHOR} (OCA)")
+    return problems
+
+
 def main() -> int:
-    problems = check_manifests(Path.cwd() / "addons")
+    problems = check_manifests(Path.cwd() / "addons") + check_oca_manifests(Path.cwd() / "oca")
     for problem in problems:
         print(problem)
     return 1 if problems else 0

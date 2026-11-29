@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 import re
+import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -71,6 +72,33 @@ def test_ci_failure_check_ignores_database_messages_odoo_handles():
     pattern = _module_test_pattern(r"if grep -E")
     assert not re.search(pattern, "ERROR: cannot execute INSERT in a read-only transaction")
     assert not re.search(pattern, SUMMARY_LINE.format(0, 0, 108))
+
+
+def test_ci_checks_job_runs_the_sources_check():
+    assert "- run: python -m tools.check_sources\n" in WORKFLOW.read_text()
+
+
+def test_ci_odoo_job_lists_the_modules_of_addons_and_oca(tmp_path):
+    # Run the job's module-list lines on a small tree: addons/ directories and oca/
+    # directories with a manifest count; oca/SOURCES.md and dot directories do not.
+    text = WORKFLOW.read_text()
+    lines = [
+        line.strip()
+        for line in text.splitlines()
+        if re.match(r"\s*(addons|oca|modules)=\$\(", line)
+    ]
+    assert len(lines) == 3, lines
+    for path in ("addons/.git", "addons/complete_a", "oca/date_range", "oca/notes", "oca/.x"):
+        (tmp_path / path).mkdir(parents=True)
+    (tmp_path / "oca/date_range/__manifest__.py").write_text("{}\n")
+    (tmp_path / "oca/.x/__manifest__.py").write_text("{}\n")
+    (tmp_path / "oca/SOURCES.md").write_text("x\n")
+    script = "\n".join([*lines, 'echo "$modules"'])
+    result = subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", script],
+        cwd=tmp_path, capture_output=True, text=True, check=True,
+    )
+    assert result.stdout.strip() == "complete_a,date_range"
 
 
 def test_ci_requires_a_passing_test_summary():

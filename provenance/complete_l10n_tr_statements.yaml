@@ -1,0 +1,114 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_statements
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_statements.md
+public_sources:
+- MSUGT — Muhasebe Sistemi Uygulama Genel Tebliği Sıra No. 1 (Tekdüzen Hesap Planı,
+  Ayrıntılı Bilanço ve Ayrıntılı Gelir Tablosu)
+- Odoo 20 Community l10n_tr uniform chart of accounts and OCA mis_builder
+implementer_sessions:
+- 0ecd5e64-c6b2-4d0e-b4dc-ff012fad86e2
+overlap:
+  ratio: 0.0099
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 783
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 837
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 846
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 855
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 873
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 882
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 909
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 927
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 945
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 981
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1017
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1026
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1134
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1197
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1215
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1287
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1296
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1431
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1467
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1557
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1647
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1692
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1701
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1737
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1782
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1827
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1917
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 1926
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 2007
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 2097
+    reason: generic MIS report XML sequence field
+  - file: addons/complete_l10n_tr_statements/data/mis_report_tr_statements.xml
+    line: 2187
+    reason: generic MIS report XML sequence field
+dates:
+  implemented: '2026-11-25'
+  verified: '2026-11-26'
+approvals:
+- 'owner: accounting sprint approved (2026-11-25)'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'

@@ -31,6 +31,20 @@ REQUIRED_PROVENANCE_KEYS = (
     "dates.verified",
     "approvals",
 )
+REQUIRED_REGULATORY_KEYS = (
+    "module",
+    "track",
+    "design_doc",
+    "public_sources",
+    "implementer_sessions",
+    "overlap.ratio",
+    "overlap.longest_run",
+    "overlap.reviewed_matches",
+    "dates.implemented",
+    "dates.verified",
+    "approvals",
+)
+VALID_TRACKS = ("clean_room", "regulatory")
 MAX_RATIO = 0.05
 MAX_RUN = 5  # exclusive
 
@@ -70,9 +84,23 @@ def check_provenance(addons: Path, provenance: Path) -> list[str]:
         if not isinstance(record, dict):
             problems.append(f"{name}: provenance record is not a mapping")
             continue
-        for key in REQUIRED_PROVENANCE_KEYS:
+        track = record.get("track", "clean_room")
+        if track not in VALID_TRACKS:
+            problems.append(f"{name}: unknown provenance track: {track!r}")
+            continue
+        required_keys = (
+            REQUIRED_REGULATORY_KEYS if track == "regulatory" else REQUIRED_PROVENANCE_KEYS
+        )
+        for key in required_keys:
             if not _lookup(record, key)[0]:
                 problems.append(f"{name}: provenance key missing: {key}")
+        if track == "regulatory":
+            found_doc, doc_val = _lookup(record, "design_doc")
+            if found_doc and (not isinstance(doc_val, str) or not doc_val.strip()):
+                problems.append(f"{name}: design_doc must be a non-empty string")
+            found_src, src_val = _lookup(record, "public_sources")
+            if found_src and (not isinstance(src_val, list) or not src_val):
+                problems.append(f"{name}: public_sources must be a non-empty list")
         found, ratio = _lookup(record, "overlap.ratio")
         if found and (not _is_number(ratio) or not 0 <= ratio <= MAX_RATIO):
             problems.append(f"{name}: overlap.ratio {ratio} exceeds {MAX_RATIO}")

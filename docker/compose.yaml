@@ -1,7 +1,7 @@
 services:
   db:
     image: docker.io/pgvector/pgvector:pg17
-    shm_size: 512mb
+    shm_size: 1gb
     environment:
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
@@ -28,6 +28,8 @@ services:
     volumes:
       - odoo-data:/var/lib/odoo
       - ../addons:/mnt/extra-addons
+      - ../oca:/mnt/oca-addons
+      - ./odoo.conf:/etc/odoo/odoo.conf:ro
 
 volumes:
   db-data:
