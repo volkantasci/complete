@@ -1,8 +1,8 @@
 # Every hook is local and runs a tool that is already installed, so the hooks need no
 # network: sandboxed sessions cannot download hook repositories. ruff is the version
 # that requirements-dev.txt pins, run from the repository's .venv.
-# oca/ holds modules ported from the OCA; they keep their upstream style.
-exclude: ^oca/
+# oca/ and upstream/ hold ported open-source modules; they keep their upstream style.
+exclude: ^(oca|upstream)/
 repos:
   - repo: local
     hooks:

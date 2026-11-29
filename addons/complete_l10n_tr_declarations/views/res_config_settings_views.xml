@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="tr_declarations_settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.tr.declarations</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='bank_cash']/.." position="after">
+                <block title="Tax Declarations — GİB e-Beyanname (Türkiye)" id="tr_declarations_settings">
+                    <setting id="tr_gib_identity_setting" string="GİB Taxpayer &amp; Preparer Identity"
+                             company_dependent="1"
+                             help="Identification fields written into the e-Beyanname XML header (EBYN.xsd).">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="tr_gib_vd_kodu" class="col-lg-5 o_light_label"/>
+                                <field name="tr_gib_vd_kodu" placeholder="034247"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_gib_phone_area" class="col-lg-5 o_light_label"/>
+                                <field name="tr_gib_phone_area" placeholder="212"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_gib_phone_number" class="col-lg-5 o_light_label"/>
+                                <field name="tr_gib_phone_number" placeholder="5551234"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_gib_tic_sicil_no" class="col-lg-5 o_light_label"/>
+                                <field name="tr_gib_tic_sicil_no"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_gib_preparer_partner_id" class="col-lg-5 o_light_label"/>
+                                <field name="tr_gib_preparer_partner_id"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_gib_hsv_sifat" class="col-lg-5 o_light_label"/>
+                                <field name="tr_gib_hsv_sifat"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="tr_gib_sube_no" class="col-lg-5 o_light_label"/>
+                                <field name="tr_gib_sube_no"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

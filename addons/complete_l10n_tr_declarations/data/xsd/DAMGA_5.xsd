@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="ISO-8859-9"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+	<xs:include schemaLocation="EBYN.xsd"/>
+	<xs:complexType name="beyanname_type">
+		<xs:sequence>
+			<xs:element name="genel" type="genel_type"/>
+			<xs:choice>
+				<xs:element name="beyanimYok" type="beyanimYok_type">
+					<xs:annotation>
+						<xs:documentation>
+							Damga Beyannamesinde beyan edilecek bilgi olmaması durumunda bu etiket kullanılır.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="ozel" type="ozel_type">
+					<xs:annotation>
+						<xs:documentation>
+							Damga Beyannamesinde beyan edilecek bilgi olması durumunda bu etiket kullanılır, Damga Beyannamesine özel bilgiler bu etiket altında toplanmıştır.
+						</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+		</xs:sequence>
+		<xs:attribute name="kodVer" type="xs:string" use="required"/>
+		<xs:attribute name="paraBirimi" type="xs:string"  use="optional"/>
+	</xs:complexType>
+	<xs:element name="beyanname" type="beyanname_type"/>
+	<xs:complexType name="ozel_type">
+		<xs:sequence>
+			<xs:element name="duzenlenenKagitlar" type="duzenlenenKagitlar_type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Bir Ay İçinde Düzenlenen Kağıtlar tablosunda satırlardaki bilgiler bu etiket altında toplanmıştır.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="toplamIcerdigiBelliPara" type="toplamTutar_type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosundaki, Toplam İptal Edilen Muameleler bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="toplamDamgaVergisi" type="toplamTutar_type">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosundaki, Toplam Tutar bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="duzenlenenKagitlar_type">
+		<xs:sequence>
+			<xs:element name="duzenlenenKagit" type="duzenlenenKagit_type" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>
+						Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="duzenlenenKagit_type">
+		<xs:sequence>
+			<xs:element name="siraNo" type="adet_type">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki Sıra No bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="duzenlemeTarihi" type="tarih_type">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki Düzenleme Tarihi bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="no" type="no_type">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki No bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="turu" type="turKodu_type">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki Türü bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="aciklama" type="aciklama_type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki Açıklama bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="icerdigiBelliPara" type="tutar_type" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki İçerdiği Belli Para bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="damgaVergisi" type="tutar_type">
+				<xs:annotation>
+					<xs:documentation>
+						Bu etiket, Bir Ay İçinde Düzenlenen Kağıtlar tablosunda her bir satırdaki Damga Vergisi bilgisini içerir.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:simpleType name="no_type">
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="20"/>
+			<xs:whiteSpace value="collapse"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="kagitTuru_type">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="100"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="aciklama_type">
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="256"/>
+		</xs:restriction>
+	</xs:simpleType>
+</xs:schema>

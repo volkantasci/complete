@@ -1,0 +1,111 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_report_tr_declaration" model="ir.actions.report">
+        <field name="name">Tax Declaration Summary (Türkiye)</field>
+        <field name="model">complete.tr.declaration</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_l10n_tr_declarations.report_declaration_document</field>
+        <field name="binding_model_id" ref="model_complete_tr_declaration"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_declaration_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>
+                            <span t-out="o.name"/>
+                            <small class="text-muted"> (<span t-out="o.schema_version"/>)</small>
+                        </h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong>Company:</strong> <span t-out="o.company_id.name"/><br/>
+                                <strong>Tax ID:</strong> <span t-out="o.company_id.vat or '-'"/>
+                            </div>
+                            <div class="col-6">
+                                <strong>Period:</strong>
+                                <span t-out="o.date_from"/> - <span t-out="o.date_to"/><br/>
+                                <strong>GİB XSD Status:</strong>
+                                <span t-if="o.xsd_valid">VALID</span>
+                                <span t-else="">NOT VALIDATED</span>
+                            </div>
+                        </div>
+
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Section</th>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                    <th class="text-end">Base</th>
+                                    <th class="text-end">Tax</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr>
+                                        <td><span t-out="line.section"/></td>
+                                        <td><span t-out="line.code or ''"/></td>
+                                        <td><span t-out="line.description or ''"/></td>
+                                        <td class="text-end">
+                                            <span t-out="line.base_amount"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                        <td class="text-end">
+                                            <span t-out="line.tax_amount"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="row mt-4">
+                            <div class="col-6 offset-6">
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td><strong>Total Base</strong></td>
+                                        <td class="text-end">
+                                            <span t-out="o.total_base"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Calculated Tax</strong></td>
+                                        <td class="text-end">
+                                            <span t-out="o.calculated_vat"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.declaration_type == 'kdv1'">
+                                        <td><strong>Total Deductible VAT</strong></td>
+                                        <td class="text-end">
+                                            <span t-out="o.total_deductible_vat"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Payable Tax</strong></td>
+                                        <td class="text-end">
+                                            <span t-out="o.payable_tax"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                    <tr t-if="o.declaration_type == 'kdv1'">
+                                        <td><strong>Carried Forward to Next Period</strong></td>
+                                        <td class="text-end">
+                                            <span t-out="o.carried_forward_vat"
+                                                  t-options='{"widget": "monetary", "display_currency": o.currency_id}'/>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

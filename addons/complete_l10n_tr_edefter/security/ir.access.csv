@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+tr_edefter_user,Türkiye e-Defter: accountants,complete.tr.edefter,account.group_account_user,crud,
+tr_edefter_reader,Türkiye e-Defter: auditors read,complete.tr.edefter,account.group_account_readonly,r,
+tr_edefter_company,Türkiye e-Defter: own companies,complete.tr.edefter,,crud,"[('company_id', 'in', company_ids)]"
+tr_edefter_summary_user,Türkiye e-Defter summary: accountants,complete.tr.edefter.account.summary,account.group_account_user,crud,
+tr_edefter_summary_reader,Türkiye e-Defter summary: auditors read,complete.tr.edefter.account.summary,account.group_account_readonly,r,
+tr_edefter_summary_company,Türkiye e-Defter summary: own companies,complete.tr.edefter.account.summary,,crud,"[('company_id', 'in', company_ids)]"
