@@ -1,0 +1,58 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_edefter
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_edefter.md
+public_sources:
+- 'GİB e-Defter Paketi (edefter.gov.tr/dosyalar/paketler/e-Defter_Paketi.zip): edefter.xsd,
+  edefter_ek.xsd, XAdES/XMLDSig schemas, XBRL-GL 2006-10-25 taxonomy, edefter_yevmiye.sch,
+  edefter_kebir.sch, edefter_berat.sch, edefter_rapor.sch'
+- VUK / TTK 1 Sıra No'lu Elektronik Defter Genel Tebliği
+- Odoo 20 Community account and l10n_tr plus complete_l10n_tr_books legal-book numbering
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.008
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_edefter/models/edefter.py
+    line: 95
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/models/edefter.py
+    line: 164
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/models/edefter.py
+    line: 209
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/models/edefter_xml.py
+    line: 23
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/report/edefter_report.xml
+    line: 31
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/report/edefter_report.xml
+    line: 57
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/report/edefter_report.xml
+    line: 85
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/tests/test_edefter.py
+    line: 35
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/tests/test_edefter.py
+    line: 114
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/tests/test_edefter.py
+    line: 123
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/views/edefter_views.xml
+    line: 64
+    reason: generic Odoo ORM, XML view, or test boilerplate
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Türkiye 4 scope approved (2026-11-29): LGPL-3 upstream Nilvera port + complete_l10n_tr_edefter'
+- 'xsd_and_schematron: PASS offline against official GİB edefter.xsd, XBRL-GL 2006-10-25,
+  and edefter_{yevmiye,kebir,berat,rapor}.sch rules'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'

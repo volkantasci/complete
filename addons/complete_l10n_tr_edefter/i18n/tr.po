@@ -1,0 +1,122 @@
+# Translation of Odoo Server.
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: tr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.ui.menu,name:complete_l10n_tr_edefter.menu_tr_edefter
+#: model:ir.actions.act_window,name:complete_l10n_tr_edefter.tr_edefter_action
+msgid "e-Defter (Türkiye)"
+msgstr "e-Defter (Türkiye)"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model,name:complete_l10n_tr_edefter.model_complete_tr_edefter
+msgid "Türkiye GİB e-Defter Monthly Package"
+msgstr "Türkiye GİB e-Defter Aylık Paketi"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__year
+msgid "Year"
+msgstr "Yıl"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__month
+msgid "Month"
+msgstr "Ay"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__part_number
+msgid "Part Number"
+msgstr "Parça Numarası"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__state
+msgid "Status"
+msgstr "Durum"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields.selection,name:complete_l10n_tr_edefter.selection__complete_tr_edefter__state__draft
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields.selection,name:complete_l10n_tr_edefter.selection__complete_tr_edefter__state__generated
+msgid "Generated"
+msgstr "Oluşturuldu"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields.selection,name:complete_l10n_tr_edefter.selection__complete_tr_edefter__state__validated
+msgid "Validated"
+msgstr "Doğrulandı"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields.selection,name:complete_l10n_tr_edefter.selection__complete_tr_edefter__state__locked
+msgid "Locked"
+msgstr "Kilitlendi"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__entry_count
+msgid "Journal Entries"
+msgstr "Yevmiye Madde Sayısı"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__line_count
+msgid "Journal Lines"
+msgstr "Yevmiye Satır Sayısı"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__account_count
+msgid "Main Accounts"
+msgstr "Ana Hesap Sayısı"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__total_debit
+msgid "Total Debit"
+msgstr "Toplam Borç"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__total_credit
+msgid "Total Credit"
+msgstr "Toplam Alacak"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_complete_tr_edefter__bundle_zip
+msgid "GİB e-Defter ZIP Bundle"
+msgstr "GİB e-Defter ZIP Paketi"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_res_company__tr_edefter_nace_code
+msgid "e-Defter NACE Activity Code"
+msgstr "e-Defter NACE Faaliyet Kodu"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_res_company__tr_edefter_accountant_partner_id
+msgid "e-Defter Accountant (SMMM / YMMM)"
+msgstr "e-Defter Mali Müşaviri (SMMM / YMMM)"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_res_company__tr_edefter_accountant_contract
+msgid "Accountant Engagement Description"
+msgstr "Mali Müşavir Sözleşme Bilgisi"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_account_move__tr_edefter_doc_type
+msgid "e-Defter Document Type"
+msgstr "e-Defter Belge Türü"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.model.fields,field_description:complete_l10n_tr_edefter.field_account_move__tr_edefter_payment_method
+msgid "e-Defter Payment Method"
+msgstr "e-Defter Ödeme Yöntemi"
+
+#. module: complete_l10n_tr_edefter
+#: model:ir.actions.report,name:complete_l10n_tr_edefter.action_report_tr_edefter_summary
+msgid "e-Defter Package Summary (PDF)"
+msgstr "e-Defter Paket Özeti (PDF)"
