@@ -1,0 +1,125 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_mrp_workorder_gantt_complete" model="ir.ui.view">
+        <field name="name">mrp.workorder.gantt.complete</field>
+        <field name="model">mrp.workorder</field>
+        <field name="arch" type="xml">
+            <gantt
+                string="Work Center Schedule"
+                date_start="date_start"
+                date_stop="date_finished"
+                default_group_by="workcenter_id"
+                color="workcenter_id"
+                dependency_field="blocked_by_workorder_ids"
+                dependency_inverted_field="needed_by_workorder_ids"
+                dynamic_range="1"
+            >
+                <field name="workcenter_id"/>
+                <field name="production_id"/>
+                <field name="product_id"/>
+                <field name="state"/>
+                <field name="duration_expected"/>
+                <field name="gantt_overlap_count"/>
+                <popover>
+                    <templates>
+                        <t t-name="popover-header">
+                            <field name="name"/>
+                        </t>
+                        <t t-name="popover-body">
+                            <div class="o_complete_mrp_gantt_popover">
+                                <div>
+                                    <strong>Manufacturing Order:</strong>
+                                    <field name="production_id"/>
+                                </div>
+                                <div>
+                                    <strong>Work Center:</strong>
+                                    <field name="workcenter_id"/>
+                                </div>
+                                <div>
+                                    <strong>State:</strong>
+                                    <field name="state"/>
+                                </div>
+                                <div>
+                                    <strong>Start:</strong>
+                                    <field name="date_start"/>
+                                </div>
+                                <div>
+                                    <strong>End:</strong>
+                                    <field name="date_finished"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="view_mrp_production_gantt_complete" model="ir.ui.view">
+        <field name="name">mrp.production.gantt.complete</field>
+        <field name="model">mrp.production</field>
+        <field name="arch" type="xml">
+            <gantt
+                string="Production Schedule"
+                date_start="date_start"
+                date_stop="date_finished"
+                default_group_by="product_id"
+                color="product_id"
+                dynamic_range="1"
+            >
+                <field name="product_id"/>
+                <field name="product_qty"/>
+                <field name="state"/>
+                <field name="user_id"/>
+                <popover>
+                    <templates>
+                        <t t-name="popover-header">
+                            <field name="name"/>
+                        </t>
+                        <t t-name="popover-body">
+                            <div class="o_complete_mrp_gantt_popover">
+                                <div>
+                                    <strong>Product:</strong>
+                                    <field name="product_id"/>
+                                </div>
+                                <div>
+                                    <strong>Quantity:</strong>
+                                    <field name="product_qty"/>
+                                </div>
+                                <div>
+                                    <strong>State:</strong>
+                                    <field name="state"/>
+                                </div>
+                                <div>
+                                    <strong>Start:</strong>
+                                    <field name="date_start"/>
+                                </div>
+                                <div>
+                                    <strong>End:</strong>
+                                    <field name="date_finished"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="mrp.action_mrp_workorder_workcenter" model="ir.actions.act_window">
+        <field name="view_mode">gantt,list,kanban,form,calendar,pivot,graph</field>
+    </record>
+
+    <record id="mrp.action_mrp_workorder_production" model="ir.actions.act_window">
+        <field name="view_mode">gantt,list,form,calendar,pivot,graph</field>
+    </record>
+
+    <record id="mrp.mrp_workorder_todo" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,gantt,form,calendar,pivot,graph</field>
+    </record>
+
+    <record id="mrp.mrp_production_action" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,gantt,form,calendar,pivot,graph,activity</field>
+    </record>
+</odoo>

@@ -1,0 +1,31 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_mrp_gantt
+track: original
+design_doc: docs/modules/operations/operations.md
+public_sources:
+- 'Complete Phase 1 web_gantt view engine and Odoo 20 Community mrp.workorder and mrp.production APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0282
+  longest_run: 2
+  reviewed_matches:
+  - file: addons/complete_mrp_gantt/views/mrp_gantt_views.xml
+    line: 14
+    reason: standard Odoo 20 CE mrp.workorder dependency field XML attribute
+  - file: addons/complete_mrp_gantt/views/mrp_gantt_views.xml
+    line: 15
+    reason: standard Odoo 20 CE mrp.workorder dependency inverted field XML attribute
+  - file: addons/complete_mrp_gantt/views/mrp_gantt_views.xml
+    line: 115
+    reason: standard Odoo 20 CE mrp act_window XML record header
+  - file: addons/complete_mrp_gantt/views/mrp_gantt_views.xml
+    line: 122
+    reason: standard Odoo 20 CE mrp act_window XML record header
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 6 Operations scope approved (2026-11-29)'
+- 'odoo_tests: PASS on Odoo 20 Community with tr_TR active'
