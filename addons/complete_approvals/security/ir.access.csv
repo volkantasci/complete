@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_complete_approval_type_user,complete.approval.type user,complete.approval.type,base.group_user,r,
+access_complete_approval_type_manager,complete.approval.type manager,complete.approval.type,group_approvals_manager,crud,
+access_complete_approval_type_rev_user,complete.approval.type.reviewer user,complete.approval.type.reviewer,base.group_user,r,
+access_complete_approval_type_rev_manager,complete.approval.type.reviewer manager,complete.approval.type.reviewer,group_approvals_manager,crud,
+access_complete_approval_request_user,complete.approval.request user,complete.approval.request,base.group_user,cru,"['|', ('requester_id', '=', user.id), ('reviewer_ids.user_id', '=', user.id)]"
+access_complete_approval_request_manager,complete.approval.request manager,complete.approval.request,group_approvals_manager,crud,
+access_complete_approval_reviewer_user,complete.approval.reviewer user,complete.approval.reviewer,base.group_user,crud,
+access_complete_approval_reviewer_manager,complete.approval.reviewer manager,complete.approval.reviewer,group_approvals_manager,crud,
+rule_complete_approval_request_company,Approval Request Multi-Company,complete.approval.request,,crud,"[('company_id', 'in', company_ids)]"

@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_payroll
+track: original
+design_doc: docs/modules/people/people.md
+public_sources:
+- '5510 sayılı SGK Kanunu, 193 sayılı GVK (m.103, m.31), 7349 sayılı Kanun, 488 sayılı Damga Vergisi Kanunu, 4632 sayılı BES Kanunu, 1475 sayılı İş Kanunu m.14, 4857 sayılı İş Kanunu m.17'
+- 'OCA payroll and payroll_account 20.0 APIs and Complete Phase 3 complete_l10n_tr_declarations MUHSGK_22 XML builder'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0375
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_payroll/data/tr_payroll_structure.xml
+    line: 39
+    reason: standard OCA hr.salary.rule XML field tags (amount_select=code) repeated across 18 statutory rules
+  - file: addons/complete_l10n_tr_payroll/views/tr_payroll_views.xml
+    line: 98
+    reason: standard Odoo form view inheritance xpath boilerplate
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 7 People & Türkiye Bordro scope approved (2026-11-29)'
+- 'odoo_tests: PASS on Odoo 20 Community with tr_TR active'

@@ -1,0 +1,247 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Salary Rule Categories -->
+    <record id="cat_tr_gross" model="hr.salary.rule.category">
+        <field name="name">Türkiye Gross Wage</field>
+        <field name="code">TR_GROSS</field>
+    </record>
+    <record id="cat_tr_base" model="hr.salary.rule.category">
+        <field name="name">Türkiye Statutory Base</field>
+        <field name="code">TR_BASE</field>
+    </record>
+    <record id="cat_tr_deduction" model="hr.salary.rule.category">
+        <field name="name">Türkiye Employee Deduction</field>
+        <field name="code">TR_DED</field>
+    </record>
+    <record id="cat_tr_exemption" model="hr.salary.rule.category">
+        <field name="name">Türkiye Statutory Exemption</field>
+        <field name="code">TR_EXEMPT</field>
+    </record>
+    <record id="cat_tr_net" model="hr.salary.rule.category">
+        <field name="name">Türkiye Net Payable</field>
+        <field name="code">TR_NET_CAT</field>
+    </record>
+    <record id="cat_tr_employer" model="hr.salary.rule.category">
+        <field name="name">Türkiye Employer Contribution</field>
+        <field name="code">TR_EMP</field>
+    </record>
+
+    <!-- Ordered Türkiye Statutory Salary Rules -->
+    <record id="rule_tr_brut" model="hr.salary.rule">
+        <field name="name">Gross Wage (Brüt Ücret)</field>
+        <field name="code">TR_BRUT</field>
+        <field name="sequence">10</field>
+        <field name="category_id" ref="cat_tr_gross" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.gross</field>
+    </record>
+
+    <record id="input_tr_bonus" model="hr.rule.input">
+        <field name="name">Bonus / Premium (Prim / İkramiye)</field>
+        <field name="code">TR_BONUS</field>
+        <field name="input_id" ref="rule_tr_brut" />
+    </record>
+    <record id="input_tr_overtime" model="hr.rule.input">
+        <field name="name">Overtime Pay (Fazla Mesai)</field>
+        <field name="code">TR_OVERTIME</field>
+        <field name="input_id" ref="rule_tr_brut" />
+    </record>
+
+    <record id="rule_tr_sgk_matrah" model="hr.salary.rule">
+        <field name="name">SGK PEK Base (SGK Matrahı)</field>
+        <field name="code">TR_SGK_MATRAH</field>
+        <field name="sequence">20</field>
+        <field name="category_id" ref="cat_tr_base" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.sgk_base</field>
+    </record>
+
+    <record id="rule_tr_sgk_isci" model="hr.salary.rule">
+        <field name="name">SGK Employee Share (SGK İşçi Payı)</field>
+        <field name="code">TR_SGK_ISCI</field>
+        <field name="sequence">30</field>
+        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payroll.tr.sgk_employee</field>
+    </record>
+
+    <record id="rule_tr_issizlik_isci" model="hr.salary.rule">
+        <field name="name">Unemployment Employee Share (İşsizlik İşçi)</field>
+        <field name="code">TR_ISSIZLIK_ISCI</field>
+        <field name="sequence">40</field>
+        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payroll.tr.unemp_employee</field>
+    </record>
+
+    <record id="rule_tr_engelli_ind" model="hr.salary.rule">
+        <field name="name">Disability Tax Relief (GVK m.31 Engellilik)</field>
+        <field name="code">TR_ENGELLI_IND</field>
+        <field name="sequence">50</field>
+        <field name="category_id" ref="cat_tr_exemption" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = payroll.tr.disability_deduction &gt; 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.disability_deduction</field>
+    </record>
+
+    <record id="rule_tr_gv_matrah" model="hr.salary.rule">
+        <field name="name">Income Tax Base (Gelir Vergisi Matrahı)</field>
+        <field name="code">TR_GV_MATRAH</field>
+        <field name="sequence">60</field>
+        <field name="category_id" ref="cat_tr_base" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.gv_base</field>
+    </record>
+
+    <record id="rule_tr_gv_hesaplanan" model="hr.salary.rule">
+        <field name="name">Calculated Income Tax (Hesaplanan GV)</field>
+        <field name="code">TR_GV_HESAPLANAN</field>
+        <field name="sequence">70</field>
+        <field name="category_id" ref="cat_tr_base" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.gv_computed</field>
+    </record>
+
+    <record id="rule_tr_gv_asgar_ist" model="hr.salary.rule">
+        <field name="name">Minimum Wage GV Exemption (7349 GV İstisnası)</field>
+        <field name="code">TR_GV_ASGAR_IST</field>
+        <field name="sequence">80</field>
+        <field name="category_id" ref="cat_tr_exemption" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.gv_exemption</field>
+    </record>
+
+    <record id="rule_tr_gv_odenecek" model="hr.salary.rule">
+        <field name="name">Payable Income Tax (Ödenecek GV)</field>
+        <field name="code">TR_GV_ODENECEK</field>
+        <field name="sequence">90</field>
+        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payroll.tr.gv_payable</field>
+    </record>
+
+    <record id="rule_tr_dv_hesaplanan" model="hr.salary.rule">
+        <field name="name">Calculated Stamp Tax (Hesaplanan DV)</field>
+        <field name="code">TR_DV_HESAPLANAN</field>
+        <field name="sequence">100</field>
+        <field name="category_id" ref="cat_tr_base" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.dv_computed</field>
+    </record>
+
+    <record id="rule_tr_dv_asgar_ist" model="hr.salary.rule">
+        <field name="name">Minimum Wage Stamp Tax Exemption (7349 DV İstisnası)</field>
+        <field name="code">TR_DV_ASGAR_IST</field>
+        <field name="sequence">110</field>
+        <field name="category_id" ref="cat_tr_exemption" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.dv_exemption</field>
+    </record>
+
+    <record id="rule_tr_dv_odenecek" model="hr.salary.rule">
+        <field name="name">Payable Stamp Tax (Ödenecek Damga Vergisi)</field>
+        <field name="code">TR_DV_ODENECEK</field>
+        <field name="sequence">120</field>
+        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payroll.tr.dv_payable</field>
+    </record>
+
+    <record id="rule_tr_bes" model="hr.salary.rule">
+        <field name="name">BES Auto-Enrollment Deduction (BES %3)</field>
+        <field name="code">TR_BES</field>
+        <field name="sequence">130</field>
+        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = payroll.tr.bes_deduction &gt; 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payroll.tr.bes_deduction</field>
+    </record>
+
+    <record id="rule_tr_net" model="hr.salary.rule">
+        <field name="name">Net Payable Wage (Net Ödenecek Ücret)</field>
+        <field name="code">TR_NET</field>
+        <field name="sequence">150</field>
+        <field name="category_id" ref="cat_tr_net" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.net_wage</field>
+    </record>
+
+    <record id="rule_tr_sgk_isveren" model="hr.salary.rule">
+        <field name="name">SGK Employer Share (SGK İşveren Payı)</field>
+        <field name="code">TR_SGK_ISVEREN</field>
+        <field name="sequence">160</field>
+        <field name="category_id" ref="cat_tr_employer" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.sgk_employer</field>
+    </record>
+
+    <record id="rule_tr_issizlik_isveren" model="hr.salary.rule">
+        <field name="name">Unemployment Employer Share (İşsizlik İşveren)</field>
+        <field name="code">TR_ISSIZLIK_ISVEREN</field>
+        <field name="sequence">170</field>
+        <field name="category_id" ref="cat_tr_employer" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.unemp_employer</field>
+    </record>
+
+    <record id="rule_tr_sgk_tesvik" model="hr.salary.rule">
+        <field name="name">5510 Treasury Incentive (5510 Hazine Teşviki)</field>
+        <field name="code">TR_SGK_TESVIK</field>
+        <field name="sequence">180</field>
+        <field name="category_id" ref="cat_tr_employer" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="condition_select">python</field>
+        <field name="condition_python">result = payroll.tr.sgk_incentive &gt; 0</field>
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = -payroll.tr.sgk_incentive</field>
+    </record>
+
+    <record id="rule_tr_toplam_maliyet" model="hr.salary.rule">
+        <field name="name">Total Employer Cost (Toplam İşveren Maliyeti)</field>
+        <field name="code">TR_TOPLAM_MALIYET</field>
+        <field name="sequence">190</field>
+        <field name="category_id" ref="cat_tr_employer" />
+        <field name="appears_on_payslip" eval="False" />
+        <field name="amount_select">code</field>
+        <field name="amount_python_compute">result = payroll.tr.total_employer_cost</field>
+    </record>
+
+    <!-- Standard Türkiye Payroll Structure -->
+    <record id="structure_tr_standard" model="hr.payroll.structure">
+        <field name="name">Türkiye Standard Bordro (5510 / 193)</field>
+        <field name="code">TR_STD</field>
+        <field name="parent_id" eval="False" />
+        <field
+            name="rule_ids"
+            eval="[
+                (6, 0, [
+                    ref('rule_tr_brut'),
+                    ref('rule_tr_sgk_matrah'),
+                    ref('rule_tr_sgk_isci'),
+                    ref('rule_tr_issizlik_isci'),
+                    ref('rule_tr_engelli_ind'),
+                    ref('rule_tr_gv_matrah'),
+                    ref('rule_tr_gv_hesaplanan'),
+                    ref('rule_tr_gv_asgar_ist'),
+                    ref('rule_tr_gv_odenecek'),
+                    ref('rule_tr_dv_hesaplanan'),
+                    ref('rule_tr_dv_asgar_ist'),
+                    ref('rule_tr_dv_odenecek'),
+                    ref('rule_tr_bes'),
+                    ref('rule_tr_net'),
+                    ref('rule_tr_sgk_isveren'),
+                    ref('rule_tr_issizlik_isveren'),
+                    ref('rule_tr_sgk_tesvik'),
+                    ref('rule_tr_toplam_maliyet'),
+                ])
+            ]"
+        />
+    </record>
+</odoo>
