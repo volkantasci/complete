@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_complete_tr_payroll_param_user,complete.tr.payroll.parameter user,complete.tr.payroll.parameter,payroll.group_payroll_user,r,
+access_complete_tr_payroll_param_manager,complete.tr.payroll.parameter manager,complete.tr.payroll.parameter,payroll.group_payroll_manager,crud,
+access_complete_tr_tax_bracket_user,complete.tr.tax.bracket user,complete.tr.tax.bracket,payroll.group_payroll_user,r,
+access_complete_tr_tax_bracket_manager,complete.tr.tax.bracket manager,complete.tr.tax.bracket,payroll.group_payroll_manager,crud,
+rule_complete_tr_payroll_param_company,TR Payroll Parameter Multi-Company,complete.tr.payroll.parameter,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

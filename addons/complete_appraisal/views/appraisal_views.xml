@@ -1,0 +1,115 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_appraisal_review_list" model="ir.ui.view">
+        <field name="name">complete.appraisal.review.list</field>
+        <field name="model">complete.appraisal.review</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="reference"/>
+                <field name="employee_id"/>
+                <field name="manager_id"/>
+                <field name="review_period"/>
+                <field name="scheduled_date"/>
+                <field name="weighted_goal_score"/>
+                <field name="rating_id"/>
+                <field name="review_state" widget="badge" decoration-info="review_state == 'in_progress'" decoration-success="review_state == 'completed'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_appraisal_review_form" model="ir.ui.view">
+        <field name="name">complete.appraisal.review.form</field>
+        <field name="model">complete.appraisal.review</field>
+        <field name="arch" type="xml">
+            <form string="Performance Appraisal">
+                <header>
+                    <button name="action_launch" type="object" string="Start Review" class="btn-primary" invisible="review_state != 'draft'"/>
+                    <button name="action_complete" type="object" string="Mark Completed" class="btn-primary" invisible="review_state != 'in_progress'"/>
+                    <button name="action_ai_synthesize" type="object" string="AI Synthesis" class="btn-secondary"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="review_state in ('completed', 'cancelled')"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="review_state != 'cancelled'"/>
+                    <field name="review_state" widget="statusbar" statusbar_visible="draft,in_progress,completed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="reference"/></span>
+                        <h1><field name="employee_id" readonly="review_state != 'draft'"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="manager_id"/>
+                            <field name="department_id"/>
+                            <field name="review_period"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="scheduled_date"/>
+                            <field name="completed_date" invisible="not completed_date"/>
+                            <field name="weighted_goal_score" widget="progressbar"/>
+                            <field name="rating_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Goals" name="goals">
+                            <field name="goal_ids" readonly="review_state == 'completed'">
+                                <list editable="bottom">
+                                    <field name="title"/>
+                                    <field name="target_date"/>
+                                    <field name="weight_pct"/>
+                                    <field name="progress_pct"/>
+                                    <field name="goal_state"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Assessments" name="assessments">
+                            <group>
+                                <field name="employee_self_notes"/>
+                                <field name="manager_notes"/>
+                                <field name="development_plan"/>
+                            </group>
+                        </page>
+                        <page string="AI Coaching Summary" name="ai_summary">
+                            <group>
+                                <field name="ai_last_generated_at"/>
+                                <field name="ai_synthesis"/>
+                                <field name="ai_growth_actions"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_complete_appraisal_scale_list" model="ir.ui.view">
+        <field name="name">complete.appraisal.scale.list</field>
+        <field name="model">complete.appraisal.scale</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="score"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_complete_appraisal_reviews" model="ir.actions.act_window">
+        <field name="name">Appraisals</field>
+        <field name="res_model">complete.appraisal.review</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_complete_appraisal_scales" model="ir.actions.act_window">
+        <field name="name">Rating Scales</field>
+        <field name="res_model">complete.appraisal.scale</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="menu_complete_appraisal_root" name="Appraisals" sequence="59" groups="base.group_user"/>
+    <menuitem id="menu_complete_appraisal_reviews" name="Appraisals" parent="menu_complete_appraisal_root" action="action_complete_appraisal_reviews" sequence="10"/>
+    <menuitem id="menu_complete_appraisal_config" name="Configuration" parent="menu_complete_appraisal_root" sequence="90" groups="complete_appraisal.group_appraisal_manager"/>
+    <menuitem id="menu_complete_appraisal_scales" name="Rating Scales" parent="menu_complete_appraisal_config" action="action_complete_appraisal_scales" sequence="10"/>
+</odoo>
