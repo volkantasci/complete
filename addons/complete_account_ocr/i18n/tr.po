@@ -1,0 +1,35 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_account_ocr
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"POT-Creation-Date: 2026-11-29 10:00+0000\n"
+"PO-Revision-Date: 2026-11-29 10:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: complete_account_ocr
+msgid "Digitize with OCR"
+msgstr "OCR ile Dijitalleştir"
+
+#. module: complete_account_ocr
+msgid "Refresh OCR"
+msgstr "OCR Yenile"
+
+#. module: complete_account_ocr
+msgid "Upload Bills (OCR)"
+msgstr "Fatura Yükle (OCR)"
+
+#. module: complete_account_ocr
+msgid "Upload & Digitize"
+msgstr "Yükle ve Dijitalleştir"
+
+#. module: complete_account_ocr
+msgid "OCR digitization completed."
+msgstr "OCR dijitalleştirme tamamlandı."

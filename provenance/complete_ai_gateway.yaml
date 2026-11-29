@@ -1,0 +1,38 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_ai_gateway
+track: original
+design_doc: docs/modules/ai/complete_ai_gateway.md
+public_sources:
+- 'odoo-ai-gateway FastAPI JSON-RPC API (/healthz, /capabilities, /api/odoo_ai/1/*, /api/olg/1/chat, /api/extract/<doc_type>/2/*)'
+- 'Odoo 20 Community base_setup, mail, and ir.config_parameter APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.01
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_ai_gateway/controllers/webhook.py
+    line: 33
+    reason: generic Odoo HTTP controller JSON error response boilerplate
+  - file: addons/complete_ai_gateway/controllers/webhook.py
+    line: 39
+    reason: generic Odoo HTTP controller JSON error response boilerplate
+  - file: addons/complete_ai_gateway/controllers/webhook.py
+    line: 48
+    reason: generic Odoo HTTP controller JSON response boilerplate
+  - file: addons/complete_ai_gateway/models/ai_gateway.py
+    line: 634
+    reason: generic Odoo model field boilerplate
+  - file: addons/complete_ai_gateway/models/ai_gateway.py
+    line: 637
+    reason: generic Odoo model field boilerplate
+  - file: addons/complete_ai_gateway/tests/test_ai_gateway.py
+    line: 66
+    reason: generic unittest assertion boilerplate
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 2 AI & OCR scope approved (2026-11-29)'
+- 'odoo_tests: PASS (6/6 tests on Odoo 20 Community with tr_TR active)'

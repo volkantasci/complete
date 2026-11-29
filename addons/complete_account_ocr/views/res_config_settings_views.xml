@@ -1,0 +1,43 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_complete_account_ocr" model="ir.ui.view">
+        <field name="name">res.config.settings.form.complete.account.ocr</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='account_digitalization']" position="inside">
+                <setting
+                    id="complete_account_ocr_setting"
+                    string="Complete AI Gateway OCR"
+                    company_dependent="1"
+                    help="Self-hosted document digitization using Complete AI Gateway (no IAP credits required)."
+                >
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label
+                                for="complete_ocr_in_invoice_mode"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="complete_ocr_in_invoice_mode"/>
+                        </div>
+                        <div class="row mt8">
+                            <label
+                                for="complete_ocr_out_invoice_mode"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="complete_ocr_out_invoice_mode"/>
+                        </div>
+                        <div class="row mt8">
+                            <label
+                                for="complete_ocr_create_partner"
+                                class="col-lg-5 o_light_label"
+                            />
+                            <field name="complete_ocr_create_partner"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
