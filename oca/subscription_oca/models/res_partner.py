@@ -10,13 +10,18 @@ class Partner(models.Model):
         comodel_name="sale.subscription",
         inverse_name="partner_id",
         string="Subscriptions",
+        groups="sales_team.group_sale_salesman",
     )
     subscription_count = fields.Integer(
         required=False,
         compute="_compute_subscription_count",
+        groups="sales_team.group_sale_salesman",
     )
 
     def _compute_subscription_count(self):
+        if not self.env["sale.subscription"].has_access("read"):
+            self.subscription_count = 0
+            return
         data = self.env["sale.subscription"]._read_group(
             domain=[("partner_id", "in", self.ids)],
             groupby=["partner_id"],

@@ -133,12 +133,13 @@ class TestHrEmployeeDocument(BaseCommon):
             "Non-HR user should have read access with "
             "search_attachments_from_hr_employee context",
         )
-        self.assertEqual(
-            employee.check_access("read"),
-            None,
-            "Non-HR user should have read access to their own employee record",
+        self.assertFalse(
+            self.env["hr.employee"].has_access("read"),
+            "Non-HR user should keep Odoo 20 hr.employee.public fallback without context",
         )
-        other_employee = self.employee_2.with_user(self.env.user)
+        other_employee = self.employee_2.with_user(self.env.user).with_context(
+            search_attachments_from_hr_employee=True
+        )
         self.assertFalse(
             other_employee.has_access("read"),
             "Non-HR user should not have read access to another employee's record",

@@ -14,10 +14,14 @@ class HrEmployee(models.Model):
     )
 
     def _compute_document_count(self):
-        results = self.env["ir.attachment"]._read_group(
-            Domain([("res_model", "=", "hr.employee"), ("res_id", "in", self.ids)]),
-            groupby=["res_id"],
-            aggregates=["__count"],
+        results = (
+            self.env["ir.attachment"]
+            .with_context(search_attachments_from_hr_employee=True)
+            ._read_group(
+                Domain([("res_model", "=", "hr.employee"), ("res_id", "in", self.ids)]),
+                groupby=["res_id"],
+                aggregates=["__count"],
+            )
         )
         count_dict = {res_id: count for res_id, count in results}
         for record in self:
@@ -25,16 +29,15 @@ class HrEmployee(models.Model):
 
     def _access_domain(self, operation):
         """Allow non-HR users to read their own employee record when listing attachments."""
-        domain = super()._access_domain(operation)
-        if not self.env.su and operation == "read" and self._name == "hr.employee":
-            user = self.env.user
-            if not user.has_group("hr.group_hr_manager") and self.env.context.get(
-                "search_attachments_from_hr_employee"
-            ):
-                return Domain("id", "in", user.employee_ids.ids)
-            if not user.has_group("hr.group_hr_user"):
-                return domain | Domain("id", "in", user.employee_ids.ids)
-        return domain
+        if (
+            not self.env.su
+            and operation == "read"
+            and self._name == "hr.employee"
+            and self.env.context.get("search_attachments_from_hr_employee")
+            and not self.env.user.has_group("hr.group_hr_manager")
+        ):
+            return Domain("id", "in", self.env.user.employee_ids.ids)
+        return super()._access_domain(operation)
 
     def action_get_attachment_tree_view(self):
         self.ensure_one()
