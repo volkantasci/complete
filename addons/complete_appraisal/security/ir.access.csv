@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_complete_appraisal_scale_user,complete.appraisal.scale user,complete.appraisal.scale,base.group_user,r,
+access_complete_appraisal_scale_manager,complete.appraisal.scale manager,complete.appraisal.scale,group_appraisal_manager,crud,
+access_complete_appraisal_review_user,complete.appraisal.review user,complete.appraisal.review,base.group_user,ru,"['|', ('employee_id.user_id', '=', user.id), ('manager_id.user_id', '=', user.id)]"
+access_complete_appraisal_review_manager,complete.appraisal.review manager,complete.appraisal.review,group_appraisal_manager,crud,
+access_complete_appraisal_goal_user,complete.appraisal.goal user,complete.appraisal.goal,base.group_user,cru,"['|', ('review_id.employee_id.user_id', '=', user.id), ('review_id.manager_id.user_id', '=', user.id)]"
+access_complete_appraisal_goal_manager,complete.appraisal.goal manager,complete.appraisal.goal,group_appraisal_manager,crud,
+rule_complete_appraisal_review_company,Appraisal Multi-Company,complete.appraisal.review,,crud,"[('company_id', 'in', company_ids)]"

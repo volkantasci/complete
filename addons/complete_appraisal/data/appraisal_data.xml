@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="seq_complete_appraisal_review" model="ir.sequence">
+            <field name="name">Performance Appraisal</field>
+            <field name="code">complete.appraisal.review</field>
+            <field name="prefix">APRSL/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <record id="appraisal_scale_5" model="complete.appraisal.scale">
+            <field name="name">Exceeds Expectations</field>
+            <field name="code">5</field>
+            <field name="sequence">10</field>
+            <field name="score">5.0</field>
+            <field name="color">10</field>
+        </record>
+
+        <record id="appraisal_scale_4" model="complete.appraisal.scale">
+            <field name="name">Strong Performer</field>
+            <field name="code">4</field>
+            <field name="sequence">20</field>
+            <field name="score">4.0</field>
+            <field name="color">4</field>
+        </record>
+
+        <record id="appraisal_scale_3" model="complete.appraisal.scale">
+            <field name="name">Meets Expectations</field>
+            <field name="code">3</field>
+            <field name="sequence">30</field>
+            <field name="score">3.0</field>
+            <field name="color">3</field>
+        </record>
+
+        <record id="appraisal_scale_2" model="complete.appraisal.scale">
+            <field name="name">Developing</field>
+            <field name="code">2</field>
+            <field name="sequence">40</field>
+            <field name="score">2.0</field>
+            <field name="color">2</field>
+        </record>
+
+        <record id="appraisal_scale_1" model="complete.appraisal.scale">
+            <field name="name">Needs Improvement</field>
+            <field name="code">1</field>
+            <field name="sequence">50</field>
+            <field name="score">1.0</field>
+            <field name="color">1</field>
+        </record>
+    </data>
+</odoo>

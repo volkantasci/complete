@@ -1,0 +1,113 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_payroll
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 12:00+0000\n"
+"PO-Revision-Date: 2026-11-29 12:00+0000\n"
+"Last-Translator: Complete Contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.actions.act_window,name:complete_l10n_tr_payroll.action_tr_payroll_parameter
+#: model:ir.ui.menu,name:complete_l10n_tr_payroll.menu_tr_payroll_parameter
+msgid "Türkiye Statutory Parameters"
+msgstr "Türkiye Yasal Bordro Parametreleri"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model,name:complete_l10n_tr_payroll.model_complete_tr_payroll_parameter
+msgid "Türkiye Statutory Payroll Parameters"
+msgstr "Türkiye Yasal Bordro Parametreleri"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model,name:complete_l10n_tr_payroll.model_complete_tr_tax_bracket
+msgid "Türkiye Progressive Income Tax Bracket"
+msgstr "Türkiye Gelir Vergisi Dilimi"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_complete_tr_payroll_parameter__min_wage_gross
+msgid "Gross Minimum Wage (TRY)"
+msgstr "Brüt Asgari Ücret (TL)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_complete_tr_payroll_parameter__sgk_ceiling
+msgid "SGK Monthly Ceiling (TRY)"
+msgstr "Aylık SGK Tavanı (TL)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_complete_tr_payroll_parameter__severance_ceiling
+msgid "Severance Ceiling (TRY)"
+msgstr "Kıdem Tazminatı Tavanı (TL)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_version__tr_worker_type
+msgid "SGK Worker Type"
+msgstr "SGK Sigortalı Türü"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_version__tr_disability_degree
+msgid "Disability Tax Relief"
+msgstr "Engellilik Vergi İndirimi"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_version__tr_apply_5510_incentive
+msgid "5510 Treasury Incentive"
+msgstr "5510 Hazine Teşviki"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_version__tr_bes_enrolled
+msgid "BES Auto-Enrollment (%3)"
+msgstr "Otomatik Katılım BES (%3)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_version__tr_muhsgk_code
+msgid "MUHSGK Payment Code"
+msgstr "MUHSGK Ödeme Tür Kodu"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_payslip__tr_sgk_days
+msgid "SGK Prime Days"
+msgstr "SGK Prim Günü"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_payslip__tr_prior_cum_gv_base
+msgid "Prior Cumulative GV Base (TRY)"
+msgstr "Önceki Kümülatif GV Matrahı (TL)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_payslip__tr_gv_base_month
+msgid "Monthly GV Base (TRY)"
+msgstr "Aylık GV Matrahı (TL)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_payslip__tr_cum_gv_base_after
+msgid "Cumulative GV Base After (TRY)"
+msgstr "Dönem Sonu Kümülatif GV Matrahı (TL)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_payslip__tr_sgk_base
+msgid "SGK PEK Base (TRY)"
+msgstr "SGK PEK Matrahı (TL)"
+
+#. module: complete_l10n_tr_payroll
+#: model:ir.model.fields,field_description:complete_l10n_tr_payroll.field_hr_payslip_run__tr_declaration_id
+msgid "MUHSGK Declaration"
+msgstr "MUHSGK Beyannamesi"
+
+#. module: complete_l10n_tr_payroll
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_payroll.view_hr_payslip_run_form_tr_payroll
+msgid "Populate MUHSGK"
+msgstr "MUHSGK Oluştur"
+
+#. module: complete_l10n_tr_payroll
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_payroll.view_hr_payslip_form_tr_payroll
+msgid "Türkiye Statutory"
+msgstr "Türkiye Yasal Bordro"
