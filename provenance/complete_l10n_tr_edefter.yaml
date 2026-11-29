@@ -12,8 +12,8 @@ public_sources:
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
-  ratio: 0.008
-  longest_run: 1
+  ratio: 0.0103
+  longest_run: 2
   reviewed_matches:
   - file: addons/complete_l10n_tr_edefter/models/edefter.py
     line: 95
@@ -36,6 +36,27 @@ overlap:
   - file: addons/complete_l10n_tr_edefter/report/edefter_report.xml
     line: 85
     reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_edefter/tests/test_annual_fiscal_year.py
+    line: 61
+    reason: standard Odoo test company setup boilerplate
+  - file: addons/complete_l10n_tr_edefter/tests/test_annual_fiscal_year.py
+    line: 74
+    reason: standard Odoo test company assignment boilerplate
+  - file: addons/complete_l10n_tr_edefter/tests/test_annual_fiscal_year.py
+    line: 172
+    reason: standard Odoo bank journal default_account_id lookup
+  - file: addons/complete_l10n_tr_edefter/tests/test_annual_fiscal_year.py
+    line: 274
+    reason: standard Odoo domain filter on company_id
+  - file: addons/complete_l10n_tr_edefter/tests/test_annual_fiscal_year.py
+    line: 275
+    reason: standard Odoo domain filter on parent_state posted
+  - file: addons/complete_l10n_tr_edefter/tests/test_annual_fiscal_year.py
+    line: 506
+    reason: standard Odoo hr.payslip.run create call
+  - file: addons/complete_l10n_tr_edefter/tests/test_annual_fiscal_year.py
+    line: 543
+    reason: standard date_from test fixture dictionary entry
   - file: addons/complete_l10n_tr_edefter/tests/test_edefter.py
     line: 35
     reason: generic Odoo ORM, XML view, or test boilerplate
