@@ -183,7 +183,6 @@
         id="menu_complete_spreadsheet_root"
         name="Spreadsheets"
         sequence="55"
-        web_icon="fa-table,#ffffff,#16a085"
         action="action_complete_spreadsheet"
     />
     <menuitem
