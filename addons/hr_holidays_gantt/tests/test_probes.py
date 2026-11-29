@@ -667,6 +667,15 @@ class TestTimeOffProbesDemo(TimeOffProbeCase):
 
     def test_m37_m38_gear(self):
         gear = "document.querySelectorAll('.o_cp_action_menus .dropdown-toggle')"
+        has_board = bool(self.env['ir.module.module'].search_count(
+            [('name', '=', 'board'), ('state', '=', 'installed')]))
+        # Exclude unrelated cog-menu entries added by CE ``board`` ("Dashboard") when installed.
+        own_items = (
+            "[...document.querySelectorAll('.o-dropdown--menu .dropdown-item')]"
+            ".filter((e) => e.textContent.trim() !== 'Dashboard').length"
+            if has_board
+            else "document.querySelectorAll('.o-dropdown--menu .dropdown-item').length"
+        )
         for viewport in VIEWPORTS:
             for scheme in self.schemes():
                 with self.subTest(scheme=scheme, viewport=viewport), \
@@ -676,10 +685,18 @@ class TestTimeOffProbesDemo(TimeOffProbeCase):
                         self.real_click(f"{gear}[0]", settle=1)
                         self.wait("document.querySelectorAll('.o-dropdown--menu "
                                   ".dropdown-item').length > 0")
-                        self.check_count(
-                            'M37', "document.querySelectorAll('.o-dropdown--menu "
-                                   ".dropdown-item').length", scheme, viewport,
-                            'entries of the gear')
+                        self.check_count('M37', own_items, scheme, viewport, 'entries of the gear')
+                    elif has_board:
+                        visible_gears = self.js(
+                            f"[...{gear}].filter((e) => e.getClientRects().length > 0).length"
+                        )
+                        if visible_gears:
+                            self.real_click(f"{gear}[0]", settle=1)
+                            self.wait("document.querySelectorAll('.o-dropdown--menu "
+                                      ".dropdown-item').length > 0")
+                            self.check_count('M38', own_items, scheme, viewport, 'gear buttons')
+                        else:
+                            self.check_count('M38', '0', scheme, viewport, 'gear buttons')
                     else:
                         self.check_count('M38', f"[...{gear}].filter((e) => "
                                          "e.getClientRects().length > 0).length", scheme,

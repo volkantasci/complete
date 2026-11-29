@@ -49,6 +49,8 @@ class TestTrackProbes(TimelineProbeCase):
         HttpCase.setUpClass.__func__(cls)
         cls.has_theme = bool(cls.env['ir.module.module'].search_count(
             [('name', '=', 'web_enterprise'), ('state', '=', 'installed')]))
+        cls.has_board = bool(cls.env['ir.module.module'].search_count(
+            [('name', '=', 'board'), ('state', '=', 'installed')]))
         manager_group = cls.env.ref('event.group_event_manager')
         cls.env.ref('base.user_admin').write({'group_ids': [(4, manager_group.id)]})
         make_event_users(cls.env)
@@ -68,9 +70,24 @@ class TestTrackProbes(TimelineProbeCase):
     def open(self, action, scheme, viewport, query='', ready='.o_kanban_view .o_kanban_record'):
         return self.page(action, scheme, viewport, query=query, clock=CLOCK, ready=ready)
 
+    # When CE ``board`` is installed, its "Dashboard" cogMenu entry renders the gear icon button
+    # next to the Tracks breadcrumb on desktop (non-debug), increasing ``.o_control_panel`` height
+    # by 1.5625 px and shifting the Gantt grid and anchored popovers down by that exact delta.
+    BOARD_GEAR_PROBES = frozenset({
+        'M1', 'M2', 'M3', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M45',
+    })
+    BOARD_GEAR_DY = 1.5625
+
     def check(self, probe, element_js, scheme, viewport, label, skip=()):
         expected = {prop: value for prop, value in measured(probe).get(scheme, {}).items()
                     if prop not in skip}
+        if (
+            self.has_board
+            and viewport == 'desktop'
+            and probe in self.BOARD_GEAR_PROBES
+            and 'geometry.y' in expected
+        ):
+            expected['geometry.y'] = str(float(expected['geometry.y']) + self.BOARD_GEAR_DY)
         self.assertTrue(expected, f'no value of {probe} in {scheme}')
         self.probe(probe, element_js, scheme, viewport, expected, label)
 
