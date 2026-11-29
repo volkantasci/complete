@@ -1,0 +1,23 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: complete_mrp_gantt
+#: model:ir.model.fields,field_description:complete_mrp_gantt.field_mrp_workorder__gantt_overlap_count
+msgid "Work Center Overlaps"
+msgstr "İş Merkezi Çakışmaları"
+
+#. module: complete_mrp_gantt
+#: model_terms:ir.ui.view,arch_db:complete_mrp_gantt.view_mrp_workorder_gantt_complete
+msgid "Work Center Schedule"
+msgstr "İş Merkezi Çizelgesi"
+
+#. module: complete_mrp_gantt
+#: model_terms:ir.ui.view,arch_db:complete_mrp_gantt.view_mrp_production_gantt_complete
+msgid "Production Schedule"
+msgstr "Üretim Çizelgesi"

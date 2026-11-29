@@ -1,0 +1,202 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_plm_change_list" model="ir.ui.view">
+        <field name="name">complete.plm.change.list</field>
+        <field name="model">complete.plm.change</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="code"/>
+                <field name="title"/>
+                <field name="product_tmpl_id"/>
+                <field name="source_bom_id"/>
+                <field name="delta_summary"/>
+                <field name="owner_id"/>
+                <field name="stage_id"/>
+                <field name="revision_state" widget="badge" decoration-info="revision_state == 'in_revision'" decoration-success="revision_state == 'applied'" decoration-danger="revision_state == 'rejected'"/>
+                <field name="target_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_plm_change_kanban" model="ir.ui.view">
+        <field name="name">complete.plm.change.kanban</field>
+        <field name="model">complete.plm.change</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stage_id">
+                <field name="code"/>
+                <field name="title"/>
+                <field name="product_tmpl_id"/>
+                <field name="revision_state"/>
+                <field name="owner_id"/>
+                <field name="delta_summary"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="code" class="text-muted small"/>
+                        <field name="title" class="fw-bold"/>
+                        <field name="product_tmpl_id"/>
+                        <div class="d-flex justify-content-between mt-2">
+                            <field name="delta_summary" class="text-muted small"/>
+                            <field name="revision_state" widget="badge"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_complete_plm_change_form" model="ir.ui.view">
+        <field name="name">complete.plm.change.form</field>
+        <field name="model">complete.plm.change</field>
+        <field name="arch" type="xml">
+            <form string="Engineering Change Order">
+                <header>
+                    <button
+                        name="action_start_revision"
+                        type="object"
+                        string="Start Revision"
+                        class="btn-primary"
+                        invisible="revision_state != 'draft'"
+                    />
+                    <button
+                        name="action_refresh_delta"
+                        type="object"
+                        string="Refresh BoM Diff"
+                        invisible="revision_state != 'in_revision' or change_scope != 'bom'"
+                    />
+                    <button
+                        name="action_apply_revision"
+                        type="object"
+                        string="Apply Changes"
+                        class="btn-primary"
+                        invisible="revision_state != 'in_revision'"
+                    />
+                    <button
+                        name="action_reject_revision"
+                        type="object"
+                        string="Reject"
+                        invisible="revision_state in ('applied', 'rejected')"
+                    />
+                    <field name="stage_id" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <span class="text-muted"><field name="code"/></span>
+                        <h1><field name="title" placeholder="Describe the engineering change..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="change_scope" readonly="revision_state != 'draft'"/>
+                            <field name="product_tmpl_id" readonly="revision_state != 'draft'"/>
+                            <field name="source_bom_id" readonly="revision_state != 'draft'" invisible="change_scope != 'bom'"/>
+                            <field name="draft_bom_id" invisible="not draft_bom_id"/>
+                        </group>
+                        <group>
+                            <field name="revision_state"/>
+                            <field name="owner_id"/>
+                            <field name="target_date"/>
+                            <field name="applied_date" invisible="not applied_date"/>
+                            <field name="delta_summary"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="BoM Differences" name="bom_diff" invisible="change_scope != 'bom'">
+                            <field name="delta_line_ids" nolabel="1">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="change_kind" widget="badge" decoration-success="change_kind == 'added'" decoration-danger="change_kind == 'removed'" decoration-warning="change_kind == 'updated'"/>
+                                    <field name="old_qty"/>
+                                    <field name="new_qty"/>
+                                    <field name="delta_qty"/>
+                                    <field name="uom_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Engineering Notes" name="notes">
+                            <field name="rationale"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_complete_plm_stage_list" model="ir.ui.view">
+        <field name="name">complete.plm.stage.list</field>
+        <field name="model">complete.plm.stage</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="allow_apply"/>
+                <field name="final_stage"/>
+                <field name="folded"/>
+                <field name="approval_group_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_bom_form_view_complete_plm" model="ir.ui.view">
+        <field name="name">mrp.bom.form.complete.plm</field>
+        <field name="model">mrp.bom</field>
+        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_view_plm_changes"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="history"
+                    groups="complete_plm.group_plm_user"
+                >
+                    <field name="plm_change_count" widget="statinfo" string="ECOs"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='code']" position="after">
+                <field name="revision_number" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_complete_plm_change" model="ir.actions.act_window">
+        <field name="name">Engineering Changes</field>
+        <field name="res_model">complete.plm.change</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="action_complete_plm_stage" model="ir.actions.act_window">
+        <field name="name">PLM Stages</field>
+        <field name="res_model">complete.plm.stage</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_plm_root"
+        name="PLM"
+        sequence="55"
+        groups="complete_plm.group_plm_user"
+    />
+    <menuitem
+        id="menu_complete_plm_changes"
+        name="Engineering Changes"
+        parent="menu_complete_plm_root"
+        action="action_complete_plm_change"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_complete_plm_config"
+        name="Configuration"
+        parent="menu_complete_plm_root"
+        sequence="90"
+        groups="complete_plm.group_plm_manager"
+    />
+    <menuitem
+        id="menu_complete_plm_stages"
+        name="Stages"
+        parent="menu_complete_plm_config"
+        action="action_complete_plm_stage"
+        sequence="10"
+    />
+</odoo>

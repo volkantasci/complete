@@ -1,0 +1,7 @@
+# Complete Operations AI
+
+Bridges `complete_ai_gateway` into Manufacturing, Maintenance, and OCA Quality Control:
+
+- **Maintenance AI Diagnostics (`maintenance.request`)**: Structured JSON probable cause, troubleshooting steps, spare parts hints, and chatter note grounded in equipment history.
+- **Quality AI CAPA Analysis (`qc.inspection`)**: Structured ISO 9001 root-cause hypothesis and corrective/preventive action plan based on measured inspection lines.
+- **Interactive AI Assistant**: One-click chatter assistant dialog on `maintenance.request`, `qc.inspection`, and `mrp.production`.
