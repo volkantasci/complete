@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Copyright 2004-2020 Odoo S.A.
+  Copyright 2022 Moduon Team <edu@moduon.team>
+  Licence LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0).
+-->
+<odoo noupdate="1">
+    <!-- Accounts of demo partners: lines of an imported file that carry one of
+         these numbers are matched to the partner. -->
+    <record id="demo_bank_account_deco_addict" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_2')" />
+        <field name="account_number">BE02631118262640</field>
+    </record>
+
+    <record id="demo_bank_account_gemini_a" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_3')" />
+        <field name="account_number">20987654321</field>
+    </record>
+
+    <record id="demo_bank_account_ready_mat" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_4')" />
+        <field name="account_number">21987654321</field>
+    </record>
+
+    <record id="demo_bank_account_gemini_b" model="res.partner.bank">
+        <field name="partner_id" eval="ref('base.res_partner_3')" />
+        <field name="account_number">22987654321</field>
+    </record>
+</odoo>

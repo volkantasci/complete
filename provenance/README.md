@@ -2,6 +2,14 @@
 
 Every module under `addons/` has one record, `provenance/<module>.yaml`, written when the module is verified. `python -m tools.check_provenance` fails when a record is missing, lacks a key, or exceeds the overlap thresholds. Dotted keys refer to nested mappings. This file is not a record.
 
+Ported OCA modules under `oca/` are tracked separately in [oca/SOURCES.md](../oca/SOURCES.md) with their upstream repository, branch, commit SHA, and change summary.
+
+A record under `provenance/` belongs to one of two tracks, selected by the optional `track` key (default: `clean_room`):
+
+## Track 1: Clean-room specs (`track: clean_room`, default)
+
+Used for modules rebuilt from private behavioural spec packages.
+
 | Key | Meaning |
 | --- | --- |
 | `module` | Technical module name: `complete_<name>`, or an original name a spec requires for compatibility (see [module-authoring.md](../docs/module-authoring.md#naming)). |
@@ -21,6 +29,24 @@ Every module under `addons/` has one record, `provenance/<module>.yaml`, written
 | `dates.verified` | Date verification passed. |
 | `approvals` | People who approved the spec and the release. |
 | `earlier_slices` | Optional. Records of earlier slices of a module that later slices extended, newest first; see below. |
+
+## Track 2: Public regulations and standards (`track: regulatory`)
+
+Used for original modules written directly from public statutes, tax communiqués, central-bank feeds, or open technical standards rather than from an Enterprise spec package. Implementers remain isolated from Enterprise material, and the same overlap thresholds (`overlap.ratio <= 0.05`, `overlap.longest_run < 5`) apply.
+
+| Key | Meaning |
+| --- | --- |
+| `module` | Technical module name under `addons/`. |
+| `track` | Must be `regulatory`. |
+| `design_doc` | Repository-relative path to the module's public design document (for example `docs/modules/l10n_tr/<module>.md`). |
+| `public_sources` | Non-empty list of public regulations, standards, or official schemas the module implements. |
+| `implementer_sessions` | Session identifiers of the implementers who wrote and tested the module. |
+| `overlap.ratio` | Share of eligible lines that match the reference; must be at most 0.05. |
+| `overlap.longest_run` | Longest run of consecutive matching lines; must be below 5. |
+| `overlap.reviewed_matches` | Remaining matches reviewed and justified (boilerplate ORM declarations, public XML tags, etc.). |
+| `dates.implemented` | Date implementation finished. |
+| `dates.verified` | Date automated tests, review, and overlap verification passed. |
+| `approvals` | Owner approvals and any external review status (for example, pending accountant sign-off). |
 
 ## Modules built over several slices
 

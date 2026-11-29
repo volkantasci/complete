@@ -183,9 +183,55 @@ def test_provenance_allow_missing_reports_but_passes(tmp_path, monkeypatch, caps
     assert provenance_main([]) == 1
 
 
+def regulatory_record(**overrides) -> dict:
+    record = {
+        "module": "complete_l10n_tr_demo",
+        "track": "regulatory",
+        "design_doc": "docs/modules/l10n_tr/complete_l10n_tr_demo.md",
+        "public_sources": ["MSUGT General Communique No. 1"],
+        "implementer_sessions": ["sess-tr"],
+        "overlap": {"ratio": 0.008, "longest_run": 1, "reviewed_matches": []},
+        "dates": {
+            "implemented": "2026-11-25",
+            "verified": "2026-11-26",
+        },
+        "approvals": ["owner: accounting sprint"],
+    }
+    record.update(overrides)
+    return record
+
+
 def test_provenance_allow_missing_still_fails_bad_records(tmp_path, monkeypatch):
     (tmp_path / "addons/complete_b").mkdir(parents=True)
     write(tmp_path / "provenance/complete_b.yaml",
           full_record(overlap={"ratio": 0.07, "longest_run": 2, "reviewed_matches": []}))
     monkeypatch.chdir(tmp_path)
     assert provenance_main(["--allow-missing"]) == 1
+
+
+def test_provenance_regulatory_track_valid_and_errors(tmp_path):
+    for name in ("complete_reg_ok", "complete_reg_bad", "complete_reg_track", "complete_reg_over"):
+        (tmp_path / "addons" / name).mkdir(parents=True)
+    write(tmp_path / "provenance/complete_reg_ok.yaml", regulatory_record(module="complete_reg_ok"))
+    bad = regulatory_record(module="complete_reg_bad", public_sources=[], design_doc="   ")
+    del bad["dates"]["verified"]
+    write(tmp_path / "provenance/complete_reg_bad.yaml", bad)
+    write(
+        tmp_path / "provenance/complete_reg_track.yaml",
+        regulatory_record(module="complete_reg_track", track="other"),
+    )
+    write(
+        tmp_path / "provenance/complete_reg_over.yaml",
+        regulatory_record(
+            module="complete_reg_over",
+            overlap={"ratio": 0.06, "longest_run": 5, "reviewed_matches": []},
+        ),
+    )
+    problems = check_provenance(tmp_path / "addons", tmp_path / "provenance")
+    assert not any("complete_reg_ok" in p for p in problems)
+    assert any("complete_reg_bad" in p and "dates.verified" in p for p in problems)
+    assert any("complete_reg_bad" in p and "public_sources" in p for p in problems)
+    assert any("complete_reg_bad" in p and "design_doc" in p for p in problems)
+    assert any("complete_reg_track" in p and "unknown provenance track" in p for p in problems)
+    assert any("complete_reg_over" in p and "overlap.ratio" in p for p in problems)
+    assert any("complete_reg_over" in p and "overlap.longest_run" in p for p in problems)

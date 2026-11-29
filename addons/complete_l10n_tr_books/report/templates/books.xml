@@ -1,0 +1,432 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- the head of each sheet: book, company, period, page -->
+    <template id="tr_book_sheet_head">
+        <div class="o_tr_book_head">
+            <div>
+                <h4 t-out="book['title']" />
+                <div>
+                    <strong t-out="book['company']" />
+                    <t t-if="book['vat']">
+                        - <span>Tax ID</span>: <span t-out="book['vat']" />
+                    </t>
+                    <t t-if="book.get('currency_notice')">
+                        - <span class="o_tr_currency_notice" t-out="book['currency_notice']" />
+                    </t>
+                </div>
+            </div>
+            <div class="text-end">
+                <div>
+                    <span>Period</span>:
+                    <span t-out="book['date_from']" t-options="{'widget': 'date'}" />
+                    -
+                    <span t-out="book['date_to']" t-options="{'widget': 'date'}" />
+                </div>
+                <div>
+                    <span>Fiscal Year</span>:
+                    <span t-out="book['fiscal_year_from']" t-options="{'widget': 'date'}" />
+                    -
+                    <span t-out="book['fiscal_year_to']" t-options="{'widget': 'date'}" />
+                    <t t-if="sheet_number">
+                        - <span>Page</span> <span t-out="sheet_number" />
+                    </t>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="tr_book_amount">
+        <t t-if="amount or show_zero">
+            <t t-out="amount" t-options="{'widget': 'float', 'precision': book['currency'].decimal_places}" />
+        </t>
+    </template>
+
+    <template id="tr_book_page">
+        <t t-call="account_financial_report.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="account_financial_report.internal_layout">
+                    <link
+                        href="/complete_l10n_tr_books/static/src/css/books.css"
+                        rel="stylesheet"
+                    />
+                    <div class="page o_tr_book">
+                        <t t-out="0" />
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Yevmiye Defteri -->
+    <template id="report_journal_book">
+        <t t-call="complete_l10n_tr_books.tr_book_page">
+            <t t-foreach="book['pages']" t-as="sheet">
+                <div
+                    t-att-class="'o_tr_book_sheet' + (' o_tr_book_last' if sheet.get('last') else '')"
+                >
+                    <t
+                        t-call="complete_l10n_tr_books.tr_book_sheet_head"
+                        sheet_number="sheet['number']"
+                    />
+                    <table class="o_tr_journal">
+                        <colgroup>
+                            <col style="width: 12%" />
+                            <col style="width: 24%" />
+                            <col style="width: 36%" />
+                            <col style="width: 14%" />
+                            <col style="width: 14%" />
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>Account Code</th>
+                                <th>Account Name</th>
+                                <th>Description</th>
+                                <th class="o_tr_num">Debit</th>
+                                <th class="o_tr_num">Credit</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-if="sheet['number'] > 1" class="o_tr_carry">
+                                <td colspan="3">Brought Forward</td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="sheet['brought_debit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="sheet['brought_credit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                            </tr>
+                            <t t-foreach="sheet['rows']" t-as="row">
+                                <tr t-if="row['kind'] == 'entry'" class="o_tr_entry">
+                                    <td colspan="5">
+                                        <span>Entry No.</span>
+                                        <span t-out="row['entry']['number']" />
+                                        -
+                                        <span
+                                            t-out="row['entry']['date']"
+                                            t-options="{'widget': 'date'}"
+                                        />
+                                        -
+                                        <span t-out="row['entry']['move']" />
+                                        <t t-if="row['entry']['ref']">
+                                            (<span t-out="row['entry']['ref']" />)
+                                        </t>
+                                        <span
+                                            t-if="row.get('continued')"
+                                            class="o_tr_continued"
+                                        >(continued)</span>
+                                    </td>
+                                </tr>
+                                <tr
+                                    t-elif="row['kind'] == 'line'"
+                                    t-att-class="'o_tr_line' + (' o_tr_credit_line' if row['line']['credit'] > row['line']['debit'] else '')"
+                                >
+                                    <td t-out="row['line']['code']" />
+                                    <td class="o_tr_account" t-out="row['line']['account']" />
+                                    <td t-out="row['line']['label']" />
+                                    <td class="o_tr_num">
+                                        <t
+                                            t-call="complete_l10n_tr_books.tr_book_amount"
+                                            amount="row['line']['debit']"
+                                            show_zero="False"
+                                        />
+                                    </td>
+                                    <td class="o_tr_num">
+                                        <t
+                                            t-call="complete_l10n_tr_books.tr_book_amount"
+                                            amount="row['line']['credit']"
+                                            show_zero="False"
+                                        />
+                                    </td>
+                                </tr>
+                                <tr t-else="" class="o_tr_entry_total">
+                                    <td colspan="3">
+                                        <span>Entry total</span>
+                                        <span t-out="row['entry']['number']" />
+                                    </td>
+                                    <td class="o_tr_num">
+                                        <t
+                                            t-call="complete_l10n_tr_books.tr_book_amount"
+                                            amount="row['entry']['debit']"
+                                            show_zero="True"
+                                        />
+                                    </td>
+                                    <td class="o_tr_num">
+                                        <t
+                                            t-call="complete_l10n_tr_books.tr_book_amount"
+                                            amount="row['entry']['credit']"
+                                            show_zero="True"
+                                        />
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr class="o_tr_carry">
+                                <td colspan="3">Page Total</td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="sheet['page_debit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="sheet['page_credit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                            </tr>
+                            <tr t-attf-class="o_tr_carry {{'o_tr_total' if sheet.get('last') else ''}}">
+                                <td colspan="3">
+                                    <t t-if="sheet.get('last')">Grand Total</t>
+                                    <t t-else="">Carried Forward</t>
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="sheet['carried_debit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="sheet['carried_credit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+
+    <!-- Defter-i Kebir -->
+    <template id="report_ledger_book">
+        <t t-call="complete_l10n_tr_books.tr_book_page">
+            <div class="o_tr_book_sheet o_tr_book_last">
+                <t t-call="complete_l10n_tr_books.tr_book_sheet_head" sheet_number="False" />
+                <table class="o_tr_ledger">
+                    <colgroup>
+                        <col style="width: 9%" />
+                        <col style="width: 7%" />
+                        <col style="width: 13%" />
+                        <col style="width: 9%" />
+                        <col style="width: 26%" />
+                        <col style="width: 12%" />
+                        <col style="width: 12%" />
+                        <col style="width: 12%" />
+                    </colgroup>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Entry No.</th>
+                            <th>Reference</th>
+                            <th>Account Code</th>
+                            <th>Description</th>
+                            <th class="o_tr_num">Debit</th>
+                            <th class="o_tr_num">Credit</th>
+                            <th class="o_tr_num">Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="book['accounts']" t-as="account">
+                            <tr class="o_tr_account_head">
+                                <td colspan="8">
+                                    <span t-out="account['code']" />
+                                    <span t-out="account['name']" />
+                                </td>
+                            </tr>
+                            <tr class="o_tr_carry">
+                                <td colspan="5">Opening Balance</td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="account['opening_debit']"
+                                        show_zero="False"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="account['opening_credit']"
+                                        show_zero="False"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="account['opening']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                            </tr>
+                            <tr t-foreach="account['rows']" t-as="line" class="o_tr_line">
+                                <td t-out="line['date']" t-options="{'widget': 'date'}" />
+                                <td class="o_tr_entry_no" t-out="line['number']" />
+                                <td t-out="line['move']" />
+                                <td t-out="line['code']" />
+                                <td t-out="line['label']" />
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="line['debit']"
+                                        show_zero="False"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="line['credit']"
+                                        show_zero="False"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="line['balance']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                            </tr>
+                            <tr class="o_tr_carry">
+                                <td colspan="5">Account Total</td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="account['debit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="account['credit']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                                <td class="o_tr_num">
+                                    <t
+                                        t-call="complete_l10n_tr_books.tr_book_amount"
+                                        amount="account['balance']"
+                                        show_zero="True"
+                                    />
+                                </td>
+                            </tr>
+                        </t>
+                        <tr class="o_tr_total">
+                            <td colspan="5">Total</td>
+                            <td class="o_tr_num">
+                                <t
+                                    t-call="complete_l10n_tr_books.tr_book_amount"
+                                    amount="book['debit']"
+                                    show_zero="True"
+                                />
+                            </td>
+                            <td class="o_tr_num">
+                                <t
+                                    t-call="complete_l10n_tr_books.tr_book_amount"
+                                    amount="book['credit']"
+                                    show_zero="True"
+                                />
+                            </td>
+                            <td />
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <!-- Mizan -->
+    <template id="report_trial_book">
+        <t t-call="complete_l10n_tr_books.tr_book_page">
+            <t
+                t-set="amount_keys"
+                t-value="(['opening_debit', 'opening_credit'] if book['with_opening'] else []) + ['debit', 'credit', 'debit_balance', 'credit_balance']"
+            />
+            <div class="o_tr_book_sheet o_tr_book_last">
+                <t t-call="complete_l10n_tr_books.tr_book_sheet_head" sheet_number="False" />
+                <div t-if="book['cumulative']" class="o_tr_totals_note">
+                    <span>Cumulative totals from</span>
+                    <span t-out="book['totals_from']" t-options="{'widget': 'date'}" />
+                </div>
+                <div t-if="book.get('brought_forward')" class="o_tr_totals_note">
+                    <span>The totals include the balances brought forward from earlier years, which are not in the journal:</span>
+                    <t
+                        t-call="complete_l10n_tr_books.tr_book_amount"
+                        amount="book['brought_forward']"
+                        show_zero="True"
+                    />
+                </div>
+                <div t-if="book['level'] == 'both'" class="o_tr_totals_note">
+                    <span>Total: the sum of the accounts; the ledger account rows (in bold) are their subtotals and are not added again.</span>
+                </div>
+                <table class="o_tr_trial">
+                    <thead>
+                        <tr>
+                            <th rowspan="2" style="width: 10%">Account Code</th>
+                            <th rowspan="2">Account Name</th>
+                            <th
+                                t-if="book['with_opening']"
+                                colspan="2"
+                                class="text-center"
+                            >Opening Balance</th>
+                            <th colspan="2" class="text-center">Totals</th>
+                            <th colspan="2" class="text-center">Balances</th>
+                        </tr>
+                        <tr>
+                            <t t-if="book['with_opening']">
+                                <th class="o_tr_num" style="width: 11%">Debit</th>
+                                <th class="o_tr_num" style="width: 11%">Credit</th>
+                            </t>
+                            <th class="o_tr_num" style="width: 12%">Debit</th>
+                            <th class="o_tr_num" style="width: 12%">Credit</th>
+                            <th class="o_tr_num" style="width: 12%">Debit Balance</th>
+                            <th class="o_tr_num" style="width: 12%">Credit Balance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr
+                            t-foreach="book['rows']"
+                            t-as="row"
+                            t-att-class="'o_tr_ledger_row' if row['level'] == 0 and book['level'] == 'both' else 'o_tr_line'"
+                        >
+                            <td t-out="row['code']" />
+                            <td t-out="row['name']" />
+                            <td t-foreach="amount_keys" t-as="key" class="o_tr_num">
+                                <t
+                                    t-call="complete_l10n_tr_books.tr_book_amount"
+                                    amount="row[key]"
+                                    show_zero="False"
+                                />
+                            </td>
+                        </tr>
+                        <tr class="o_tr_total">
+                            <td />
+                            <td>Total</td>
+                            <td t-foreach="amount_keys" t-as="key" class="o_tr_num">
+                                <t
+                                    t-call="complete_l10n_tr_books.tr_book_amount"
+                                    amount="book['totals'][key]"
+                                    show_zero="True"
+                                />
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

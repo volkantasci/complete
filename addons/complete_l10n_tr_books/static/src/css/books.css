@@ -1,0 +1,89 @@
+/* Copyright 2026 Complete contributors
+   SPDX-License-Identifier: AGPL-3.0-only */
+/* one size for every text of the books, so that a PDF page holds its set number of lines */
+.o_tr_book,
+.o_tr_book div,
+.o_tr_book span,
+.o_tr_book td,
+.o_tr_book th {
+    font-size: 12px;
+    line-height: 1.35;
+    color: #000;
+}
+.o_tr_book .o_tr_book_sheet {
+    page-break-after: always;
+    page-break-inside: avoid;
+    margin-bottom: 18px;
+}
+.o_tr_book .o_tr_book_sheet.o_tr_book_last {
+    page-break-after: auto;
+}
+/* a table layout: the PDF engine's old WebKit knows no flex boxes */
+.o_tr_book .o_tr_book_head {
+    display: table;
+    width: 100%;
+    border-bottom: 1px solid #000;
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+}
+.o_tr_book .o_tr_book_head > div {
+    display: table-cell;
+    vertical-align: bottom;
+}
+.o_tr_book .o_tr_book_head h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+}
+.o_tr_book table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.o_tr_book th {
+    border-bottom: 1px solid #000;
+    text-align: left;
+    padding: 2px 3px;
+    background-color: #eee;
+}
+.o_tr_book td {
+    padding: 1px 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+}
+.o_tr_book .o_tr_num {
+    text-align: right;
+}
+.o_tr_book .o_tr_entry td {
+    border-top: 1px dashed #888;
+    font-weight: bold;
+    text-align: center;
+}
+.o_tr_book .o_tr_entry_total td {
+    border-top: 1px solid #ccc;
+    font-style: italic;
+}
+.o_tr_book .o_tr_credit_line td.o_tr_account {
+    padding-left: 18px;
+}
+.o_tr_book .o_tr_carry td {
+    font-weight: bold;
+    background-color: #f4f4f4;
+    border-top: 1px solid #000;
+}
+.o_tr_book .o_tr_ledger_row td {
+    font-weight: bold;
+    background-color: #f4f4f4;
+}
+.o_tr_book .o_tr_total td {
+    font-weight: bold;
+    border-top: 2px solid #000;
+}
+.o_tr_book .o_tr_account_head td {
+    font-weight: bold;
+    font-size: 13px;
+    padding-top: 8px;
+    border-bottom: 1px solid #000;
+}

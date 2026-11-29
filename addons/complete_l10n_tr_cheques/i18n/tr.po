@@ -1,0 +1,1624 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_cheques
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261106\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-26 01:12+0000\n"
+"PO-Revision-Date: 2026-11-26 01:12+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.module.module,description:base.module_complete_l10n_tr_cheques
+msgid ""
+"# complete_l10n_tr_cheques\n"
+"\n"
+"The cheque and note portfolio (Çek ve Senet Portföyü) of Türkiye on the uniform chart.\n"
+"\n"
+"## Scope\n"
+"\n"
+"Cheques and notes received from customers and given to suppliers, each followed from state to\n"
+"state: received, endorsed, sent to a bank for collection or as collateral, collected in cash or\n"
+"at the bank, unpaid (without funds, protested), returned; own cheques and notes given, paid and\n"
+"returned. Every operation is a bordro of one or more documents that posts one entry on the\n"
+"accounts of each state (101, 103, 121, 321 and 128 sub-accounts, set per company). A bordro\n"
+"shows its totals by currency and its average due date and prints as a PDF; the last operation\n"
+"can be reversed.\n"
+"\n"
+"## Use\n"
+"\n"
+"Invoicing > Cheques and Notes (Türkiye) > Portfolio, Bordros, Due Calendar, Analysis. The\n"
+"accounts are under Invoicing > Configuration > Cheques and Notes (Türkiye) (the Invoicing\n"
+"settings). Design:\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_cheques.md](../../docs/modules/l10n_tr/complete_l10n_tr_cheques.md).\n"
+"\n"
+"## Tests\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_cheques\n"
+"```\n"
+"\n"
+"In a guarded session use the podman command in\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) instead of `make test`.\n"
+msgstr ""
+"# complete_l10n_tr_cheques\n"
+"\n"
+"Türkiye'nin çek ve senet portföyü (Çek ve Senet Portföyü), Tekdüzen Hesap Planı üzerinde.\n"
+"\n"
+"## Kapsam\n"
+"\n"
+"Müşterilerden alınan ve tedarikçilere verilen çekler ve senetler, her biri durumdan duruma\n"
+"izlenir: alındı, ciro edildi, bankaya tahsile veya teminata verildi, kasadan veya bankadan\n"
+"tahsil edildi, ödenmedi (karşılıksız, protestolu), iade edildi; kendi çek ve senetlerimiz\n"
+"verildi, ödendi ve iade edildi. Her işlem bir veya daha fazla evrakın bordrosudur ve her\n"
+"durumun hesaplarına (101, 103, 121, 321 ve 128 alt hesapları, firma bazında ayarlanır) tek bir\n"
+"yevmiye kaydı atar. Bordro toplamlarını para birimine göre ve ortalama vadesini gösterir, PDF\n"
+"olarak yazdırılır; son işlem geri alınabilir.\n"
+"\n"
+"## Kullanım\n"
+"\n"
+"Faturalama > Çek ve Senetler (Türkiye) > Portföy, Bordrolar, Vade Takvimi, Analiz. Hesaplar\n"
+"Faturalama > Yapılandırma > Çek ve Senetler (Türkiye) altındadır (Faturalama ayarları). Tasarım:\n"
+"[docs/modules/l10n_tr/complete_l10n_tr_cheques.md](../../docs/modules/l10n_tr/complete_l10n_tr_cheques.md).\n"
+"\n"
+"## Testler\n"
+"\n"
+"```\n"
+"make test MODULES=complete_l10n_tr_cheques\n"
+"```\n"
+"\n"
+"Korumalı bir oturumda `make test` yerine\n"
+"[docs/isolation.md](../../docs/isolation.md#containers) içindeki podman komutunu kullanın.\n"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%(currency)s has no rate for %(company)s on or before %(date)s."
+msgstr ""
+"%(currency)s için %(company)s firmasında %(date)s tarihinde veya öncesinde kur yok."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%(doc)s belongs to another company than the bordro."
+msgstr "%(doc)s bordrodan başka bir firmaya ait."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid ""
+"%(doc)s had a later operation (bordro %(later)s): reverse that one first."
+msgstr ""
+"%(doc)s için daha sonra bir işlem yapılmış (bordro %(later)s): önce onu geri alın."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid ""
+"%(doc)s had an operation on %(last)s: the bordro date cannot be earlier."
+msgstr ""
+"%(doc)s için %(last)s tarihinde bir işlem var: bordro tarihi daha önce olamaz."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid ""
+"%(doc)s is %(state)s: the operation \"%(op)s\" is not allowed in this state."
+msgstr "%(doc)s durumu %(state)s: \"%(op)s\" işlemine bu durumda izin verilmez."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%(doc)s names another partner (%(partner)s)."
+msgstr "%(doc)s başka bir cariye ait (%(partner)s)."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%(op)s with bordro %(bordro)s."
+msgstr "%(op)s, bordro %(bordro)s."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "%s has no operation to reverse."
+msgstr "%s için geri alınacak işlem yok."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%s has no partner."
+msgstr "%s için cari tanımlı değil."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%s has no payable account."
+msgstr "%s için borç hesabı tanımlı değil."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "%s has no receivable account."
+msgstr "%s için alacak hesabı tanımlı değil."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "%s is already recorded with the same bank, branch and account number."
+msgstr "%s aynı banka, şube ve hesap numarasıyla zaten kayıtlı."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.actions.report,print_report_name:complete_l10n_tr_cheques.tr_bordro_report
+msgid "'Bordro - %s' % object.name"
+msgstr "'Bordro - %s' % object.name"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid ""
+"<br/>\n"
+"                                <strong>Date: </strong>"
+msgstr ""
+"<br/>\n"
+"                                <strong>Tarih: </strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<span>Bordro</span>"
+msgstr "<span>Bordro</span>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<span>days</span>)<br/>"
+msgstr "<span>gün</span>)<br/>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<span>documents</span>)"
+msgstr "<span>evrak</span>)"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Average due date: </strong>"
+msgstr "<strong>Ortalama vade: </strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Bank or Cash: </strong>"
+msgstr "<strong>Banka veya Kasa: </strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Handed over by</strong>"
+msgstr "<strong>Teslim Eden</strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Journal entry: </strong>"
+msgstr "<strong>Yevmiye kaydı: </strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Operation: </strong>"
+msgstr "<strong>İşlem: </strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Partner: </strong>"
+msgstr "<strong>Cari: </strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Received by</strong>"
+msgstr "<strong>Teslim Alan</strong>"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "<strong>Total</strong> ("
+msgstr "<strong>Toplam</strong> ("
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_cheques.tr_bordro_action
+msgid ""
+"A bordro applies one operation to several cheques or notes at once and posts one entry."
+msgstr ""
+"Bordro, tek bir işlemi birden çok çek veya senede aynı anda uygular ve tek bir yevmiye kaydı atar."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "A posted bordro cannot be changed."
+msgstr "Onaylanmış bir bordro değiştirilemez."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_account_chart_template
+msgid "Account Chart Template"
+msgstr "Hesap Planı Şablonu"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_account_number
+msgid "Account Number"
+msgstr "Hesap Numarası"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Accounts of each state"
+msgstr "Her durumun hesapları"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_needaction
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_needaction
+msgid "Action Needed"
+msgstr "Eylem Gerekiyor"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_ids
+msgid "Activities"
+msgstr "Aktiviteler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Aktivite İstisna Dekorasyonu"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_plans_ids
+msgid "Activity Plans"
+msgstr "Aktivite Planları"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_state
+msgid "Activity State"
+msgstr "Aktivite Durumu"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Aktivite Türü İkonu"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Add the cheques or notes of the bordro."
+msgstr "Bordronun çek veya senetlerini ekleyin."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__amount
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "Amount"
+msgstr "Tutar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__amount_total
+msgid "Amount Total"
+msgstr "Toplam Tutar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.actions.act_window,name:complete_l10n_tr_cheques.tr_cheque_analysis_action
+#: model:ir.ui.menu,name:complete_l10n_tr_cheques.tr_cheque_menu_analysis
+msgid "Analysis"
+msgstr "Analiz"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_journal_id
+msgid "At Bank or Cash"
+msgstr "Bulunduğu Banka veya Kasa"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_attachment_count
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_attachment_count
+msgid "Attachment Count"
+msgstr "Ek Sayısı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__average_days
+msgid "Average Days"
+msgstr "Ortalama Gün"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__average_due_date
+msgid "Average Due Date"
+msgstr "Ortalama Vade"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_name
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Bank"
+msgstr "Banka"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "Bank / Place of payment"
+msgstr "Banka / Ödeme yeri"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__bank_journal_before_id
+msgid "Bank Journal Before"
+msgstr "Önceki Banka Yevmiyesi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__journal_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__journal_id
+msgid "Bank or Cash"
+msgstr "Banka veya Kasa"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.actions.report,name:complete_l10n_tr_cheques.tr_bordro_report
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__bordro_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__bordro_id
+msgid "Bordro"
+msgstr "Bordro"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Bordro %s is already posted."
+msgstr "Bordro %s zaten onaylanmış."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Bordro %s reversed."
+msgstr "Bordro %s geri alındı."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.actions.act_window,name:complete_l10n_tr_cheques.tr_bordro_action
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__bordro_ids
+#: model:ir.ui.menu,name:complete_l10n_tr_cheques.tr_cheque_menu_bordro
+msgid "Bordros"
+msgstr "Bordrolar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_branch
+msgid "Branch"
+msgstr "Şube"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__candidate_ids
+msgid "Candidate"
+msgstr "Aday"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__carrying_after
+msgid "Carrying After"
+msgstr "Sonraki Kayıtlı Değer"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__carrying_balance
+msgid "Carrying Balance"
+msgstr "Kayıtlı Değer"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__carrying_before
+msgid "Carrying Before"
+msgstr "Önceki Kayıtlı Değer"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__kind__cheque
+msgid "Cheque"
+msgstr "Çek"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_journal_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_journal_id
+msgid "Cheque and Note Journal"
+msgstr "Çek ve Senet Yevmiyesi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_complete_tr_cheque_bordro
+msgid "Cheque and note bordro"
+msgstr "Çek ve senet bordrosu"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.module.module,summary:base.module_complete_l10n_tr_cheques
+msgid ""
+"Cheque and note portfolio of Türkiye: states, bordros, entries on the uniform chart"
+msgstr ""
+"Türkiye'nin çek ve senet portföyü: durumlar, bordrolar, Tekdüzen Hesap Planı üzerinde kayıtlar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_complete_tr_cheque
+msgid "Cheque or note"
+msgstr "Çek veya senet"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Cheques"
+msgstr "Çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_collateral_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_collateral_account_id
+msgid "Cheques Given as Collateral"
+msgstr "Teminata Verilen Çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_collection_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_collection_account_id
+msgid "Cheques Sent for Collection"
+msgstr "Tahsile Verilen Çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_bank_direct
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_bank_direct
+msgid "Cheques Straight to the Bank Account"
+msgstr "Çekler Doğrudan Banka Hesabına"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__document_ids
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+msgid "Cheques and Notes"
+msgstr "Çekler ve Senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.ui.menu,name:complete_l10n_tr_cheques.tr_cheque_menu_root
+#: model:ir.ui.menu,name:complete_l10n_tr_cheques.tr_cheque_menu_settings
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Cheques and Notes (Türkiye)"
+msgstr "Çek ve Senetler (Türkiye)"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Cheques given as collateral"
+msgstr "Teminata verilen çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_portfolio_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_portfolio_account_id
+msgid "Cheques in Portfolio"
+msgstr "Portföydeki Çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Cheques in portfolio"
+msgstr "Portföydeki çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Cheques sent for collection"
+msgstr "Tahsile verilen çekler"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "Choose documents of one company."
+msgstr "Tek bir firmanın evraklarını seçin."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Collect at Bank"
+msgstr "Bankadan Tahsil"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Collect in Cash"
+msgstr "Kasadan Tahsil"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__collected
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__collected
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__collected
+msgid "Collected"
+msgstr "Tahsil Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__collect_bank
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__collect_bank
+msgid "Collected at the Bank"
+msgstr "Bankadan Tahsil Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__collect_cash
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__collect_cash
+msgid "Collected in Cash"
+msgstr "Kasadan Tahsil Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_bank_direct
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_bank_direct
+msgid ""
+"Collections and payments of cheques and notes post to the bank or cash journal's own account (102, 100). Without it they post to the journal's outstanding account when it has one, to be matched with the bank statement."
+msgstr ""
+"Çek ve senetlerin tahsilat ve ödemeleri banka veya kasa yevmiyesinin kendi hesabına (102, 100) kaydedilir. İşaretli değilse, varsa yevmiyenin bekleyen hesabına kaydedilir ve banka ekstresiyle eşleştirilir."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid ""
+"Collections and payments post to the bank or cash journal's own account (102, 100) rather than to its outstanding account."
+msgstr ""
+"Tahsilat ve ödemeler bekleyen hesap yerine banka veya kasa yevmiyesinin kendi hesabına (102, 100) kaydedilir."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__color_index
+msgid "Color Index"
+msgstr "Renk Endeksi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_res_company
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__company_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__company_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__company_id
+msgid "Company"
+msgstr "Firma"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__company_currency_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__company_currency_id
+msgid "Company Currency"
+msgstr "Firma Para Birimi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_res_config_settings
+msgid "Config Settings"
+msgstr "Yapılandırma Ayarları"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Create the Default Accounts"
+msgstr "Varsayılan Hesapları Oluştur"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__create_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__create_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__create_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__create_uid
+msgid "Created by"
+msgstr "Oluşturan"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__create_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__create_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__create_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__create_date
+msgid "Created on"
+msgstr "Oluşturulma"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__currency_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__currency_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__company_currency_id
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Currency"
+msgstr "Para Birimi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__date
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_search
+msgid "Date"
+msgstr "Tarih"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__average_days
+msgid "Days from the bordro date to the average due date."
+msgstr "Bordro tarihinden ortalama vadeye kadar gün sayısı."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__direction
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__direction
+msgid "Direction"
+msgstr "Yön"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_account_chart_template__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__display_name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__document_id
+msgid "Document"
+msgstr "Evrak"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__document_count
+msgid "Document Count"
+msgstr "Evrak Sayısı"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_list
+msgid "Documents"
+msgstr "Evraklar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__draft
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__state__draft
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__draft
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__draft
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_search
+msgid "Draft"
+msgstr "Taslak"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__drawer
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "Drawer"
+msgstr "Keşideci"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.actions.act_window,name:complete_l10n_tr_cheques.tr_cheque_calendar_action
+#: model:ir.ui.menu,name:complete_l10n_tr_cheques.tr_cheque_menu_calendar
+msgid "Due Calendar"
+msgstr "Vade Takvimi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__due_date
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Due Date"
+msgstr "Vade Tarihi"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Due Month"
+msgstr "Vade Ayı"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+msgid "Due date"
+msgstr "Vade tarihi"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Endorse"
+msgstr "Ciro Et"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__endorsed
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__endorsed
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__endorsed
+msgid "Endorsed"
+msgstr "Ciro Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__holder_partner_id
+msgid "Endorsed To"
+msgstr "Ciro Edilen"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__endorse
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__endorse
+msgid "Endorsed to a Supplier"
+msgstr "Tedarikçiye Ciro Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Entries"
+msgstr "Kayıtlar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_follower_ids
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_follower_ids
+msgid "Followers"
+msgstr "Takipçiler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_partner_ids
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Takipçiler (İş Ortakları)"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Give as Collateral"
+msgstr "Teminata Ver"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Give to Supplier"
+msgstr "Tedarikçiye Ver"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__given
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__given
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__given
+msgid "Given"
+msgstr "Verildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__collateral
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__collateral
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__collateral
+msgid "Given as Collateral"
+msgstr "Teminata Verildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__send_collateral
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__send_collateral
+msgid "Given to a Bank as Collateral"
+msgstr "Bankaya Teminata Verildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__give
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__give
+msgid "Given to a Supplier"
+msgstr "Tedarikçiye Verildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__has_message
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__has_message
+msgid "Has Message"
+msgstr "Mesaj Var"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__operation_ids
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "History"
+msgstr "Geçmiş"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__holder_before_id
+msgid "Holder Before"
+msgstr "Önceki Hamil"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_account_chart_template__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_exception_icon
+msgid "Icon"
+msgstr "İkon"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "İstisna aktivitesini gösteren ikon."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__message_needaction
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "İşaretliyse, yeni mesajlar ilginizi gerektirir."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__message_has_error
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__message_has_sms_error
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_has_error
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr "İşaretliyse, bazı mesajlarda teslimat hatası var."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__portfolio
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__portfolio
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__portfolio
+msgid "In Portfolio"
+msgstr "Portföyde"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_is_follower
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_is_follower
+msgid "Is Follower"
+msgstr "Takipçi mi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__issue_date
+msgid "Issue Date"
+msgstr "Keşide Tarihi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__direction__issued
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__direction__issued
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Issued"
+msgstr "Verilen"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_issued_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_issued_account_id
+msgid "Issued Cheques"
+msgstr "Verilen Çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_note_issued_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_note_issued_account_id
+msgid "Issued Notes"
+msgstr "Borç Senetleri"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Issued cheques"
+msgstr "Verilen çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Issued notes"
+msgstr "Borç senetleri"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Journal"
+msgstr "Yevmiye"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Journal %s has no account."
+msgstr "%s yevmiyesinin hesabı yok."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "Journal Entries"
+msgstr "Yevmiye Kayıtları"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__move_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__move_id
+msgid "Journal Entry"
+msgstr "Yevmiye Kaydı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__journal_types
+msgid "Journal Types"
+msgstr "Yevmiye Türleri"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__kind
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Kind"
+msgstr "Tür"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__write_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__write_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__write_uid
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__write_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__write_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__write_date
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Material Symbols ikonu, örn. checklist"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_has_error
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_has_error
+msgid "Message Delivery error"
+msgstr "Mesaj Teslimat Hatası"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_ids
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_ids
+msgid "Messages"
+msgstr "Mesajlar"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_search
+msgid "Month"
+msgstr "Ay"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__move_count
+msgid "Move Count"
+msgstr "Kayıt Sayısı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Aktivite Son Tarihim"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__needs_partner
+msgid "Needs Partner"
+msgstr "Cari Gerekli"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Sonraki Aktivite Son Tarihi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sonraki Aktivite Özeti"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_type_id
+msgid "Next Activity Type"
+msgstr "Sonraki Aktivite Türü"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_cheques.tr_bordro_action
+msgid "No bordro yet"
+msgstr "Henüz bordro yok"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_cheques.tr_cheque_action
+msgid "No cheque or note yet"
+msgstr "Henüz çek veya senet yok"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__kind__note
+msgid "Note"
+msgstr "Senet"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Notes"
+msgstr "Senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_note_collateral_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_note_collateral_account_id
+msgid "Notes Given as Collateral"
+msgstr "Teminata Verilen Senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_note_collection_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_note_collection_account_id
+msgid "Notes Sent for Collection"
+msgstr "Tahsile Verilen Senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Notes given as collateral"
+msgstr "Teminata verilen senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_note_portfolio_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_note_portfolio_account_id
+msgid "Notes in Portfolio"
+msgstr "Portföydeki Senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Notes in portfolio"
+msgstr "Portföydeki senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Notes sent for collection"
+msgstr "Tahsile verilen senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__name
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__name
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_document
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Number"
+msgstr "Numara"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_needaction_counter
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Eylem Sayısı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_has_error_counter
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_has_error_counter
+msgid "Number of errors"
+msgstr "Hata sayısı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__message_needaction_counter
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Eylem gerektiren mesaj sayısı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__message_has_error_counter
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Teslimat hatalı mesaj sayısı"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Only a draft bordro can be deleted."
+msgstr "Yalnızca taslak bir bordro silinebilir."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "Only a draft cheque or note without history can be deleted."
+msgstr "Yalnızca geçmişi olmayan taslak bir çek veya senet silinebilir."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Only a posted bordro can be reversed."
+msgstr "Yalnızca onaylanmış bir bordro geri alınabilir."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Only accountants can reverse a bordro."
+msgstr "Bordroyu yalnızca muhasebeciler geri alabilir."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Open"
+msgstr "Açık"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__operation
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__operation
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_search
+msgid "Operation"
+msgstr "İşlem"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_complete_tr_cheque_operation
+msgid "Operation of a cheque or note"
+msgstr "Çek veya senet işlemi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_issued_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_issued_account_id
+msgid "Own cheques given to suppliers and not yet paid (103)."
+msgstr "Tedarikçilere verilen ve henüz ödenmemiş kendi çeklerimiz (103)."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_note_issued_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_note_issued_account_id
+msgid "Own notes given to suppliers and not yet paid (321)."
+msgstr "Tedarikçilere verilen ve henüz ödenmemiş kendi senetlerimiz (321)."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__paid
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__pay
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__pay
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__paid
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__paid
+msgid "Paid"
+msgstr "Ödendi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__partner_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__partner_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__partner_id
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Partner"
+msgstr "Cari"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__partner_before_id
+msgid "Partner Before"
+msgstr "Önceki Cari"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Pay"
+msgstr "Öde"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Payment"
+msgstr "Ödeme"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__payment_place
+msgid "Payment Place"
+msgstr "Ödeme Yeri"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.actions.act_window,name:complete_l10n_tr_cheques.tr_cheque_action
+#: model:ir.ui.menu,name:complete_l10n_tr_cheques.tr_cheque_menu_portfolio
+msgid "Portfolio"
+msgstr "Portföy"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+msgid "Post"
+msgstr "Onayla"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__state__posted
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_search
+msgid "Posted"
+msgstr "Onaylanmış"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+msgid "Print"
+msgstr "Yazdır"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Protested"
+msgstr "Protestolu"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_note_unpaid_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_note_unpaid_account_id
+msgid "Protested Notes"
+msgstr "Protestolu Senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Protested notes"
+msgstr "Protestolu senetler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Receive"
+msgstr "Al"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__direction__received
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__direction__received
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Received"
+msgstr "Alınan"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_collateral_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_collateral_account_id
+msgid "Received cheques handed to a bank as collateral."
+msgstr "Bankaya teminat olarak verilen alınan çekler."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_collection_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_collection_account_id
+msgid "Received cheques handed to a bank for collection."
+msgstr "Bankaya tahsil için verilen alınan çekler."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_portfolio_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_portfolio_account_id
+msgid "Received cheques kept by the company (101)."
+msgstr "Firmanın elindeki alınan çekler (101)."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_unpaid_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_unpaid_account_id
+msgid "Received cheques returned without funds (karşılıksız)."
+msgstr "Karşılıksız çıkan alınan çekler."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__receive
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__receive
+msgid "Received from a Customer"
+msgstr "Müşteriden Alındı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__direction
+msgid "Received from a customer, or issued by the company."
+msgstr "Müşteriden alınan veya firmanın düzenlediği."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_note_collateral_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_note_collateral_account_id
+msgid "Received notes handed to a bank as collateral."
+msgstr "Bankaya teminat olarak verilen alacak senetleri."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_note_collection_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_note_collection_account_id
+msgid "Received notes handed to a bank for collection."
+msgstr "Bankaya tahsil için verilen alacak senetleri."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_note_portfolio_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_note_portfolio_account_id
+msgid "Received notes kept by the company (121)."
+msgstr "Firmanın elindeki alacak senetleri (121)."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_note_unpaid_account_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_note_unpaid_account_id
+msgid "Received notes not paid at due date and protested."
+msgstr "Vadesinde ödenmeyip protesto edilen alacak senetleri."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.actions.act_window,help:complete_l10n_tr_cheques.tr_cheque_action
+msgid ""
+"Record a cheque or note received from a customer or given to a supplier, then move it from state to state; each operation posts its entry."
+msgstr ""
+"Müşteriden alınan veya tedarikçiye verilen bir çek veya senedi kaydedin, sonra durumdan duruma taşıyın; her işlem kendi yevmiye kaydını atar."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__note
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__note
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Remarks"
+msgstr "Açıklama"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_user_id
+msgid "Responsible User"
+msgstr "Sorumlu Kullanıcı"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Return to Customer"
+msgstr "Müşteriye İade Et"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__returned
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__returned
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__returned
+msgid "Returned"
+msgstr "İade Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__return_issued
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__return_issued
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Returned to Us"
+msgstr "Bize İade Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__return_customer
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__return_customer
+msgid "Returned to the Customer"
+msgstr "Müşteriye İade Edildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__date
+msgid "Reversal Date"
+msgstr "Ters Kayıt Tarihi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__reversal_move_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__reversal_move_id
+msgid "Reversal Entry"
+msgstr "Ters Kayıt"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Reversal of %s"
+msgstr "%s ters kaydı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model,name:complete_l10n_tr_cheques.model_complete_tr_cheque_reversal
+msgid "Reversal of a cheque and note bordro"
+msgstr "Çek ve senet bordrosunun geri alınması"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_form
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
+msgid "Reverse"
+msgstr "Geri Al"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Reverse Bordro"
+msgstr "Bordroyu Geri Al"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Reverse Last Operation"
+msgstr "Son İşlemi Geri Al"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__reversed
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__state__reversed
+msgid "Reversed"
+msgstr "Geri Alındı"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__message_has_sms_error
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "SMS Teslimat Hatası"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Send for Collection"
+msgstr "Tahsile Ver"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__collection
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__collection
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__collection
+msgid "Sent for Collection"
+msgstr "Tahsile Verildi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__send_collection
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__send_collection
+msgid "Sent to a Bank for Collection"
+msgstr "Bankaya Tahsile Verildi"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Set the account \"%(setting)s\" of %(company)s in the settings first."
+msgstr "Önce ayarlarda %(company)s için \"%(setting)s\" hesabını belirleyin."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Set the cheque and note journal of %s in the settings first."
+msgstr "Önce ayarlarda %s için çek ve senet yevmiyesini belirleyin."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "Set the exchange gain and loss accounts of %s first."
+msgstr "Önce %s için kur farkı kâr ve zarar hesaplarını belirleyin."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.actions.act_window,name:complete_l10n_tr_cheques.tr_cheque_settings_action
+msgid "Settings"
+msgstr "Ayarlar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque__state
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__state
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "State"
+msgstr "Durum"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__state_to
+msgid "State After"
+msgstr "Sonraki Durum"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_operation__state_from
+msgid "State Before"
+msgstr "Önceki Durum"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Aktivitelere göre durum\n"
+"Gecikmiş: Son tarih geçmiş\n"
+"Bugün: Aktivite tarihi bugün\n"
+"Planlanmış: Gelecek aktiviteler."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Take Back"
+msgstr "Bankadan Geri Al"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__withdraw
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__withdraw
+msgid "Taken Back from the Bank"
+msgstr "Bankadan Geri Alındı"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid ""
+"The account of each place of a cheque or note, and the journal of their entries."
+msgstr ""
+"Bir çek veya senedin bulunduğu her yerin hesabı ve kayıtlarının yevmiyesi."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.constraint,message:complete_l10n_tr_cheques.constraint_complete_tr_cheque_amount_positive
+msgid "The amount of a cheque or note must be positive."
+msgstr "Çek veya senet tutarı pozitif olmalıdır."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_journal_id
+msgid ""
+"The bank it was handed to, or the bank or cash register that collected or paid it."
+msgstr "Verildiği banka ya da tahsil eden veya ödeyen banka veya kasa."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__bank_name
+msgid "The bank the cheque is drawn on."
+msgstr "Çekin muhatap bankası."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__currency_id
+msgid "The currency of the documents when they share one."
+msgstr "Evrakların ortak para birimi (tek para birimi olduğunda)."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__partner_id
+msgid "The customer it came from, or the supplier it was given to."
+msgstr "Alındığı müşteri veya verildiği tedarikçi."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_reversal__date
+msgid "The date of the reversing entry; by default the bordro date."
+msgstr "Ters kaydın tarihi; varsayılan olarak bordro tarihi."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__issue_date
+msgid "The date written on the document (keşide tarihi)."
+msgstr "Evrakın üzerinde yazan tarih (keşide tarihi)."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__due_date
+msgid "The due date (vade) of the document."
+msgstr "Evrakın vade tarihi."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_bordro_reversal_form
+msgid ""
+"The entry of the bordro is reversed and its documents return to their earlier state."
+msgstr ""
+"Bordronun kaydı ters kayıtla geri alınır ve evrakları önceki durumlarına döner."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_company__tr_chq_journal_id
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_journal_id
+msgid "The journal of the entries of the cheque and note operations."
+msgstr "Çek ve senet işlemlerinin kayıtlarının yevmiyesi."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid ""
+"The number, kind, side, partner, bank, due date, amount, currency and company of a cheque or note can change only while it is a draft."
+msgstr ""
+"Çek veya senedin numarası, türü, yönü, carisi, bankası, vadesi, tutarı, para birimi ve firması yalnızca taslakken değiştirilebilir."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The number, state and entries of a bordro are set by posting."
+msgstr "Bordronun numarası, durumu ve kayıtları onaylamayla belirlenir."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The operation \"%(op)s\" does not apply to %(doc)s (%(side)s)."
+msgstr "\"%(op)s\" işlemi %(doc)s için uygulanamaz (%(side)s)."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The operation \"%(op)s\" needs a journal of type: %(types)s."
+msgstr "\"%(op)s\" işlemi şu türde bir yevmiye gerektirir: %(types)s."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The operation \"%s\" needs a bank or cash journal."
+msgstr "\"%s\" işlemi bir banka veya kasa yevmiyesi gerektirir."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The operation \"%s\" needs a partner."
+msgstr "\"%s\" işlemi bir cari gerektirir."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__payment_place
+msgid "The place of payment written on the note."
+msgstr "Senette yazan ödeme yeri."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "The reversal cannot be dated before the bordro (%s)."
+msgstr "Ters kayıt bordrodan (%s) önceki bir tarihe atılamaz."
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid ""
+"The state and place of a cheque or note are set by its operations only."
+msgstr ""
+"Çek veya senedin durumu ve bulunduğu yer yalnızca işlemleriyle belirlenir."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__amount_total
+msgid "The total when the documents share a currency."
+msgstr "Evraklar aynı para biriminde olduğunda toplam."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__carrying_balance
+msgid ""
+"The value in company currency at which the document stands on the account of its state."
+msgstr ""
+"Evrakın, bulunduğu durumun hesabında firma para birimiyle kayıtlı değeri."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_list
+msgid "Total"
+msgstr "Toplam"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__totals_text
+msgid "Totals"
+msgstr "Toplamlar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_complete_tr_cheque_bordro__totals_html
+msgid "Totals by Currency"
+msgstr "Para Birimine Göre Toplamlar"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Kayıttaki istisna aktivitesinin türü."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.module.module,shortdesc:base.module_complete_l10n_tr_cheques
+msgid "Türkiye - Cheques and Notes"
+msgstr "Türkiye - Çek ve Senetler"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "Unknown operation."
+msgstr "Bilinmeyen işlem."
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque__state__unpaid
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_from__unpaid
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__state_to__unpaid
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_search
+msgid "Unpaid"
+msgstr "Ödenmedi"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_bordro__operation__unpaid
+#: model:ir.model.fields.selection,name:complete_l10n_tr_cheques.selection__complete_tr_cheque_operation__operation__unpaid
+msgid "Unpaid (without Funds or Protested)"
+msgstr "Ödenmedi (Karşılıksız veya Protestolu)"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_company__tr_chq_unpaid_account_id
+#: model:ir.model.fields,field_description:complete_l10n_tr_cheques.field_res_config_settings__tr_chq_unpaid_account_id
+msgid "Unpaid Cheques"
+msgstr "Karşılıksız Çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_settings_form
+msgid "Unpaid cheques"
+msgstr "Karşılıksız çekler"
+
+#. module: complete_l10n_tr_cheques
+#: model:ir.model.fields,help:complete_l10n_tr_cheques.field_complete_tr_cheque__drawer
+msgid "Who wrote the document (keşideci)."
+msgstr "Evrakı düzenleyen (keşideci)."
+
+#. module: complete_l10n_tr_cheques
+#: model_terms:ir.ui.view,arch_db:complete_l10n_tr_cheques.tr_cheque_form
+msgid "Without Funds"
+msgstr "Karşılıksız"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/bordro.py:0
+msgid "documents: %s"
+msgstr "evrak: %s"
+
+#. module: complete_l10n_tr_cheques
+#. odoo-python
+#: code:addons/complete_l10n_tr_cheques/models/cheque.py:0
+msgid "id"
+msgstr "id"
