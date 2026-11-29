@@ -79,26 +79,37 @@ def test_ci_checks_job_runs_the_sources_check():
 
 
 def test_ci_odoo_job_lists_the_modules_of_addons_and_oca(tmp_path):
-    # Run the job's module-list lines on a small tree: addons/ directories and oca/
-    # directories with a manifest count; oca/SOURCES.md and dot directories do not.
+    # Run the job's module-list lines on a small tree: addons/ directories, oca/
+    # and upstream/ directories with a manifest count; SOURCES.md and dot dirs do not.
     text = WORKFLOW.read_text()
     lines = [
         line.strip()
         for line in text.splitlines()
-        if re.match(r"\s*(addons|oca|modules)=\$\(", line)
+        if re.match(r"\s*(addons|oca|upstream|modules)=\$\(", line)
     ]
-    assert len(lines) == 3, lines
-    for path in ("addons/.git", "addons/complete_a", "oca/date_range", "oca/notes", "oca/.x"):
+    assert len(lines) == 4, lines
+    for path in (
+        "addons/.git",
+        "addons/complete_a",
+        "oca/date_range",
+        "oca/notes",
+        "oca/.x",
+        "upstream/l10n_tr_nilvera",
+        "upstream/.y",
+    ):
         (tmp_path / path).mkdir(parents=True)
     (tmp_path / "oca/date_range/__manifest__.py").write_text("{}\n")
     (tmp_path / "oca/.x/__manifest__.py").write_text("{}\n")
     (tmp_path / "oca/SOURCES.md").write_text("x\n")
+    (tmp_path / "upstream/l10n_tr_nilvera/__manifest__.py").write_text("{}\n")
+    (tmp_path / "upstream/.y/__manifest__.py").write_text("{}\n")
+    (tmp_path / "upstream/SOURCES.md").write_text("x\n")
     script = "\n".join([*lines, 'echo "$modules"'])
     result = subprocess.run(
         ["bash", "-eo", "pipefail", "-c", script],
         cwd=tmp_path, capture_output=True, text=True, check=True,
     )
-    assert result.stdout.strip() == "complete_a,date_range"
+    assert result.stdout.strip() == "complete_a,date_range,l10n_tr_nilvera"
 
 
 def test_ci_requires_a_passing_test_summary():

@@ -134,8 +134,38 @@ def check_oca_manifests(oca: Path) -> list[str]:
     return problems
 
 
+def check_upstream_manifests(upstream: Path) -> list[str]:
+    """Check the manifests of upstream open-source modules under ``upstream/``.
+
+    Modules keep their upstream names, authors, and LGPL-3/AGPL-3 licence notices.
+    """
+    problems = []
+    for module in oca_module_dirs(upstream):
+        name = f"upstream/{module.name}"
+        data, error = _load_manifest(module / "__manifest__.py")
+        if data is None:
+            problems.append(f"{name}: {error}")
+            continue
+        if not str(data.get("version", "")).startswith("20.0."):
+            problems.append(
+                f"{name}: version must start with 20.0."
+            )
+        if data.get("license") not in LICENSES:
+            problems.append(f"{name}: license must be one of {sorted(LICENSES)}")
+        if data.get("installable", True) is not True:
+            problems.append(f"{name}: installable must be true (or absent)")
+        author = data.get("author")
+        if not isinstance(author, str) or not author.strip():
+            problems.append(f"{name}: author must be a non-empty string naming upstream")
+    return problems
+
+
 def main() -> int:
-    problems = check_manifests(Path.cwd() / "addons") + check_oca_manifests(Path.cwd() / "oca")
+    problems = (
+        check_manifests(Path.cwd() / "addons")
+        + check_oca_manifests(Path.cwd() / "oca")
+        + check_upstream_manifests(Path.cwd() / "upstream")
+    )
     for problem in problems:
         print(problem)
     return 1 if problems else 0

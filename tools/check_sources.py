@@ -95,8 +95,68 @@ def check_sources(oca: Path) -> list[str]:
     return problems
 
 
+UPSTREAM_ROW_FORMAT = (
+    "| module | <org>/<repo> | branch | full 40-character commit | day | what changed |"
+)
+UPSTREAM_REPO_RE = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
+UPSTREAM_BRANCH_RE = re.compile(r"^([0-9]+\.[0-9]+|saas-[0-9]+\.[0-9]+|master|main)$")
+
+
+def check_upstream_sources(upstream: Path) -> list[str]:
+    upstream = Path(upstream)
+    required = {path.name for path in oca_module_dirs(upstream)}
+    present = required | {path.name for path in oca_module_dirs(upstream, include_untracked=True)}
+    sources = upstream / SOURCES
+    where = f"upstream/{SOURCES}"
+    if not sources.is_file():
+        if required:
+            return [
+                f"{where} is missing: add it with one row per module, {UPSTREAM_ROW_FORMAT}"
+            ]
+        return []
+
+    problems = []
+    seen: dict[str, int] = {}
+    for number, cells in parse_sources(sources.read_text(encoding="utf-8")):
+        at = f"{where}:{number}"
+        if len(cells) < 4 or not cells[0]:
+            problems.append(
+                f"{at}: a row needs at least module, repository, branch and "
+                f"commit cells: {UPSTREAM_ROW_FORMAT}"
+            )
+            continue
+        module, repo, branch, commit = cells[:4]
+        if module in seen:
+            problems.append(
+                f"{at}: {module} already has a row on line {seen[module]}; "
+                "keep exactly one row per module"
+            )
+            continue
+        seen[module] = number
+        if module not in present:
+            problems.append(
+                f"{at}: {module} has a row but there is no upstream/{module}/ "
+                "with a __manifest__.py; remove the row or add the module"
+            )
+        if not UPSTREAM_REPO_RE.match(repo):
+            problems.append(f"{at}: {module}: repository must be <org>/<repo>, got {repo!r}")
+        if not UPSTREAM_BRANCH_RE.match(branch):
+            problems.append(
+                f"{at}: {module}: branch must be an upstream branch such as "
+                f"19.0, 20.0, saas-19.4, or master, got {branch!r}"
+            )
+        if not COMMIT_RE.match(commit):
+            problems.append(
+                f"{at}: {module}: commit must be the full 40-character "
+                f"lowercase hex hash of the upstream commit, got {commit!r}"
+            )
+    for module in sorted(required - seen.keys()):
+        problems.append(f"upstream/{module}: no row in {where}; add {UPSTREAM_ROW_FORMAT}")
+    return problems
+
+
 def main() -> int:
-    problems = check_sources(Path.cwd() / "oca")
+    problems = check_sources(Path.cwd() / "oca") + check_upstream_sources(Path.cwd() / "upstream")
     for problem in problems:
         print(problem)
     return 1 if problems else 0

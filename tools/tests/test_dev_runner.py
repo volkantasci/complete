@@ -9,6 +9,7 @@ from tools.dev_runner import (
     list_accounting_modules,
     list_addon_modules,
     list_oca_modules,
+    list_upstream_modules,
     load_env,
 )
 
@@ -21,9 +22,17 @@ def test_list_addon_and_oca_modules(tmp_path):
     (tmp_path / "oca/mod_b/__manifest__.py").write_text("{}\n", encoding="utf-8")
     (tmp_path / "oca/notes").mkdir(parents=True)
     (tmp_path / "oca/SOURCES.md").write_text("x\n", encoding="utf-8")
+    (tmp_path / "upstream/l10n_tr_nilvera").mkdir(parents=True)
+    (tmp_path / "upstream/l10n_tr_nilvera/__manifest__.py").write_text("{}\n", encoding="utf-8")
+    (tmp_path / "upstream/SOURCES.md").write_text("x\n", encoding="utf-8")
     assert list_addon_modules(tmp_path) == ["complete_a", "complete_l10n_tr_demo"]
     assert list_oca_modules(tmp_path) == ["mod_b"]
-    assert list_accounting_modules(tmp_path) == ["complete_l10n_tr_demo", "mod_b"]
+    assert list_upstream_modules(tmp_path) == ["l10n_tr_nilvera"]
+    assert list_accounting_modules(tmp_path) == [
+        "complete_l10n_tr_demo",
+        "l10n_tr_nilvera",
+        "mod_b",
+    ]
 
 
 def test_load_env_reads_versions_and_dotenv(tmp_path, monkeypatch):
