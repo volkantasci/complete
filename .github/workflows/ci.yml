@@ -28,6 +28,21 @@ jobs:
 
   odoo:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: erp-modules
+            test_modules: rest
+          - shard: gantt-holidays
+            test_modules: hr_holidays_gantt
+          - shard: gantt-core
+            test_modules: test_web_gantt,web_gantt,website_event_track_gantt
+          - shard: gantt-attendance
+            test_modules: hr_attendance_gantt,hr_gantt
+          - shard: web-shell
+            test_modules: web_enterprise,web_mobile,hr_mobile,pos_hr_mobile
+    name: odoo (${{ matrix.shard }})
     steps:
       - uses: actions/checkout@v7
       - name: Load pinned versions
@@ -46,8 +61,9 @@ jobs:
           tags: localhost/complete-odoo:20.0-${{ env.ODOO_RELEASE }}
           load: true
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-to: ${{ matrix.shard == 'erp-modules' && 'type=gha,mode=max' || '' }}
       - name: Install base
+        if: matrix.shard == 'erp-modules'
         run: >
           docker compose -f docker/compose.yaml run --rm -T odoo
           odoo -d ci -i base --stop-after-init
@@ -56,7 +72,9 @@ jobs:
         run: |
           set -o pipefail
           # The modules of addons/ (every directory), oca/, and upstream/ (every directory
-          # with a __manifest__.py; SOURCES.md is not one) are installed and tested together.
+          # with a __manifest__.py; SOURCES.md is not one) are installed together on every
+          # shard so full-suite compatibility is always verified, while --test-tags are split
+          # across parallel matrix shards.
           addons=$(find addons -mindepth 1 -maxdepth 1 -type d ! -name '.*' -printf '%f\n')
           oca=$(find oca -mindepth 2 -maxdepth 2 -name __manifest__.py ! -path 'oca/.*' -printf '%h\n' | xargs -r -n1 basename)
           upstream=$(if [ -d upstream ]; then find upstream -mindepth 2 -maxdepth 2 -name __manifest__.py ! -path 'upstream/.*' -printf '%h\n' | xargs -r -n1 basename; fi)
@@ -65,8 +83,19 @@ jobs:
             echo "No modules in addons/ or oca/; skipping module tests."
             exit 0
           fi
-          echo "Modules: $modules"
-          tags=$(echo "$modules" | tr ',' '\n' | sed 's|^|/|' | paste -sd, -)
+          echo "Installed modules: $modules"
+          dedicated="hr_holidays_gantt,test_web_gantt,web_gantt,website_event_track_gantt,hr_attendance_gantt,hr_gantt,web_enterprise,web_mobile,hr_mobile,pos_hr_mobile"
+          if [ "${{ matrix.test_modules }}" = "rest" ]; then
+            shard_modules=$(comm -23 <(echo "$modules" | tr ',' '\n' | sort -u) <(echo "$dedicated" | tr ',' '\n' | sort -u) | paste -sd, -)
+          else
+            shard_modules=$(comm -12 <(echo "$modules" | tr ',' '\n' | sort -u) <(echo "${{ matrix.test_modules }}" | tr ',' '\n' | sort -u) | paste -sd, -)
+          fi
+          if [ -z "$shard_modules" ]; then
+            echo "No test modules in shard ${{ matrix.shard }}; skipping."
+            exit 0
+          fi
+          echo "Shard (${{ matrix.shard }}) test modules: $shard_modules"
+          tags=$(echo "$shard_modules" | tr ',' '\n' | sed 's|^|/|' | paste -sd, -)
           docker compose -f docker/compose.yaml run --rm -T odoo \
             odoo -d ci_modules -i "$modules,l10n_tr" --test-tags "$tags" --stop-after-init 2>&1 | tee odoo-test.log
           # Odoo logs each failed test as "<logger>: FAIL: <test>" or "<logger>: ERROR: <test>".

@@ -118,3 +118,30 @@ def test_ci_requires_a_passing_test_summary():
     assert not re.search(pattern, SUMMARY_LINE.format(0, 0, 0))
     assert not re.search(pattern, SUMMARY_LINE.format(1, 0, 108))
     assert not re.search(pattern, SUMMARY_LINE.format(0, 2, 108))
+
+
+def test_ci_matrix_shards_partition_every_module_without_overlap():
+    text = WORKFLOW.read_text()
+    shard_specs = re.findall(r"test_modules:\s*([A-Za-z0-9_,]+)", text)
+    assert "rest" in shard_specs
+    dedicated_from_matrix = [
+        mod
+        for spec in shard_specs
+        if spec != "rest"
+        for mod in spec.split(",")
+    ]
+    # No duplicate modules across matrix shards.
+    assert len(dedicated_from_matrix) == len(set(dedicated_from_matrix))
+    # The bash 'dedicated=' exclusion list matches the dedicated matrix shards exactly.
+    match = re.search(r'dedicated="([^"]+)"', text)
+    assert match, "no dedicated=... list in ci.yml"
+    dedicated_in_script = match.group(1).split(",")
+    assert set(dedicated_in_script) == set(dedicated_from_matrix)
+    assert len(dedicated_in_script) == len(dedicated_from_matrix)
+    # Every dedicated module actually exists in the repository.
+    addons = {
+        p.name
+        for p in (REPO / "addons").iterdir()
+        if p.is_dir() and not p.name.startswith(".")
+    }
+    assert set(dedicated_from_matrix) <= addons
