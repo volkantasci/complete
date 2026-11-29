@@ -1,0 +1,450 @@
+<?xml version="1.0" encoding="ISO-8859-9"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified">
+    <xs:include schemaLocation="EBYN.xsd"/>
+    <xs:complexType name="beyanname_type">
+        <xs:sequence>
+            <xs:element name="genel" type="genel_type"/>
+            <xs:choice>
+                <xs:element name="beyanimYok" type="beyanimYok_type">
+                    <xs:annotation>
+                        <xs:documentation>
+                            KDV2 Beyannamesinde beyan edilecek bilgi olmaması durumunda bu etiket kullanılır.
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+                <xs:element name="ozel" type="ozel_type">
+                    <xs:annotation>
+                        <xs:documentation>
+                            KDV2 Beyannamesinde beyan edilecek bilgi olması durumunda bu etiket kullanılır, KDV2 Beyannamesine özel bilgiler bu etiket altında toplanmıştır.
+                        </xs:documentation>
+                    </xs:annotation>
+                </xs:element>
+            </xs:choice>
+        </xs:sequence>
+        <xs:attribute name="kodVer" type="xs:string" use="required"/>
+        <xs:attribute name="paraBirimi" type="xs:string" use="optional"/>
+    </xs:complexType>
+    <xs:complexType name="ozel_type">
+        <xs:sequence>
+            <xs:element name="tevkifatUygulanmayanlar" type="tevkifatUygulanmayanlar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosundaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="istegeBagliTamTevkifatUygulananlar" type="istegeBagliTamTevkifatUygulananlar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        İsteğe Bağlı Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosundaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tevkifatUygulananlar" type="tevkifatUygulananlar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi Tevkifat Uygulanan İşlemlere Ait Bildirim tablosundaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kesintiler" type="kesintiler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosundaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="toplamMatrah" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Matrahı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="hesaplanan" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tevkif Edilen Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="fazlaVeYersizHesaplanan" type="tutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İlave Edilecek Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="odenmesiGereken" type="toplamTutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Ödenmesi Gereken Katma Değer Vergisi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="ekler" type="ekler_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Eklere ilişkin bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatUygulanmayanlar_type">
+        <xs:sequence>
+            <xs:element name="tevkifatUygulanmayan" type="tevkifatUygulanmayan_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatUygulanmayan_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Oran bilgisini içerir.
+                        Ref: TUIAB_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulananlar_type">
+        <xs:sequence>
+            <xs:element name="istegeBagliTamTevkifatUygulanan" type="istegeBagliTamTevkifatUygulanan_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        İsteğe Bağlı Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulanan_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Oran bilgisini içerir.
+                        Ref: TUIAB_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatUygulananlar_type">
+        <xs:sequence>
+            <xs:element name="tevkifatUygulanan" type="tevkifatUygulanan_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Kısmi Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatUygulanan_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="matrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Oran bilgisini içerir.
+                        Ref: TUIAB_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tevkifatOrani" type="tevkifatOrani_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Tevkifat Oranı bilgisini içerir.
+                        Ref: TUIAB_TO
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Kısmi Tevkifat Uygulanan İşlemlere Ait Bildirim tablosunda her bir satırdaki Vergi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kesintiler_type">
+        <xs:sequence>
+            <xs:element name="kesinti" type="kesinti_type" maxOccurs="unbounded">
+                <xs:annotation>
+                    <xs:documentation>
+                        Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki bilgiler bu etiket altında toplanmıştır.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="kesinti_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="soyadi" type="soyad_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Soyadı/Ünvanı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="adi" type="ad_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Adı/Ünvanın Devamı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tcKimlikNo" type="tcKimlikNo_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki T.C. Kimlik Numarası bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergiNo" type="vergiNo_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Vergi Kimlik Numarası bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="yurtDisiKimlikNo" type="nonEmptyString_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Yurt Dışı Kimlik Numarası bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergiyeTabiMatrah" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Vergiye Tabi Matrah bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="oran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Oran bilgisini içerir.
+                        Ref: TUIAB_O
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tevkifatOrani" type="tevkifatOrani_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Tevkifat Oranı bilgisini içerir.
+                        Ref: TUIAB_TO
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tutar" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Katma Değer Vergisi Kesintisi Yapılan Mükelleflere Ait Bildirim tablosunda her bir satırdaki Vergi Tevkifatına Esas Tutar bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="odemeTuru" type="nonEmptyString_type"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="ekler_type">
+        <xs:sequence>
+            <xs:element name="tevkifatIthalatUygulananlar" type="tevkifatIthalatUygulananlar_type" minOccurs="0"/>
+            <xs:element name="istegeBagliTamTevkifatUygulananlarEk" type="istegeBagliTamTevkifatUygulananlarEk_type" minOccurs="0"/>
+            <xs:element name="toplamIslemTutarIB" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda Islem Tutari Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="topVergiIB" type="toplamTutar_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, İsteğe Bağlı Tam Tevkifat Uygulanan İşlemler tablosunda Vergi Toplami bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatIthalatUygulananlar_type">
+        <xs:sequence>
+            <xs:element name="tevkifatIthalatUygulanan" type="tevkifatIthalatUygulanan_type" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulananlarEk_type">
+        <xs:sequence>
+            <xs:element name="istegeBagliTamTevkifatUygulananEk" type="istegeBagliTamTevkifatUygulananEk_type" maxOccurs="unbounded"/>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="tevkifatIthalatUygulanan_type">
+        <xs:sequence>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="tarih" type="tarih_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam Tevkifat Kapsamında İthalat İşlemlerine İlişkin Bilgiler tablosunda her bir satırdaki Serbest Dolaşıma Giriş Beyannamesi Tarihi bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="sayi" type="sdgbSayisi_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam Tevkifat Kapsamında İthalat İşlemlerine İlişkin Bilgiler tablosunda her bir satırdaki Serbest Dolaşıma Giriş Beyannamesi Sayısı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="odemeninMuhteviyati" type="tevkifatOrani_type">
+                <xs:annotation>
+                    <xs:documentation>
+                        Bu etiket, Tam Tevkifat Kapsamında İthalat İşlemlerine İlişkin Bilgiler tablosunda her bir satırdaki Ödemenin Muhteviyatı bilgisini içerir.
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:complexType name="istegeBagliTamTevkifatUygulananEk_type">
+        <xs:sequence>
+            <xs:element name="tckn" type="tcKimlikNo_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vkn" type="vergiNo_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="unvan" type="unvan_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaTuru" type="nonEmptyString_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="faturaBelgeTarihi" type="tarih_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="seriNo" type="nonEmptyString_type" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="siraNo" type="nonEmptyString_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="islemTuru" type="turKodu_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="islemTutari" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="kdvOran" type="oran_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="vergi" type="tutar_type">
+                <xs:annotation>
+                    <xs:documentation>
+                    </xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+    <xs:element name="beyanname" type="beyanname_type"/>
+</xs:schema>

@@ -1,0 +1,92 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_declarations
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_declarations.md
+public_sources:
+- 'GİB e-Beyanname Uygulama Hazırlama Kılavuzu v134.0 (2026-11-01): EBYN.xsd, KDV1_45.xsd,
+  KDV2_16.xsd, MUHSGK_22.xsd, DAMGA_5.xsd and official code tables'
+- 3065 sayılı KDVK, 193 sayılı GVK m. 94, 5520 sayılı KVK m. 15/30, 488 sayılı Damga
+  Vergisi Kanunu, VUK Genel Tebliği Sıra No. 565
+- Odoo 20 Community account and l10n_tr tax report / tax office data
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0179
+  longest_run: 2
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 85
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 98
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 268
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 281
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 282
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 293
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 294
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 351
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 1026
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/models/declaration.py
+    line: 1055
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/tests/__init__.py
+    line: 3
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/tests/test_declarations.py
+    line: 11
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/tests/test_declarations.py
+    line: 38
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/tests/test_declarations.py
+    line: 51
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/tests/test_declarations.py
+    line: 97
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/tests/test_declarations.py
+    line: 110
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/views/declaration_views.xml
+    line: 10
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/views/declaration_views.xml
+    line: 35
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/views/declaration_views.xml
+    line: 41
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/views/declaration_views.xml
+    line: 44
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/views/declaration_views.xml
+    line: 50
+    reason: generic Odoo ORM, XML view, or test boilerplate
+  - file: addons/complete_l10n_tr_declarations/views/declaration_views.xml
+    line: 68
+    reason: generic Odoo ORM, XML view, or test boilerplate
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Türkiye 3 scope approved (2026-11-29): KDV-1, KDV-2, MUHSGK withholding,
+  Stamp Tax'
+- 'xsd_validation: PASS offline against official GİB v134.0 XSD schemas (KDV1_45,
+  KDV2_16, MUHSGK_22, DAMGA_5)'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'
