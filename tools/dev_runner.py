@@ -58,10 +58,22 @@ def list_oca_modules(root: Path) -> list[str]:
     )
 
 
+def list_upstream_modules(root: Path) -> list[str]:
+    upstream = root / "upstream"
+    if not upstream.is_dir():
+        return []
+    return sorted(
+        d.name
+        for d in upstream.iterdir()
+        if d.is_dir() and not d.name.startswith(".") and (d / "__manifest__.py").is_file()
+    )
+
+
 def list_accounting_modules(root: Path) -> list[str]:
-    """Return OCA modules plus complete_l10n_tr_* modules."""
+    """Return OCA modules, upstream TR modules, plus complete_l10n_tr_* modules."""
     tr_mods = [m for m in list_addon_modules(root) if m.startswith("complete_l10n_tr_")]
-    return sorted({*list_oca_modules(root), *tr_mods})
+    up_tr = [m for m in list_upstream_modules(root) if m.startswith("l10n_tr_")]
+    return sorted({*list_oca_modules(root), *up_tr, *tr_mods})
 
 
 def evaluate_odoo_log(log_text: str) -> tuple[bool, list[str], str | None]:
@@ -371,7 +383,9 @@ def _run_module_suite(modules: list[str], db_prefix: str, keep_db: bool) -> int:
 
 def cmd_test_all(args: argparse.Namespace) -> int:
     root = repo_root()
-    modules = sorted({*list_addon_modules(root), *list_oca_modules(root)})
+    modules = sorted(
+        {*list_addon_modules(root), *list_oca_modules(root), *list_upstream_modules(root)}
+    )
     return _run_module_suite(modules, "ci_local", args.keep_db)
 
 

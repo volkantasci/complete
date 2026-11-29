@@ -7,9 +7,13 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
-from tools.check_manifests import check_manifests, check_oca_manifests
+from tools.check_manifests import (
+    check_manifests,
+    check_oca_manifests,
+    check_upstream_manifests,
+)
 from tools.check_manifests import main as manifests_main
-from tools.check_sources import check_sources
+from tools.check_sources import check_sources, check_upstream_sources
 from tools.check_sources import main as sources_main
 from tools.tests.test_checks import write
 
@@ -212,3 +216,32 @@ def test_sources_main_reports_and_fails(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert sources_main() == 1
     assert "oca/a: no row in oca/SOURCES.md" in capsys.readouterr().out
+
+
+def test_upstream_manifests_and_sources(tmp_path):
+    write(
+        tmp_path / "upstream/l10n_tr_nilvera/__manifest__.py",
+        oca_manifest(license="LGPL-3", author="Odoo S.A.", installable=...),
+    )
+    write(
+        tmp_path / "upstream/bad_mod/__manifest__.py",
+        oca_manifest(version="19.0.1.0.0", license="OEEL-1", author=""),
+    )
+    problems = check_upstream_manifests(tmp_path / "upstream")
+    assert not any("l10n_tr_nilvera" in p for p in problems)
+    assert len([p for p in problems if p.startswith("upstream/bad_mod:")]) == 3
+
+    up_header = (
+        "# Upstream Sources\n\n"
+        "| Module | Upstream repository | Branch | Commit | Day | What changed |\n"
+        "|---|---|---|---|---|---|\n"
+    )
+    write(
+        tmp_path / "upstream/SOURCES.md",
+        up_header
+        + f"| l10n_tr_nilvera | odoo/odoo | master | {SHA} | 2026-11-29 | Ported. |\n"
+        + f"| bad_mod | invalidrepo | badbranch | {SHA[:10]} | 2026-11-29 | Bad. |\n",
+    )
+    src_problems = check_upstream_sources(tmp_path / "upstream")
+    assert not any("l10n_tr_nilvera" in p for p in src_problems)
+    assert len(src_problems) == 3
