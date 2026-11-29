@@ -1,0 +1,75 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_task_form2_complete_gantt" model="ir.ui.view">
+        <field name="name">project.task.form.complete.gantt</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//label[@for='date_deadline']" position="before">
+                <field name="gantt_date_start"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_gantt_complete" model="ir.ui.view">
+        <field name="name">project.task.gantt.complete</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <gantt
+                string="Project Timeline"
+                date_start="gantt_date_start"
+                date_stop="date_deadline"
+                default_group_by="project_id"
+                color="color"
+                dependency_field="depend_on_ids"
+                dependency_inverted_field="dependent_ids"
+                dynamic_range="1"
+            >
+                <field name="project_id"/>
+                <field name="user_ids"/>
+                <field name="stage_id"/>
+                <field name="allocated_hours"/>
+                <popover>
+                    <templates>
+                        <t t-name="popover-header">
+                            <field name="name"/>
+                        </t>
+                        <t t-name="popover-body">
+                            <div class="o_complete_project_gantt_popover">
+                                <div>
+                                    <strong>Project:</strong>
+                                    <field name="project_id"/>
+                                </div>
+                                <div>
+                                    <strong>Stage:</strong>
+                                    <field name="stage_id"/>
+                                </div>
+                                <div>
+                                    <strong>Timeline Start:</strong>
+                                    <field name="gantt_date_start"/>
+                                </div>
+                                <div>
+                                    <strong>Deadline:</strong>
+                                    <field name="date_deadline"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="project.act_project_project_2_project_task_all" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form,gantt,calendar,pivot,graph,activity</field>
+    </record>
+
+    <record id="project.action_view_my_task" model="ir.actions.act_window">
+        <field name="view_mode">kanban,list,form,gantt,calendar,activity,pivot,graph</field>
+    </record>
+
+    <record id="project.action_view_all_task" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,form,gantt,calendar,activity,pivot,graph</field>
+    </record>
+</odoo>
