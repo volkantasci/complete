@@ -53,17 +53,17 @@
         <field name="rate_pct">40.0</field>
     </record>
 
-    <!-- 2026 Türkiye Statutory Payroll Parameters (editable in UI upon Official Gazette updates) -->
+    <!-- 2026 Türkiye Statutory Payroll Parameters (Law 7566 / Official Gazette 33112; H2 2026 severance ceiling, H1 was 64,948.77; 5510 manufacturing incentive 5.0% configurable per company) -->
     <record id="tr_payroll_param_2026" model="complete.tr.payroll.parameter">
         <field name="name">Türkiye 2026 Statutory Parameters</field>
         <field name="year">2026</field>
         <field name="min_wage_gross">33030.00</field>
-        <field name="sgk_ceiling_multiplier">7.5</field>
+        <field name="sgk_ceiling_multiplier">9.0</field>
         <field name="sgk_employee_rate">14.0</field>
         <field name="unemployment_employee_rate">1.0</field>
-        <field name="sgk_employer_rate">20.75</field>
+        <field name="sgk_employer_rate">21.75</field>
         <field name="unemployment_employer_rate">2.0</field>
-        <field name="sgk_incentive_5510_rate">4.0</field>
+        <field name="sgk_incentive_5510_rate">2.0</field>
         <field name="sgdp_employee_rate">7.5</field>
         <field name="sgdp_employer_rate">24.75</field>
         <field name="stamp_tax_rate">0.00759</field>
@@ -71,7 +71,7 @@
         <field name="disability_deduction_1">12000.00</field>
         <field name="disability_deduction_2">7000.00</field>
         <field name="disability_deduction_3">3000.00</field>
-        <field name="severance_ceiling">64948.77</field>
+        <field name="severance_ceiling">73729.87</field>
     </record>
 
     <record id="tr_tax_bracket_2026_1" model="complete.tr.tax.bracket">

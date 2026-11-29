@@ -5,14 +5,15 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 # money items of the uniform chart (VUK 280): cash, cheques, banks, receivables, notes,
-# deposits and guarantees, loans and payables; advances (159, 340, 349), securities (11x),
-# rediscounts and doubtful items are left out (see the design page)
+# deposits and guarantees, loans, payables, and foreign-currency order advances (159, 259,
+# 340, 440 per GİB private rulings and Danıştay case law); securities (11x), rediscounts
+# and doubtful items are left out (see the design page)
 TR_REVAL_DEFAULT_PREFIXES = (
     '100,101,102,103,108,'
-    '120,121,126,127,131,132,133,135,136,'
-    '220,221,226,231,232,233,235,236,'
-    '300,301,303,304,309,320,321,326,329,331,332,333,335,336,'
-    '400,401,405,409,420,421,426,429,431,432,433,436'
+    '120,121,126,127,131,132,133,135,136,159,'
+    '220,221,226,231,232,233,235,236,259,'
+    '300,301,303,304,309,320,321,326,329,331,332,333,335,336,340,'
+    '400,401,405,409,420,421,426,429,431,432,433,436,440'
 )
 # banknotes in the till are valued at the banknote buying rate (Efektif Alış)
 TR_REVAL_DEFAULT_CASH_PREFIXES = '100'

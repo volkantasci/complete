@@ -30,7 +30,7 @@ and Türkiye Statutory Payroll (`Bordro`) & MUHSGK suite on Odoo 20 Community.
 3. **`complete_l10n_tr_payroll`** — Türkiye Statutory Payroll (`Bordro`) Engine & MUHSGK Bridge:
    - Configurable annual statutory parameter tables (`complete.tr.payroll.parameter` + `complete.tr.tax.bracket`), pre-seeded for **2025** and **2026** (all rates and ceilings editable via UI upon Official Gazette updates).
    - Pure `Decimal` statutory engine (`tr_payroll_engine.py`) implementing:
-     - **5510 sayılı SGK Kanunu (m.82):** Pro-rated daily floor/ceiling (7.5× gross minimum wage), 4/a employee & employer premiums, unemployment insurance, retired employee SGDP (`7.5%` / `24.75%`), and configurable 5510 Treasury incentive.
+     - **5510 sayılı SGK Kanunu (m.81 & m.82, incl. Law No. 7566):** Pro-rated daily floor/ceiling (`7.5×` gross minimum wage in 2025; `9.0×` = `297,270.00 TRY` in 2026), 4/a employee & employer premiums (`20.75%` in 2025; `21.75%` in 2026), unemployment insurance, retired employee SGDP (`7.5%` / `24.75%`), and configurable 5510 Treasury incentive (`4.0%` in 2025; `2.0%` standard / `5.0%` manufacturing configurable in 2026).
      - **193 sayılı GVK (m.103 & m.31):** Cumulative progressive income tax brackets automatically chained across monthly payslips in the same calendar year, plus 1st/2nd/3rd degree disability tax relief.
      - **7349 sayılı Kanun:** Statutory minimum-wage income tax and stamp tax exemptions tracked against the minimum-wage cumulative tax base by calendar month.
      - **488 sayılı Damga Vergisi Kanunu:** Payroll stamp tax (`‰7.59`) net of the minimum-wage exemption.

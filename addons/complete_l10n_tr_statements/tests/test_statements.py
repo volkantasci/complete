@@ -252,6 +252,32 @@ class TestTrStatements(TrStatementsCase):
         self.assertEqual(cur["a102"], 89500.0 + 700.0 - 300.0 - 250.0)
         self.assertEqual(cur["total_assets"], cur["total_liabs"])
 
+    def test_long_term_wrong_side_balances(self):
+        """MSUGT gross presentation also reclassifies long-term opposite-side balances:
+        220 credit -> 440, 420 debit -> 259, and 231/232/233/236 <-> 431/432/433/436."""
+        lt_cust_adv = self.env["account.account"].create(
+            {"code": "2200099", "name": "Uzun vadeli alıcı avansı",
+             "account_type": "asset_non_current", "company_ids": [Command.link(self.company.id)]}
+        )
+        self.post(datetime.date(2026, 5, 10), "tr220", self.bank, 1200)
+        self.post(datetime.date(2026, 5, 11), self.bank, lt_cust_adv, 450)
+        self.post(datetime.date(2026, 5, 12), "tr420", self.bank, 600)
+        self.post(datetime.date(2026, 5, 13), self.bank, "tr231", 180)
+        self.post(datetime.date(2026, 5, 14), "tr431", self.bank, 220)
+        self.post(datetime.date(2026, 5, 15), self.bank, "tr236", 90)
+        self.post(datetime.date(2026, 5, 16), "tr436", self.bank, 110)
+        cur = self.current("balance")
+        self.assertEqual(cur["a220"], 1200.0)
+        self.assertEqual(cur["a440"], 450.0)
+        self.assertEqual(cur["a259"], 600.0)
+        self.assertIsNone(cur["a420"])
+        self.assertEqual(cur["a231"], 220.0)
+        self.assertEqual(cur["a431"], 180.0)
+        self.assertEqual(cur["a236"], 110.0)
+        self.assertEqual(cur["a436"], 90.0)
+        self.assertEqual(cur["total_assets"], cur["total_liabs"])
+        self.assertIsNone(cur["check"])
+
     def test_undistributed_earnings_account(self):
         """Odoo's undistributed earnings account (999999) counts as an earlier years' result."""
         unaffected = self.company.get_unaffected_earnings_account()

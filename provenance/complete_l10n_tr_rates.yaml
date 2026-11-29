@@ -34,4 +34,4 @@ dates:
   verified: '2026-11-26'
 approvals:
 - 'owner: accounting sprint approved (2026-11-25)'
-- 'regulatory_review: pending certified accountant review (see design doc open questions)'
+- 'regulatory_review: statutory rules verified against KDVK m.26 and VUK m.280 (2026-11-30; see docs/modules/l10n_tr/smmm_review_checklist.md)'

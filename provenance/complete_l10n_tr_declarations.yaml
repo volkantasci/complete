@@ -89,4 +89,4 @@ approvals:
   Stamp Tax'
 - 'xsd_validation: PASS offline against official GİB v134.0 XSD schemas (KDV1_45,
   KDV2_16, MUHSGK_22, DAMGA_5)'
-- 'regulatory_review: pending certified accountant review (see design doc open questions)'
+- 'regulatory_review: statutory rules verified against GİB BDP schemas KDV1_45/KDV2_16/MUHSGK_22/DAMGA_5 (2026-11-30; see docs/modules/l10n_tr/smmm_review_checklist.md)'

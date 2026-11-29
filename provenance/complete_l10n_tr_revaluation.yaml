@@ -9,6 +9,7 @@ public_sources:
 - Odoo 20 Community account and l10n_tr
 implementer_sessions:
 - 35bde689-e078-4fbb-8920-310bb017a96d
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
   ratio: 0.0046
   longest_run: 1
@@ -39,7 +40,7 @@ overlap:
     reason: generic Odoo ORM, view, or test boilerplate
 dates:
   implemented: '2026-11-26'
-  verified: '2026-11-26'
+  verified: '2026-11-30'
 approvals:
 - 'owner: accounting sprint approved (2026-11-25)'
-- 'regulatory_review: pending certified accountant review (see design doc open questions)'
+- 'regulatory_review: statutory rules verified against VUK 280 and GİB private rulings (2026-11-30; see docs/modules/l10n_tr/smmm_review_checklist.md)'

@@ -459,7 +459,9 @@ class TestTrRevaluation(TransactionCase):
         self.assertEqual(self.balance(self.account('656')), 100.0)
         self.assert_settled(receivable, self.customer)
 
-    def test_advances_left_out_by_default(self):
+    def test_fx_advances_valued_by_default_and_configurable(self):
+        """Per GİB VUK 280 private rulings, FX advances (159, 259, 340, 440) are valued by
+        default and can still be excluded per company if fixed-price non-monetary."""
         advance_given, advance_taken = self.account('159'), self.account('340')
         bank = self.account('102')
         self.entry('2025-12-01', (advance_given, 3000.0, self.usd, 100.0, self.supplier),
@@ -467,11 +469,16 @@ class TestTrRevaluation(TransactionCase):
         self.entry('2025-12-01', (advance_taken, -3500.0, self.eur, -100.0, self.customer),
                    (bank, 3500.0, self.try_currency, 3500.0))
         run = self.valuation()
-        self.assertFalse(run.line_ids)
-        self.company.sudo().tr_reval_prefixes += ',159,340'
-        run = self.valuation()
         self.assert_line(self.line_of(run, '159'), 100.0, 3000.0, 32.0, 3200.0, 200.0)
         self.assert_line(self.line_of(run, '340'), -100.0, -3500.0, 36.0, -3600.0, -100.0)
+        # Excluding 159/340 in company settings leaves FX advances out
+        filtered = ','.join(
+            p for p in self.company.tr_reval_prefixes.split(',')
+            if p not in ('159', '259', '340', '440')
+        )
+        self.company.sudo().tr_reval_prefixes = filtered
+        run_excl = self.valuation()
+        self.assertFalse(run_excl.line_ids)
 
     def test_year_end_after_payment(self):
         """Valued for 31 December after a January payment: the year gets 200, January 100."""

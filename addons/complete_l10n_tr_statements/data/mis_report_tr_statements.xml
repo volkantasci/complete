@@ -660,7 +660,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a220</field>
         <field name="description">1. Customers</field>
-        <field name="expression">bale[220%]</field>
+        <field name="expression">pbale[220%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">660</field>
@@ -723,7 +723,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a231</field>
         <field name="description">1. Receivables from Shareholders</field>
-        <field name="expression">bale[231%]</field>
+        <field name="expression">pbale[231%] + pbale[431%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">730</field>
@@ -732,7 +732,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a232</field>
         <field name="description">2. Receivables from Participations</field>
-        <field name="expression">bale[232%]</field>
+        <field name="expression">pbale[232%] + pbale[432%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">740</field>
@@ -741,7 +741,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a233</field>
         <field name="description">3. Receivables from Subsidiaries</field>
-        <field name="expression">bale[233%]</field>
+        <field name="expression">pbale[233%] + pbale[433%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">750</field>
@@ -759,7 +759,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a236</field>
         <field name="description">5. Other Miscellaneous Receivables</field>
-        <field name="expression">bale[236%]</field>
+        <field name="expression">pbale[236%] + pbale[436%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">770</field>
@@ -975,7 +975,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a259</field>
         <field name="description">10. Advances Given</field>
-        <field name="expression">bale[259%]</field>
+        <field name="expression">bale[259%] + pbale[420%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">1010</field>
@@ -1794,7 +1794,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a420</field>
         <field name="description">1. Suppliers</field>
-        <field name="expression">-bale[420%]</field>
+        <field name="expression">-nbale[420%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">1920</field>
@@ -1848,7 +1848,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a431</field>
         <field name="description">1. Payables to Shareholders</field>
-        <field name="expression">-bale[431%]</field>
+        <field name="expression">-nbale[431%] - nbale[231%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">1980</field>
@@ -1857,7 +1857,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a432</field>
         <field name="description">2. Payables to Participations</field>
-        <field name="expression">-bale[432%]</field>
+        <field name="expression">-nbale[432%] - nbale[232%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">1990</field>
@@ -1866,7 +1866,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a433</field>
         <field name="description">3. Payables to Subsidiaries</field>
-        <field name="expression">-bale[433%]</field>
+        <field name="expression">-nbale[433%] - nbale[233%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">2000</field>
@@ -1875,7 +1875,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a436</field>
         <field name="description">4. Other Miscellaneous Payables</field>
-        <field name="expression">-bale[436%]</field>
+        <field name="expression">-nbale[436%] - nbale[236%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">2010</field>
@@ -1911,7 +1911,7 @@
         <field name="report_id" ref="tr_st_bs"/>
         <field name="name">a440</field>
         <field name="description">1. Advances Received for Orders</field>
-        <field name="expression">-bale[440%]</field>
+        <field name="expression">-bale[440%] - nbale[220%]</field>
         <field name="style_id" ref="tr_st_style_line"/>
         <field name="compare_method">none</field>
         <field name="sequence">2050</field>

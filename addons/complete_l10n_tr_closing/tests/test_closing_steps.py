@@ -956,3 +956,59 @@ class TestTrClosingSteps(TransactionCase):
         self.assertEqual(self.balance('600'), 0.0)
         line_690 = self.lines_of(result.move_id, '690')
         self.assertFalse(self.try_currency.compare_amounts(line_690.balance, -42200.001))
+
+    def test_partner_level_opposite_balance_reclassification(self):
+        """MSUGT gross presentation: credit-balance customers on shared 120 move to 340 and
+        debit-balance suppliers on shared 320 move to 159 at year end, with optional Jan 1
+        opening reversal."""
+        customer_adv = self.env['res.partner'].sudo().create({'name': 'Avanslı Müşteri A.Ş.'})
+        supplier_adv = self.env['res.partner'].sudo().create({'name': 'Avanslı Tedarikçi Ltd.'})
+        self.entry(f'{YEAR}-01-02', ('102', 50000), ('500', -50000))
+        # Shared 120000: customer owes 10,000 Dr, customer_adv prepaid 3,000 Cr (net +7,000 Dr)
+        self.entry(f'{YEAR}-03-01', ('120', 10000, self.customer), ('600', -10000))
+        self.entry(f'{YEAR}-04-01', ('102', 3000), ('120', -3000, customer_adv))
+        # Shared 320000: supplier owed 8,000 Cr, supplier_adv prepaid 2,500 Dr (net -5,500 Cr)
+        self.entry(f'{YEAR}-05-01', ('153', 8000), ('320', -8000, self.supplier))
+        self.entry(f'{YEAR}-06-01', ('320', 2500, supplier_adv), ('102', -2500))
+
+        closing = self.open_year()
+        action = closing.action_tr_reclassify_partner_balances()
+        reclass = closing.tr_reclass_move_id
+        self.assertTrue(reclass)
+        self.assertEqual(action['res_id'], reclass.id)
+        self.assertEqual(reclass.state, 'draft')
+        self.assertEqual(reclass.date.isoformat(), END)
+        # Cannot generate closing steps while reclass draft is unposted
+        with self.assertRaises(UserError):
+            self.step(closing, 'reflect').action_tr_generate()
+        reclass.action_post()
+
+        # Pre-closing balances now satisfy MSUGT gross presentation
+        self.assertEqual(self.balance('120'), 10000.0)
+        self.assertEqual(self.balance('340'), -3000.0)
+        self.assertEqual(self.balance('320'), -8000.0)
+        self.assertEqual(self.balance('159'), 2500.0)
+
+        # Full 6-step year-end closing succeeds cleanly
+        self.run_steps(closing)
+        self.assertEqual(closing.state, 'posted')
+        self.assertEqual(self.balance('340', OPENING), -3000.0)
+        self.assertEqual(self.balance('159', OPENING), 2500.0)
+
+        # Optional Jan 1 opening reversal restores partner balances to 120 and 320
+        rev_action = closing.action_tr_reverse_partner_reclassification()
+        rev = closing.tr_reclass_reversal_move_id
+        self.assertEqual(rev_action['res_id'], rev.id)
+        self.assertEqual(rev.state, 'draft')
+        self.assertEqual(rev.date.isoformat(), OPENING)
+        rev.action_post()
+        self.assertEqual(self.balance('340', OPENING), 0.0)
+        self.assertEqual(self.balance('159', OPENING), 0.0)
+        self.assertEqual(self.balance('120', OPENING), 7000.0)
+        self.assertEqual(self.balance('320', OPENING), -5500.0)
+
+    def test_partner_reclassification_refused_when_none_opposite(self):
+        self.profit_year()
+        closing = self.open_year()
+        with self.assertRaisesRegex(UserError, 'No partner has an opposite-side balance'):
+            closing.action_tr_reclassify_partner_balances()

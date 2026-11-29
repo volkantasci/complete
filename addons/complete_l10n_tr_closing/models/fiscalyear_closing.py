@@ -35,6 +35,13 @@ TR_STEP_STATES = [
 DONE = ('posted', 'empty')
 ACTIVE = ('draft', 'posted', 'empty')
 PARTNER_TYPES = ('asset_receivable', 'liability_payable')
+# MSUGT gross presentation: (source prefix, target advance prefix, opposite side)
+TR_RECLASS_RULES = (
+    ('120', '340', 'credit'),
+    ('320', '159', 'debit'),
+    ('220', '440', 'credit'),
+    ('420', '259', 'debit'),
+)
 
 
 class AccountFiscalyearClosingTemplate(models.Model):
@@ -72,6 +79,15 @@ class AccountFiscalyearClosing(models.Model):
 
     tr_tax_locked = fields.Boolean(string='Tax provision locked',
                                    compute='_compute_tr_tax_locked')
+    tr_reclass_move_id = fields.Many2one(
+        'account.move', string='Partner reclassification entry', readonly=True, copy=False,
+        help='Period-end entry moving credit-balance customers (120/220) to advances received '
+             '(340/440) and debit-balance suppliers (320/420) to advances given (159/259) per '
+             'MSUGT gross presentation.')
+    tr_reclass_reversal_move_id = fields.Many2one(
+        'account.move', string='Opening reclassification reversal', readonly=True, copy=False,
+        help='Next-year opening reversal entry returning reclassified partner balances to their '
+             'original receivable/payable accounts.')
 
     @api.depends('move_config_ids.tr_state')
     def _compute_tr_tax_locked(self):
@@ -98,7 +114,12 @@ class AccountFiscalyearClosing(models.Model):
     @api.ondelete(at_uninstall=False)
     def _tr_unlink_except_posted(self):
         for closing in self:
-            if any(move.state == 'posted' or move.posted_before for move in closing.move_ids):
+            moves = (
+                closing.move_ids
+                | closing.tr_reclass_move_id
+                | closing.tr_reclass_reversal_move_id
+            )
+            if any(move.state == 'posted' or move.posted_before for move in moves):
                 raise UserError(self.env._(
                     'The closing %s has posted entries (and their reversals) in the journal; it '
                     'cannot be deleted.', closing.display_name))
@@ -465,6 +486,155 @@ class AccountFiscalyearClosing(models.Model):
             raise UserError(self.env._(
                 'Post or delete the draft entries of the year first: %s.',
                 ', '.join(drafts.mapped(lambda move: f'{move.date} {move.ref or move.name}'))))
+
+    # -- MSUGT partner-level opposite-balance reclassification ----------------------------------
+
+    def _tr_reclass_journal(self):
+        self.ensure_one()
+        closing_step = self.move_config_ids.filtered(lambda s: s.tr_step == 'closing')[:1]
+        if closing_step and closing_step.journal_id:
+            return closing_step.journal_id
+        journal = self.env['account.journal'].search([
+            ('company_id', '=', self.company_id.id), ('type', '=', 'general'),
+        ], limit=1)
+        if not journal:
+            raise UserError(self.env._(
+                'The company %s has no general journal.', self.company_id.display_name))
+        return journal
+
+    def _tr_lines_partner_reclass(self):
+        """Build balanced lines reclassifying partner-level opposite balances per MSUGT."""
+        _ = self.env._
+        currency = self.company_id.currency_id
+        rows = self.env['account.move.line']._read_group(
+            self._tr_base_domain(), ['account_id', 'partner_id', 'currency_id'],
+            ['balance:sum', 'amount_currency:sum'])
+        groups = defaultdict(lambda: [0.0, 0.0])
+        for account, partner, line_currency, balance, amount_currency in rows:
+            if not partner or account.account_type == 'off_balance':
+                continue
+            code = self._tr_code(account)
+            if not any(code.startswith(rule[0]) for rule in TR_RECLASS_RULES):
+                continue
+            foreign = line_currency if line_currency and line_currency != currency else None
+            key = (account, partner, foreign)
+            groups[key][0] += balance
+            groups[key][1] += amount_currency if foreign else 0.0
+        lines = []
+        for (account, partner, foreign), (balance, amount_currency) in sorted(
+                groups.items(), key=lambda item: (self._tr_code(item[0][0]),
+                                                  item[0][1].id,
+                                                  item[0][2].id if item[0][2] else 0)):
+            if currency.is_zero(balance):
+                continue
+            code = self._tr_code(account)
+            for source_prefix, target_prefix, wrong_side in TR_RECLASS_RULES:
+                if not code.startswith(source_prefix):
+                    continue
+                if wrong_side == 'credit' and balance < 0:
+                    target = self._tr_account(target_prefix)
+                    label = _('MSUGT partner reclassification (%s -> %s)', code,
+                              self._tr_code(target))
+                    lines.append(self._tr_line(
+                        account, -balance, label, partner=partner,
+                        currency=foreign, amount_currency=-amount_currency))
+                    lines.append(self._tr_line(
+                        target, balance, label, partner=partner,
+                        currency=foreign, amount_currency=amount_currency))
+                elif wrong_side == 'debit' and balance > 0:
+                    target = self._tr_account(target_prefix)
+                    label = _('MSUGT partner reclassification (%s -> %s)', code,
+                              self._tr_code(target))
+                    lines.append(self._tr_line(
+                        target, balance, label, partner=partner,
+                        currency=foreign, amount_currency=amount_currency))
+                    lines.append(self._tr_line(
+                        account, -balance, label, partner=partner,
+                        currency=foreign, amount_currency=-amount_currency))
+                break
+        return [line for line in lines if line]
+
+    def action_tr_reclassify_partner_balances(self):
+        """Create a draft year-end reclassification move for opposite-side partner balances."""
+        self.ensure_one()
+        _ = self.env._
+        if not self.tr_stepwise:
+            raise UserError(_('Partner balance reclassification applies to Turkish closings only.'))
+        if not self.env.su and not self.env.user.has_group('account.group_account_manager'):
+            raise AccessError(_(
+                'Only an accounting administrator may generate year-end reclassification entries.'))
+        self._tr_check_open()
+        closing_step = self.move_config_ids.filtered(lambda s: s.tr_step == 'closing')[:1]
+        if closing_step and closing_step.tr_state in ACTIVE:
+            raise UserError(_(
+                'Reverse or discard the closing entry before generating a partner '
+                'reclassification entry.'))
+        if self.tr_reclass_move_id and self.tr_reclass_move_id.state != 'cancel':
+            raise UserError(_('A partner reclassification entry already exists for %s.', self.year))
+        lines = self._tr_lines_partner_reclass()
+        if not lines:
+            raise UserError(_(
+                'No partner has an opposite-side balance on 120, 220, 320, or 420 as of %s.',
+                format_date(self.env, self.date_end)))
+        move = self.env['account.move'].with_company(self.company_id).create({
+            'move_type': 'entry',
+            'journal_id': self._tr_reclass_journal().id,
+            'date': self.date_end,
+            'ref': _('MSUGT Partner Reclassification %s', self.year),
+            'line_ids': [Command.create(line) for line in lines],
+        })
+        self.tr_reclass_move_id = move.id
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'view_mode': 'form',
+            'res_id': move.id,
+            'target': 'current',
+        }
+
+    def action_tr_reverse_partner_reclassification(self):
+        """Create a draft next-year opening reversal of the posted partner reclassification."""
+        self.ensure_one()
+        _ = self.env._
+        if not self.tr_stepwise:
+            raise UserError(_('Partner balance reclassification applies to Turkish closings only.'))
+        if not self.env.su and not self.env.user.has_group('account.group_account_manager'):
+            raise AccessError(_(
+                'Only an accounting administrator may generate year-end reclassification entries.'))
+        self._tr_check_open()
+        source = self.tr_reclass_move_id
+        if not source or source.state != 'posted':
+            raise UserError(_(
+                'Post the partner reclassification entry before generating its opening reversal.'))
+        if self.tr_reclass_reversal_move_id and self.tr_reclass_reversal_move_id.state != 'cancel':
+            raise UserError(_(
+                'An opening reclassification reversal already exists for %s.', self.year))
+        lines = [
+            self._tr_line(
+                line.account_id, -line.balance,
+                _('Opening reversal: %s', line.name),
+                partner=line.partner_id,
+                currency=line.currency_id,
+                amount_currency=-line.amount_currency,
+            )
+            for line in source.line_ids
+        ]
+        lines = [line for line in lines if line]
+        move = self.env['account.move'].with_company(self.company_id).create({
+            'move_type': 'entry',
+            'journal_id': source.journal_id.id,
+            'date': self.date_opening,
+            'ref': _('Opening Reversal of Partner Reclassification %s', self.year),
+            'line_ids': [Command.create(line) for line in lines],
+        })
+        self.tr_reclass_reversal_move_id = move.id
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'account.move',
+            'view_mode': 'form',
+            'res_id': move.id,
+            'target': 'current',
+        }
 
 
 class AccountFiscalyearClosingConfig(models.Model):

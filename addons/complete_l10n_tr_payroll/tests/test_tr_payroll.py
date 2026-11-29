@@ -240,3 +240,41 @@ class TestCompleteTrPayroll(TransactionCase):
         decl.action_generate_xml()
         self.assertTrue(decl.xsd_valid, f"MUHSGK XSD validation failed: {decl.xsd_validation_log}")
         self.assertTrue(decl.xml_filename.startswith("MUHSGK_22_2025_05_"))
+
+    def test_2026_law_7566_statutory_parameters(self):
+        """Verify 2026 Official Gazette / Law 7566 payroll parameters (9x ceiling, 21.75%
+        employer SGK, 2% standard 5510 incentive, 33,030 TRY min wage, H2 severance ceiling)."""
+        param_2026 = self.env.ref("complete_l10n_tr_payroll.tr_payroll_param_2026")
+        self.assertEqual(param_2026.year, 2026)
+        self.assertAlmostEqual(param_2026.sgk_ceiling, 297270.00, places=2)
+
+        # 2026 minimum wage: 33,030.00 gross -> 28,075.50 net, zero GV/DV, 40,214.03 employer cost
+        emp_min, con_min = self._make_employee_and_contract(
+            "2026 Min Wage", 33030.00, muhsgk_code="011"
+        )
+        slip_min = self._compute_payslip(emp_min, con_min, date(2026, 1, 1), date(2026, 1, 31))
+        m_min = self._line_map(slip_min)
+        self.assertAlmostEqual(m_min["TR_SGK_ISCI"], -4624.20, places=2)
+        self.assertAlmostEqual(m_min["TR_ISSIZLIK_ISCI"], -330.30, places=2)
+        self.assertAlmostEqual(m_min["TR_GV_ODENECEK"], 0.00, places=2)
+        self.assertAlmostEqual(m_min["TR_DV_ODENECEK"], 0.00, places=2)
+        self.assertAlmostEqual(m_min["TR_NET"], 28075.50, places=2)
+        self.assertAlmostEqual(m_min["TR_SGK_ISVEREN"], 7184.03, places=2)
+        self.assertAlmostEqual(m_min["TR_SGK_TESVIK"], -660.60, places=2)
+        self.assertAlmostEqual(m_min["TR_TOPLAM_MALIYET"], 40214.03, places=2)
+
+        # High earner capped at 2026 9x SGK ceiling (297,270.00 TRY)
+        emp_hi, con_hi = self._make_employee_and_contract("2026 Director", 350000.00)
+        slip_hi = self._compute_payslip(emp_hi, con_hi, date(2026, 1, 1), date(2026, 1, 31))
+        m_hi = self._line_map(slip_hi)
+        self.assertAlmostEqual(m_hi["TR_SGK_MATRAH"], 297270.00, places=2)
+        self.assertAlmostEqual(m_hi["TR_SGK_ISVEREN"], 64656.23, places=2)
+        self.assertAlmostEqual(m_hi["TR_SGK_TESVIK"], -5945.40, places=2)
+
+        # H2 2026 Kıdem severance ceiling (73,729.87 TRY)
+        sev = slip_hi.compute_tr_severance_preview(
+            start_date=date(2022, 7, 1),
+            end_date=date(2026, 7, 1),
+            gross_monthly_package=100000.00,
+        )
+        self.assertAlmostEqual(sev["kidem_capped_base"], 73729.87, places=2)

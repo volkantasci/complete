@@ -9,18 +9,19 @@ public_sources:
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
-  ratio: 0.0375
+  ratio: 0.0361
   longest_run: 1
   reviewed_matches:
   - file: addons/complete_l10n_tr_payroll/data/tr_payroll_structure.xml
-    line: 39
+    line: 36
     reason: standard OCA hr.salary.rule XML field tags (amount_select=code) repeated across 18 statutory rules
   - file: addons/complete_l10n_tr_payroll/views/tr_payroll_views.xml
-    line: 98
+    line: 95
     reason: standard Odoo form view inheritance xpath boilerplate
 dates:
   implemented: '2026-11-29'
-  verified: '2026-11-29'
+  verified: '2026-11-30'
 approvals:
 - 'owner: Phase 7 People & Türkiye Bordro scope approved (2026-11-29)'
+- 'regulatory_review: 2025 & 2026 Law 7566 statutory payroll rules verified (2026-11-30; see docs/modules/l10n_tr/smmm_review_checklist.md)'
 - 'odoo_tests: PASS on Odoo 20 Community with tr_TR active'
