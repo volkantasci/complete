@@ -1,0 +1,53 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_sign
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 14:00+0000\n"
+"PO-Revision-Date: 2026-11-29 14:00+0000\n"
+"Last-Translator: Complete Contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_sign
+#: model:ir.ui.menu,name:complete_sign.menu_complete_sign_root
+msgid "Sign"
+msgstr "Elektronik İmza"
+
+#. module: complete_sign
+#: model:ir.actions.act_window,name:complete_sign.action_sign_requests
+msgid "Signature Requests"
+msgstr "İmza Talepleri"
+
+#. module: complete_sign
+#: model:ir.actions.act_window,name:complete_sign.action_sign_templates
+#: model:ir.ui.menu,name:complete_sign.menu_complete_sign_templates
+msgid "Templates"
+msgstr "Şablonlar"
+
+#. module: complete_sign
+#: model:ir.ui.menu,name:complete_sign.menu_complete_sign_roles
+msgid "Participant Roles"
+msgstr "Katılımcı Rolleri"
+
+#. module: complete_sign
+#: model_terms:ir.ui.view,arch_db:complete_sign.view_sign_request_form
+msgid "Send for Signature"
+msgstr "İmzaya Gönder"
+
+#. module: complete_sign
+#: model_terms:ir.ui.view,arch_db:complete_sign.view_sign_request_form
+msgid "Verify SHA-256 Integrity"
+msgstr "SHA-256 Bütünlüğünü Doğrula"
+
+#. module: complete_sign
+#: model_terms:ir.ui.view,arch_db:complete_sign.view_sign_request_form
+msgid "Audit Trail"
+msgstr "Denetim İzi"

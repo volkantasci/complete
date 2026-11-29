@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_sign_role_user,complete.sign.role user,complete.sign.role,group_sign_user,r,
+access_sign_role_manager,complete.sign.role manager,complete.sign.role,group_sign_manager,crud,
+access_sign_template_user,complete.sign.template user,complete.sign.template,group_sign_user,cru,
+access_sign_template_manager,complete.sign.template manager,complete.sign.template,group_sign_manager,crud,
+access_sign_slot_user,complete.sign.template.slot user,complete.sign.template.slot,group_sign_user,crud,
+access_sign_request_user,complete.sign.request user,complete.sign.request,group_sign_user,cru,
+access_sign_request_manager,complete.sign.request manager,complete.sign.request,group_sign_manager,crud,
+access_sign_signer_user,complete.sign.signer user,complete.sign.signer,group_sign_user,crud,
+access_sign_event_user,complete.sign.event user,complete.sign.event,group_sign_user,r,
+rule_sign_request_company,Sign Request Multi-Company,complete.sign.request,,crud,"[('company_id', 'in', company_ids)]"
+rule_sign_template_company,Sign Template Multi-Company,complete.sign.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
