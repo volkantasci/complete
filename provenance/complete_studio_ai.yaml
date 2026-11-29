@@ -1,0 +1,22 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_studio_ai
+track: original
+design_doc: docs/modules/studio/studio.md
+public_sources:
+- 'Complete Phase 2 complete_ai_gateway and Complete Phase 9 complete_studio APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.011
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_studio_ai/models/studio_ai.py
+    line: 75
+    reason: standard JSON markdown fence stripping regex
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 9 Studio scope approved (2026-11-29)'
+- 'odoo_tests: PASS on Odoo 20 Community with tr_TR active'

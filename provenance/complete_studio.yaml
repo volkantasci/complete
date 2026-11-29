@@ -1,0 +1,28 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_studio
+track: original
+design_doc: docs/modules/studio/studio.md
+public_sources:
+- 'Odoo 20 Community base (ir.model, ir.model.fields, ir.ui.view, ir.access, ir.actions.act_window, ir.ui.menu), mail, and base_automation APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0077
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_studio/models/studio_app.py
+    line: 297
+    reason: standard Odoo fields.Boolean default definition
+  - file: addons/complete_studio/models/studio_automation.py
+    line: 69
+    reason: standard Odoo ensure_one() guard
+  - file: addons/complete_studio/models/studio_extension.py
+    line: 252
+    reason: standard Odoo fields.Boolean default definition
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 9 Studio scope approved (2026-11-29)'
+- 'odoo_tests: PASS on Odoo 20 Community with tr_TR active'

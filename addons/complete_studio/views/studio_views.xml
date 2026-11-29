@@ -1,0 +1,295 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Custom App Views -->
+    <record id="view_studio_app_list" model="ir.ui.view">
+        <field name="name">complete.studio.app.list</field>
+        <field name="model">complete.studio.app</field>
+        <field name="arch" type="xml">
+            <list string="Studio Custom Applications">
+                <field name="name" />
+                <field name="model_technical_name" />
+                <field name="use_chatter" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_studio_app_form" model="ir.ui.view">
+        <field name="name">complete.studio.app.form</field>
+        <field name="model">complete.studio.app</field>
+        <field name="arch" type="xml">
+            <form string="Studio Custom Application">
+                <header>
+                    <button
+                        name="action_publish"
+                        type="object"
+                        string="Publish App"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_export_addon_zip"
+                        type="object"
+                        string="Export Addon ZIP"
+                        class="btn-secondary"
+                    />
+                    <button
+                        name="action_unpublish"
+                        type="object"
+                        string="Unpublish &amp; Rollback"
+                        invisible="state != 'published'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,published" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Fleet Maintenance Log" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="technical_slug" readonly="state == 'published'" />
+                            <field name="model_technical_name" />
+                            <field name="use_chatter" readonly="state == 'published'" />
+                            <field name="menu_sequence" />
+                        </group>
+                        <group string="Generated Metadata &amp; Export">
+                            <field name="ir_model_id" invisible="not ir_model_id" />
+                            <field name="menu_id" invisible="not menu_id" />
+                            <field
+                                name="export_zip"
+                                filename="export_filename"
+                                invisible="not export_zip"
+                            />
+                            <field name="export_filename" invisible="1" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Schema Fields">
+                            <field name="field_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="label" />
+                                    <field name="slug" />
+                                    <field name="field_name" />
+                                    <field name="ttype" />
+                                    <field name="required" />
+                                    <field name="show_in_list" />
+                                    <field name="selection_options" optional="show" />
+                                    <field name="relation_model" optional="show" />
+                                    <field name="help_text" optional="hide" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes">
+                            <field name="description" />
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <!-- Model & View Extension Views -->
+    <record id="view_studio_extension_list" model="ir.ui.view">
+        <field name="name">complete.studio.extension.list</field>
+        <field name="model">complete.studio.extension</field>
+        <field name="arch" type="xml">
+            <list string="Model &amp; View Extensions">
+                <field name="name" />
+                <field name="model_id" />
+                <field name="anchor_xpath" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_studio_extension_form" model="ir.ui.view">
+        <field name="name">complete.studio.extension.form</field>
+        <field name="model">complete.studio.extension</field>
+        <field name="arch" type="xml">
+            <form string="Model &amp; View Extension">
+                <header>
+                    <button
+                        name="action_apply"
+                        type="object"
+                        string="Apply Extension"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_revert"
+                        type="object"
+                        string="Revert Extension"
+                        invisible="state != 'applied'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,applied" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" readonly="state == 'applied'" />
+                            <field name="model_name" invisible="1" />
+                            <field name="target_view_id" />
+                            <field name="target_list_view_id" />
+                        </group>
+                        <group>
+                            <field name="section_title" />
+                            <field name="anchor_xpath" />
+                            <field name="anchor_position" />
+                            <field
+                                name="generated_form_view_id"
+                                invisible="not generated_form_view_id"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Added Fields">
+                            <field name="field_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle" />
+                                    <field name="label" />
+                                    <field name="slug" />
+                                    <field name="field_name" />
+                                    <field name="ttype" />
+                                    <field name="required" />
+                                    <field name="show_in_list" />
+                                    <field name="widget_name" optional="hide" />
+                                    <field name="selection_options" optional="show" />
+                                    <field name="relation_model" optional="show" />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <!-- Automation Blueprint Views -->
+    <record id="view_studio_automation_list" model="ir.ui.view">
+        <field name="name">complete.studio.automation.list</field>
+        <field name="model">complete.studio.automation</field>
+        <field name="arch" type="xml">
+            <list string="Studio Automations">
+                <field name="name" />
+                <field name="model_id" />
+                <field name="trigger" />
+                <field name="action_kind" />
+                <field name="state" widget="badge" />
+            </list>
+        </field>
+    </record>
+
+    <record id="view_studio_automation_form" model="ir.ui.view">
+        <field name="name">complete.studio.automation.form</field>
+        <field name="model">complete.studio.automation</field>
+        <field name="arch" type="xml">
+            <form string="Studio Automation Rule">
+                <header>
+                    <button
+                        name="action_deploy"
+                        type="object"
+                        string="Deploy Rule"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_disable"
+                        type="object"
+                        string="Disable"
+                        invisible="state != 'active'"
+                    />
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active" />
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" />
+                            <field name="trigger" />
+                            <field name="filter_domain" />
+                        </group>
+                        <group>
+                            <field name="action_kind" />
+                            <field
+                                name="target_field_id"
+                                invisible="action_kind != 'update_field'"
+                            />
+                            <field
+                                name="target_value"
+                                invisible="action_kind != 'update_field'"
+                            />
+                            <field name="automation_id" invisible="not automation_id" />
+                        </group>
+                    </group>
+                    <group invisible="action_kind not in ('post_note', 'schedule_activity')">
+                        <field name="note_summary" />
+                        <field name="note_body" />
+                    </group>
+                    <group invisible="action_kind != 'python_code'">
+                        <field name="python_code" />
+                    </group>
+                </sheet>
+                <chatter />
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions & Menus -->
+    <record id="action_studio_apps" model="ir.actions.act_window">
+        <field name="name">Custom Apps</field>
+        <field name="res_model">complete.studio.app</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_studio_extensions" model="ir.actions.act_window">
+        <field name="name">Model &amp; View Extensions</field>
+        <field name="res_model">complete.studio.extension</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_studio_automations" model="ir.actions.act_window">
+        <field name="name">Automations</field>
+        <field name="res_model">complete.studio.automation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_studio_root"
+        name="Studio"
+        sequence="95"
+        groups="group_studio_builder"
+    />
+    <menuitem
+        id="menu_complete_studio_apps"
+        name="Custom Apps"
+        parent="menu_complete_studio_root"
+        action="action_studio_apps"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_complete_studio_extensions"
+        name="Model &amp; View Extensions"
+        parent="menu_complete_studio_root"
+        action="action_studio_extensions"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_complete_studio_automations"
+        name="Automations"
+        parent="menu_complete_studio_root"
+        action="action_studio_automations"
+        sequence="30"
+    />
+</odoo>

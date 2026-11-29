@@ -1,0 +1,50 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_studio
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 14:00+0000\n"
+"PO-Revision-Date: 2026-11-29 14:00+0000\n"
+"Last-Translator: Complete Contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_studio
+#: model:ir.ui.menu,name:complete_studio.menu_complete_studio_root
+msgid "Studio"
+msgstr "Stüdyo"
+
+#. module: complete_studio
+#: model:ir.actions.act_window,name:complete_studio.action_studio_apps
+#: model:ir.ui.menu,name:complete_studio.menu_complete_studio_apps
+msgid "Custom Apps"
+msgstr "Özel Uygulamalar"
+
+#. module: complete_studio
+#: model:ir.actions.act_window,name:complete_studio.action_studio_extensions
+#: model:ir.ui.menu,name:complete_studio.menu_complete_studio_extensions
+msgid "Model & View Extensions"
+msgstr "Model ve Görünüm Uzantıları"
+
+#. module: complete_studio
+#: model:ir.actions.act_window,name:complete_studio.action_studio_automations
+#: model:ir.ui.menu,name:complete_studio.menu_complete_studio_automations
+msgid "Automations"
+msgstr "Otomasyonlar"
+
+#. module: complete_studio
+#: model_terms:ir.ui.view,arch_db:complete_studio.view_studio_app_form
+msgid "Publish App"
+msgstr "Uygulamayı Yayınla"
+
+#. module: complete_studio
+#: model_terms:ir.ui.view,arch_db:complete_studio.view_studio_app_form
+msgid "Export Addon ZIP"
+msgstr "Modül ZIP Dışa Aktar"

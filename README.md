@@ -21,7 +21,7 @@ Read the [process description](docs/process.md) to see how that works, the [lice
 | 6 — Operations | 33 OCA 20.0 Operations modules (MRP/MPS `mrp_multi_level*`, Quality `quality_control*_oca`, Preventive Maintenance `maintenance_plan*`, Warehouse/WMS & Multi-Barcode) + `complete_mrp_gantt`, `complete_plm`, `complete_operations_ai` | Done: 36 Operations modules co-installed and tested on Odoo 20 Community ([Operations guide](docs/modules/operations/operations.md)) |
 | 7 — People | 9 OCA 20.0 HR & Payroll modules (`payroll`, `payroll_account`, `hr_department_code`, `hr_employee_age`, `hr_employee_document`, `hr_employee_relative`, `hr_course`, `hr_employee_medical_examination`, `hr_job_category`) + `complete_approvals`, `complete_appraisal`, `complete_l10n_tr_payroll` | Done: 12 People & Türkiye Bordro modules co-installed and tested on Odoo 20 Community, including end-to-end MUHSGK GİB XSD validation ([People guide](docs/modules/people/people.md)) |
 | 8 — Growth | 18 OCA 20.0 Growth modules (`subscription_oca*`, `*commission_oca*`, `crm_*`, `delivery_*`, `pos_config_logo`, `sale_*`) + `complete_rental`, `complete_marketing_automation`, `complete_growth_ai` | Done: 21 Growth modules co-installed and tested on Odoo 20 Community ([Growth guide](docs/modules/growth/growth.md)) |
-| 9 — Studio | View, field, and automation editor | Planned |
+| 9 — Studio | `complete_studio`, `complete_studio_ai` | Done: declarative custom apps, model/view extensions, native automations, addon ZIP export, and AI schema architect tested on Odoo 20 Community ([Studio guide](docs/modules/studio/studio.md)) |
 | Continuous | Localisation modules, performance, security | Planned |
 
 The full table is in the [roadmap](docs/roadmap.md).
