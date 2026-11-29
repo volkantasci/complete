@@ -1,0 +1,55 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_complete_grid_view {
+    .o_complete_grid_table {
+        font-variant-numeric: tabular-nums;
+
+        th.o_grid_row_header,
+        th.o_grid_row_label {
+            position: sticky;
+            left: 0;
+            z-index: 1;
+            min-width: 180px;
+            background-color: var(--o-view-background-color, var(--bs-body-bg));
+        }
+
+        .o_grid_col_header {
+            min-width: 78px;
+            white-space: nowrap;
+        }
+
+        .o_grid_today_col {
+            background-color: rgba(var(--bs-primary-rgb, 113, 75, 103), 0.12);
+        }
+
+        .o_grid_weekend_col {
+            background-color: rgba(var(--bs-secondary-rgb, 108, 117, 125), 0.08);
+        }
+
+        .o_grid_cell_editable {
+            cursor: pointer;
+
+            &:hover {
+                outline: 1px solid var(--bs-primary, #714b67);
+                outline-offset: -1px;
+            }
+        }
+
+        .o_grid_cell_zero {
+            color: var(--bs-secondary-color, #6c757d);
+        }
+
+        .o_grid_cell_input {
+            min-width: 66px;
+            padding: 0 4px;
+            height: 24px;
+        }
+
+        .o_grid_total_row,
+        .o_grid_row_total,
+        .o_grid_total_header {
+            background-color: rgba(var(--bs-secondary-rgb, 108, 117, 125), 0.1);
+        }
+    }
+}

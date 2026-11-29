@@ -1,0 +1,161 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="complete_web_grid.GridController">
+        <div class="o_complete_grid_view h-100 d-flex flex-column">
+            <Layout display="this.props.display" className="'h-100'">
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu />
+                </t>
+                <t t-set-slot="control-panel-buttons">
+                    <div class="o_complete_grid_toolbar d-flex align-items-center gap-2 flex-wrap">
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Period navigation">
+                            <button
+                                type="button"
+                                class="btn btn-secondary o_grid_prev"
+                                title="Previous period"
+                                t-on-click="() => this.stepPeriod(-1)"
+                            >
+                                <i class="fa fa-chevron-left" />
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-secondary o_grid_today"
+                                t-on-click="() => this.goToday()"
+                            >
+                                Today
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-secondary o_grid_next"
+                                title="Next period"
+                                t-on-click="() => this.stepPeriod(1)"
+                            >
+                                <i class="fa fa-chevron-right" />
+                            </button>
+                        </div>
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Grid span">
+                            <t t-foreach="this.props.archInfo.ranges" t-as="rng" t-key="rng.name">
+                                <button
+                                    type="button"
+                                    class="btn o_grid_span_btn"
+                                    t-att-class="this.state.span === rng.span ? 'btn-primary active' : 'btn-outline-secondary'"
+                                    t-att-data-span="rng.span"
+                                    t-on-click="() => this.setSpan(rng.span)"
+                                >
+                                    <t t-out="rng.string" />
+                                </button>
+                            </t>
+                        </div>
+                        <span t-if="this.state.data" class="badge text-bg-light border o_grid_period_label">
+                            <t t-out="this.state.data.period_label" />
+                        </span>
+                    </div>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler" />
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props" />
+                </t>
+
+                <div class="o_complete_grid_body flex-grow-1 overflow-auto p-3">
+                    <div t-if="this.state.loading and !this.state.data" class="text-muted py-5 text-center">
+                        Loading grid...
+                    </div>
+                    <t t-elif="this.state.data">
+                        <div
+                            t-if="!this.state.data.rows.length"
+                            class="o_complete_grid_empty text-center text-muted py-5"
+                        >
+                            No records found in <t t-out="this.state.data.period_label" />.
+                        </div>
+                        <div t-else="" class="table-responsive">
+                            <table class="table table-bordered table-sm align-middle o_complete_grid_table mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="o_grid_row_header">
+                                            <t t-out="this.props.archInfo.title or this.state.data.measure_label" />
+                                        </th>
+                                        <t t-foreach="this.state.data.columns" t-as="col" t-key="col.key">
+                                            <th
+                                                class="text-center o_grid_col_header"
+                                                t-att-class="{'o_grid_today_col': col.is_today, 'o_grid_weekend_col': col.is_weekend}"
+                                            >
+                                                <t t-out="col.short_label" />
+                                            </th>
+                                        </t>
+                                        <th t-if="!this.props.archInfo.hideLineTotal" class="text-end o_grid_total_header">
+                                            Total
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="this.state.data.rows" t-as="row" t-key="row.key">
+                                        <tr class="o_grid_data_row">
+                                            <th class="o_grid_row_label fw-normal">
+                                                <t t-out="row.label" />
+                                            </th>
+                                            <t t-foreach="this.state.data.columns" t-as="col" t-key="col.key">
+                                                <td
+                                                    class="text-end o_grid_cell"
+                                                    t-att-class="{
+                                                        'o_grid_today_col': col.is_today,
+                                                        'o_grid_weekend_col': col.is_weekend,
+                                                        'o_grid_cell_editable': this.props.archInfo.editable,
+                                                        'o_grid_cell_zero': !row.values[col_index],
+                                                    }"
+                                                    t-on-click="() => this.startEdit(row, col_index)"
+                                                >
+                                                    <t t-if="this.state.editingKey === this.cellKey(row.key, col_index)">
+                                                        <input
+                                                            type="number"
+                                                            step="0.25"
+                                                            class="form-control form-control-sm text-end o_grid_cell_input"
+                                                            t-att-value="this.state.editingValue"
+                                                            t-on-click.stop=""
+                                                            t-on-input="(ev) => this.onEditInput(ev)"
+                                                            t-on-keydown="(ev) => this.onEditKeydown(ev, row, col_index)"
+                                                            t-on-blur="() => this.commitEdit(row, col_index)"
+                                                        />
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="o_grid_cell_value">
+                                                            <t t-out="this.formatNumber(row.values[col_index])" />
+                                                        </span>
+                                                    </t>
+                                                </td>
+                                            </t>
+                                            <td
+                                                t-if="!this.props.archInfo.hideLineTotal"
+                                                class="text-end fw-bold o_grid_row_total"
+                                            >
+                                                <t t-out="this.formatNumber(row.total)" />
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                                <tfoot t-if="!this.props.archInfo.hideColumnTotal">
+                                    <tr class="o_grid_total_row fw-bold">
+                                        <th class="o_grid_row_header">Total</th>
+                                        <t t-foreach="this.state.data.col_totals" t-as="ctot" t-key="ctot_index">
+                                            <td class="text-end o_grid_col_total">
+                                                <t t-out="this.formatNumber(ctot)" />
+                                            </td>
+                                        </t>
+                                        <td
+                                            t-if="!this.props.archInfo.hideLineTotal"
+                                            class="text-end o_grid_grand_total"
+                                        >
+                                            <t t-out="this.formatNumber(this.state.data.grand_total)" />
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </t>
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>
