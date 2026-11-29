@@ -1,0 +1,43 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_planning
+track: original
+design_doc: docs/modules/services/services.md
+public_sources:
+- 'Complete Phase 1 web_gantt view engine and Odoo 20 Community hr, resource, and mail APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0348
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_planning/models/planning_role.py
+    line: 12
+    reason: generic Odoo _order attribute boilerplate
+  - file: addons/complete_planning/models/planning_slot.py
+    line: 185
+    reason: generic Odoo ORM model boilerplate
+  - file: addons/complete_planning/security/planning_security.xml
+    line: 9
+    reason: generic Odoo res.groups XML boilerplate
+  - file: addons/complete_planning/security/planning_security.xml
+    line: 15
+    reason: generic Odoo res.groups XML boilerplate
+  - file: addons/complete_planning/security/planning_security.xml
+    line: 18
+    reason: generic Odoo res.groups implied_ids boilerplate
+  - file: addons/complete_planning/views/planning_views.xml
+    line: 82
+    reason: generic Odoo gantt view XML boilerplate
+  - file: addons/complete_planning/views/planning_views.xml
+    line: 227
+    reason: generic Odoo window action XML boilerplate
+  - file: addons/complete_planning/views/planning_views.xml
+    line: 234
+    reason: generic Odoo window action XML boilerplate
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 4 Services scope approved (2026-11-29)'
+- 'odoo_tests: PASS on Odoo 20 Community with tr_TR active'

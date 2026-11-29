@@ -1,0 +1,51 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_planning
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"POT-Creation-Date: 2026-11-29 12:00+0000\n"
+"PO-Revision-Date: 2026-11-29 12:00+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: complete_planning
+msgid "Planning"
+msgstr "Planlama"
+
+#. module: complete_planning
+msgid "Schedule"
+msgstr "Çizelge"
+
+#. module: complete_planning
+msgid "By Employee"
+msgstr "Çalışana Göre"
+
+#. module: complete_planning
+msgid "By Role"
+msgstr "Role Göre"
+
+#. module: complete_planning
+msgid "Open Shifts"
+msgstr "Açık Vardiyalar"
+
+#. module: complete_planning
+msgid "Open Shift"
+msgstr "Açık Vardiya"
+
+#. module: complete_planning
+msgid "Roles"
+msgstr "Roller"
+
+#. module: complete_planning
+msgid "Publish"
+msgstr "Yayınla"
+
+#. module: complete_planning
+msgid "Claim Open Shift"
+msgstr "Açık Vardiyayı Üstlen"
