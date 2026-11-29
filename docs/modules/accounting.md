@@ -88,13 +88,17 @@ Accounting, and the same paths start there.
 
 ## Türkiye
 
-Eight modules of our own (`addons/`) plus three preserved LGPL-3 upstream Turkish e-document
+Nine modules of our own (`addons/` — eight accounting/statutory modules plus `complete_l10n_tr_payroll`
+in [People](people/people.md)) plus three preserved LGPL-3 upstream Turkish e-document
 modules (`upstream/`, see [upstream/SOURCES.md](../../upstream/SOURCES.md)) make the books
 above Turkish. They need `l10n_tr` (the uniform chart, Tekdüzen Hesap Planı) and follow the
 General Communiqué on Accounting System Application (MSUGT), the Tax Procedure Law (VUK) and,
 for cheques and notes, the Turkish Commercial Code (TTK). Each original module has a design
 page under [l10n_tr/](l10n_tr/), with the choices it makes and the questions it leaves to an
-accountant. The screens are under [assets/l10n_tr/](../assets/l10n_tr/), light and dark.
+accountant — consolidated in the
+[Certified Accountant (SMMM) Statutory Review Checklist](l10n_tr/smmm_review_checklist.md) and
+verified end-to-end by the full-fiscal-year integration test suite. The screens are under
+[assets/l10n_tr/](../assets/l10n_tr/), light and dark.
 
 - **complete_l10n_tr_statements**: the detailed balance sheet (Ayrıntılı Bilanço) and the
   detailed income statement (Ayrıntılı Gelir Tablosu) in the communiqué's order, headings and
