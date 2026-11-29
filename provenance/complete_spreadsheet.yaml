@@ -1,0 +1,37 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_spreadsheet
+track: original
+design_doc: docs/modules/platform/platform_views.md
+public_sources:
+- 'Odoo 20 Community spreadsheet, spreadsheet_account, spreadsheet_dashboard (o-spreadsheet engine, addSpreadsheetActionLazyLoader), and mail APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0213
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_spreadsheet/__manifest__.py
+    line: 6
+    reason: standard Odoo manifest category string
+  - file: addons/complete_spreadsheet/models/complete_spreadsheet.py
+    line: 141
+    reason: standard dict key matching core spreadsheet_dashboard.spreadsheet field name
+  - file: addons/complete_spreadsheet/models/complete_spreadsheet.py
+    line: 148
+    reason: standard dict key matching core spreadsheet_dashboard.spreadsheet field name
+  - file: addons/complete_spreadsheet/static/src/assets/editor_action_loader.js
+    line: 6
+    reason: call to public Odoo 20 Community addSpreadsheetActionLazyLoader helper
+  - file: addons/complete_spreadsheet/static/src/bundle/spreadsheet_editor_action.xml
+    line: 34
+    reason: standard Owl t-att-disabled binding on saving state flag
+  - file: addons/complete_spreadsheet/views/complete_spreadsheet_views.xml
+    line: 39
+    reason: standard Odoo Kanban card title element
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 1 Platform remaining views approved (2026-11-29)'
+- 'odoo_tests: PASS (6/6 including headless Chrome o-spreadsheet editor UI test) on Odoo 20 Community with l10n_tr active'
