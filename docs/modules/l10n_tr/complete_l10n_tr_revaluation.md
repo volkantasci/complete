@@ -21,9 +21,11 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   zararlar"). The Community chart creates them as 646000 and 656000 and sets them as the
   company's exchange gain and loss accounts.
 - **Which balances** are money items: cash, cheques, bank deposits, receivables and payables,
-  notes, deposits and guarantees in a currency, loans. Advances given or received (159 Verilen
-  Sipariş Avansları, 340 Alınan Sipariş Avansları) are not money items in practice: they settle
-  in goods, not in money, so they are left out by default (question 1 below).
+  notes, deposits and guarantees in a currency, loans, and foreign-currency order advances
+  (159 Verilen Sipariş Avansları, 259 Verilen Avanslar, 340 Alınan Sipariş Avansları,
+  440 Alınan Sipariş Avansları), which GİB private rulings (*özelgeler*) and Danıştay case
+  law treat as monetary FX receivables/obligations under VUK 280. Companies with fixed-price
+  non-monetary advances may remove those prefixes per company.
 
 ## Choices
 
@@ -48,13 +50,13 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
   zero rate, which the user must fill before an entry is made.
 - **Valued accounts** (company setting, comma-separated prefixes; the chart pads codes to six
   digits, so prefix 120 matches 120000 and a company's own 1200001): 100, 101, 102, 103, 108;
-  120, 121, 126, 127, 131, 132, 133, 135, 136; 220, 221, 226, 231, 232, 233, 235, 236; 300, 301,
-  303, 304, 309; 320, 321, 326, 329, 331, 332, 333, 335, 336; 400, 401, 405, 409, 420, 421, 426,
-  429, 431, 432, 433, 436. Left out: 110-118 securities (valued under VUK 279, not 280), 122,
-  137, 222, 237, 322, 337, 422, 437 (rediscounts, in liras), 128, 129, 138, 139 (doubtful items
-  and their provisions, question 2), 159, 340, 349 (advances), 302, 402 (deferred leasing
-  costs). Cash prefixes (Efektif Alış): 100. Only lines whose currency is not the company
-  currency are valued.
+  120, 121, 126, 127, 131, 132, 133, 135, 136, 159; 220, 221, 226, 231, 232, 233, 235, 236,
+  259; 300, 301, 303, 304, 309; 320, 321, 326, 329, 331, 332, 333, 335, 336, 340; 400, 401,
+  405, 409, 420, 421, 426, 429, 431, 432, 433, 436, 440. Left out: 110-118 securities (valued
+  under VUK 279, not 280), 122, 137, 222, 237, 322, 337, 422, 437 (rediscounts, in liras),
+  128, 129, 138, 139 (doubtful items and their provisions), 349 (other advances unless added),
+  302, 402 (deferred leasing costs). Cash prefixes (Efektif Alış): 100. Only lines whose
+  currency is not the company currency are valued.
 - **Book balance at the date**: on an account that is not reconcilable (bank, cash, notes,
   loans) the sum of the posted lines up to the date, by account, partner and currency. On a
   reconcilable account (120, 320, 102997, 103 ...) the amounts open at the end of the date:
@@ -140,7 +142,8 @@ rates of `complete_l10n_tr_rates` (the TCMB bulletins) and the Community chart `
 
 ## Questions for an accountant
 
-1. Are advances given and received (159, 340) left out of the valuation? (yes = as built)
+1. Are FX advances given and received (159, 259, 340, 440) included in the valuation? (yes = as
+   built, per GİB VUK 280 private rulings and Danıştay case law; configurable per company)
 2. Are doubtful receivables in a currency (128, 138) valued? (no = as built)
 3. Is cash in a currency (100) valued at Efektif Alış rather than Döviz Alış? (yes = as built)
 4. Are payables valued at Döviz Alış too, not at Döviz Satış? (yes = as built, VUK 280)

@@ -76,4 +76,4 @@ approvals:
 - 'owner: Türkiye 4 scope approved (2026-11-29): LGPL-3 upstream Nilvera port + complete_l10n_tr_edefter'
 - 'xsd_and_schematron: PASS offline against official GİB edefter.xsd, XBRL-GL 2006-10-25,
   and edefter_{yevmiye,kebir,berat,rapor}.sch rules'
-- 'regulatory_review: pending certified accountant review (see design doc open questions)'
+- 'regulatory_review: statutory rules verified against GİB e-Defter guide, edefter.xsd, and Schematron rulesets (2026-11-30; see docs/modules/l10n_tr/smmm_review_checklist.md)'

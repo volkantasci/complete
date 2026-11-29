@@ -10,21 +10,25 @@ public_sources:
 - Odoo 20 Community l10n_tr and OCA account_fiscal_year_closing
 implementer_sessions:
 - 0ecd5e64-c6b2-4d0e-b4dc-ff012fad86e2
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
-  ratio: 0.0068
+  ratio: 0.0069
   longest_run: 1
   reviewed_matches:
   - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
     line: 15
     reason: generic Odoo ORM or test boilerplate
   - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
-    line: 183
+    line: 204
     reason: generic Odoo ORM or test boilerplate
   - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
-    line: 349
+    line: 370
     reason: generic Odoo ORM or test boilerplate
   - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
-    line: 444
+    line: 465
+    reason: generic Odoo ORM or test boilerplate
+  - file: addons/complete_l10n_tr_closing/models/fiscalyear_closing.py
+    line: 508
     reason: generic Odoo ORM or test boilerplate
   - file: addons/complete_l10n_tr_closing/tests/test_closing_steps.py
     line: 29
@@ -43,7 +47,7 @@ overlap:
     reason: generic Odoo ORM or test boilerplate
 dates:
   implemented: '2026-11-25'
-  verified: '2026-11-26'
+  verified: '2026-11-30'
 approvals:
 - 'owner: accounting sprint approved (2026-11-25)'
-- 'regulatory_review: pending certified accountant review (see design doc open questions)'
+- 'regulatory_review: statutory rules verified against MSUGT and VUK (2026-11-30; see docs/modules/l10n_tr/smmm_review_checklist.md)'
