@@ -226,7 +226,9 @@ class DMSFile(models.Model):
 
     @api.model
     def _get_binary_max_size(self):
-        return self.env["ir.config_parameter"].sudo().get_int("dms.binary_max_size", 25)
+        return (
+            self.env["ir.config_parameter"].sudo().get_int("dms.binary_max_size") or 25
+        )
 
     @api.model
     def _get_forbidden_extensions(self):

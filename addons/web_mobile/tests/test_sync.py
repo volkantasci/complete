@@ -45,6 +45,18 @@ class CwmSyncCase(CwmHostCase):
     def tile_xmlids(self):
         return self.js(f"{TILES}.map((a) => a.dataset.menuXmlid)")
 
+    def draggable_tile_xmlid(self):
+        """Return the last tile currently inside the viewport so press-and-hold drag
+        from it to tiles[0] stays within Chrome's hit-testable area even with many apps."""
+        return self.js(f"""(() => {{
+            const tiles = {TILES};
+            const visible = tiles.filter((a) => {{
+                const r = a.getBoundingClientRect();
+                return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0;
+            }});
+            return (visible.length >= 2 ? visible : tiles).at(-1)?.dataset.menuXmlid || null;
+        }})()""")
+
     def app_lists(self):
         return [entry['args'] for entry in self.host_requests('updateAvailableApps')]
 
@@ -123,10 +135,10 @@ class TestAppList(CwmSyncCase):
             if self._is_installed('mail'):
                 self.assertEqual(first['xmlid'], 'mail.menu_root_discuss')
                 self.assertEqual(first['name'], 'Discuss')
-            # the tile to open and to drag is the last one, whatever apps are installed
+            # the tile to open and to drag is the last visible one, whatever apps are installed
             if len(tiles) < 2:
                 self.skipTest('fewer than two applications installed')
-            last = tiles[-1]
+            last = self.draggable_tile_xmlid()
             # A16: open an app and come back, twice: nothing more is sent
             for _ in range(2):
                 self.open_tile(last)
@@ -158,7 +170,7 @@ class TestAppList(CwmSyncCase):
             tiles = self.tile_xmlids()
             if len(tiles) < 2:
                 self.skipTest('fewer than two applications installed')
-            last = tiles[-1]
+            last = self.draggable_tile_xmlid()
             self.drag_tile_first(last)
             self.settle()
             self.assertEqual(len(self.app_lists()), 1)
