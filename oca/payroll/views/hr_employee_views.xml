@@ -23,7 +23,6 @@
             >
                 <field
                     name="struct_id"
-                    required="contract_date_start"
                     domain="[('company_id', '=', company_id)]"
                 />
             </xpath>
