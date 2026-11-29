@@ -112,3 +112,21 @@ kept under its upstream name with its copyright and licence notices, its authors
 | document_page_project | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Version bumped to 20.0; project kanban inheritance migrated to Odoo 20 `project.view_project_card`. |
 | document_url | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Access CSV to ir.access.csv (`ir.attachment.add_url`); version bumped to 20.0; chatter JS import updated to `@mail/chatter/web_portal_project/chatter`; test updated from `datas` to `raw`. |
 | attachment_zipped_download | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Version bumped to 20.0; read bytes from Odoo 20 `BinaryValue` (`attachment.raw.content`) when writing ZIP entries; replaced removed `http.Stream` with `request.make_response` + `content_disposition`; tests updated from `datas` to `raw` and `_test_user_groups = None`. |
+| crm_project_task | OCA/crm | 20.0 | ee2262a54b84e088db96b92dc881ccd9ade85e0d | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| crm_stage_probability | OCA/crm | 20.0 | ee2262a54b84e088db96b92dc881ccd9ade85e0d | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| delivery_package_number | OCA/delivery-carrier | 20.0 | 78c7416409fd74dadef75458fc942961eccf366f | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| delivery_state | OCA/delivery-carrier | 20.0 | 78c7416409fd74dadef75458fc942961eccf366f | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| pos_config_logo | OCA/pos | 20.0 | a78259ddfe47200e1ee1118fac36316b27177e1a | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| sale_commercial_partner | OCA/sale-workflow | 20.0 | 187a40f6ac14b765ed3228eeced8ef6a327108a5 | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| sale_order_archive | OCA/sale-workflow | 20.0 | 187a40f6ac14b765ed3228eeced8ef6a327108a5 | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| sale_order_line_menu | OCA/sale-workflow | 20.0 | 187a40f6ac14b765ed3228eeced8ef6a327108a5 | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| sale_order_split_strategy | OCA/sale-workflow | 20.0 | 187a40f6ac14b765ed3228eeced8ef6a327108a5 | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| sale_order_type | OCA/sale-workflow | 20.0 | 187a40f6ac14b765ed3228eeced8ef6a327108a5 | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| sales_team_security | OCA/sale-workflow | 20.0 | 187a40f6ac14b765ed3228eeced8ef6a327108a5 | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| subscription_oca | OCA/contract | 19.0 | 1a40b768513122083e4be399ad12aee3c1ca573c | 2026-11-29 | Access CSV and multi-company record rules merged into ir.access.csv; version bumped to 20.0; QWeb `t-esc` to `t-out`; replaced removed `get_formview_action()` in `account_move.py` with `ir.actions.act_window` dict; tests updated for Odoo 20 `product.pricelist.item` (`compute_price="discount"`) and `_test_user_groups = None`. |
+| subscription_oca_rating | OCA/contract | 19.0 | 1a40b768513122083e4be399ad12aee3c1ca573c | 2026-11-29 | Version bumped to 20.0; `_test_user_groups = None` in BaseCommon test. |
+| commission_oca | OCA/commission | 19.0 | 6b493c9754720631f51e6f95f0ef5dc2b94764cd | 2026-11-29 | Access CSV and multi-company record rule merged into ir.access.csv; version bumped to 20.0; removed `report_file` from settlement report action. |
+| account_commission_oca | OCA/commission | 19.0 | 6b493c9754720631f51e6f95f0ef5dc2b94764cd | 2026-11-29 | Access CSV and record rules merged into ir.access.csv; version bumped to 20.0. |
+| sale_commission_oca | OCA/commission | 19.0 | 6b493c9754720631f51e6f95f0ef5dc2b94764cd | 2026-11-29 | Access CSV to ir.access.csv; version bumped to 20.0. |
+| sale_commission_pricelist_oca | OCA/commission | 19.0 | 6b493c9754720631f51e6f95f0ef5dc2b94764cd | 2026-11-29 | Version bumped to 20.0; tests updated for Odoo 20 `product.pricelist.item` (`compute_price="discount"`, `price_discount`). |
+| hr_commission_oca | OCA/commission | 19.0 | 6b493c9754720631f51e6f95f0ef5dc2b94764cd | 2026-11-29 | Version bumped to 20.0. |

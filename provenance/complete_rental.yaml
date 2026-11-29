@@ -1,0 +1,22 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_rental
+track: original
+design_doc: docs/modules/growth/growth.md
+public_sources:
+- 'Odoo 20 Community product, account, mail, and ir.access.csv APIs'
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0043
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_rental/views/rental_views.xml
+    line: 160
+    reason: standard Odoo product.template form view inheritance tag
+dates:
+  implemented: '2026-11-29'
+  verified: '2026-11-29'
+approvals:
+- 'owner: Phase 8 Growth scope approved (2026-11-29)'
+- 'odoo_tests: PASS on Odoo 20 Community with tr_TR active'
