@@ -1,0 +1,163 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_l10n_tr_declarations
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"POT-Creation-Date: 2026-11-29 02:10+0000\n"
+"PO-Revision-Date: 2026-11-29 02:10+0000\n"
+"Last-Translator: Complete contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Tax Declarations (Türkiye)"
+msgstr "Vergi Beyannameleri (Türkiye)"
+
+msgid "Tax Declaration (Türkiye)"
+msgstr "Vergi Beyannamesi (Türkiye)"
+
+msgid "Tax Declaration Summary (Türkiye)"
+msgstr "Vergi Beyannamesi Özeti (Türkiye)"
+
+msgid "KDV-1 (Value Added Tax)"
+msgstr "KDV-1 (Katma Değer Vergisi)"
+
+msgid "KDV-2 (Withheld / Reverse-Charge VAT)"
+msgstr "KDV-2 (Sorumlu Sıfatıyla KDV)"
+
+msgid "MUHSGK (Withholding Tax)"
+msgstr "MUHSGK (Muhtasar / Stopaj)"
+
+msgid "Damga Vergisi (Stamp Tax)"
+msgstr "Damga Vergisi Beyannamesi"
+
+msgid "Monthly (Aylık)"
+msgstr "Aylık"
+
+msgid "Quarterly (3 Aylık)"
+msgstr "3 Aylık"
+
+msgid "Draft"
+msgstr "Taslak"
+
+msgid "Computed"
+msgstr "Hesaplandı"
+
+msgid "Confirmed"
+msgstr "Onaylandı"
+
+msgid "Compute from Entries"
+msgstr "Kayıtlardan Hesapla"
+
+msgid "Generate & Validate XML"
+msgstr "XML Üret ve Doğrula"
+
+msgid "Confirm"
+msgstr "Onayla"
+
+msgid "Reset to Draft"
+msgstr "Taslağa Çek"
+
+msgid "Declaration Period"
+msgstr "Beyanname Dönemi"
+
+msgid "GİB e-Beyanname XML"
+msgstr "GİB e-Beyanname XML"
+
+msgid "GİB XSD Valid"
+msgstr "GİB XSD Geçerli"
+
+msgid "XSD Validation Result"
+msgstr "XSD Doğrulama Sonucu"
+
+msgid "GİB XSD Validation"
+msgstr "GİB XSD Doğrulama"
+
+msgid "Summary Totals"
+msgstr "Özet Tutarlar"
+
+msgid "Declaration Lines"
+msgstr "Beyanname Satırları"
+
+msgid "Total Tax Base"
+msgstr "Toplam Matrah"
+
+msgid "Calculated Tax"
+msgstr "Hesaplanan Vergi"
+
+msgid "Total Tax (incl. Additional)"
+msgstr "Toplam KDV (İlave Dahil)"
+
+msgid "Total Deductible VAT"
+msgstr "Toplam İndirilecek KDV"
+
+msgid "Payable Tax"
+msgstr "Ödenmesi Gereken Vergi"
+
+msgid "Payable Stamp Tax"
+msgstr "Ödenecek Damga Vergisi"
+
+msgid "Carried Forward to Next Period"
+msgstr "Sonraki Döneme Devreden KDV"
+
+msgid "Carried Forward from Previous Period (101)"
+msgstr "Önceki Dönemden Devreden KDV (101)"
+
+msgid "Additional VAT (İlave Edilecek KDV)"
+msgstr "İlave Edilecek KDV"
+
+msgid "Credit Card Sales (Kredi Kartı)"
+msgstr "Kredi Kartı ile Tahsil Edilen Teslimler"
+
+msgid "Monthly Deliveries & Services"
+msgstr "Teslim ve Hizmetlerin Karşılığını Teşkil Eden Bedel (Aylık)"
+
+msgid "Cumulative YTD Deliveries"
+msgstr "Teslim ve Hizmetlerin Karşılığını Teşkil Eden Bedel (Kümülatif)"
+
+msgid "Exempt Deliveries"
+msgstr "İstisna Kapsamındaki Teslimler"
+
+msgid "Nil Declaration (Beyanım Yok)"
+msgstr "Beyan Edilecek Bilgim Bulunmamaktadır"
+
+msgid "GİB Code"
+msgstr "GİB Kodu"
+
+msgid "Base / Gross Amount"
+msgstr "Matrah / Gayrisafi Tutar"
+
+msgid "Tax Amount"
+msgstr "Vergi Tutarı"
+
+msgid "GİB Tax Office Code (6 digits)"
+msgstr "GİB Vergi Dairesi Kodu (6 hane)"
+
+msgid "GİB Phone Area Code"
+msgstr "GİB Telefon Alan Kodu"
+
+msgid "GİB Phone Number"
+msgstr "GİB Telefon Numarası"
+
+msgid "Trade Registry Number"
+msgstr "Ticaret Sicil Numarası"
+
+msgid "Declaration Preparer (SMMM / Düzenleyen)"
+msgstr "Beyannameyi Düzenleyen (SMMM)"
+
+msgid "Filing Capacity (Sıfat)"
+msgstr "Hukuki Sorumluluk Sıfatı"
+
+msgid "MUHSGK Branch Code (Şube No)"
+msgstr "MUHSGK Şube Kodu"
+
+msgid "Tax Declarations — GİB e-Beyanname (Türkiye)"
+msgstr "Vergi Beyannameleri — GİB e-Beyanname (Türkiye)"
+
+msgid "Türkiye GİB e-Beyanname Mapping"
+msgstr "Türkiye GİB e-Beyanname Eşlemesi"

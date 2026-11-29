@@ -88,7 +88,7 @@ Accounting, and the same paths start there.
 
 ## Türkiye
 
-Six modules of our own make the books above Turkish. They need `l10n_tr` (the uniform chart,
+Seven modules of our own make the books above Turkish. They need `l10n_tr` (the uniform chart,
 Tekdüzen Hesap Planı) and follow the General Communiqué on Accounting System Application (MSUGT)
 the Tax Procedure Law (VUK) and, for cheques and notes, the Turkish Commercial Code (TTK). Each has a design page under [l10n_tr/](l10n_tr/), with the
 choices it makes and the questions it leaves to an accountant. The screens are under
@@ -149,3 +149,10 @@ choices it makes and the questions it leaves to an accountant. The screens are u
   Turkish chart. Invoicing > Cheques and Notes (Türkiye) > Portfolio, Bordros, Due Calendar and
   Analysis; the accounts under Invoicing > Configuration > Cheques and Notes (Türkiye).
   [Design](l10n_tr/complete_l10n_tr_cheques.md).
+- **complete_l10n_tr_declarations**: Turkish tax declarations — KDV-1 (`KDV1_45`), KDV-2
+  (`KDV2_16`), MUHSGK income withholding (`MUHSGK_22`), and Stamp Tax (`DAMGA_5`) — computed
+  from posted `l10n_tr` entries with ISO-8859-9 GİB e-Beyanname BDP XML export, offline
+  validation against official GİB v134.0 XSD schemas, and printable PDF summaries. Invoicing >
+  Reporting > Tax Declarations (Türkiye); GİB identity settings under Invoicing > Configuration >
+  Settings > Tax Declarations — GİB e-Beyanname (Türkiye).
+  [Design](l10n_tr/complete_l10n_tr_declarations.md).
