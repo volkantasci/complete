@@ -11,7 +11,13 @@ class StockPicking(models.Model):
     _inherit = "stock.picking"
 
     invoice_ids = fields.Many2many(
-        comodel_name="account.move", copy=False, string="Invoices", readonly=True
+        comodel_name="account.move",
+        relation="account_move_stock_picking_link_rel",
+        column1="stock_picking_id",
+        column2="account_move_id",
+        copy=False,
+        string="Invoices",
+        readonly=True,
     )
     invoice_count = fields.Integer(
         string="Number of Invoices", compute="_compute_invoice_count"

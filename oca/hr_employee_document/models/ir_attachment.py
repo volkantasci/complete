@@ -4,6 +4,14 @@
 from odoo import models
 
 
+class IrAccess(models.Model):
+    _inherit = "ir.access"
+
+    def _get_access_context(self):
+        yield from super()._get_access_context()
+        yield bool(self.env.context.get("search_attachments_from_hr_employee"))
+
+
 class IrAttachment(models.Model):
     _inherit = "ir.attachment"
 

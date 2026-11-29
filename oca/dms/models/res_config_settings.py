@@ -11,6 +11,7 @@ class ResConfigSettings(models.TransientModel):
     documents_binary_max_size = fields.Integer(
         string="Size",
         help="Defines the maximum upload size in MB. Default (25MB)",
+        default=25,
         config_parameter="dms.binary_max_size",
     )
 

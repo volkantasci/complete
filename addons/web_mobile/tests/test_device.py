@@ -248,6 +248,17 @@ class TestAttachmentDownload(CwmDeviceCase):
 class TestNavigation(CwmDeviceCase):
     needs = ('crm',)
 
+    def setUp(self):
+        super().setUp()
+        admin = self.env.ref('base.user_admin')
+        if not self.env['crm.lead'].search_count(
+                [('type', '=', 'opportunity'), ('user_id', '=', admin.id)]):
+            self.env['crm.lead'].create({
+                'name': 'Cwm Probe Opportunity',
+                'type': 'opportunity',
+                'user_id': admin.id,
+            })
+
     def open_first_card(self):
         self.wait("!!document.querySelector('.o_kanban_record')")
         self.js("document.querySelector('.o_kanban_record').click(); true")

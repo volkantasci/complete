@@ -13,6 +13,9 @@ class AccountMove(models.Model):
 
     picking_ids = fields.Many2many(
         comodel_name="stock.picking",
+        relation="account_move_stock_picking_link_rel",
+        column1="account_move_id",
+        column2="stock_picking_id",
         string="Related Pickings",
         store=True,
         compute="_compute_picking_ids",

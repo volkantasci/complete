@@ -1,13 +1,15 @@
 /* eslint no-undef: 0 */
 import {_t} from "@web/core/l10n/translation";
+import {registry} from "@web/core/registry";
 import {humanNumber} from "@web/core/utils/numbers";
-import publicWidget from "@web/legacy/js/public/public_widget";
+import {Interaction} from "@web/public/interaction";
 
-publicWidget.registry.NewTicket = publicWidget.Widget.extend({
-    selector: "form[action='/submitted/ticket']",
-    events: {
-        'change input[name="attachment"]': "_onChangeAttachment",
-    },
+export class HelpdeskNewTicket extends Interaction {
+    static selector = "form[action='/submitted/ticket']";
+    dynamicContent = {
+        'input[name="attachment"]': {"t-on-change": this._onChangeAttachment},
+    };
+
     _onChangeAttachment(ev) {
         ev.preventDefault();
         const attachment_input = document.getElementById("attachment");
@@ -31,5 +33,9 @@ publicWidget.registry.NewTicket = publicWidget.Widget.extend({
             }
         }
         attachment_input.files = dt.files;
-    },
-});
+    }
+}
+
+registry
+    .category("public.interactions")
+    .add("helpdesk_mgmt.new_ticket", HelpdeskNewTicket);
