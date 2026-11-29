@@ -19,16 +19,21 @@ class ResConfigSettings(models.TransientModel):
     )
 
     default_show_aging_buckets = fields.Boolean(
-        string="Show Aging Buckets", default_model="statement.common.wizard"
+        string="Show Aging Buckets",
+        default=True,
+        default_model="statement.common.wizard",
     )
 
     default_filter_partners_non_due = fields.Boolean(
         string="Exclude partners with no due entries",
+        default=True,
         default_model="statement.common.wizard",
     )
 
     default_filter_negative_balances = fields.Boolean(
-        "Exclude Negative Balances", default_model="statement.common.wizard"
+        "Exclude Negative Balances",
+        default=True,
+        default_model="statement.common.wizard",
     )
 
     group_outstanding_statement = fields.Boolean(

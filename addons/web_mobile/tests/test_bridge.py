@@ -17,12 +17,22 @@ class TestBridge(CwmHostCase):
             self.assertEqual(len(self.host_requests('switchAccount')), 1)
 
     def test_A2_no_host_no_request(self):
+        has_crm = bool(self.env['ir.module.module'].search_count(
+            [('name', '=', 'crm'), ('state', '=', 'installed')]))
+        if has_crm:
+            admin = self.env.ref('base.user_admin')
+            if not self.env['crm.lead'].search_count(
+                    [('type', '=', 'opportunity'), ('user_id', '=', admin.id)]):
+                self.env['crm.lead'].create({
+                    'name': 'Cwm Probe Opportunity',
+                    'type': 'opportunity',
+                    'user_id': admin.id,
+                })
         with self.host_session(host=None, ua=self.UA_DESKTOP):
             service = 'odoo.__WOWL_DEBUG__.root.env.services'
             # walk through the home menu, an app, a record and the user menu
             self.wait("!!document.querySelector('.o_home_menu, .o_action')")
-            if self.env['ir.module.module'].search_count(
-                    [('name', '=', 'crm'), ('state', '=', 'installed')]):
+            if has_crm:
                 menu = self.env.ref('crm.crm_menu_root')
                 self.js(f"{service}.menu.selectMenu({menu.id})")
                 first = (

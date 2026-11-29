@@ -1007,6 +1007,9 @@ class TestTrChequeTurkish(TransactionCase):
         journal = company.tr_chq_journal_id
         # the user renamed an account in English, and translated another one himself
         renamed.with_context(lang='en_US').name = 'Bankadaki Çekler'
+        if self.env['res.lang']._lang_get('tr_TR'):
+            # Turkish was already active at setup, so the default tr_TR term is already stored.
+            renamed.with_context(lang='tr_TR').name = 'Bankadaki Çekler'
         self.env['res.lang']._activate_lang('tr_TR')
         translated.update_field_translations(
             'name', {'en_US': 'Cheques without funds', 'tr_TR': 'Karşılıksız Kalan Çekler'})
