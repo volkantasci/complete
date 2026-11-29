@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="amenity_display" model="complete.room.amenity">
+        <field name="name">4K Display / Projector</field>
+        <field name="color">4</field>
+    </record>
+    <record id="amenity_video" model="complete.room.amenity">
+        <field name="name">Video Conferencing</field>
+        <field name="color">2</field>
+    </record>
+    <record id="amenity_whiteboard" model="complete.room.amenity">
+        <field name="name">Whiteboard</field>
+        <field name="color">10</field>
+    </record>
+</odoo>

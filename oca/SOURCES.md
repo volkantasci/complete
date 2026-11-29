@@ -96,3 +96,19 @@ kept under its upstream name with its copyright and licence notices, its authors
 | hr_course | OCA/hr | 19.0 | 0a7a2a62a43d138412f81991e44f9623f231ba82 | 2026-11-29 | Access CSV and multi-company record rules merged into ir.access.csv; version bumped to 20.0; `_test_user_groups = None` in BaseCommon test. |
 | hr_employee_medical_examination | OCA/hr | 19.0 | 0a7a2a62a43d138412f81991e44f9623f231ba82 | 2026-11-29 | Access CSV and multi-company record rule merged into ir.access.csv; version bumped to 20.0. |
 | hr_job_category | OCA/hr | 19.0 | 0a7a2a62a43d138412f81991e44f9623f231ba82 | 2026-11-29 | Access CSV to ir.access.csv; version bumped to 20.0; `_test_user_groups = None` in BaseCommon test. |
+| dms | OCA/dms | 20.0 | 19abc5ef07d3701dd8be58a68316b506e31694be | 2026-11-29 | Already on 20.0 upstream; replaced two nonexistent relative demo fixture links in `test/markdown.md` with example URLs so `check_docs_links` passes. |
+| dms_auto_classification | OCA/dms | 20.0 | 19abc5ef07d3701dd8be58a68316b506e31694be | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| dms_field | OCA/dms | 20.0 | 19abc5ef07d3701dd8be58a68316b506e31694be | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| dms_field_auto_classification | OCA/dms | 20.0 | 19abc5ef07d3701dd8be58a68316b506e31694be | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| hr_dms_field | OCA/dms | 20.0 | 19abc5ef07d3701dd8be58a68316b506e31694be | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| web_editor_media_dialog_dms | OCA/dms | 20.0 | 19abc5ef07d3701dd8be58a68316b506e31694be | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| document_knowledge | OCA/knowledge | 20.0 | 9f7fd5df4bdef2105a509132a08e692e1e6c810c | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| document_page | OCA/knowledge | 20.0 | 9f7fd5df4bdef2105a509132a08e692e1e6c810c | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| document_page_partner | OCA/knowledge | 20.0 | 9f7fd5df4bdef2105a509132a08e692e1e6c810c | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| document_page_reference | OCA/knowledge | 20.0 | 9f7fd5df4bdef2105a509132a08e692e1e6c810c | 2026-11-29 | Nothing: already on 20.0 upstream. |
+| document_page_approval | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Record rules converted to ir.access.csv; version bumped to 20.0; `get_param("web.base.url")` to `get_str("web.base.url")`; `_test_user_groups = None` in BaseCommon test. |
+| document_page_tag | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Access CSV to ir.access.csv; version bumped to 20.0; `_test_user_groups = None` in BaseCommon test. |
+| document_page_group | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Global record rule converted to ir.access.csv; version bumped to 20.0; `_test_user_groups = None` in BaseCommon test. |
+| document_page_project | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Version bumped to 20.0; project kanban inheritance migrated to Odoo 20 `project.view_project_card`. |
+| document_url | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Access CSV to ir.access.csv (`ir.attachment.add_url`); version bumped to 20.0; chatter JS import updated to `@mail/chatter/web_portal_project/chatter`; test updated from `datas` to `raw`. |
+| attachment_zipped_download | OCA/knowledge | 19.0 | 99c47633028ead430f0a56e12cd7730beefca9b0 | 2026-11-29 | Version bumped to 20.0; read bytes from Odoo 20 `BinaryValue` (`attachment.raw.content`) when writing ZIP entries; replaced removed `http.Stream` with `request.make_response` + `content_disposition`; tests updated from `datas` to `raw` and `_test_user_groups = None`. |

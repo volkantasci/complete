@@ -1,0 +1,115 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- DMS File AI Extension -->
+    <record id="view_dms_file_form_ai" model="ir.ui.view">
+        <field name="name">dms.file.form.productivity.ai</field>
+        <field name="model">dms.file</field>
+        <field name="inherit_id" ref="dms.view_dms_file_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_summarize"
+                    type="object"
+                    string="AI Summarize"
+                    class="btn-secondary"
+                />
+                <button
+                    name="action_ai_open_assistant"
+                    type="object"
+                    string="AI Assistant"
+                    class="btn-secondary"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_document_qa" string="AI Summary &amp; Q&amp;A">
+                    <group>
+                        <field name="ai_last_analyzed_at" readonly="1" />
+                        <field name="ai_key_entities" />
+                        <field name="ai_summary" placeholder="Run AI Summarize to analyze this file." />
+                    </group>
+                    <group string="Document Q&amp;A">
+                        <field
+                            name="ai_question"
+                            placeholder="Ask a specific question about this document..."
+                        />
+                        <div class="mb-2">
+                            <button
+                                name="action_ai_ask_question"
+                                type="object"
+                                string="Ask AI"
+                                class="btn-primary"
+                            />
+                        </div>
+                        <field name="ai_answer" readonly="1" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Knowledge Base Page AI Extension -->
+    <record id="view_document_page_form_ai" model="ir.ui.view">
+        <field name="name">document.page.form.productivity.ai</field>
+        <field name="model">document.page</field>
+        <field name="inherit_id" ref="document_page.view_wiki_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_knowledge" string="AI Assistant">
+                    <div class="mb-3 d-flex gap-2">
+                        <button
+                            name="action_ai_summarize_article"
+                            type="object"
+                            string="AI Summarize Article"
+                            class="btn-primary"
+                        />
+                        <button
+                            name="action_ai_open_assistant"
+                            type="object"
+                            string="Open AI Assistant"
+                            class="btn-secondary"
+                        />
+                    </div>
+                    <group>
+                        <field name="ai_last_analyzed_at" readonly="1" />
+                        <field name="ai_summary" />
+                        <field name="ai_key_takeaways" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Electronic Sign Request AI Review Extension -->
+    <record id="view_sign_request_form_ai" model="ir.ui.view">
+        <field name="name">complete.sign.request.form.productivity.ai</field>
+        <field name="model">complete.sign.request</field>
+        <field name="inherit_id" ref="complete_sign.view_sign_request_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_review_contract"
+                    type="object"
+                    string="AI Contract Review"
+                    class="btn-secondary"
+                    invisible="not document_data"
+                />
+                <button
+                    name="action_ai_open_assistant"
+                    type="object"
+                    string="AI Assistant"
+                    class="btn-secondary"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_contract_review" string="AI Contract Review">
+                    <group>
+                        <field name="ai_last_reviewed_at" readonly="1" />
+                        <field name="ai_review_summary" />
+                        <field name="ai_risk_highlights" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

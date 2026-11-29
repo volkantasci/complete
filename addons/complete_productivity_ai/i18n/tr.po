@@ -1,0 +1,37 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* complete_productivity_ai
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-29 14:00+0000\n"
+"PO-Revision-Date: 2026-11-29 14:00+0000\n"
+"Last-Translator: Complete Contributors\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: complete_productivity_ai
+#: model_terms:ir.ui.view,arch_db:complete_productivity_ai.view_dms_file_form_ai
+msgid "AI Summarize"
+msgstr "AI Özetle"
+
+#. module: complete_productivity_ai
+#: model_terms:ir.ui.view,arch_db:complete_productivity_ai.view_dms_file_form_ai
+msgid "Ask AI"
+msgstr "AI'ya Sor"
+
+#. module: complete_productivity_ai
+#: model_terms:ir.ui.view,arch_db:complete_productivity_ai.view_document_page_form_ai
+msgid "AI Summarize Article"
+msgstr "Makaleyi AI ile Özetle"
+
+#. module: complete_productivity_ai
+#: model_terms:ir.ui.view,arch_db:complete_productivity_ai.view_sign_request_form_ai
+msgid "AI Contract Review"
+msgstr "AI Sözleşme İncelemesi"
