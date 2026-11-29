@@ -1,0 +1,82 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- CRM Lead AI Qualification -->
+    <record id="view_crm_lead_form_growth_ai" model="ir.ui.view">
+        <field name="name">crm.lead.form.growth.ai</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_qualify_lead"
+                    type="object"
+                    string="AI Qualify Lead"
+                    class="btn-secondary"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_qualification" string="AI Insights">
+                    <group>
+                        <field name="ai_fit_score" />
+                        <field name="ai_last_scored_at" readonly="1" />
+                        <field name="ai_rationale" />
+                        <field name="ai_next_action" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Sales Order AI Copilot -->
+    <record id="view_sale_order_form_growth_ai" model="ir.ui.view">
+        <field name="name">sale.order.form.growth.ai</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_sales_copilot"
+                    type="object"
+                    string="AI Sales Copilot"
+                    class="btn-secondary"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_sales_copilot" string="AI Sales Copilot">
+                    <group>
+                        <field name="ai_last_assisted_at" readonly="1" />
+                        <field name="ai_followup_draft" />
+                        <field name="ai_upsell_ideas" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Subscription AI Renewal Brief -->
+    <record id="view_sale_subscription_form_growth_ai" model="ir.ui.view">
+        <field name="name">sale.subscription.form.growth.ai</field>
+        <field name="model">sale.subscription</field>
+        <field name="inherit_id" ref="subscription_oca.sale_subscription_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_ai_renewal_brief"
+                    type="object"
+                    string="AI Renewal Brief"
+                    class="btn-secondary"
+                />
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="ai_renewal" string="AI Renewal Advisor">
+                    <group>
+                        <field name="ai_churn_risk" />
+                        <field name="ai_last_briefed_at" readonly="1" />
+                        <field name="ai_renewal_brief" />
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
