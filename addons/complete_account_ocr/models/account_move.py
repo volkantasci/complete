@@ -64,7 +64,7 @@ class AccountMove(models.Model):
         clean_iban = _clean_alnum(iban_raw)
         if clean_iban and len(clean_iban) >= 12:
             bank = self.env["res.partner.bank"].search(
-                [("sanitized_acc_number", "=", clean_iban)],
+                [("sanitized_account_number", "=", clean_iban)],
                 limit=1,
             )
             if bank and bank.partner_id and bank.partner_id.id not in own_partner_ids:
