@@ -86,6 +86,10 @@ async function gearEntries() {
     return entries;
 }
 
+/** Gear entries owned by Time Off (excluding third-party items such as board's "Dashboard"). */
+const timeOffGearEntries = async () =>
+    (await gearEntries()).filter((name) => name !== "Dashboard");
+
 /** The lines and the pencil of the card of an employee row, once it is open. */
 const cardParts = () => ({
     lines: $$(".o_avatar_card .o_hhg_card_line").length,
@@ -390,7 +394,11 @@ scenario("hhg_a46_no_gear_on_the_phone", async () => {
         ),
         "the control panel offers neither"
     );
-    assert(!$(".o_cp_action_menus .dropdown-toggle"), "no gear button beside the title");
+    const ownEntries = entries.filter((name) => name !== "Dashboard");
+    assertEqual(ownEntries, [], `no Time Off gear entries on the phone: ${JSON.stringify(entries)}`);
+    if (!entries.includes("Dashboard")) {
+        assert(!$(".o_cp_action_menus .dropdown-toggle"), "no gear button beside the title");
+    }
 });
 
 // A56: no role ------------------------------------------------------------------------------------
@@ -472,7 +480,7 @@ async function officerOverview(bar) {
     await expectLabel("Anita Oliver", "80h", "the hours label");
     assert(labelEl("Anita Oliver"), "labels show");
     assert(pillTitles("Anita Oliver").includes("PTO 4 days"), `the type code shows: ${pillTitles("Anita Oliver")}`);
-    assertEqual(await gearEntries(), ["Import", "Export"], "the gear offers Import and Export");
+    assertEqual(await timeOffGearEntries(), ["Import", "Export"], "the gear offers Import and Export");
     await openCardOf("Anita Oliver");
     const parts = cardParts();
     assert(parts.lines > 0 && parts.pencil, `the card's summary and pencil: ${JSON.stringify(parts)}`);
@@ -534,7 +542,7 @@ const gearOfOverview = (entries) => async () => {
     await enterTimeOff();
     await openOverview();
     assertEqual(viewTitle(), "Days", "the Overview opens the leave view");
-    assertEqual(await gearEntries(), entries, "the gear's entries");
+    assertEqual(await timeOffGearEntries(), entries, "the gear's entries");
 };
 fromHome("hhg_a90_without_group", gearOfOverview(["Import"]));
 fromHome("hhg_a90_with_group", gearOfOverview(["Import", "Export"]));
@@ -612,7 +620,7 @@ fromList("hhg_a84_approver_management", async () => {
     await expectLabel("Anita Oliver", "80h", "Anita Oliver's label");
     await expectLabel("Toff Role Approver", "168h", "the Approver's label");
     assertEqual(pillTitles("Anita Oliver"), ["4 days", "1d", "6 days"], "her pills read the duration alone");
-    assertEqual(await gearEntries(), ["Import"], "the gear offers Import only");
+    assertEqual(await timeOffGearEntries(), ["Import"], "the gear offers Import only");
     await openCardOf("Anita Oliver");
     assertEqual(cardParts(), { lines: 0, pencil: false, schedule: true }, "the card: the schedule button alone");
 });
