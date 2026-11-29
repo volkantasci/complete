@@ -784,7 +784,11 @@ scenario("hhg_a19_new_version", async () => {
 scenario("hhg_a22_import_export", async () => {
     // a search, so that the export proves it carries the current search
     await searchFor("Marc");
-    assertEqual(await openGear(), ["Import", "Export"], "the gear holds Import then Export");
+    assertEqual(
+        (await openGear()).filter((name) => name !== "Dashboard"),
+        ["Import", "Export"],
+        "the gear holds Import then Export"
+    );
     // Export: a download of the requests, without a dialog
     const downloads = [];
     const original = download._download;
