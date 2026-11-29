@@ -1,0 +1,76 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_books
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_books.md
+public_sources:
+- VUK — Vergi Usul Kanunu (Yevmiye Defteri, Defter-i Kebir, Mizan ve dönem kilidi)
+- TTK — Türk Ticaret Kanunu ticari defter hükümleri
+- Odoo 20 Community l10n_tr and OCA account_financial_report
+implementer_sessions:
+- 0ecd5e64-c6b2-4d0e-b4dc-ff012fad86e2
+- 35bde689-e078-4fbb-8920-310bb017a96d
+overlap:
+  ratio: 0.01
+  longest_run: 2
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_books/__init__.py
+    line: 3
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/__init__.py
+    line: 4
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/models/account_fiscal_year.py
+    line: 13
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/models/account_fiscal_year.py
+    line: 36
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/models/res_company.py
+    line: 121
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_books.py
+    line: 258
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_books.py
+    line: 259
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_entity_and_guards.py
+    line: 23
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_entity_and_guards.py
+    line: 162
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_entity_and_guards.py
+    line: 163
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_entity_and_guards.py
+    line: 181
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_entry_numbers.py
+    line: 40
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_review_claims.py
+    line: 47
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_review_claims.py
+    line: 122
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/tests/test_screens.py
+    line: 86
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/wizard/book_wizard.py
+    line: 87
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/wizard/book_wizard.py
+    line: 245
+    reason: generic Odoo ORM, SQL, or test boilerplate
+  - file: addons/complete_l10n_tr_books/wizard/book_wizard.py
+    line: 264
+    reason: generic Odoo ORM, SQL, or test boilerplate
+dates:
+  implemented: '2026-11-25'
+  verified: '2026-11-26'
+approvals:
+- 'owner: accounting sprint approved (2026-11-25)'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'

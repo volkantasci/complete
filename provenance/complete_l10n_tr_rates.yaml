@@ -1,0 +1,37 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_l10n_tr_rates
+track: regulatory
+design_doc: docs/modules/l10n_tr/complete_l10n_tr_rates.md
+public_sources:
+- TCMB — Türkiye Cumhuriyet Merkez Bankası public daily exchange rate XML bulletins
+  (https://www.tcmb.gov.tr/kurlar/today.xml and dated archives)
+- VUK — Vergi Usul Kanunu yabancı para değerleme kur esasları
+- OCA currency_rate_update provider interface
+implementer_sessions:
+- 35bde689-e078-4fbb-8920-310bb017a96d
+overlap:
+  ratio: 0.0062
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/complete_l10n_tr_rates/tests/data/tcmb_20112026.xml
+    line: 6
+    reason: official public TCMB XML currency element
+  - file: addons/complete_l10n_tr_rates/tests/data/tcmb_23112026.xml
+    line: 6
+    reason: official public TCMB XML currency element
+  - file: addons/complete_l10n_tr_rates/tests/data/tcmb_24112026.xml
+    line: 6
+    reason: official public TCMB XML currency element
+  - file: addons/complete_l10n_tr_rates/tests/data/tcmb_25112026.xml
+    line: 6
+    reason: official public TCMB XML currency element
+  - file: addons/complete_l10n_tr_rates/tests/test_screens.py
+    line: 56
+    reason: generic Odoo test boilerplate
+dates:
+  implemented: '2026-11-26'
+  verified: '2026-11-26'
+approvals:
+- 'owner: accounting sprint approved (2026-11-25)'
+- 'regulatory_review: pending certified accountant review (see design doc open questions)'
