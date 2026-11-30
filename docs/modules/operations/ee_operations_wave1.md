@@ -14,13 +14,23 @@ close the Operations & Field Enterprise gap on Odoo 20 Community:
      Inventory Adjustment** modal, operational command barcodes (`OCDMENU`, `OBTVALI`, `OBTPACK`,
      `OCDCANC`, `OBTSCRA`, `OBTRETU`, `OBTPRSL`, `OBTPROP`, `OBTAPPLY`, `OBTWREV`, `OBTUPCK`),
      dynamic ReportLab Code128 PDF sheets, and `complete.barcode.scan.log` audit trail.
-2. **`mrp_workorder`** (Apps Store: **MRP II**, replaces CE `base.module_mrp_workorder` stub):
-   - Full-screen Owl 3 **Shop Floor** tablet console (`complete_mrp_shop_floor_app`, route
-     `/odoo/shop-floor`) with workcenter tabs, live work order Start/Pause/Done controls,
-     component visibility, and 1-tap scrap recording (`stock.scrap`).
-   - BOM operation step templates (`complete.operation.step.template`) automatically copied onto
-     every work order (`complete.workorder.step`) with instructions, pass/fail checks, numeric
-     tolerance validation (`norm_min`..`norm_max`), and quality-gated completion.
+2. **`mrp_workorder`** (Apps Store: **Shop Floor**, replaces CE `base.module_mrp_workorder` stub; Track A-UX visual & UX parity in slice `004-mrp-shop-floor`):
+   - Full-screen Owl 3 **Shop Floor** workspace (`mrp_display`, route `/odoo/shop-floor`)
+     with first-load workcenter onboarding illustration, Overview (All MO), My WO,
+     color-coded workcenter tabs (with blocked danger indicator and automatic overflow
+     `+` dropdown), search bar with MO/WO filters & favorites, pagination, responsive
+     tablet/mobile modes, and dark theme (`shop_floor.dark.scss`).
+   - Server-session operator sidebar & mobile drawer with PIN keypad validation,
+     Select Operators dialog, active workcenter pills with live ticking elapsed timers,
+     workcenter Allowed Employees access enforcement, and employee hourly labor costing.
+   - Doubly-linked BOM operation instruction steps (`quality.point` / `quality.check`):
+     Register Production (with lot/serial generation), Take a Picture, Register Consumed
+     Materials (with Stock Quant picker and indented tree move-line rows), Instructions
+     (fullscreen HTML + embedded PDF viewer), Register By-products, Print Product Label,
+     Print Lot/SN Label, Card Options (`⋮`) touch grid (Scrap, Modify Routing, Add
+     Component/By-product, Update Instructions feedback loop to BOM chatter, Update
+     Time Spent, Block/Unblock), hardware barcode scanner bus dispatch (`PAUS`, `NEXT`,
+     `PRPL`, `CLWO`, `CLMO`), and dynamic Code128 PDF sheets.
 3. **`complete_worksheet`** (Apps Store: **Worksheets**):
    - Reusable custom worksheet templates (`complete.worksheet.template` + questions), filled
      worksheet entries (`complete.worksheet.entry`), required-question enforcement, customer

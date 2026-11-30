@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups" id="group_mrp_wo_shop_floor">
+        <field name="comment">Enable the fullscreen Shop Floor workspace and quick links on manufacturing forms.</field>
+        <field name="name">Shop Floor Application</field>
+    </record>
+
+    <record model="res.groups" id="group_mrp_wo_tablet_timer">
+        <field name="comment">Show live ticking elapsed duration counters on Shop Floor work order cards.</field>
+        <field name="name">Shop Floor Work Order Timer</field>
+    </record>
+
+    <record model="res.groups" id="base.group_user">
+        <field eval="[Command.link(ref('mrp_workorder.group_mrp_wo_shop_floor'))]" name="implied_ids"/>
+    </record>
+</odoo>

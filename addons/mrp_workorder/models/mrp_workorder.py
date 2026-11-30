@@ -1,284 +1,643 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+from datetime import timedelta
+
 from odoo import Command, api, fields, models
-from odoo.exceptions import UserError
-
-
-class MrpRoutingWorkcenter(models.Model):
-    _inherit = "mrp.routing.workcenter"
-
-    complete_step_template_ids = fields.One2many(
-        comodel_name="complete.operation.step.template",
-        inverse_name="operation_id",
-        string="Shop Floor Instructions",
-    )
-
-
-class MrpProduction(models.Model):
-    _inherit = "mrp.production"
-
-    def action_open_shop_floor(self):
-        self.ensure_one()
-        wc_id = self.workorder_ids[:1].workcenter_id.id if self.workorder_ids else False
-        return {
-            "type": "ir.actions.client",
-            "tag": "complete_mrp_shop_floor_app",
-            "name": self.env._("Shop Floor"),
-            "params": {"workcenter_id": wc_id, "production_id": self.id},
-        }
+from odoo.exceptions import RedirectWarning, UserError
 
 
 class MrpWorkorder(models.Model):
     _inherit = "mrp.workorder"
 
-    complete_step_ids = fields.One2many(
-        comodel_name="complete.workorder.step",
+    quality_point_ids = fields.Many2many(
+        comodel_name="quality.point",
+        string="Step Templates",
+        compute="_compute_quality_point_ids",
+        store=True,
+    )
+    quality_point_count = fields.Integer(
+        string="Instructions Count",
+        compute="_compute_quality_point_count",
+    )
+    check_ids = fields.One2many(
+        comodel_name="quality.check",
         inverse_name="workorder_id",
-        string="Shop Floor Steps",
+        string="Steps",
     )
-    complete_steps_done = fields.Integer(
-        string="Completed Steps",
-        compute="_compute_complete_step_counts",
+    current_quality_check_id = fields.Many2one(
+        comodel_name="quality.check",
+        string="Current Step",
+        ondelete="set null",
     )
-    complete_steps_total = fields.Integer(
-        string="Total Steps",
-        compute="_compute_complete_step_counts",
+    quality_check_todo = fields.Boolean(
+        string="Pending Steps",
+        compute="_compute_quality_check_flags",
+    )
+    quality_check_fail = fields.Boolean(
+        string="Failed Steps",
+        compute="_compute_quality_check_flags",
+    )
+    is_last_unfinished_wo = fields.Boolean(
+        string="Last Unfinished Work Order",
+        compute="_compute_is_last_unfinished_wo",
+    )
+    employee_ids = fields.Many2many(
+        comodel_name="hr.employee",
+        relation="mrp_workorder_active_employee_rel",
+        column1="workorder_id",
+        column2="employee_id",
+        string="Working Operators",
+        copy=False,
+    )
+    employee_assigned_ids = fields.Many2many(
+        comodel_name="hr.employee",
+        relation="mrp_workorder_assigned_employee_rel",
+        column1="workorder_id",
+        column2="employee_id",
+        string="Assigned Operators",
+        tracking=True,
+    )
+    allowed_employees = fields.Many2many(
+        related="workcenter_id.employee_ids",
+        readonly=True,
+    )
+    all_employees_allowed = fields.Boolean(
+        string="All Employees Allowed",
+        compute="_compute_all_employees_allowed",
+    )
+    employee_costs_hour = fields.Float(
+        string="Employee Cost Snapshot",
+        default=0.0,
+    )
+    product_description_variants = fields.Char(
+        related="production_id.product_description_variants",
+        readonly=True,
     )
 
-    @api.depends("complete_step_ids.result")
-    def _compute_complete_step_counts(self):
+    @api.depends(
+        "operation_id.quality_point_ids",
+        "operation_id.quality_point_ids.active",
+        "operation_id.quality_point_ids.product_ids",
+        "operation_id.quality_point_ids.product_category_ids",
+        "production_id.product_id",
+        "company_id",
+    )
+    def _compute_quality_point_ids(self):
         for wo in self:
-            wo.complete_steps_total = len(wo.complete_step_ids)
-            wo.complete_steps_done = len(
-                wo.complete_step_ids.filtered(lambda s: s.result != "pending")
+            if not wo.operation_id:
+                wo.quality_point_ids = False
+                continue
+            wo_prod = wo.production_id
+            pts = wo.operation_id.quality_point_ids.filtered(
+                lambda p, prod=wo_prod: p.active and (not prod or p._matches_production(prod))
             )
+            wo.quality_point_ids = pts
+
+    @api.depends("operation_id.quality_point_ids")
+    def _compute_quality_point_count(self):
+        for wo in self:
+            wo.quality_point_count = (
+                len(wo.operation_id.quality_point_ids) if wo.operation_id else 0
+            )
+
+    @api.depends("check_ids.quality_state")
+    def _compute_quality_check_flags(self):
+        for wo in self:
+            states = set(wo.check_ids.mapped("quality_state"))
+            wo.quality_check_todo = "none" in states
+            wo.quality_check_fail = "fail" in states
+
+    @api.depends("production_id.workorder_ids.state", "state")
+    def _compute_is_last_unfinished_wo(self):
+        for wo in self:
+            if not wo.production_id or wo.state in ("done", "cancel"):
+                wo.is_last_unfinished_wo = False
+                continue
+            wo_id = wo.id
+            others = wo.production_id.workorder_ids.filtered(
+                lambda o, wid=wo_id: o.id != wid and o.state not in ("done", "cancel")
+            )
+            wo.is_last_unfinished_wo = not bool(others)
+
+    @api.depends("workcenter_id.employee_ids")
+    def _compute_all_employees_allowed(self):
+        for wo in self:
+            wo.all_employees_allowed = not bool(wo.workcenter_id.employee_ids)
 
     @api.model_create_multi
     def create(self, vals_list):
         workorders = super().create(vals_list)
-        Step = self.env["complete.workorder.step"]
-        to_create = []
-        for wo in workorders:
-            if wo.operation_id and wo.operation_id.complete_step_template_ids:
-                for tmpl in wo.operation_id.complete_step_template_ids:
-                    to_create.append({
-                        "workorder_id": wo.id,
-                        "sequence": tmpl.sequence,
-                        "title": tmpl.title,
-                        "step_type": tmpl.step_type,
-                        "note": tmpl.note,
-                        "norm_min": tmpl.norm_min,
-                        "norm_max": tmpl.norm_max,
-                    })
-        if to_create:
-            Step.create(to_create)
+        confirmed = workorders.filtered(
+            lambda w: w.production_id and w.production_id.state not in ("draft", "cancel")
+        )
+        if confirmed:
+            confirmed._create_checks()
         return workorders
 
-    def _serialize_shopfloor_card(self):
+    def _create_checks(self):
+        """Instantiate doubly-linked quality.check chain from operation step templates."""
+        Check = self.env["quality.check"]
+        for wo in self:
+            if wo.check_ids:
+                continue
+            points = wo.quality_point_ids.sorted(key=lambda p: (p.sequence, p.id))
+            if not points:
+                continue
+            created = Check
+            for pt in points:
+                move = False
+                comp = False
+                comp_uom = False
+                if pt.test_type == "register_consumed_materials" and pt.bom_line_id:
+                    move = wo.production_id.move_raw_ids.filtered(
+                        lambda m, bl=pt.bom_line_id: (
+                            m.state != "cancel"
+                            and (m.bom_line_id == bl or m.product_id == bl.product_id)
+                        )
+                    )[:1]
+                    comp = move.product_id if move else pt.bom_line_id.product_id
+                    comp_uom = move.uom_id if move else pt.bom_line_id.uom_id
+                elif pt.test_type == "register_byproducts" and pt.byproduct_id:
+                    move = wo.production_id.move_byproduct_ids.filtered(
+                        lambda m, bp=pt.byproduct_id: (
+                            m.state != "cancel"
+                            and (m.byproduct_id == bp or m.product_id == bp.product_id)
+                        )
+                    )[:1]
+                    comp = move.product_id if move else pt.byproduct_id.product_id
+                    comp_uom = move.uom_id if move else pt.byproduct_id.uom_id
+
+                chk = Check.create(
+                    {
+                        "title": pt.title or (comp.display_name if comp else pt.test_type_id.name),
+                        "point_id": pt.id,
+                        "test_type_id": pt.test_type_id.id,
+                        "workorder_id": wo.id,
+                        "production_id": wo.production_id.id,
+                        "product_id": wo.product_id.id,
+                        "company_id": wo.company_id.id,
+                        "note": pt.note,
+                        "worksheet_document": pt.worksheet_document,
+                        "move_id": move.id if move else False,
+                        "component_id": comp.id if comp else False,
+                        "component_uom_id": comp_uom.id if comp_uom else False,
+                        "product_label_format": pt.product_label_format or "4x12",
+                        "lot_label_format": pt.lot_label_format or "4x12_lots",
+                        "lot_ids": [Command.set(wo.production_id.lot_producing_ids.ids)]
+                        if pt.test_type in ("register_production", "print_lot_label")
+                        else [],
+                    }
+                )
+                if created:
+                    prev = created[-1]
+                    prev.next_check_id = chk.id
+                    chk.previous_check_id = prev.id
+                created |= chk
+            if created:
+                wo.current_quality_check_id = created[0].id
+
+    def _advance_current_check(self, after_check=None):
+        """Point current_quality_check_id to the next pending check in chain order."""
         self.ensure_one()
-        prod = self.production_id
-        components = [
-            {
-                "id": mv.id,
-                "product_id": mv.product_id.id,
-                "product_name": mv.product_id.display_name,
-                "qty_demand": float(mv.product_uom_qty or 0.0),
-                "qty_done": float(mv.quantity or 0.0),
-                "uom_name": mv.uom_id.name or "",
-            }
-            for mv in prod.move_raw_ids.filtered(lambda m: m.state != "cancel")
-        ]
-        steps = [
-            {
-                "id": st.id,
-                "sequence": st.sequence,
-                "title": st.title,
-                "step_type": st.step_type,
-                "note": st.note or "",
-                "norm_min": float(st.norm_min or 0.0),
-                "norm_max": float(st.norm_max or 0.0),
-                "measure_value": float(st.measure_value or 0.0),
-                "result": st.result,
-            }
-            for st in self.complete_step_ids
-        ]
-        return {
-            "id": self.id,
-            "name": self.name,
-            "state": self.state,
-            "production_id": prod.id,
-            "production_name": prod.name,
-            "product_id": prod.product_id.id,
-            "product_name": prod.product_id.display_name,
-            "workcenter_id": self.workcenter_id.id,
-            "workcenter_name": self.workcenter_id.name,
-            "qty_production": float(prod.product_qty or 0.0),
-            "qty_produced": float(self.qty_produced or 0.0),
-            "duration_expected": round(float(self.duration_expected or 0.0), 2),
-            "duration": round(float(self.duration or 0.0), 2),
-            "is_working": self.state == "progress",
-            "steps_done": self.complete_steps_done,
-            "steps_total": self.complete_steps_total,
-            "steps": steps,
-            "components": components,
-        }
+        ordered = self.check_ids.ordered_checks()
+        if not ordered:
+            self.current_quality_check_id = False
+            return
+        if after_check and after_check in ordered:
+            idx = list(ordered.ids).index(after_check.id)
+            tail = ordered[idx + 1 :].filtered(lambda c: c.quality_state == "none")
+            if tail:
+                self.current_quality_check_id = tail[0].id
+                return
+        pending = ordered.filtered(lambda c: c.quality_state == "none")
+        self.current_quality_check_id = pending[0].id if pending else False
 
-    @api.model
-    def complete_shopfloor_dashboard(self, workcenter_id=False, production_id=False):
-        """Return workcenter tabs and active workorder cards for the Shop Floor kiosk."""
-        self.check_access("read")
-        company = self.env.company
-        workcenters = self.env["mrp.workcenter"].search(
-            [("company_id", "in", [company.id, False])],
-            order="sequence, id",
-        )
-        open_states = ("pending", "waiting", "ready", "progress")
-        wc_tabs = []
-        for wc in workcenters:
-            cnt = self.search_count([
-                ("workcenter_id", "=", wc.id),
-                ("state", "in", open_states),
-            ])
-            wc_tabs.append({
-                "id": wc.id,
-                "name": wc.name,
-                "code": wc.code or "",
-                "open_count": cnt,
-            })
-
-        domain = [
-            ("company_id", "=", company.id),
-            ("state", "in", open_states),
-        ]
-        if workcenter_id:
-            domain.append(("workcenter_id", "=", int(workcenter_id)))
-        if production_id:
-            domain.append(("production_id", "=", int(production_id)))
-
-        workorders = self.search(domain, order="date_start asc, id asc", limit=40)
-        return {
-            "company_name": company.name,
-            "operator_name": self.env.user.name,
-            "workcenters": wc_tabs,
-            "active_workcenter_id": int(workcenter_id) if workcenter_id else False,
-            "workorders": [wo._serialize_shopfloor_card() for wo in workorders],
-        }
-
-    @api.model
-    def complete_shopfloor_start(self, workorder_id, workcenter_id=False):
-        wo = self.browse(int(workorder_id)).exists()
-        if not wo:
-            raise UserError(self.env._("Work order not found."))
-        wo.check_access("write")
-        wo.button_start()
-        return {
-            "status": "success",
-            "message": self.env._("Started %s (%s).", wo.name, wo.production_id.name),
-            "dashboard": self.complete_shopfloor_dashboard(workcenter_id=workcenter_id),
-        }
-
-    @api.model
-    def complete_shopfloor_pause(self, workorder_id, workcenter_id=False):
-        wo = self.browse(int(workorder_id)).exists()
-        if not wo:
-            raise UserError(self.env._("Work order not found."))
-        wo.check_access("write")
-        wo.button_pending()
-        return {
-            "status": "info",
-            "message": self.env._("Paused %s.", wo.name),
-            "dashboard": self.complete_shopfloor_dashboard(workcenter_id=workcenter_id),
-        }
-
-    @api.model
-    def complete_shopfloor_step(
-        self, step_id, result="pass", measure_value=False, workcenter_id=False
-    ):
-        step = self.env["complete.workorder.step"].browse(int(step_id)).exists()
-        if not step:
-            raise UserError(self.env._("Work order step not found."))
-        step.check_access("write")
-        outcome = step.action_complete_step(result=result, measure_value=measure_value)
-        return {
-            "status": "success" if outcome == "pass" else "warning",
-            "result": outcome,
-            "message": self.env._("Step '%s': %s.", step.title, outcome.upper()),
-            "dashboard": self.complete_shopfloor_dashboard(workcenter_id=workcenter_id),
-        }
-
-    @api.model
-    def complete_shopfloor_scrap(
-        self, workorder_id, product_id, scrap_qty=1.0, workcenter_id=False
-    ):
-        wo = self.browse(int(workorder_id)).exists()
-        if not wo:
-            raise UserError(self.env._("Work order not found."))
-        wo.check_access("write")
-        qty = float(scrap_qty or 0.0)
-        if qty <= 0.0:
-            raise UserError(self.env._("Scrap quantity must be positive."))
-        product = self.env["product.product"].browse(int(product_id)).exists()
-        if not product:
-            raise UserError(self.env._("Product not found."))
-        scrap_loc = self.env["stock.location"].search(
-            [("scrap_location", "=", True), ("company_id", "in", [wo.company_id.id, False])],
-            limit=1,
-        )
-        if not scrap_loc:
-            raise UserError(self.env._("No scrap location configured for company."))
-        scrap = self.env["stock.move"].create({
-            "product_id": product.id,
-            "product_uom_qty": qty,
-            "quantity": qty,
-            "uom_id": product.uom_id.id,
-            "production_id": wo.production_id.id,
-            "workorder_id": wo.id,
-            "company_id": wo.company_id.id,
-            "location_id": wo.production_id.location_src_id.id,
-            "location_dest_id": scrap_loc.id,
-            "is_scrap": True,
-        })
-        scrap._action_scrap()
-        return {
-            "status": "warning",
-            "scrap_id": scrap.id,
-            "message": self.env._("Scrapped %g %s.", qty, product.display_name),
-            "dashboard": self.complete_shopfloor_dashboard(workcenter_id=workcenter_id),
-        }
-
-    @api.model
-    def complete_shopfloor_finish(self, workorder_id, workcenter_id=False):
-        wo = self.browse(int(workorder_id)).exists()
-        if not wo:
-            raise UserError(self.env._("Work order not found."))
-        wo.check_access("write")
-        failed_steps = wo.complete_step_ids.filtered(lambda s: s.result == "fail")
-        if failed_steps:
+    def _check_employee_allowed(self, employee):
+        self.ensure_one()
+        if not self.all_employees_allowed and employee not in self.allowed_employees:
             raise UserError(
                 self.env._(
-                    "Cannot finish work order while quality steps are failed: %s.",
-                    ", ".join(failed_steps.mapped("title")),
+                    "Operator %(emp)s is not authorized to run operations at %(wc)s.",
+                    emp=employee.name,
+                    wc=self.workcenter_id.name,
                 )
             )
-        if wo.state not in ("progress", "done"):
-            wo.button_start()
-        if wo.production_id and not wo.production_id.qty_producing:
-            wo.production_id.qty_producing = wo.production_id.product_qty
-        wo.button_finish()
+
+    def _resolve_shop_floor_operator(self):
+        Emp = self.env["hr.employee"]
+        connected = Emp._get_sf_connected_ids()
+        owner_id = Emp._get_sf_session_owner_id()
+        if not connected or not owner_id:
+            raise UserError(
+                self.env._("Select and log in an active operator before working on this operation.")
+            )
+        emp = Emp.sudo().browse(owner_id).exists()
+        if not emp:
+            raise UserError(
+                self.env._("Select and log in an active operator before working on this operation.")
+            )
+        return emp
+
+    def _resolve_backend_employee(self):
+        emp = self.env.user.employee_id
+        if emp:
+            return emp
+        if self.env.user.has_group("hr.group_hr_user"):
+            action = self.env["ir.actions.actions"]._for_xml_id("hr.open_view_employee_list_my")
+            raise RedirectWarning(
+                self.env._(
+                    "Your user account must be linked to an employee profile "
+                    "before tracking work order time."
+                ),
+                action["id"],
+                self.env._("Create Employee"),
+            )
+        raise UserError(
+            self.env._(
+                "Your user account is not linked to an employee. "
+                "Contact an administrator to link one."
+            )
+        )
+
+    def _prepare_timeline_vals(self, duration, date_start, date_end=False, employee_id=None):
+        vals = super()._prepare_timeline_vals(
+            duration, date_start, date_end=date_end, employee_id=employee_id
+        )
+        if employee_id:
+            vals["employee_id"] = int(employee_id)
+        else:
+            owner_id = self.env["hr.employee"]._get_sf_session_owner_id()
+            if owner_id:
+                vals["employee_id"] = owner_id
+            elif self.env.user.employee_id:
+                vals["employee_id"] = self.env.user.employee_id.id
+        return vals
+
+    def button_start(self, raise_on_invalid_state=False):
+        if self.env.context.get("mrp_display"):
+            emp = self._resolve_shop_floor_operator()
+            for wo in self:
+                if wo.state in ("done", "cancel"):
+                    if raise_on_invalid_state:
+                        continue
+                    raise UserError(self.env._("Cannot start a finished or cancelled work order."))
+                wo._check_employee_allowed(emp)
+                wo.write(
+                    {
+                        "employee_ids": [Command.link(emp.id)],
+                        "employee_assigned_ids": [Command.link(emp.id)],
+                    }
+                )
+                wo.start_employee(emp.id)
+            return True
+
+        # Backend start: enforce employee linkage unless explicitly bypassed
+        if not self.env.context.get("skip_employee_check"):
+            emp = self._resolve_backend_employee()
+            for wo in self:
+                if wo.state not in ("done", "cancel"):
+                    wo._check_employee_allowed(emp)
+        return super().button_start(raise_on_invalid_state=raise_on_invalid_state)
+
+    def start_employee(self, employee_id):
+        emp = self.env["hr.employee"].sudo().browse(int(employee_id)).exists()
+        if not emp:
+            raise UserError(self.env._("Operator not found."))
+        now = fields.Datetime.now()
+        Productivity = self.env["mrp.workcenter.productivity"]
+        for wo in self:
+            if wo.state in ("done", "cancel"):
+                raise UserError(self.env._("Cannot start a finished or cancelled work order."))
+            wo._check_employee_allowed(emp)
+            already_open = Productivity.search(
+                [
+                    ("workorder_id", "=", wo.id),
+                    ("employee_id", "=", emp.id),
+                    ("date_end", "=", False),
+                ],
+                limit=1,
+            )
+            if not already_open:
+                if wo.qty_producing == 0 and not wo.production_bom_id.continuous:
+                    wo.qty_producing = wo.qty_remaining or wo.qty_to_produce
+                Productivity.create(wo._prepare_timeline_vals(wo.duration, now, employee_id=emp.id))
+            wo.write(
+                {
+                    "employee_ids": [Command.link(emp.id)],
+                    "employee_assigned_ids": [Command.link(emp.id)],
+                }
+            )
+            if wo.production_id and wo.production_id.state != "progress":
+                wo.production_id.with_context(force_date=True).write({"date_start": now})
+            if wo.state != "progress":
+                vals = {"state": "progress", "date_start": now}
+                if not wo.leave_id:
+                    vals["date_finished"] = wo._calculate_date_finished(now)
+                wo.with_context(bypass_duration_calculation=True).write(vals)
+        return True
+
+    def stop_employee(self, employee_ids):
+        if isinstance(employee_ids, int):
+            emp_ids = [employee_ids]
+        else:
+            emp_ids = [int(eid) for eid in (employee_ids or []) if eid]
+        if not emp_ids:
+            return True
+        open_logs = self.env["mrp.workcenter.productivity"].search(
+            [
+                ("workorder_id", "in", self.ids),
+                ("employee_id", "in", emp_ids),
+                ("date_end", "=", False),
+            ]
+        )
+        if open_logs:
+            open_logs._close()
+        for wo in self:
+            wo.write({"employee_ids": [Command.unlink(eid) for eid in emp_ids]})
+        return True
+
+    def get_employee_duration(self, employee_id):
+        """Return (closed_minutes, open_minutes) for employee_id on this work order."""
+        self.ensure_one()
+        emp_id = int(employee_id)
+        now = fields.Datetime.now()
+        logs = self.time_ids.filtered(lambda t: t.employee_id.id == emp_id)
+        closed_min = sum(t.duration or 0.0 for t in logs if t.date_end)
+        open_min = 0.0
+        for t in logs.filtered(lambda x: not x.date_end and x.date_start):
+            open_min += max(0.0, (now - t.date_start).total_seconds() / 60.0)
+        return (closed_min, open_min)
+
+    def set_employee_duration(self, employee_id, duration):
+        """Pause any active timer for employee_id and set total logged duration in minutes."""
+        self.ensure_one()
+        emp_id = int(employee_id)
+        target = max(0.0, float(duration or 0.0))
+        self.stop_employee([emp_id])
+        self._set_duration(employee_id=emp_id, employee_duration=target)
+        return True
+
+    def verify_quality_checks(self):
+        """Auto-pass routine steps from simplified flows; block if mandatory steps remain."""
+        auto_passable = {"instructions", "register_consumed_materials", "register_byproducts"}
+        for wo in self:
+            pending = wo.check_ids.filtered(lambda c: c.quality_state == "none")
+            if not pending:
+                continue
+            required_pending = pending.filtered(lambda c: c.test_type not in auto_passable)
+            if required_pending:
+                titles = ", ".join(required_pending.mapped(lambda c: c.title or c.name))
+                raise UserError(
+                    self.env._(
+                        "Complete all mandatory work order checks before finishing: %s.",
+                        titles,
+                    )
+                )
+            routine = pending.filtered(lambda c: c.test_type in auto_passable)
+            if routine:
+                routine.write({"quality_state": "pass"})
+        return True
+
+    def set_qty_producing(self):
+        """Propagate qty_produced to MO (non-continuous BOMs) and record Register Production."""
+        Check = self.env["quality.check"]
+        tt_reg = self.env.ref(
+            "mrp_workorder.test_type_register_production", raise_if_not_found=False
+        )
+        for wo in self:
+            mo = wo.production_id
+            if mo and not mo.bom_id.continuous:
+                mo.qty_producing = wo.qty_produced
+            reg_checks = wo.check_ids.ordered_checks().filtered(
+                lambda c: c.test_type == "register_production" and c.quality_state == "none"
+            )
+            if reg_checks:
+                chk = reg_checks[0]
+                if mo and mo.lot_producing_ids:
+                    chk.lot_ids = [Command.set(mo.lot_producing_ids.ids)]
+                chk.action_next()
+            elif tt_reg and not wo.check_ids.filtered(
+                lambda c: c.test_type == "register_production"
+            ):
+                ordered = wo.check_ids.ordered_checks()
+                first_old = ordered[0] if ordered else False
+                emp = wo.employee_ids[:1] or self.env.user.employee_id
+                new_chk = Check.create(
+                    {
+                        "title": self.env._("Register Production"),
+                        "test_type_id": tt_reg.id,
+                        "workorder_id": wo.id,
+                        "production_id": mo.id if mo else False,
+                        "product_id": wo.product_id.id,
+                        "company_id": wo.company_id.id,
+                        "quality_state": "pass",
+                        "employee_id": emp.id if emp else False,
+                        "lot_ids": [Command.set(mo.lot_producing_ids.ids)] if mo else [],
+                        "next_check_id": first_old.id if first_old else False,
+                    }
+                )
+                if first_old:
+                    first_old.previous_check_id = new_chk.id
+                wo._advance_current_check()
+        return True
+
+    def _record_default_productivity_if_empty(self, employee=False):
+        self.ensure_one()
+        if self.time_ids:
+            return
+        loss = self.env["mrp.workcenter.productivity.loss"].search(
+            [("loss_type", "=", "productive")], limit=1
+        )
+        if not loss:
+            raise UserError(
+                self.env._(
+                    "No productivity loss record with category 'Productive' exists. "
+                    "Define one under Manufacturing Configuration before finishing work orders."
+                )
+            )
+        end_dt = fields.Datetime.now().replace(microsecond=0)
+        mins = float(self.duration_expected or 0.0)
+        start_dt = (end_dt - timedelta(minutes=mins)).replace(microsecond=0)
+        vals = {
+            "workorder_id": self.id,
+            "workcenter_id": self.workcenter_id.id,
+            "description": self.env._(
+                "Recorded on completion: %s", employee.name if employee else self.env.user.name
+            ),
+            "loss_id": loss.id,
+            "date_start": start_dt,
+            "date_end": end_dt,
+            "user_id": self.env.user.id,
+            "company_id": self.company_id.id,
+        }
+        if employee:
+            vals["employee_id"] = employee.id
+        elif self.env.user.employee_id:
+            vals["employee_id"] = self.env.user.employee_id.id
+        self.env["mrp.workcenter.productivity"].create(vals)
+
+    def do_finish(self):
+        """Complete work order from Shop Floor with operator, check, quantity, and log rules."""
+        self.ensure_one()
+        emp = False
+        if self.env.context.get("mrp_display"):
+            emp = self._resolve_shop_floor_operator()
+            self._check_employee_allowed(emp)
+        elif not self.env.context.get("skip_employee_check"):
+            emp = self._resolve_backend_employee()
+            self._check_employee_allowed(emp)
+
+        # Ensure required checks are completed
+        self.verify_quality_checks()
+
+        mo = self.production_id
+        # Reject explicit zero producing quantity on non-continuous BOMs
+        if mo and not mo.bom_id.continuous:
+            if self.env.context.get("enforce_nonzero_qty") and not (
+                self.qty_produced or self.qty_producing
+            ):
+                raise UserError(
+                    self.env._(
+                        "Producing quantity must be greater than zero before recording production."
+                    )
+                )
+            if self.qty_produced and not mo.qty_producing:
+                mo.qty_producing = self.qty_produced
+
+        # Check partial production backorder on first work order
+        first_wo = (
+            mo.workorder_ids.filtered(lambda w: w.state != "cancel").sorted("sequence")[:1]
+            if mo
+            else False
+        )
+        produced_qty = self.qty_produced or self.qty_producing or 0.0
+        if (
+            mo
+            and first_wo == self
+            and produced_qty > 0
+            and mo.uom_id.compare(produced_qty, mo.product_qty) < 0
+            and not self.env.context.get("skip_backorder")
+        ):
+            policy = mo.picking_type_id.create_backorder
+            if policy == "ask":
+                mo.qty_producing = produced_qty
+                return mo._action_generate_backorder_wizard(mo)
+            if policy == "always":
+                mo.qty_producing = produced_qty
+                mo._split_productions({mo: [produced_qty, mo.product_qty - produced_qty]})
+
+        # End running timers and snapshot employee hourly cost
+        self.end_all()
+        self.write(
+            {
+                "employee_ids": [Command.clear()],
+                "employee_costs_hour": float(self.workcenter_id.employee_costs_hour or 0.0),
+            }
+        )
+        self._record_default_productivity_if_empty(employee=emp)
+        return self.button_finish()
+
+    def _compute_expected_operation_cost(self, without_employee_cost=False):
+        base_cost = super()._compute_expected_operation_cost(
+            without_employee_cost=without_employee_cost
+        )
+        if without_employee_cost:
+            return base_cost
+        ratio = float(self.operation_id.employee_ratio or 1.0) if self.operation_id else 1.0
+        emp_cost = (
+            (self.duration_expected / 60.0)
+            * float(self.workcenter_id.employee_costs_hour or 0.0)
+            * ratio
+        )
+        return base_cost + emp_cost
+
+    def _compute_current_operation_cost(self):
+        base_cost = super()._compute_current_operation_cost()
+        labor_cost = sum(self.time_ids.mapped("total_cost"))
+        return base_cost + labor_cost
+
+    def action_open_mes(self):
+        self.ensure_one()
+        action = self.env["ir.actions.actions"]._for_xml_id("mrp_workorder.action_mrp_display")
+        params = dict(action.get("params") or {})
+        params.update(
+            {
+                "workcenter_id": self.workcenter_id.id,
+                "production_id": self.production_id.id,
+                "search_mo_name": self.production_id.name,
+                "pinned_workorder_id": self.id,
+                "clear_ready_filter": True,
+                "include_blocked": True,
+            }
+        )
+        action["params"] = params
+        action["context"] = {
+            "workcenter_id": self.workcenter_id.id,
+            "production_id": self.production_id.id,
+            "search_mo_name": self.production_id.name,
+            "search_default_filter_ready": False,
+            "search_default_ready": True,
+            "search_default_progress": True,
+            "search_default_blocked": True,
+        }
+        return action
+
+    def action_add_step(self):
+        self.ensure_one()
+        view = self.env.ref("mrp_workorder.view_sf_quality_check_add_step_form")
         return {
-            "status": "success",
-            "message": self.env._("Completed %s (%s).", wo.name, wo.production_id.name),
-            "dashboard": self.complete_shopfloor_dashboard(workcenter_id=workcenter_id),
+            "type": "ir.actions.act_window",
+            "name": self.env._("Add a Step"),
+            "res_model": "quality.check",
+            "views": [[view.id, "form"]],
+            "target": "new",
+            "context": {
+                "default_workorder_id": self.id,
+                "default_production_id": self.production_id.id,
+                "default_product_id": self.product_id.id,
+                "default_company_id": self.company_id.id,
+            },
         }
 
-    def action_add_quick_step(self, title, step_type="instructions", note=""):
+    def action_propose_change(self, change_type="update_step", check_id=False):
         self.ensure_one()
-        self.write({
-            "complete_step_ids": [
-                Command.create({
-                    "title": title,
-                    "step_type": step_type,
-                    "note": note,
-                })
-            ]
-        })
+        view = self.env.ref("mrp_workorder.view_sf_propose_change_form")
+        chk = (
+            self.env["quality.check"].browse(int(check_id)).exists()
+            if check_id
+            else self.current_quality_check_id
+        )
+        ctx = {
+            "default_workorder_id": self.id,
+            "default_change_type": change_type,
+        }
+        if chk:
+            ctx.update(
+                {
+                    "default_step_id": chk.id,
+                    "default_title": chk.title or chk.name,
+                    "default_note": chk.note or "",
+                }
+            )
+        title_map = {
+            "update_step": self.env._("Update Instructions"),
+            "remove_step": self.env._("Delete a Step"),
+            "set_picture": self.env._("Add a New Picture"),
+        }
+        return {
+            "type": "ir.actions.act_window",
+            "name": title_map.get(change_type, self.env._("Update Instructions")),
+            "res_model": "propose.change",
+            "views": [[view.id, "form"]],
+            "target": "new",
+            "context": ctx,
+        }
+
+    @api.model
+    def get_shopfloor_limit(self):
+        val = (
+            self.env["ir.config_parameter"]
+            .sudo()
+            .get_int("mrp_workorder.wo_shop_floor_maximum_card_count", 40)
+        )
+        return val if val and val > 0 else 40

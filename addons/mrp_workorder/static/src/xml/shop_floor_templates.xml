@@ -1,0 +1,1743 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+
+    <!-- ================================================================== -->
+    <!-- Reusable Avatar Snippet                                            -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfAvatar">
+        <span
+            t-attf-class="o_sf_avatar {{ size === 'sm' ? 'o_sf_avatar_sm' : '' }}"
+            t-attf-style="background-color: {{ this.avatarColor(emp.id) }};"
+            t-att-title="emp.name"
+        >
+            <t t-if="!this.state.brokenAvatars[emp.id]">
+                <img
+                    t-att-src="this.avatarUrl(emp.id)"
+                    t-att-alt="emp.name"
+                    t-on-error="() => this.onAvatarError(emp.id)"
+                />
+            </t>
+            <t t-else="">
+                <t t-out="this.initials(emp.name)"/>
+            </t>
+        </span>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- Main Shop Floor Client Action Root                                 -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.ShopFloorAction">
+        <div class="o_sf_root" t-on-click="this.onRootClick">
+            <!-- Hidden file input for Take a Picture steps -->
+            <input
+                type="file"
+                accept="image/*"
+                capture="environment"
+                class="d-none"
+                t-ref="this.pictureInputRef"
+                t-on-change="this.onPictureFileSelected"
+            />
+
+            <!-- ========================================================== -->
+            <!-- S1: First-Load Onboarding                                  -->
+            <!-- ========================================================== -->
+            <t t-if="this.state.showOnboarding">
+                <div class="o_sf_topbar o_sf_topbar_minimal">
+                    <button
+                        t-if="this.hasBackHistory"
+                        type="button"
+                        class="o_sf_icon_btn me-auto"
+                        title="Back"
+                        t-on-click="this.onBackClick"
+                    >
+                        <i class="oi" data-icon="chevron_backward"/>
+                    </button>
+                    <div class="o_sf_menu_wrap" t-on-click.stop="() => {}">
+                        <button
+                            type="button"
+                            class="o_sf_icon_btn"
+                            title="Menu"
+                            aria-label="Menu"
+                            t-on-click="this.toggleBurgerMenu"
+                        >
+                            <i class="oi" data-icon="menu"/>
+                        </button>
+                        <div t-if="this.state.burgerOpen" class="o_sf_dropdown_menu">
+                            <button type="button" class="o_sf_menu_item" t-on-click="this.onReloadData">
+                                <span>Reload Data</span>
+                                <i class="oi" data-icon="refresh"/>
+                            </button>
+                            <button type="button" class="o_sf_menu_item" t-on-click="this.onInstallPwa">
+                                <span>Install App</span>
+                                <i class="oi" data-icon="download"/>
+                            </button>
+                            <button t-if="!this.isStandalone" type="button" class="o_sf_menu_item" t-on-click="this.onCloseShopFloor">
+                                <span>Close</span>
+                                <i class="oi" data-icon="logout"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_sf_onboarding">
+                    <!-- Clean-room original line-art workstation illustration -->
+                    <svg class="o_sf_onboarding_svg" viewBox="0 0 1120 620" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shop Floor Workstation Overview">
+                        <!-- Workbench tabletop isometric outline -->
+                        <path d="M120 390 L650 140 L795 210 L265 460 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="4" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <path d="M120 390 L265 460 L265 480 L120 410 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <path d="M265 460 L795 210 L795 230 L265 480 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <!-- Bench legs & stretchers -->
+                        <path d="M135 418 L135 585 L155 595 L155 428" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <path d="M250 473 L250 610 M270 478 L270 610" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5"/>
+                        <path d="M155 510 L250 555 M155 525 L250 570" stroke="var(--o-sf-svg-stroke)" stroke-width="3"/>
+                        <path d="M760 246 L760 440 L780 430 L780 236" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)"/>
+
+                        <!-- Tools & assembly board on bench -->
+                        <path d="M245 385 L325 347 L375 372 L295 410 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="3" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <circle cx="305" cy="378" r="7" stroke="var(--o-sf-svg-stroke)" stroke-width="2.5"/>
+                        <path d="M358 345 L412 372" stroke="var(--o-sf-svg-stroke)" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M405 368 L428 380" stroke="var(--o-sf-svg-stroke)" stroke-width="7" stroke-linecap="round"/>
+
+                        <!-- Small workshop monitor / scanner dock -->
+                        <path d="M625 90 L725 138 L725 215 L625 167 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <path d="M636 106 L712 143 L712 195 L636 158 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="2" fill="var(--o-sf-svg-fill)"/>
+                        <path d="M675 18 L675 113" stroke="var(--o-sf-svg-stroke)" stroke-width="4"/>
+
+                        <!-- Mounted Tablet Kiosk -->
+                        <path d="M350 228 L495 160 C505 155 515 160 520 170 L562 246 C567 256 562 267 552 272 L407 340 C397 345 387 340 382 330 L340 254 C335 244 340 233 350 228 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="6" fill="var(--o-sf-svg-fill)"/>
+                        <!-- Tablet screen UI mini-cards -->
+                        <line x1="365" y1="242" x2="508" y2="175" stroke="var(--o-sf-svg-stroke)" stroke-width="1.5" opacity="0.45"/>
+                        <line x1="400" y1="230" x2="432" y2="294" stroke="var(--o-sf-svg-stroke)" stroke-width="1.5" opacity="0.45"/>
+                        <rect x="424" y="218" width="52" height="60" rx="4" transform="rotate(-25 424 218)" stroke="var(--o-sf-svg-stroke)" stroke-width="1.5" opacity="0.5"/>
+                        <rect x="480" y="192" width="48" height="60" rx="4" transform="rotate(-25 480 192)" stroke="var(--o-sf-svg-stroke)" stroke-width="1.5" opacity="0.5"/>
+                        <circle cx="378" cy="258" r="5" fill="#714b67"/>
+                        <circle cx="486" cy="198" r="4" fill="#017e84"/>
+
+                        <!-- Seated Operator Figure -->
+                        <path d="M598 188 C625 188 642 210 642 235 C642 262 624 282 602 282 C580 282 565 262 565 235 C565 208 576 188 598 188 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)"/>
+                        <path d="M582 278 C545 292 528 338 504 358 L466 346 C456 344 452 356 462 362 L512 390 C526 396 544 388 558 366 L562 446 C590 462 642 456 668 424 L676 332 C676 296 646 276 616 278" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <!-- Operator legs & workshop stool -->
+                        <path d="M562 446 L496 472 C482 478 476 492 480 510 L495 572 L530 572 L522 505 L608 485 C636 478 656 456 668 424" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <ellipse cx="626" cy="482" rx="64" ry="26" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5" fill="var(--o-sf-svg-fill)"/>
+                        <path d="M578 500 L558 606 M674 500 L696 606 M626 508 L626 608" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5"/>
+
+                        <!-- Rolling Storage Shelf Rack on Right -->
+                        <path d="M750 86 L868 34 L1000 96 L882 148 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="4" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <path d="M750 86 L750 536 L882 598 L882 148" stroke="var(--o-sf-svg-stroke)" stroke-width="4" fill="var(--o-sf-svg-fill)" stroke-linejoin="round"/>
+                        <path d="M1000 96 L1000 546 L882 598" stroke="var(--o-sf-svg-stroke)" stroke-width="4" stroke-linejoin="round"/>
+                        <path d="M750 245 L882 307 L1000 255" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5"/>
+                        <path d="M750 365 L882 427 L1000 375" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5"/>
+                        <path d="M750 485 L882 547 L1000 495" stroke="var(--o-sf-svg-stroke)" stroke-width="3.5"/>
+                        <!-- Drawer & storage bins inside shelf -->
+                        <path d="M768 272 L866 318 L866 356 L768 310 Z" stroke="var(--o-sf-svg-stroke)" stroke-width="2.5" fill="var(--o-sf-svg-fill)"/>
+                        <line x1="806" y1="305" x2="830" y2="316" stroke="var(--o-sf-svg-stroke)" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="755" cy="552" r="8" stroke="var(--o-sf-svg-stroke)" stroke-width="3"/>
+                        <circle cx="882" cy="608" r="8" stroke="var(--o-sf-svg-stroke)" stroke-width="3"/>
+                        <circle cx="995" cy="560" r="8" stroke="var(--o-sf-svg-stroke)" stroke-width="3"/>
+
+                        <!-- Five Callout Pointer Lines & Labels -->
+                        <!-- 1. Select Operator -->
+                        <path d="M328 212 L364 212 L364 252" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
+                        <circle cx="364" cy="252" r="3" fill="var(--o-sf-svg-stroke)"/>
+                        <text x="320" y="216" text-anchor="end" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Select Operator</text>
+
+                        <!-- 2. Register Materials -->
+                        <path d="M360 178 L398 178 L398 242" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
+                        <circle cx="398" cy="242" r="3" fill="var(--o-sf-svg-stroke)"/>
+                        <text x="352" y="182" text-anchor="end" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Register Materials</text>
+
+                        <!-- 3. Feedback Loop -->
+                        <path d="M388 144 L424 144 L424 226" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
+                        <circle cx="424" cy="226" r="3" fill="var(--o-sf-svg-stroke)"/>
+                        <text x="380" y="148" text-anchor="end" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Feedback Loop</text>
+
+                        <!-- 4. Time Clock -->
+                        <path d="M472 126 L448 126 L448 210" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
+                        <circle cx="448" cy="210" r="3" fill="var(--o-sf-svg-stroke)"/>
+                        <text x="480" y="130" text-anchor="start" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Time Clock</text>
+
+                        <!-- 5. Quality Control -->
+                        <path d="M498 156 L474 156 L474 236" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
+                        <circle cx="474" cy="236" r="3" fill="var(--o-sf-svg-stroke)"/>
+                        <text x="506" y="160" text-anchor="start" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Quality Control</text>
+                    </svg>
+
+                    <div class="o_sf_onboarding_cta_bar">
+                        <button type="button" t-on-click="this.openSelectWorkcenters">
+                            Activate your Work Centers
+                        </button>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ========================================================== -->
+            <!-- Main Workspace (Top Bar + Sidebar + Card Grid)             -->
+            <!-- ========================================================== -->
+            <t t-else="">
+                <!-- Desktop / Tablet Top Bar -->
+                <header class="o_sf_topbar o_sf_topbar_desktop" t-ref="this.desktopTopbarRef">
+                    <div class="o_sf_tabs_wrap" t-ref="this.tabsWrapRef">
+                        <button
+                            t-if="this.hasBackHistory"
+                            type="button"
+                            class="o_sf_icon_btn"
+                            title="Back"
+                            t-on-click="this.onBackClick"
+                        >
+                            <i class="oi" data-icon="chevron_backward"/>
+                        </button>
+
+                        <!-- Overview (All MO) -->
+                        <button
+                            type="button"
+                            t-attf-class="o_sf_tab_btn {{ this.state.activeTabId === 0 ? 'o_sf_tab_active' : '' }}"
+                            t-on-click="() => this.selectTab(0)"
+                        >
+                            <span class="o_sf_tab_label">Overview</span>
+                            <span class="o_sf_count_pill" t-out="this.state.moCards.length"/>
+                        </button>
+
+                        <!-- My WO + Workcenter Tabs (only when Work Orders enabled) -->
+                        <t t-if="this.state.config.has_workorders">
+                            <button
+                                type="button"
+                                t-attf-class="o_sf_tab_btn {{ this.state.activeTabId === -1 ? 'o_sf_tab_active' : '' }}"
+                                t-on-click="() => this.selectTab(-1)"
+                            >
+                                <span class="o_sf_tab_label">My WO</span>
+                                <span class="o_sf_count_pill" t-out="this.state.config.my_wo_count"/>
+                            </button>
+
+                            <span class="o_sf_tab_divider"/>
+
+                            <t t-foreach="this.visibleConfiguredWorkcenters" t-as="wc" t-key="wc.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_sf_tab_btn {{ this.state.activeTabId === wc.id ? 'o_sf_tab_active' : '' }} {{ wc.is_blocked ? 'o_sf_tab_blocked' : '' }}"
+                                    t-on-click="() => this.selectTab(wc.id)"
+                                >
+                                    <span class="o_sf_tab_label" t-out="wc.name"/>
+                                    <span t-attf-class="o_sf_count_pill o_sf_wc_color_{{ wc.color }}" t-out="wc.count"/>
+                                </button>
+                            </t>
+
+                            <!-- Overflow '+' Dropdown when tabs exceed topbar width -->
+                            <div t-if="this.hasOverflowTabs" class="o_sf_overflow_wrap" t-on-click.stop="() => {}">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_sf_overflow_btn {{ this.state.overflowMenuOpen ? 'active' : '' }}"
+                                    title="More Work Centers"
+                                    aria-label="More Work Centers"
+                                    t-on-click="this.toggleOverflowMenu"
+                                >
+                                    <i class="oi" data-icon="add"/>
+                                </button>
+                                <div t-if="this.state.overflowMenuOpen" class="o_sf_dropdown_menu o_sf_dropdown_left">
+                                    <t t-foreach="this.hiddenConfiguredWorkcenters" t-as="hwc" t-key="hwc.id">
+                                        <button
+                                            type="button"
+                                            t-attf-class="o_sf_menu_item {{ hwc.is_blocked ? 'text-danger' : '' }}"
+                                            t-on-click="() => this.selectTab(hwc.id)"
+                                        >
+                                            <span t-out="hwc.name"/>
+                                            <span t-attf-class="o_sf_count_pill o_sf_wc_color_{{ hwc.color }}" t-out="hwc.count"/>
+                                        </button>
+                                    </t>
+                                    <hr class="my-1"/>
+                                    <button type="button" class="o_sf_menu_item" t-on-click="this.openSelectWorkcenters">
+                                        <span>Add Workcenter</span>
+                                        <i class="oi" data-icon="add"/>
+                                    </button>
+                                </div>
+                            </div>
+                            <button
+                                t-else=""
+                                type="button"
+                                class="o_sf_add_wc_btn"
+                                t-on-click="this.openSelectWorkcenters"
+                            >
+                                Add
+                            </button>
+                        </t>
+                    </div>
+
+                    <!-- Right cluster: Search Bar, Pager, Hamburger Menu -->
+                    <div class="o_sf_topbar_right">
+                        <t t-call="mrp_workorder.SfSearchBar"/>
+
+                        <div t-if="this.showPager" class="o_sf_pager">
+                            <span t-out="this.pagerLabel"/>
+                            <button
+                                type="button"
+                                class="o_sf_icon_btn"
+                                t-att-disabled="this.state.offset &lt;= 0"
+                                title="Previous Page"
+                                t-on-click="this.onPrevPage"
+                            >
+                                <i class="oi" data-icon="chevron_left"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="o_sf_icon_btn"
+                                t-att-disabled="this.state.offset + this.state.config.card_limit &gt;= this.state.config.total_mo_count"
+                                title="Next Page"
+                                t-on-click="this.onNextPage"
+                            >
+                                <i class="oi" data-icon="chevron_right"/>
+                            </button>
+                        </div>
+
+                        <div class="o_sf_menu_wrap" t-on-click.stop="() => {}">
+                            <button
+                                type="button"
+                                class="o_sf_icon_btn"
+                                title="Menu"
+                                aria-label="Menu"
+                                t-on-click="this.toggleBurgerMenu"
+                            >
+                                <i class="oi" data-icon="menu"/>
+                            </button>
+                            <div t-if="this.state.burgerOpen" class="o_sf_dropdown_menu">
+                                <button type="button" class="o_sf_menu_item" t-on-click="this.onReloadData">
+                                    <span>Reload Data</span>
+                                    <i class="oi" data-icon="refresh"/>
+                                </button>
+                                <button type="button" class="o_sf_menu_item" t-on-click="this.onInstallPwa">
+                                    <span>Install App</span>
+                                    <i class="oi" data-icon="download"/>
+                                </button>
+                                <button t-if="!this.isStandalone" type="button" class="o_sf_menu_item" t-on-click="this.onCloseShopFloor">
+                                    <span>Close</span>
+                                    <i class="oi" data-icon="logout"/>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Mobile Two-Row Header (< 768px) -->
+                <header class="o_sf_mobile_header">
+                    <div class="o_sf_mobile_row1">
+                        <div class="o_sf_menu_wrap" t-on-click.stop="() => {}">
+                            <button type="button" class="o_sf_icon_btn" aria-label="Menu" t-on-click="this.toggleBurgerMenu">
+                                <i class="oi" data-icon="menu"/>
+                            </button>
+                            <div t-if="this.state.burgerOpen" class="o_sf_dropdown_menu o_sf_dropdown_left">
+                                <button type="button" class="o_sf_menu_item" t-on-click="this.onReloadData">
+                                    <span>Reload Data</span>
+                                    <i class="oi" data-icon="refresh"/>
+                                </button>
+                                <button type="button" class="o_sf_menu_item" t-on-click="this.onInstallPwa">
+                                    <span>Install App</span>
+                                    <i class="oi" data-icon="download"/>
+                                </button>
+                                <button t-if="this.hasBackHistory" type="button" class="o_sf_menu_item" t-on-click="this.onBackClick">
+                                    <span>Back</span>
+                                    <i class="oi" data-icon="chevron_backward"/>
+                                </button>
+                                <button t-if="!this.isStandalone" type="button" class="o_sf_menu_item" t-on-click="this.onCloseShopFloor">
+                                    <span>Close</span>
+                                    <i class="oi" data-icon="logout"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="o_sf_menu_wrap flex-grow-1" t-on-click.stop="() => {}">
+                            <button type="button" class="o_sf_mobile_wc_btn w-100" t-on-click="this.toggleMobileTabMenu">
+                                <span class="d-inline-flex align-items-center gap-2 text-truncate">
+                                    <span t-att-class="this.activeTabMeta.isBlocked ? 'text-danger text-truncate' : 'text-truncate'" t-out="this.activeTabMeta.label"/>
+                                    <span t-attf-class="o_sf_count_pill {{ this.activeTabMeta.colorClass }}" t-out="this.activeTabMeta.count"/>
+                                </span>
+                                <i class="oi" data-icon="keyboard_arrow_down"/>
+                            </button>
+                            <div t-if="this.state.mobileTabMenuOpen" class="o_sf_dropdown_menu o_sf_dropdown_left w-100">
+                                <button type="button" class="o_sf_menu_item" t-on-click="() => this.selectTab(0)">
+                                    <span>Overview</span>
+                                    <span class="o_sf_count_pill" t-out="this.state.moCards.length"/>
+                                </button>
+                                <t t-if="this.state.config.has_workorders">
+                                    <button type="button" class="o_sf_menu_item" t-on-click="() => this.selectTab(-1)">
+                                        <span>My WO</span>
+                                        <span class="o_sf_count_pill" t-out="this.state.config.my_wo_count"/>
+                                    </button>
+                                    <hr class="my-1"/>
+                                    <t t-foreach="this.configuredWorkcenters" t-as="mwc" t-key="mwc.id">
+                                        <button
+                                            type="button"
+                                            t-attf-class="o_sf_menu_item {{ mwc.is_blocked ? 'text-danger' : '' }}"
+                                            t-on-click="() => this.selectTab(mwc.id)"
+                                        >
+                                            <span t-out="mwc.name"/>
+                                            <span t-attf-class="o_sf_count_pill o_sf_wc_color_{{ mwc.color }}" t-out="mwc.count"/>
+                                        </button>
+                                    </t>
+                                    <hr class="my-1"/>
+                                    <button type="button" class="o_sf_menu_item" t-on-click="this.openSelectWorkcenters">
+                                        <span>Add Workcenter</span>
+                                        <i class="oi" data-icon="add"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+
+                        <button
+                            t-if="this.state.config.has_workorders"
+                            type="button"
+                            class="o_sf_mobile_op_btn"
+                            t-on-click="this.toggleMobileDrawer"
+                        >
+                            <t t-if="this.activeOperator">
+                                <t t-set="emp" t-value="this.activeOperator"/>
+                                <t t-set="size" t-value="'sm'"/>
+                                <t t-call="mrp_workorder.SfAvatar"/>
+                                <span class="text-truncate" t-out="this.activeOperator.name"/>
+                            </t>
+                            <t t-else="">
+                                <i class="oi" data-icon="person"/>
+                                <span class="text-truncate">Choose Operator</span>
+                            </t>
+                        </button>
+                    </div>
+
+                    <t t-call="mrp_workorder.SfSearchBar"/>
+                </header>
+
+                <!-- Main Workspace Body -->
+                <div class="o_sf_body">
+                    <!-- Left Operator Sidebar (Desktop & Tablet, when Work Orders enabled) -->
+                    <aside t-if="this.state.config.has_workorders" class="o_sf_sidebar">
+                        <t t-call="mrp_workorder.SfOperatorList"/>
+                    </aside>
+
+                    <!-- Mobile Slide-Out Right Operators Drawer -->
+                    <div
+                        t-if="this.state.mobileDrawerOpen &amp;&amp; this.state.config.has_workorders"
+                        class="o_sf_drawer_backdrop"
+                        t-on-click="this.closeMobileDrawer"
+                    >
+                        <div class="o_sf_drawer" t-on-click.stop="() => {}">
+                            <div class="o_sf_drawer_header">
+                                <span>Operators</span>
+                                <button type="button" class="o_sf_icon_btn" t-on-click="this.closeMobileDrawer">
+                                    <i class="oi" data-icon="close"/>
+                                </button>
+                            </div>
+                            <t t-call="mrp_workorder.SfOperatorList"/>
+                        </div>
+                    </div>
+
+                    <!-- Card Grid Canvas -->
+                    <main class="o_sf_canvas">
+                        <!-- Overview Tab (MO Cards) -->
+                        <t t-if="this.state.activeTabId === 0">
+                            <t t-if="this.displayedMoCards.length">
+                                <div class="o_sf_grid">
+                                    <t t-foreach="this.displayedMoCards" t-as="mo" t-key="mo.id">
+                                        <t t-call="mrp_workorder.SfMoCard"/>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <t t-call="mrp_workorder.SfEmptyState"/>
+                            </t>
+                        </t>
+
+                        <!-- Workcenter / My WO Tab (WO Cards) -->
+                        <t t-else="">
+                            <t t-if="this.displayedWoCards.length">
+                                <div class="o_sf_grid">
+                                    <t t-foreach="this.displayedWoCards" t-as="wo" t-key="wo.id">
+                                        <t t-call="mrp_workorder.SfWoCard"/>
+                                    </t>
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <t t-call="mrp_workorder.SfEmptyState"/>
+                            </t>
+                        </t>
+
+                        <!-- Sticky Bottom Demo Notice Banner (own wording!) -->
+                        <div t-if="this.state.config.show_demo_banner" class="o_sf_demo_banner">
+                            <div>
+                                Open the
+                                <a href="/mrp_workorder/pdf/demo_sheet" target="_blank" rel="noopener">demo data sheet</a>
+                                to test scanning, or print
+                                <a href="/mrp_workorder/pdf/barcode_commands" target="_blank" rel="noopener">barcodes</a>
+                                for workstation commands.
+                            </div>
+                            <button
+                                type="button"
+                                class="o_sf_demo_dismiss"
+                                title="Dismiss banner"
+                                aria-label="Dismiss banner"
+                                t-on-click="this.openDismissBannerModal"
+                            >
+                                <i class="oi" data-icon="close"/>
+                            </button>
+                        </div>
+                    </main>
+                </div>
+            </t>
+
+            <!-- ========================================================== -->
+            <!-- Modals Layer                                               -->
+            <!-- ========================================================== -->
+            <t t-call="mrp_workorder.SfModals"/>
+        </div>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- Search Bar with Facets, MO/WO Filters & Favorites                  -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfSearchBar">
+        <div class="o_sf_search_wrap" t-on-click.stop="() => {}">
+            <div class="o_sf_search_box" t-on-click="this.openSearchDropdown">
+                <i class="oi o_sf_search_icon" data-icon="search"/>
+
+                <!-- Active MO Filter Chips -->
+                <t t-if="this.activeMoFilterLabel">
+                    <span class="o_sf_facet">
+                        <span class="o_sf_facet_prefix o_sf_facet_filter">
+                            <i class="oi oi-filled" data-icon="filter_alt"/>
+                        </span>
+                        <span t-out="this.activeMoFilterLabel"/>
+                        <button type="button" class="o_sf_facet_remove" t-on-click.stop="this.clearMoFilters">
+                            <i class="oi" data-icon="close_small"/>
+                        </button>
+                    </span>
+                </t>
+
+                <!-- Active WO Filter Chip (shown with cyan 'WO' prefix when customized) -->
+                <t t-if="this.showWoFacetChip">
+                    <span class="o_sf_facet">
+                        <span class="o_sf_facet_prefix o_sf_facet_wo">WO</span>
+                        <span t-out="this.activeWoFilterLabel"/>
+                        <button type="button" class="o_sf_facet_remove" t-on-click.stop="this.clearWoFilters">
+                            <i class="oi" data-icon="close_small"/>
+                        </button>
+                    </span>
+                </t>
+
+                <!-- Search Term Chips -->
+                <t t-foreach="this.state.searchTerms" t-as="term" t-key="term_index">
+                    <span class="o_sf_facet">
+                        <span class="o_sf_facet_prefix o_sf_facet_term" t-out="term.label"/>
+                        <span t-out="term.value"/>
+                        <button type="button" class="o_sf_facet_remove" t-on-click.stop="() => this.removeSearchTerm(term_index)">
+                            <i class="oi" data-icon="close_small"/>
+                        </button>
+                    </span>
+                </t>
+
+                <input
+                    type="text"
+                    class="o_sf_search_input"
+                    placeholder="Search..."
+                    autocomplete="off"
+                    t-att-value="this.state.searchDraft"
+                    t-on-input="this.onSearchInput"
+                    t-on-keydown="this.onSearchKeydown"
+                />
+            </div>
+
+            <div t-if="this.state.searchDropdownOpen" class="o_sf_search_dropdown">
+                <!-- Quick search field suggestions while typing -->
+                <t t-if="this.state.searchDraft.trim()">
+                    <div style="grid-column: 1 / -1;">
+                        <div class="o_sf_dropdown_col_title">Search By</div>
+                        <button type="button" class="o_sf_filter_item" t-on-click="() => this.commitSearchTerm('mo', 'MO')">
+                            <span>Search Manufacturing Order for: <strong t-out="this.state.searchDraft"/></span>
+                        </button>
+                        <button type="button" class="o_sf_filter_item" t-on-click="() => this.commitSearchTerm('product', 'Product')">
+                            <span>Search Product for: <strong t-out="this.state.searchDraft"/></span>
+                        </button>
+                        <button type="button" class="o_sf_filter_item" t-on-click="() => this.commitSearchTerm('component', 'Component')">
+                            <span>Search Component for: <strong t-out="this.state.searchDraft"/></span>
+                        </button>
+                        <button type="button" class="o_sf_filter_item" t-on-click="() => this.commitSearchTerm('workcenter', 'Work Center')">
+                            <span>Search Work Center for: <strong t-out="this.state.searchDraft"/></span>
+                        </button>
+                    </div>
+                </t>
+
+                <!-- MO Filters -->
+                <div>
+                    <div class="o_sf_dropdown_col_title">MO Filters</div>
+                    <button
+                        type="button"
+                        t-attf-class="o_sf_filter_item {{ this.state.moFilters.pending ? 'active' : '' }}"
+                        t-on-click="() => this.toggleMoFilter('pending')"
+                    >
+                        <i class="oi" t-att-data-icon="this.state.moFilters.pending ? 'check' : 'circle'"/>
+                        <span>MO Pending</span>
+                    </button>
+                    <button
+                        type="button"
+                        t-attf-class="o_sf_filter_item {{ this.state.moFilters.ready ? 'active' : '' }}"
+                        t-on-click="() => this.toggleMoFilter('ready')"
+                    >
+                        <i class="oi" t-att-data-icon="this.state.moFilters.ready ? 'check' : 'circle'"/>
+                        <span>MO Ready</span>
+                    </button>
+                    <button
+                        t-if="this.state.config.has_workorders"
+                        type="button"
+                        t-attf-class="o_sf_filter_item {{ this.state.moFilters.this_station ? 'active' : '' }}"
+                        t-on-click="() => this.toggleMoFilter('this_station')"
+                    >
+                        <i class="oi" t-att-data-icon="this.state.moFilters.this_station ? 'check' : 'circle'"/>
+                        <span>This Station</span>
+                    </button>
+                </div>
+
+                <!-- WO Filters -->
+                <div t-if="this.state.config.has_workorders">
+                    <div class="o_sf_dropdown_col_title">WO Filters</div>
+                    <button
+                        type="button"
+                        t-attf-class="o_sf_filter_item {{ this.state.woFilters.ready ? 'active' : '' }}"
+                        t-on-click="() => this.toggleWoFilter('ready')"
+                    >
+                        <i class="oi" t-att-data-icon="this.state.woFilters.ready ? 'check' : 'circle'"/>
+                        <span>To Do</span>
+                    </button>
+                    <button
+                        type="button"
+                        t-attf-class="o_sf_filter_item {{ this.state.woFilters.blocked ? 'active' : '' }}"
+                        t-on-click="() => this.toggleWoFilter('blocked')"
+                    >
+                        <i class="oi" t-att-data-icon="this.state.woFilters.blocked ? 'check' : 'circle'"/>
+                        <span>Blocked</span>
+                    </button>
+                    <button
+                        type="button"
+                        t-attf-class="o_sf_filter_item {{ this.state.woFilters.progress ? 'active' : '' }}"
+                        t-on-click="() => this.toggleWoFilter('progress')"
+                    >
+                        <i class="oi" t-att-data-icon="this.state.woFilters.progress ? 'check' : 'circle'"/>
+                        <span>In Progress</span>
+                    </button>
+                </div>
+
+                <!-- Favorites -->
+                <div>
+                    <div class="o_sf_dropdown_col_title">Favorites</div>
+                    <t t-foreach="this.state.favorites" t-as="fav" t-key="fav.id">
+                        <div class="d-flex align-items-center justify-content-between">
+                            <button type="button" class="o_sf_filter_item" t-on-click="() => this.applyFavorite(fav)">
+                                <i class="oi" data-icon="star"/>
+                                <span class="text-truncate" t-out="fav.name"/>
+                            </button>
+                            <button type="button" class="o_sf_facet_remove" t-on-click="() => this.deleteFavorite(fav.id)">
+                                <i class="oi" data-icon="delete"/>
+                            </button>
+                        </div>
+                    </t>
+                    <div class="d-flex gap-1 mt-2">
+                        <input
+                            type="text"
+                            class="form-control form-control-sm"
+                            placeholder="Save favorite..."
+                            t-att-value="this.state.favoriteDraft"
+                            t-on-input="(ev) => this.state.favoriteDraft = ev.target.value"
+                        />
+                        <button type="button" class="btn btn-sm btn-primary" t-on-click="this.saveFavorite">
+                            Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- Operator Sidebar List & Bottom Add Button                          -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfOperatorList">
+        <div class="o_sf_sidebar_list">
+            <t t-if="this.sortedConnectedOperators.length">
+                <t t-foreach="this.sortedConnectedOperators" t-as="emp" t-key="emp.id">
+                    <div
+                        t-attf-class="o_sf_operator_row {{ this.activeOperatorId === emp.id ? 'o_sf_operator_active' : '' }} {{ !(emp.workcenters &amp;&amp; emp.workcenters.length) ? 'o_sf_operator_inactive' : '' }}"
+                        t-on-click="() => this.onOperatorClick(emp)"
+                    >
+                        <t t-set="size" t-value="'md'"/>
+                        <t t-call="mrp_workorder.SfAvatar"/>
+                        <div class="o_sf_operator_info">
+                            <div class="o_sf_operator_name" t-out="emp.name"/>
+                            <t t-if="emp.workcenters &amp;&amp; emp.workcenters.length">
+                                <t t-foreach="emp.workcenters" t-as="ewc" t-key="ewc.id">
+                                    <div class="o_sf_operator_wc_line">
+                                        <span t-attf-class="o_sf_wc_pill o_sf_wc_color_{{ ewc.color }}" t-out="ewc.name"/>
+                                        <span class="o_sf_operator_minutes" t-out="this.liveOperatorMinutes(ewc)"/>
+                                    </div>
+                                </t>
+                            </t>
+                            <div t-else="" class="o_sf_operator_status" t-out="this.operatorInactiveLabel(emp)"/>
+                        </div>
+                    </div>
+                </t>
+            </t>
+            <div t-else="" class="o_sf_sidebar_empty">
+                No operators are signed in yet. Add and select an operator to start processing work orders.
+            </div>
+        </div>
+        <div class="o_sf_sidebar_footer">
+            <button type="button" class="o_sf_btn_sidebar_add" t-on-click="this.openSelectOperators">
+                Add
+            </button>
+        </div>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- Overview Manufacturing Order Card (screens/01)                     -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfMoCard">
+        <article t-attf-class="o_sf_card {{ this.isMoCardDisabled(mo) ? 'o_sf_card_disabled' : '' }}">
+            <div t-attf-class="o_sf_card_header {{ mo.is_running ? 'o_sf_card_header_running' : '' }}">
+                <div class="o_sf_card_row1">
+                    <div class="o_sf_mo_ref_wrap">
+                        <span class="o_sf_mo_ref" t-out="mo.name"/>
+                        <i t-if="mo.priority === '1'" class="oi oi-filled o_sf_star" data-icon="star" title="Urgent"/>
+                    </div>
+                    <t t-if="mo.working_employees.length">
+                        <div class="o_sf_avatar_stack o_sf_avatar_stack_active">
+                            <t t-foreach="mo.working_employees" t-as="emp" t-key="emp.id">
+                                <t t-set="size" t-value="'md'"/>
+                                <t t-call="mrp_workorder.SfAvatar"/>
+                            </t>
+                        </div>
+                    </t>
+                    <span
+                        t-else=""
+                        t-attf-class="o_sf_status_badge {{ mo.state === 'progress' ? 'o_sf_badge_progress' : mo.state === 'to_close' ? 'o_sf_badge_to_close' : 'o_sf_badge_confirmed' }}"
+                        t-out="mo.state_label"
+                    />
+                </div>
+
+                <div class="o_sf_card_row2">
+                    <span class="o_sf_product_name" t-out="mo.product_name"/>
+                    <span t-attf-class="o_sf_qty_bold {{ mo.qty_producing &gt; mo.product_qty ? 'text-danger' : '' }}">
+                        <t t-out="this.formatMoQuantity(mo)"/>
+                    </span>
+                </div>
+
+                <div t-if="mo.product_description_variants" class="o_sf_variant_desc" t-out="mo.product_description_variants"/>
+
+                <div
+                    t-if="mo.has_note"
+                    class="o_sf_note_box"
+                    t-on-click="(ev) => this.onNoteBoxClick(ev, mo.id, mo.note)"
+                >
+                    <div class="o_sf_note_text" t-out="this.asMarkup(mo.note)"/>
+                    <i class="oi flex-shrink-0" data-icon="edit_square" title="Edit note"/>
+                </div>
+            </div>
+
+            <div class="o_sf_card_body">
+                <t t-foreach="mo.workorders" t-as="wrow" t-key="wrow.id">
+                    <div
+                        t-attf-class="o_sf_mo_wo_row {{ wrow.is_done ? 'o_sf_row_done' : '' }}"
+                        t-on-click="() => !wrow.is_done &amp;&amp; this.jumpToWorkorder(wrow)"
+                    >
+                        <div class="o_sf_mo_wo_left">
+                            <span
+                                t-if="!wrow.is_done"
+                                t-attf-class="o_sf_wc_pill o_sf_wc_color_{{ wrow.workcenter_color }}"
+                                t-out="wrow.workcenter_name"
+                            />
+                            <span class="text-truncate" t-out="wrow.name"/>
+                        </div>
+                        <t t-if="wrow.is_done">
+                            <span class="o_sf_chevron_plain">
+                                <i class="oi" data-icon="check"/>
+                            </span>
+                        </t>
+                        <t t-elif="wrow.is_assigned_to_owner">
+                            <span class="o_sf_chevron_primary">
+                                <i class="oi" data-icon="chevron_right"/>
+                            </span>
+                        </t>
+                        <t t-else="">
+                            <span class="o_sf_chevron_plain">
+                                <i class="oi" data-icon="chevron_right"/>
+                            </span>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- Ad-hoc raw moves & by-product moves on Overview card -->
+                <t t-foreach="mo.adhoc_raw_moves" t-as="mv" t-key="'raw_' + mv.id">
+                    <t t-set="cardDisabled" t-value="this.isMoCardDisabled(mo)"/>
+                    <t t-set="woId" t-value="false"/>
+                    <t t-call="mrp_workorder.SfMoveRow"/>
+                </t>
+                <t t-if="this.state.config.has_byproducts">
+                    <t t-foreach="mo.byproduct_moves" t-as="mv" t-key="'bp_' + mv.id">
+                        <t t-set="cardDisabled" t-value="this.isMoCardDisabled(mo)"/>
+                        <t t-set="woId" t-value="false"/>
+                        <t t-call="mrp_workorder.SfMoveRow"/>
+                    </t>
+                </t>
+            </div>
+
+            <div class="o_sf_card_footer" t-if="!this.isMoCardDisabled(mo)">
+                <button
+                    t-if="mo.auto_close"
+                    type="button"
+                    t-attf-class="o_sf_btn_produce {{ mo.produce_primary ? 'o_sf_btn_primary_solid' : '' }}"
+                    t-on-click="() => this.onProduceMo(mo)"
+                >
+                    Produce
+                </button>
+                <span t-else=""/>
+                <button
+                    type="button"
+                    class="o_sf_sq_btn"
+                    title="Options"
+                    aria-label="Options"
+                    t-on-click="() => this.openCardOptions('mo', mo)"
+                >
+                    <i class="oi" data-icon="more_vert"/>
+                </button>
+            </div>
+        </article>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- Workcenter / My WO Work Order Card (screens/02, 03, 07, 14)        -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfWoCard">
+        <t t-set="cardDisabled" t-value="this.isWoCardDisabled(wo)"/>
+        <article t-attf-class="o_sf_card {{ cardDisabled ? 'o_sf_card_disabled' : '' }}">
+            <div
+                t-attf-class="o_sf_card_header {{ wo.is_running ? 'o_sf_card_header_running' : '' }} {{ !cardDisabled ? 'o_sf_card_header_clickable' : '' }}"
+                t-on-click="() => !cardDisabled &amp;&amp; this.onToggleStartPause(wo)"
+            >
+                <div class="o_sf_card_row1">
+                    <div class="o_sf_mo_ref_wrap">
+                        <span class="o_sf_mo_ref" t-out="wo.production_name"/>
+                        <i t-if="wo.priority === '1'" class="oi oi-filled o_sf_star" data-icon="star" title="Urgent"/>
+                    </div>
+
+                    <div class="o_sf_wo_controls">
+                        <!-- Running state: live timer + working operator avatars + PAUSE -->
+                        <t t-if="wo.is_running">
+                            <span
+                                t-if="this.state.config.has_timer &amp;&amp; this.liveWoSeconds(wo) &gt; 0"
+                                class="o_sf_live_timer"
+                                t-out="this.formatWoTimer(wo)"
+                            />
+                            <div class="o_sf_avatar_stack o_sf_avatar_stack_active">
+                                <t t-foreach="wo.working_employees" t-as="emp" t-key="emp.id">
+                                    <t t-set="size" t-value="'md'"/>
+                                    <t t-call="mrp_workorder.SfAvatar"/>
+                                </t>
+                            </div>
+                            <button
+                                t-if="!cardDisabled"
+                                type="button"
+                                t-att-class="wo.is_owner_working ? 'o_sf_btn_pause' : 'o_sf_btn_start'"
+                                t-on-click.stop="() => this.onToggleStartPause(wo)"
+                            >
+                                <t t-out="wo.is_owner_working ? 'PAUSE' : 'START'"/>
+                            </button>
+                        </t>
+
+                        <!-- Idle state: assigned avatars (hidden on My WO or >= 14) + outlined START -->
+                        <t t-else="">
+                            <span
+                                t-if="this.state.config.has_timer &amp;&amp; wo.elapsed_seconds &gt; 0"
+                                class="o_sf_live_timer"
+                                t-out="this.formatWoTimer(wo)"
+                            />
+                            <div
+                                t-if="this.state.activeTabId !== -1 &amp;&amp; wo.assigned_employees.length &gt; 0 &amp;&amp; wo.assigned_employees.length &lt; 14"
+                                class="o_sf_avatar_stack"
+                            >
+                                <t t-foreach="wo.assigned_employees" t-as="emp" t-key="emp.id">
+                                    <t t-set="size" t-value="'md'"/>
+                                    <t t-call="mrp_workorder.SfAvatar"/>
+                                </t>
+                            </div>
+                            <button
+                                t-if="!cardDisabled"
+                                type="button"
+                                class="o_sf_btn_start"
+                                t-on-click.stop="() => this.onToggleStartPause(wo)"
+                            >
+                                START
+                            </button>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="o_sf_card_row2">
+                    <span class="o_sf_product_name" t-out="wo.product_name"/>
+                    <span class="o_sf_qty_bold" t-out="this.formatWoQuantity(wo)"/>
+                </div>
+
+                <div class="o_sf_op_subtitle" t-out="wo.name"/>
+                <div t-if="wo.product_description_variants" class="o_sf_variant_desc" t-out="wo.product_description_variants"/>
+
+                <div
+                    t-if="wo.has_note"
+                    class="o_sf_note_box"
+                    t-on-click.stop="(ev) => !cardDisabled &amp;&amp; this.onNoteBoxClick(ev, wo.production_id, wo.note)"
+                >
+                    <div class="o_sf_note_text" t-out="this.asMarkup(wo.note)"/>
+                    <i class="oi flex-shrink-0" data-icon="edit_square" title="Edit note"/>
+                </div>
+            </div>
+
+            <!-- Steps & Unlinked Moves -->
+            <div class="o_sf_card_body" t-if="wo.steps.length || wo.unlinked_raw_moves.length || (this.state.config.has_byproducts &amp;&amp; wo.unlinked_byproduct_moves.length)">
+                <t t-foreach="wo.steps" t-as="step" t-key="step.id">
+                    <t t-set="isPrimaryStep" t-value="wo.is_owner_working &amp;&amp; step.is_current &amp;&amp; step.quality_state === 'none'"/>
+                    <div class="o_sf_step_group">
+                        <div class="o_sf_step_row">
+                            <span
+                                t-attf-class="o_sf_step_label {{ step.quality_state === 'pass' ? 'o_sf_step_done' : '' }}"
+                                t-on-click="() => !cardDisabled &amp;&amp; this.onStepAction(wo, step)"
+                                t-out="step.title"
+                            />
+
+                            <!-- Registered lot/serial badge for Register Production -->
+                            <span
+                                t-if="step.test_type === 'register_production' &amp;&amp; step.lot_names.length"
+                                class="o_sf_step_lot_badge"
+                                t-out="step.lot_names.join(', ')"
+                            />
+
+                            <!-- Stacked qty/UoM for component / byproduct steps -->
+                            <div
+                                t-if="step.move"
+                                t-attf-class="o_sf_step_qty {{ this.moveQtyTone(step.move) }}"
+                            >
+                                <span class="o_sf_step_qty_num" t-out="this.formatMoveQtyText(step.move)"/>
+                                <span class="o_sf_step_qty_uom" t-out="step.move.uom_name"/>
+                            </div>
+
+                            <div class="o_sf_step_actions">
+                                <!-- Instruction info button 'i' -->
+                                <button
+                                    t-if="step.has_info"
+                                    type="button"
+                                    class="o_sf_sq_btn"
+                                    title="Instructions"
+                                    aria-label="Instructions"
+                                    t-on-click="() => !cardDisabled &amp;&amp; this.openInstructionsModal(step)"
+                                >
+                                    <i class="oi" data-icon="info"/>
+                                </button>
+
+                                <!-- Step-type-specific Action Button -->
+                                <button
+                                    type="button"
+                                    t-attf-class="o_sf_sq_btn {{ isPrimaryStep ? 'o_sf_sq_btn_primary' : '' }}"
+                                    t-att-title="step.title"
+                                    t-on-click="() => !cardDisabled &amp;&amp; this.onStepAction(wo, step)"
+                                >
+                                    <t t-if="step.test_type === 'picture'">
+                                        <img
+                                            t-if="step.has_picture"
+                                            class="o_sf_step_thumb"
+                                            t-att-src="step.picture_url"
+                                            alt="Captured photo"
+                                        />
+                                        <i t-else="" class="oi" data-icon="photo_camera"/>
+                                    </t>
+                                    <t t-elif="step.test_type === 'register_production'">
+                                        <i class="oi" data-icon="add"/>
+                                    </t>
+                                    <t t-elif="step.test_type === 'print_product_label' || step.test_type === 'print_lot_label'">
+                                        <i class="oi" data-icon="print"/>
+                                    </t>
+                                    <t t-elif="step.test_type === 'register_consumed_materials' || step.test_type === 'register_byproducts'">
+                                        <t t-if="step.move &amp;&amp; step.move.is_tracked">
+                                            <i class="oi" t-att-data-icon="step.move.has_reserved_unpicked ? 'check' : 'add'"/>
+                                        </t>
+                                        <t t-else="">
+                                            <i
+                                                t-att-class="step.quality_state === 'pass' ? 'oi' : 'oi oi-filled'"
+                                                t-att-data-icon="step.quality_state === 'pass' ? 'undo' : 'edit'"
+                                            />
+                                        </t>
+                                    </t>
+                                    <t t-else="">
+                                        <i class="oi" t-att-data-icon="step.quality_state === 'pass' ? 'undo' : 'check'"/>
+                                    </t>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Indented tracked move line tree sub-rows -->
+                        <t t-if="step.move &amp;&amp; step.move.is_tracked &amp;&amp; step.move.move_lines.length">
+                            <t t-foreach="step.move.move_lines" t-as="ml" t-key="ml.id">
+                                <div class="o_sf_move_subrow">
+                                    <span class="o_sf_move_subrow_label" t-out="this.formatMoveLineLabel(ml)"/>
+                                    <div class="o_sf_step_qty">
+                                        <span class="o_sf_step_qty_num" t-out="this.fmtQty(ml.quantity)"/>
+                                        <span class="o_sf_step_qty_uom" t-out="ml.uom_name"/>
+                                    </div>
+                                    <button
+                                        type="button"
+                                        class="o_sf_sq_btn"
+                                        title="Edit Quantity"
+                                        t-on-click="() => !cardDisabled &amp;&amp; this.openQuantityModal({ kind: 'move_line', moveLine: ml, move: step.move, wo })"
+                                    >
+                                        <i class="oi oi-filled" data-icon="edit"/>
+                                    </button>
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- Unlinked Raw Moves -->
+                <t t-foreach="wo.unlinked_raw_moves" t-as="mv" t-key="'uraw_' + mv.id">
+                    <t t-set="woId" t-value="wo.id"/>
+                    <t t-call="mrp_workorder.SfMoveRow"/>
+                </t>
+
+                <!-- Unlinked By-product Moves -->
+                <t t-if="this.state.config.has_byproducts">
+                    <t t-foreach="wo.unlinked_byproduct_moves" t-as="mv" t-key="'ubp_' + mv.id">
+                        <t t-set="woId" t-value="wo.id"/>
+                        <t t-call="mrp_workorder.SfMoveRow"/>
+                    </t>
+                </t>
+            </div>
+
+            <!-- Card Footer -->
+            <div class="o_sf_card_footer" t-if="!cardDisabled">
+                <t t-if="!wo.quality_check_todo">
+                    <button
+                        type="button"
+                        t-attf-class="o_sf_btn_produce {{ this.isWoFinishPrimary(wo) ? 'o_sf_btn_primary_solid' : '' }}"
+                        t-on-click="() => this.onFinishWo(wo)"
+                    >
+                        <t t-out="(wo.is_last_unfinished_wo &amp;&amp; wo.auto_close) ? 'Produce' : 'Mark as Done'"/>
+                    </button>
+                </t>
+                <span t-else=""/>
+                <button
+                    type="button"
+                    class="o_sf_sq_btn"
+                    title="Options"
+                    aria-label="Options"
+                    t-on-click="() => this.openCardOptions('wo', wo)"
+                >
+                    <i class="oi" data-icon="more_vert"/>
+                </button>
+            </div>
+        </article>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- Unlinked Component / By-product Move Row                           -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfMoveRow">
+        <div class="o_sf_step_group">
+            <div class="o_sf_step_row">
+                <span
+                    t-attf-class="o_sf_step_label {{ mv.picked ? 'o_sf_step_done' : '' }}"
+                    t-on-click="() => !cardDisabled &amp;&amp; this.onMoveAction(mv, woId)"
+                    t-out="mv.product_name"
+                />
+                <div t-attf-class="o_sf_step_qty {{ this.moveQtyTone(mv) }}">
+                    <span class="o_sf_step_qty_num" t-out="this.formatMoveQtyText(mv)"/>
+                    <span class="o_sf_step_qty_uom" t-out="mv.uom_name"/>
+                </div>
+                <div class="o_sf_step_actions">
+                    <button
+                        type="button"
+                        class="o_sf_sq_btn"
+                        t-on-click="() => !cardDisabled &amp;&amp; this.onMoveAction(mv, woId)"
+                    >
+                        <t t-if="mv.is_tracked">
+                            <i class="oi" t-att-data-icon="mv.has_reserved_unpicked ? 'check' : 'add'"/>
+                        </t>
+                        <t t-else="">
+                            <i
+                                t-att-class="mv.picked ? 'oi' : 'oi oi-filled'"
+                                t-att-data-icon="mv.picked ? 'undo' : 'edit'"
+                            />
+                        </t>
+                    </button>
+                </div>
+            </div>
+            <t t-if="mv.is_tracked &amp;&amp; mv.move_lines.length">
+                <t t-foreach="mv.move_lines" t-as="ml" t-key="ml.id">
+                    <div class="o_sf_move_subrow">
+                        <span class="o_sf_move_subrow_label" t-out="this.formatMoveLineLabel(ml)"/>
+                        <div class="o_sf_step_qty">
+                            <span class="o_sf_step_qty_num" t-out="this.fmtQty(ml.quantity)"/>
+                            <span class="o_sf_step_qty_uom" t-out="ml.uom_name"/>
+                        </div>
+                        <button
+                            type="button"
+                            class="o_sf_sq_btn"
+                            title="Edit Quantity"
+                            t-on-click="() => !cardDisabled &amp;&amp; this.openQuantityModal({ kind: 'move_line', moveLine: ml, move: mv, wo: null })"
+                        >
+                            <i class="oi oi-filled" data-icon="edit"/>
+                        </button>
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- Empty Tab State with Faded Ghost Cards & Sample Loader             -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfEmptyState">
+        <div class="o_sf_empty_wrap">
+            <div class="o_sf_grid">
+                <t t-foreach="[1, 2]" t-as="ghostIdx" t-key="ghostIdx">
+                    <div class="o_sf_card o_sf_card_ghost">
+                        <div class="o_sf_card_header">
+                            <div class="o_sf_card_row1">
+                                <span class="o_sf_mo_ref">WH/MO/00001</span>
+                                <span class="o_sf_status_badge o_sf_badge_confirmed">Confirmed</span>
+                            </div>
+                            <div class="o_sf_card_row2">
+                                <span class="o_sf_product_name">Workshop Assembly Item</span>
+                                <span class="o_sf_qty_bold">1 Units</span>
+                            </div>
+                        </div>
+                        <div class="o_sf_card_body">
+                            <div class="o_sf_step_group"><div class="o_sf_step_row"><span class="o_sf_step_label">Inspect component kit</span></div></div>
+                            <div class="o_sf_step_group"><div class="o_sf_step_row"><span class="o_sf_step_label">Assemble main frame</span></div></div>
+                            <div class="o_sf_step_group"><div class="o_sf_step_row"><span class="o_sf_step_label">Print finish label</span></div></div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <div class="o_sf_empty_overlay">
+                <div class="o_sf_empty_card">
+                    <h5 class="mb-2">No orders match this view</h5>
+                    <p class="text-muted mb-3">
+                        Adjust your search filters or switch tabs to display active manufacturing work.
+                    </p>
+                    <div class="d-flex justify-content-center flex-wrap gap-2">
+                        <button
+                            t-if="this.state.config.total_mo_count &gt; this.state.config.loaded_mo_count"
+                            type="button"
+                            class="o_sf_btn_secondary"
+                            t-on-click="this.onLoadAllOrders"
+                        >
+                            Load All Manufacturing Orders
+                        </button>
+                        <button
+                            t-if="this.state.config.can_load_samples"
+                            type="button"
+                            class="o_sf_btn_primary"
+                            t-on-click="this.onLoadSamples"
+                        >
+                            Load Samples
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- ================================================================== -->
+    <!-- All Shop Floor Modals (S4, S5, S6, S9-S11, PIN, Qty, Time, Note)   -->
+    <!-- ================================================================== -->
+    <t t-name="mrp_workorder.SfModals">
+        <!-- 1. Select Operators (screens/04) -->
+        <div t-if="this.state.modal === 'select_operators'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Select Operators</h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <t t-if="this.state.allEmployees.length">
+                        <div class="o_sf_op_toggle_list">
+                            <t t-foreach="this.state.allEmployees" t-as="emp" t-key="emp.id">
+                                <t t-set="isSel" t-value="this.state.selectedOperatorIds.includes(emp.id)"/>
+                                <button
+                                    type="button"
+                                    t-attf-class="o_sf_op_toggle_btn {{ isSel ? 'selected' : '' }}"
+                                    t-on-click="() => this.toggleOperatorSelection(emp.id)"
+                                >
+                                    <span t-if="isSel" class="o_sf_op_check_circle">
+                                        <i class="oi" data-icon="check"/>
+                                    </span>
+                                    <t t-else="">
+                                        <t t-set="size" t-value="'md'"/>
+                                        <t t-call="mrp_workorder.SfAvatar"/>
+                                    </t>
+                                    <span t-out="emp.name"/>
+                                </button>
+                            </t>
+                        </div>
+                    </t>
+                    <div t-else="" class="text-center py-4">
+                        <p class="text-muted mb-3">
+                            No employee profiles exist in this company yet. Create an employee to assign operators in Shop Floor.
+                        </p>
+                    </div>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <t t-if="this.state.allEmployees.length">
+                        <button type="button" class="o_sf_btn_primary" t-on-click="this.confirmSelectOperators">
+                            Done
+                        </button>
+                    </t>
+                    <t t-else="">
+                        <button
+                            t-if="this.state.config.is_hr_officer"
+                            type="button"
+                            class="o_sf_btn_primary"
+                            t-on-click="this.openCreateEmployee"
+                        >
+                            Create Employee
+                        </button>
+                        <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">
+                            Discard
+                        </button>
+                    </t>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. PIN Keypad Dialog (headerless medium modal) -->
+        <div t-if="this.state.modal === 'pin'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal o_sf_modal_sm" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_body">
+                    <div class="text-center fw-semibold mb-3" t-out="this.state.pinTarget ? this.state.pinTarget.name : ''"/>
+                    <div t-attf-class="o_sf_pin_display {{ !this.state.pinBuffer ? 'empty' : '' }}">
+                        <t t-if="this.state.pinBuffer" t-out="'•'.repeat(this.state.pinBuffer.length)"/>
+                        <t t-else="">Enter operator PIN</t>
+                    </div>
+                    <div class="o_sf_pin_grid">
+                        <t t-foreach="['1','2','3','4','5','6','7','8','9']" t-as="digit" t-key="digit">
+                            <button type="button" class="o_sf_pin_key" t-on-click="() => this.onPinDigit(digit)" t-out="digit"/>
+                        </t>
+                        <button type="button" class="o_sf_pin_key o_sf_pin_clear" t-on-click="this.onPinClear">C</button>
+                        <button type="button" class="o_sf_pin_key" t-on-click="() => this.onPinDigit('0')">0</button>
+                        <button type="button" class="o_sf_pin_key" title="Backspace" t-on-click="this.onPinBackspace">
+                            <i class="oi" data-icon="arrow_back"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <button type="button" class="o_sf_btn_primary" t-on-click="this.submitPin">Confirm</button>
+                    <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">Discard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Select Work Centers (screens/06, multi or single-radio move mode) -->
+        <div t-if="this.state.modal === 'select_workcenters'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div t-attf-class="o_sf_modal {{ this.state.workcenters.length ? 'o_sf_modal_lg' : 'o_sf_modal_sm' }}" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4 t-out="this.state.wcModalMode === 'move' ? 'Move to Work Center' : 'Select Work Centers'"/>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <t t-if="this.state.workcenters.length">
+                        <div class="o_sf_wc_select_grid">
+                            <t t-foreach="this.state.workcenters" t-as="wc" t-key="wc.id">
+                                <t t-set="isChecked" t-value="this.state.selectedWcIds.includes(wc.id)"/>
+                                <button
+                                    type="button"
+                                    t-attf-class="o_sf_wc_tile {{ isChecked ? 'selected' : '' }}"
+                                    t-on-click="() => this.toggleWcSelection(wc.id)"
+                                >
+                                    <span class="text-truncate" t-out="wc.name"/>
+                                    <span t-attf-class="o_sf_wc_checkbox {{ isChecked ? 'checked' : '' }} {{ this.state.wcModalMode === 'move' ? 'radio' : '' }}">
+                                        <i t-if="isChecked" class="oi" data-icon="check"/>
+                                    </span>
+                                </button>
+                            </t>
+                        </div>
+                    </t>
+                    <div t-else="" class="text-center py-3">
+                        <p class="text-muted mb-0">
+                            No work centers are configured yet. Create your first work center or configure tabs later.
+                        </p>
+                    </div>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <t t-if="this.state.workcenters.length">
+                        <button
+                            type="button"
+                            class="o_sf_btn_primary"
+                            t-att-disabled="this.state.wcModalMode === 'move' &amp;&amp; !this.state.selectedWcIds.length"
+                            t-on-click="this.confirmSelectWorkcenters"
+                        >
+                            Confirm
+                        </button>
+                        <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">
+                            Discard
+                        </button>
+                    </t>
+                    <t t-else="">
+                        <button type="button" class="o_sf_btn_primary" t-on-click="this.onCreateNewWorkcenter">
+                            Create new work center
+                        </button>
+                        <button type="button" class="o_sf_btn_secondary" t-on-click="this.onConfigureLater">
+                            Configure later
+                        </button>
+                    </t>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Card Options Menu & Submenus (screens/05) -->
+        <div t-if="this.state.modal === 'options'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <div class="d-flex align-items-center gap-2">
+                        <button
+                            t-if="this.state.optionsSubmenu !== 'root'"
+                            type="button"
+                            class="o_sf_btn_secondary"
+                            t-on-click="this.onOptionsBack"
+                        >
+                            Back
+                        </button>
+                        <h4 t-out="this.optionsModalTitle"/>
+                    </div>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <!-- Root 2-column grid -->
+                    <t t-if="this.state.optionsSubmenu === 'root'">
+                        <div class="o_sf_options_grid">
+                            <button type="button" class="o_sf_option_tile" t-on-click="this.onOptRegisterProduction">
+                                <i class="oi" data-icon="add"/>
+                                <span>Register Quantity / Lot</span>
+                            </button>
+                            <button type="button" class="o_sf_option_tile" t-on-click="this.onOptScrap">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="16 3 21 3 21 8"/>
+                                    <line x1="4" y1="20" x2="21" y2="3"/>
+                                    <polyline points="21 16 21 21 16 21"/>
+                                    <line x1="15" y1="15" x2="21" y2="21"/>
+                                    <line x1="4" y1="4" x2="9" y2="9"/>
+                                </svg>
+                                <span>Scrap</span>
+                            </button>
+                            <button
+                                t-if="this.state.optionsTargetKind === 'wo'"
+                                type="button"
+                                class="o_sf_option_tile"
+                                t-on-click="() => this.state.optionsSubmenu = 'routing'"
+                            >
+                                <i class="oi" data-icon="share"/>
+                                <span>Modify Routing</span>
+                            </button>
+                            <button
+                                t-elif="this.state.config.has_workorders"
+                                type="button"
+                                class="o_sf_option_tile"
+                                t-on-click="this.onOptAddWorkorder"
+                            >
+                                <i class="oi" data-icon="add"/>
+                                <span>Add Work Order</span>
+                            </button>
+                            <button type="button" class="o_sf_option_tile" t-on-click="this.onOptAddComponent">
+                                <i class="oi" data-icon="add"/>
+                                <span>Add Component</span>
+                            </button>
+                            <button
+                                t-if="this.state.config.has_byproducts"
+                                type="button"
+                                class="o_sf_option_tile"
+                                t-on-click="this.onOptAddByproduct"
+                            >
+                                <i class="oi" data-icon="add"/>
+                                <span>Add By-product</span>
+                            </button>
+                            <button
+                                t-if="this.state.config.is_regular_user"
+                                type="button"
+                                class="o_sf_option_tile"
+                                t-on-click="this.onOptOpenMo"
+                            >
+                                <i class="oi" data-icon="open_in_new"/>
+                                <span>Open Manufacturing Order</span>
+                            </button>
+                            <button
+                                t-if="this.state.optionsTargetKind === 'wo'"
+                                type="button"
+                                class="o_sf_option_tile"
+                                t-on-click="() => this.state.optionsSubmenu = 'instructions'"
+                            >
+                                <i class="oi oi-filled" data-icon="edit"/>
+                                <span>Update Instructions</span>
+                            </button>
+                            <button
+                                t-else=""
+                                type="button"
+                                class="o_sf_option_tile"
+                                t-on-click="this.onOptLogNote"
+                            >
+                                <i class="oi oi-filled" data-icon="edit"/>
+                                <span>Log Note</span>
+                            </button>
+                            <button
+                                t-if="this.state.optionsTargetKind === 'wo'"
+                                type="button"
+                                class="o_sf_option_tile"
+                                t-on-click="this.onOptUpdateTimeSpent"
+                            >
+                                <i class="oi" data-icon="schedule"/>
+                                <span>Update Time Spent</span>
+                            </button>
+                        </div>
+
+                        <button
+                            t-if="this.state.optionsTargetKind === 'wo'"
+                            type="button"
+                            t-attf-class="o_sf_option_block_btn {{ this.state.optionsTarget.workcenter_blocked ? 'o_sf_option_unblock' : '' }}"
+                            t-on-click="this.onOptBlockUnblock"
+                        >
+                            <t t-out="this.state.optionsTarget.workcenter_blocked ? 'Unblock' : 'Block'"/>
+                        </button>
+                    </t>
+
+                    <!-- Modify Routing Submenu -->
+                    <t t-elif="this.state.optionsSubmenu === 'routing'">
+                        <button type="button" class="o_sf_submenu_item" t-on-click="this.onOptMoveWorkcenter">
+                            <span>Move to work center</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                        <button type="button" class="o_sf_submenu_item" t-on-click="this.onOptAddWorkorder">
+                            <span>Add Work Order</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                    </t>
+
+                    <!-- Update Instructions Submenu -->
+                    <t t-elif="this.state.optionsSubmenu === 'instructions'">
+                        <button type="button" class="o_sf_submenu_item" t-on-click="this.onOptLogNote">
+                            <span>Add Note</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                        <button type="button" class="o_sf_submenu_item" t-on-click="() => this.state.optionsSubmenu = 'steps'">
+                            <span>Add/Modify Step</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                    </t>
+
+                    <!-- Add/Modify Step Submenu -->
+                    <t t-elif="this.state.optionsSubmenu === 'steps'">
+                        <button type="button" class="o_sf_submenu_item" t-on-click="() => this.startProposeStepFlow('update_step')">
+                            <span>Update Instructions</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                        <button type="button" class="o_sf_submenu_item" t-on-click="() => this.startProposeStepFlow('remove_step')">
+                            <span>Delete a Step</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                        <button type="button" class="o_sf_submenu_item" t-on-click="this.onOptAddStep">
+                            <span>Add a Step</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                        <button type="button" class="o_sf_submenu_item" t-on-click="() => this.startProposeStepFlow('set_picture')">
+                            <span>Add a New picture</span>
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                    </t>
+
+                    <!-- Step Picker for Update/Delete/Picture Feedback -->
+                    <t t-elif="this.state.optionsSubmenu === 'pick_step'">
+                        <t t-foreach="this.state.optionsTarget.steps" t-as="st" t-key="st.id">
+                            <button type="button" class="o_sf_submenu_item" t-on-click="() => this.openProposeChangeWizard(st.id)">
+                                <span t-out="st.title"/>
+                                <i class="oi" data-icon="chevron_right"/>
+                            </button>
+                        </t>
+                    </t>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Fullscreen Instructions & Embedded PDF Viewer (screens/10) -->
+        <div t-if="this.state.modal === 'instructions'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal o_sf_modal_fs" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Instructions</h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_instr_body">
+                    <div
+                        t-if="this.state.instructionData.note"
+                        class="o_sf_instr_note"
+                        t-out="this.asMarkup(this.state.instructionData.note)"
+                    />
+                    <iframe
+                        t-if="this.state.instructionData.pdfViewerUrl"
+                        class="o_sf_instr_pdf"
+                        t-att-src="this.state.instructionData.pdfViewerUrl"
+                        title="Instruction Worksheet PDF"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Register Production Dialog (screens/11) -->
+        <div t-if="this.state.modal === 'register_production'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Register Production: <t t-out="this.state.regProd.product_name"/></h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <div class="o_sf_reg_grid">
+                        <label class="fw-medium">Quantity Produced</label>
+                        <div class="d-flex align-items-center gap-2">
+                            <input
+                                type="number"
+                                step="any"
+                                class="o_sf_underline_input"
+                                style="width: 96px;"
+                                t-att-readonly="this.state.regProd.readonly_qty"
+                                t-att-value="this.state.regProd.qty_produced"
+                                t-on-input="(ev) => this.state.regProd.qty_produced = ev.target.value"
+                            />
+                            <span>/ <t t-out="this.fmtTwoDec(this.state.regProd.qty_target)"/> <t t-out="this.state.regProd.uom_name"/></span>
+                        </div>
+
+                        <t t-if="this.state.config.has_lots &amp;&amp; this.state.regProd.tracking !== 'none'">
+                            <label class="fw-medium" t-out="this.state.regProd.tracking === 'serial' ? 'Serial' : 'Lot'"/>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <div class="d-flex flex-wrap align-items-center gap-1 flex-grow-1" style="border-bottom: 2px solid var(--o-sf-teal); padding-bottom: 4px;">
+                                    <t t-foreach="this.state.regProd.lot_ids" t-as="lotItem" t-key="lotItem.id">
+                                        <span class="o_sf_facet">
+                                            <span class="px-2" t-out="lotItem.name"/>
+                                            <button type="button" class="o_sf_facet_remove" t-on-click="() => this.removeRegLot(lotItem.id)">
+                                                <i class="oi" data-icon="close_small"/>
+                                            </button>
+                                        </span>
+                                    </t>
+                                    <input
+                                        type="text"
+                                        class="o_sf_search_input"
+                                        list="sf_reg_lot_datalist"
+                                        placeholder="Select or type..."
+                                        t-att-value="this.state.regProd.lotDraft"
+                                        t-on-input="(ev) => this.state.regProd.lotDraft = ev.target.value"
+                                        t-on-keydown="this.onRegLotKeydown"
+                                    />
+                                    <datalist id="sf_reg_lot_datalist">
+                                        <t t-foreach="this.state.regProd.available_lots" t-as="al" t-key="al.id">
+                                            <option t-att-value="al.name"/>
+                                        </t>
+                                    </datalist>
+                                </div>
+                                <button
+                                    t-if="!this.state.regProd.lot_ids.length"
+                                    type="button"
+                                    class="o_sf_btn_primary"
+                                    t-on-click="this.onGenerateLot"
+                                >
+                                    <t t-out="this.state.regProd.tracking === 'serial' ? 'Generate Serial' : 'Generate Lot'"/>
+                                </button>
+                                <button
+                                    t-else=""
+                                    type="button"
+                                    class="o_sf_btn_secondary"
+                                    t-on-click="this.onClearLot"
+                                >
+                                    Clear
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <button type="button" class="o_sf_btn_primary" t-on-click="this.onValidateRegisterProduction">
+                        Validate
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Select Stock Quant Modal -->
+        <div t-if="this.state.modal === 'select_quant'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Select Stock Quant: <t t-out="this.state.quantData.product_name"/></h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <div class="input-group mb-3">
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Scan or enter lot / serial number..."
+                            t-att-value="this.state.quantData.scanDraft"
+                            t-on-input="(ev) => this.state.quantData.scanDraft = ev.target.value"
+                            t-on-keydown="this.onScanQuantKeydown"
+                        />
+                        <button type="button" class="btn btn-primary" t-on-click="this.onScanQuantManual">
+                            Use Lot/SN
+                        </button>
+                    </div>
+                    <t t-if="this.state.quantData.quants.length">
+                        <div class="o_sf_op_toggle_list">
+                            <t t-foreach="this.state.quantData.quants" t-as="q" t-key="q.id">
+                                <button type="button" class="o_sf_op_toggle_btn justify-content-between" t-on-click="() => this.onPickQuant(q)">
+                                    <span>
+                                        <strong t-out="q.lot_name || 'Untracked'"/>
+                                        <span class="text-muted ms-2" t-out="q.location_name"/>
+                                    </span>
+                                    <span class="fw-bold"><t t-out="this.fmtQty(q.quantity)"/> <t t-out="this.state.quantData.uom_name"/></span>
+                                </button>
+                            </t>
+                        </div>
+                    </t>
+                    <p t-else="" class="text-muted text-center py-3">
+                        No available stock quants found in source location. Enter a lot or serial number above to register one directly.
+                    </p>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Quantity Modal (for untracked moves and tracked move lines) -->
+        <div t-if="this.state.modal === 'quantity'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal o_sf_modal_sm" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Quantity</h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <div class="mb-2 fw-medium" t-out="this.state.qtyModal.label"/>
+                    <div class="d-flex align-items-center gap-2">
+                        <input
+                            type="number"
+                            step="any"
+                            min="0"
+                            class="form-control"
+                            t-att-value="this.state.qtyModal.value"
+                            t-on-input="(ev) => this.state.qtyModal.value = ev.target.value"
+                            t-on-keydown="this.onQtyModalKeydown"
+                        />
+                        <span class="text-muted" t-out="this.state.qtyModal.uom"/>
+                    </div>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <button type="button" class="o_sf_btn_primary" t-on-click="this.onApplyQuantityModal">Apply</button>
+                    <button
+                        t-if="this.state.qtyModal.kind === 'move_line'"
+                        type="button"
+                        class="o_sf_btn_danger"
+                        t-on-click="this.onRemoveMoveLineModal"
+                    >
+                        Remove
+                    </button>
+                    <button type="button" class="o_sf_btn_secondary ms-auto" t-on-click="this.closeModal">Discard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Update Employee Time Spent Modal -->
+        <div t-if="this.state.modal === 'time_spent'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal o_sf_modal_sm" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Update Employee Time Spent</h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <label class="form-label fw-medium">Duration</label>
+                    <input
+                        type="text"
+                        t-attf-class="form-control {{ this.timeSpentPreview === null ? 'is-invalid' : '' }}"
+                        placeholder="e.g. 12m 30s"
+                        t-att-value="this.state.timeSpent.draft"
+                        t-on-input="(ev) => this.state.timeSpent.draft = ev.target.value"
+                        t-on-keydown="this.onTimeSpentKeydown"
+                    />
+                    <div t-if="this.timeSpentPreview !== null" class="mt-2 small text-muted">
+                        Formatted duration: <strong t-out="this.timeSpentPreview"/>
+                    </div>
+                    <div t-else="" class="invalid-feedback d-block">
+                        Enter a valid duration such as 12m 30s or 01:15.
+                    </div>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <button type="button" class="o_sf_btn_primary" t-on-click="this.onSaveTimeSpent">Update Duration</button>
+                    <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">Discard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. Notes Editor Modal -->
+        <div t-if="this.state.modal === 'note'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Notes</h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <textarea
+                        rows="5"
+                        class="form-control"
+                        placeholder="Enter shop floor production notes..."
+                        t-att-value="this.state.noteModal.draft"
+                        t-on-input="(ev) => this.state.noteModal.draft = ev.target.value"
+                    />
+                </div>
+                <div class="o_sf_modal_footer">
+                    <button type="button" class="o_sf_btn_primary" t-on-click="this.onSaveNoteModal">Save</button>
+                    <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">Discard</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 11. Confirm Permanent Demo Banner Removal -->
+        <div t-if="this.state.modal === 'dismiss_banner'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+            <div class="o_sf_modal o_sf_modal_sm" t-on-click.stop="() => {}">
+                <div class="o_sf_modal_header">
+                    <h4>Hide Demo Notice</h4>
+                    <button type="button" class="o_sf_icon_btn" t-on-click="this.closeModal">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_sf_modal_body">
+                    <p class="mb-0">
+                        Hide the barcode testing notice permanently for Shop Floor users?
+                        You can still print both sheets anytime from Manufacturing Settings.
+                    </p>
+                </div>
+                <div class="o_sf_modal_footer">
+                    <button type="button" class="o_sf_btn_primary" t-on-click="this.confirmDismissBanner">Confirm</button>
+                    <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

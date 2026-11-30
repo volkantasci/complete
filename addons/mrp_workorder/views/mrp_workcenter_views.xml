@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_sf_mrp_workcenter_form">
+        <field ref="mrp.mrp_workcenter_view" name="inherit_id"/>
+        <field name="model">mrp.workcenter</field>
+        <field name="name">mrp.workcenter.form.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//group[@name='costing']/div[@id='costs_hour']" position="after">
+                <label for="employee_costs_hour"/>
+                <div id="sf_employee_costs_hour">
+                    <field class="oe_inline" name="employee_costs_hour" widget="monetary"/> per employee
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='costing']" position="after">
+                <group name="sf_operations_group" string="Operations">
+                    <field name="barcode"/>
+                    <field
+                        name="employee_ids"
+                        options="{'no_create': True}"
+                        placeholder="Everyone"
+                        widget="many2many_tags"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sf_mrp_workcenter_kanban">
+        <field ref="mrp.mrp_workcenter_kanban" name="inherit_id"/>
+        <field name="model">mrp.workcenter</field>
+        <field name="name">mrp.workcenter.kanban.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//div[@name='o_wo']" position="inside">
+                <button
+                    class="btn btn-outline-primary ms-1"
+                    groups="mrp_workorder.group_mrp_wo_shop_floor"
+                    icon="desktop_windows"
+                    name="action_work_order"
+                    title="Open in Shop Floor"
+                    type="object"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.client" id="action_mrp_display">
+        <field name="target">fullscreen</field>
+        <field name="path">shop-floor</field>
+        <field name="res_model">mrp.production</field>
+        <field name="params">{'message_demo_barcodes': True}</field>
+        <field name="context">{'search_default_filter_ready': True, 'search_default_ready': True, 'search_default_progress': True}</field>
+        <field name="tag">mrp_display</field>
+        <field name="name">Shop Floor</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_view_mrp_overview">
+        <field name="code">action = env['stock.picking.type'].action_view_mrp_overview()</field>
+        <field name="state">code</field>
+        <field ref="stock.model_stock_picking_type" name="model_id"/>
+        <field name="name">Manufacturing Overview</field>
+    </record>
+
+    <menuitem
+        groups="mrp_workorder.group_mrp_wo_shop_floor"
+        id="menu_mrp_workorder_root"
+        name="Shop Floor"
+        sequence="146"
+        web_icon="base,static/img/icons/mrp_workorder.png"
+    />
+
+    <menuitem
+        action="action_mrp_display"
+        groups="mrp.group_mrp_user"
+        id="menu_shop_floor"
+        name="Shop Floor"
+        parent="menu_mrp_workorder_root"
+        sequence="1"
+    />
+
+    <menuitem
+        action="mrp.mrp_workcenter_kanban_action"
+        groups="mrp.group_mrp_routings"
+        id="menu_mrp_dashboard"
+        name="Overview"
+        parent="mrp.menu_mrp_root"
+        sequence="1"
+    />
+</odoo>

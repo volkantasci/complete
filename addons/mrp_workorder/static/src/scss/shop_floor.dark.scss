@@ -1,0 +1,79 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Dark Theme Parity for Complete Shop Floor (screens/07-shopfloor-dark.png)
+
+:root {
+    --o-sf-surface: #25262b;
+    --o-sf-canvas: #1c1d21;
+    --o-sf-border: #3c3e46;
+    --o-sf-border-strong: #4d505a;
+    --o-sf-text: #eceef1;
+    --o-sf-muted: #9da4ae;
+    --o-sf-teal: #25c4b8;
+    --o-sf-active-bg: #1f3538;
+    --o-sf-primary: #8c5c80;
+    --o-sf-primary-hover: #9f6d92;
+    --o-sf-danger: #ff6b6b;
+    --o-sf-danger-bg: #d94148;
+    --o-sf-success-bg: #229954;
+    --o-sf-warning: #f59f00;
+    --o-sf-star: #f3b229;
+    --o-sf-note-bg: #1e2024;
+    --o-sf-info-bg: #264d68;
+    --o-sf-info-text: #e1f1fa;
+    --o-sf-info-link: #4dd2e2;
+    --o-sf-chip-bg: #363940;
+    --o-sf-chip-text: #eceef1;
+    --o-sf-count-bg: #3a3d45;
+    --o-sf-count-text: #d6dae0;
+    --o-sf-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+    --o-sf-svg-stroke: #dfe3e8;
+    --o-sf-svg-fill: #25262b;
+}
+
+.o_sf_tab_btn:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.o_sf_operator_row:hover {
+    background-color: rgba(37, 196, 184, 0.08);
+}
+
+// Dark-adapted workcenter pill & count badge colors
+.o_sf_wc_color_1  { background-color: #542827; border-color: #a85651; color: #ffd0cd; }
+.o_sf_wc_color_2  { background-color: #54371c; border-color: #b87433; color: #ffe0be; }
+.o_sf_wc_color_3  { background-color: #524417; border-color: #b5942d; color: #fff1b8; }
+.o_sf_wc_color_4  { background-color: #1b4355; border-color: #3f91b5; color: #c7ecfa; }
+.o_sf_wc_color_5  { background-color: #3d2856; border-color: #8b62b8; color: #e4d1fa; }
+.o_sf_wc_color_6  { background-color: #54253e; border-color: #b35584; color: #ffd1e6; }
+.o_sf_wc_color_7  { background-color: #194741; border-color: #3ba396; color: #c4f5ef; }
+.o_sf_wc_color_8  { background-color: #214720; border-color: #539c50; color: #ccf2ca; }
+.o_sf_wc_color_9  { background-color: #223257; border-color: #5878bf; color: #d1dffa; }
+.o_sf_wc_color_10 { background-color: #363c44; border-color: #6b7685; color: #dde3ea; }
+.o_sf_wc_color_11 { background-color: #4d3321; border-color: #a37352; color: #f5dfd0; }
+
+.o_sf_btn_start {
+    background-color: transparent;
+    border-color: #a06b93;
+    color: #d7a9cc;
+
+    &:hover {
+        background-color: var(--o-sf-primary);
+        border-color: var(--o-sf-primary);
+        color: #ffffff;
+    }
+}
+
+.o_sf_btn_pause {
+    background-color: #2f3138;
+    border-color: #50545e;
+    color: #f1f3f5;
+}
+
+.o_sf_status_badge {
+    &.o_sf_badge_confirmed {
+        border-color: #38c4dd;
+        color: #4ed3eb;
+    }
+}
