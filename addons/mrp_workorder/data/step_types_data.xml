@@ -1,0 +1,55 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="ir.sequence" id="seq_sf_quality_point">
+            <field name="padding">5</field>
+            <field name="prefix">QCP</field>
+            <field name="code">quality.point</field>
+            <field name="name">Shop Floor Step Template Sequence</field>
+        </record>
+
+        <record model="ir.sequence" id="seq_sf_quality_check">
+            <field name="padding">5</field>
+            <field name="prefix">QC</field>
+            <field name="code">quality.check</field>
+            <field name="name">Shop Floor Step Instance Sequence</field>
+        </record>
+
+        <record model="quality.point.test_type" id="test_type_instructions">
+            <field name="technical_name">instructions</field>
+            <field name="name">Instructions</field>
+        </record>
+
+        <record model="quality.point.test_type" id="test_type_picture">
+            <field name="technical_name">picture</field>
+            <field name="name">Take a Picture</field>
+        </record>
+
+        <record model="quality.point.test_type" id="test_type_register_consumed_materials">
+            <field name="technical_name">register_consumed_materials</field>
+            <field name="name">Register Consumed Materials</field>
+        </record>
+
+        <record model="quality.point.test_type" id="test_type_register_production">
+            <field name="technical_name">register_production</field>
+            <field name="name">Register Production</field>
+        </record>
+
+        <record model="quality.point.test_type" id="test_type_register_byproducts">
+            <field eval="False" name="active"/>
+            <field name="technical_name">register_byproducts</field>
+            <field name="name">Register By-products</field>
+        </record>
+
+        <record model="quality.point.test_type" id="test_type_print_product_label">
+            <field name="technical_name">print_product_label</field>
+            <field name="name">Print Product Label</field>
+        </record>
+
+        <record model="quality.point.test_type" id="test_type_print_lot_label">
+            <field name="technical_name">print_lot_label</field>
+            <field name="name">Print Lot/SN Label</field>
+        </record>
+    </data>
+</odoo>

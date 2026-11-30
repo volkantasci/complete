@@ -1,0 +1,77 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_sf_additional_workorder_form">
+        <field name="model">mrp_production.additional.workorder</field>
+        <field name="name">mrp.production.additional.workorder.form.sf</field>
+        <field type="xml" name="arch">
+            <form string="Add Work Order">
+                <sheet>
+                    <field invisible="1" name="production_id"/>
+                    <field invisible="1" name="company_id"/>
+                    <group>
+                        <field name="blocked_by_workorder_id" options="{'no_create': True}"/>
+                        <field name="name" placeholder="Operation name..."/>
+                        <field name="workcenter_id" options="{'no_create': True}"/>
+                        <field
+                            name="duration_expected"
+                            options="{'unit': 'minutes', 'show_seconds': True}"
+                            widget="float_time"
+                        />
+                        <field name="date_start"/>
+                        <field
+                            name="employee_assigned_ids"
+                            options="{'no_create': True}"
+                            widget="many2many_tags"
+                        />
+                    </group>
+                </sheet>
+                <footer>
+                    <button
+                        class="btn-primary"
+                        name="add_workorder"
+                        string="Add Work Order"
+                        type="object"
+                    />
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sf_propose_change_form">
+        <field name="model">propose.change</field>
+        <field name="name">propose.change.form.sf</field>
+        <field type="xml" name="arch">
+            <form string="Update Instructions">
+                <sheet>
+                    <field invisible="1" name="workorder_id"/>
+                    <field invisible="1" name="change_type"/>
+                    <group>
+                        <field name="step_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field invisible="change_type != 'update_step'" name="title"/>
+                        <field invisible="change_type != 'update_step'" name="note"/>
+                        <field
+                            invisible="change_type != 'set_picture'"
+                            name="picture"
+                            widget="image"
+                        />
+                        <field
+                            name="comment"
+                            placeholder="Explain why this instruction update is recommended..."
+                        />
+                    </group>
+                </sheet>
+                <footer>
+                    <button
+                        class="btn-primary"
+                        name="process"
+                        string="Confirm"
+                        type="object"
+                    />
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

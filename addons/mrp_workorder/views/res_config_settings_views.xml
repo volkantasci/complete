@@ -1,0 +1,59 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_sf_res_config_settings_form">
+        <field ref="mrp.res_config_settings_view_form" name="inherit_id"/>
+        <field name="model">res.config.settings</field>
+        <field name="name">res.config.settings.form.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//div[@id='workorder_settings_workcenters']//button" position="before">
+                <div class="mb-1">
+                    <button
+                        class="btn-link d-block px-0"
+                        icon="print"
+                        name="action_print_shop_floor_demo_sheet"
+                        string="Print Shop Floor demo sheet"
+                        type="object"
+                    />
+                    <button
+                        class="btn-link d-block px-0"
+                        icon="print"
+                        name="action_print_shop_floor_barcode_commands"
+                        string="Print barcode commands"
+                        type="object"
+                    />
+                </div>
+            </xpath>
+            <xpath expr="//setting[@id='process_mrp_barcodes']" position="before">
+                <setting
+                    help="Manage and execute manufacturing orders from the dedicated Shop Floor workspace"
+                    id="sf_shop_floor_setting"
+                    string="Shop Floor"
+                >
+                    <field name="group_mrp_wo_shop_floor"/>
+                    <div class="content-group mt-2" invisible="not group_mrp_wo_shop_floor">
+                        <div class="row align-items-baseline">
+                            <label
+                                class="col-lg-7 o_light_label"
+                                for="wo_shop_floor_maximum_card_count"
+                                string="Maximum number of cards per page"
+                            />
+                            <field
+                                class="col-lg-3"
+                                name="wo_shop_floor_maximum_card_count"
+                            />
+                        </div>
+                    </div>
+                </setting>
+                <setting
+                    help="Show live elapsed duration timers on work order cards in Shop Floor"
+                    id="sf_timer_setting"
+                    invisible="not group_mrp_routings"
+                    string="Timer"
+                >
+                    <field name="group_mrp_wo_tablet_timer"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

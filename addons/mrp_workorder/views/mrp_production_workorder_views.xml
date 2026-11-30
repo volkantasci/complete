@@ -1,0 +1,112 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_sf_mrp_production_form">
+        <field ref="mrp.mrp_production_form_view" name="inherit_id"/>
+        <field name="model">mrp.production</field>
+        <field name="name">mrp.production.form.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button"
+                    groups="mrp_workorder.group_mrp_wo_shop_floor"
+                    icon="desktop_windows"
+                    invisible="state not in ('confirmed', 'progress', 'to_close')"
+                    name="action_open_shop_floor"
+                    type="object"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Shop Floor</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sf_mrp_workorder_form">
+        <field ref="mrp.mrp_production_workorder_form_view_inherit" name="inherit_id"/>
+        <field name="model">mrp.workorder</field>
+        <field name="name">mrp.workorder.form.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button"
+                    groups="mrp_workorder.group_mrp_wo_shop_floor"
+                    icon="desktop_windows"
+                    invisible="state in ('done', 'cancel')"
+                    name="action_open_mes"
+                    type="object"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Open Shop Floor</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='workcenter_id']" position="after">
+                <field
+                    name="employee_assigned_ids"
+                    options="{'no_create': True}"
+                    string="Assigned Operators"
+                    widget="many2many_tags"
+                />
+            </xpath>
+            <xpath expr="//page[@name='time_tracking']//field[@name='user_id']" position="before">
+                <field name="employee_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_mrp_production_filter_shop_floor">
+        <field name="model">mrp.production</field>
+        <field name="name">mrp.production.search.shop.floor</field>
+        <field type="xml" name="arch">
+            <search string="Shop Floor Search">
+                <field
+                    filter_domain="['|', ('name', 'ilike', self), ('origin', 'ilike', self)]"
+                    name="name"
+                    string="Manufacturing Order"
+                />
+                <field name="product_id" string="Product"/>
+                <field name="product_description_variants" string="Variant Attributes"/>
+                <field
+                    filter_domain="[('move_raw_ids.product_id', 'ilike', self)]"
+                    name="move_raw_ids"
+                    string="Component"
+                />
+                <field
+                    filter_domain="[('workorder_ids.workcenter_id', 'ilike', self)]"
+                    name="workorder_ids"
+                    string="Work Center"
+                />
+                <field name="origin" string="Source Document"/>
+                <field name="picking_type_id" string="Operation Type"/>
+                <filter
+                    domain="[('reservation_state', '=', 'waiting')]"
+                    name="waiting"
+                    string="MO Pending"
+                />
+                <filter
+                    domain="[('reservation_state', '=', 'assigned')]"
+                    name="filter_ready"
+                    string="MO Ready"
+                />
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_production_view_form_log_note">
+        <field name="model">mrp.production</field>
+        <field name="name">mrp.production.form.log.note.sf</field>
+        <field type="xml" name="arch">
+            <form string="Notes">
+                <sheet>
+                    <field name="note" nolabel="1" placeholder="Add production notes visible to Shop Floor operators..."/>
+                </sheet>
+                <footer>
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

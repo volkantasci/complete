@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_sf_picking_type_form">
+        <field ref="stock.view_picking_type_form" name="inherit_id"/>
+        <field name="model">stock.picking.type</field>
+        <field name="name">stock.picking.type.form.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    groups="mrp.group_mrp_routings"
+                    invisible="code != 'mrp_operation'"
+                    name="shop_floor"
+                    string="Shop Floor"
+                >
+                    <group>
+                        <group string="Shop Floor Behaviour">
+                            <field
+                                groups="stock.group_production_lot"
+                                name="prefill_shop_floor_lots"
+                            />
+                            <field name="auto_close_production"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

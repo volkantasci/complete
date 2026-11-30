@@ -1,0 +1,108 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_sf_quality_point_form">
+        <field name="model">quality.point</field>
+        <field name="name">quality.point.form.sf</field>
+        <field type="xml" name="arch">
+            <form string="Operation Step">
+                <sheet>
+                    <field invisible="1" name="bom_id"/>
+                    <field invisible="1" name="test_type"/>
+                    <field invisible="1" name="company_id"/>
+                    <field invisible="1" name="worksheet_filename"/>
+                    <div class="oe_title">
+                        <label for="title"/>
+                        <h1>
+                            <field name="title" placeholder="Step title..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="test_type_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field
+                                invisible="test_type != 'register_consumed_materials'"
+                                name="bom_line_id"
+                                required="test_type == 'register_consumed_materials'"
+                            />
+                            <field
+                                invisible="test_type != 'register_byproducts'"
+                                name="byproduct_id"
+                                required="test_type == 'register_byproducts'"
+                            />
+                            <field
+                                invisible="test_type != 'print_product_label'"
+                                name="product_label_format"
+                            />
+                            <field
+                                invisible="test_type != 'print_lot_label'"
+                                name="lot_label_format"
+                            />
+                        </group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="operation_id" readonly="context.get('default_operation_id', False)"/>
+                            <field groups="base.group_multi_company" name="company_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="instructions_note" string="Instructions">
+                            <field name="note" nolabel="1" placeholder="Write clear operator instructions..."/>
+                        </page>
+                        <page name="worksheet_attachment" string="Attachment">
+                            <field filename="worksheet_filename" name="worksheet_document" widget="pdf_viewer"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sf_quality_point_worksheet_preview">
+        <field name="model">quality.point</field>
+        <field name="name">quality.point.worksheet.preview.sf</field>
+        <field type="xml" name="arch">
+            <form create="0" delete="0" edit="0" string="Attachment Preview">
+                <sheet>
+                    <field invisible="1" name="worksheet_filename"/>
+                    <field name="worksheet_document" readonly="1" widget="pdf_viewer"/>
+                </sheet>
+                <footer>
+                    <button class="btn-secondary" special="cancel" string="Close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sf_quality_check_add_step_form">
+        <field name="model">quality.check</field>
+        <field name="name">quality.check.add.step.form.sf</field>
+        <field type="xml" name="arch">
+            <form string="Add a Step">
+                <sheet>
+                    <field invisible="1" name="workorder_id"/>
+                    <field invisible="1" name="production_id"/>
+                    <field invisible="1" name="product_id"/>
+                    <field invisible="1" name="company_id"/>
+                    <field invisible="1" name="test_type"/>
+                    <group>
+                        <field name="title" placeholder="Step title..." required="1"/>
+                        <field name="test_type_id" options="{'no_create': True, 'no_open': True}"/>
+                        <field invisible="test_type != 'register_consumed_materials'" name="component_id"/>
+                        <field name="note" placeholder="Describe the step guidance..."/>
+                        <field name="worksheet_document" widget="pdf_viewer"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button
+                        class="btn-primary"
+                        name="add_check_in_chain"
+                        string="Add Step"
+                        type="object"
+                    />
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

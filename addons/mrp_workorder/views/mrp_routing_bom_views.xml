@@ -1,0 +1,78 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_sf_mrp_routing_workcenter_form">
+        <field ref="mrp.mrp_routing_workcenter_form_view" name="inherit_id"/>
+        <field name="model">mrp.routing.workcenter</field>
+        <field name="name">mrp.routing.workcenter.form.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//group[@name='workorder']/field[@name='company_id']" position="before">
+                <field groups="base.group_no_one" name="employee_ratio"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field invisible="1" name="default_picking_type_ids"/>
+                <notebook>
+                    <page name="instructions" string="Instructions">
+                        <field
+                            context="{
+                                'default_operation_id': id,
+                                'default_company_id': company_id,
+                                'default_picking_type_ids': default_picking_type_ids,
+                                'form_view_ref': 'mrp_workorder.view_sf_quality_point_form',
+                            }"
+                            name="quality_point_ids"
+                            nolabel="1"
+                        >
+                            <list string="Instructions">
+                                <field name="sequence" widget="handle"/>
+                                <field name="title" string="Title"/>
+                                <field name="test_type_id" string="Type"/>
+                                <field name="name" string="Reference"/>
+                                <field column_invisible="1" name="worksheet_document"/>
+                                <button
+                                    class="btn-link"
+                                    invisible="not worksheet_document"
+                                    name="action_view_worksheet_document"
+                                    string="Attachment"
+                                    type="object"
+                                />
+                            </list>
+                        </field>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sf_mrp_bom_form">
+        <field ref="mrp.mrp_bom_form_view" name="inherit_id"/>
+        <field name="model">mrp.bom</field>
+        <field name="name">mrp.bom.form.sf.inherit</field>
+        <field type="xml" name="arch">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button"
+                    groups="mrp.group_mrp_routings"
+                    icon="settings"
+                    name="action_open_bom_operations"
+                    type="object"
+                >
+                    <div class="o_stat_info">
+                        <div class="d-flex align-items-baseline gap-1">
+                            <span class="o_stat_value">
+                                <field name="operation_count"/>
+                            </span>
+                            <span class="o_stat_text">Operations</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-1">
+                            <span class="o_stat_value">
+                                <field name="quality_point_count"/>
+                            </span>
+                            <span class="o_stat_text">Instructions</span>
+                        </div>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
