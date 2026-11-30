@@ -1,0 +1,101 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_studio_export_wizard" model="ir.actions.act_window">
+        <field name="name">Studio Export</field>
+        <field name="res_model">studio.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="view_studio_export_model_list" model="ir.ui.view">
+        <field name="name">studio.export.model.list</field>
+        <field name="model">studio.export.model</field>
+        <field name="arch" type="xml">
+            <list string="Models to Export" editable="bottom">
+                <header>
+                    <button name="action_preset" type="object" string="Preset" class="btn-secondary"/>
+                    <button name="%(action_studio_export_wizard)d" type="action" string="Export" class="btn-primary"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="model_id"/>
+                <field name="domain"/>
+                <field name="records_count"/>
+                <field name="is_demo_data"/>
+                <field name="updatable"/>
+                <field name="include_attachment"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_studio_export_model_form" model="ir.ui.view">
+        <field name="name">studio.export.model.form</field>
+        <field name="model">studio.export.model</field>
+        <field name="arch" type="xml">
+            <form string="Model Export Configuration">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="model_id"/>
+                            <field name="sequence"/>
+                            <field name="records_count"/>
+                        </group>
+                        <group>
+                            <field name="is_demo_data"/>
+                            <field name="updatable"/>
+                            <field name="include_attachment"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="domain"/>
+                        <field name="excluded_fields" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_models_to_export" model="ir.actions.act_window">
+        <field name="name">Studio Export</field>
+        <field name="res_model">studio.export.model</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_studio_export_wizard_form" model="ir.ui.view">
+        <field name="name">studio.export.wizard.form</field>
+        <field name="model">studio.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Studio Export">
+                <div class="alert alert-info mb-3" role="status">
+                    Studio Customizations will be exported
+                </div>
+                <div class="mb-3">
+                    <button
+                        name="action_configure_models"
+                        type="object"
+                        class="btn btn-link px-0"
+                        string="&#8594; Configure data and demo data to export"
+                    />
+                </div>
+                <group invisible="not additional_models">
+                    <field name="include_additional_data"/>
+                    <field name="include_demo_data"/>
+                    <field name="additional_models" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="do_export" type="object" string="Export" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_studio_export"
+        name="Studio Export"
+        parent="base.menu_custom"
+        action="action_models_to_export"
+        sequence="55"
+        groups="base.group_system"
+    />
+</odoo>

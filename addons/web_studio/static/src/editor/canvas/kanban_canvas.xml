@@ -1,0 +1,59 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.KanbanCanvas">
+        <div class="o_studio_kanban_canvas">
+            <div>
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    t-on-click="() => this.props.onAddButton('kanban_header')"
+                >
+                    Add button
+                </button>
+            </div>
+
+            <div class="o_studio_kanban_grid">
+                <!-- Single active live preview card (S7) -->
+                <div
+                    class="o_studio_kanban_active_card"
+                    t-on-dragover.prevent="() => this.setDragOver(true)"
+                    t-on-dragleave="() => this.setDragOver(false)"
+                    t-on-drop.prevent="this.onDropCard"
+                >
+                    <div
+                        t-if="this.parsed.hasAside"
+                        class="border rounded p-2 d-flex align-items-center justify-content-center text-muted"
+                        style="width: 68px; flex-shrink: 0;"
+                    >
+                        <i class="oi oi-2x" data-icon="image"/>
+                    </div>
+                    <div class="flex-grow-1 d-flex flex-column gap-2">
+                        <t t-foreach="this.parsed.cardFields" t-as="cf" t-key="cf.key">
+                            <div
+                                class="border rounded px-2 py-1 small o_studio_editable_node"
+                                t-att-class="{
+                                    'fw-bold': cf_index === 0,
+                                    'o_studio_selected': this.isSelected(cf.xpath),
+                                }"
+                                t-on-click.stop="() => this.props.onSelectNode(cf)"
+                                t-out="this.formatCardValue(cf)"
+                            />
+                        </t>
+                        <div
+                            class="o_studio_drop_hook"
+                            t-att-class="{ 'o_drag_active': this.state.dragOver }"
+                        />
+                    </div>
+                </div>
+
+                <!-- Muted skeleton placeholder cards (S7) -->
+                <div class="o_studio_kanban_skeleton"/>
+                <div class="o_studio_kanban_skeleton"/>
+                <div class="o_studio_kanban_skeleton"/>
+                <div class="o_studio_kanban_skeleton"/>
+                <div class="o_studio_kanban_skeleton"/>
+            </div>
+        </div>
+    </t>
+</templates>

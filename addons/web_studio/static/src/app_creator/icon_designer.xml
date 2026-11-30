@@ -1,0 +1,143 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.IconDesigner">
+        <div class="o_studio_icon_designer">
+            <div t-if="!this.props.readonly" class="small text-muted">Design your Icon</div>
+            <div class="o_studio_icon_stage">
+                <div
+                    class="o_studio_icon_preview"
+                    t-att-style="'background:' + this.props.backgroundColor"
+                >
+                    <img
+                        t-if="this.props.uploadedDataUrl"
+                        t-att-src="this.props.uploadedDataUrl"
+                        alt="App icon preview"
+                    />
+                    <i
+                        t-else=""
+                        class="oi"
+                        style="font-size: 56px; line-height: 1;"
+                        t-att-data-icon="this.props.iconGlyph"
+                        t-att-style="'font-size: 56px; line-height: 1; color:' + this.props.iconColor"
+                    />
+                </div>
+
+                <div t-if="!this.props.readonly" class="o_studio_icon_controls">
+                    <button
+                        type="button"
+                        class="o_studio_swatch_btn"
+                        title="Background color"
+                        t-att-style="'background:' + this.props.backgroundColor"
+                        t-on-click="() => this.togglePicker('bg')"
+                    />
+                    <button
+                        type="button"
+                        class="o_studio_swatch_btn"
+                        title="Icon color"
+                        t-att-style="'background:' + this.props.iconColor"
+                        t-on-click="() => this.togglePicker('fg')"
+                    />
+                    <button
+                        type="button"
+                        class="o_studio_swatch_btn bg-white text-dark"
+                        title="Choose icon"
+                        t-on-click="() => this.togglePicker('glyph')"
+                    >
+                        <i class="oi" t-att-data-icon="this.props.iconGlyph"/>
+                    </button>
+                </div>
+            </div>
+
+            <div t-if="!this.props.readonly" class="small">
+                <span class="text-muted">or </span>
+                <input
+                    type="file"
+                    accept="image/*"
+                    class="d-none"
+                    t-ref="this.uploadRef"
+                    t-on-change="this.onUploadFile"
+                />
+                <button
+                    type="button"
+                    class="o_studio_upload_link"
+                    t-on-click="this.triggerUpload"
+                >
+                    upload it
+                </button>
+            </div>
+
+            <div t-if="this.state.openPicker === 'bg'" class="o_studio_picker_popover">
+                <div class="small fw-semibold mb-2">Background Color</div>
+                <div class="o_studio_color_grid">
+                    <t t-foreach="this.bgSwatches" t-as="col" t-key="col">
+                        <button
+                            type="button"
+                            class="o_studio_color_dot"
+                            t-att-style="'background:' + col"
+                            t-on-click="() => this.selectBg(col)"
+                        />
+                    </t>
+                </div>
+            </div>
+
+            <div t-if="this.state.openPicker === 'fg'" class="o_studio_picker_popover">
+                <div class="small fw-semibold mb-2">Icon Color</div>
+                <div class="o_studio_color_grid">
+                    <t t-foreach="this.fgSwatches" t-as="col" t-key="col">
+                        <button
+                            type="button"
+                            class="o_studio_color_dot"
+                            t-att-style="'background:' + col"
+                            t-on-click="() => this.selectFg(col)"
+                        />
+                    </t>
+                </div>
+            </div>
+
+            <div t-if="this.state.openPicker === 'glyph'" class="o_studio_picker_popover">
+                <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    placeholder="Search icons..."
+                    t-att-value="this.state.search"
+                    t-on-input="this.onSearchInput"
+                />
+                <div class="o_studio_glyph_grid">
+                    <t t-foreach="this.filteredGlyphs" t-as="g" t-key="g.name">
+                        <button
+                            type="button"
+                            class="o_studio_glyph_btn"
+                            t-att-title="g.label"
+                            t-on-click="() => this.selectGlyph(g.name)"
+                        >
+                            <i class="oi" t-att-data-icon="g.name"/>
+                        </button>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web_studio.EditAppIconDialog">
+        <Dialog title="'Edit Application Icon'" size="'sm'">
+            <div class="py-3 d-flex justify-content-center bg-dark rounded">
+                <IconDesigner
+                    iconGlyph="this.state.iconGlyph"
+                    iconColor="this.state.iconColor"
+                    backgroundColor="this.state.backgroundColor"
+                    uploadedDataUrl="this.state.uploadedDataUrl"
+                    onChange.bind="this.onIconChanged"
+                />
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="this.onConfirm">
+                    Confirm
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

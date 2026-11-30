@@ -1,0 +1,178 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="web.views.ViewButton" t-inherit-mode="extension">
+        <xpath expr="//t[@t-call-slot='contents']" position="after">
+            <StudioApprovalBadge
+                t-if="this.hasStudioApprovalContext"
+                model="this.props.record.resModel"
+                resId="this.props.record.resId"
+                method="this.clickParams.type === 'object' ? this.clickParams.name : false"
+                actionId="this.clickParams.type === 'action' ? this.clickParams.name : false"
+                inStudio="this.isInsideStudio"
+            />
+        </xpath>
+    </t>
+
+    <t t-name="web_studio.StudioApprovalBadge">
+        <span
+            t-if="this.visibleRules.length or this.state.loading"
+            class="o_studio_approval_badges"
+            t-on-click.stop.prevent="this.onBadgeClick"
+        >
+            <span t-if="this.state.loading" class="o_studio_approval_avatar" title="Loading approval status">
+                <i class="oi oi-spin" data-icon="sync"/>
+            </span>
+            <t t-else="">
+                <t t-foreach="this.displayedItems" t-as="item" t-key="item.rule.id">
+                    <span
+                        class="o_studio_approval_avatar"
+                        t-att-class="{
+                            'o_approved': item.entry and item.entry.approved,
+                            'o_rejected': item.entry and !item.entry.approved,
+                            'o_blocked': !!item.rule.parent_id,
+                        }"
+                        t-att-title="item.rule.message or 'Approval step'"
+                    >
+                        <i t-if="item.rule.parent_id" class="fa fa-gavel"/>
+                        <img
+                            t-elif="item.entry and item.entry.user_id"
+                            t-att-src="'/web/image/res.users/' + item.entry.user_id[0] + '/avatar_128'"
+                            alt=""
+                        />
+                        <svg t-else="" viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7z"/>
+                        </svg>
+                    </span>
+                </t>
+                <span t-if="this.overflowCount > 0" class="o_studio_approval_more" t-out="'+' + this.overflowCount"/>
+            </t>
+        </span>
+    </t>
+
+    <t t-name="web_studio.StudioApprovalStepRow">
+        <div class="o_studio_approval_step_row">
+            <div
+                class="o_studio_approval_step_avatar"
+                t-att-class="{
+                    'o_approved': item.entry and item.entry.approved,
+                    'o_rejected': item.entry and !item.entry.approved,
+                }"
+            >
+                <img
+                    t-if="item.entry and item.entry.user_id"
+                    t-att-src="'/web/image/res.users/' + item.entry.user_id[0] + '/avatar_128'"
+                    alt=""
+                />
+                <svg t-else="" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7z"/>
+                </svg>
+            </div>
+
+            <div class="o_studio_approval_step_info">
+                <div class="fw-medium" t-out="item.rule.message or 'Approval required'"/>
+                <div t-if="item.entry" class="small text-muted">
+                    <span t-out="item.entry.approved ? 'Approved by ' : 'Rejected by '"/>
+                    <strong t-out="item.entry.user_id[1]"/>
+                    <i t-if="item.rule.exclusive_user" class="fa fa-shield ms-1" title="Exclusive approval"/>
+                    <span t-if="item.entry.write_date" class="ms-1" t-out="item.entry.write_date.slice(0, 10)"/>
+                </div>
+            </div>
+
+            <div class="o_studio_approval_step_actions">
+                <t t-if="!item.entry and item.rule.can_validate and this.props.resId and !this.props.inStudio">
+                    <button
+                        type="button"
+                        class="o_studio_approve_btn"
+                        title="Approve"
+                        aria-label="Approve"
+                        t-on-click="() => this.onDecide(item.rule.id, true)"
+                    >
+                        <i class="fa fa-check"/>
+                    </button>
+                    <button
+                        type="button"
+                        class="o_studio_reject_btn"
+                        title="Reject"
+                        aria-label="Reject"
+                        t-on-click="() => this.onDecide(item.rule.id, false)"
+                    >
+                        <i class="fa fa-times"/>
+                    </button>
+                </t>
+                <button
+                    t-elif="item.entry and this.canRevoke(item)"
+                    type="button"
+                    class="o_studio_revoke_btn"
+                    t-on-click="() => this.onRevoke(item.rule.id)"
+                >
+                    Revoke
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web_studio.StudioApprovalPopover">
+        <div class="o_studio_approval_popover">
+            <div class="o_studio_approval_pop_header">
+                <span>Approval</span>
+                <button
+                    type="button"
+                    class="o_studio_approval_kanban_btn"
+                    title="View approval rules"
+                    aria-label="View approval rules"
+                    t-on-click="this.onOpenKanban"
+                >
+                    <i class="oi" data-icon="view_kanban"/>
+                </button>
+            </div>
+            <div class="o_studio_approval_pop_body">
+                <t t-foreach="this.items" t-as="item" t-key="item.rule.id">
+                    <t t-call="web_studio.StudioApprovalStepRow"/>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web_studio.StudioApprovalMobileDialog">
+        <div class="o_studio_approval_mobile_dialog">
+            <div class="modal d-block show" tabindex="-1" role="dialog" aria-modal="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="o_studio_approval_mobile_head">
+                            <button
+                                type="button"
+                                class="o_studio_mobile_back_btn"
+                                aria-label="Close"
+                                t-on-click="this.props.close"
+                            >
+                                &#8592;
+                            </button>
+                            <h5>Approval</h5>
+                        </div>
+                        <div class="o_studio_approval_mobile_body">
+                            <div class="small">
+                                <strong>Action to approve:</strong>
+                                <span class="ms-1" t-out="this.actionSummary"/>
+                            </div>
+                            <t t-foreach="this.items" t-as="item" t-key="item.rule.id">
+                                <t t-call="web_studio.StudioApprovalStepRow"/>
+                            </t>
+                        </div>
+                        <div class="o_studio_approval_mobile_footer">
+                            <button
+                                type="button"
+                                class="btn btn-secondary w-100"
+                                t-on-click="this.props.close"
+                            >
+                                Close
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

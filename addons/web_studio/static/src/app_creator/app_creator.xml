@@ -1,0 +1,208 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.AppCreator">
+        <div class="o_studio_app_creator" t-on-keydown="this.onKeyDown">
+            <!-- Step 1: Welcome -->
+            <div t-if="this.state.step === 1" class="o_studio_creator_card">
+                <div class="o_studio_creator_left">
+                    <div>
+                        <h3>Build your custom app</h3>
+                        <p class="text-muted small">
+                            Create a dedicated workspace with your own icon, data model, views,
+                            and workflows in just a few guided steps.
+                        </p>
+                    </div>
+                    <div class="o_studio_creator_actions justify-content-end">
+                        <button
+                            type="button"
+                            class="o_studio_creator_next"
+                            t-on-click="this.nextStep"
+                        >
+                            Next &#8250;
+                        </button>
+                    </div>
+                </div>
+                <div class="o_studio_creator_right">
+                    <svg viewBox="0 0 64 64" width="76" height="76" fill="none" aria-hidden="true">
+                        <rect width="64" height="64" rx="14" fill="#714b67"/>
+                        <path d="M22 42l20-20M26 22h16v16" stroke="#00ceb3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="fw-semibold">Studio App Builder</div>
+                </div>
+            </div>
+
+            <!-- Step 2: Create your App + Icon Designer (S2) -->
+            <div t-elif="this.state.step === 2" class="o_studio_creator_card">
+                <div class="o_studio_creator_left">
+                    <div>
+                        <h3>Create your App</h3>
+                        <label class="small text-muted d-block mb-1">Choose an app name</label>
+                        <input
+                            type="text"
+                            class="o_studio_underline_input"
+                            placeholder="e.g. Fleet Assets"
+                            t-att-value="this.state.appName"
+                            t-on-input="this.onAppNameInput"
+                        />
+                    </div>
+                    <div class="o_studio_creator_actions">
+                        <button
+                            type="button"
+                            class="o_studio_creator_prev"
+                            aria-label="Previous"
+                            t-on-click="this.prevStep"
+                        >
+                            &#8249;
+                        </button>
+                        <button
+                            type="button"
+                            class="o_studio_creator_next"
+                            t-att-disabled="!this.canAdvanceStep2 ? 'disabled' : undefined"
+                            t-on-click="this.nextStep"
+                        >
+                            NEXT &#8250;
+                        </button>
+                    </div>
+                </div>
+                <div class="o_studio_creator_right">
+                    <IconDesigner
+                        iconGlyph="this.state.iconGlyph"
+                        iconColor="this.state.iconColor"
+                        backgroundColor="this.state.backgroundColor"
+                        uploadedDataUrl="this.state.uploadedDataUrl"
+                        onChange.bind="this.onIconChanged"
+                    />
+                </div>
+            </div>
+
+            <!-- Step 3: Create your first menu (New Model vs Existing Model) -->
+            <div t-elif="this.state.step === 3" class="o_studio_creator_card">
+                <div class="o_studio_creator_left">
+                    <div>
+                        <h3>Create your first menu</h3>
+                        <label class="small text-muted d-block mb-1">Choose the name of the menu</label>
+                        <input
+                            type="text"
+                            class="o_studio_underline_input mb-3"
+                            placeholder="e.g. Vehicles"
+                            t-att-value="this.state.menuName"
+                            t-on-input="this.onMenuNameInput"
+                        />
+
+                        <div class="form-check mb-2">
+                            <input
+                                type="radio"
+                                class="form-check-input"
+                                id="studio_mc_new"
+                                name="studio_model_choice"
+                                value="new"
+                                t-att-checked="this.state.modelChoice === 'new'"
+                                t-on-change="() => this.setModelChoice('new')"
+                            />
+                            <label class="form-check-label small fw-medium" for="studio_mc_new">
+                                New Model
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input
+                                type="radio"
+                                class="form-check-input"
+                                id="studio_mc_existing"
+                                name="studio_model_choice"
+                                value="existing"
+                                t-att-checked="this.state.modelChoice === 'existing'"
+                                t-on-change="() => this.setModelChoice('existing')"
+                            />
+                            <label class="form-check-label small fw-medium" for="studio_mc_existing">
+                                Existing Model
+                            </label>
+                        </div>
+
+                        <div t-if="this.state.modelChoice === 'existing'" class="mt-2">
+                            <select
+                                class="form-select form-select-sm"
+                                t-att-value="this.state.existingModelId"
+                                t-on-change="this.onExistingModelChange"
+                            >
+                                <option value="">Select a model...</option>
+                                <t t-foreach="this.state.availableModels" t-as="m" t-key="m.id">
+                                    <option t-att-value="m.id" t-out="m.name + ' (' + m.model + ')'"/>
+                                </t>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="o_studio_creator_actions">
+                        <button
+                            type="button"
+                            class="o_studio_creator_prev"
+                            aria-label="Previous"
+                            t-on-click="this.prevStep"
+                        >
+                            &#8249;
+                        </button>
+                        <button
+                            type="button"
+                            class="o_studio_creator_next"
+                            t-att-disabled="!this.canAdvanceStep3 or this.state.submitting ? 'disabled' : undefined"
+                            t-on-click="this.nextStep"
+                        >
+                            <t t-if="this.state.modelChoice === 'existing'">Create your app &#8250;</t>
+                            <t t-else="">NEXT &#8250;</t>
+                        </button>
+                    </div>
+                </div>
+                <div class="o_studio_creator_right">
+                    <IconDesigner
+                        iconGlyph="this.state.iconGlyph"
+                        iconColor="this.state.iconColor"
+                        backgroundColor="this.state.backgroundColor"
+                        uploadedDataUrl="this.state.uploadedDataUrl"
+                        readonly="true"
+                    />
+                    <div class="small fw-semibold" t-out="this.state.appName"/>
+                </div>
+            </div>
+
+            <!-- Step 4: Suggested features for your new model (S3) -->
+            <div t-elif="this.state.step === 4" class="o_studio_features_card">
+                <div class="o_studio_features_header">
+                    Suggested features for your new model
+                </div>
+                <div class="o_studio_features_grid">
+                    <t t-foreach="this.visibleFeatures" t-as="feat" t-key="feat.key">
+                        <label class="o_studio_feature_item">
+                            <input
+                                type="checkbox"
+                                t-att-checked="!!this.state.options[feat.key]"
+                                t-on-change="() => this.toggleFeature(feat.key)"
+                            />
+                            <div>
+                                <div class="o_studio_feature_title" t-out="feat.title"/>
+                                <div class="o_studio_feature_desc" t-out="feat.desc"/>
+                            </div>
+                        </label>
+                    </t>
+                </div>
+                <div class="o_studio_features_footer">
+                    <button
+                        type="button"
+                        class="o_studio_creator_prev"
+                        aria-label="Previous"
+                        t-on-click="this.prevStep"
+                    >
+                        &#8249;
+                    </button>
+                    <button
+                        type="button"
+                        class="o_studio_creator_next"
+                        t-att-disabled="this.state.submitting ? 'disabled' : undefined"
+                        t-on-click="this.submitApp"
+                    >
+                        Create your app &#8250;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

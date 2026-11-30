@@ -1,0 +1,36 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_web_studio_navbar_item {
+    align-items: center;
+
+    .o_studio_toggle_btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        border-radius: 4px;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background-color: rgba(128, 128, 128, 0.14);
+        }
+
+        &:disabled,
+        &.o_disabled {
+            opacity: 0.38;
+            cursor: not-allowed;
+        }
+    }
+
+    .o_studio_toggle_icon {
+        width: 18px;
+        height: 18px;
+        display: block;
+    }
+}

@@ -1,0 +1,122 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.ViewsOverview">
+        <div class="o_studio_workspace">
+            <!-- Left 300px Action Properties sidebar (S9) -->
+            <aside class="o_studio_sidebar">
+                <div class="o_studio_sidebar_body">
+                    <label class="o_studio_sb_label">Action's title</label>
+                    <input
+                        type="text"
+                        class="o_studio_sb_input"
+                        t-att-value="this.state.actionTitle"
+                        t-on-change="this.onTitleChange"
+                    />
+
+                    <label class="o_studio_sb_label">Empty List Message</label>
+                    <textarea
+                        class="o_studio_sb_textarea"
+                        t-att-value="this.state.actionHelp"
+                        t-on-change="this.onHelpChange"
+                    />
+
+                    <label class="o_studio_sb_label">Limit visibility to groups</label>
+                    <div class="o_studio_tag_pills" t-if="this.state.selectedGroups.length">
+                        <t t-foreach="this.state.selectedGroups" t-as="grp" t-key="grp.id">
+                            <span class="o_studio_tag_pill">
+                                <span t-out="grp.name"/>
+                                <button type="button" t-on-click="() => this.removeGroup(grp.id)">&#215;</button>
+                            </span>
+                        </t>
+                    </div>
+                    <select class="o_studio_sb_select" t-on-change="this.onAddGroup">
+                        <option value="">Add group...</option>
+                        <t t-foreach="this.state.allGroups" t-as="g" t-key="g.id">
+                            <option t-att-value="g.id" t-out="g.display_name"/>
+                        </t>
+                    </select>
+
+                    <div t-if="this.isDebug" class="mt-3">
+                        <button type="button" class="o_studio_dark_btn" t-on-click="this.onOpenActionMore">
+                            <i class="fa fa-cog"/>
+                            <span>More</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right categorized view cards canvas (S9) -->
+            <div class="o_studio_views_overview_canvas">
+                <div class="o_studio_vo_grid_sections">
+                    <t t-foreach="this.sections" t-as="sec" t-key="sec.id">
+                        <div>
+                            <div class="o_studio_vo_section_title" t-out="sec.title"/>
+                            <div class="o_studio_vo_cards">
+                                <t t-foreach="sec.cards" t-as="card" t-key="card.type">
+                                    <div
+                                        class="o_studio_vo_card"
+                                        t-att-class="{ 'o_inactive': !card.active }"
+                                        t-att-data-view-type="card.type"
+                                        t-on-click="() => this.onCardClick(card)"
+                                    >
+                                        <span
+                                            t-if="card.isDefault"
+                                            class="o_studio_vo_home_badge"
+                                            title="Default view"
+                                        >
+                                            <i class="fa fa-home"/>
+                                        </span>
+
+                                        <div class="o_studio_vo_thumb">
+                                            <i
+                                                class="oi"
+                                                style="font-size: 42px; color: #708090;"
+                                                t-att-data-icon="card.oi"
+                                            />
+                                        </div>
+
+                                        <div class="o_studio_vo_footer">
+                                            <span t-out="card.label"/>
+                                            <Dropdown t-if="card.active and card.type !== 'search'">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm p-0 border-0 text-muted"
+                                                    aria-label="View options"
+                                                    t-on-click.stop=""
+                                                >
+                                                    <i class="fa fa-ellipsis-v"/>
+                                                </button>
+                                                <t t-set-slot="content">
+                                                    <DropdownItem
+                                                        t-if="card.type !== 'form' and !card.isDefault"
+                                                        onSelected="() => this.onSetDefault(card.type)"
+                                                    >
+                                                        Set As Default
+                                                    </DropdownItem>
+                                                    <DropdownItem onSelected="() => this.onDisableView(card.type)">
+                                                        Disable View
+                                                    </DropdownItem>
+                                                    <DropdownItem
+                                                        t-if="this.isDebug"
+                                                        onSelected="() => this.onRestoreDefault(card.type)"
+                                                    >
+                                                        Restore Default View
+                                                    </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                        </div>
+
+                                        <div t-if="!card.active" class="o_studio_vo_activate_overlay">
+                                            <span>Activate View</span>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

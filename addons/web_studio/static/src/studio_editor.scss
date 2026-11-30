@@ -1,0 +1,976 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* ---- Row 2: Secondary Editor Menu Bar (#3a3f46 light / #272727 dark, 36px) ---- */
+.o_studio_editor_menu {
+    height: 36px;
+    flex: 0 0 36px;
+    background: #3a3f46;
+    color: #d6dbe0;
+    border-bottom: 1px solid #262c34;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    user-select: none;
+    z-index: 15;
+
+    .o_studio_em_left {
+        display: flex;
+        align-items: stretch;
+        min-width: 0;
+    }
+
+    .o_studio_breadcrumb {
+        width: 300px;
+        flex: 0 0 300px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 14px;
+        font-size: 11.5px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        border-right: 1px solid rgba(0, 0, 0, 0.25);
+
+        .o_studio_bc_link {
+            border: 0;
+            background: transparent;
+            color: #c5cbd3;
+            padding: 0;
+            text-transform: uppercase;
+            font-weight: 500;
+            cursor: pointer;
+
+            &:hover {
+                color: #ffffff;
+            }
+        }
+
+        .o_studio_bc_current {
+            color: #ffffff;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .o_studio_snackbar {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 0 12px;
+        font-size: 11px;
+        letter-spacing: 0.04em;
+
+        .o_studio_undo_btn {
+            border: 0;
+            background: transparent;
+            color: #d6dbe0;
+            padding: 4px 6px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+
+            &:disabled {
+                opacity: 0.35;
+                cursor: default;
+            }
+
+            &:hover:not(:disabled) {
+                color: #ffffff;
+            }
+        }
+
+        .o_studio_snackbar_sep {
+            width: 1px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .o_studio_save_badge {
+            margin-left: 6px;
+            font-size: 11.5px;
+            color: #8ee4af;
+        }
+    }
+
+    .o_studio_em_right {
+        display: flex;
+        align-items: stretch;
+        padding-right: 10px;
+    }
+
+    .o_studio_section_tab {
+        border: 0;
+        background: transparent;
+        color: #c5cbd3;
+        padding: 0 10px;
+        font-size: 12.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover:not(:disabled) {
+            color: #ffffff;
+        }
+
+        &.o_active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .o_studio_view_switcher {
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        margin-left: 8px;
+        padding-left: 8px;
+        border-left: 1px solid rgba(255, 255, 255, 0.16);
+
+        .o_studio_vs_btn {
+            border: 0;
+            background: transparent;
+            color: #aeb5be;
+            width: 24px;
+            height: 24px;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+
+            &:hover,
+            &.o_active {
+                color: #ffffff;
+                background: rgba(255, 255, 255, 0.14);
+            }
+        }
+    }
+}
+
+/* ---- Main Studio Editor Workspace ---- */
+.o_studio_workspace {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ---- Left 300px Dark Sidebar ---- */
+.o_studio_sidebar {
+    width: 300px;
+    flex: 0 0 300px;
+    background: #3a3f46;
+    color: #e2e6ea;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-right: 1px solid #262c34;
+
+    .o_studio_sidebar_tabs {
+        display: flex;
+        flex: 0 0 42px;
+        background: #262c34;
+
+        .o_studio_stab {
+            flex: 1 1 0;
+            border: 0;
+            background: #262c34;
+            color: #adb5bd;
+            font-size: 12.5px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+
+            &:hover:not(:disabled) {
+                color: #ffffff;
+            }
+
+            &.o_active {
+                background: #3a3f46;
+                color: #ffffff;
+                font-weight: 600;
+            }
+
+            &:disabled {
+                opacity: 0.42;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    .o_studio_sidebar_body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 14px 12px 24px;
+    }
+
+    .o_studio_sb_heading {
+        font-size: 14px;
+        font-weight: 500;
+        color: #f1f3f5;
+        margin: 12px 0 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &:first-child {
+            margin-top: 2px;
+        }
+    }
+
+    .o_studio_tile_grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .o_studio_tile_list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .o_studio_drag_tile {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: #ffffff;
+        color: #212529;
+        border-radius: 3px;
+        padding: 5px 7px;
+        font-size: 11.5px;
+        font-weight: 600;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24);
+        cursor: grab;
+        user-select: none;
+        min-width: 0;
+
+        &:hover {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.34);
+        }
+
+        &:active {
+            cursor: grabbing;
+            transform: rotate(-3deg);
+        }
+
+        .o_studio_tile_badge {
+            width: 22px;
+            height: 22px;
+            border-radius: 3px;
+            background: #eef0f3;
+            color: #495057;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 11px;
+        }
+
+        .o_studio_tile_text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
+    .o_studio_accordion_toggle {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        color: #f1f3f5;
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 0 6px;
+        cursor: pointer;
+    }
+
+    .o_studio_sb_label {
+        display: block;
+        font-size: 11.5px;
+        color: #adb5bd;
+        margin: 10px 0 4px;
+    }
+
+    .o_studio_sb_input,
+    .o_studio_sb_select,
+    .o_studio_sb_textarea {
+        width: 100%;
+        background: #262c34;
+        color: #f1f3f5;
+        border: 1px solid #4c535d;
+        border-radius: 2px;
+        padding: 4px 8px;
+        font-size: 12.5px;
+        outline: none;
+
+        &:focus {
+            border-color: #6999a8;
+        }
+    }
+
+    .o_studio_sb_input,
+    .o_studio_sb_select {
+        height: 28px;
+    }
+
+    .o_studio_sb_textarea {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 11.5px;
+        min-height: 110px;
+    }
+
+    .o_studio_sb_check_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 0;
+        font-size: 12.5px;
+
+        label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0;
+            cursor: pointer;
+            color: #e2e6ea;
+        }
+
+        input[type="checkbox"] {
+            width: 15px;
+            height: 15px;
+            accent-color: #017e84;
+            cursor: pointer;
+        }
+    }
+
+    .o_studio_cond_link {
+        border: 0;
+        background: transparent;
+        color: #00a09d;
+        font-size: 11.5px;
+        padding: 0;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .o_studio_sb_divider {
+        height: 1px;
+        background: rgba(255, 255, 255, 0.16);
+        margin: 14px 0;
+    }
+
+    .o_studio_debug_row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 10px;
+    }
+
+    .o_studio_dark_btn {
+        border: 1px solid #525963;
+        background: #2c3138;
+        color: #f1f3f5;
+        border-radius: 3px;
+        padding: 6px 10px;
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        cursor: pointer;
+
+        &:hover {
+            background: #21252b;
+        }
+    }
+
+    .o_studio_danger_btn {
+        width: 100%;
+        border: 0;
+        background: #e6586c;
+        color: #ffffff;
+        border-radius: 3px;
+        padding: 7px 12px;
+        font-size: 11.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+        cursor: pointer;
+
+        &:hover {
+            background: #d44257;
+        }
+    }
+
+    .o_studio_approval_rule_card {
+        border-left: 2px solid #565e68;
+        padding-left: 10px;
+        margin-bottom: 14px;
+
+        &.o_invalid_rule {
+            border-left-color: #e6586c;
+        }
+    }
+
+    .o_studio_tag_pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        margin-bottom: 4px;
+
+        .o_studio_tag_pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: #dee2e6;
+            color: #212529;
+            font-size: 11px;
+            font-weight: 500;
+
+            button {
+                border: 0;
+                background: transparent;
+                padding: 0;
+                font-size: 11px;
+                cursor: pointer;
+                color: #495057;
+            }
+        }
+    }
+}
+
+/* ---- Views Overview Canvas (S9) ---- */
+.o_studio_views_overview_canvas {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    background: #eaeaea;
+    padding: 36px 56px;
+
+    .o_studio_vo_grid_sections {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(380px, 480px));
+        gap: 36px 56px;
+        max-width: 1060px;
+        margin: 0 auto;
+    }
+
+    .o_studio_vo_section_title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #212529;
+        margin-bottom: 14px;
+    }
+
+    .o_studio_vo_cards {
+        display: grid;
+        grid-template-columns: repeat(3, 115px);
+        gap: 16px;
+    }
+
+    .o_studio_vo_card {
+        position: relative;
+        width: 115px;
+        height: 138px;
+        background: #ffffff;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px 10px 10px;
+        cursor: pointer;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.18);
+
+            .o_studio_vo_activate_overlay {
+                opacity: 1;
+            }
+        }
+
+        &.o_inactive {
+            opacity: 0.62;
+            background: #f5f5f5;
+
+            .o_studio_vo_thumb {
+                filter: grayscale(1);
+                opacity: 0.55;
+            }
+        }
+
+        .o_studio_vo_home_badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #714b67;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .o_studio_vo_thumb {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 76px;
+        }
+
+        .o_studio_vo_footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 500;
+            color: #212529;
+        }
+
+        .o_studio_vo_activate_overlay {
+            position: absolute;
+            inset: 0;
+            border-radius: 6px;
+            background: rgba(38, 44, 52, 0.68);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.14s ease;
+
+            span {
+                background: #714b67;
+                color: #ffffff;
+                padding: 4px 8px;
+                border-radius: 4px;
+                font-size: 11px;
+                font-weight: 600;
+            }
+        }
+    }
+}
+
+/* ---- Interactive Visual View Canvas Area ---- */
+.o_studio_view_canvas_wrap {
+    flex: 1 1 auto;
+    overflow: auto;
+    background: #f8f9fa;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_studio_editable_node {
+    position: relative;
+    cursor: pointer;
+
+    &:hover {
+        outline: 1px dashed #714b67;
+        outline-offset: 1px;
+    }
+
+    &.o_studio_selected {
+        outline: 2px solid #714b67 !important;
+        outline-offset: 1px;
+    }
+
+    &.o_studio_invisible_preview {
+        background-image: repeating-linear-gradient(
+            45deg,
+            rgba(128, 128, 128, 0.14) 0px,
+            rgba(128, 128, 128, 0.14) 5px,
+            transparent 5px,
+            transparent 10px
+        );
+    }
+}
+
+.o_studio_parent_group_outline {
+    outline: 1px dashed #714b67;
+    outline-offset: 4px;
+}
+
+.o_studio_drop_hook {
+    min-height: 10px;
+    border-radius: 3px;
+    transition: all 0.12s ease;
+
+    &.o_drag_active {
+        min-height: 26px;
+        border: 2px dashed #714b67;
+        background: rgba(113, 75, 103, 0.1);
+        margin: 4px 0;
+    }
+}
+
+/* ---- Form Canvas (S4, S5, S13, S16) ---- */
+.o_studio_form_canvas {
+    padding: 10px 18px 40px;
+
+    .o_studio_form_topbar_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 6px 0 10px;
+        border-bottom: 1px solid #dee2e6;
+        margin-bottom: 14px;
+    }
+
+    .o_studio_stat_strip {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-bottom: 8px;
+    }
+
+    .o_studio_sheet {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        padding: 24px 28px;
+        max-width: 1180px;
+        margin: 0 auto;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .o_studio_add_picture_box {
+        width: 90px;
+        height: 90px;
+        border-radius: 4px;
+        background: #e9ecef;
+        color: #868e96;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        border: 1px dashed #ced4da;
+
+        &:hover {
+            border-color: #714b67;
+            color: #714b67;
+        }
+    }
+
+    .o_studio_form_groups {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px 36px;
+        margin-top: 14px;
+    }
+
+    .o_studio_field_row {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        align-items: baseline;
+        gap: 10px;
+        padding: 5px 6px;
+        border-radius: 2px;
+
+        .o_studio_field_lbl {
+            font-weight: 600;
+            font-size: 13px;
+            color: #495057;
+        }
+
+        .o_studio_field_val {
+            font-size: 13px;
+            color: #212529;
+            min-height: 20px;
+            word-break: break-word;
+        }
+    }
+
+    .o_studio_add_chatter_bar {
+        max-width: 1180px;
+        margin: 16px auto 0;
+        padding: 12px;
+        text-align: center;
+        border: 1px dashed #adb5bd;
+        border-radius: 4px;
+        color: #6c757d;
+        cursor: pointer;
+        opacity: 0.7;
+
+        &:hover {
+            opacity: 1;
+            border-color: #714b67;
+            color: #714b67;
+        }
+    }
+}
+
+/* ---- List Canvas (S6) ---- */
+.o_studio_list_canvas {
+    padding: 12px 16px;
+
+    .o_studio_list_table {
+        width: 100%;
+        background: #ffffff;
+        border-collapse: collapse;
+        font-size: 13px;
+
+        th,
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #e9ecef;
+            white-space: nowrap;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #495057;
+            border-right: 1px solid #e9ecef;
+            cursor: pointer;
+        }
+
+        .o_studio_col_drop_slot {
+            width: 8px;
+            padding: 0;
+            background: transparent;
+
+            &.o_drag_active {
+                width: 22px;
+                background: rgba(113, 75, 103, 0.22);
+                border: 2px dashed #714b67;
+            }
+        }
+    }
+}
+
+/* ---- Kanban Canvas (S7) ---- */
+.o_studio_kanban_canvas {
+    padding: 14px 18px;
+
+    .o_studio_kanban_grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(260px, 1fr));
+        gap: 16px;
+        margin-top: 12px;
+    }
+
+    .o_studio_kanban_active_card {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        padding: 14px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+        display: flex;
+        gap: 12px;
+        min-height: 170px;
+    }
+
+    .o_studio_kanban_skeleton {
+        background: #efefef;
+        border-radius: 6px;
+        min-height: 170px;
+    }
+}
+
+/* ---- Search Canvas (S8) ---- */
+.o_studio_search_canvas {
+    padding: 20px 28px;
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+
+    .o_studio_search_dropdown_card {
+        flex: 1 1 65%;
+        background: #ffffff;
+        border-radius: 6px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+
+        .o_studio_search_mock_input {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: flex-end;
+            color: #adb5bd;
+        }
+
+        .o_studio_search_cols {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            min-height: 460px;
+        }
+
+        .o_studio_search_col {
+            padding: 14px 16px;
+            border-right: 1px solid #f1f3f5;
+
+            &:last-child {
+                border-right: 0;
+            }
+
+            &.o_dimmed {
+                opacity: 0.42;
+            }
+        }
+    }
+
+    .o_studio_autocomplete_card {
+        width: 260px;
+        flex: 0 0 260px;
+        background: #ffffff;
+        border-radius: 6px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+
+        .o_studio_ac_head {
+            padding: 12px 16px;
+            border-bottom: 1px solid #e9ecef;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+    }
+
+    .o_studio_search_item {
+        padding: 6px 8px;
+        border-radius: 4px;
+        font-size: 13px;
+        cursor: pointer;
+
+        &:hover {
+            background: #f8f9fa;
+        }
+    }
+}
+
+/* ---- Developer Mode XML Split Editor (S5) ---- */
+.o_studio_xml_panel {
+    width: 400px;
+    min-width: 340px;
+    flex: 0 0 400px;
+    background: #1e2228;
+    color: #e2e6ea;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #12151a;
+
+    .o_studio_xml_toolbar {
+        padding: 8px 10px;
+        background: #262c34;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 1px solid #15181d;
+    }
+
+    .o_studio_xml_textarea {
+        flex: 1 1 auto;
+        width: 100%;
+        border: 0;
+        background: #181b20;
+        color: #d4e4f7;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        font-size: 12px;
+        line-height: 1.45;
+        padding: 12px;
+        resize: none;
+        outline: none;
+    }
+}
+
+/* ---- Edit Menu Tree Modal (S11) ---- */
+.o_studio_edit_menu_list {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding-right: 4px;
+
+    .o_studio_menu_row {
+        display: flex;
+        align-items: center;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        background: #ffffff;
+        margin-bottom: 6px;
+        overflow: hidden;
+
+        .o_studio_menu_handle {
+            width: 34px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-right: 1px solid #e9ecef;
+            color: #495057;
+            cursor: grab;
+
+            &.o_locked {
+                opacity: 0.4;
+                cursor: default;
+            }
+        }
+
+        .o_studio_menu_label {
+            flex: 1 1 auto;
+            padding: 0 12px;
+            font-size: 13.5px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .o_studio_menu_icon_btn {
+            width: 34px;
+            height: 36px;
+            border: 0;
+            border-left: 1px solid #e9ecef;
+            background: transparent;
+            color: #495057;
+            cursor: pointer;
+
+            &:hover:not(:disabled) {
+                background: #f8f9fa;
+                color: #714b67;
+            }
+
+            &:disabled {
+                opacity: 0.3;
+                cursor: default;
+            }
+        }
+    }
+}

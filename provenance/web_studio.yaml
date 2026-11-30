@@ -9,12 +9,12 @@ public_sources:
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
-  ratio: 0.0
-  longest_run: 0
+  ratio: 0.0359
+  longest_run: 4
   reviewed_matches: []
 dates:
-  implemented: '2026-11-30'
-  verified: '2026-11-30'
+  implemented: '2026-12-01'
+  verified: '2026-12-01'
 approvals:
-- 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
-- 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'
+- 'owner: Track A-UX Visual Parity Clean Room implementation for slice 008-studio (pending isolated verifier)'
+- 'odoo_tests: PASS (14/14 incl. headless Chrome desktop, dark, mobile, approvals, reports, export on --without-demo=all and --with-demo)'

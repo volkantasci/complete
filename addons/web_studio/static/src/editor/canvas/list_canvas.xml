@@ -1,0 +1,90 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.ListCanvas">
+        <div class="o_studio_list_canvas">
+            <div class="d-flex align-items-center gap-2 mb-3">
+                <t t-foreach="this.parsed.headerButtons" t-as="btn" t-key="btn.key">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm o_studio_editable_node"
+                        t-att-class="{ 'o_studio_selected': this.isSelected(btn.xpath) }"
+                        t-on-click.stop="() => this.props.onSelectNode(btn)"
+                        t-out="btn.label"
+                    />
+                </t>
+                <button
+                    type="button"
+                    class="btn btn-outline-secondary btn-sm"
+                    t-on-click="() => this.props.onAddButton('list_header')"
+                >
+                    Add button
+                </button>
+            </div>
+
+            <div class="table-responsive border rounded">
+                <table class="o_studio_list_table">
+                    <thead>
+                        <tr>
+                            <th
+                                class="o_studio_col_drop_slot"
+                                t-att-class="{ 'o_drag_active': this.state.dragSlot === 'start' }"
+                                t-on-dragover.prevent="() => this.setDragSlot('start')"
+                                t-on-dragleave="this.clearDragSlot"
+                                t-on-drop.prevent="(ev) => this.onDropSlot(this.firstColXpath, 'before', ev)"
+                            />
+                            <t t-foreach="this.parsed.columns" t-as="col" t-key="col.key">
+                                <th
+                                    class="o_studio_editable_node"
+                                    t-att-class="{
+                                        'o_studio_selected': this.isSelected(col.xpath),
+                                        'o_studio_invisible_preview': col.isInvisible,
+                                    }"
+                                    t-on-click.stop="() => this.props.onSelectNode(col)"
+                                    t-out="col.label"
+                                />
+                                <th
+                                    class="o_studio_col_drop_slot"
+                                    t-att-class="{ 'o_drag_active': this.state.dragSlot === col.key }"
+                                    t-on-dragover.prevent="() => this.setDragSlot(col.key)"
+                                    t-on-dragleave="this.clearDragSlot"
+                                    t-on-drop.prevent="(ev) => this.onDropSlot(col.xpath, 'after', ev)"
+                                />
+                            </t>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="this.sampleRows" t-as="row" t-key="row.id or row_index">
+                            <tr>
+                                <td class="o_studio_col_drop_slot"/>
+                                <t t-foreach="this.parsed.columns" t-as="col" t-key="col.key">
+                                    <td
+                                        class="o_studio_editable_node"
+                                        t-att-class="{ 'o_studio_selected': this.isSelected(col.xpath) }"
+                                        t-on-click.stop="() => this.props.onSelectNode(col)"
+                                        t-out="this.formatCell(row, col)"
+                                    />
+                                    <td class="o_studio_col_drop_slot"/>
+                                </t>
+                            </tr>
+                        </t>
+                        <tr t-if="!this.sampleRows.length">
+                            <td t-att-colspan="this.parsed.columns.length * 2 + 1" class="text-center text-muted py-4">
+                                No records yet. Drag fields onto column dividers to customize this list.
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot t-if="this.hasAggregates">
+                        <tr class="fw-semibold">
+                            <td class="o_studio_col_drop_slot"/>
+                            <t t-foreach="this.parsed.columns" t-as="col" t-key="col.key">
+                                <td t-out="this.computeAggregate(col)"/>
+                                <td class="o_studio_col_drop_slot"/>
+                            </t>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

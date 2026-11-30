@@ -1,0 +1,211 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.SelectionValuesDialog">
+        <Dialog title="'Selection Values'" size="'md'">
+            <div class="mb-2 small text-muted">
+                Define the choices available for this Selection field.
+            </div>
+            <t t-foreach="this.state.rows" t-as="row" t-key="row_index">
+                <div class="input-group input-group-sm mb-2">
+                    <input
+                        type="text"
+                        class="form-control"
+                        placeholder="Option label"
+                        t-att-value="row.label"
+                        t-on-input="(ev) => this.onRowInput(row_index, ev)"
+                    />
+                    <button
+                        type="button"
+                        class="btn btn-outline-danger"
+                        t-on-click="() => this.removeRow(row_index)"
+                    >
+                        <i class="fa fa-trash-o"/>
+                    </button>
+                </div>
+            </t>
+            <button type="button" class="btn btn-link btn-sm px-0" t-on-click="this.addRow">
+                + Add value
+            </button>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="this.onConfirm">Confirm</button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="web_studio.RelationFieldDialog">
+        <Dialog title="this.props.title" size="'md'">
+            <div t-if="this.props.mode === 'one2many' and !this.state.inverseFields.length" class="alert alert-info mb-0">
+                No other model currently links to this model via a Many2One field. Add a Many2One field on the related model first.
+            </div>
+            <div t-elif="this.props.mode === 'one2many'">
+                <label class="form-label fw-medium">Related Field</label>
+                <select class="form-select" t-att-value="this.state.selectedInverse" t-on-change="this.onInverseChange">
+                    <option value="">Choose an inverse Many2One field...</option>
+                    <t t-foreach="this.state.inverseFields" t-as="inv" t-key="inv.id">
+                        <option t-att-value="inv.model + '|' + inv.name" t-out="inv.model_name + ' — ' + inv.field_description + ' (' + inv.name + ')'"/>
+                    </t>
+                </select>
+            </div>
+            <div t-elif="this.props.mode === 'related'">
+                <label class="form-label fw-medium">Related Field Path</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g. partner_id.email"
+                    t-att-value="this.state.relatedPath"
+                    t-on-input="this.onRelatedInput"
+                />
+            </div>
+            <div t-else="">
+                <label class="form-label fw-medium">Related Model</label>
+                <select class="form-select mb-2" t-att-value="this.state.selectedModel" t-on-change="this.onModelChange">
+                    <option value="">Select an existing model...</option>
+                    <t t-foreach="this.state.models" t-as="m" t-key="m.id">
+                        <option t-att-value="m.model" t-out="m.name + ' (' + m.model + ')'"/>
+                    </t>
+                </select>
+                <div class="small text-muted mb-1">Or quick-create a new custom model:</div>
+                <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    placeholder="New custom model name (optional)"
+                    t-att-value="this.state.newModelName"
+                    t-on-input="this.onNewModelInput"
+                />
+            </div>
+
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="!this.canConfirm ? 'disabled' : undefined"
+                    t-on-click="this.onConfirm"
+                >
+                    Confirm
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="web_studio.SmartButtonDialog">
+        <Dialog title="'Add a Button'" size="'md'">
+            <div class="mb-3">
+                <label class="form-label fw-medium">Label</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g. Confirm"
+                    t-att-value="this.state.label"
+                    t-on-input="this.onLabelInput"
+                />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-medium">Target Method or Action</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g. action_confirm"
+                    t-att-value="this.state.methodName"
+                    t-on-input="this.onMethodInput"
+                />
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="!this.state.label.trim() ? 'disabled' : undefined"
+                    t-on-click="this.onConfirm"
+                >
+                    Confirm
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="web_studio.FilterCreatorDialog">
+        <Dialog title="'New Filter'" size="'md'">
+            <div class="mb-3">
+                <label class="form-label fw-medium">Filter Label</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g. High Priority"
+                    t-att-value="this.state.label"
+                    t-on-input="this.onLabelInput"
+                />
+            </div>
+            <div class="mb-3">
+                <label class="form-label fw-medium">Domain</label>
+                <input
+                    type="text"
+                    class="form-control font-monospace"
+                    placeholder="[('state', '=', 'draft')]"
+                    t-att-value="this.state.domain"
+                    t-on-input="this.onDomainInput"
+                />
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="!this.state.label.trim() ? 'disabled' : undefined"
+                    t-on-click="this.onConfirm"
+                >
+                    Confirm
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="web_studio.ViewActivateConfigDialog">
+        <Dialog title="'Configure ' + this.props.viewType + ' View'" size="'sm'">
+            <div t-if="this.props.viewType === 'map'">
+                <div t-if="!this.state.partnerFields.length" class="alert alert-warning mb-0">
+                    This model has no Contact (res.partner) field. Add a Contact Many2One field before activating Map view.
+                </div>
+                <div t-else="">
+                    <label class="form-label fw-medium">Contact Field</label>
+                    <select class="form-select" t-att-value="this.state.partnerField" t-on-change="this.onPartnerChange">
+                        <t t-foreach="this.state.partnerFields" t-as="pf" t-key="pf.name">
+                            <option t-att-value="pf.name" t-out="pf.string + ' (' + pf.name + ')'"/>
+                        </t>
+                    </select>
+                </div>
+            </div>
+            <div t-else="">
+                <div class="mb-3">
+                    <label class="form-label fw-medium">Start Date Field</label>
+                    <select class="form-select" t-att-value="this.state.dateStart" t-on-change="this.onStartChange">
+                        <t t-foreach="this.state.dateFields" t-as="df" t-key="df.name">
+                            <option t-att-value="df.name" t-out="df.string + ' (' + df.name + ')'"/>
+                        </t>
+                    </select>
+                </div>
+                <div t-if="this.props.viewType !== 'calendar'" class="mb-3">
+                    <label class="form-label fw-medium">Stop Date Field</label>
+                    <select class="form-select" t-att-value="this.state.dateStop" t-on-change="this.onStopChange">
+                        <t t-foreach="this.state.dateFields" t-as="df" t-key="df.name">
+                            <option t-att-value="df.name" t-out="df.string + ' (' + df.name + ')'"/>
+                        </t>
+                    </select>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="!this.canSave ? 'disabled' : undefined"
+                    t-on-click="this.onConfirm"
+                >
+                    Confirm
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

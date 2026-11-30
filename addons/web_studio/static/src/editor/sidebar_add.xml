@@ -1,0 +1,82 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.SidebarAdd">
+        <div>
+            <!-- Components (Form: Tabs/Column; Kanban: missing card slots; Search: Filter/Separator) -->
+            <t t-if="this.componentsList.length">
+                <div class="o_studio_sb_heading">Components</div>
+                <div class="o_studio_tile_grid">
+                    <t t-foreach="this.componentsList" t-as="comp" t-key="comp.id">
+                        <div
+                            class="o_studio_drag_tile"
+                            draggable="true"
+                            t-on-dragstart="(ev) => this.onDragComponent(comp, ev)"
+                            t-on-click="() => this.props.onQuickInsertComponent(comp)"
+                        >
+                            <span class="o_studio_tile_badge">
+                                <i class="oi" style="font-size: 14px;" t-att-data-icon="comp.oi"/>
+                            </span>
+                            <span class="o_studio_tile_text" t-out="comp.label"/>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <!-- New Fields (Form & List only — S4 & S6) -->
+            <t t-if="this.showNewFields">
+                <div class="o_studio_sb_heading">New Fields</div>
+                <div class="o_studio_tile_grid">
+                    <t t-foreach="this.newFieldsList" t-as="nf" t-key="nf.type">
+                        <div
+                            class="o_studio_drag_tile"
+                            draggable="true"
+                            t-on-dragstart="(ev) => this.onDragNewField(nf, ev)"
+                            t-on-click="() => this.props.onQuickInsertNewField(nf)"
+                        >
+                            <span class="o_studio_tile_badge" t-out="nf.badge"/>
+                            <span class="o_studio_tile_text" t-out="nf.label"/>
+                        </div>
+                    </t>
+                </div>
+            </t>
+
+            <!-- Existing Fields (collapsible on Form/List; unfolded with search on Kanban/Search) -->
+            <button
+                type="button"
+                class="o_studio_accordion_toggle"
+                t-on-click="this.toggleExisting"
+            >
+                <span>Existing Fields</span>
+                <span t-out="this.isExistingOpen ? '▾' : '▸'"/>
+            </button>
+
+            <div t-if="this.isExistingOpen">
+                <div t-if="this.props.viewType === 'kanban' or this.props.viewType === 'search'" class="small text-muted mb-2">
+                    The following fields are currently not in the view.
+                </div>
+                <input
+                    type="text"
+                    class="o_studio_sb_input mb-2"
+                    placeholder="Search..."
+                    t-att-value="this.state.search"
+                    t-on-input="this.onSearchInput"
+                />
+                <div class="o_studio_tile_list">
+                    <t t-foreach="this.filteredExistingFields" t-as="ef" t-key="ef.name">
+                        <div
+                            class="o_studio_drag_tile"
+                            draggable="true"
+                            t-att-title="ef.string + ' (' + ef.name + ')'"
+                            t-on-dragstart="(ev) => this.onDragExistingField(ef, ev)"
+                            t-on-click="() => this.props.onQuickInsertExisting(ef)"
+                        >
+                            <span class="o_studio_tile_badge" t-out="ef.badge"/>
+                            <span class="o_studio_tile_text" t-out="ef.string"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

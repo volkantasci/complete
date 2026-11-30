@@ -1,0 +1,144 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.StudioNavbar">
+        <header class="o_studio_navbar">
+            <div class="o_studio_nav_left">
+                <!-- App Creator back button -->
+                <t t-if="this.props.mode === 'app_creator'">
+                    <button
+                        type="button"
+                        class="o_studio_nav_btn"
+                        title="Back to Studio Home Menu"
+                        aria-label="Back to Studio Home Menu"
+                        t-on-click="this.onBackToHome"
+                    >
+                        <i class="oi" data-icon="chevron_left"/>
+                    </button>
+                </t>
+
+                <!-- Editor mode left app drawer + active app + section menus -->
+                <t t-elif="this.props.mode === 'editor'">
+                    <button
+                        type="button"
+                        class="o_studio_nav_btn"
+                        title="Studio Home Menu"
+                        aria-label="Studio Home Menu"
+                        t-on-click="this.onBackToHome"
+                    >
+                        <i class="oi" data-icon="apps"/>
+                    </button>
+
+                    <div t-if="this.activeApp" class="o_studio_nav_brand" t-on-click="() => this.onSelectMenu(this.activeApp)">
+                        <img
+                            t-if="this.activeAppIcon.kind !== 'glyph'"
+                            t-att-src="this.activeAppIcon.src"
+                            alt=""
+                        />
+                        <span
+                            t-else=""
+                            class="o_studio_brand_glyph"
+                            t-att-style="'background:' + this.activeAppIcon.background + '; color:' + this.activeAppIcon.color"
+                        >
+                            <i class="oi" t-att-data-icon="this.activeAppIcon.glyph"/>
+                        </span>
+                        <span t-out="this.activeApp.name"/>
+                    </div>
+
+                    <t t-foreach="this.appSectionMenus" t-as="sec" t-key="sec.id">
+                        <Dropdown t-if="sec.childrenTree and sec.childrenTree.length">
+                            <button type="button" class="o_studio_nav_btn">
+                                <span t-out="sec.name"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <t t-foreach="sec.childrenTree" t-as="child" t-key="child.id">
+                                    <DropdownItem onSelected="() => this.onSelectMenu(child)">
+                                        <span t-out="child.name"/>
+                                    </DropdownItem>
+                                </t>
+                            </t>
+                        </Dropdown>
+                        <button
+                            t-else=""
+                            type="button"
+                            class="o_studio_nav_btn"
+                            t-on-click="() => this.onSelectMenu(sec)"
+                        >
+                            <span t-out="sec.name"/>
+                        </button>
+                    </t>
+                </t>
+            </div>
+
+            <div class="o_studio_nav_right">
+                <!-- Home Menu right actions (S1 & S17) -->
+                <t t-if="this.props.mode === 'home_menu'">
+                    <input
+                        type="file"
+                        accept="image/*"
+                        class="d-none"
+                        t-ref="this.bgInputRef"
+                        t-on-change="this.onBgFileChosen"
+                    />
+                    <button
+                        type="button"
+                        class="o_studio_nav_btn"
+                        t-on-click="this.onTriggerChangeBg"
+                    >
+                        Change Background
+                    </button>
+                    <button
+                        t-if="this.hasCustomBackground"
+                        type="button"
+                        class="o_studio_nav_btn"
+                        t-on-click="this.onResetBackground"
+                    >
+                        Reset Default Background
+                    </button>
+                    <button
+                        type="button"
+                        class="o_studio_nav_btn"
+                        t-on-click="this.onOpenExport"
+                    >
+                        Export
+                    </button>
+                    <button
+                        type="button"
+                        class="o_studio_nav_btn"
+                        t-on-click="this.onOpenImport"
+                    >
+                        Import
+                    </button>
+                </t>
+
+                <!-- Editor mode right actions (S4) -->
+                <t t-elif="this.props.mode === 'editor'">
+                    <button
+                        type="button"
+                        class="o_studio_nav_btn"
+                        t-on-click="this.onOpenEditMenu"
+                    >
+                        <i class="fa fa-pencil"/>
+                        <span>Edit Menu</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="o_studio_nav_btn"
+                        t-on-click="this.onOpenNewModel"
+                    >
+                        <i class="fa fa-plus"/>
+                        <span>New Model</span>
+                    </button>
+                </t>
+
+                <button
+                    type="button"
+                    class="o_studio_close_btn"
+                    t-on-click="this.onCloseStudio"
+                >
+                    Close
+                </button>
+            </div>
+        </header>
+    </t>
+</templates>

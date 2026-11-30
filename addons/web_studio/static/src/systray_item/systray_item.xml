@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.StudioSystrayItem">
+        <div
+            t-if="this.isVisible"
+            class="o_web_studio_navbar_item d-none d-md-flex"
+            t-att-class="{ 'o_disabled': this.isDisabled }"
+        >
+            <button
+                type="button"
+                class="o_studio_toggle_btn"
+                title="Toggle Studio"
+                aria-label="Toggle Studio"
+                t-att-disabled="this.isDisabled ? 'disabled' : undefined"
+                t-on-click="this.onToggleStudio"
+            >
+                <svg
+                    class="o_studio_toggle_icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                    <path d="M3 3l5 5"/>
+                    <path d="M16 16l5 5"/>
+                </svg>
+            </button>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,177 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Dark Theme Studio overrides (S16 & S17) */
+.o_web_studio_client_action {
+    background: #1c1c20;
+    color: #e4e6eb;
+}
+
+.o_studio_navbar {
+    background: #202020;
+}
+
+.o_studio_editor_menu {
+    background: #272727;
+    border-bottom-color: #191919;
+}
+
+.o_studio_sidebar {
+    background: #272727;
+    border-right-color: #191919;
+
+    .o_studio_sidebar_tabs {
+        background: #202020;
+
+        .o_studio_stab {
+            background: #202020;
+
+            &.o_active {
+                background: #272727;
+            }
+        }
+    }
+
+    .o_studio_drag_tile {
+        background: #333239;
+        color: #f1f3f5;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+
+        .o_studio_tile_badge {
+            background: #27262d;
+            color: #e4e6eb;
+        }
+    }
+
+    .o_studio_sb_input,
+    .o_studio_sb_select,
+    .o_studio_sb_textarea {
+        background: #1b1d21;
+        border-color: #3d4149;
+        color: #f1f3f5;
+    }
+}
+
+.o_studio_home_menu {
+    background-color: #1f2024;
+    background-image:
+        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.32) 100%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.03) 0px,
+            rgba(255, 255, 255, 0.03) 6px,
+            rgba(0, 0, 0, 0.14) 6px,
+            rgba(0, 0, 0, 0.14) 12px
+        );
+
+    .o_studio_app_tile {
+        color: #f1f3f5;
+
+        .o_studio_app_icon_box {
+            background: #2c2d34;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+            .o_studio_new_plus {
+                background: #3c3e47;
+                color: #e4e6eb;
+            }
+        }
+    }
+}
+
+.o_studio_views_overview_canvas {
+    background: #1c1c20;
+
+    .o_studio_vo_section_title {
+        color: #f1f3f5;
+    }
+
+    .o_studio_vo_card {
+        background: #292a30;
+        color: #e4e6eb;
+
+        &.o_inactive {
+            background: #222328;
+        }
+
+        .o_studio_vo_footer {
+            color: #e4e6eb;
+        }
+    }
+}
+
+.o_studio_view_canvas_wrap {
+    background: #1c1c20;
+    color: #e4e6eb;
+}
+
+.o_studio_form_canvas {
+    .o_studio_form_topbar_row {
+        border-bottom-color: #34363d;
+    }
+
+    .o_studio_sheet {
+        background: #26272d;
+        border-color: #383a42;
+        color: #e4e6eb;
+    }
+
+    .o_studio_add_picture_box {
+        background: #32333b;
+        border-color: #464852;
+        color: #9ea4b0;
+    }
+
+    .o_studio_field_row {
+        .o_studio_field_lbl {
+            color: #adb5bd;
+        }
+
+        .o_studio_field_val {
+            color: #f1f3f5;
+        }
+    }
+}
+
+.o_studio_list_canvas .o_studio_list_table {
+    background: #26272d;
+    color: #e4e6eb;
+
+    th {
+        background: #2d2e35;
+        color: #e4e6eb;
+        border-color: #3c3e47;
+    }
+
+    td {
+        border-bottom-color: #34363d;
+    }
+}
+
+.o_studio_kanban_canvas {
+    .o_studio_kanban_active_card {
+        background: #26272d;
+        border-color: #3c3e47;
+        color: #e4e6eb;
+    }
+
+    .o_studio_kanban_skeleton {
+        background: #222328;
+    }
+}
+
+.o_studio_search_canvas {
+    .o_studio_search_dropdown_card,
+    .o_studio_autocomplete_card {
+        background: #26272d;
+        color: #e4e6eb;
+    }
+
+    .o_studio_search_col {
+        border-right-color: #34363d;
+    }
+
+    .o_studio_search_item:hover {
+        background: #32333b;
+    }
+}

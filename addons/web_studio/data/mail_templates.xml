@@ -1,0 +1,34 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="notify_approval">
+        <div class="o_studio_approval_chatter_note">
+            <p class="mb-1">
+                <strong t-if="approved">Approval granted</strong>
+                <strong t-else="">Approval rejected</strong>
+                <span> by </span>
+                <span t-out="user.name"/>
+                <t t-if="rule.message">
+                    <span> — </span>
+                    <span t-out="rule.message"/>
+                </t>
+            </p>
+            <t t-if="rule.users_to_notify">
+                <p class="mb-0 text-muted small">
+                    <span>Notified: </span>
+                    <t t-foreach="rule.users_to_notify" t-as="notified">
+                        <span t-out="notified.name"/><t t-if="not notified_last">, </t>
+                    </t>
+                </p>
+            </t>
+        </div>
+    </template>
+
+    <record id="webhook_automation_act" model="ir.actions.act_window">
+        <field name="name">Webhooks</field>
+        <field name="res_model">base.automation</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('trigger', '=', 'on_webhook')]</field>
+        <field name="context">{'default_trigger': 'on_webhook'}</field>
+    </record>
+</odoo>

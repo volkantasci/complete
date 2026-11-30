@@ -1,0 +1,254 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_studio_approval_entries" model="ir.actions.act_window">
+        <field name="name">Approval Entries</field>
+        <field name="res_model">studio.approval.entry</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Approval Rules Views -->
+    <record id="view_studio_approval_rule_list" model="ir.ui.view">
+        <field name="name">studio.approval.rule.list</field>
+        <field name="model">studio.approval.rule</field>
+        <field name="arch" type="xml">
+            <list string="Approval Rules">
+                <field name="notification_order" string="Step"/>
+                <field name="model_id"/>
+                <field name="method" optional="show"/>
+                <field name="action_id" optional="show"/>
+                <field name="message"/>
+                <field name="approver_ids" widget="many2many_tags"/>
+                <field name="approval_group_id"/>
+                <field name="exclusive_user"/>
+                <field name="entries_count" string="Entries"/>
+                <field name="active" widget="boolean_toggle" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_studio_approval_rule_kanban" model="ir.ui.view">
+        <field name="name">studio.approval.rule.kanban</field>
+        <field name="model">studio.approval.rule</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="notification_order" class="o_studio_approval_kanban">
+                <field name="kanban_color"/>
+                <field name="can_validate"/>
+                <field name="exclusive_user"/>
+                <field name="entries_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start mb-1">
+                            <strong class="text-truncate">
+                                <field name="message"/>
+                            </strong>
+                            <span t-if="record.exclusive_user.raw_value" class="badge text-bg-warning ms-1">
+                                Exclusive
+                            </span>
+                        </div>
+                        <div class="small text-muted mb-1">
+                            <field name="model_id"/>
+                            <span t-if="record.method.raw_value"> — <field name="method"/></span>
+                        </div>
+                        <div class="mb-1">
+                            <field name="approver_ids" widget="many2many_tags"/>
+                        </div>
+                        <div class="small text-muted" t-if="record.approval_group_id.raw_value">
+                            Group: <field name="approval_group_id"/>
+                        </div>
+                        <footer class="d-flex justify-content-between align-items-center mt-2 pt-1 border-top">
+                            <span class="small text-muted">
+                                <field name="entries_count"/> entries
+                            </span>
+                            <span class="badge text-bg-secondary">
+                                Step <field name="notification_order"/>
+                            </span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_studio_approval_rule_form" model="ir.ui.view">
+        <field name="name">studio.approval.rule.form</field>
+        <field name="model">studio.approval.rule</field>
+        <field name="arch" type="xml">
+            <form string="Approval Rule">
+                <header>
+                    <button
+                        name="open_delegate_action"
+                        type="object"
+                        string="Delegate"
+                        class="btn-secondary"
+                        invisible="not can_validate"
+                    />
+                    <field name="notification_order" widget="statusbar" statusbar_visible="1,2,3,4"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="%(action_studio_approval_entries)d"
+                            type="action"
+                            class="oe_stat_button"
+                            icon="fa-check-square-o"
+                            context="{'search_default_rule_id': id}"
+                        >
+                            <field name="entries_count" widget="statinfo" string="Entries"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="message" placeholder="Approval step description..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="model_id"/>
+                            <field name="model_name" invisible="1"/>
+                            <field name="method"/>
+                            <field name="action_id"/>
+                            <field name="domain" widget="domain" options="{'model': 'model_name'}"/>
+                        </group>
+                        <group>
+                            <field name="approver_ids" widget="many2many_tags"/>
+                            <field name="approval_group_id"/>
+                            <field name="users_to_notify" widget="many2many_tags"/>
+                            <field name="exclusive_user"/>
+                            <field name="active" invisible="1"/>
+                            <field name="can_validate" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_studio_approval_rule_search" model="ir.ui.view">
+        <field name="name">studio.approval.rule.search</field>
+        <field name="model">studio.approval.rule</field>
+        <field name="arch" type="xml">
+            <search string="Search Approval Rules">
+                <field name="message"/>
+                <field name="model_id"/>
+                <field name="method"/>
+                <field name="approval_group_id"/>
+                <filter string="Archived" name="archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Step" name="group_order" context="{'group_by': 'notification_order'}"/>
+                    <filter string="Model" name="group_model" context="{'group_by': 'model_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Approval Entries Views -->
+    <record id="view_studio_approval_entry_list" model="ir.ui.view">
+        <field name="name">studio.approval.entry.list</field>
+        <field name="model">studio.approval.entry</field>
+        <field name="arch" type="xml">
+            <list string="Approval Entries" create="0" edit="0">
+                <field name="create_date" string="Date"/>
+                <field name="model"/>
+                <field name="record_display_name"/>
+                <field name="rule_id"/>
+                <field name="user_id"/>
+                <field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'"/>
+                <button name="action_show_model" type="object" string="Open Record" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_studio_approval_entry_form" model="ir.ui.view">
+        <field name="name">studio.approval.entry.form</field>
+        <field name="model">studio.approval.entry</field>
+        <field name="arch" type="xml">
+            <form string="Approval Entry" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="rule_id"/>
+                            <field name="model"/>
+                            <field name="res_id"/>
+                            <field name="record_display_name"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="approved"/>
+                            <field name="state"/>
+                            <field name="create_date"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_studio_approval_entry_search" model="ir.ui.view">
+        <field name="name">studio.approval.entry.search</field>
+        <field name="model">studio.approval.entry</field>
+        <field name="arch" type="xml">
+            <search string="Search Approval Entries">
+                <field name="rule_id"/>
+                <field name="model"/>
+                <field name="user_id"/>
+                <filter string="Approved" name="approved" domain="[('approved', '=', True)]"/>
+                <filter string="Rejected" name="rejected" domain="[('approved', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Delegate Wizard -->
+    <record id="view_studio_approval_delegate_form" model="ir.ui.view">
+        <field name="name">studio.approval.rule.delegate.form</field>
+        <field name="model">studio.approval.rule.delegate</field>
+        <field name="arch" type="xml">
+            <form string="Delegate Approval">
+                <group>
+                    <field name="approval_rule_id" readonly="1"/>
+                    <field name="approver_ids" widget="many2many_tags"/>
+                    <field name="users_to_notify" widget="many2many_tags"/>
+                    <field name="date_to"/>
+                </group>
+                <footer>
+                    <button name="action_delegate" type="object" string="Delegate" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions & Technical Menus -->
+    <record id="action_studio_approval_rules" model="ir.actions.act_window">
+        <field name="name">Approval Rules</field>
+        <field name="res_model">studio.approval.rule</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_studio_approvals_root"
+        name="Studio Approvals"
+        parent="base.menu_custom"
+        sequence="50"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_studio_approval_rules"
+        name="Rules"
+        parent="menu_studio_approvals_root"
+        action="action_studio_approval_rules"
+        sequence="10"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_studio_approval_entries"
+        name="Entries"
+        parent="menu_studio_approvals_root"
+        action="action_studio_approval_entries"
+        sequence="20"
+        groups="base.group_system"
+    />
+</odoo>

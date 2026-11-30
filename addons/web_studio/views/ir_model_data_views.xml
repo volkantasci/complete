@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_model_data_search_studio" model="ir.ui.view">
+        <field name="name">ir.model.data.search.studio</field>
+        <field name="model">ir.model.data</field>
+        <field name="inherit_id" ref="base.view_model_data_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter
+                    name="studio_customizations"
+                    string="Studio Customizations"
+                    domain="[('studio', '=', True)]"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

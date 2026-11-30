@@ -1,0 +1,510 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_web_studio_client_action {
+    position: fixed;
+    inset: 0;
+    z-index: 1030;
+    height: 100dvh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #eaeaea;
+    color: #212529;
+    font-family: inherit;
+}
+
+/* ---- Row 1: Studio Top Navigation Bar (#262c34 light / #202020 dark) ---- */
+.o_studio_navbar {
+    height: 46px;
+    flex: 0 0 46px;
+    background: #262c34;
+    color: #e4e7eb;
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    padding-left: 8px;
+    user-select: none;
+    z-index: 20;
+
+    .o_studio_nav_left,
+    .o_studio_nav_right {
+        display: flex;
+        align-items: stretch;
+        gap: 2px;
+        min-width: 0;
+    }
+
+    .o_studio_nav_btn {
+        border: 0;
+        background: transparent;
+        color: #d6dbe0;
+        padding: 0 12px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+        white-space: nowrap;
+
+        &:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        &.o_active {
+            color: #ffffff;
+            font-weight: 600;
+        }
+    }
+
+    .o_studio_nav_brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 10px 0 6px;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 14px;
+        cursor: pointer;
+
+        img,
+        .o_studio_brand_glyph {
+            width: 22px;
+            height: 22px;
+            border-radius: 4px;
+            object-fit: cover;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+    }
+
+    .o_studio_close_btn {
+        border: 0;
+        border-radius: 0;
+        background: #714b67;
+        color: #ffffff;
+        padding: 0 18px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        margin-left: 6px;
+
+        &:hover {
+            background: #5f3e56;
+        }
+    }
+}
+
+/* ---- Studio Home Menu (S1 & S17) ---- */
+.o_studio_home_menu {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    padding: 84px 32px 48px;
+    background-color: #d7d9dd;
+    background-image:
+        radial-gradient(ellipse at center, rgba(255, 255, 255, 0.25) 0%, rgba(0, 0, 0, 0.14) 100%),
+        repeating-linear-gradient(
+            45deg,
+            rgba(255, 255, 255, 0.18) 0px,
+            rgba(255, 255, 255, 0.18) 6px,
+            rgba(0, 0, 0, 0.04) 6px,
+            rgba(0, 0, 0, 0.04) 12px
+        );
+
+    &.o_has_custom_bg {
+        background-size: cover, auto;
+        background-position: center;
+    }
+
+    .o_studio_apps_grid {
+        display: grid;
+        grid-template-columns: repeat(6, 118px);
+        gap: 24px 28px;
+        align-content: start;
+        justify-content: center;
+        max-width: 880px;
+        width: 100%;
+    }
+
+    .o_studio_app_tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 14px 8px 10px;
+        border-radius: 10px;
+        cursor: pointer;
+        text-decoration: none;
+        color: #212529;
+        transition: transform 0.12s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+
+            .o_studio_edit_icon_pill {
+                opacity: 1;
+            }
+        }
+
+        &.o_studio_new_app_tile {
+            border: 2px dashed #ffffff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .o_studio_app_icon_box {
+            width: 70px;
+            height: 70px;
+            border-radius: 10px;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 10px;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .o_studio_new_plus {
+                width: 34px;
+                height: 34px;
+                border-radius: 4px;
+                background: #c8cdd3;
+                color: #ffffff;
+                font-size: 24px;
+                line-height: 34px;
+                font-weight: 400;
+            }
+        }
+
+        .o_studio_app_label {
+            font-size: 13px;
+            font-weight: 500;
+            max-width: 108px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .o_studio_edit_icon_pill {
+            position: absolute;
+            top: 6px;
+            right: 12px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 0;
+            background: #262c34;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            opacity: 0;
+            transition: opacity 0.15s ease;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+
+            &:hover {
+                background: #714b67;
+            }
+        }
+    }
+}
+
+/* ---- App Creator Wizard (S2 & S3) ---- */
+.o_studio_app_creator {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px;
+    background-color: #232931;
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 6px,
+        rgba(0, 0, 0, 0.08) 6px,
+        rgba(0, 0, 0, 0.08) 12px
+    );
+
+    .o_studio_creator_card {
+        width: 700px;
+        min-height: 350px;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+        display: flex;
+        background: #ffffff;
+    }
+
+    .o_studio_creator_left {
+        flex: 1 1 50%;
+        padding: 32px 28px 24px;
+        background: #ffffff;
+        color: #212529;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        h3 {
+            font-size: 20px;
+            font-weight: 500;
+            margin: 0 0 22px;
+        }
+
+        .o_studio_underline_input {
+            width: 100%;
+            border: 0;
+            border-bottom: 2px solid #017e84;
+            padding: 6px 0;
+            font-size: 15px;
+            outline: none;
+            background: transparent;
+            color: #212529;
+        }
+    }
+
+    .o_studio_creator_right {
+        flex: 1 1 50%;
+        padding: 32px 28px;
+        background: #262c34;
+        color: #d6dbe0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .o_studio_creator_actions {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 28px;
+    }
+
+    .o_studio_creator_prev {
+        border: 1px solid #ced4da;
+        background: #ffffff;
+        color: #495057;
+        border-radius: 4px;
+        padding: 6px 14px;
+        font-size: 13px;
+        cursor: pointer;
+
+        &:hover {
+            background: #f8f9fa;
+        }
+    }
+
+    .o_studio_creator_next {
+        border: 0;
+        background: #714b67;
+        color: #ffffff;
+        border-radius: 4px;
+        padding: 7px 18px;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background: #5f3e56;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    .o_studio_features_card {
+        width: 960px;
+        max-width: 95vw;
+        background: #ffffff;
+        color: #212529;
+        border-radius: 6px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+        overflow: hidden;
+
+        .o_studio_features_header {
+            padding: 18px 28px;
+            border-bottom: 1px solid #e9ecef;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .o_studio_features_grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px 40px;
+            padding: 24px 28px;
+        }
+
+        .o_studio_feature_item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+
+            input[type="checkbox"] {
+                width: 16px;
+                height: 16px;
+                margin-top: 2px;
+                accent-color: #017e84;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+
+            .o_studio_feature_title {
+                font-weight: 600;
+                font-size: 13.5px;
+                line-height: 1.3;
+            }
+
+            .o_studio_feature_desc {
+                font-size: 12px;
+                color: #6c757d;
+                margin-top: 2px;
+            }
+        }
+
+        .o_studio_features_footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 28px 20px;
+        }
+    }
+}
+
+/* ---- Icon Designer (App Creator + Edit App Icon Modal) ---- */
+.o_studio_icon_designer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+
+    .o_studio_icon_stage {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .o_studio_icon_preview {
+        width: 112px;
+        height: 112px;
+        border-radius: 8px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .o_studio_icon_controls {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .o_studio_swatch_btn {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        padding: 0;
+    }
+
+    .o_studio_picker_popover {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-top: 8px;
+        background: #ffffff;
+        color: #212529;
+        border-radius: 6px;
+        padding: 10px;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+        z-index: 50;
+        width: 236px;
+
+        .o_studio_color_grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+        }
+
+        .o_studio_color_dot {
+            width: 34px;
+            height: 26px;
+            border-radius: 4px;
+            border: 1px solid rgba(0, 0, 0, 0.16);
+            cursor: pointer;
+        }
+
+        .o_studio_glyph_grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            max-height: 168px;
+            overflow-y: auto;
+            margin-top: 8px;
+        }
+
+        .o_studio_glyph_btn {
+            height: 34px;
+            border: 1px solid #e9ecef;
+            background: #f8f9fa;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #212529;
+
+            &:hover {
+                border-color: #017e84;
+                color: #017e84;
+            }
+        }
+    }
+
+    .o_studio_upload_link {
+        color: #00a09d;
+        font-size: 12.5px;
+        cursor: pointer;
+        background: transparent;
+        border: 0;
+        padding: 0;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}

@@ -1,0 +1,364 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+/** @odoo-module */
+
+import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
+import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { _t } from "@web/core/l10n/translation";
+import { rpc } from "@web/core/network/rpc";
+import { useService } from "@web/core/utils/hooks";
+
+export class ReportEditor extends Component {
+    static template = "web_studio.ReportEditor";
+
+    props = useProps({
+        reportId: t.number(),
+        resModel: t.string(),
+        onBackToReports: t.function().optional(),
+    });
+
+    setup() {
+        this.orm = useService("orm");
+        this.action = useService("action");
+        this.dialog = useService("dialog");
+        this.notification = useService("notification");
+
+        this.state = proxy({
+            mode: "editor", // "editor" | "preview" | "sources"
+            sidebarWidth: 300,
+            dirty: false,
+            reportName: "",
+            paperformatId: "",
+            inPrintMenu: true,
+            selectedGroups: [],
+            paperformats: [],
+            allGroups: [],
+            records: [],
+            recordId: false,
+            pageWidthPx: 794,
+            reportHtml: "",
+            mainViewId: false,
+            sourceViews: [],
+            activeSourceId: false,
+            sourceArch: "",
+            undoStack: [],
+            undoIndex: -1,
+        });
+
+        onWillStart(async () => {
+            await this._loadAll();
+        });
+    }
+
+    async _loadAll() {
+        const [data, paperformats, groups, records] = await Promise.all([
+            rpc("/web_studio/load_report_editor", { report_id: this.props.reportId }),
+            this.orm.searchRead("report.paperformat", [], ["id", "name"], { order: "name asc" }),
+            this.orm.searchRead("res.groups", [], ["id", "display_name"], { limit: 100 }),
+            this.orm.searchRead(this.props.resModel, [], ["id", "display_name"], { limit: 30 }),
+        ]);
+        this.state.paperformats = paperformats || [];
+        this.state.allGroups = groups || [];
+        this.state.records = records || [];
+        if (data && data.report) {
+            this.state.reportName = data.report.name || "";
+            this.state.paperformatId = data.report.paperformat_id
+                ? String(data.report.paperformat_id[0])
+                : "";
+            this.state.inPrintMenu = Boolean(data.report.binding_model_id);
+            this.state.selectedGroups = (data.report.group_ids || []).map((g) => g.id);
+        }
+        this.state.recordId = (data && data.record_id) || (records[0] && records[0].id) || false;
+        this.state.pageWidthPx = (data && data.paperformat && data.paperformat.page_width_px) || 794;
+        this.state.reportHtml = (data && data.report_html) || "";
+        this.state.mainViewId = (data && data.main_view_id) || false;
+
+        const resources = await rpc("/web_studio/get_report_resources", {
+            report_id: this.props.reportId,
+        });
+        this.state.sourceViews = (resources && resources.views) || [];
+        const activeSrc =
+            this.state.sourceViews.find((v) => v.id === this.state.mainViewId) ||
+            this.state.sourceViews[0];
+        if (activeSrc) {
+            this.state.activeSourceId = activeSrc.id;
+            this.state.sourceArch = activeSrc.arch || "";
+            this.state.undoStack = [this.state.sourceArch];
+            this.state.undoIndex = 0;
+        }
+    }
+
+    get activeSourceName() {
+        const found = this.state.sourceViews.find((v) => v.id === this.state.activeSourceId);
+        return found ? found.name : "Template QWeb";
+    }
+
+    get iframeDocumentHtml() {
+        const raw = this.state.reportHtml || "<p>No preview available.</p>";
+        if (this.state.mode === "preview") {
+            return raw;
+        }
+        const editorOverlayCss = `
+            <style>
+                body { padding: 20px 28px !important; }
+                .header, .article, .page, table, .row {
+                    outline: 1px dashed rgba(115, 134, 165, 0.55);
+                    outline-offset: 2px;
+                }
+                [t-field], [data-oe-field], [data-oe-expression] {
+                    background: rgba(147, 197, 253, 0.35);
+                    padding: 0 3px;
+                    border-radius: 2px;
+                }
+                .o_studio_slash_hint {
+                    color: #adb5bd;
+                    font-size: 13px;
+                    margin: 10px 0;
+                    padding: 4px 2px;
+                    outline: none;
+                }
+            </style>
+        `;
+        const slashBar = `<div class="o_studio_slash_hint" contenteditable="true">Type "/" for commands</div>`;
+        if (raw.includes("</body>")) {
+            return raw
+                .replace("</head>", `${editorOverlayCss}</head>`)
+                .replace("</body>", `${slashBar}</body>`);
+        }
+        return `<!DOCTYPE html><html><head>${editorOverlayCss}</head><body>${raw}${slashBar}</body></html>`;
+    }
+
+    setMode(mode) {
+        this.state.mode = mode;
+    }
+
+    onNameInput(ev) {
+        this.state.reportName = ev.target.value;
+        this.state.dirty = true;
+    }
+
+    onPaperformatChange(ev) {
+        this.state.paperformatId = ev.target.value;
+        this.state.dirty = true;
+    }
+
+    setInPrintMenu(val) {
+        this.state.inPrintMenu = val;
+        this.state.dirty = true;
+    }
+
+    onAddGroup(ev) {
+        const gid = Number(ev.target.value);
+        if (gid && !this.state.selectedGroups.includes(gid)) {
+            this.state.selectedGroups.push(gid);
+            this.state.dirty = true;
+        }
+    }
+
+    async onRecordChange(ev) {
+        this.state.recordId = Number(ev.target.value);
+        await this._refreshPreviewHtml();
+    }
+
+    async onPrevRecord() {
+        const idx = this.state.records.findIndex((r) => r.id === this.state.recordId);
+        if (idx > 0) {
+            this.state.recordId = this.state.records[idx - 1].id;
+            await this._refreshPreviewHtml();
+        }
+    }
+
+    async onNextRecord() {
+        const idx = this.state.records.findIndex((r) => r.id === this.state.recordId);
+        if (idx >= 0 && idx < this.state.records.length - 1) {
+            this.state.recordId = this.state.records[idx + 1].id;
+            await this._refreshPreviewHtml();
+        }
+    }
+
+    async _refreshPreviewHtml() {
+        const res = await rpc("/web_studio/get_report_html", {
+            report_id: this.props.reportId,
+            record_id: this.state.recordId,
+        });
+        if (res && res.report_html) {
+            this.state.reportHtml = res.report_html;
+        }
+    }
+
+    selectSourceView(sv) {
+        this.state.activeSourceId = sv.id;
+        this.state.sourceArch = sv.arch || "";
+    }
+
+    onSourceArchInput(ev) {
+        this.state.sourceArch = ev.target.value;
+        this.state.dirty = true;
+        this.state.undoStack = this.state.undoStack.slice(0, this.state.undoIndex + 1);
+        this.state.undoStack.push(this.state.sourceArch);
+        this.state.undoIndex = this.state.undoStack.length - 1;
+    }
+
+    onUndo() {
+        if (this.state.undoIndex > 0) {
+            this.state.undoIndex -= 1;
+            this.state.sourceArch = this.state.undoStack[this.state.undoIndex];
+            this.state.dirty = true;
+        }
+    }
+
+    onRedo() {
+        if (this.state.undoIndex < this.state.undoStack.length - 1) {
+            this.state.undoIndex += 1;
+            this.state.sourceArch = this.state.undoStack[this.state.undoIndex];
+            this.state.dirty = true;
+        }
+    }
+
+    onInsertDynamicField() {
+        if (!this.state.sourceArch) {
+            return;
+        }
+        const snippet = '<p><span t-field="doc.display_name"/></p>';
+        this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
+        this.state.dirty = true;
+        this.notification.add(_t("Inserted Dynamic Field expression into report template."), {
+            type: "info",
+        });
+    }
+
+    onInsertDynamicTable() {
+        if (!this.state.sourceArch) {
+            return;
+        }
+        const snippet =
+            '<table class="table table-sm mt-2"><thead><tr><th>Description</th></tr></thead>' +
+            '<tbody><tr><td><span t-field="doc.display_name"/></td></tr></tbody></table>';
+        this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
+        this.state.dirty = true;
+        this.notification.add(_t("Inserted Dynamic Table block into report template."), {
+            type: "info",
+        });
+    }
+
+    onFormatSource() {
+        try {
+            const doc = new DOMParser().parseFromString(this.state.sourceArch, "application/xml");
+            if (!doc.querySelector("parsererror")) {
+                this.state.sourceArch = new XMLSerializer()
+                    .serializeToString(doc.documentElement)
+                    .replace(/></g, ">\n<");
+            }
+        } catch {
+            // keep source unchanged
+        }
+    }
+
+    async onSave() {
+        const xmlMap = {};
+        if (this.state.activeSourceId && this.state.dirty) {
+            xmlMap[this.state.activeSourceId] = this.state.sourceArch;
+        }
+        try {
+            const res = await rpc("/web_studio/save_report", {
+                report_id: this.props.reportId,
+                record_id: this.state.recordId,
+                report_changes: {
+                    name: this.state.reportName,
+                    paperformat_id: this.state.paperformatId
+                        ? Number(this.state.paperformatId)
+                        : false,
+                    binding_model_id: this.state.inPrintMenu,
+                    group_ids: this.state.selectedGroups,
+                },
+                xml_verbatim: xmlMap,
+            });
+            this.state.dirty = false;
+            if (res && res.report_html) {
+                this.state.reportHtml = res.report_html;
+            }
+            this.notification.add(_t("Report saved."), { type: "success" });
+        } catch (err) {
+            this.notification.add(
+                (err && err.data && err.data.message) || err.message || "Could not save report.",
+                { type: "danger" }
+            );
+        }
+    }
+
+    onDiscard() {
+        if (!this.state.dirty) {
+            if (this.props.onBackToReports) {
+                this.props.onBackToReports();
+            }
+            return;
+        }
+        this.dialog.add(ConfirmationDialog, {
+            title: _t("Discard Report Changes"),
+            body: _t("Discard all unsaved edits on this report template?"),
+            confirmLabel: _t("Discard"),
+            confirm: async () => {
+                this.state.dirty = false;
+                await this._loadAll();
+            },
+            cancel: () => {},
+        });
+    }
+
+    async onPrint() {
+        if (!this.state.recordId) {
+            return;
+        }
+        const act = await rpc("/web_studio/print_report", {
+            report_id: this.props.reportId,
+            record_id: this.state.recordId,
+        });
+        if (act) {
+            await this.action.doAction(act);
+        }
+    }
+
+    onResetReport() {
+        this.dialog.add(ConfirmationDialog, {
+            title: _t("Reset Report Customizations"),
+            body: _t("Reset Studio QWeb customizations on this report to its standard layout?"),
+            confirmLabel: _t("Reset"),
+            confirm: async () => {
+                await rpc("/web_studio/reset_report_archs", { report_id: this.props.reportId });
+                this.state.dirty = false;
+                await this._loadAll();
+                this.notification.add(_t("Report reset to default."), { type: "success" });
+            },
+            cancel: () => {},
+        });
+    }
+
+    async onTranslateReport() {
+        if (!this.state.activeSourceId) {
+            return;
+        }
+        const info = await rpc("/web_studio/get_view_translations", {
+            view_id: this.state.activeSourceId,
+        });
+        const count = (info && info.terms && info.terms.length) || 0;
+        this.notification.add(_t("Loaded %s translatable template term(s).", count), {
+            type: "info",
+        });
+    }
+
+    onStartResize(ev) {
+        ev.preventDefault();
+        const startX = ev.clientX;
+        const startW = this.state.sidebarWidth;
+        const onMove = (moveEv) => {
+            const next = Math.max(200, Math.min(520, startW + (moveEv.clientX - startX)));
+            this.state.sidebarWidth = next;
+        };
+        const onUp = () => {
+            window.removeEventListener("mousemove", onMove);
+            window.removeEventListener("mouseup", onUp);
+        };
+        window.addEventListener("mousemove", onMove);
+        window.addEventListener("mouseup", onUp);
+    }
+}

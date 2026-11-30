@@ -1,0 +1,87 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.SearchCanvas">
+        <div class="o_studio_search_canvas">
+            <!-- Left Search Dropdown preview card (S8) -->
+            <div class="o_studio_search_dropdown_card">
+                <div class="o_studio_search_mock_input">
+                    <i class="oi" data-icon="search"/>
+                </div>
+                <div class="o_studio_search_cols">
+                    <div
+                        class="o_studio_search_col"
+                        t-att-class="{ 'o_dimmed': this.isSectionDimmed('filters') }"
+                        t-on-dragover.prevent=""
+                        t-on-drop.prevent="(ev) => this.props.onDropSearch('filters', ev)"
+                    >
+                        <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
+                            <i class="fa fa-filter text-primary"/>
+                            <span>Filters</span>
+                        </div>
+                        <t t-foreach="this.parsed.filters" t-as="item" t-key="item.key">
+                            <hr t-if="item.tag === 'separator'" class="my-2"/>
+                            <div
+                                t-else=""
+                                class="o_studio_search_item o_studio_editable_node"
+                                t-att-class="{ 'o_studio_selected': this.isSelected(item.xpath) }"
+                                t-on-click.stop="() => this.props.onSelectNode(item)"
+                                t-out="item.label"
+                            />
+                        </t>
+                    </div>
+
+                    <div
+                        class="o_studio_search_col"
+                        t-att-class="{ 'o_dimmed': this.isSectionDimmed('groupby') }"
+                        t-on-dragover.prevent=""
+                        t-on-drop.prevent="(ev) => this.props.onDropSearch('groupby', ev)"
+                    >
+                        <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
+                            <i class="fa fa-bars text-info"/>
+                            <span>Group by</span>
+                        </div>
+                        <t t-foreach="this.parsed.groupBys" t-as="gb" t-key="gb.key">
+                            <div
+                                class="o_studio_search_item o_studio_editable_node"
+                                t-att-class="{ 'o_studio_selected': this.isSelected(gb.xpath) }"
+                                t-on-click.stop="() => this.props.onSelectNode(gb)"
+                                t-out="gb.label"
+                            />
+                        </t>
+                    </div>
+
+                    <div class="o_studio_search_col o_dimmed">
+                        <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
+                            <i class="fa fa-star text-warning"/>
+                            <span>Favourites</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Autocompletion Fields card (S8) -->
+            <div
+                class="o_studio_autocomplete_card"
+                t-att-class="{ 'opacity-50': this.isSectionDimmed('autocomplete') }"
+                t-on-dragover.prevent=""
+                t-on-drop.prevent="(ev) => this.props.onDropSearch('autocomplete', ev)"
+            >
+                <div class="o_studio_ac_head">
+                    <i class="fa fa-magic"/>
+                    <span>Autocompletion Fields</span>
+                </div>
+                <div class="p-2">
+                    <t t-foreach="this.parsed.fields" t-as="sf" t-key="sf.key">
+                        <div
+                            class="o_studio_search_item o_studio_editable_node"
+                            t-att-class="{ 'o_studio_selected': this.isSelected(sf.xpath) }"
+                            t-on-click.stop="() => this.props.onSelectNode(sf)"
+                            t-out="sf.label"
+                        />
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
