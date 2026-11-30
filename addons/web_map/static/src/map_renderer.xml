@@ -313,7 +313,7 @@
                     t-on-click.stop="() => {}"
                 >
                     <div class="o_map_popover_header d-flex align-items-center justify-content-between">
-                        <span class="o_map_popover_title fw-semibold text-truncate" t-out="this.selectedPinObj.title"/>
+                        <span class="o_map_popover_title fw-semibold text-truncate" t-out="this.selectedPopoverTitle"/>
                         <button
                             type="button"
                             class="o_map_popover_close"
@@ -356,9 +356,9 @@
                     t-on-click.stop="() => {}"
                 >
                     <div class="o_map_popover_header d-flex align-items-center justify-content-between">
-                        <span class="o_map_popover_title fw-semibold">
+                        <span class="o_map_popover_title fw-semibold text-truncate">
                             <t t-if="this.projectedUserPin.isBrowserGps">Your location</t>
-                            <t t-else="">Address</t>
+                            <t t-else="" t-out="this.projectedUserPin.title or 'Your location'"/>
                         </span>
                         <button
                             type="button"

@@ -79,8 +79,11 @@ export class CompleteCohortModel extends Model {
                 continue;
             }
             const isSummable = fdef.aggregator === "sum";
-            const isM2o = fdef.type === "many2one" && fdef.store !== false;
-            if (!isSummable && !isM2o) {
+            const isDistinctM2o =
+                fdef.type === "many2one" &&
+                fdef.store !== false &&
+                fdef.aggregator === "count_distinct";
+            if (!isSummable && !isDistinctM2o) {
                 continue;
             }
             list.push({

@@ -114,7 +114,12 @@
         }
 
         &.o_map_user_pin {
-            z-index: 15;
+            z-index: 5;
+
+            &:hover,
+            &.o_map_pin_hovered {
+                z-index: 1000;
+            }
         }
     }
 

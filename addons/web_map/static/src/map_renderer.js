@@ -56,6 +56,7 @@ export class CompleteMapRenderer extends Component {
             hoveredPinId: null,
             hoveredRecordId: null,
             selectedPinId: null,
+            selectedRecordId: null,
             userPopupOpen: false,
             mobileSheetOpen: false,
             addressQuery: "",
@@ -205,6 +206,29 @@ export class CompleteMapRenderer extends Component {
         return this.projectedPins.find((p) => p.id === this.state.selectedPinId) || null;
     }
 
+    get selectedPopoverRecord() {
+        const pin = this.selectedPinObj;
+        if (!pin) {
+            return null;
+        }
+        if (this.state.selectedRecordId) {
+            const exact = pin.records.find((r) => r.id === this.state.selectedRecordId);
+            if (exact) {
+                return exact;
+            }
+        }
+        return pin.count === 1 ? pin.records[0] : null;
+    }
+
+    get selectedPopoverTitle() {
+        const rec = this.selectedPopoverRecord;
+        if (rec) {
+            return rec.displayName;
+        }
+        const pin = this.selectedPinObj;
+        return pin ? pin.title : "";
+    }
+
     get popoverCardStyle() {
         const pin = this.selectedPinObj;
         if (!pin) {
@@ -234,7 +258,8 @@ export class CompleteMapRenderer extends Component {
             return [];
         }
         const rows = [];
-        const base = pin.records[0];
+        const focusedRec = this.selectedPopoverRecord;
+        const base = focusedRec || pin.records[0];
         if (!this.props.archInfo.hideAddress) {
             if (base.address) {
                 rows.push({ label: _t("Address"), value: base.address });
@@ -245,8 +270,8 @@ export class CompleteMapRenderer extends Component {
                 });
             }
         }
-        // Single-record markers display additional configured popover/arch fields
-        if (pin.count === 1) {
+        // Single-record popovers (direct pin or sidebar selection) show configured fields
+        if (focusedRec) {
             const extraNames = [
                 ...this.props.archInfo.popoverFieldNames,
                 ...this.props.archInfo.fieldNames,
@@ -276,7 +301,7 @@ export class CompleteMapRenderer extends Component {
         if (!pin) {
             return _t("View");
         }
-        return pin.count === 1 && this.props.canEdit ? _t("Edit") : _t("View");
+        return this.selectedPopoverRecord && this.props.canEdit ? _t("Edit") : _t("View");
     }
 
     _vpParams() {
@@ -431,6 +456,7 @@ export class CompleteMapRenderer extends Component {
             !ev.target.closest(".o_map_popover")
         ) {
             this.state.selectedPinId = null;
+            this.state.selectedRecordId = null;
             this.state.userPopupOpen = false;
             this.modelState.activeRecordId = null;
         }
@@ -524,12 +550,14 @@ export class CompleteMapRenderer extends Component {
         ev.stopPropagation();
         this.state.userPopupOpen = false;
         this.state.selectedPinId = pin.id;
+        this.state.selectedRecordId = pin.count === 1 && pin.records[0] ? pin.records[0].id : null;
         this.modelState.activeRecordId = pin.records[0] ? pin.records[0].id : null;
     }
 
     onUserPinClick(ev) {
         ev.stopPropagation();
         this.state.selectedPinId = null;
+        this.state.selectedRecordId = null;
         this.state.userPopupOpen = !this.state.userPopupOpen;
     }
 
@@ -560,6 +588,7 @@ export class CompleteMapRenderer extends Component {
         this.modelState.activeRecordId = rec.id;
         this.panTo(pin.lat, pin.lng, () => {
             this.state.selectedPinId = pin.id;
+            this.state.selectedRecordId = rec.id;
         });
     }
 
@@ -579,8 +608,9 @@ export class CompleteMapRenderer extends Component {
             return;
         }
         const newTab = ev.button === 1 || ev.ctrlKey || ev.metaKey;
-        if (pin.count === 1) {
-            this.props.onOpenRecord(pin.records[0].id, newTab);
+        const focusedRec = this.selectedPopoverRecord;
+        if (focusedRec) {
+            this.props.onOpenRecord(focusedRec.id, newTab);
         } else {
             this.props.onOpenMultiRecords(pin.recordIds, newTab);
         }
@@ -595,6 +625,7 @@ export class CompleteMapRenderer extends Component {
 
     onClosePopover() {
         this.state.selectedPinId = null;
+        this.state.selectedRecordId = null;
         this.state.userPopupOpen = false;
         this.modelState.activeRecordId = null;
     }
@@ -604,7 +635,9 @@ export class CompleteMapRenderer extends Component {
         if (!pin) {
             return "https://www.google.com/maps";
         }
-        return this.props.model.buildSingleNavigateUrl(pin.address, pin.lat, pin.lng);
+        const focusedRec = this.selectedPopoverRecord;
+        const base = focusedRec || pin;
+        return this.props.model.buildSingleNavigateUrl(base.address, base.lat, base.lng);
     }
 
     getUserNavigateUrl() {

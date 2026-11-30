@@ -24,6 +24,9 @@ export const MAP_GROUP_COLORS = [
 
 export const MAP_USER_PIN_COLOR = "#D6145F";
 
+const FOLDED_GROUPS_CACHE = new Map();
+const UNLOCATED_FOLD_CACHE = new Map();
+
 function formatDateBucket(rawVal, granularity = "month") {
     if (!rawVal) {
         return { key: "__false__", label: _t("Undefined") };
@@ -181,6 +184,68 @@ export class CompleteMapModel {
         }
     }
 
+    _groupFoldKey() {
+        return `map_folded_groups:${this.resModel}:${this.viewId}:${this._activeGroupBy || ""}`;
+    }
+
+    _unlocatedFoldKey() {
+        return `map_unlocated_folded:${this.resModel}:${this.viewId}`;
+    }
+
+    _loadFoldState() {
+        const gKey = this._groupFoldKey();
+        let savedGroups = null;
+        try {
+            const raw = window.sessionStorage.getItem(gKey);
+            if (raw) {
+                savedGroups = JSON.parse(raw);
+            }
+        } catch {
+            // Fall back to in-memory cache
+        }
+        if (!Array.isArray(savedGroups) && FOLDED_GROUPS_CACHE.has(gKey)) {
+            savedGroups = Array.from(FOLDED_GROUPS_CACHE.get(gKey));
+        }
+        this._foldedGroups = new Set(Array.isArray(savedGroups) ? savedGroups : []);
+
+        const uKey = this._unlocatedFoldKey();
+        let savedUnloc = null;
+        try {
+            const raw = window.sessionStorage.getItem(uKey);
+            if (raw !== null) {
+                savedUnloc = raw === "1";
+            }
+        } catch {
+            // Fall back to in-memory cache
+        }
+        if (savedUnloc === null && UNLOCATED_FOLD_CACHE.has(uKey)) {
+            savedUnloc = UNLOCATED_FOLD_CACHE.get(uKey);
+        }
+        this._unlocatedFolded = savedUnloc === null ? true : Boolean(savedUnloc);
+        this.state.unlocatedFolded = this._unlocatedFolded;
+    }
+
+    _persistGroupFoldState() {
+        const gKey = this._groupFoldKey();
+        const arr = Array.from(this._foldedGroups);
+        FOLDED_GROUPS_CACHE.set(gKey, new Set(arr));
+        try {
+            window.sessionStorage.setItem(gKey, JSON.stringify(arr));
+        } catch {
+            // Ignore storage errors
+        }
+    }
+
+    _persistUnlocatedFoldState() {
+        const uKey = this._unlocatedFoldKey();
+        UNLOCATED_FOLD_CACHE.set(uKey, this._unlocatedFolded);
+        try {
+            window.sessionStorage.setItem(uKey, this._unlocatedFolded ? "1" : "0");
+        } catch {
+            // Ignore storage errors
+        }
+    }
+
     dismissRoutingBanner() {
         this.state.routingBannerDismissed = true;
     }
@@ -191,6 +256,7 @@ export class CompleteMapModel {
         } else {
             this._foldedGroups.add(groupKey);
         }
+        this._persistGroupFoldState();
         this._rebuildPinsAndGroups();
         this._recomputeRoutes();
     }
@@ -198,6 +264,7 @@ export class CompleteMapModel {
     toggleUnlocatedFold() {
         this._unlocatedFolded = !this._unlocatedFolded;
         this.state.unlocatedFolded = this._unlocatedFolded;
+        this._persistUnlocatedFoldState();
     }
 
     setManualUserPosition(pos) {
@@ -208,12 +275,14 @@ export class CompleteMapModel {
             this.state.userPosition = {
                 lat: pos.lat,
                 lng: pos.lng,
+                title: _t("Your location"),
                 address: pos.displayName || pos.address || "",
                 isBrowserGps: false,
             };
             this._saveUserPos({
                 lat: pos.lat,
                 lng: pos.lng,
+                title: this.state.userPosition.title,
                 address: this.state.userPosition.address,
             });
         }
@@ -241,6 +310,7 @@ export class CompleteMapModel {
                     this.state.userPosition = {
                         lat,
                         lng,
+                        title: _t("Your location"),
                         address: _t("Your location"),
                         isBrowserGps: true,
                     };
@@ -278,6 +348,7 @@ export class CompleteMapModel {
             this.state.userPosition = {
                 lat: Number(saved.lat),
                 lng: Number(saved.lng),
+                title: saved.title || _t("Your location"),
                 address: saved.address || "",
                 isBrowserGps: false,
             };
@@ -310,6 +381,7 @@ export class CompleteMapModel {
                 this.state.userPosition = {
                     lat: Number(p.partner_latitude),
                     lng: Number(p.partner_longitude),
+                    title: p.name || _t("Your location"),
                     address: p.contact_address_complete || p.name || "",
                     isBrowserGps: false,
                 };
@@ -317,6 +389,7 @@ export class CompleteMapModel {
                 this.state.userPosition = {
                     lat: null,
                     lng: null,
+                    title: p.name || _t("Your location"),
                     address: p.contact_address_complete,
                     isBrowserGps: false,
                 };
@@ -379,6 +452,7 @@ export class CompleteMapModel {
                   ? [this.archInfo.defaultGroupBy]
                   : [];
         this._activeGroupBy = effectiveGroupBy[0] || "";
+        this._loadFoldState();
 
         if (!this.state.userPosition) {
             await this._resolveUserAnchor();

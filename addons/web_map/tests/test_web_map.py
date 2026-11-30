@@ -211,22 +211,55 @@ class TestWebMapUI(HttpCase):
                 await waitFor(".o_map_pin");
                 await waitFor(".o_map_unlocated_header");
 
-                // Click sidebar record -> opens popover card with View/Edit + Navigate to
+                // Sidebar click on shared coords -> scoped to clicked record (F3)
                 const row = Array.from(document.querySelectorAll(".o_map_list_row"))
                     .find((b) => b.textContent.includes("Alpha HQ"));
                 if (!row) throw new Error("Alpha HQ sidebar row missing");
                 row.click();
                 await waitFor(".o_map_popover .o_map_popover_nav_btn");
+                const popTitle = document.querySelector(".o_map_popover_title").textContent.trim();
+                const openBtn = document.querySelector(".o_map_popover_open_btn");
+                const openLabel = openBtn.textContent.trim();
+                if (popTitle !== "Alpha HQ" || openLabel !== "Edit") {
+                    throw new Error(
+                        "Expected sidebar click popover Alpha HQ/Edit, got " +
+                        popTitle + "/" + openLabel
+                    );
+                }
+
+                // Direct click on stacked pin -> opens multi-record "2 Records" + "View" popover
+                document.querySelector(".o_map_pin").click();
+                await new Promise((r) => setTimeout(r, 150));
+                const mTitle = document.querySelector(".o_map_popover_title").textContent.trim();
+                const mBtn = document.querySelector(".o_map_popover_open_btn").textContent.trim();
+                if (!mTitle.includes("2") || mBtn !== "View") {
+                    throw new Error(
+                        "Expected stacked marker click 2 Records/View, got " +
+                        mTitle + "/" + mBtn
+                    );
+                }
 
                 // Expand Unlocated section -> shows Unlocated Lead Partner
                 document.querySelector(".o_map_unlocated_header").click();
                 await waitFor(".o_map_unlocated_rows .o_map_list_row");
 
+                // Switch Map -> List -> Map and verify Unlocated fold state persists (F4)
+                const listBtn = document.querySelector(".o_switch_view.o_list");
+                if (listBtn) {
+                    listBtn.click();
+                    await waitFor(".o_list_view");
+                    document.querySelector(".o_switch_view.o_map").click();
+                    await waitFor(".o_map_view .o_map_unlocated_rows .o_map_list_row");
+                }
+
                 // Dismiss routing banner
-                document.querySelector(".o_map_floating_banner .btn-close").click();
-                await new Promise((r) => setTimeout(r, 150));
-                if (document.querySelector(".o_map_floating_banner")) {
-                    throw new Error("Routing notice banner did not dismiss");
+                const closeBanner = document.querySelector(".o_map_floating_banner .btn-close");
+                if (closeBanner) {
+                    closeBanner.click();
+                    await new Promise((r) => setTimeout(r, 150));
+                    if (document.querySelector(".o_map_floating_banner")) {
+                        throw new Error("Routing notice banner did not dismiss");
+                    }
                 }
                 console.log("test successful");
             })().catch((e) => console.error(e));

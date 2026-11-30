@@ -256,14 +256,25 @@ class TestWebCohortUIAndExport(HttpCase):
                 );
                 if (!scaleKey) throw new Error("Expected quarter scaleOf-viewId-<id> persistence");
 
-                // Verify Measures menu renders Count
+                // Verify Measures menu renders Count and excludes non-distinct many2one fields (F1)
                 document.querySelector(".o_cohort_measures_btn").click();
                 await waitFor(".dropdown-menu .dropdown-item");
                 const mItems = Array.from(
                     document.querySelectorAll(".dropdown-menu .dropdown-item")
                 );
-                const cntBtn = mItems.find((el) => el.textContent.trim() === "Count");
-                if (!cntBtn) throw new Error("Count option missing from Measures menu");
+                const mLabels = mItems.map((el) => el.textContent.trim());
+                if (!mLabels.includes("Count")) {
+                    throw new Error("Count option missing from Measures menu");
+                }
+                if (mLabels.includes("Country") || mLabels.includes("Company")) {
+                    throw new Error("Unexpected non-measure M2O field in Measures: " + mLabels);
+                }
+
+                // Verify .o_cohort_body spans full content height for centered empty state (F2)
+                const bodyRect = document.querySelector(".o_cohort_body").getBoundingClientRect();
+                if (bodyRect.height < 250) {
+                    throw new Error("Expected full-height .o_cohort_body, got " + bodyRect.height);
+                }
                 console.log("test successful");
             })().catch((e) => console.error(e));
             """,
