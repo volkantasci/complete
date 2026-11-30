@@ -7,18 +7,22 @@ spec_sha256: 1015da1ec0d18d652038d5d56a042792820f43bf31892a8f97b0f7826c2250d6
 ee_build: "20261106"
 implementer_sessions:
   - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
-verifier_session: pending
+verifier_session: c4bbe1d6-e89b-4211-9aad-dd6bd03b0e58
 overlap:
-  ratio: 0.0
-  longest_run: 0
+  ratio: 0.0103
+  longest_run: 2
   reviewed_matches:
     - category: spec-mandated compatibility identifiers (model.md)
-      summary: grid view type selection, grid_update_cell/grid_unavailability hooks, and grid_components registry keys
-audit_log_sha256: 0000000000000000000000000000000000000000000000000000000000000000
-escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst d5060042-25c5-47f6-817c-0854e94e7470)"
+      summary: ir.ui.view type='grid', ir.actions.act_window.view view_mode='grid', grid_update_cell/grid_unavailability hooks, and grid_components registry keys
+    - category: standard Odoo OWL/QWeb framework boilerplate
+      summary: standard Owl imports/class declarations, o_nocontent_help empty-state wrapper, and generic navigation checks
+audit_log_sha256: 7d939f77dc11a21523d082d8138de64deb70227e27a0f74f1dfed6015e2f2cba
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst d5060042-25c5-47f6-817c-0854e94e7470, Verifier R1 c5bef4c2-3bc9-422d-9223-927d79f7d317, Verifier R2 c4bbe1d6-e89b-4211-9aad-dd6bd03b0e58)"
 dates:
   spec_approved: "2026-11-30"
   implemented: "2026-11-30"
   verified: "2026-11-30"
 approvals:
   - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"
+  - "verifier_r2: PASS — 13/13 acceptance scenarios (A1-A13: 8 visual, 1 ui, 4 backend), F1-F4 & P1-P3 resolved, side-by-side verified (complete-specs commit 10f95b1)"
+  - "odoo_tests: PASS — 19/19 fast without-demo tests + 15/15 fresh --with-demo & --without-demo=all tests across web_grid, complete_web_grid, timesheet_grid"
