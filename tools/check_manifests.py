@@ -46,6 +46,9 @@ COMPATIBILITY_NAMES = frozenset({
     "web_grid",  # slice 005-grid-timesheet
     "web_cohort",  # slice 006-cohort-map-views
     "web_map",  # slice 006-cohort-map-views
+    "spreadsheet_edition",  # slice 007-spreadsheet
+    "spreadsheet_dashboard_edition",  # slice 007-spreadsheet
+    "spreadsheet_edition_account",  # slice 007-spreadsheet
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

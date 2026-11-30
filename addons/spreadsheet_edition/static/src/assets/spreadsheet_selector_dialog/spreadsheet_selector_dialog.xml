@@ -1,0 +1,83 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.WorkbookPickerModal">
+        <Dialog title="'Insert in Spreadsheet'" size="'lg'">
+            <div class="o_spreadsheet_selector_dialog" t-on-keydown="this.onKeyDown">
+                <div class="row align-items-center mb-3">
+                    <label class="col-3 col-form-label fw-normal" t-out="this.entityLabel"/>
+                    <div class="col-9">
+                        <input
+                            type="text"
+                            class="o_input w-100"
+                            t-att-value="this.state.entityName"
+                            t-on-input="this.onEntityNameInput"
+                        />
+                    </div>
+                </div>
+
+                <div t-if="this.props.type === 'LIST'" class="row align-items-center mb-3">
+                    <label class="col-3 col-form-label fw-normal">Records</label>
+                    <div class="col-3">
+                        <input
+                            type="number"
+                            min="1"
+                            class="o_input w-100"
+                            t-att-value="this.state.threshold"
+                            t-on-input="this.onThresholdInput"
+                        />
+                    </div>
+                </div>
+
+                <div t-if="this.state.pages.length" class="o_sp_selector_notebook">
+                    <ul class="nav nav-tabs">
+                        <t t-foreach="this.state.pages" t-as="page" t-key="page.model">
+                            <li class="nav-item">
+                                <button
+                                    type="button"
+                                    class="nav-link"
+                                    t-att-class="{ active: page_index === this.state.activePageIndex }"
+                                    t-on-click="() => this.onSelectTab(page_index)"
+                                    t-out="page.display_name"
+                                />
+                            </li>
+                        </t>
+                    </ul>
+                    <div t-if="this.activePage" class="o_sp_selector_tab_body">
+                        <t
+                            t-component="this.getPageComponent(this.activePage)"
+                            t-key="this.activePage.model"
+                            model="this.activePage.model"
+                            displayName="this.activePage.display_name"
+                            allowCreate="this.activePage.allow_create !== false"
+                            selectedId="this.state.selectedId"
+                            onSelectRecord.bind="this.onSelectRecord"
+                            onConfirmSelection.bind="this.onConfirm"
+                        />
+                    </div>
+                </div>
+                <div t-else="" class="text-muted py-4 text-center">
+                    No spreadsheet destination is available for your user permissions.
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary o_sp_selector_insert_btn"
+                    t-att-disabled="this.state.submitting or !this.state.selectedModel"
+                    t-on-click="this.onConfirm"
+                >
+                    Insert
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-on-click="this.props.close"
+                >
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

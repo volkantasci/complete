@@ -1,0 +1,125 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.GlobalFilterEditorSidePanel">
+        <div class="d-flex flex-column h-100 justify-content-between">
+            <div class="overflow-y-auto p-3 d-flex flex-column gap-3">
+                <div t-if="this.state.errorMessage" class="alert alert-danger py-2 small mb-0" t-out="this.state.errorMessage"/>
+
+                <div>
+                    <label class="form-label small fw-semibold">Label</label>
+                    <input
+                        type="text"
+                        class="o-input w-100"
+                        placeholder="Filter label"
+                        t-att-value="this.state.label"
+                        t-on-input="this.onLabelInput"
+                    />
+                </div>
+
+                <!-- Date default value (includes Fiscal Year when accounting bridge is active) -->
+                <div t-if="this.props.type === 'date'">
+                    <label class="form-label small fw-semibold">Default value</label>
+                    <DefaultDateValue
+                        value="this.state.defaultValue"
+                        update.bind="this.onDefaultDateChanged"
+                    />
+                </div>
+
+                <!-- Relation target model -->
+                <div t-if="this.props.type === 'relation'">
+                    <label class="form-label small fw-semibold">Related model</label>
+                    <input
+                        type="text"
+                        class="o-input w-100"
+                        list="o_sp_relation_models"
+                        placeholder="e.g. res.partner"
+                        t-att-value="this.state.modelName"
+                        t-on-input="this.onModelNameInput"
+                    />
+                    <datalist id="o_sp_relation_models">
+                        <t t-foreach="this.state.availableModels" t-as="m" t-key="m">
+                            <option t-att-value="m"/>
+                        </t>
+                    </datalist>
+                </div>
+
+                <!-- Selection target model & field -->
+                <t t-if="this.props.type === 'selection'">
+                    <div>
+                        <label class="form-label small fw-semibold">Model</label>
+                        <input
+                            type="text"
+                            class="o-input w-100"
+                            t-att-value="this.state.resModel"
+                            t-on-input="this.onResModelInput"
+                        />
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold">Selection field</label>
+                        <input
+                            type="text"
+                            class="o-input w-100"
+                            t-att-value="this.state.selectionField"
+                            t-on-input="this.onSelectionFieldInput"
+                        />
+                    </div>
+                </t>
+
+                <!-- Field Matching per Data Source -->
+                <div t-if="this.state.dataSources.length">
+                    <div class="small fw-semibold mb-2">Field matching</div>
+                    <t t-foreach="this.state.dataSources" t-as="src" t-key="src.matcherKey + '_' + src.dsId">
+                        <div class="border rounded p-2 mb-2">
+                            <div class="small fw-medium mb-1 text-truncate" t-out="src.name"/>
+                            <select
+                                class="o-input w-100 small"
+                                t-att-value="this.state.fieldMatchings[src.matcherKey][src.dsId].chain"
+                                t-on-change="(ev) => this.onFieldMatchChange(src, ev)"
+                            >
+                                <option value="">None</option>
+                                <t t-foreach="src.compatibleFields" t-as="cf" t-key="cf.name">
+                                    <option t-att-value="cf.name" t-out="cf.string"/>
+                                </t>
+                            </select>
+                            <div
+                                t-if="this.props.type === 'date' and this.state.fieldMatchings[src.matcherKey][src.dsId].chain"
+                                class="mt-2"
+                            >
+                                <label class="small text-muted">Period offset</label>
+                                <select
+                                    class="o-input w-100 small"
+                                    t-att-value="this.state.fieldMatchings[src.matcherKey][src.dsId].offset"
+                                    t-on-change="(ev) => this.onOffsetChange(src, ev)"
+                                >
+                                    <t t-foreach="this.dateOffsets" t-as="off" t-key="off.value">
+                                        <option t-att-value="off.value" t-out="off.label"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <div class="border-top p-2 d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-primary btn-sm" t-on-click="this.onSave">
+                        Save
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" t-on-click="this.onCancel">
+                        Cancel
+                    </button>
+                </div>
+                <button
+                    t-if="this.isEdit"
+                    type="button"
+                    class="btn btn-link text-danger btn-sm"
+                    t-on-click="this.onDelete"
+                >
+                    Delete
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

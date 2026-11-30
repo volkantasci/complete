@@ -1,0 +1,73 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.WorkbookGridSelectorPanel">
+        <div class="o_spreadsheet_selector_panel pt-3">
+            <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+                <div class="o_sp_selector_search position-relative flex-grow-1" style="max-width: 48%;">
+                    <input
+                        type="text"
+                        class="o_input w-100 pe-4"
+                        placeholder="Search..."
+                        t-att-value="this.state.searchText"
+                        t-on-input="this.onSearchInput"
+                    />
+                    <i class="oi o_sp_search_icon" data-icon="search"/>
+                </div>
+                <div t-if="this.state.total &gt; 0" class="o_sp_selector_pager">
+                    <Pager t-props="this.pagerProps"/>
+                </div>
+            </div>
+
+            <div class="o_sp_selector_grid">
+                <div
+                    t-if="this.props.allowCreate and this.state.offset === 0"
+                    class="o_sp_selector_card_wrap"
+                    t-on-click="() => this.selectCard(false)"
+                    t-on-dblclick="() => this.doubleClickCard(false)"
+                >
+                    <div
+                        class="o_sp_selector_card o_sp_selector_blank_card"
+                        t-att-class="{ 'o_sp_card_selected': this.props.selectedId === false }"
+                    >
+                        <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+                            <rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#2f8540" stroke-width="4.5"/>
+                            <rect x="16" y="16" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="28" y="16" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="40" y="16" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="16" y="28" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="28" y="28" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="40" y="28" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="16" y="40" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="28" y="40" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                            <rect x="40" y="40" width="8" height="8" rx="1.5" fill="#2f8540"/>
+                        </svg>
+                    </div>
+                    <div class="o_sp_selector_card_title text-truncate" t-out="this.blankCardLabel"/>
+                </div>
+
+                <t t-foreach="this.state.records" t-as="rec" t-key="rec.id">
+                    <div
+                        class="o_sp_selector_card_wrap"
+                        t-on-click="() => this.selectCard(rec.id)"
+                        t-on-dblclick="() => this.doubleClickCard(rec.id)"
+                    >
+                        <div
+                            class="o_sp_selector_card"
+                            t-att-class="{ 'o_sp_card_selected': this.props.selectedId === rec.id }"
+                        >
+                            <img
+                                t-if="this.getThumbnailSrc(rec)"
+                                class="o_sp_selector_thumb"
+                                t-att-src="this.getThumbnailSrc(rec)"
+                                t-att-alt="rec.display_name"
+                            />
+                            <span t-else="" class="o_sp_no_preview text-muted">No preview</span>
+                        </div>
+                        <div class="o_sp_selector_card_title text-truncate" t-out="rec.display_name"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

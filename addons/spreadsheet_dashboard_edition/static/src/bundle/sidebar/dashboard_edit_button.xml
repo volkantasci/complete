@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_dashboard_edition.DashboardEditButton">
+        <button
+            t-if="this.showButton"
+            type="button"
+            class="o_dashboard_sidebar_edit_btn"
+            t-att-class="{ 'o_dashboard_sidebar_edit_caution': this.fromStandardXml }"
+            t-att-title="this.hintText"
+            t-att-aria-label="this.hintText"
+            t-on-click="this.triggerEdit"
+        >
+            <i class="oi" data-icon="edit"/>
+        </button>
+    </t>
+</templates>

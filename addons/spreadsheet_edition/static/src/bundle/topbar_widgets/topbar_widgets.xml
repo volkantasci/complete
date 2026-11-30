@@ -1,0 +1,89 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.CollaborativeStatusWidget">
+        <div class="o_sp_collab_avatars position-relative">
+            <t t-foreach="this.visibleClients" t-as="client" t-key="client.id">
+                <button
+                    type="button"
+                    class="o_sp_collab_avatar_btn"
+                    t-attf-title="Go to {{ client.name }}"
+                    t-attf-style="border-color: {{ client.color or '#017e84' }};"
+                    t-on-click="() => this.jumpToClient(client)"
+                >
+                    <img
+                        t-if="this.getClientAvatarUrl(client)"
+                        t-att-src="this.getClientAvatarUrl(client)"
+                        t-att-alt="client.name"
+                    />
+                    <span t-else="" t-out="this.getClientInitials(client)"/>
+                </button>
+            </t>
+            <button
+                t-if="this.extraClients.length"
+                type="button"
+                class="o_sp_collab_avatar_btn"
+                t-on-click="this.toggleOverflow"
+            >
+                +<t t-out="this.extraClients.length"/>
+            </button>
+            <div t-if="this.state.overflowOpen and this.extraClients.length" class="o_sp_filter_hover_popover shadow">
+                <t t-foreach="this.extraClients" t-as="extra" t-key="extra.id">
+                    <div class="py-1 cursor-pointer" t-on-click="() => this.jumpToClient(extra)" t-out="extra.name"/>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="spreadsheet_edition.LocaleStatusWidget">
+        <button
+            t-if="this.isMismatched"
+            type="button"
+            class="o_sp_locale_warn_btn"
+            t-att-title="this.tooltipText"
+            aria-label="Locale mismatch"
+        >
+            <i class="oi" data-icon="warning"/>
+        </button>
+    </t>
+
+    <t t-name="spreadsheet_edition.TopbarShareButtonWidget">
+        <SpreadsheetShareButton
+            model="this.env.model"
+            onSpreadsheetShared.bind="this.onSpreadsheetShared"
+            togglerClass="'btn-light btn-sm'"
+        />
+    </t>
+
+    <t t-name="spreadsheet_edition.TopbarFiltersWidget">
+        <div
+            class="position-relative d-inline-flex align-items-center"
+            t-on-mouseenter="this.onMouseEnter"
+            t-on-mouseleave="this.onMouseLeave"
+        >
+            <button
+                type="button"
+                class="o_sp_topbar_filters_btn"
+                t-att-class="{ 'o_sp_active': this.isPanelOpen }"
+                t-on-click="this.onToggleFiltersPanel"
+            >
+                <i class="oi" data-icon="filter_list"/>
+                <span>Filters</span>
+                <span t-if="this.activeCount &gt; 0" class="o_sp_filter_badge" t-out="this.activeCount"/>
+            </button>
+
+            <div t-if="this.state.hovered and this.state.facets.length" class="o_sp_filter_hover_popover shadow">
+                <table>
+                    <tbody>
+                        <t t-foreach="this.state.facets" t-as="facet" t-key="facet.id">
+                            <tr>
+                                <td t-out="facet.label"/>
+                                <td t-out="facet.value"/>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

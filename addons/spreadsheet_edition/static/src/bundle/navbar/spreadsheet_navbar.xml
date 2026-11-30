@@ -1,0 +1,94 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.SpreadsheetNavbar">
+        <header class="o_navbar o_spreadsheet_navbar" t-ref="this.root">
+            <nav class="o_main_navbar d-flex align-items-center d-print-none" data-command-category="disabled">
+                <!-- Left brand, breadcrumb, inline title & sync status -->
+                <div class="o_sp_brand_cluster d-flex align-items-center flex-grow-1 overflow-hidden">
+                    <!-- Mobile burger + back arrow -->
+                    <t t-if="this.ui.isSmall">
+                        <button
+                            type="button"
+                            class="o_sp_brand_btn"
+                            title="Home Menu"
+                            aria-label="Home Menu"
+                            t-on-click="() => this.actionService.doAction('home')"
+                        >
+                            <i class="oi" data-icon="menu"/>
+                        </button>
+                        <button
+                            type="button"
+                            class="o_sp_brand_btn o_sp_mobile_back_btn"
+                            title="Back"
+                            aria-label="Back"
+                            t-on-click="this.onBrandClick"
+                        >
+                            <i class="oi" data-icon="arrow_back"/>
+                        </button>
+                    </t>
+                    <!-- Desktop Spreadsheet SVG icon + label + clickable breadcrumb -->
+                    <t t-else="">
+                        <button
+                            type="button"
+                            class="o_sp_brand_btn d-inline-flex align-items-center gap-2 flex-shrink-0"
+                            t-on-click="() => this.actionService.doAction('home')"
+                        >
+                            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                                <rect x="2" y="2" width="20" height="20" rx="4" fill="#00a09d"/>
+                                <rect x="5" y="6" width="5" height="3" rx="0.5" fill="#ffffff"/>
+                                <rect x="12" y="6" width="7" height="3" rx="0.5" fill="#ffffff"/>
+                                <rect x="5" y="11" width="5" height="3" rx="0.5" fill="#ffffff"/>
+                                <rect x="12" y="11" width="7" height="3" rx="0.5" fill="#ffffff"/>
+                                <rect x="5" y="16" width="5" height="3" rx="0.5" fill="#ffffff"/>
+                                <rect x="12" y="16" width="7" height="3" rx="0.5" fill="#ffffff"/>
+                            </svg>
+                            <span>Spreadsheet</span>
+                        </button>
+                        <button
+                            t-if="this.props.breadcrumbLabel"
+                            type="button"
+                            class="o_sp_breadcrumb_link flex-shrink-0"
+                            t-on-click="this.onBrandClick"
+                            t-out="this.props.breadcrumbLabel"
+                        />
+                    </t>
+
+                    <!-- Auto-sizing inline-editable spreadsheet title -->
+                    <input
+                        type="text"
+                        class="o_sp_title_input text-truncate"
+                        aria-label="Spreadsheet title"
+                        t-att-size="this.inputSize"
+                        t-att-value="this.displayTitle"
+                        t-att-disabled="this.props.isReadonly"
+                        t-on-focus="this.onTitleFocus"
+                        t-on-input="this.onTitleInput"
+                        t-on-keydown="this.onTitleKeyDown"
+                        t-on-blur="this.onTitleBlur"
+                    />
+
+                    <!-- Sync Status Indicator -->
+                    <span
+                        t-if="this.props.showSyncStatus and !this.props.isReadonly"
+                        class="o_sp_sync_status d-inline-flex align-items-center gap-1 flex-shrink-0"
+                    >
+                        <i t-if="this.props.isSynced" class="oi" data-icon="check"/>
+                        <i t-else="" class="oi oi-spin" data-icon="sync"/>
+                        <span t-out="this.syncLabel"/>
+                    </span>
+                </div>
+
+                <!-- Standard Enterprise Systray -->
+                <div class="o_menu_systray d-flex flex-shrink-0 ms-auto bg-inherit" role="menu">
+                    <t t-foreach="this.systrayItems" t-as="item" t-key="item.key">
+                        <div t-att-data-index="item.index"/>
+                        <ErrorHandler onError="(error) => this.handleItemError(error, item)">
+                            <t t-component="item.Component" t-props="item.props"/>
+                        </ErrorHandler>
+                    </t>
+                </div>
+            </nav>
+        </header>
+    </t>
+</templates>

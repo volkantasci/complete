@@ -1,0 +1,150 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.RestoreVersionDialog">
+        <Dialog title="'Restore Version'" size="'md'">
+            <p class="mb-0">
+                Restoring this version will replace newer edits on this spreadsheet. You can also create a separate copy instead.
+            </p>
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-on-click="this.onConfirmRestore"
+                >
+                    Yes, restore
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-on-click="this.onConfirmFork"
+                >
+                    Make a copy instead
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-on-click="this.props.close"
+                >
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="spreadsheet_edition.VersionHistoryAction">
+        <div class="o_spreadsheet_history_action">
+            <SpreadsheetNavbar
+                spreadsheetName="this.state.spreadsheetName"
+                isReadonly="true"
+                showSyncStatus="false"
+                breadcrumbLabel="this.state.spreadsheetName"
+                onBreadcrumbClick.bind="this.onBackToEditor"
+            />
+            <div class="o_spreadsheet_editor_body">
+                <SpreadsheetComponent
+                    t-if="this.model"
+                    t-key="this.state.modelVersion"
+                    model="this.model"
+                />
+                <aside class="o_sp_history_sidebar">
+                    <div class="o_sp_history_header">
+                        <span>Version History</span>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            aria-label="Close Version History"
+                            t-on-click="this.onBackToEditor"
+                        />
+                    </div>
+                    <div class="o_sp_history_list">
+                        <t t-foreach="this.displayedRevisions" t-as="item" t-key="item.rev.id">
+                            <div
+                                class="o_sp_revision_card"
+                                t-att-class="{ 'o_sp_revision_active': this.state.selectedRevIndex === item.chronIndex }"
+                                t-on-click="() => this.onSelectRevision(item.chronIndex)"
+                            >
+                                <div class="d-flex align-items-start justify-content-between gap-2">
+                                    <div class="flex-grow-1 min-w-0">
+                                        <span t-if="item.isLatest" class="o_sp_current_pill">Current</span>
+                                        <div t-if="this.state.editingRevId === item.rev.id" t-on-click.stop="() => {}">
+                                                <input
+                                                    type="text"
+                                                    class="o_input w-100"
+                                                    t-att-value="this.state.editingName"
+                                                    t-on-input="this.onEditingNameInput"
+                                                    t-on-blur="() => this.onCommitRename(item.rev)"
+                                                    t-on-keydown="(ev) => this.onRenameKeyDown(ev, item.rev)"
+                                                    placeholder="Name this version..."
+                                                />
+                                        </div>
+                                        <div
+                                            t-else=""
+                                            class="o_sp_rev_title text-truncate"
+                                            title="Click to rename this version"
+                                            t-on-dblclick="(ev) => this.onStartRename(ev, item.rev)"
+                                            t-out="item.rev.name or this.formatTimestamp(item.rev.timestamp)"
+                                        />
+                                        <div
+                                            t-if="item.rev.name"
+                                            class="text-muted small"
+                                            t-out="this.formatTimestamp(item.rev.timestamp)"
+                                        />
+                                    </div>
+                                    <div t-on-click.stop="() => {}">
+                                        <Dropdown>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-link text-muted p-1 o_sp_rev_menu_btn"
+                                                aria-label="Revision options"
+                                            >
+                                                <i class="oi" data-icon="more_vert"/>
+                                            </button>
+                                            <t t-set-slot="content">
+                                                <DropdownItem onSelected="() => this.onStartRename(null, item.rev)">
+                                                    Rename
+                                                </DropdownItem>
+                                                <DropdownItem onSelected="() => this.onForkRevision(item.rev, item.chronIndex)">
+                                                    Make a copy
+                                                </DropdownItem>
+                                                <DropdownItem onSelected="() => this.onPromptRestore(item.rev, item.chronIndex)">
+                                                    Restore this version
+                                                </DropdownItem>
+                                            </t>
+                                        </Dropdown>
+                                    </div>
+                                </div>
+                                <div class="o_sp_rev_author">
+                                    <img
+                                        t-if="this.getAuthorAvatarUrl(item.rev)"
+                                        t-att-src="this.getAuthorAvatarUrl(item.rev)"
+                                        alt=""
+                                    />
+                                    <span t-out="(item.rev.user and item.rev.user[1]) or 'System'"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <button
+                            t-if="this.hasMoreRevisions"
+                            type="button"
+                            class="btn btn-secondary btn-sm w-100"
+                            t-on-click="this.loadMoreRevisions"
+                        >
+                            Load More
+                        </button>
+
+                        <!-- Original base data card -->
+                        <div
+                            class="o_sp_revision_card"
+                            t-att-class="{ 'o_sp_revision_active': this.state.selectedRevIndex === -1 }"
+                            t-on-click="() => this.onSelectRevision(-1)"
+                        >
+                            <div class="o_sp_rev_title fw-normal">Original data</div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </t>
+</templates>

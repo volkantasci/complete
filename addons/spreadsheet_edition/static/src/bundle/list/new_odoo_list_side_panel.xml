@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.NewOdooListSidePanel">
+        <div class="p-3 d-flex flex-column h-100 gap-2">
+            <label class="form-label small fw-semibold mb-0">Select a model</label>
+            <input
+                type="text"
+                class="o-input w-100"
+                placeholder="Search model..."
+                t-att-value="this.state.search"
+                t-on-input="this.onSearchInput"
+            />
+            <div class="flex-grow-1 overflow-y-auto border rounded">
+                <t t-foreach="this.filteredModels" t-as="m" t-key="m.model">
+                    <div
+                        class="px-2 py-1 small cursor-pointer border-bottom"
+                        t-att-class="{ 'bg-primary text-white': this.state.selectedModel === m.model }"
+                        t-on-click="() => this.onPickModel(m)"
+                    >
+                        <div class="fw-medium" t-out="m.name"/>
+                        <div class="opacity-75" style="font-size: 11px;" t-out="m.model"/>
+                    </div>
+                </t>
+            </div>
+            <div>
+                <label class="form-label small fw-semibold mb-1">Records</label>
+                <input
+                    type="number"
+                    min="1"
+                    class="o-input w-100"
+                    t-att-value="this.state.linesNumber"
+                    t-on-input="this.onLinesNumberInput"
+                />
+            </div>
+            <button
+                type="button"
+                class="btn btn-primary btn-sm"
+                t-att-disabled="!this.state.selectedModel"
+                t-on-click="this.onInsertList"
+            >
+                Insert List
+            </button>
+        </div>
+    </t>
+</templates>

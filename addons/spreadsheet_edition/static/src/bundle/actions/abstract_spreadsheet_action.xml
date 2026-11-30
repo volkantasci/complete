@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.AbstractSpreadsheetAction">
+        <div class="o_spreadsheet_editor_action" t-if="!this.state.loadFailed">
+            <SpreadsheetNavbar
+                spreadsheetName="this.state.spreadsheetName"
+                isReadonly="!this.canRename"
+                isSynced="this.state.isSynced"
+                showSyncStatus="!this.state.isReadonly"
+                breadcrumbLabel="this.breadcrumbLabel"
+                onBreadcrumbClick.bind="this.onBreadcrumbBack"
+                onRename.bind="this.onRenameSpreadsheet"
+            />
+            <div class="o_spreadsheet_editor_body">
+                <SpreadsheetComponent
+                    t-if="this.model"
+                    model="this.model"
+                    registerStoreProvider.bind="this.registerStoreProvider"
+                />
+            </div>
+        </div>
+    </t>
+</templates>

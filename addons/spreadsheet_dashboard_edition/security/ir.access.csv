@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_dashboard_cell_thread_user,spreadsheet.cell.thread dashboard user,spreadsheet.cell.thread,base.group_user,cru,"[('dashboard_id', '!=', False), ('dashboard_id.group_ids', 'in', user.all_group_ids.ids)]"
+access_dashboard_cell_thread_system,spreadsheet.cell.thread dashboard system,spreadsheet.cell.thread,base.group_system,crud,"[('dashboard_id', '!=', False), ('dashboard_id.group_ids', 'in', user.all_group_ids.ids)]"
+access_dashboard_cell_thread_manager,spreadsheet.cell.thread dashboard manager,spreadsheet.cell.thread,spreadsheet_dashboard.group_dashboard_manager,crud,"[('dashboard_id', '!=', False)]"
