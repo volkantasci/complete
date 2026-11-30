@@ -1,0 +1,422 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.SidebarProperties">
+        <div t-if="!this.props.selectedNode" class="small text-muted py-3 text-center">
+            Select an element on the canvas to inspect its properties.
+        </div>
+
+        <div t-else="">
+            <!-- Header (S5 & S13) -->
+            <div class="o_studio_sb_heading">
+                <span t-out="this.nodeHeaderTitle"/>
+                <span class="o_studio_tile_badge" style="background:#262c34; color:#adb5bd;" t-out="this.nodeTypeBadge"/>
+            </div>
+
+            <!-- FIELD PROPERTIES (S5) -->
+            <t t-if="this.isFieldNode">
+                <label class="o_studio_sb_label">Class</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input mb-2"
+                    t-att-value="this.attrs.class or ''"
+                    t-on-change="(ev) => this.updateAttr('class', ev.target.value)"
+                />
+
+                <!-- Tri-state Invisible / Required / Readonly + Conditional links -->
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.modifierState('invisible') === 'true'"
+                            t-att-data-indeterminate="this.modifierState('invisible') === 'cond' ? '1' : undefined"
+                            t-on-change="(ev) => this.onToggleModifier('invisible', ev.target.checked)"
+                        />
+                        <span>Invisible</span>
+                    </label>
+                    <button
+                        type="button"
+                        class="o_studio_cond_link"
+                        t-on-click="() => this.onEditConditional('invisible')"
+                    >
+                        Conditional
+                    </button>
+                </div>
+
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.modifierState('required') === 'true'"
+                            t-att-data-indeterminate="this.modifierState('required') === 'cond' ? '1' : undefined"
+                            t-on-change="(ev) => this.onToggleModifier('required', ev.target.checked)"
+                        />
+                        <span>Required</span>
+                    </label>
+                    <button
+                        type="button"
+                        class="o_studio_cond_link"
+                        t-on-click="() => this.onEditConditional('required')"
+                    >
+                        Conditional
+                    </button>
+                </div>
+
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.modifierState('readonly') === 'true'"
+                            t-att-data-indeterminate="this.modifierState('readonly') === 'cond' ? '1' : undefined"
+                            t-on-change="(ev) => this.onToggleModifier('readonly', ev.target.checked)"
+                        />
+                        <span>Readonly</span>
+                    </label>
+                    <button
+                        type="button"
+                        class="o_studio_cond_link"
+                        t-on-click="() => this.onEditConditional('readonly')"
+                    >
+                        Conditional
+                    </button>
+                </div>
+
+                <label class="o_studio_sb_label">Label</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.attrs.string or this.fieldMeta.string or this.attrs.name"
+                    t-on-change="this.onLabelChange"
+                />
+
+                <label class="o_studio_sb_label">Help Tooltip</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.attrs.help or this.fieldMeta.help or ''"
+                    t-on-change="(ev) => this.updateAttr('help', ev.target.value)"
+                />
+
+                <label class="o_studio_sb_label">Placeholder</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.attrs.placeholder or ''"
+                    t-on-change="(ev) => this.updateAttr('placeholder', ev.target.value)"
+                />
+
+                <label class="o_studio_sb_label">Widget</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.attrs.widget or ''"
+                    t-on-change="(ev) => this.updateAttr('widget', ev.target.value)"
+                >
+                    <option value="">Default (<t t-out="this.fieldMeta.type or 'field'"/>)</option>
+                    <t t-foreach="this.widgetChoices" t-as="w" t-key="w.value">
+                        <option t-att-value="w.value" t-out="w.label"/>
+                    </t>
+                </select>
+
+                <!-- List-specific column controls (S6) -->
+                <t t-if="this.props.viewType === 'list'">
+                    <label class="o_studio_sb_label">Optional</label>
+                    <select
+                        class="o_studio_sb_select"
+                        t-att-value="this.attrs.optional or ''"
+                        t-on-change="(ev) => this.updateAttr('optional', ev.target.value)"
+                    >
+                        <option value="">Always shown</option>
+                        <option value="show">Show by default</option>
+                        <option value="hide">Hide by default</option>
+                    </select>
+
+                    <label class="o_studio_sb_label">Column Width (px)</label>
+                    <input
+                        type="text"
+                        class="o_studio_sb_input"
+                        placeholder="auto"
+                        t-att-value="this.attrs.width or ''"
+                        t-on-change="(ev) => this.updateAttr('width', ev.target.value)"
+                    />
+
+                    <t t-if="this.isNumericField">
+                        <label class="o_studio_sb_label">Aggregate</label>
+                        <select
+                            class="o_studio_sb_select"
+                            t-att-value="this.currentAggregate"
+                            t-on-change="this.onAggregateChange"
+                        >
+                            <option value="">No aggregation</option>
+                            <option value="sum">Sum</option>
+                            <option value="avg">Average</option>
+                        </select>
+                    </t>
+                </t>
+
+                <label class="o_studio_sb_label">Default value</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.state.defaultValue"
+                    t-on-change="this.onDefaultValueChange"
+                />
+
+                <div t-if="this.state.manual" class="o_studio_sb_check_row mt-2">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="!!this.state.tracking"
+                            t-on-change="(ev) => this.onTrackingChange(ev.target.checked)"
+                        />
+                        <span>Track in chatter</span>
+                    </label>
+                </div>
+
+                <div t-if="this.fieldMeta.type === 'selection' and this.state.manual" class="mt-2">
+                    <button type="button" class="o_studio_dark_btn w-100" t-on-click="this.onEditSelectionValues">
+                        Edit Values
+                    </button>
+                </div>
+
+                <label class="o_studio_sb_label">Allow visibility to groups</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    placeholder="e.g. base.group_user"
+                    t-att-value="this.attrs.studio_groups or this.attrs.groups or ''"
+                    t-on-change="(ev) => this.updateAttr('groups', ev.target.value)"
+                />
+
+                <div t-if="this.isDebug" class="mt-2">
+                    <label class="o_studio_sb_label">Technical Name</label>
+                    <input
+                        type="text"
+                        class="o_studio_sb_input"
+                        t-att-disabled="!this.state.manual ? 'disabled' : undefined"
+                        t-att-value="this.attrs.name or ''"
+                        t-on-change="this.onRenameField"
+                    />
+                    <button type="button" class="o_studio_dark_btn w-100 mt-2" t-on-click="this.onOpenFieldMore">
+                        <i class="fa fa-cog"/>
+                        <span>More</span>
+                    </button>
+                </div>
+            </t>
+
+            <!-- BUTTON PROPERTIES + APPROVAL RULES (S13) -->
+            <t t-elif="this.isButtonNode">
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.modifierState('invisible') === 'true'"
+                            t-on-change="(ev) => this.onToggleModifier('invisible', ev.target.checked)"
+                        />
+                        <span>Invisible</span>
+                    </label>
+                    <button
+                        type="button"
+                        class="o_studio_cond_link"
+                        t-on-click="() => this.onEditConditional('invisible')"
+                    >
+                        Conditional
+                    </button>
+                </div>
+
+                <!-- Approvals Section (Form buttons only — S13) -->
+                <t t-if="this.props.viewType === 'form' and (this.attrs.type === 'object' or this.attrs.type === 'action')">
+                    <div class="o_studio_sb_heading mt-3">
+                        <span>Approvals</span>
+                        <button
+                            type="button"
+                            class="o_studio_dark_btn py-1 px-2"
+                            title="Open approval rules kanban"
+                            t-on-click="this.onOpenApprovalKanban"
+                        >
+                            <i class="oi" data-icon="view_kanban"/>
+                        </button>
+                    </div>
+
+                    <t t-foreach="this.state.approvalRules" t-as="rule" t-key="rule.id">
+                        <div
+                            class="o_studio_approval_rule_card"
+                            t-att-class="{ 'o_invalid_rule': !rule.approver_ids.length and !rule.approval_group_id }"
+                        >
+                            <div class="d-flex align-items-center justify-content-between">
+                                <span class="o_studio_sb_label my-1">Approvers</span>
+                                <div class="d-flex gap-1">
+                                    <button
+                                        type="button"
+                                        class="o_studio_dark_btn py-0 px-1"
+                                        title="Filter condition"
+                                        t-on-click="() => this.onEditRuleDomain(rule)"
+                                    >
+                                        <i class="fa fa-filter"/>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="o_studio_dark_btn py-0 px-1"
+                                        title="Delete step"
+                                        t-on-click="() => this.onDeleteApprovalRule(rule)"
+                                    >
+                                        <i class="fa fa-trash-o"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="o_studio_tag_pills" t-if="rule.approver_ids.length">
+                                <t t-foreach="rule.approver_ids" t-as="u" t-key="u.id">
+                                    <span class="o_studio_tag_pill">
+                                        <span t-out="u.name"/>
+                                        <button type="button" t-on-click="() => this.removeApprover(rule, u.id)">&#215;</button>
+                                    </span>
+                                </t>
+                            </div>
+                            <select class="o_studio_sb_select mb-2" t-on-change="(ev) => this.addApprover(rule, ev)">
+                                <option value="">Add approver...</option>
+                                <t t-foreach="this.state.internalUsers" t-as="usr" t-key="usr.id">
+                                    <option t-att-value="usr.id" t-out="usr.name"/>
+                                </t>
+                            </select>
+
+                            <label class="o_studio_sb_label mt-1">Approver Group</label>
+                            <select
+                                class="o_studio_sb_select mb-2"
+                                t-att-value="rule.approval_group_id ? rule.approval_group_id[0] : ''"
+                                t-on-change="(ev) => this.updateRuleField(rule, 'approval_group_id', ev.target.value ? Number(ev.target.value) : false)"
+                            >
+                                <option value="">None</option>
+                                <t t-foreach="this.state.allGroups" t-as="g" t-key="g.id">
+                                    <option t-att-value="g.id" t-out="g.display_name"/>
+                                </t>
+                            </select>
+
+                            <label class="o_studio_sb_label mt-1">Users to Notify</label>
+                            <div class="o_studio_tag_pills" t-if="rule.users_to_notify.length">
+                                <t t-foreach="rule.users_to_notify" t-as="nu" t-key="nu.id">
+                                    <span class="o_studio_tag_pill">
+                                        <span t-out="nu.name"/>
+                                        <button type="button" t-on-click="() => this.removeNotifyUser(rule, nu.id)">&#215;</button>
+                                    </span>
+                                </t>
+                            </div>
+                            <select class="o_studio_sb_select mb-2" t-on-change="(ev) => this.addNotifyUser(rule, ev)">
+                                <option value="">Add user to notify...</option>
+                                <t t-foreach="this.state.internalUsers" t-as="usr" t-key="usr.id">
+                                    <option t-att-value="usr.id" t-out="usr.name"/>
+                                </t>
+                            </select>
+
+                            <label class="o_studio_sb_label mt-1">Description</label>
+                            <input
+                                type="text"
+                                class="o_studio_sb_input mb-2"
+                                placeholder="Why approval is needed..."
+                                t-att-value="rule.message or ''"
+                                t-on-change="(ev) => this.updateRuleField(rule, 'message', ev.target.value)"
+                            />
+
+                            <div class="d-flex align-items-center justify-content-between gap-2 mt-1">
+                                <div style="width: 72px;">
+                                    <label class="o_studio_sb_label mt-0">Approval Order</label>
+                                    <select
+                                        class="o_studio_sb_select"
+                                        t-att-value="rule.notification_order or '1'"
+                                        t-on-change="(ev) => this.updateRuleField(rule, 'notification_order', ev.target.value)"
+                                    >
+                                        <t t-foreach="this.approvalOrders" t-as="ord" t-key="ord">
+                                            <option t-att-value="ord" t-out="ord"/>
+                                        </t>
+                                    </select>
+                                </div>
+                                <div class="o_studio_sb_check_row pt-3">
+                                    <label>
+                                        <input
+                                            type="checkbox"
+                                            t-att-checked="!!rule.exclusive_user"
+                                            t-on-change="(ev) => this.updateRuleField(rule, 'exclusive_user', ev.target.checked)"
+                                        />
+                                        <span>Exclusive Approval</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <button
+                        type="button"
+                        class="o_studio_cond_link fw-semibold my-1"
+                        t-on-click="this.onAddApprovalStep"
+                    >
+                        + Add an approval step
+                    </button>
+                    <div class="o_studio_sb_divider"/>
+                </t>
+
+                <div class="o_studio_sb_heading">Rainbow Man</div>
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="!!this.attrs.effect"
+                            t-on-change="(ev) => this.updateAttr('effect', ev.target.checked ? &quot;{'fadeout': 'medium', 'message': 'Well done!'}&quot; : '')"
+                        />
+                        <span>Rainbow Effect</span>
+                    </label>
+                </div>
+
+                <label class="o_studio_sb_label">Label</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.attrs.string or ''"
+                    t-on-change="(ev) => this.updateAttr('string', ev.target.value)"
+                />
+
+                <label class="o_studio_sb_label">Icon</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    placeholder="e.g. fa-check"
+                    t-att-value="this.attrs.icon or ''"
+                    t-on-change="(ev) => this.updateAttr('icon', ev.target.value)"
+                />
+
+                <label class="o_studio_sb_label">Class</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.attrs.class or ''"
+                    t-on-change="(ev) => this.updateAttr('class', ev.target.value)"
+                />
+            </t>
+
+            <!-- GENERIC NODE PROPERTIES (Page / Group / Filter / Container) -->
+            <t t-else="">
+                <label class="o_studio_sb_label">Label / Title</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.attrs.string or ''"
+                    t-on-change="(ev) => this.updateAttr('string', ev.target.value)"
+                />
+                <label class="o_studio_sb_label">Class</label>
+                <input
+                    type="text"
+                    class="o_studio_sb_input"
+                    t-att-value="this.attrs.class or ''"
+                    t-on-change="(ev) => this.updateAttr('class', ev.target.value)"
+                />
+            </t>
+
+            <div class="o_studio_sb_divider"/>
+            <button
+                type="button"
+                class="o_studio_danger_btn"
+                t-on-click="this.onRemoveNode"
+            >
+                Remove from View
+            </button>
+        </div>
+    </t>
+</templates>

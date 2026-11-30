@@ -1,0 +1,84 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.EditorMenu">
+        <div class="o_studio_editor_menu">
+            <div class="o_studio_em_left">
+                <div class="o_studio_breadcrumb">
+                    <button
+                        type="button"
+                        class="o_studio_bc_link"
+                        t-on-click="this.props.onClickRootBreadcrumb"
+                        t-out="this.rootBreadcrumbLabel"
+                    />
+                    <t t-if="this.props.subBreadcrumb">
+                        <span>&#8250;</span>
+                        <span class="o_studio_bc_current" t-out="this.props.subBreadcrumb"/>
+                    </t>
+                </div>
+
+                <div t-if="this.props.showSnackbar" class="o_studio_snackbar">
+                    <button
+                        type="button"
+                        class="o_studio_undo_btn"
+                        t-att-disabled="!this.props.canUndo ? 'disabled' : undefined"
+                        t-on-click="this.props.onUndo"
+                    >
+                        <i class="fa fa-undo"/>
+                        <span>Undo</span>
+                    </button>
+                    <span class="o_studio_snackbar_sep"/>
+                    <button
+                        type="button"
+                        class="o_studio_undo_btn"
+                        t-att-disabled="!this.props.canRedo ? 'disabled' : undefined"
+                        t-on-click="this.props.onRedo"
+                    >
+                        <i class="fa fa-repeat"/>
+                        <span>Redo</span>
+                    </button>
+                    <span t-if="this.props.saveStatus === 'saving'" class="o_studio_save_badge text-info">
+                        Saving...
+                    </span>
+                    <span t-elif="this.props.saveStatus === 'saved'" class="o_studio_save_badge">
+                        &#10003; Saved
+                    </span>
+                    <span t-elif="this.props.saveStatus === 'error'" class="o_studio_save_badge text-danger">
+                        Error
+                    </span>
+                </div>
+            </div>
+
+            <div class="o_studio_em_right">
+                <t t-foreach="this.sectionTabs" t-as="tab" t-key="tab.id">
+                    <button
+                        type="button"
+                        class="o_studio_section_tab"
+                        t-att-class="{ 'o_active': this.props.activeTab === tab.id }"
+                        t-att-disabled="tab.disabled ? 'disabled' : undefined"
+                        t-att-title="tab.tooltip or tab.label"
+                        t-on-click="() => this.props.onSelectTab(tab.id)"
+                    >
+                        <i t-if="tab.disabled" class="fa fa-exclamation-triangle text-warning"/>
+                        <span t-out="tab.label"/>
+                    </button>
+                </t>
+
+                <div t-if="this.activeViewTypes.length" class="o_studio_view_switcher">
+                    <t t-foreach="this.activeViewTypes" t-as="vt" t-key="vt.type">
+                        <button
+                            type="button"
+                            class="o_studio_vs_btn"
+                            t-att-class="{ 'o_active': this.props.activeTab === 'views' and this.props.activeViewType === vt.type }"
+                            t-att-title="vt.label"
+                            t-att-aria-label="vt.label"
+                            t-on-click="() => this.props.onSelectViewType(vt.type)"
+                        >
+                            <i class="oi" t-att-data-icon="vt.oi"/>
+                        </button>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

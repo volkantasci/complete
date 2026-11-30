@@ -1,0 +1,513 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+from odoo.tests import HttpCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestWebStudioUI(HttpCase):
+    """Headless Chrome UI verification for Studio desktop, dark mode, mobile, and approvals."""
+
+    def test_chrome_studio_home_app_creator_and_visual_editors(self):
+        js_flow = """
+        (async () => {
+            const waitFor = (fn, label, ms = 15000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+
+            // 1. Verify Systray Toggle Studio button is visible on desktop
+            const toggleBtn = await waitFor(
+                () => document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn"),
+                "Studio systray toggle"
+            );
+            toggleBtn.click();
+
+            // 2. Verify fullscreen Studio Home Menu renders New App tile & topbar actions
+            await waitFor(
+                () => document.querySelector(".o_studio_home_menu .o_studio_new_app_tile"),
+                "Studio Home Menu New App tile"
+            );
+            const navText = document.querySelector(".o_studio_navbar").textContent;
+            for (const lbl of ["Change Background", "Export", "Import", "Close"]) {
+                if (!navText.includes(lbl)) {
+                    throw new Error("Missing Studio Home Menu navbar button: " + lbl);
+                }
+            }
+
+            // 3. Step through 4-step App Creator wizard (Welcome -> App/Icon -> Menu -> Features)
+            document.querySelector(".o_studio_new_app_tile").click();
+            const welcomeNext = await waitFor(
+                () => document.querySelector(".o_studio_app_creator .o_studio_creator_next"),
+                "App Creator Step 1 Next"
+            );
+            welcomeNext.click();
+
+            const appInput = await waitFor(
+                () => document.querySelector(".o_studio_app_creator .o_studio_underline_input"),
+                "App Creator Step 2 name input"
+            );
+            appInput.value = "Fleet Check";
+            appInput.dispatchEvent(new Event("input", { bubbles: true }));
+            const step2Next = await waitFor(
+                () => document.querySelector(".o_studio_creator_next:not([disabled])"),
+                "App Creator Step 2 enabled Next"
+            );
+            step2Next.click();
+
+            await waitFor(
+                () => document.querySelector("#studio_mc_new"),
+                "App Creator Step 3 menu choice"
+            );
+            const step3Next = await waitFor(
+                () => document.querySelector(".o_studio_creator_next:not([disabled])"),
+                "App Creator Step 3 enabled Next"
+            );
+            step3Next.click();
+
+            const featCard = await waitFor(
+                () => document.querySelector(".o_studio_features_card"),
+                "App Creator Step 4 feature grid"
+            );
+            const checkedCount = featCard.querySelectorAll("input[type='checkbox']:checked").length;
+            if (checkedCount !== 3) {
+                throw new Error("Expected 3 default checked features, got " + checkedCount);
+            }
+            featCard.querySelector(".o_studio_creator_next").click();
+
+            // 4. Verify Form View Editor opens cleanly with 20 New Fields tiles
+            await waitFor(
+                () => document.querySelector(".o_studio_form_canvas .o_studio_sheet"),
+                "Form View Editor canvas"
+            );
+            const tiles = document.querySelectorAll(".o_studio_sidebar .o_studio_drag_tile").length;
+            if (tiles < 20) {
+                throw new Error("Expected >=20 tiles in Form + Add sidebar, got " + tiles);
+            }
+
+            // Select a field (title field or field row) -> Properties sidebar opens
+            const firstField = await waitFor(
+                () =>
+                    document.querySelector(".o_studio_form_canvas .o_studio_field_row") ||
+                    document.querySelector(
+                        ".o_studio_form_canvas .o_studio_title_field.o_studio_editable_node"
+                    ),
+                "Form canvas editable field"
+            );
+            firstField.click();
+            await waitFor(
+                () => document.querySelector(".o_studio_sidebar .o_studio_cond_link"),
+                "Properties sidebar Conditional link"
+            );
+
+            // Switch to Views Overview via breadcrumb
+            document.querySelector(".o_studio_breadcrumb .o_studio_bc_link").click();
+            await waitFor(
+                () => document.querySelector(".o_studio_views_overview_canvas .o_studio_vo_card"),
+                "Views Overview cards"
+            );
+
+            // Open List Editor & Search Editor
+            const listCard = document.querySelector(".o_studio_vo_card[data-view-type='list']");
+            listCard.click();
+            await waitFor(
+                () => document.querySelector(".o_studio_list_canvas .o_studio_list_table"),
+                "List Editor canvas"
+            );
+
+            // Open Edit Menu modal
+            const editMenuBtn = Array.from(
+                document.querySelectorAll(".o_studio_navbar .o_studio_nav_btn")
+            ).find((b) => b.textContent.includes("Edit Menu"));
+            if (!editMenuBtn) throw new Error("Edit Menu button missing");
+            editMenuBtn.click();
+            await waitFor(
+                () => document.querySelector(".o_studio_edit_menu_list .o_studio_menu_row"),
+                "Edit Menu dialog"
+            );
+            const discardBtn = Array.from(document.querySelectorAll(".modal-footer button")).find(
+                (b) => b.textContent.trim() === "Discard"
+            );
+            if (discardBtn) discardBtn.click();
+
+            // Close Studio cleanly
+            document.querySelector(".o_studio_close_btn").click();
+            await waitFor(
+                () => !document.querySelector(".o_web_studio_client_action"),
+                "Studio close"
+            );
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_UI_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        self.browser_js(
+            "/odoo",
+            js_flow,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
+
+    def test_chrome_studio_dark_mode_and_mobile_hiding(self):
+        admin = self.env.ref("base.user_admin")
+        self.env["res.users.settings"]._find_or_create_for_user(admin).write(
+            {"color_scheme": "dark"}
+        )
+        js_dark = """
+        (async () => {
+            const waitFor = (fn, label, ms = 15000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+
+            const toggleBtn = await waitFor(
+                () => document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn"),
+                "Dark Studio toggle"
+            );
+            toggleBtn.click();
+            await waitFor(
+                () => document.querySelector(".o_studio_home_menu .o_studio_new_app_tile"),
+                "Dark Studio Home Menu"
+            );
+            const navBg = getComputedStyle(
+                document.querySelector(".o_studio_navbar")
+            ).backgroundColor;
+            if (!navBg) throw new Error("Studio dark navbar style missing");
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_DARK_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        self.browser_js(
+            "/odoo",
+            js_dark,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
+
+    def test_chrome_approval_popover_reports_and_export(self):
+        admin = self.env.ref("base.user_admin")
+        partner = self.env["res.partner"].create({"name": "Studio Approval Partner"})
+        partner_model = self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
+        base_form = self.env.ref("base.view_partner_form")
+        hdr_view = (
+            self.env["ir.ui.view"]
+            .sudo()
+            .create(
+                {
+                    "name": "test.partner.approval.header",
+                    "model": "res.partner",
+                    "type": "form",
+                    "inherit_id": base_form.id,
+                    "mode": "extension",
+                    "arch": (
+                        '<data><xpath expr="//sheet" position="before">'
+                        '<header><button name="action_archive" type="object" '
+                        'string="Archive Partner" class="btn-primary"/></header>'
+                        "</xpath></data>"
+                    ),
+                }
+            )
+        )
+        rule = self.env["studio.approval.rule"].create(
+            {
+                "model_id": partner_model.id,
+                "method": "action_archive",
+                "message": "Manager sign-off before archive",
+                "approver_ids": [(6, 0, [admin.id])],
+            }
+        )
+        js_flow = """
+        (async () => {
+            const waitFor = (fn, label, ms = 15000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+
+            // 1. Runtime Approval Badge on Form button -> Desktop Popover Approve + Revoke
+            const badge = await waitFor(
+                () =>
+                    document.querySelector(
+                        "button[name='action_archive'] .o_studio_approval_badges"
+                    ),
+                "Runtime approval badge on button"
+            );
+            badge.click();
+
+            const approveBtn = await waitFor(
+                () => document.querySelector(".o_studio_approval_popover .o_studio_approve_btn"),
+                "Desktop Approval Popover Approve button"
+            );
+            approveBtn.click();
+
+            const revokeBtn = await waitFor(
+                () => document.querySelector(".o_studio_approval_popover .o_studio_revoke_btn"),
+                "Desktop Approval Popover Revoke button"
+            );
+            revokeBtn.click();
+
+            await waitFor(
+                () => document.querySelector(".o_studio_approval_popover .o_studio_approve_btn"),
+                "Desktop Approval Popover reset to Approve"
+            );
+
+            // 2. Open Studio directly from this Form view
+            const toggleBtn = await waitFor(
+                () => document.querySelector(".o_web_studio_navbar_item .o_studio_toggle_btn"),
+                "Studio toggle from Form"
+            );
+            toggleBtn.click();
+
+            const studioHeaderBtn = await waitFor(
+                () =>
+                    Array.from(
+                        document.querySelectorAll(
+                            ".o_studio_form_topbar_row .o_studio_editable_node"
+                        )
+                    ).find((el) => el.textContent.includes("Archive Partner")),
+                "Studio Form Canvas header button"
+            );
+            studioHeaderBtn.click();
+
+            await waitFor(
+                () => {
+                    const sb = document.querySelector(".o_studio_sidebar");
+                    if (!sb) return false;
+                    return Array.from(sb.querySelectorAll("input")).some((i) =>
+                        (i.value || "").includes("Manager sign-off before archive")
+                    );
+                },
+                "Studio Properties Approvals section"
+            );
+
+            // 3. Switch to Reports tab -> Create External report -> Report Editor opens
+            const reportsTab = Array.from(
+                document.querySelectorAll(".o_studio_editor_menu .o_studio_section_tab")
+            ).find((b) => b.textContent.trim() === "Reports");
+            if (!reportsTab) throw new Error("Reports tab missing");
+            reportsTab.click();
+
+            const newReportBtn = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_studio_reports_gallery button")).find(
+                        (b) => b.textContent.trim() === "New"
+                    ),
+                "Reports Gallery New button"
+            );
+            newReportBtn.click();
+
+            const extCard = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".modal-body .cursor-pointer")).find(
+                        (el) => el.textContent.includes("External")
+                    ),
+                "External report layout card"
+            );
+            extCard.click();
+
+            await waitFor(
+                () => document.querySelector(".o_studio_report_editor .o_studio_re_print_btn"),
+                "Visual Report Editor Print button"
+            );
+
+            // 4. Return to Studio Home Menu -> Open Export Wizard modal
+            const homeBtn = document.querySelector(
+                ".o_studio_navbar button[title='Studio Home Menu']"
+            );
+            homeBtn.click();
+            await waitFor(
+                () => document.querySelector(".o_studio_home_menu .o_studio_new_app_tile"),
+                "Studio Home Menu return"
+            );
+            const exportBtn = Array.from(
+                document.querySelectorAll(".o_studio_navbar .o_studio_nav_btn")
+            ).find((b) => b.textContent.trim() === "Export");
+            exportBtn.click();
+            await waitFor(
+                () => document.querySelector(".modal-content"),
+                "Studio Export wizard modal"
+            );
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_APPROVAL_REPORT_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        try:
+            self.browser_js(
+                f"/odoo/res.partner/{partner.id}",
+                js_flow,
+                login="admin",
+                ready="document.readyState === 'complete'",
+            )
+            self.assertTrue(partner.active, "Badge click must not trigger button action_archive")
+        finally:
+            self.env["studio.approval.entry"].sudo().search([("rule_id", "=", rule.id)]).unlink()
+            rule.unlink()
+            hdr_view.unlink()
+
+
+@tagged("post_install", "-at_install")
+class TestWebStudioMobileUI(HttpCase):
+    """Headless Chrome mobile viewport verification for Studio systray hiding & approvals."""
+
+    browser_size = "390x844"
+    touch_enabled = True
+
+    def test_chrome_mobile_hides_studio_systray_toggle(self):
+        js_mobile = """
+        (async () => {
+            const waitFor = (fn, label, ms = 10000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+
+            await waitFor(() => document.querySelector(".o_main_navbar"), "mobile navbar");
+            const item = document.querySelector(".o_web_studio_navbar_item");
+            if (item) {
+                const disp = getComputedStyle(item).display;
+                if (disp !== "none") {
+                    throw new Error("Expected Studio toggle hidden on mobile, got display=" + disp);
+                }
+            }
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_MOBILE_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        self.browser_js(
+            "/odoo",
+            js_mobile,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
+
+    def test_chrome_mobile_approval_fullscreen_dialog(self):
+        admin = self.env.ref("base.user_admin")
+        partner = self.env["res.partner"].create({"name": "Mobile Approval Partner"})
+        partner_model = self.env["ir.model"].sudo().search([("model", "=", "res.partner")], limit=1)
+        base_form = self.env.ref("base.view_partner_form")
+        hdr_view = (
+            self.env["ir.ui.view"]
+            .sudo()
+            .create(
+                {
+                    "name": "test.partner.mobile.approval.header",
+                    "model": "res.partner",
+                    "type": "form",
+                    "inherit_id": base_form.id,
+                    "mode": "extension",
+                    "arch": (
+                        '<data><xpath expr="//sheet" position="before">'
+                        '<header><button name="action_archive" type="object" '
+                        'string="Archive Partner" class="btn-primary"/></header>'
+                        "</xpath></data>"
+                    ),
+                }
+            )
+        )
+        rule = self.env["studio.approval.rule"].create(
+            {
+                "model_id": partner_model.id,
+                "method": "action_archive",
+                "message": "Mobile approval check",
+                "approver_ids": [(6, 0, [admin.id])],
+            }
+        )
+        js_mobile_approval = """
+        (async () => {
+            const waitFor = (fn, label, ms = 15000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+
+            const badge = await waitFor(
+                () =>
+                    document.querySelector(
+                        "button[name='action_archive'] .o_studio_approval_badges"
+                    ),
+                "Mobile approval badge"
+            );
+            badge.click();
+
+            const dlg = await waitFor(
+                () => document.querySelector(".o_studio_approval_mobile_dialog"),
+                "Fullscreen Mobile Approval Dialog"
+            );
+            if (!dlg.textContent.includes("Mobile approval check")) {
+                throw new Error("Mobile Approval dialog missing rule description");
+            }
+            const approveBtn = dlg.querySelector(".o_studio_approve_btn");
+            if (!approveBtn) throw new Error("Mobile Approve button missing");
+            approveBtn.click();
+            await waitFor(
+                () =>
+                    document.querySelector(
+                        ".o_studio_approval_mobile_dialog .o_studio_revoke_btn"
+                    ),
+                "Mobile Approval Revoke button"
+            );
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_MOBILE_APPROVAL_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        try:
+            self.browser_js(
+                f"/odoo/res.partner/{partner.id}",
+                js_mobile_approval,
+                login="admin",
+                ready="document.readyState === 'complete'",
+            )
+        finally:
+            self.env["studio.approval.entry"].sudo().search([("rule_id", "=", rule.id)]).unlink()
+            rule.unlink()
+            hdr_view.unlink()

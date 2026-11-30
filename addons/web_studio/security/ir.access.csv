@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_studio_approval_rule_system,studio.approval.rule.system,studio.approval.rule,base.group_system,crud,
+access_studio_approval_rule_user,studio.approval.rule.user,studio.approval.rule,base.group_user,r,
+access_studio_approval_approver_system,studio.approval.rule.approver.system,studio.approval.rule.approver,base.group_system,crud,
+access_studio_approval_entry_system,studio.approval.entry.system,studio.approval.entry,base.group_system,crd,
+access_studio_approval_entry_user,studio.approval.entry.user,studio.approval.entry,base.group_user,crd,"[('user_id', '=', user.id)]"
+access_studio_approval_request_system,studio.approval.request.system,studio.approval.request,base.group_system,crud,
+access_studio_approval_delegate_user,studio.approval.rule.delegate.user,studio.approval.rule.delegate,base.group_user,cru,
+access_studio_export_model_system,studio.export.model.system,studio.export.model,base.group_system,crud,
+access_studio_export_wizard_system,studio.export.wizard.system,studio.export.wizard,base.group_system,crud,
+access_studio_export_wizard_data_system,studio.export.wizard.data.system,studio.export.wizard.data,base.group_system,crud,

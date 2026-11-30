@@ -1,0 +1,52 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.NewModelDialog">
+        <Dialog title="'Create a New Model'" size="'lg'">
+            <div class="mb-3">
+                <label class="form-label fw-medium">Model / Menu Name</label>
+                <input
+                    type="text"
+                    class="form-control"
+                    placeholder="e.g. Service Inspections"
+                    t-att-value="this.state.name"
+                    t-on-input="this.onNameInput"
+                />
+            </div>
+
+            <div class="fw-semibold mb-2">Suggested features for your new model</div>
+            <div class="row g-2">
+                <t t-foreach="this.features" t-as="feat" t-key="feat.key">
+                    <div class="col-6">
+                        <label class="d-flex align-items-start gap-2 p-2 border rounded cursor-pointer">
+                            <input
+                                type="checkbox"
+                                class="form-check-input mt-1"
+                                t-att-checked="!!this.state.options[feat.key]"
+                                t-on-change="() => this.toggleFeature(feat.key)"
+                            />
+                            <div>
+                                <div class="fw-semibold small" t-out="feat.title"/>
+                                <div class="text-muted" style="font-size: 11.5px;" t-out="feat.desc"/>
+                            </div>
+                        </label>
+                    </div>
+                </t>
+            </div>
+
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="!this.canSubmit or this.state.saving ? 'disabled' : undefined"
+                    t-on-click="this.onCreate"
+                >
+                    Configure &amp; Create
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

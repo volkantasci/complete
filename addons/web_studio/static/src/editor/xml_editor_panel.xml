@@ -1,0 +1,39 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.XmlEditorPanel">
+        <div class="o_studio_xml_panel">
+            <div class="o_studio_xml_toolbar">
+                <select
+                    class="o_studio_sb_select flex-grow-1"
+                    t-att-value="this.state.activeViewId"
+                    t-on-change="this.onSelectView"
+                >
+                    <t t-foreach="this.state.views" t-as="vw" t-key="vw.id">
+                        <option
+                            t-att-value="vw.id"
+                            t-out="(vw.inherit_id ? '↳ ' : '') + vw.name + (vw.active ? '' : ' (inactive)')"
+                        />
+                    </t>
+                </select>
+                <button type="button" class="btn btn-sm btn-primary" t-on-click="this.onSave">Save</button>
+                <button type="button" class="btn btn-sm btn-secondary" t-on-click="this.onFormat">Format</button>
+                <button type="button" class="btn btn-sm btn-outline-light" t-on-click="this.props.onClose">Close</button>
+            </div>
+
+            <div t-if="!this.state.bannerDismissed" class="alert alert-warning rounded-0 m-0 py-2 px-3 small d-flex justify-content-between align-items-center">
+                <span>Editing raw view XML directly may break inheritance if XPath locators change.</span>
+                <button type="button" class="btn-close btn-sm" aria-label="Dismiss" t-on-click="this.dismissBanner"/>
+            </div>
+
+            <div t-if="this.state.errorMsg" class="alert alert-danger rounded-0 m-0 py-2 px-3 small" t-out="this.state.errorMsg"/>
+
+            <textarea
+                class="o_studio_xml_textarea"
+                spellcheck="false"
+                t-att-value="this.state.archText"
+                t-on-input="this.onArchInput"
+            />
+        </div>
+    </t>
+</templates>

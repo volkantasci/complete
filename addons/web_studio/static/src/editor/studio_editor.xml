@@ -1,0 +1,85 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.StudioEditor">
+        <div class="d-flex flex-column flex-grow-1 min-h-0 overflow-hidden">
+            <EditorMenu
+                activeTab="this.state.activeTab"
+                activeViewType="this.state.activeViewType"
+                subBreadcrumb="this.subBreadcrumbLabel"
+                viewModes="this.viewModes"
+                reportsDisabled="this.state.recordCount === 0"
+                showSnackbar="this.state.activeTab === 'views' and !!this.state.activeViewType"
+                canUndo="this.state.canUndo"
+                canRedo="this.state.canRedo"
+                saveStatus="this.state.saveStatus"
+                onClickRootBreadcrumb.bind="this.onClickRootBreadcrumb"
+                onSelectTab.bind="this.onSelectTab"
+                onSelectViewType.bind="this.onSelectViewType"
+                onUndo.bind="this.onUndo"
+                onRedo.bind="this.onRedo"
+            />
+
+            <!-- Views Overview or Interactive View Editor -->
+            <t t-if="this.state.activeTab === 'views'">
+                <ViewEditor
+                    t-if="this.state.activeViewType"
+                    resModel="this.resModel"
+                    viewType="this.state.activeViewType"
+                    resId="this.studio.editedResId"
+                    onHistoryChange.bind="this.onHistoryChange"
+                    onSaveStatus.bind="this.onSaveStatus"
+                    registerHistoryApi.bind="this.registerHistoryApi"
+                />
+                <ViewsOverview
+                    t-else=""
+                    editedAction="this.editedAction"
+                    onOpenView.bind="this.onSelectViewType"
+                    onActionChanged.bind="this.onActionChanged"
+                />
+            </t>
+
+            <!-- Reports Kanban Gallery or Visual PDF Report Editor -->
+            <t t-elif="this.state.activeTab === 'reports'">
+                <ReportEditor
+                    t-if="this.state.activeReport"
+                    reportId="this.state.activeReport.id"
+                    resModel="this.resModel"
+                    onBackToReports.bind="this.onBackToReports"
+                />
+                <ReportsKanban
+                    t-else=""
+                    resModel="this.resModel"
+                    onOpenReport.bind="this.onOpenReport"
+                />
+            </t>
+
+            <!-- Model-scoped secondary sections (Automations, Actions, Webhooks, Security, Filter Rules) -->
+            <div t-else="" class="flex-grow-1 overflow-auto p-3 bg-light">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0" t-out="this.state.sectionActionName or this.state.activeTab"/>
+                    <button type="button" class="btn btn-primary btn-sm" t-on-click="this.onOpenSectionInMainApp">
+                        Open Full Manager
+                    </button>
+                </div>
+                <div t-if="this.state.sectionRows.length" class="list-group">
+                    <t t-foreach="this.state.sectionRows" t-as="row" t-key="row.id">
+                        <div class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="fw-medium" t-out="row.display_name or row.name"/>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-outline-secondary"
+                                t-on-click="() => this.onOpenSectionRecord(row.id)"
+                            >
+                                Edit
+                            </button>
+                        </div>
+                    </t>
+                </div>
+                <div t-else="" class="alert alert-light border text-muted">
+                    No records configured for <strong t-out="this.resModel"/> yet.
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

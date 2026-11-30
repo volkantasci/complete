@@ -1,0 +1,74 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.ReportsKanban">
+        <div class="o_studio_reports_gallery">
+            <div class="d-flex justify-content-between align-items-center">
+                <h5 class="mb-0 fw-semibold">PDF Reports</h5>
+                <button type="button" class="btn btn-primary btn-sm" t-on-click="this.onNewReport">
+                    New
+                </button>
+            </div>
+
+            <div class="o_studio_reports_grid">
+                <t t-foreach="this.state.reports" t-as="rep" t-key="rep.id">
+                    <div class="o_studio_report_tile" t-on-click="() => this.props.onOpenReport(rep)">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <i class="oi oi-2x text-muted" data-icon="description"/>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-link text-muted p-0"
+                                title="Duplicate report"
+                                t-on-click.stop="() => this.onDuplicateReport(rep)"
+                            >
+                                <i class="fa fa-copy"/>
+                            </button>
+                        </div>
+                        <div class="fw-semibold" t-out="rep.name"/>
+                        <div class="small text-muted text-truncate" t-out="rep.report_name"/>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web_studio.NewReportLayoutDialog">
+        <Dialog title="'Choose a Report Layout'" size="'lg'">
+            <div class="row g-3 py-2">
+                <div class="col-4">
+                    <div
+                        class="border rounded p-3 text-center h-100 cursor-pointer"
+                        t-on-click="() => this.onPick('web.external_layout')"
+                    >
+                        <i class="oi oi-3x text-primary mb-2" data-icon="business"/>
+                        <div class="fw-semibold mb-1">External</div>
+                        <div class="small text-muted">Full business header and footer with company logo and address.</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div
+                        class="border rounded p-3 text-center h-100 cursor-pointer"
+                        t-on-click="() => this.onPick('web.internal_layout')"
+                    >
+                        <i class="oi oi-3x text-info mb-2" data-icon="article"/>
+                        <div class="fw-semibold mb-1">Internal</div>
+                        <div class="small text-muted">Minimal internal document header and page numbers.</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div
+                        class="border rounded p-3 text-center h-100 cursor-pointer"
+                        t-on-click="() => this.onPick('web.basic_layout')"
+                    >
+                        <i class="oi oi-3x text-secondary mb-2" data-icon="draft"/>
+                        <div class="fw-semibold mb-1">Blank</div>
+                        <div class="small text-muted">Clean canvas with no company header or footer.</div>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

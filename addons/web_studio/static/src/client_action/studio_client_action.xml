@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.StudioClientAction">
+        <div class="o_web_studio_client_action">
+            <StudioNavbar mode="this.activeMode"/>
+            <StudioHomeMenu t-if="this.activeMode === 'home_menu'"/>
+            <AppCreator t-elif="this.activeMode === 'app_creator'"/>
+            <StudioEditor t-else=""/>
+        </div>
+    </t>
+</templates>

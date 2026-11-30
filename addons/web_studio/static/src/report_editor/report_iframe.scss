@@ -1,0 +1,30 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Report Editor WYSIWYG iframe styles */
+body.o_studio_report_iframe_body {
+    margin: 0;
+    padding: 28px 34px;
+    background: #ffffff;
+    color: #212529;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+
+    .o_studio_qweb_block {
+        border: 1px dashed #93a1b8;
+        padding: 8px 10px;
+        margin-bottom: 10px;
+    }
+
+    .o_studio_qweb_expr {
+        background: rgba(147, 197, 253, 0.35);
+        padding: 1px 4px;
+        border-radius: 2px;
+    }
+
+    .o_studio_slash_prompt {
+        color: #adb5bd;
+        padding: 6px 2px;
+        outline: none;
+    }
+}

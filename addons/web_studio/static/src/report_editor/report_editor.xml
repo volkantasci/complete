@@ -1,0 +1,246 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.ReportEditor">
+        <div class="o_studio_report_editor">
+            <!-- Resizable dark #141217 sidebar (S12) -->
+            <aside
+                class="o_studio_re_sidebar"
+                t-att-style="'width:' + this.state.sidebarWidth + 'px;'"
+            >
+                <div class="o_studio_re_topbar">
+                    <div class="d-flex align-items-center gap-1">
+                        <button
+                            type="button"
+                            class="o_studio_re_save_btn"
+                            t-att-class="{ 'o_dirty': this.state.dirty }"
+                            t-on-click="this.onSave"
+                        >
+                            Save
+                        </button>
+                        <button
+                            type="button"
+                            class="o_studio_re_discard_btn"
+                            t-on-click="this.onDiscard"
+                        >
+                            Discard
+                        </button>
+                        <button
+                            type="button"
+                            class="o_studio_re_icon_btn"
+                            title="Undo"
+                            t-on-click="this.onUndo"
+                        >
+                            <i class="fa fa-undo"/>
+                        </button>
+                        <button
+                            type="button"
+                            class="o_studio_re_icon_btn"
+                            title="Redo"
+                            t-on-click="this.onRedo"
+                        >
+                            <i class="fa fa-repeat"/>
+                        </button>
+                    </div>
+                    <button
+                        type="button"
+                        class="o_studio_re_print_btn"
+                        t-on-click="this.onPrint"
+                    >
+                        Print
+                    </button>
+                </div>
+
+                <!-- Color-coded Editor / Preview / Sources tabs (S12) -->
+                <div class="o_studio_re_tabs">
+                    <button
+                        type="button"
+                        class="o_studio_re_tab o_tab_editor"
+                        t-att-class="{ 'o_active': this.state.mode === 'editor' }"
+                        t-on-click="() => this.setMode('editor')"
+                    >
+                        <i class="fa fa-pencil"/>
+                        <span>Editor</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="o_studio_re_tab o_tab_preview"
+                        t-att-class="{ 'o_active': this.state.mode === 'preview' }"
+                        t-on-click="() => this.setMode('preview')"
+                    >
+                        <i class="fa fa-eye"/>
+                        <span>Preview</span>
+                    </button>
+                    <button
+                        type="button"
+                        class="o_studio_re_tab o_tab_sources"
+                        t-att-class="{ 'o_active': this.state.mode === 'sources' }"
+                        t-on-click="() => this.setMode('sources')"
+                    >
+                        <i class="fa fa-code"/>
+                        <span>Sources</span>
+                    </button>
+                </div>
+
+                <div class="o_studio_re_body">
+                    <!-- Editor tab cards (S12) -->
+                    <t t-if="this.state.mode === 'editor'">
+                        <div class="o_studio_re_card">
+                            <div class="o_studio_re_card_title">Properties</div>
+                            <div class="o_studio_re_prop_row">
+                                <span>Name</span>
+                                <input
+                                    type="text"
+                                    class="o_studio_re_input"
+                                    t-att-value="this.state.reportName"
+                                    t-on-input="this.onNameInput"
+                                />
+                            </div>
+                            <div class="o_studio_re_prop_row">
+                                <span>Format</span>
+                                <select
+                                    class="o_studio_re_input"
+                                    t-att-value="this.state.paperformatId"
+                                    t-on-change="this.onPaperformatChange"
+                                >
+                                    <option value="">Company Default</option>
+                                    <t t-foreach="this.state.paperformats" t-as="pf" t-key="pf.id">
+                                        <option t-att-value="pf.id" t-out="pf.name"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="o_studio_re_card">
+                            <div class="o_studio_re_card_title">Visibility</div>
+                            <div class="o_studio_re_prop_row">
+                                <span>Print Menu</span>
+                                <div class="o_studio_re_segmented">
+                                    <button
+                                        type="button"
+                                        t-att-class="{ 'o_active': this.state.inPrintMenu }"
+                                        t-on-click="() => this.setInPrintMenu(true)"
+                                    >
+                                        Visible
+                                    </button>
+                                    <button
+                                        type="button"
+                                        t-att-class="{ 'o_active': !this.state.inPrintMenu }"
+                                        t-on-click="() => this.setInPrintMenu(false)"
+                                    >
+                                        Hidden
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="o_studio_re_prop_row">
+                                <span>Groups</span>
+                                <select class="o_studio_re_input" t-on-change="this.onAddGroup">
+                                    <option value="">All users</option>
+                                    <t t-foreach="this.state.allGroups" t-as="g" t-key="g.id">
+                                        <option t-att-value="g.id" t-out="g.display_name"/>
+                                    </t>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="o_studio_re_card">
+                            <div class="o_studio_re_card_title">Insert Dynamic Content</div>
+                            <div class="d-flex flex-column gap-2">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-light text-start"
+                                    t-on-click="this.onInsertDynamicField"
+                                >
+                                    / Dynamic Field
+                                </button>
+                                <button
+                                    type="button"
+                                    class="btn btn-sm btn-outline-light text-start"
+                                    t-on-click="this.onInsertDynamicTable"
+                                >
+                                    / Dynamic Table
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Preview tab: record pager & picker -->
+                    <t t-elif="this.state.mode === 'preview'">
+                        <div class="o_studio_re_card">
+                            <div class="o_studio_re_card_title">Preview Record</div>
+                            <select
+                                class="o_studio_re_input mb-2"
+                                t-att-value="this.state.recordId"
+                                t-on-change="this.onRecordChange"
+                            >
+                                <t t-foreach="this.state.records" t-as="rec" t-key="rec.id">
+                                    <option t-att-value="rec.id" t-out="rec.display_name"/>
+                                </t>
+                            </select>
+                            <div class="d-flex justify-content-between gap-2">
+                                <button type="button" class="btn btn-sm btn-outline-light flex-grow-1" t-on-click="this.onPrevRecord">
+                                    &#8249; Previous
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-light flex-grow-1" t-on-click="this.onNextRecord">
+                                    Next &#8250;
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Sources tab: template structure tree -->
+                    <t t-elif="this.state.mode === 'sources'">
+                        <div class="o_studio_re_card">
+                            <div class="o_studio_re_card_title">Template Structure</div>
+                            <div class="d-flex flex-column gap-1">
+                                <t t-foreach="this.state.sourceViews" t-as="sv" t-key="sv.id">
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm text-start text-truncate"
+                                        t-att-class="this.state.activeSourceId === sv.id ? 'btn-secondary' : 'btn-outline-secondary text-light'"
+                                        t-on-click="() => this.selectSourceView(sv)"
+                                        t-out="sv.name"
+                                    />
+                                </t>
+                            </div>
+                            <div class="d-flex gap-2 mt-3">
+                                <button type="button" class="btn btn-sm btn-outline-warning flex-grow-1" t-on-click="this.onResetReport">
+                                    History / Reset
+                                </button>
+                                <button type="button" class="btn btn-sm btn-outline-info flex-grow-1" t-on-click="this.onTranslateReport">
+                                    Translate
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="o_studio_re_resizer" t-on-mousedown="this.onStartResize"/>
+            </aside>
+
+            <!-- Paper-format WYSIWYG Canvas + optional Sources QWeb Editor -->
+            <div class="o_studio_re_canvas">
+                <div t-if="this.state.mode === 'sources'" class="o_studio_re_sources_pane">
+                    <div class="p-2 border-bottom border-secondary d-flex justify-content-between align-items-center small">
+                        <span t-out="this.activeSourceName"/>
+                        <button type="button" class="btn btn-sm btn-outline-light" t-on-click="this.onFormatSource">
+                            Format
+                        </button>
+                    </div>
+                    <textarea
+                        spellcheck="false"
+                        t-att-value="this.state.sourceArch"
+                        t-on-input="this.onSourceArchInput"
+                    />
+                </div>
+
+                <iframe
+                    class="o_studio_re_page_frame"
+                    t-att-style="'width:' + (this.state.pageWidthPx or 794) + 'px;'"
+                    t-att-srcdoc="this.iframeDocumentHtml"
+                    title="Report WYSIWYG Preview"
+                />
+            </div>
+        </div>
+    </t>
+</templates>

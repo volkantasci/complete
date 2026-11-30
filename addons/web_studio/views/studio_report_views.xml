@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_studio_report_kanban" model="ir.ui.view">
+        <field name="name">ir.actions.report.kanban.studio</field>
+        <field name="model">ir.actions.report</field>
+        <field name="arch" type="xml">
+            <kanban class="o_studio_report_kanban" js_class="studio_report_kanban">
+                <field name="name"/>
+                <field name="report_name"/>
+                <field name="report_type"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column align-items-center text-center p-2">
+                            <i class="oi oi-3x mb-2 text-muted" data-icon="description" title="Report"/>
+                            <strong class="text-truncate w-100"><field name="name"/></strong>
+                            <span class="small text-muted text-truncate w-100"><field name="report_name"/></span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

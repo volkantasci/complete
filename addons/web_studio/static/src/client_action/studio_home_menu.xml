@@ -1,0 +1,63 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.StudioHomeMenu">
+        <div
+            class="o_studio_home_menu"
+            t-att-class="{ 'o_has_custom_bg': this.hasCustomBg }"
+            t-att-style="this.customBgStyle"
+        >
+            <div class="o_studio_apps_grid">
+                <!-- New App tile always placed first with 2px dashed white border (S1 & S17) -->
+                <a
+                    href="#"
+                    class="o_studio_app_tile o_studio_new_app_tile"
+                    t-on-click.prevent="this.onNewApp"
+                >
+                    <div class="o_studio_app_icon_box">
+                        <span class="o_studio_new_plus">+</span>
+                    </div>
+                    <div class="o_studio_app_label">New App</div>
+                </a>
+
+                <t t-foreach="this.appTiles" t-as="tile" t-key="tile.id">
+                    <a
+                        href="#"
+                        class="o_studio_app_tile"
+                        t-att-data-menu-xmlid="tile.xmlid"
+                        t-on-click.prevent="() => this.onOpenApp(tile)"
+                    >
+                        <button
+                            type="button"
+                            class="o_studio_edit_icon_pill"
+                            title="Edit Application Icon"
+                            aria-label="Edit Application Icon"
+                            t-on-click.stop.prevent="() => this.onEditAppIcon(tile)"
+                        >
+                            <i class="fa fa-pencil"/>
+                        </button>
+                        <div class="o_studio_app_icon_box">
+                            <img
+                                t-if="tile.icon.kind !== 'glyph'"
+                                t-att-src="tile.icon.src"
+                                alt=""
+                            />
+                            <div
+                                t-else=""
+                                class="w-100 h-100 d-flex align-items-center justify-content-center"
+                                t-att-style="'background:' + tile.icon.background"
+                            >
+                                <i
+                                    class="oi oi-3x"
+                                    t-att-data-icon="tile.icon.glyph"
+                                    t-att-style="'color:' + tile.icon.color"
+                                />
+                            </div>
+                        </div>
+                        <div class="o_studio_app_label" t-out="tile.name"/>
+                    </a>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

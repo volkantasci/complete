@@ -1,0 +1,390 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_studio.SidebarView">
+        <div>
+            <!-- Form / List / Kanban / Map / Gantt common creation/edit toggles (S10) -->
+            <t t-if="this.supportsCrudToggles">
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.isAttrEnabled('create')"
+                            t-on-change="(ev) => this.onToggleRootAttr('create', ev.target.checked)"
+                        />
+                        <span>Can Create</span>
+                    </label>
+                </div>
+                <div t-if="this.props.viewType === 'form' or this.props.viewType === 'list' or this.props.viewType === 'gantt'" class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.isAttrEnabled('edit')"
+                            t-on-change="(ev) => this.onToggleRootAttr('edit', ev.target.checked)"
+                        />
+                        <span>Can Edit</span>
+                    </label>
+                </div>
+                <div t-if="this.props.viewType === 'form' or this.props.viewType === 'list'" class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.isAttrEnabled('delete')"
+                            t-on-change="(ev) => this.onToggleRootAttr('delete', ev.target.checked)"
+                        />
+                        <span>Can Delete</span>
+                    </label>
+                </div>
+                <div t-if="this.props.viewType === 'form' and this.isAttrEnabled('create')" class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.isAttrEnabled('duplicate')"
+                            t-on-change="(ev) => this.onToggleRootAttr('duplicate', ev.target.checked)"
+                        />
+                        <span>Can Duplicate</span>
+                    </label>
+                </div>
+            </t>
+
+            <div t-if="this.props.viewType === 'form' or this.props.viewType === 'list' or this.props.viewType === 'kanban'" class="o_studio_sb_check_row">
+                <label>
+                    <input
+                        type="checkbox"
+                        t-att-checked="!!this.props.showInvisible"
+                        t-on-change="(ev) => this.props.onToggleShowInvisible(ev.target.checked)"
+                    />
+                    <span>Show Invisible Elements</span>
+                </label>
+            </div>
+
+            <!-- List View specific controls -->
+            <t t-if="this.props.viewType === 'list'">
+                <label class="o_studio_sb_label">When Creating Record</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.editable or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('editable', ev.target.value)"
+                >
+                    <option value="">Open form</option>
+                    <option value="top">Add on top</option>
+                    <option value="bottom">Add at bottom</option>
+                </select>
+                <div class="o_studio_sb_check_row mt-2">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.multi_edit === '1'"
+                            t-on-change="(ev) => this.onSetRootAttr('multi_edit', ev.target.checked ? '1' : '')"
+                        />
+                        <span>Enable Mass Editing</span>
+                    </label>
+                </div>
+                <div t-if="this.rootAttrs.editable" class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.open_form_view === '1'"
+                            t-on-change="(ev) => this.onSetRootAttr('open_form_view', ev.target.checked ? '1' : '')"
+                        />
+                        <span>Show link to record</span>
+                    </label>
+                </div>
+                <label class="o_studio_sb_label">Sort By</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.default_order or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('default_order', ev.target.value)"
+                >
+                    <option value="">Default order</option>
+                    <t t-foreach="this.sortableFields" t-as="sf" t-key="sf.name">
+                        <option t-att-value="sf.name + ' asc'" t-out="sf.string + ' (Ascending)'"/>
+                        <option t-att-value="sf.name + ' desc'" t-out="sf.string + ' (Descending)'"/>
+                    </t>
+                </select>
+            </t>
+
+            <!-- Kanban View specific controls -->
+            <t t-if="this.props.viewType === 'kanban'">
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.isAttrEnabled('quick_create')"
+                            t-on-change="(ev) => this.onToggleRootAttr('quick_create', ev.target.checked)"
+                        />
+                        <span>Quick Create</span>
+                    </label>
+                </div>
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.can_open !== '0'"
+                            t-on-change="(ev) => this.onSetRootAttr('can_open', ev.target.checked ? '1' : '0')"
+                        />
+                        <span>Open Record On Click</span>
+                    </label>
+                </div>
+                <label class="o_studio_sb_label">Default Group By</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.default_group_by or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('default_group_by', ev.target.value)"
+                >
+                    <option value="">None</option>
+                    <t t-foreach="this.groupableFields" t-as="gf" t-key="gf.name">
+                        <option t-att-value="gf.name" t-out="gf.string"/>
+                    </t>
+                </select>
+                <label class="o_studio_sb_label">Highlight Color Field</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.highlight_color or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('highlight_color', ev.target.value)"
+                >
+                    <option value="">None</option>
+                    <t t-foreach="this.integerFields" t-as="intf" t-key="intf.name">
+                        <option t-att-value="intf.name" t-out="intf.string"/>
+                    </t>
+                </select>
+            </t>
+
+            <!-- Calendar controls -->
+            <t t-if="this.props.viewType === 'calendar'">
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.isAttrEnabled('quick_create')"
+                            t-on-change="(ev) => this.onToggleRootAttr('quick_create', ev.target.checked)"
+                        />
+                        <span>Quick Create</span>
+                    </label>
+                </div>
+                <label class="o_studio_sb_label">Start Date Field</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.date_start or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('date_start', ev.target.value)"
+                >
+                    <t t-foreach="this.dateFields" t-as="df" t-key="df.name">
+                        <option t-att-value="df.name" t-out="df.string"/>
+                    </t>
+                </select>
+                <label class="o_studio_sb_label">Stop Date Field</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.date_stop or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('date_stop', ev.target.value)"
+                >
+                    <option value="">None</option>
+                    <t t-foreach="this.dateFields" t-as="df" t-key="df.name">
+                        <option t-att-value="df.name" t-out="df.string"/>
+                    </t>
+                </select>
+                <label class="o_studio_sb_label">Default Display Mode</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.mode or 'week'"
+                    t-on-change="(ev) => this.onSetRootAttr('mode', ev.target.value)"
+                >
+                    <option value="day">Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                    <option value="year">Year</option>
+                </select>
+            </t>
+
+            <!-- Pivot controls -->
+            <t t-if="this.props.viewType === 'pivot'">
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.disable_linking !== '1'"
+                            t-on-change="(ev) => this.onSetRootAttr('disable_linking', ev.target.checked ? '' : '1')"
+                        />
+                        <span>Access records from cell</span>
+                    </label>
+                </div>
+                <label class="o_studio_sb_label">Add Measure</label>
+                <select class="o_studio_sb_select" t-on-change="this.onAddPivotMeasure">
+                    <option value="">Choose measure...</option>
+                    <t t-foreach="this.measureFields" t-as="mf" t-key="mf.name">
+                        <option t-att-value="mf.name" t-out="mf.string"/>
+                    </t>
+                </select>
+            </t>
+
+            <!-- Graph controls -->
+            <t t-if="this.props.viewType === 'graph'">
+                <label class="o_studio_sb_label">Type</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.type or 'bar'"
+                    t-on-change="(ev) => this.onSetRootAttr('type', ev.target.value)"
+                >
+                    <option value="bar">Bar</option>
+                    <option value="line">Line</option>
+                    <option value="pie">Pie</option>
+                </select>
+                <div t-if="(this.rootAttrs.type or 'bar') === 'bar'" class="o_studio_sb_check_row mt-2">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.stacked !== '0'"
+                            t-on-change="(ev) => this.onSetRootAttr('stacked', ev.target.checked ? '1' : '0')"
+                        />
+                        <span>Stacked</span>
+                    </label>
+                </div>
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.disable_linking !== '1'"
+                            t-on-change="(ev) => this.onSetRootAttr('disable_linking', ev.target.checked ? '' : '1')"
+                        />
+                        <span>Access records from graph</span>
+                    </label>
+                </div>
+            </t>
+
+            <!-- Map controls -->
+            <t t-if="this.props.viewType === 'map'">
+                <label class="o_studio_sb_label">Contact Field</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.res_partner or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('res_partner', ev.target.value)"
+                >
+                    <t t-foreach="this.partnerFields" t-as="pf" t-key="pf.name">
+                        <option t-att-value="pf.name" t-out="pf.string"/>
+                    </t>
+                </select>
+                <div class="o_studio_sb_check_row mt-2">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.hide_name === '1'"
+                            t-on-change="(ev) => this.onSetRootAttr('hide_name', ev.target.checked ? '1' : '')"
+                        />
+                        <span>Hide Name</span>
+                    </label>
+                </div>
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.hide_address === '1'"
+                            t-on-change="(ev) => this.onSetRootAttr('hide_address', ev.target.checked ? '1' : '')"
+                        />
+                        <span>Hide Address</span>
+                    </label>
+                </div>
+                <div class="o_studio_sb_check_row">
+                    <label>
+                        <input
+                            type="checkbox"
+                            t-att-checked="this.rootAttrs.routing === '1'"
+                            t-on-change="(ev) => this.onSetRootAttr('routing', ev.target.checked ? '1' : '')"
+                        />
+                        <span>Routing</span>
+                    </label>
+                </div>
+            </t>
+
+            <!-- Gantt controls -->
+            <t t-if="this.props.viewType === 'gantt'">
+                <label class="o_studio_sb_label">Start Date</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.date_start or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('date_start', ev.target.value)"
+                >
+                    <t t-foreach="this.dateFields" t-as="df" t-key="df.name">
+                        <option t-att-value="df.name" t-out="df.string"/>
+                    </t>
+                </select>
+                <label class="o_studio_sb_label">Stop Date</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.date_stop or ''"
+                    t-on-change="(ev) => this.onSetRootAttr('date_stop', ev.target.value)"
+                >
+                    <t t-foreach="this.dateFields" t-as="df" t-key="df.name">
+                        <option t-att-value="df.name" t-out="df.string"/>
+                    </t>
+                </select>
+                <label class="o_studio_sb_label">Default Scale</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.default_scale or 'month'"
+                    t-on-change="(ev) => this.onSetRootAttr('default_scale', ev.target.value)"
+                >
+                    <option value="day">Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                    <option value="year">Year</option>
+                </select>
+            </t>
+
+            <!-- Cohort controls -->
+            <t t-if="this.props.viewType === 'cohort'">
+                <label class="o_studio_sb_label">Interval</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.interval or 'month'"
+                    t-on-change="(ev) => this.onSetRootAttr('interval', ev.target.value)"
+                >
+                    <option value="day">Day</option>
+                    <option value="week">Week</option>
+                    <option value="month">Month</option>
+                    <option value="quarter">Quarter</option>
+                    <option value="year">Year</option>
+                </select>
+                <label class="o_studio_sb_label">Mode</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.mode or 'retention'"
+                    t-on-change="(ev) => this.onSetRootAttr('mode', ev.target.value)"
+                >
+                    <option value="retention">Retention</option>
+                    <option value="churn">Churn</option>
+                </select>
+                <label class="o_studio_sb_label">Timeline</label>
+                <select
+                    class="o_studio_sb_select"
+                    t-att-value="this.rootAttrs.timeline or 'forward'"
+                    t-on-change="(ev) => this.onSetRootAttr('timeline', ev.target.value)"
+                >
+                    <option value="forward">Forward</option>
+                    <option value="backward">Backwards</option>
+                </select>
+            </t>
+
+            <!-- Developer Mode Toolbox (S10) -->
+            <t t-if="this.isDebug">
+                <div class="o_studio_sb_divider"/>
+                <div class="o_studio_debug_row">
+                    <button type="button" class="o_studio_dark_btn" t-on-click="this.props.onOpenViewMore">
+                        <i class="fa fa-cog"/>
+                        <span>More</span>
+                    </button>
+                    <button type="button" class="o_studio_dark_btn" t-on-click="this.props.onOpenXmlEditor">
+                        <i class="fa fa-code"/>
+                        <span>XML</span>
+                    </button>
+                </div>
+                <button
+                    type="button"
+                    class="o_studio_danger_btn"
+                    t-on-click="this.props.onRestoreDefaultView"
+                >
+                    Restore Default View
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

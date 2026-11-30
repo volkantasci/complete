@@ -1,0 +1,258 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+body.o_home_menu_background_custom {
+    .o_home_menu {
+        background-image: var(--studio-home-bg-image) !important;
+        background-size: cover !important;
+        background-position: center !important;
+        background-repeat: no-repeat !important;
+    }
+}
+
+.o_studio_approval_badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 6px;
+    vertical-align: middle;
+
+    .o_studio_approval_avatar {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 2px solid #adb5bd;
+        background: #e9ecef;
+        color: #6c757d;
+        font-size: 9px;
+        line-height: 1;
+        flex-shrink: 0;
+        cursor: pointer;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        &.o_approved {
+            border-color: #17a2b8;
+        }
+
+        &.o_rejected {
+            border-color: #e6586c;
+        }
+
+        &.o_blocked {
+            border-color: #dc3545;
+            background: #fdecef;
+            color: #dc3545;
+        }
+    }
+
+    .o_studio_approval_more {
+        font-size: 10px;
+        font-weight: 600;
+        line-height: 14px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: #6c757d;
+        color: #ffffff;
+    }
+}
+
+.o_studio_approval_popover {
+    min-width: 290px;
+    max-width: 380px;
+    background: var(--o-view-background-color, #ffffff);
+    color: var(--body-color, #212529);
+    border-radius: 8px;
+    overflow: hidden;
+
+    .o_studio_approval_pop_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.16);
+        font-weight: 600;
+        font-size: 13px;
+    }
+
+    .o_studio_approval_kanban_btn {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        opacity: 0.72;
+        padding: 2px 4px;
+        border-radius: 4px;
+        cursor: pointer;
+
+        &:hover {
+            opacity: 1;
+            background: rgba(128, 128, 128, 0.14);
+        }
+    }
+
+    .o_studio_approval_pop_body {
+        padding: 10px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+.o_studio_approval_step_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .o_studio_approval_step_avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #dee2e6;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 2px solid #ced4da;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        &.o_approved {
+            border-color: #17a2b8;
+        }
+
+        &.o_rejected {
+            border-color: #e6586c;
+        }
+    }
+
+    .o_studio_approval_step_info {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 13px;
+        line-height: 1.3;
+    }
+
+    .o_studio_approval_step_actions {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+    }
+
+    .o_studio_approve_btn {
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 4px;
+        background: #714b67;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        &:hover {
+            background: #5c3c54;
+        }
+    }
+
+    .o_studio_reject_btn {
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 4px;
+        background: #e6586c;
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        &:hover {
+            background: #d44257;
+        }
+    }
+
+    .o_studio_revoke_btn {
+        border: 1px solid rgba(128, 128, 128, 0.35);
+        background: transparent;
+        color: inherit;
+        border-radius: 4px;
+        padding: 3px 8px;
+        font-size: 12px;
+        cursor: pointer;
+
+        &:hover {
+            background: rgba(128, 128, 128, 0.12);
+        }
+    }
+}
+
+.o_studio_approval_mobile_dialog {
+    .modal-dialog {
+        margin: 0;
+        width: 100vw;
+        max-width: 100vw;
+        height: 100dvh;
+    }
+
+    .modal-content {
+        height: 100dvh;
+        border: 0;
+        border-radius: 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .o_studio_approval_mobile_head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(128, 128, 128, 0.2);
+
+        .o_studio_mobile_back_btn {
+            border: 0;
+            background: transparent;
+            color: inherit;
+            font-size: 18px;
+            padding: 2px 6px;
+            cursor: pointer;
+        }
+
+        h5 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+    }
+
+    .o_studio_approval_mobile_body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .o_studio_approval_mobile_footer {
+        padding: 12px 16px;
+        border-top: 1px solid rgba(128, 128, 128, 0.18);
+    }
+}
