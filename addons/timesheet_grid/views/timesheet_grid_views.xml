@@ -173,7 +173,7 @@
         <field name="arch" type="xml">
             <xpath position="after" expr="//filter[@name='mine']">
                 <filter
-                    domain="['|', '|', ('employee_id.timesheet_manager_id', '=', uid), ('employee_id.parent_id.user_id', '=', uid), ('project_id.user_id', '=', uid)]"
+                    domain="['|', '|', '|', ('employee_id.timesheet_manager_id', '=', uid), ('employee_id.parent_id.user_id', '=', uid), ('employee_id.is_subordinate', '=', True), ('project_id.user_id', '=', uid)]"
                     name="my_team_timesheet"
                     string="My Team"
                 />
@@ -267,6 +267,7 @@ action = records.action_merge_timesheets()
     <!-- ================================================================== -->
     <record model="ir.actions.act_window" id="hr_timesheet.act_hr_timesheet_line">
         <field name="view_mode">grid,list,calendar,kanban,pivot,graph,form</field>
+        <field name="mobile_view_mode" type="char">grid</field>
         <field name="context">{
             "is_timesheet": 1,
             "is_my_timesheets": 1,
@@ -284,6 +285,7 @@ action = records.action_merge_timesheets()
 
     <record model="ir.actions.act_window" id="hr_timesheet.timesheet_action_all">
         <field name="view_mode">grid,list,calendar,kanban,pivot,graph,form</field>
+        <field name="mobile_view_mode" type="char">grid</field>
         <field name="context">{"is_timesheet": 1}</field>
     </record>
 
@@ -296,6 +298,7 @@ action = records.action_merge_timesheets()
 
     <record model="ir.actions.act_window" id="hr_timesheet.timesheet_action_from_employee">
         <field name="view_mode">grid,list,form</field>
+        <field name="mobile_view_mode" type="char">grid</field>
         <field name="context">{
             "default_employee_id": active_id,
             "is_timesheet": 1,
@@ -315,6 +318,7 @@ action = records.action_merge_timesheets()
         <field name="path">validate-timesheets</field>
         <field name="res_model">account.analytic.line</field>
         <field name="view_mode">grid,list,calendar,kanban,form</field>
+        <field name="mobile_view_mode" type="char">grid</field>
         <field ref="hr_timesheet.hr_timesheet_line_search" name="search_view_id"/>
         <field name="domain">[('project_id', '!=', False), ('date', '&lt;=', context_today().strftime('%Y-%m-%d'))]</field>
         <field name="context">{

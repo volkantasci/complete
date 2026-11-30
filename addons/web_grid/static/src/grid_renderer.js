@@ -53,6 +53,7 @@ export class GridRenderer extends Component {
         });
 
         this._lastAutoScrollKey = null;
+        this._navigatingEdit = false;
         this._onDocClick = () => {
             if (this.state.scaleMenuOpen) {
                 this.state.scaleMenuOpen = false;
@@ -70,6 +71,9 @@ export class GridRenderer extends Component {
             if (inp && document.activeElement !== inp) {
                 inp.focus();
                 inp.select();
+            }
+            if (this._navigatingEdit) {
+                this._navigatingEdit = false;
             }
         });
 
@@ -112,8 +116,8 @@ export class GridRenderer extends Component {
         const cols = this.modelState.columns.length;
         const hideLineTotal = this.props.archInfo.hideLineTotal;
         if (this.props.isMobile) {
-            const totalTrack = hideLineTotal ? "" : " minmax(84px, auto)";
-            return `grid-template-columns: minmax(175px, 1fr) repeat(${cols}, minmax(84px, auto))${totalTrack};`;
+            const totalTrack = hideLineTotal ? "" : " minmax(84px, 88px)";
+            return `grid-template-columns: minmax(216px, 1fr) repeat(${cols}, minmax(82px, 84px))${totalTrack};`;
         }
         const colTrack = cols > 7 ? "minmax(14ch, auto)" : "minmax(10ch, 1fr)";
         const totalTrack = hideLineTotal ? "" : " minmax(14ch, auto)";
@@ -324,22 +328,37 @@ export class GridRenderer extends Component {
             parsed = this.props.parseValue(ed.draft);
         } catch {
             ed.invalid = true;
-            this.state.editing = null;
+            if (!move) {
+                this.state.editing = null;
+            }
             return;
         }
         if (typeof parsed !== "number" || !Number.isFinite(parsed)) {
             ed.invalid = true;
-            this.state.editing = null;
+            if (!move) {
+                this.state.editing = null;
+            }
             return;
         }
 
         const oldVal = Number(row.cells[ed.colIdx].value || 0);
-        this.state.editing = null;
-        if (Math.abs(parsed - oldVal) >= 1e-6) {
-            await this.props.onCommitCell(row, ed.colIdx, parsed);
-        }
         if (move) {
-            this._focusAdjacentCell(ed.sectionIdx, ed.rowIdx, ed.colIdx, move);
+            this._navigatingEdit = true;
+        }
+        this.state.editing = null;
+        try {
+            if (Math.abs(parsed - oldVal) >= 1e-6) {
+                await this.props.onCommitCell(row, ed.colIdx, parsed);
+            }
+            if (move) {
+                this._focusAdjacentCell(ed.sectionIdx, ed.rowIdx, ed.colIdx, move);
+            }
+        } finally {
+            if (move) {
+                window.requestAnimationFrame(() => {
+                    this._navigatingEdit = false;
+                });
+            }
         }
     }
 
@@ -360,30 +379,34 @@ export class GridRenderer extends Component {
         }
         let nextFlat = curFlat;
         let nextCol = colIdx;
+        const maxSteps = flatRows.length * colCount;
 
-        if (direction === "down") {
-            nextFlat += 1;
-            if (nextFlat >= flatRows.length) {
-                nextFlat = 0;
-                nextCol = (nextCol + 1) % colCount;
+        for (let step = 0; step < maxSteps; step++) {
+            if (direction === "down") {
+                nextFlat += 1;
+                if (nextFlat >= flatRows.length) {
+                    nextFlat = 0;
+                    nextCol = (nextCol + 1) % colCount;
+                }
+            } else if (direction === "right") {
+                nextCol += 1;
+                if (nextCol >= colCount) {
+                    nextCol = 0;
+                    nextFlat = (nextFlat + 1) % flatRows.length;
+                }
+            } else if (direction === "left") {
+                nextCol -= 1;
+                if (nextCol < 0) {
+                    nextCol = colCount - 1;
+                    nextFlat = (nextFlat - 1 + flatRows.length) % flatRows.length;
+                }
             }
-        } else if (direction === "right") {
-            nextCol += 1;
-            if (nextCol >= colCount) {
-                nextCol = 0;
-                nextFlat = (nextFlat + 1) % flatRows.length;
-            }
-        } else if (direction === "left") {
-            nextCol -= 1;
-            if (nextCol < 0) {
-                nextCol = colCount - 1;
-                nextFlat = (nextFlat - 1 + flatRows.length) % flatRows.length;
-            }
-        }
 
-        const target = flatRows[nextFlat];
-        if (target && !this.isCellReadonly(target.row, nextCol)) {
-            this.onCellClick(target.sIdx, target.rIdx, nextCol, target.row);
+            const target = flatRows[nextFlat];
+            if (target && !this.isCellReadonly(target.row, nextCol)) {
+                this.onCellClick(target.sIdx, target.rIdx, nextCol, target.row);
+                return;
+            }
         }
     }
 
@@ -400,8 +423,11 @@ export class GridRenderer extends Component {
         }
     }
 
-    onEditBlur() {
-        if (this.state.editing) {
+    onEditBlur(_ev, cellKey) {
+        if (this._navigatingEdit) {
+            return;
+        }
+        if (this.state.editing && (!cellKey || this.state.editing.key === cellKey)) {
             this._commitCurrentEdit({ move: null });
         }
     }
