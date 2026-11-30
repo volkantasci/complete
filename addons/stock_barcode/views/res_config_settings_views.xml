@@ -1,0 +1,104 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_barcode" model="ir.ui.view">
+        <field name="name">res.config.settings.form.stock.barcode</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='process_operations_barcodes']/field[@name='module_stock_barcode']" position="replace">
+                <field name="module_stock_barcode"/>
+            </xpath>
+            <xpath expr="//setting[@id='process_operations_barcodes']" position="inside">
+                <field name="stock_barcode_demo_active" invisible="1"/>
+                <field name="show_barcode_nomenclature" invisible="1"/>
+                <div class="content-group mt-2" invisible="not module_stock_barcode">
+                    <div class="row mt-2" invisible="not show_barcode_nomenclature">
+                        <label
+                            for="barcode_nomenclature_id"
+                            string="Barcode Nomenclature"
+                            class="col-lg-4 o_light_label"
+                        />
+                        <field
+                            name="barcode_nomenclature_id"
+                            options="{'no_open': True, 'no_create': True}"
+                            class="col-lg-8"
+                        />
+                    </div>
+                    <div class="row mt-3" groups="base.group_no_one">
+                        <label
+                            for="barcode_separator_regex"
+                            string="Multiscan Separator"
+                            class="col-lg-4 o_light_label"
+                        />
+                        <field name="barcode_separator_regex" class="col-lg-8"/>
+                        <div class="text-muted small mt-1">
+                            Regular expression that splits a single combined scan into separate barcode steps.
+                        </div>
+                    </div>
+                    <div class="row mt-3" groups="base.group_no_one">
+                        <label
+                            for="barcode_rfid_batch_time"
+                            string="RFID Timer"
+                            class="col-lg-4 o_light_label"
+                        />
+                        <field name="barcode_rfid_batch_time" class="col-lg-8"/>
+                        <div class="text-muted small mt-1">
+                            Delay window in milliseconds used to group consecutive reader scans before syncing.
+                        </div>
+                    </div>
+                    <div class="mt-3 d-flex flex-column align-items-start gap-1">
+                        <button
+                            name="%(stock_barcode.product_action_barcodes)d"
+                            type="action"
+                            string="Configure Product Barcodes"
+                            icon="oi-arrow-right"
+                            class="btn-link p-0"
+                        />
+                        <button
+                            name="action_print_barcode_commands_and_operation_types"
+                            type="object"
+                            string="Print barcode commands and operation types"
+                            icon="fa-print"
+                            class="btn-link p-0"
+                        />
+                        <button
+                            name="action_print_storage_locations"
+                            type="object"
+                            string="Print storage locations"
+                            icon="fa-print"
+                            class="btn-link p-0"
+                            groups="stock.group_stock_multi_locations"
+                        />
+                        <button
+                            name="action_print_barcode_demo_sheet"
+                            type="object"
+                            string="Print barcode demo sheet"
+                            icon="fa-print"
+                            class="btn-link p-0"
+                            invisible="not stock_barcode_demo_active"
+                        />
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//block[@name='barcode_setting_container']" position="inside">
+                <setting
+                    id="stock_barcode_mute_sounds"
+                    string="Mute Barcode application sounds"
+                    help="Turn off audio feedback during warehouse scanning."
+                    groups="base.group_no_one"
+                >
+                    <field name="stock_barcode_mute_sound_notifications"/>
+                </setting>
+                <setting
+                    id="stock_barcode_max_key_delay"
+                    string="Max time between each key"
+                    help="Maximum interval in milliseconds between scanner keystrokes."
+                    groups="base.group_no_one"
+                >
+                    <field name="barcode_max_time_between_keys_in_ms"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

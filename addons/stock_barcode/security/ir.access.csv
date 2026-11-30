@@ -1,4 +1,13 @@
 id,name,model_id,group_id/id,operation,domain
-complete_barcode_scan_log_user,Barcode Scan Log: stock users,complete.barcode.scan.log,stock.group_stock_user,cru,
-complete_barcode_scan_log_manager,Barcode Scan Log: stock managers,complete.barcode.scan.log,stock.group_stock_manager,crud,
-complete_barcode_scan_log_company,Barcode Scan Log: own companies,complete.barcode.scan.log,,crud,"[('company_id', 'in', company_ids)]"
+access_cb_scan_log_user,Barcode Scan Log: barcode user,complete.barcode.scan.log,stock_barcode.group_barcode_user,cr,
+access_cb_scan_log_mgr,Barcode Scan Log: stock manager,complete.barcode.scan.log,stock.group_stock_manager,crud,
+access_cb_cancel_op_user,Cancel Barcode Operation: barcode user,stock_barcode.cancel.operation,stock_barcode.group_barcode_user,crud,
+access_cb_picking_user,Stock Picking: barcode user,stock.picking,stock_barcode.group_barcode_user,crud,
+access_cb_move_user,Stock Move: barcode user,stock.move,stock_barcode.group_barcode_user,cru,
+access_cb_move_line_user,Stock Move Line: barcode user,stock.move.line,stock_barcode.group_barcode_user,crud,
+access_cb_quant_user,Stock Quant: barcode user,stock.quant,stock_barcode.group_barcode_user,cru,
+access_cb_ptype_user,Operation Type: barcode user,stock.picking.type,stock_barcode.group_barcode_user,r,
+access_cb_location_user,Stock Location: barcode user,stock.location,stock_barcode.group_barcode_user,r,
+access_cb_package_user,Stock Package: barcode user,stock.package,stock_barcode.group_barcode_user,cru,
+access_cb_pkg_type_user,Package Type: barcode user,stock.package.type,stock_barcode.group_barcode_user,r,
+access_cb_lot_user,Stock Lot: barcode user,stock.lot,stock_barcode.group_barcode_user,cru,

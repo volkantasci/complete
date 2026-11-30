@@ -1,0 +1,150 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Barcode stat button inside standard Transfer form button box -->
+    <record id="view_picking_form_barcode_stat_button" model="ir.ui.view">
+        <field name="name">stock.picking.form.barcode.stat</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_picking_client_action"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="fa-barcode"
+                    string="Barcode"
+                    groups="stock_barcode.group_barcode_user"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <!-- S2: Operations Overview Fullscreen Kanban -->
+    <record id="view_picking_type_barcode_kanban" model="ir.ui.view">
+        <field name="name">stock.picking.type.barcode.kanban</field>
+        <field name="model">stock.picking.type</field>
+        <field name="arch" type="xml">
+            <kanban
+                class="o_cb_operations_kanban"
+                js_class="stock_barcode_picking_type_kanban"
+                create="0"
+                sample="0"
+            >
+                <field name="name"/>
+                <field name="code"/>
+                <field name="color"/>
+                <field name="warehouse_id"/>
+                <field name="count_picking_ready"/>
+                <templates>
+                    <t t-name="card">
+                        <div
+                            t-attf-class="o_cb_op_card o_cb_color_{{ record.color.raw_value || 0 }} d-flex align-items-center justify-content-between"
+                        >
+                            <div class="o_cb_op_card_text">
+                                <div class="o_cb_op_card_title text-uppercase fw-bold">
+                                    <field name="name"/>
+                                </div>
+                                <div
+                                    class="o_cb_op_card_wh text-muted small"
+                                    groups="stock.group_stock_multi_warehouses"
+                                >
+                                    <field name="warehouse_id"/>
+                                </div>
+                            </div>
+                            <span
+                                t-attf-class="o_cb_op_count_pill {{ record.count_picking_ready.raw_value &gt; 0 ? 'o_cb_op_count_active' : 'o_cb_op_count_zero' }}"
+                            >
+                                <field name="count_picking_ready"/>
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="stock_picking_type_action_kanban" model="ir.actions.act_window">
+        <field name="name">Operations</field>
+        <field name="res_model">stock.picking.type</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_picking_type_barcode_kanban"/>
+        <field name="domain">[('code', 'in', ('incoming', 'outgoing', 'internal'))]</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <!-- S3: Picking List Fullscreen Kanban -->
+    <record id="view_picking_barcode_kanban" model="ir.ui.view">
+        <field name="name">stock.picking.barcode.kanban</field>
+        <field name="model">stock.picking</field>
+        <field name="arch" type="xml">
+            <kanban
+                class="o_cb_picking_kanban"
+                js_class="stock_barcode_picking_kanban"
+                default_order="priority desc, scheduled_date asc, id desc"
+                sample="0"
+            >
+                <field name="name"/>
+                <field name="origin"/>
+                <field name="partner_id"/>
+                <field name="scheduled_date"/>
+                <field name="state"/>
+                <field name="priority"/>
+                <field name="user_id"/>
+                <field name="batch_id"/>
+                <field name="display_batch_button"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_cb_pick_card">
+                            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-1 text-truncate fw-medium">
+                                    <field name="priority" widget="priority" nolabel="1"/>
+                                    <span class="text-truncate">
+                                        <field name="name"/>
+                                        <t t-if="record.origin.raw_value">
+                                            <span> - <field name="origin"/></span>
+                                        </t>
+                                    </span>
+                                </div>
+                                <field
+                                    name="state"
+                                    widget="label_selection"
+                                    options="{'classes': {'assigned': 'success', 'draft': 'info', 'waiting': 'info', 'confirmed': 'info', 'done': 'secondary', 'cancel': 'danger'}}"
+                                />
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 mt-auto">
+                                <div class="text-muted text-truncate small">
+                                    <field name="partner_id"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0 small">
+                                    <field name="scheduled_date" widget="date"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                            <div
+                                t-if="record.display_batch_button.raw_value"
+                                class="mt-2"
+                                groups="stock.group_stock_picking_batch"
+                            >
+                                <span class="badge text-bg-primary">
+                                    <field name="batch_id"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="stock_picking_action_kanban" model="ir.actions.act_window">
+        <field name="name">Operations</field>
+        <field name="path">barcode-operations</field>
+        <field name="res_model">stock.picking</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_picking_barcode_kanban"/>
+        <field name="search_view_id" ref="stock.view_picking_internal_search"/>
+        <field name="context">{'search_default_to_do_transfers': 1, 'search_default_available': 1}</field>
+        <field name="target">fullscreen</field>
+    </record>
+</odoo>

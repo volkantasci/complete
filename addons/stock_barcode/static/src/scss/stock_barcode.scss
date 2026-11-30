@@ -1,18 +1,632 @@
-/* Copyright 2026 Complete contributors */
-/* SPDX-License-Identifier: AGPL-3.0-only */
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
 
-.o_complete_barcode {
-    .o_complete_barcode_card {
-        cursor: pointer;
-        transition: transform 0.12s ease, border-color 0.12s ease;
+// ---------------------------------------------------------------------------
+// Complete Barcode App — Light Theme & Layout Parity (003-stock-barcode)
+// ---------------------------------------------------------------------------
 
-        &:hover {
-            transform: translateY(-2px);
-            border-color: var(--o-brand-primary, #714b67);
-        }
+:root {
+    --o-cb-surface: var(--o-view-background-color, #ffffff);
+    --o-cb-border: #dee2e6;
+    --o-cb-scan-bg: #343a40;
+    --o-cb-scan-fg: #ffffff;
+    --o-cb-loc-bg: #e2e6ea;
+    --o-cb-loc-fg: #6c757d;
+    --o-cb-loc-active-bg: #cfd5db;
+    --o-cb-loc-active-fg: #212529;
+    --o-cb-teal: #017e84;
+    --o-cb-teal-wash: rgba(1, 126, 132, 0.1);
+    --o-cb-green: #198754;
+    --o-cb-green-wash: rgba(25, 135, 84, 0.1);
+    --o-cb-red: #dc3545;
+    --o-cb-red-wash: rgba(220, 53, 69, 0.1);
+    --o-cb-locked-bg: #c6cbd0;
+    --o-cb-locked-fg: #6c757d;
+}
+
+// ---------------------------------------------------------------------------
+// S1: Home Dashboard (01-home.png & 01-home.mobile.png)
+// ---------------------------------------------------------------------------
+
+.o_cb_home_backdrop {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px 16px;
+    background-color: var(--o-gray-100, #f4f6f8);
+    background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+    background-size: 16px 16px;
+    overflow-y: auto;
+}
+
+.o_cb_home_card {
+    width: 100%;
+    max-width: 576px;
+    background-color: var(--o-cb-surface);
+    border-radius: 6px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+    padding: 20px 24px 24px;
+    display: flex;
+    flex-direction: column;
+}
+
+.o_cb_home_header {
+    margin-bottom: 16px;
+}
+
+.o_cb_app_grid_btn {
+    color: var(--o-main-text-color, #212529);
+    font-size: 1.25rem;
+    min-width: 32px;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_cb_home_title {
+    font-size: 1.45rem;
+    font-weight: 400;
+}
+
+.o_cb_icon_btn {
+    min-width: 42px;
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_cb_home_scan_zone {
+    text-align: center;
+}
+
+.o_cb_laser_trigger {
+    color: var(--o-brand-primary, #714b67);
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.o_cb_barcode_art {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+}
+
+.o_cb_laser_beam {
+    position: absolute;
+    left: -10px;
+    right: -10px;
+    top: 50%;
+    height: 3px;
+    background: rgba(235, 64, 52, 0.85);
+    box-shadow: 0 0 8px rgba(235, 64, 52, 0.7);
+    animation: cbLaserSweep 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes cbLaserSweep {
+    0% {
+        top: 22%;
+    }
+    100% {
+        top: 72%;
+    }
+}
+
+.o_cb_scan_prompt {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--o-brand-primary, #714b67);
+}
+
+.o_cb_home_bullets {
+    padding-left: 1.25rem;
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+
+.o_cb_home_btn {
+    width: 100%;
+    min-height: 52px;
+    font-size: 0.98rem;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+.o_cb_count_circle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 24px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--o-brand-primary, #714b67);
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+    .o_cb_home_backdrop {
+        padding: 0;
+        background: var(--o-cb-surface);
     }
 
-    .o_complete_barcode_scan_form {
-        min-width: 260px;
+    .o_cb_home_card {
+        max-width: none;
+        min-height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 16px;
     }
+}
+
+// ---------------------------------------------------------------------------
+// S2 & S3: Fullscreen Kanban Scan Bar + Colored Operation Cards & Transfer Cards
+// ---------------------------------------------------------------------------
+
+.o_cb_kanban_scan_bar {
+    background-color: var(--o-cb-scan-bg);
+    color: var(--o-cb-scan-fg);
+    padding: 14px 16px;
+    width: 100%;
+    text-align: center;
+}
+
+.o_cb_viewfinder_btn {
+    color: inherit;
+    padding: 4px 6px;
+    min-width: 42px;
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    background: transparent;
+}
+
+.o_cb_kanban_manual_input,
+.o_cb_manual_drawer_input {
+    max-width: 340px;
+}
+
+.o_cb_operations_kanban .o_kanban_record {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+}
+
+.o_cb_op_card {
+    min-height: 76px;
+    padding: 16px 18px;
+    border-radius: 6px;
+    border-left: 4px solid #6c757d;
+    background-color: var(--o-cb-surface);
+    cursor: pointer;
+    width: 100%;
+}
+
+.o_cb_op_card.o_cb_color_1 { border-left-color: #dc3545; background-color: rgba(220, 53, 69, 0.28); }
+.o_cb_op_card.o_cb_color_2 { border-left-color: #fd7e14; background-color: rgba(253, 126, 20, 0.28); }
+.o_cb_op_card.o_cb_color_3 { border-left-color: #e6953e; background-color: rgba(230, 149, 62, 0.42); }
+.o_cb_op_card.o_cb_color_4 { border-left-color: #4a90d9; background-color: rgba(74, 144, 217, 0.38); }
+.o_cb_op_card.o_cb_color_5 { border-left-color: #6f42c1; background-color: rgba(111, 66, 193, 0.28); }
+.o_cb_op_card.o_cb_color_6 { border-left-color: #d63384; background-color: rgba(214, 51, 132, 0.28); }
+.o_cb_op_card.o_cb_color_7 { border-left-color: #0dcaf0; background-color: rgba(13, 202, 240, 0.28); }
+.o_cb_op_card.o_cb_color_8 { border-left-color: #0d6efd; background-color: rgba(13, 110, 253, 0.28); }
+.o_cb_op_card.o_cb_color_9 { border-left-color: #e83e8c; background-color: rgba(232, 62, 140, 0.28); }
+.o_cb_op_card.o_cb_color_10 { border-left-color: #4caf68; background-color: rgba(76, 175, 104, 0.38); }
+.o_cb_op_card.o_cb_color_11 { border-left-color: #6610f2; background-color: rgba(102, 16, 242, 0.28); }
+
+.o_cb_op_count_pill {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    background-color: rgba(255, 255, 255, 0.55);
+}
+
+.o_cb_op_count_active {
+    font-weight: 700;
+}
+
+.o_cb_op_count_zero {
+    opacity: 0.65;
+}
+
+.o_cb_pick_card {
+    display: flex;
+    flex-direction: column;
+    min-height: 68px;
+    padding: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// S4 - S8: Active Transfer & Physical Inventory Client Action
+// ---------------------------------------------------------------------------
+
+.o_cb_client {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    background-color: var(--o-cb-surface);
+    overflow: hidden;
+    transition: filter 0.15s ease;
+}
+
+.o_cb_scan_flash {
+    filter: brightness(1.18);
+}
+
+.o_cb_header {
+    min-height: 54px;
+    padding: 6px 12px;
+    background-color: var(--o-cb-surface);
+    border-bottom: 1px solid var(--o-cb-border);
+    flex-shrink: 0;
+}
+
+.o_cb_clickable {
+    cursor: pointer;
+}
+
+.o_cb_header_main {
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.25;
+}
+
+.o_cb_header_sub {
+    font-size: 0.78rem;
+    line-height: 1.2;
+}
+
+.o_cb_sq_btn {
+    min-width: 42px;
+    min-height: 42px;
+    padding: 4px 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    border-radius: 5px;
+}
+
+.o_cb_gear_btn {
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 1.2rem;
+    color: inherit;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_cb_note_banner {
+    background-color: #fdf0d5;
+    color: #5c3c00;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f0d7a7;
+    flex-shrink: 0;
+}
+
+.o_cb_scan_banner {
+    background-color: var(--o-cb-scan-bg);
+    color: var(--o-cb-scan-fg);
+    padding: 16px 16px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.o_cb_prompt_text {
+    font-size: 0.96rem;
+    font-weight: 400;
+}
+
+.o_cb_lines_scroll {
+    overflow-y: auto;
+    background-color: var(--o-cb-surface);
+}
+
+.o_cb_loc_header {
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    padding: 7px 14px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    background-color: var(--o-cb-loc-bg);
+    color: var(--o-cb-loc-fg);
+    border-bottom: 1px solid var(--o-cb-border);
+}
+
+.o_cb_loc_active {
+    background-color: var(--o-cb-loc-active-bg);
+    color: var(--o-cb-loc-active-fg);
+}
+
+.o_cb_loc_warning {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.o_cb_line_card {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--o-cb-border);
+    background-color: var(--o-cb-surface);
+    cursor: pointer;
+    position: relative;
+}
+
+.o_cb_line_selected {
+    background-color: var(--o-cb-teal-wash);
+    box-shadow: inset 0 0 0 3px var(--o-cb-teal);
+}
+
+.o_cb_line_done {
+    background-color: var(--o-cb-green-wash);
+}
+
+.o_cb_line_faulty {
+    background-color: var(--o-cb-red-wash);
+}
+
+.o_cb_line_faulty.o_cb_line_selected {
+    box-shadow: inset 0 0 0 3px var(--o-cb-red);
+}
+
+.o_cb_line_code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.25rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.o_cb_line_name {
+    font-size: 0.88rem;
+    margin-top: 2px;
+}
+
+.o_cb_line_qty_row {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: slashed-zero;
+    font-size: 1.65rem;
+    line-height: 1.15;
+}
+
+.o_cb_num_zero {
+    color: #7c858e;
+}
+
+.o_cb_num_done {
+    color: var(--o-cb-green);
+    font-weight: 600;
+}
+
+.o_cb_qty_sep {
+    margin: 0 2px;
+}
+
+.o_cb_qty_den {
+    font-weight: 500;
+}
+
+.o_cb_qty_uom {
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 400;
+}
+
+.o_cb_thumb_btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 5px;
+    border: 1px solid var(--o-cb-border);
+    background: #ffffff;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_cb_thumb_btn img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.o_cb_btn_locked {
+    background-color: var(--o-cb-locked-bg) !important;
+    border-color: var(--o-cb-locked-bg) !important;
+    color: var(--o-cb-locked-fg) !important;
+    opacity: 0.85;
+}
+
+.o_cb_btn_plus1 {
+    border-color: var(--o-cb-teal) !important;
+    box-shadow: inset 0 0 0 1px var(--o-cb-teal);
+}
+
+.o_cb_footer {
+    padding: 8px 10px;
+    background-color: var(--o-cb-surface);
+    border-top: 1px solid var(--o-cb-border);
+    flex-shrink: 0;
+}
+
+.o_cb_footer_btn {
+    flex: 1 1 0;
+    min-height: 48px;
+    font-size: 0.96rem;
+    font-weight: 500;
+}
+
+@media (min-height: 800px) {
+    .o_cb_footer_btn {
+        min-height: 60px;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// S5: Line Edit Form & Digipad (06-picking-line-edit.png)
+// ---------------------------------------------------------------------------
+
+.o_cb_edit_body {
+    overflow-y: auto;
+    padding: 18px 20px;
+}
+
+.o_cb_edit_prod_name {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--o-cb-teal);
+}
+
+.o_cb_edit_thumb {
+    width: 82px;
+    height: 82px;
+    border: 1px solid var(--o-cb-border);
+    border-radius: 6px;
+    background: #ffffff;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.o_cb_edit_thumb img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.o_cb_qty_input {
+    font-size: 2rem;
+    text-align: right;
+    min-height: 60px;
+    padding-right: 16px;
+}
+
+.o_cb_uom_select {
+    width: 25%;
+    min-width: 110px;
+    font-size: 1.4rem;
+    min-height: 60px;
+}
+
+.o_cb_digipad {
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.o_cb_digi_btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    font-size: 0.96rem;
+    font-weight: 500;
+}
+
+.o_cb_field_label {
+    display: block;
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 4px;
+}
+
+.o_cb_touch_input {
+    min-height: 44px;
+}
+
+.o_cb_section_divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #6c757d;
+    font-size: 0.92rem;
+    margin: 14px 0 12px;
+}
+
+.o_cb_section_divider::before,
+.o_cb_section_divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid var(--o-cb-border);
+}
+
+.o_cb_section_divider span {
+    padding: 0 12px;
+}
+
+.o_cb_quant_card {
+    min-width: 240px;
+    flex: 0 1 320px;
+    padding: 12px 16px;
+    border: 1px solid var(--o-cb-border);
+    border-radius: 6px;
+    background-color: var(--o-cb-surface);
+}
+
+.o_cb_quant_card_active {
+    background-color: rgba(13, 202, 240, 0.18);
+    border-color: rgba(1, 126, 132, 0.35);
+}
+
+.o_cb_action_sheet_btn {
+    width: 100%;
+    min-height: 48px;
+    font-size: 1.05rem;
+    font-weight: 400;
+}
+
+// ---------------------------------------------------------------------------
+// Operation Type Instructions Preview Badges (11-picking-type-barcode-tab.png)
+// ---------------------------------------------------------------------------
+
+.o_cb_step_badge {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #d8dde3;
+    color: #343a40;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+// ---------------------------------------------------------------------------
+// Inline Modals & Busy Overlay
+// ---------------------------------------------------------------------------
+
+.o_cb_modal_backdrop,
+.o_cb_busy_overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1080;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.o_cb_modal_dialog {
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--o-cb-surface);
+    border-radius: 8px;
+    overflow: hidden;
 }

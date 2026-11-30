@@ -1,0 +1,50 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="stock_barcode.BarcodeKanbanView" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <xpath expr="//SearchBar" position="attributes">
+            <attribute name="autofocus">false</attribute>
+        </xpath>
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="before">
+            <div class="o_cb_kanban_scan_bar">
+                <div class="o_cb_scan_bar_inner d-flex align-items-center justify-content-center gap-2">
+                    <span class="o_cb_scan_bar_text">
+                        <t t-if="this.isPickingList">
+                            Filter transfers by scanning a <strong>transfer</strong>, <strong>product</strong>, <strong>lot</strong>, <strong>packaging</strong>, or <strong>package</strong>
+                        </t>
+                        <t t-else="">
+                            Scan or tap
+                        </t>
+                    </span>
+                    <button
+                        type="button"
+                        class="btn o_cb_viewfinder_btn"
+                        title="Scan or enter barcode"
+                        t-on-click="() => this.toggleManualScan()"
+                    >
+                        <svg viewBox="0 0 28 24" width="24" height="20" aria-hidden="true">
+                            <path d="M2 7V2h5M26 7V2h-5M2 17v5h5M26 17v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>
+                            <rect x="6" y="6" width="2" height="12" fill="currentColor"/>
+                            <rect x="10" y="6" width="1.5" height="12" fill="currentColor"/>
+                            <rect x="13" y="6" width="3" height="12" fill="currentColor"/>
+                            <rect x="18" y="6" width="1.5" height="12" fill="currentColor"/>
+                            <rect x="21" y="6" width="1.5" height="12" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+                <div t-if="this.cbState.manualOpen" class="o_cb_kanban_manual_row mt-2">
+                    <form class="d-flex justify-content-center gap-2" t-on-submit="(ev) => this.submitManualScan(ev)">
+                        <input
+                            type="text"
+                            class="form-control form-control-sm o_cb_kanban_manual_input"
+                            placeholder="Enter barcode..."
+                            t-att-value="this.cbState.manualCode"
+                            t-on-input="(ev) => this.onManualCodeInput(ev)"
+                        />
+                        <button type="submit" class="btn btn-sm btn-primary">Apply</button>
+                    </form>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

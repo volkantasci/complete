@@ -1,0 +1,85 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_picking_type_form_barcode" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.barcode</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock.view_picking_type_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='warehouse_id']" position="after">
+                <field name="barcode" string="Barcode"/>
+                <field name="color" string="Card Color" widget="color_picker"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="barcode_app"
+                    string="Barcode App"
+                    invisible="not is_barcode_picking_type"
+                >
+                    <field name="is_barcode_picking_type" invisible="1"/>
+                    <field name="show_barcode_validation" invisible="1"/>
+                    <group>
+                        <group string="Mandatory Scan">
+                            <field
+                                name="restrict_scan_source_location"
+                                groups="stock.group_stock_multi_locations"
+                                invisible="code == 'incoming'"
+                            />
+                            <field name="restrict_scan_product"/>
+                            <field
+                                name="restrict_scan_tracking_number"
+                                groups="stock.group_production_lot"
+                                invisible="not use_create_lots and not use_existing_lots"
+                            />
+                            <field
+                                name="restrict_put_in_pack"
+                                groups="stock.group_tracking_lot"
+                            />
+                            <field
+                                name="restrict_scan_dest_location"
+                                groups="stock.group_stock_multi_locations"
+                                invisible="code == 'outgoing'"
+                            />
+                        </group>
+                        <group string="Options">
+                            <field name="barcode_allow_extra_product"/>
+                            <field
+                                name="group_lines_by_product"
+                                groups="stock.group_stock_picking_batch"
+                            />
+                            <field
+                                name="show_reserved_sns"
+                                groups="stock.group_production_lot"
+                            />
+                            <field
+                                name="show_entire_packs"
+                                groups="stock.group_tracking_lot"
+                            />
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Final Validation" invisible="not show_barcode_validation">
+                            <field
+                                name="barcode_validation_full"
+                                invisible="restrict_scan_product"
+                            />
+                            <field
+                                name="barcode_validation_all_product_packed"
+                                groups="stock.group_tracking_lot"
+                                invisible="restrict_put_in_pack != 'optional'"
+                            />
+                            <field
+                                name="barcode_validation_after_dest_location"
+                                groups="stock.group_stock_multi_locations"
+                                invisible="code == 'outgoing' or restrict_scan_dest_location != 'optional'"
+                            />
+                        </group>
+                        <group string="Instructions Preview">
+                            <field name="instructions_preview" nolabel="1" colspan="2"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
