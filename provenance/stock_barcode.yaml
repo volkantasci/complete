@@ -1,0 +1,36 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: stock_barcode
+track: original
+design_doc: docs/modules/operations/ee_operations_wave1.md
+public_sources:
+- Odoo 20 Community stock, stock.picking, stock.move.line, stock.package, stock.quant,
+  and barcodes APIs
+- OCA product_multi_barcode and stock_move_location 20.0 APIs
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0215
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/stock_barcode/models/barcode_scan_log.py
+    line: 60
+    reason: standard Odoo stock.picking Many2one field
+  - file: addons/stock_barcode/models/stock_picking.py
+    line: 114
+    reason: standard Odoo stock.picking read/search boilerplate
+  - file: addons/stock_barcode/models/stock_quant.py
+    line: 62
+    reason: standard Odoo stock.location barcode search
+  - file: addons/stock_barcode/static/src/xml/stock_barcode_app.xml
+    line: 93
+    reason: standard Bootstrap flex div class
+  - file: addons/stock_barcode/views/stock_barcode_views.xml
+    line: 5
+    reason: standard Odoo ir.actions.client XML field
+dates:
+  implemented: '2026-11-30'
+  verified: '2026-11-30'
+approvals:
+- 'owner: Sprint 3 Operations & Field Wave 1 scope approved (2026-11-30)'
+- 'odoo_tests: PASS (16/16 incl. headless Chrome Barcode & Shop Floor UI tests on Odoo 20)'

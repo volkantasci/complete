@@ -17,6 +17,8 @@ EXACT_NAME_APPS = (
     "planning",
     "sale_subscription",
     "sign",
+    "stock_barcode",
+    "mrp_workorder",
 )
 
 

@@ -1,0 +1,199 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_complete_recycle_rule_list" model="ir.ui.view">
+        <field name="name">complete.recycle.rule.list</field>
+        <field name="model">complete.recycle.rule</field>
+        <field name="arch" type="xml">
+            <list string="Data Recycle Rules">
+                <field name="name"/>
+                <field name="res_model_id"/>
+                <field name="recycle_mode" widget="badge"/>
+                <field name="recycle_action" widget="badge"/>
+                <field name="pending_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_recycle_rule_form" model="ir.ui.view">
+        <field name="name">complete.recycle.rule.form</field>
+        <field name="model">complete.recycle.rule</field>
+        <field name="arch" type="xml">
+            <form string="Data Recycle Rule">
+                <header>
+                    <button name="action_scan_records" type="object"
+                            string="Run Scan Now" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="res_model_id"/>
+                            <field name="domain"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="time_field_id"/>
+                            <field name="delta"/>
+                            <field name="delta_unit"/>
+                            <field name="recycle_mode"/>
+                            <field name="recycle_action"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_complete_recycle_record_list" model="ir.ui.view">
+        <field name="name">complete.recycle.record.list</field>
+        <field name="model">complete.recycle.record</field>
+        <field name="arch" type="xml">
+            <list string="Recycle Queue" create="0">
+                <field name="rule_id"/>
+                <field name="res_model_name"/>
+                <field name="res_name"/>
+                <field name="recycle_action" widget="badge"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'pending'"
+                       decoration-success="state == 'validated'"
+                       decoration-muted="state == 'discarded'"/>
+                <button name="action_validate" type="object" string="Recycle"
+                        invisible="state != 'pending'" class="btn-link text-danger"/>
+                <button name="action_discard" type="object" string="Discard"
+                        invisible="state != 'pending'" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_cleaning_rule_list" model="ir.ui.view">
+        <field name="name">complete.cleaning.rule.list</field>
+        <field name="model">complete.cleaning.rule</field>
+        <field name="arch" type="xml">
+            <list string="Field Cleaning &amp; Deduplication Rules">
+                <field name="name"/>
+                <field name="res_model_id"/>
+                <field name="field_id"/>
+                <field name="action_type" widget="badge"/>
+                <field name="pending_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_complete_cleaning_rule_form" model="ir.ui.view">
+        <field name="name">complete.cleaning.rule.form</field>
+        <field name="model">complete.cleaning.rule</field>
+        <field name="arch" type="xml">
+            <form string="Cleaning Rule">
+                <header>
+                    <button name="action_scan_cleaning" type="object"
+                            string="Scan Now" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="res_model_id"/>
+                            <field name="field_id"/>
+                            <field name="action_type"/>
+                        </group>
+                        <group>
+                            <field name="domain"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_complete_cleaning_record_list" model="ir.ui.view">
+        <field name="name">complete.cleaning.record.list</field>
+        <field name="model">complete.cleaning.record</field>
+        <field name="arch" type="xml">
+            <list string="Cleaning Suggestions" create="0">
+                <field name="rule_id"/>
+                <field name="res_name"/>
+                <field name="current_value"/>
+                <field name="suggested_value"/>
+                <field name="state" widget="badge"
+                       decoration-warning="state == 'pending'"
+                       decoration-success="state == 'applied'"
+                       decoration-muted="state == 'discarded'"/>
+                <button name="action_apply" type="object" string="Apply"
+                        invisible="state != 'pending'" class="btn-link text-success"/>
+                <button name="action_discard" type="object" string="Discard"
+                        invisible="state != 'pending'" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_complete_recycle_record" model="ir.actions.act_window">
+        <field name="name">Recycle Queue</field>
+        <field name="res_model">complete.recycle.record</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_complete_recycle_rule" model="ir.actions.act_window">
+        <field name="name">Recycle Rules</field>
+        <field name="res_model">complete.recycle.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_complete_cleaning_record" model="ir.actions.act_window">
+        <field name="name">Cleaning Suggestions</field>
+        <field name="res_model">complete.cleaning.record</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="action_complete_cleaning_rule" model="ir.actions.act_window">
+        <field name="name">Cleaning &amp; Deduplication Rules</field>
+        <field name="res_model">complete.cleaning.rule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_complete_data_recycle_root"
+        name="Data Cleaning"
+        sequence="92"
+        groups="base.group_system"
+    />
+    <menuitem
+        id="menu_complete_cleaning_suggestions"
+        name="Cleaning Suggestions"
+        parent="menu_complete_data_recycle_root"
+        action="action_complete_cleaning_record"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_complete_recycle_queue"
+        name="Recycle Queue"
+        parent="menu_complete_data_recycle_root"
+        action="action_complete_recycle_record"
+        sequence="20"
+    />
+    <menuitem
+        id="menu_complete_data_config"
+        name="Configuration"
+        parent="menu_complete_data_recycle_root"
+        sequence="90"
+    />
+    <menuitem
+        id="menu_complete_cleaning_rules"
+        name="Cleaning Rules"
+        parent="menu_complete_data_config"
+        action="action_complete_cleaning_rule"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_complete_recycle_rules"
+        name="Recycle Rules"
+        parent="menu_complete_data_config"
+        action="action_complete_recycle_rule"
+        sequence="20"
+    />
+</odoo>

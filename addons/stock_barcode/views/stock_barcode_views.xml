@@ -1,0 +1,64 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_stock_barcode_main" model="ir.actions.client">
+        <field name="name">Barcode</field>
+        <field name="tag">complete_stock_barcode_app</field>
+        <field name="path">barcode</field>
+    </record>
+
+    <record id="view_complete_barcode_scan_log_list" model="ir.ui.view">
+        <field name="name">complete.barcode.scan.log.list</field>
+        <field name="model">complete.barcode.scan.log</field>
+        <field name="arch" type="xml">
+            <list string="Scan Logs" create="0" edit="0">
+                <field name="scan_date"/>
+                <field name="user_id"/>
+                <field name="barcode"/>
+                <field name="matched_kind" widget="badge"/>
+                <field name="picking_id"/>
+                <field name="product_id"/>
+                <field name="location_id"/>
+                <field name="quantity_delta"/>
+                <field name="message"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_complete_barcode_scan_log" model="ir.actions.act_window">
+        <field name="name">Scan Audit Log</field>
+        <field name="res_model">complete.barcode.scan.log</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <record id="view_picking_form_barcode_button" model="ir.ui.view">
+        <field name="name">stock.picking.form.complete.barcode</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_barcode_scanner" type="object"
+                        string="Open Barcode"
+                        class="btn-secondary"
+                        invisible="state in ('done', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <menuitem
+        id="menu_stock_barcode_root"
+        name="Barcode"
+        action="action_stock_barcode_main"
+        groups="stock.group_stock_user"
+        sequence="45"
+    />
+
+    <menuitem
+        id="menu_stock_barcode_logs"
+        name="Barcode Scan Logs"
+        parent="stock.menu_warehouse_report"
+        action="action_complete_barcode_scan_log"
+        groups="stock.group_stock_user"
+        sequence="95"
+    />
+</odoo>

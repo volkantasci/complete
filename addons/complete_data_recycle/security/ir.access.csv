@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+complete_recycle_rule_sys,Recycle Rule: settings admin,complete.recycle.rule,base.group_system,crud,
+complete_recycle_rule_user,Recycle Rule: internal read,complete.recycle.rule,base.group_user,r,
+complete_recycle_rec_sys,Recycle Record: settings admin,complete.recycle.record,base.group_system,crud,
+complete_recycle_rec_user,Recycle Record: internal read,complete.recycle.record,base.group_user,r,
+complete_clean_rule_sys,Cleaning Rule: settings admin,complete.cleaning.rule,base.group_system,crud,
+complete_clean_rule_user,Cleaning Rule: internal read,complete.cleaning.rule,base.group_user,r,
+complete_clean_rec_sys,Cleaning Record: settings admin,complete.cleaning.record,base.group_system,crud,
+complete_clean_rec_user,Cleaning Record: internal read,complete.cleaning.record,base.group_user,r,

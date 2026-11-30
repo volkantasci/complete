@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+complete_ws_tmpl_user,Worksheet Template: internal users,complete.worksheet.template,base.group_user,crud,
+complete_ws_tmpl_company,Worksheet Template: own or shared company,complete.worksheet.template,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+complete_ws_question_user,Worksheet Question: internal users,complete.worksheet.question,base.group_user,crud,
+complete_ws_entry_user,Worksheet Entry: internal users,complete.worksheet.entry,base.group_user,crud,
+complete_ws_entry_company,Worksheet Entry: own companies,complete.worksheet.entry,,crud,"[('company_id', 'in', company_ids)]"
+complete_ws_answer_user,Worksheet Answer: internal users,complete.worksheet.answer,base.group_user,crud,

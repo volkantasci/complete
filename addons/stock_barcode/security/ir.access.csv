@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+complete_barcode_scan_log_user,Barcode Scan Log: stock users,complete.barcode.scan.log,stock.group_stock_user,cru,
+complete_barcode_scan_log_manager,Barcode Scan Log: stock managers,complete.barcode.scan.log,stock.group_stock_manager,crud,
+complete_barcode_scan_log_company,Barcode Scan Log: own companies,complete.barcode.scan.log,,crud,"[('company_id', 'in', company_ids)]"

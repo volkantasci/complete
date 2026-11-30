@@ -1,0 +1,18 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_complete_barcode {
+    .o_complete_barcode_card {
+        cursor: pointer;
+        transition: transform 0.12s ease, border-color 0.12s ease;
+
+        &:hover {
+            transform: translateY(-2px);
+            border-color: var(--o-brand-primary, #714b67);
+        }
+    }
+
+    .o_complete_barcode_scan_form {
+        min-width: 260px;
+    }
+}
