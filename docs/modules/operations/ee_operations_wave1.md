@@ -3,15 +3,17 @@
 This document covers the four original AGPL-3.0-only applications delivered in Sprint 3 to
 close the Operations & Field Enterprise gap on Odoo 20 Community:
 
-1. **`stock_barcode`** (Apps Store: **Barcode**, replaces CE `base.module_stock_barcode` stub):
-   - Full-screen Owl 3 warehouse scanner (`complete_stock_barcode_app`, route `/odoo/barcode`)
-     supporting HID keyboard barcode scanners and touch controls.
-   - Smart multi-entity scanner (`stock.picking.complete_barcode_scan`) handling command
-     barcodes (`O-CMD.VALIDATE`, `O-CMD.PACK`), location barcodes (`stock.location`), packages
-     (`stock.package`), products (main `barcode`, `product_multi_barcode` `product.barcode`, or
-     `default_code`), and lots/serials (`stock.lot`).
-   - Integrated Inventory Count mode (`stock.quant.complete_barcode_inventory_scan` /
-     `complete_barcode_inventory_apply`) and immutable scan audit log (`complete.barcode.scan.log`).
+1. **`stock_barcode`** (Apps Store: **Barcode**, replaces CE `base.module_stock_barcode` stub; **Track A-UX verified 20/20 side-by-side** in slice `003-stock-barcode`):
+   - Full-screen Owl 3 **Barcode Home Dashboard** (`/odoo/barcode`), **Operations Overview**
+     colored operation-type kanban, and **Picking List** scan-to-filter kanban.
+   - **Active Transfer & Physical Inventory Scanner** (`stock_barcode_client_action`) with sticky
+     location grouping, mandatory source/product scan rules (`Barcode App` tab with live
+     **Instructions Preview**), monospace quantity counters, state washes (light & dark mode),
+     **Line Edit Form & Digipad** with **Quantity in Stock** picker, **Actions & Print** sheet,
+     **Scrap**, **Cancel Transfer** wizard, **Incomplete Transfer** backorder modal, **Confirm
+     Inventory Adjustment** modal, operational command barcodes (`OCDMENU`, `OBTVALI`, `OBTPACK`,
+     `OCDCANC`, `OBTSCRA`, `OBTRETU`, `OBTPRSL`, `OBTPROP`, `OBTAPPLY`, `OBTWREV`, `OBTUPCK`),
+     dynamic ReportLab Code128 PDF sheets, and `complete.barcode.scan.log` audit trail.
 2. **`mrp_workorder`** (Apps Store: **MRP II**, replaces CE `base.module_mrp_workorder` stub):
    - Full-screen Owl 3 **Shop Floor** tablet console (`complete_mrp_shop_floor_app`, route
      `/odoo/shop-floor`) with workcenter tabs, live work order Start/Pause/Done controls,

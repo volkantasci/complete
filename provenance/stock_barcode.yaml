@@ -1,36 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: stock_barcode
-track: original
-design_doc: docs/modules/operations/ee_operations_wave1.md
-public_sources:
-- Odoo 20 Community stock, stock.picking, stock.move.line, stock.package, stock.quant,
-  and barcodes APIs
-- OCA product_multi_barcode and stock_move_location 20.0 APIs
+track: clean_room
+slice: 003-stock-barcode
+spec_sha256: 700996108f091d62e981b80f21305fa9091c25a886533b864372b35c745353b6
+ee_build: "20261106"
 implementer_sessions:
-- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 54cec4a0-2d72-4a46-97e3-56cee588d66f
 overlap:
-  ratio: 0.0215
-  longest_run: 1
+  ratio: 0.0334
+  longest_run: 3
   reviewed_matches:
-  - file: addons/stock_barcode/models/barcode_scan_log.py
-    line: 60
-    reason: standard Odoo stock.picking Many2one field
-  - file: addons/stock_barcode/models/stock_picking.py
-    line: 114
-    reason: standard Odoo stock.picking read/search boilerplate
-  - file: addons/stock_barcode/models/stock_quant.py
-    line: 62
-    reason: standard Odoo stock.location barcode search
-  - file: addons/stock_barcode/static/src/xml/stock_barcode_app.xml
-    line: 93
-    reason: standard Bootstrap flex div class
-  - file: addons/stock_barcode/views/stock_barcode_views.xml
-    line: 5
-    reason: standard Odoo ir.actions.client XML field
+    - category: spec-mandated compatibility identifiers (model.md)
+      summary: required field declarations, client/window action XML IDs and tags, security group IDs, route paths, and public method signatures
+    - category: standard Odoo framework and test boilerplate
+      summary: standard Odoo view inheritance anchors, QWeb/Bootstrap utility classes, ReportLab imports, and ORM test setup idioms
+audit_log_sha256: 2826f7e0418c0c2cd06038d95cca74edc74fe910f335d0f137a6fb4810cc5d58
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 25210566-0d7c-4624-b941-ec915108ac59, Verifier R1 850e9d3b-f3d3-47a8-99f2-7aac685d9ac6, Verifier R2 54cec4a0-2d72-4a46-97e3-56cee588d66f)"
 dates:
-  implemented: '2026-11-30'
-  verified: '2026-11-30'
+  spec_approved: "2026-11-30"
+  implemented: "2026-11-30"
+  verified: "2026-11-30"
 approvals:
-- 'owner: Sprint 3 Operations & Field Wave 1 scope approved (2026-11-30)'
-- 'odoo_tests: PASS (16/16 incl. headless Chrome Barcode & Shop Floor UI tests on Odoo 20)'
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"
+  - "verifier_r2: PASS — 20/20 acceptance scenarios (A1-A20: 11 visual, 6 ui, 3 backend), F1-F5 & P1-P5 resolved, side-by-side verified (complete-specs commit bb59dfd)"
+  - "odoo_tests: PASS — 16/16 backend/HTTP/Chrome tests + 9/9 dark-mode TestThemeNoLightSurface"
