@@ -1,0 +1,175 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="stock_barcode.MainMenu">
+        <div class="o_cb_home_backdrop" t-ref="this.rootRef">
+            <div class="o_cb_home_card">
+                <!-- Header row -->
+                <div class="o_cb_home_header d-flex align-items-center gap-2">
+                    <button
+                        t-if="!this.state.isStandalone"
+                        type="button"
+                        class="btn btn-link o_cb_app_grid_btn p-0"
+                        title="Home Menu"
+                        t-on-click="() => this.openAppLauncher()"
+                    >
+                        <i class="oi oi-apps"/>
+                    </button>
+                    <h2 class="o_cb_home_title mb-0 me-auto">Barcode Scanner</h2>
+                    <button
+                        t-if="this.state.canInstallPwa"
+                        type="button"
+                        class="btn btn-secondary o_cb_icon_btn"
+                        title="Install Barcode App"
+                        t-on-click="() => this.installPwa()"
+                    >
+                        <i class="fa fa-download"/>
+                    </button>
+                    <button
+                        t-if="this.state.isMobile or this.state.isStandalone"
+                        type="button"
+                        class="btn btn-secondary o_cb_icon_btn"
+                        title="Log out"
+                        t-on-click="() => this.logout()"
+                    >
+                        <i class="fa fa-sign-out"/>
+                    </button>
+                </div>
+
+                <!-- Dismissible reference sheets notice banner -->
+                <div t-if="this.state.showDemoBanner" class="o_cb_home_banner alert alert-info d-flex align-items-start justify-content-between gap-2 mb-3">
+                    <div class="small">
+                        Download printable
+                        <a href="/stock_barcode/print_inventory_commands?barcode_type=demo_sheet" target="_blank" class="alert-link">sample barcodes</a>
+                        or
+                        <a href="/stock_barcode/print_inventory_commands?barcode_type=barcode_commands_and_operation_types" target="_blank" class="alert-link">command sheets</a>
+                        to test warehouse scanning.
+                    </div>
+                    <button
+                        type="button"
+                        class="btn-close btn-sm flex-shrink-0"
+                        aria-label="Dismiss"
+                        t-on-click="() => this.requestDismissBanner()"
+                    />
+                </div>
+
+                <!-- Central scan graphic or expanded camera/manual scanner -->
+                <div class="o_cb_home_scan_zone my-3">
+                    <t t-if="!this.state.scannerOpen">
+                        <button
+                            type="button"
+                            class="o_cb_laser_trigger btn border-0 bg-transparent p-2"
+                            t-on-click="() => this.toggleManualScanner()"
+                        >
+                            <div class="o_cb_barcode_art">
+                                <svg viewBox="0 0 180 110" width="160" height="98" aria-hidden="true">
+                                    <rect x="10" y="6" width="8" height="96" fill="currentColor"/>
+                                    <rect x="23" y="6" width="6" height="82" fill="currentColor"/>
+                                    <rect x="34" y="6" width="14" height="82" fill="currentColor"/>
+                                    <rect x="54" y="6" width="6" height="82" fill="currentColor"/>
+                                    <rect x="66" y="6" width="10" height="82" fill="currentColor"/>
+                                    <rect x="82" y="6" width="6" height="82" fill="currentColor"/>
+                                    <rect x="94" y="6" width="14" height="82" fill="currentColor"/>
+                                    <rect x="114" y="6" width="6" height="82" fill="currentColor"/>
+                                    <rect x="126" y="6" width="12" height="82" fill="currentColor"/>
+                                    <rect x="144" y="6" width="6" height="82" fill="currentColor"/>
+                                    <rect x="156" y="6" width="8" height="96" fill="currentColor"/>
+                                    <g fill="currentColor">
+                                        <rect x="24" y="94" width="6" height="6"/>
+                                        <rect x="38" y="94" width="6" height="6"/>
+                                        <rect x="52" y="94" width="6" height="6"/>
+                                        <rect x="66" y="94" width="6" height="6"/>
+                                        <rect x="80" y="94" width="6" height="6"/>
+                                        <rect x="94" y="94" width="6" height="6"/>
+                                        <rect x="108" y="94" width="6" height="6"/>
+                                        <rect x="122" y="94" width="6" height="6"/>
+                                        <rect x="136" y="94" width="6" height="6"/>
+                                    </g>
+                                </svg>
+                                <div class="o_cb_laser_beam"/>
+                            </div>
+                            <div class="o_cb_scan_prompt mt-2">Scan or tap</div>
+                        </button>
+                    </t>
+                    <div t-else="" class="o_cb_home_manual_box p-3 rounded border">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small text-muted">Enter or scan a barcode manually</span>
+                            <button type="button" class="btn-close btn-sm" t-on-click="() => this.toggleManualScanner()"/>
+                        </div>
+                        <form class="d-flex gap-2" t-on-submit="(ev) => this.onManualSubmit(ev)">
+                            <input
+                                type="text"
+                                class="form-control o_cb_manual_input"
+                                placeholder="Barcode..."
+                                t-att-value="this.state.manualCode"
+                                t-on-input="(ev) => this.onManualInput(ev)"
+                                autofocus="autofocus"
+                            />
+                            <button type="submit" class="btn btn-primary">Apply</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Dynamic feature-aware guidance bullets -->
+                <ul class="o_cb_home_bullets mb-4">
+                    <li>Use a <strong>product</strong><t t-if="this.state.groups.uom"> or <strong>packaging</strong></t> barcode to view stock locations</li>
+                    <li t-if="this.state.groups.tracking or this.state.groups.package">
+                        Use a
+                        <t t-if="this.state.groups.tracking"><strong>tracking number</strong></t>
+                        <t t-if="this.state.groups.tracking and this.state.groups.package"> or </t>
+                        <t t-if="this.state.groups.package"><strong>package</strong></t>
+                        barcode to inspect matching records
+                    </li>
+                    <li>Use a <strong>transfer</strong> reference to open it directly</li>
+                    <li>Use a <strong>contact</strong> barcode to browse their open shipments</li>
+                    <li t-if="this.state.groups.locations">Use a <strong>location</strong> barcode to start an internal move</li>
+                    <li>Use an <strong>operation type</strong> barcode to create a new transfer</li>
+                </ul>
+
+                <!-- Stacked full-width action buttons -->
+                <div class="o_cb_home_actions mt-auto d-flex flex-column gap-3">
+                    <button
+                        type="button"
+                        class="btn btn-primary o_cb_home_btn"
+                        t-on-click="() => this.openOperations()"
+                    >
+                        Operations
+                    </button>
+                    <button
+                        type="button"
+                        t-attf-class="btn o_cb_home_btn d-flex align-items-center justify-content-center gap-2 {{ this.state.quantCount &gt; 0 ? 'btn-info text-white' : 'btn-secondary' }}"
+                        t-on-click="() => this.openInventory()"
+                    >
+                        <span>Count Inventory</span>
+                        <span t-if="this.state.quantCount &gt; 0" class="o_cb_count_circle">
+                            <t t-out="this.state.quantCount"/>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Permanent dismiss confirmation modal -->
+            <div t-if="this.state.showDismissConfirm" class="o_cb_modal_backdrop">
+                <div class="o_cb_modal_dialog card shadow-lg">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="mb-0">Hide Barcode Sheets Notice</h5>
+                        <button type="button" class="btn-close" t-on-click="() => this.cancelDismissBanner()"/>
+                    </div>
+                    <div class="card-body">
+                        <p class="mb-0">
+                            Remove this printable sheet shortcut from the Barcode landing screen permanently? You can still print barcode sheets anytime from Inventory Settings.
+                        </p>
+                    </div>
+                    <div class="card-footer d-flex gap-2">
+                        <button type="button" class="btn btn-primary" t-on-click="() => this.confirmDismissBanner()">
+                            Confirm
+                        </button>
+                        <button type="button" class="btn btn-secondary" t-on-click="() => this.cancelDismissBanner()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

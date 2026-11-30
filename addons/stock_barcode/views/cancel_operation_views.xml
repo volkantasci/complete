@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_cancel_barcode_operation_form" model="ir.ui.view">
+        <field name="name">stock_barcode.cancel.operation.form</field>
+        <field name="model">stock_barcode.cancel.operation</field>
+        <field name="arch" type="xml">
+            <form string="Cancel Transfer">
+                <field name="picking_id" invisible="1"/>
+                <field name="picking_name" invisible="1"/>
+                <field name="batch_id" invisible="1"/>
+                <field name="batch_name" invisible="1"/>
+                <p class="mb-0">
+                    Are you sure you want to cancel this warehouse operation? This action cannot be undone.
+                </p>
+                <footer>
+                    <button
+                        name="action_cancel_operation"
+                        type="object"
+                        string="Cancel Transfer"
+                        class="btn-danger"
+                    />
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

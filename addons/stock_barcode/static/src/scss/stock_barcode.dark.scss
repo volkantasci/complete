@@ -1,0 +1,44 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Dark Theme Parity for Complete Barcode App (screens/09-picking-active-dark.png)
+
+:root {
+    --o-cb-surface: #25262b;
+    --o-cb-border: #3c3e46;
+    --o-cb-scan-bg: #cfd4d9;
+    --o-cb-scan-fg: #212529;
+    --o-cb-loc-bg: #3b3d44;
+    --o-cb-loc-fg: #adb5bd;
+    --o-cb-loc-active-bg: #50535b;
+    --o-cb-loc-active-fg: #f8f9fa;
+    --o-cb-teal: #1cbcb1;
+    --o-cb-teal-wash: rgba(28, 188, 177, 0.16);
+    --o-cb-green: #22b053;
+    --o-cb-green-wash: #1f5a2d;
+    --o-cb-red: #ef5350;
+    --o-cb-red-wash: rgba(239, 83, 80, 0.22);
+    --o-cb-locked-bg: #4b4e57;
+    --o-cb-locked-fg: #8c919b;
+}
+
+.o_cb_home_backdrop {
+    background-color: #1c1d21;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+.o_cb_note_banner {
+    background-color: #4a3a18;
+    color: #ffe3a3;
+    border-bottom-color: #6b5323;
+}
+
+.o_cb_btn_plus1 {
+    background-color: #0b0c0e !important;
+    color: #ffffff !important;
+}
+
+.o_cb_step_badge {
+    background-color: #494c54;
+    color: #f1f3f5;
+}

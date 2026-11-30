@@ -1,12 +1,90 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="action_stock_barcode_main" model="ir.actions.client">
-        <field name="name">Barcode</field>
-        <field name="tag">complete_stock_barcode_app</field>
+    <!-- Fullscreen client actions -->
+    <record model="ir.actions.client" id="stock_barcode_action_main_menu">
+        <field name="target">fullscreen</field>
+        <field name="params">{'message_demo_barcodes': True}</field>
+        <field name="tag">stock_barcode_main_menu</field>
         <field name="path">barcode</field>
+        <field name="name">Barcode</field>
     </record>
 
+    <record model="ir.actions.client" id="stock_barcode_picking_client_action">
+        <field name="target">fullscreen</field>
+        <field name="res_model">stock.picking</field>
+        <field name="tag">stock_barcode_client_action</field>
+        <field name="name">Barcode Transfer Scanner</field>
+    </record>
+
+    <record model="ir.actions.client" id="stock_barcode_inventory_client_action">
+        <field name="target">fullscreen</field>
+        <field name="res_model">stock.quant</field>
+        <field name="tag">stock_barcode_client_action</field>
+        <field name="name">Physical Inventory</field>
+    </record>
+
+    <!-- Editable Product Barcodes list view + action -->
+    <record id="view_product_barcodes_list" model="ir.ui.view">
+        <field name="name">product.product.barcode.editable.list</field>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <list string="Product Barcodes" editable="top" default_order="is_favorite desc, default_code, name">
+                <field name="name" readonly="1"/>
+                <field name="default_code" readonly="1"/>
+                <field name="barcode"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="product_action_barcodes" model="ir.actions.act_window">
+        <field name="name">Product Barcodes</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_product_barcodes_list"/>
+    </record>
+
+    <!-- Locate product stock quants view + action -->
+    <record id="view_stock_quant_locate_kanban" model="ir.ui.view">
+        <field name="name">stock.quant.barcode.locate.kanban</field>
+        <field name="model">stock.quant</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0">
+                <field name="location_id"/>
+                <field name="product_id"/>
+                <field name="quantity"/>
+                <field name="available_quantity"/>
+                <field name="uom_id"/>
+                <field name="lot_id"/>
+                <field name="package_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold"><field name="location_id"/></div>
+                        <div class="text-muted small"><field name="product_id"/></div>
+                        <div class="d-flex justify-content-between mt-1">
+                            <span>
+                                <field name="quantity"/> <field name="uom_id"/>
+                            </span>
+                            <span t-if="record.lot_id.raw_value" class="badge text-bg-light">
+                                <field name="lot_id"/>
+                            </span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="stock_quant_action_locate" model="ir.actions.act_window">
+        <field name="name">Product Locations</field>
+        <field name="res_model">stock.quant</field>
+        <field name="view_mode">kanban,list</field>
+        <field name="view_id" ref="view_stock_quant_locate_kanban"/>
+        <field name="domain">[('location_id.usage', '=', 'internal'), ('quantity', '&gt;', 0)]</field>
+    </record>
+
+    <!-- Audit log list & menu -->
     <record id="view_complete_barcode_scan_log_list" model="ir.ui.view">
         <field name="name">complete.barcode.scan.log.list</field>
         <field name="model">complete.barcode.scan.log</field>
@@ -31,25 +109,12 @@
         <field name="view_mode">list</field>
     </record>
 
-    <record id="view_picking_form_barcode_button" model="ir.ui.view">
-        <field name="name">stock.picking.form.complete.barcode</field>
-        <field name="model">stock.picking</field>
-        <field name="inherit_id" ref="stock.view_picking_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button name="action_open_barcode_scanner" type="object"
-                        string="Open Barcode"
-                        class="btn-secondary"
-                        invisible="state in ('done', 'cancel')"/>
-            </xpath>
-        </field>
-    </record>
-
+    <!-- Top-level Barcode app menu -->
     <menuitem
-        id="menu_stock_barcode_root"
+        id="stock_barcode_menu"
         name="Barcode"
-        action="action_stock_barcode_main"
-        groups="stock.group_stock_user"
+        action="stock_barcode_action_main_menu"
+        groups="stock_barcode.group_barcode_user"
         sequence="45"
     />
 
