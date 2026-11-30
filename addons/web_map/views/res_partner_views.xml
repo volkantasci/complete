@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_partner_view_form_inherit_map" model="ir.ui.view">
+        <field name="name">complete.res.partner.form.map.coords</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="partner_latitude" invisible="1"/>
+                <field name="partner_longitude" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_inherit_map" model="ir.ui.view">
+        <field name="name">complete.res.partner.search.map.address</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="contact_address_complete" string="Address"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

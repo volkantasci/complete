@@ -1,0 +1,64 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_map.MapView">
+        <div
+            t-att-class="this.props.className"
+            class="o_map_view o_view_controller d-flex flex-column h-100"
+        >
+            <Layout display="this.props.display">
+                <t t-set-slot="control-panel-buttons">
+                    <button
+                        t-if="this.canCreate"
+                        type="button"
+                        class="btn btn-primary o_map_new_btn"
+                        data-hotkey="c"
+                        t-on-click="this.onCreateRecord"
+                    >
+                        New
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_map_google_btn d-inline-flex align-items-center gap-1"
+                        data-hotkey="m"
+                        t-att-title="this.mapsTooltip"
+                        t-on-click="this.onOpenGoogleMaps"
+                    >
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                            <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z" fill="#34A853"/>
+                            <path d="M12 2C8.1 2 5 5.1 5 9c0 1.9.8 3.9 2 5.8L12 9V2z" fill="#EA4335"/>
+                            <path d="M12 2v7l5 5.8c1.2-1.9 2-3.9 2-5.8 0-3.9-3.1-7-7-7z" fill="#4285F4"/>
+                            <path d="M7 14.8C8.8 17.6 12 22 12 22V9l-5 5.8z" fill="#FBBC04"/>
+                            <circle cx="12" cy="9" r="3" fill="#ffffff"/>
+                        </svg>
+                        <span>Maps</span>
+                    </button>
+                </t>
+
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu t-if="this.props.display.controlPanel"/>
+                </t>
+
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler"/>
+                </t>
+
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+
+                <CompleteMapRenderer
+                    model="this.model"
+                    archInfo="this.props.archInfo"
+                    fields="this.props.fields"
+                    isMobile="this.isMobile"
+                    canEdit="this.canEdit"
+                    onOpenRecord.bind="this.onOpenRecord"
+                    onOpenMultiRecords.bind="this.onOpenMultiRecords"
+                    onOpenUnlocatedModal.bind="this.onOpenUnlocatedModal"
+                    onOpenSettings.bind="this.onOpenSettings"
+                />
+            </Layout>
+        </div>
+    </t>
+</templates>

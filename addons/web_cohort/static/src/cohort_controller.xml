@@ -1,0 +1,39 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_cohort.CohortView">
+        <div
+            t-att-class="this.props.className"
+            class="o_cohort_view o_view_controller d-flex flex-column h-100"
+            t-ref="this.rootRef"
+        >
+            <Layout className="this.model.useSampleModel ? 'o_view_sample_data' : ''" display="this.props.display">
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu t-if="this.props.display.controlPanel"/>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+
+                <div class="o_cohort_body position-relative flex-grow-1 d-flex flex-column">
+                    <t
+                        t-if="this.model.isReady()"
+                        t-component="this.props.Renderer"
+                        model="this.model"
+                        onMeasureSelected.bind="this.onMeasureSelected"
+                        onIntervalSelected.bind="this.onIntervalSelected"
+                        onDownloadExcel.bind="this.onDownloadExcel"
+                        onRowClicked.bind="this.onRowClicked"
+                    />
+                    <ActionHelper
+                        t-if="this.model.isReady() and this.showNoContent"
+                        noContentHelp="this.props.info.noContentHelp"
+                    />
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>
