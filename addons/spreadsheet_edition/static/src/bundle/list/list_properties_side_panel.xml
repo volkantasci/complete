@@ -56,7 +56,7 @@
             </Section>
 
             <Section t-if="!this.state.modelInvalid" title="'Columns'">
-                <t t-foreach="this.definition.columns" t-as="col" t-key="col.name + '_' + col_index">
+                <t t-foreach="this.normalizedColumns" t-as="col" t-key="col.name + '_' + col_index">
                     <div class="o_sp_list_col_card">
                         <span class="text-truncate" t-att-class="{ 'text-muted text-decoration-line-through': col.hidden }" t-out="col.string or col.name"/>
                         <div class="d-flex align-items-center gap-1 flex-shrink-0">
@@ -129,7 +129,7 @@
                     <Checkbox
                         name="'translateHeaders'"
                         label="'Translate headers'"
-                        value="Boolean(this.definition.translateHeaders)"
+                        value="!!this.definition.translateHeaders"
                         onChange.bind="this.onToggleTranslateHeaders"
                     />
                 </div>
@@ -142,7 +142,7 @@
                     t-on-change="this.onSortChange"
                 >
                     <option value="">Default order</option>
-                    <t t-foreach="this.definition.columns" t-as="c" t-key="c.name">
+                    <t t-foreach="this.normalizedColumns" t-as="c" t-key="c.name">
                         <option t-att-value="c.name" t-out="c.string or c.name"/>
                     </t>
                 </select>

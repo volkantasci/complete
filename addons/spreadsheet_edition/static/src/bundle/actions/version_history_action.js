@@ -45,6 +45,7 @@ class RestoreVersionDialog extends Component {
 
 export class VersionHistoryAction extends Component {
     static template = "spreadsheet_edition.VersionHistoryAction";
+    static target = "fullscreen";
     static components = {
         Dropdown,
         DropdownItem,

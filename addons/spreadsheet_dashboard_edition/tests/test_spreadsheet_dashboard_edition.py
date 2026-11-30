@@ -455,68 +455,190 @@ class TestSpreadsheetDashboardEditionUI(HttpCase):
         self.assertIn(up_data["id"], self.dash.sudo().spreadsheet_image_ids.ids)
 
     def test_chrome_spreadsheet_editor_filters_and_history(self):
+        # Seed a workbook with a non-date global filter, an Odoo Pivot (monetary/integer),
+        # and an Odoo List so F1, F2, F3, F7, and F8 are all exercised live in Chrome
+        rich_data = {
+            "version": "19.1.0",
+            "revisionId": "START_REVISION",
+            "sheets": [
+                {
+                    "id": "Sheet1",
+                    "name": "Sheet1",
+                    "cells": {
+                        "A1": {"content": "=PIVOT(1)"},
+                        "A5": {"content": "=ODOO.LIST(1, 1, \"name\")"},
+                    },
+                }
+            ],
+            "pivots": {
+                "1": {
+                    "type": "ODOO",
+                    "name": "Partners Pivot",
+                    "model": "res.partner",
+                    "domain": [],
+                    "context": {},
+                    "columns": [],
+                    "rows": [{"fieldName": "country_id"}],
+                    "measures": [
+                        {"id": "color:sum", "fieldName": "color", "aggregator": "sum"},
+                        {"id": "__count", "fieldName": "__count"},
+                    ],
+                    "formulaId": "1",
+                }
+            },
+            "lists": {
+                "1": {
+                    "name": "Partners List",
+                    "model": "res.partner",
+                    "domain": [],
+                    "context": {},
+                    "columns": ["name", "email"],
+                    "orderBy": [],
+                }
+            },
+            "globalFilters": [
+                {
+                    "id": "flt_country",
+                    "type": "relation",
+                    "label": "Country",
+                    "modelName": "res.country",
+                }
+            ],
+        }
+        self.dash.write({"spreadsheet_data": json.dumps(rich_data)})
         self.dash._dispatch_spreadsheet_message(
             {
                 "type": "REMOTE_REVISION",
                 "version": 1,
                 "serverRevisionId": "START_REVISION",
                 "nextRevisionId": "ui-rev-1",
-                "commands": [_cell_cmd("Hello Complete")],
+                "commands": [_cell_cmd("Hello Complete", col=2, row=0)],
             }
         )
 
         js_desktop = """
         (async () => {
-            const waitFor = (fn, ms = 15000) => new Promise((resolve, reject) => {
+            const waitFor = (fn, label = "selector", ms = 15000) =>
+                new Promise((resolve, reject) => {
                 const start = Date.now();
                 const tick = () => {
                     const res = fn();
                     if (res) return resolve(res);
                     if (Date.now() - start > ms) {
-                        return reject(new Error("Timeout waiting for selector"));
+                        return reject(new Error("Timeout waiting for " + label));
                     }
                     setTimeout(tick, 120);
                 };
                 tick();
             });
 
-            await waitFor(() => document.querySelector(".o_spreadsheet_navbar .o_sp_title_input"));
-            await waitFor(() => document.querySelector(".o-spreadsheet .o-grid"));
-            const titleVal = document.querySelector(".o_sp_title_input").value;
-            if (titleVal !== "Chrome Test Board") {
-                throw new Error("Unexpected title: " + titleVal);
+            await waitFor(
+                () => document.querySelector(".o_spreadsheet_navbar .o_sp_title_input"),
+                "title input"
+            );
+            await waitFor(() => document.querySelector(".o-spreadsheet .o-grid"), "grid");
+            await waitFor(
+                () => document.querySelector(".o-spreadsheet-topbar .o-topbar-menu"),
+                "topbar menu"
+            );
+
+            // F7: Direct URL load must render ONLY SpreadsheetNavbar (no duplicate .o_main_navbar)
+            const navCount = document.querySelectorAll(".o_main_navbar").length;
+            if (navCount !== 1) {
+                throw new Error("Expected 1 navbar in fullscreen mode, got " + navCount);
             }
-            const pubSwitch = await waitFor(() => document.querySelector(".o_sp_published_switch"));
+
+            // F8: Title input auto-sizes tightly & Filters button renders SVG icon
+            const titleEl = document.querySelector(".o_sp_title_input");
+            if (titleEl.value !== "Chrome Test Board") {
+                throw new Error("Unexpected title: " + titleEl.value);
+            }
+            const titleWrap = document.querySelector(".o_sp_title_sizer_wrap");
+            const titleRect = titleWrap.getBoundingClientRect();
+            if (titleRect.width > 240) {
+                throw new Error("Title input did not auto-size tightly: " + titleRect.width);
+            }
+            const filterSvg = await waitFor(
+                () => document.querySelector(".o_sp_topbar_filters_btn svg.o_sp_filter_icon"),
+                "filters SVG icon"
+            );
+            if (!filterSvg) throw new Error("Missing Filters SVG icon");
+
+            const pubSwitch = await waitFor(
+                () => document.querySelector(".o_sp_published_switch"),
+                "published switch"
+            );
             if (!pubSwitch.classList.contains("o_sp_is_published")) {
                 throw new Error("Expected Published switch active");
             }
 
-            const filtersBtn = await waitFor(
-                () => document.querySelector(".o_sp_topbar_filters_btn")
-            );
+            // F1: Global Filters panel operator select has non-blank option labels (e.g. "is in")
+            const filtersBtn = document.querySelector(".o_sp_topbar_filters_btn");
             filtersBtn.click();
-            await waitFor(
-                () => document.querySelector(".o_sp_global_filters_panel .o_sp_create_filter_grid")
+            const opSelect = await waitFor(
+                () => document.querySelector(".o_sp_global_filters_panel .o_sp_filter_card select"),
+                "filter operator select"
             );
-            const createBtns = document.querySelectorAll(".o_sp_create_filter_btn").length;
-            if (createBtns < 4) {
-                throw new Error("Expected create filter buttons, found " + createBtns);
+            const firstOptText = opSelect.options[0] ? opSelect.options[0].textContent.trim() : "";
+            if (!firstOptText) {
+                throw new Error("Global filter operator option text is blank (F1)");
             }
 
+            // F2 & F3: Open Data menu without error, open List & Pivot properties panels
             const menus = Array.from(
                 document.querySelectorAll(".o-spreadsheet-topbar .o-topbar-menu")
             );
+            const dataMenu = menus.find((el) => el.textContent.trim() === "Data");
+            if (!dataMenu) throw new Error("Data menu not found");
+            dataMenu.click();
+            const listSub = await waitFor(() => {
+                const items = Array.from(document.querySelectorAll(".o-menu-item"));
+                return items.find((el) => el.textContent.trim() === "List");
+            }, "Data -> List submenu");
+            listSub.dispatchEvent(new MouseEvent("mouseenter", { bubbles: false }));
+            const listEntry = await waitFor(() => {
+                const items = Array.from(document.querySelectorAll(".o-menu-item"));
+                return items.find((el) => el.textContent.includes("Partners List"));
+            }, "Data -> List -> Partners List");
+            listEntry.click();
+            await waitFor(
+                () => document.querySelector(".o_sp_data_panel"),
+                "list properties panel"
+            );
+
+            // Also verify Pivot Properties side panel opens cleanly (F3)
+            dataMenu.click();
+            const pivotSub = await waitFor(() => {
+                const items = Array.from(document.querySelectorAll(".o-menu-item"));
+                return items.find((el) => el.textContent.trim() === "Pivot");
+            }, "Data -> Pivot submenu");
+            pivotSub.dispatchEvent(new MouseEvent("mouseenter", { bubbles: false }));
+            const pivotEntry = await waitFor(() => {
+                const items = Array.from(document.querySelectorAll(".o-menu-item"));
+                return items.find((el) => el.textContent.includes("Partners Pivot"));
+            }, "Data -> Pivot -> Partners Pivot");
+            pivotEntry.click();
+            await waitFor(
+                () => {
+                    const panel = document.querySelector(".o-sidePanel .o_sp_data_panel");
+                    return panel && panel.textContent.includes("res.partner") ? panel : null;
+                },
+                "pivot properties panel"
+            );
+
+            // Verify File -> See version history
             const fileMenu = menus.find((el) => el.textContent.trim() === "File");
             if (!fileMenu) throw new Error("File menu not found");
             fileMenu.click();
             const vhItem = await waitFor(() => {
                 const items = Array.from(document.querySelectorAll(".o-menu-item"));
                 return items.find((el) => el.textContent.includes("See version history"));
-            });
+            }, "File -> See version history");
             vhItem.click();
 
             await waitFor(
-                () => document.querySelector(".o_sp_history_sidebar .o_sp_revision_card")
+                () => document.querySelector(".o_sp_history_sidebar .o_sp_revision_card"),
+                "version history revision card"
             );
             const cards = document.querySelectorAll(
                 ".o_sp_history_sidebar .o_sp_revision_card"
@@ -556,6 +678,7 @@ class TestSpreadsheetDashboardEditionUI(HttpCase):
                 tick();
             });
             await waitFor(() => document.querySelector(".o_list_button_add"));
+            await waitFor(() => document.querySelector(".o_cp_action_menus .dropdown-toggle"));
             await waitFor(() => {
                 const btns = Array.from(document.querySelectorAll("button"));
                 return btns.find((b) => b.textContent.includes("Edit in Spreadsheet"));
@@ -619,6 +742,7 @@ class TestSpreadsheetDashboardEditionUI(HttpCase):
                 tick();
             });
             await waitFor(() => document.querySelector(".o-spreadsheet .o-grid"));
+            await waitFor(() => document.querySelector(".o-spreadsheet-topbar .o-topbar-menu"));
 
             // Open Insert -> Insert comment
             const menus = Array.from(
@@ -708,7 +832,8 @@ class TestSpreadsheetDashboardEditionUI(HttpCase):
         if "color_scheme" in settings._fields:
             settings.color_scheme = prev_scheme
 
-        # 3. Verify Pivot view Spreadsheet button -> Insert in Spreadsheet modal (A8)
+        # 3. Verify Pivot view Spreadsheet button + Cog menu + saved thumbnail preview (F4, F5, A8)
+        self.dash.write({"display_thumbnail": BinaryBytes(_make_sample_png_bytes())})
         pivot_view = self.env["ir.ui.view"].create(
             {
                 "name": "res.partner.pivot.sp.test",

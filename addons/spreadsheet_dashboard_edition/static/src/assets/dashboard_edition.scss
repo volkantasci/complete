@@ -17,7 +17,8 @@
     border-radius: 4px;
     line-height: 1.2;
     flex-shrink: 0;
-    opacity: 0.8;
+    opacity: 0;
+    transition: opacity 0.12s ease;
 
     &:hover {
         opacity: 1;
@@ -31,6 +32,14 @@
         &:hover {
             background: rgba(245, 158, 11, 0.16);
         }
+    }
+}
+
+.o_spreadsheet_dashboard_search_panel .o_search_panel_category_value {
+    &:hover .o_dashboard_sidebar_edit_btn,
+    &.active .o_dashboard_sidebar_edit_btn,
+    .o_dashboard_sidebar_edit_btn:focus-visible {
+        opacity: 0.85;
     }
 }
 

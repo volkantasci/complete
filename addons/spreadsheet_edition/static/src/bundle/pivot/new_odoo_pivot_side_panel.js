@@ -27,7 +27,7 @@ export class NewOdooPivotSidePanel extends Component {
                 "ir.model",
                 [["transient", "=", false]],
                 ["model", "name"],
-                { limit: 150, order: "name asc" }
+                { order: "name asc" }
             );
         });
     }

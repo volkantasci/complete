@@ -85,7 +85,7 @@ registry.category("cogMenu").add(
         groupNumber: 30,
         isDisplayed: (env) =>
             canInsertInSpreadsheet() &&
-            !env.isSmall &&
+            !(env.services && env.services.ui && env.services.ui.isSmall) &&
             Boolean(env.config && env.config.actionId && env.config.viewType !== "form"),
     },
     { sequence: 10 }

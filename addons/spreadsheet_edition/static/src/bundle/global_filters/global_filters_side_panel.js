@@ -14,6 +14,7 @@ import {
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { _t } from "@web/core/l10n/translation";
+import { getOperatorLabel } from "@web/core/tree_editor/tree_editor_operator_editor";
 import { useService } from "@web/core/utils/hooks";
 
 const EDITOR_PANEL_BY_KIND = new Map([
@@ -98,7 +99,12 @@ export class WorkbookFiltersPanel extends Component {
             return [];
         }
         try {
-            return getFilterTypeOperators(flt.type) || [];
+            const rawOps = getFilterTypeOperators(flt.type) || [];
+            return rawOps.map((op) =>
+                typeof op === "string"
+                    ? { value: op, label: getOperatorLabel(op) || op }
+                    : op
+            );
         } catch {
             return [];
         }

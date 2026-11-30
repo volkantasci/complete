@@ -55,18 +55,24 @@
                     </t>
 
                     <!-- Auto-sizing inline-editable spreadsheet title -->
-                    <input
-                        type="text"
-                        class="o_sp_title_input text-truncate"
-                        aria-label="Spreadsheet title"
-                        t-att-size="this.inputSize"
-                        t-att-value="this.displayTitle"
-                        t-att-disabled="this.props.isReadonly"
-                        t-on-focus="this.onTitleFocus"
-                        t-on-input="this.onTitleInput"
-                        t-on-keydown="this.onTitleKeyDown"
-                        t-on-blur="this.onTitleBlur"
-                    />
+                    <div class="o_sp_title_sizer_wrap">
+                        <span
+                            class="o_sp_title_mirror"
+                            aria-hidden="true"
+                            t-out="this.displayTitle or 'Untitled'"
+                        />
+                        <input
+                            type="text"
+                            class="o_sp_title_input text-truncate"
+                            aria-label="Spreadsheet title"
+                            t-att-value="this.displayTitle"
+                            t-att-disabled="this.props.isReadonly"
+                            t-on-focus="this.onTitleFocus"
+                            t-on-input="this.onTitleInput"
+                            t-on-keydown="this.onTitleKeyDown"
+                            t-on-blur="this.onTitleBlur"
+                        />
+                    </div>
 
                     <!-- Sync Status Indicator -->
                     <span

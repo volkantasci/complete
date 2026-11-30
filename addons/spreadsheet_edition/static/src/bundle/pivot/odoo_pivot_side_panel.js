@@ -3,7 +3,8 @@
 /** @odoo-module */
 
 import * as oSpreadsheet from "@odoo/o-spreadsheet";
-import { Component, onWillStart, proxy, signal, t, useProps } from "@odoo/owl";
+import { Component, onWillStart, onWillUpdateProps, proxy, signal, t, useProps } from "@odoo/owl";
+import { ODOO_AGGREGATORS } from "@spreadsheet/pivot/pivot_helpers";
 import { Domain } from "@web/core/domain";
 import { DomainSelectorDialog } from "@web/core/domain_selector_dialog/domain_selector_dialog";
 import { useService } from "@web/core/utils/hooks";
@@ -11,11 +12,24 @@ import { useService } from "@web/core/utils/hooks";
 const { PivotDeferUpdate, PivotLayoutConfigurator, PivotTitleSection, Section, ValidationMessages } =
     oSpreadsheet.components;
 
+const SAFE_ODOO_AGGREGATORS = new Proxy(ODOO_AGGREGATORS, {
+    get(target, prop) {
+        if (prop in target) {
+            return target[prop];
+        }
+        return target.char || { count: "Count", count_distinct: "Count Distinct" };
+    },
+});
+
+class OdooPivotLayoutConfigurator extends PivotLayoutConfigurator {
+    AGGREGATORS = SAFE_ODOO_AGGREGATORS;
+}
+
 export class OdooPivotConfigPanel extends Component {
     static template = "spreadsheet_edition.OdooPivotSidePanel";
     static components = {
         PivotDeferUpdate,
-        PivotLayoutConfigurator,
+        PivotLayoutConfigurator: OdooPivotLayoutConfigurator,
         PivotTitleSection,
         Section,
         ValidationMessages,
@@ -42,12 +56,28 @@ export class OdooPivotConfigPanel extends Component {
         });
 
         onWillStart(async () => {
-            await this._fetchModelMetadata();
+            await this._fetchModelMetadata(this.props.pivotId);
+        });
+        onWillUpdateProps(async (nextProps) => {
+            if (nextProps.pivotId !== this.props.pivotId) {
+                await this._fetchModelMetadata(nextProps.pivotId);
+            }
         });
     }
 
+    get coreDef() {
+        const getters = this.env.model.getters;
+        return getters.getPivotCoreDefinition
+            ? getters.getPivotCoreDefinition(this.props.pivotId)
+            : null;
+    }
+
     get runtimeDef() {
-        return this.pivotStore.definition;
+        try {
+            return this.pivotStore.definition;
+        } catch {
+            return null;
+        }
     }
 
     get lockedSheet() {
@@ -55,7 +85,8 @@ export class OdooPivotConfigPanel extends Component {
     }
 
     get modelTitle() {
-        const modelKey = this.runtimeDef && this.runtimeDef.model;
+        const def = this.runtimeDef || this.coreDef;
+        const modelKey = def && def.model;
         if (!modelKey) {
             return "";
         }
@@ -65,7 +96,8 @@ export class OdooPivotConfigPanel extends Component {
     }
 
     get domainSummary() {
-        const rawDom = (this.runtimeDef && this.runtimeDef.domain) || [];
+        const def = this.runtimeDef || this.coreDef;
+        const rawDom = (def && def.domain) || [];
         return JSON.stringify(rawDom);
     }
 
@@ -84,8 +116,25 @@ export class OdooPivotConfigPanel extends Component {
         return Boolean(getters.isPivotUnused && getters.isPivotUnused(this.props.pivotId));
     }
 
-    async _fetchModelMetadata() {
-        const modelKey = this.runtimeDef && this.runtimeDef.model;
+    async _fetchModelMetadata(pivotId) {
+        this.panelState.invalidModel = false;
+        const getters = this.env.model.getters;
+        const pivotObj = getters.getPivot && getters.getPivot(pivotId);
+        if (pivotObj && pivotObj.load) {
+            try {
+                await pivotObj.load();
+            } catch {
+                // Handled below via isModelValid / runtimeDef guard
+            }
+        }
+        if (pivotObj && pivotObj.isModelValid && !pivotObj.isModelValid()) {
+            this.panelState.invalidModel = true;
+            return;
+        }
+        const core = getters.getPivotCoreDefinition
+            ? getters.getPivotCoreDefinition(pivotId)
+            : this.runtimeDef;
+        const modelKey = core && core.model;
         if (!modelKey) {
             return;
         }

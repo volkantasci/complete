@@ -9,7 +9,7 @@ public_sources:
 implementer_sessions:
   - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
-  ratio: 0.0487
+  ratio: 0.0480
   longest_run: 3
   reviewed_matches:
     - category: spec-mandated compatibility identifiers (model.md)

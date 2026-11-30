@@ -52,6 +52,12 @@ export class OdooListPropertiesSidePanel extends Component {
         return this.env.model.getters.getListDefinition(this.props.listId);
     }
 
+    get normalizedColumns() {
+        return ((this.definition && this.definition.columns) || []).map((col) =>
+            typeof col === "string" ? { name: col, string: col } : col
+        );
+    }
+
     get isReadonly() {
         return Boolean(this.env.model.getters.isReadonly());
     }
@@ -174,14 +180,14 @@ export class OdooListPropertiesSidePanel extends Component {
     }
 
     onToggleHideColumn(idx) {
-        const cols = (this.definition.columns || []).map((c, i) =>
+        const cols = this.normalizedColumns.map((c, i) =>
             i === idx ? { ...c, hidden: !c.hidden } : c
         );
         this._updateDef({ columns: cols });
     }
 
     onRemoveColumn(idx) {
-        const cols = (this.definition.columns || []).filter((_, i) => i !== idx);
+        const cols = this.normalizedColumns.filter((_, i) => i !== idx);
         if (cols.length) {
             this._updateDef({ columns: cols });
         }

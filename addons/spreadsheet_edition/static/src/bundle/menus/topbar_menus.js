@@ -200,13 +200,15 @@ menuBarRegistry
         name: _t("List"),
         sequence: 52,
         isVisible: (env) => isInternalEditor(env) && !env.isSmall && hasOdooLists(env),
-        children: (env) =>
-            (env.model.getters.getListIds() || []).map((listId, idx) => ({
-                id: `odoo_list_${listId}`,
-                name: env.model.getters.getListDisplayName(listId),
-                sequence: idx,
-                execute: () => env.openSidePanel("LIST_PROPERTIES_PANEL", { listId }),
-            })),
+        children: [
+            (env) =>
+                (env.model.getters.getListIds() || []).map((listId, idx) => ({
+                    id: `odoo_list_${listId}`,
+                    name: env.model.getters.getListDisplayName(listId),
+                    sequence: idx,
+                    execute: () => env.openSidePanel("LIST_PROPERTIES_PANEL", { listId }),
+                })),
+        ],
         icon: "spreadsheet_edition.Icon.LIST",
     })
     .addChild("chart_data_sources", ["data"], {
@@ -216,28 +218,30 @@ menuBarRegistry
             const g = env.model.getters;
             return isInternalEditor(env) && !env.isSmall && Boolean(g.getOdooChartIds && g.getOdooChartIds().length);
         },
-        children: (env) =>
-            (env.model.getters.getOdooChartIds() || []).map((chartId, idx) => ({
-                id: `odoo_chart_${chartId}`,
-                name: env.model.getters.getOdooChartDisplayName(chartId),
-                sequence: idx,
-                execute() {
-                    const g = env.model.getters;
-                    const figId = g.getFigureIdFromChartId ? g.getFigureIdFromChartId(chartId) : chartId;
-                    const figSheet = g.getFigureSheetId ? g.getFigureSheetId(figId) : null;
-                    const activeSheet = g.getActiveSheetId();
-                    if (figSheet && figSheet !== activeSheet) {
-                        env.model.dispatch("ACTIVATE_SHEET", {
-                            sheetIdFrom: activeSheet,
-                            sheetIdTo: figSheet,
-                        });
-                    }
-                    if (figId) {
-                        env.model.dispatch("SELECT_FIGURE", { figureId: figId });
-                    }
-                    env.openSidePanel("ChartPanel", {});
-                },
-            })),
+        children: [
+            (env) =>
+                (env.model.getters.getOdooChartIds() || []).map((chartId, idx) => ({
+                    id: `odoo_chart_${chartId}`,
+                    name: env.model.getters.getOdooChartDisplayName(chartId),
+                    sequence: idx,
+                    execute() {
+                        const g = env.model.getters;
+                        const figId = g.getFigureIdFromChartId ? g.getFigureIdFromChartId(chartId) : chartId;
+                        const figSheet = g.getFigureSheetId ? g.getFigureSheetId(figId) : null;
+                        const activeSheet = g.getActiveSheetId();
+                        if (figSheet && figSheet !== activeSheet) {
+                            env.model.dispatch("ACTIVATE_SHEET", {
+                                sheetIdFrom: activeSheet,
+                                sheetIdTo: figSheet,
+                            });
+                        }
+                        if (figId) {
+                            env.model.dispatch("SELECT_FIGURE", { figureId: figId });
+                        }
+                        env.openSidePanel("ChartPanel", {});
+                    },
+                })),
+        ],
         icon: "spreadsheet_edition.Icon.CHART",
     })
     .addChild("refresh_all_data", ["data"], {
@@ -269,13 +273,13 @@ menuBarRegistry
         name: _t("Re-insert dynamic list"),
         sequence: 62,
         isVisible: (env) => isInternalEditor(env) && !env.model.getters.isReadonly() && hasOdooLists(env),
-        children: (env) => listReinsertItems(env, "dynamic"),
+        children: [(env) => listReinsertItems(env, "dynamic")],
     })
     .addChild("reinsert_static_list", ["data"], {
         name: _t("Re-insert static list"),
         sequence: 64,
         isVisible: (env) => isInternalEditor(env) && !env.model.getters.isReadonly() && hasOdooLists(env),
-        children: (env) => listReinsertItems(env, "static"),
+        children: [(env) => listReinsertItems(env, "static")],
     });
 
 // ---- Help menu ----
