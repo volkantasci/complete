@@ -29,7 +29,7 @@
                     </div>
 
                     <PivotLayoutConfigurator
-                        t-if="!this.panelState.invalidModel"
+                        t-if="this.runtimeDef and !this.panelState.invalidModel"
                         unusedGroupableFields="this.pivotStore.unusedGroupableFields"
                         measureFields="this.pivotStore.measureFields"
                         unusedGranularities="this.pivotStore.unusedGranularities"

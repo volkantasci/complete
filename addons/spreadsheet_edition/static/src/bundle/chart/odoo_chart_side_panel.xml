@@ -13,13 +13,13 @@
                         t-if="this.props.definition.type === 'line'"
                         name="'cumulative'"
                         label="'Cumulative'"
-                        value="Boolean(this.props.definition.cumulative)"
+                        value="!!this.props.definition.cumulative"
                         onChange.bind="this.onToggleCumulative"
                     />
                     <Checkbox
                         name="'stacked'"
                         label="'Stacked'"
-                        value="Boolean(this.props.definition.stacked)"
+                        value="!!this.props.definition.stacked"
                         onChange.bind="this.onToggleStacked"
                     />
                 </div>

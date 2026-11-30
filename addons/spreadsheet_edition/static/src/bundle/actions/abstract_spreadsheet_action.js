@@ -32,6 +32,7 @@ const makeSessionId = () => helpers.UuidGenerator.uuidv4();
 export class AbstractSpreadsheetAction extends Component {
     static template = "spreadsheet_edition.AbstractSpreadsheetAction";
     static components = { SpreadsheetComponent, SpreadsheetNavbar };
+    static target = "fullscreen";
 
     props = useProps(standardActionServiceProps);
 

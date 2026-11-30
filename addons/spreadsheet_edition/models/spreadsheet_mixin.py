@@ -201,7 +201,14 @@ class SpreadsheetMixin(models.AbstractModel):
                 ],
                 limit=1,
             )
-            workbook.display_thumbnail = thumb.datas if thumb else (workbook.thumbnail or False)
+            if thumb and thumb.raw:
+                workbook.display_thumbnail = (
+                    BinaryBytes(thumb.raw)
+                    if isinstance(thumb.raw, (bytes, bytearray))
+                    else thumb.raw
+                )
+            else:
+                workbook.display_thumbnail = workbook.thumbnail or False
 
     def _inverse_user_thumbnail(self):
         attachments = self.env["ir.attachment"].sudo()
