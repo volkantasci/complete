@@ -66,7 +66,7 @@ export class GridController extends Component {
             resModel: this.props.resModel,
             archInfo: this.props.archInfo,
             fields: this.props.fields || {},
-            viewId: this.props.viewId,
+            viewId: (this.env.config && this.env.config.viewId) || this.props.viewId,
             isMobile: this.isMobile,
         });
     }

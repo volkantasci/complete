@@ -636,8 +636,10 @@ class AccountAnalyticLine(models.Model):
             seen_keys.add(key)
             carry_rows.append({"section": None, "rows": parts})
 
-        # (a) Previous week entries matching domain
-        prev_start = start_d - timedelta(days=7)
+        # (a) Previous period entries matching domain (7 days for Day/Week, 30 days for Month+)
+        span_days = (end_d - start_d).days + 1
+        lookback_days = 30 if span_days > 14 else 7
+        prev_start = start_d - timedelta(days=lookback_days)
         prev_end = start_d - timedelta(days=1)
         prev_dom = Domain.AND(
             [
@@ -671,26 +673,42 @@ class AccountAnalyticLine(models.Model):
                     )
             _add_row(parts)
 
-        # (b) Assigned open tasks on timesheet-enabled projects (up to 5, or 15 when filtered)
+        # (b) Assigned active tasks on timesheet-enabled projects (cap 5 default, 15 when filtered)
         if "project_id" in valid_fields and "task_id" in valid_fields:
-            has_proj_task_filter = any(
-                isinstance(c, list | tuple) and len(c) == 3 and c[0] in ("project_id", "task_id")
-                for c in (domain or [])
-            )
+
+            def _is_explicit_proj_task_clause(clause):
+                if not (isinstance(clause, list | tuple) and len(clause) == 3):
+                    return False
+                fname, op, val = clause
+                if fname == "project_id" and op in ("!=", "=") and val in (False, None):
+                    return False
+                return fname in ("project_id", "task_id")
+
+            explicit_clauses = [c for c in (domain or []) if _is_explicit_proj_task_clause(c)]
+            has_proj_task_filter = bool(explicit_clauses)
             limit = 15 if has_proj_task_filter else 5
             task_dom = [
                 ("allow_timesheets", "=", True),
                 ("state", "not in", ["1_done", "1_canceled"]),
                 ("user_ids", "in", [self.env.user.id]),
             ]
-            # Respect explicit project/task search filters if present
             if has_proj_task_filter:
-                for clause in domain or []:
-                    if isinstance(clause, list | tuple) and len(clause) == 3:
-                        if clause[0] == "project_id":
-                            task_dom.append(clause)
-                        elif clause[0] == "task_id":
-                            task_dom.append(["id", clause[1], clause[2]])
+                for clause in explicit_clauses:
+                    if clause[0] == "project_id":
+                        task_dom.append(clause)
+                    elif clause[0] == "task_id":
+                        task_dom.append(["id", clause[1], clause[2]])
+            else:
+                # Default unfiltered expansion: only period-relevant or starred tasks (R7)
+                task_dom.extend(
+                    [
+                        "|",
+                        ("priority", "=", "1"),
+                        "&",
+                        ("date_deadline", ">=", start_d),
+                        ("date_deadline", "<=", end_d),
+                    ]
+                )
             extra_tasks = self.env["project.task"].get_additional_groups(
                 task_dom,
                 {"id": {}, "display_name": {}, "project_id": {"fields": {"display_name": {}}}},

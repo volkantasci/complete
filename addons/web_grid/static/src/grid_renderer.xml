@@ -226,6 +226,7 @@
                                     'o_grid_row_hover': isRowHover,
                                     'o_grid_cell_active': isEd or (isCellHover and !isRo),
                                     'o_grid_cell_editing': isEd,
+                                    'o_grid_cell_invalid': isEd and this.state.editing.invalid,
                                     'o_grid_cell_readonly': isRo,
                                     'fst-italic': row.isCarryOver,
                                 }"
@@ -249,14 +250,16 @@
                                 <t t-if="isEd">
                                     <input
                                         type="text"
+                                        size="1"
                                         class="o_grid_cell_input"
+                                        t-key="ckey"
                                         t-ref="this.editInputRef"
                                         t-att-class="{ 'is-invalid': this.state.editing.invalid }"
                                         t-att-value="this.state.editing.draft"
                                         t-on-click.stop="() => {}"
                                         t-on-input="this.onEditInput"
                                         t-on-keydown="this.onEditKeydown"
-                                        t-on-blur="this.onEditBlur"
+                                        t-on-blur="(ev) => this.onEditBlur(ev, ckey)"
                                     />
                                 </t>
                                 <t t-else="">

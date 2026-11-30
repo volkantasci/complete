@@ -367,6 +367,82 @@ class TestTimesheetGridBackend(TransactionCase):
         self.assertGreater(self.company.timesheet_mail_employee_nextdate, past_dt)
         self.assertGreater(self.company.timesheet_mail_nextdate, past_dt)
 
+    def test_05b_mobile_view_mode_subordinate_filter_and_carryover_cap(self):
+        # F1: Grid actions set mobile_view_mode='grid'
+        for xmlid in (
+            "hr_timesheet.act_hr_timesheet_line",
+            "hr_timesheet.timesheet_action_all",
+            "hr_timesheet.timesheet_action_from_employee",
+            "timesheet_grid.timesheet_grid_to_validate_action",
+        ):
+            act = self.env.ref(xmlid)
+            self.assertEqual(
+                act.mobile_view_mode, "grid", f"{xmlid} must default to grid on mobile"
+            )
+
+        # F3: My Team filter includes indirect hierarchical subordinates across all projects
+        other_proj = self.env["project.project"].create(
+            {
+                "name": "External Design Project",
+                "allow_timesheets": True,
+                "privacy_visibility": "employees",
+                "company_id": self.company.id,
+            }
+        )
+        emp_indirect = self.env["hr.employee"].create(
+            {
+                "name": "Indirect Subordinate Employee",
+                "parent_id": self.emp_regular.id,
+                "company_id": self.company.id,
+            }
+        )
+        indirect_line = self.env["account.analytic.line"].create(
+            {
+                "name": "Indirect subordinate work",
+                "project_id": other_proj.id,
+                "employee_id": emp_indirect.id,
+                "date": fields.Date.today() - timedelta(days=2),
+                "unit_amount": 2.0,
+            }
+        )
+        my_team_domain = [
+            "|",
+            "|",
+            "|",
+            ("employee_id.timesheet_manager_id", "=", self.user_approver.id),
+            ("employee_id.parent_id.user_id", "=", self.user_approver.id),
+            ("employee_id.is_subordinate", "=", True),
+            ("project_id.user_id", "=", self.user_approver.id),
+        ]
+        found = (
+            self.env["account.analytic.line"]
+            .with_user(self.user_approver)
+            .search(my_team_domain)
+        )
+        self.assertIn(indirect_line, found)
+
+        # F4: Base non-empty-project domain does NOT unlock 15-row expansion; cap stays <= 5
+        today = fields.Date.today()
+        for i in range(8):
+            self.env["project.task"].create(
+                {
+                    "name": f"Unrelated Backlog Task {i}",
+                    "project_id": other_proj.id,
+                    "user_ids": [Command.link(self.user_emp.id)],
+                }
+            )
+        carry = (
+            self.env["account.analytic.line"]
+            .with_user(self.user_emp)
+            .get_grid_carryover_rows(
+                [("project_id", "!=", False)],
+                ["project_id", "task_id"],
+                fields.Date.to_string(today - timedelta(days=today.weekday())),
+                fields.Date.to_string(today + timedelta(days=6 - today.weekday())),
+            )
+        )
+        self.assertLessEqual(len(carry), 5)
+
 
 @tagged("post_install", "-at_install")
 class TestTimesheetGridUI(HttpCase):
@@ -478,6 +554,14 @@ class TestTimesheetGridUI(HttpCase):
                 monthBtn.click();
                 await waitFor(".o_grid_matrix.o_grid_scrollable_cols");
 
+                // P2: Numeric viewId persisted in scaleOf-viewId-<id>
+                const numericScaleKey = Object.keys(localStorage).find(
+                    (k) => /^scaleOf-viewId-\d+$/.test(k)
+                );
+                if (!numericScaleKey) {
+                    throw new Error("Expected numeric scaleOf-viewId-<id> key in localStorage");
+                }
+
                 // Switch back to Week
                 document.querySelector(".o_grid_scale_btn").click();
                 await waitFor(".o_grid_scale_menu");
@@ -486,13 +570,50 @@ class TestTimesheetGridUI(HttpCase):
                 weekBtn.click();
                 await new Promise((r) => setTimeout(r, 400));
 
-                // A4: Click editable cell -> preselected input + drilldown icon
+                // A4 + F2 + P1: Zero width shift, Tab keeps edit mode, invalid keeps .is-invalid
                 const editCell = Array.from(document.querySelectorAll(".o_grid_cell"))
                     .find((c) => c.textContent.includes("2h 30m"));
                 if (!editCell) throw new Error("Expected 2h 30m cell not found");
+                const widthBefore = Math.round(editCell.getBoundingClientRect().width);
+                const matrixBefore = Math.round(
+                    document.querySelector(".o_grid_matrix").getBoundingClientRect().width
+                );
                 editCell.click();
                 await waitFor(".o_grid_cell_input");
                 await waitFor(".o_grid_drilldown_btn");
+                const widthAfter = Math.round(editCell.getBoundingClientRect().width);
+                const matrixAfter = Math.round(
+                    document.querySelector(".o_grid_matrix").getBoundingClientRect().width
+                );
+                const dw = Math.abs(widthAfter - widthBefore);
+                const dm = Math.abs(matrixAfter - matrixBefore);
+                if (dw > 2 || dm > 2) {
+                    throw new Error(
+                        `Grid shifted: cell ${widthBefore}->${widthAfter}, ` +
+                        `matrix ${matrixBefore}->${matrixAfter}`
+                    );
+                }
+
+                // Unmodified Tab moves to next column without exiting edit mode
+                document.querySelector(".o_grid_cell_input").dispatchEvent(
+                    new KeyboardEvent("keydown", { key: "Tab", bubbles: true })
+                );
+                await new Promise((r) => setTimeout(r, 250));
+                if (!document.querySelector(".o_grid_cell_input")) {
+                    throw new Error("Tab on unmodified cell exited edit mode");
+                }
+
+                // Invalid text + Enter stays open with is-invalid highlight (P1)
+                const curInp = document.querySelector(".o_grid_cell_input");
+                curInp.value = "abc";
+                curInp.dispatchEvent(new Event("input", { bubbles: true }));
+                curInp.dispatchEvent(
+                    new KeyboardEvent("keydown", { key: "Enter", bubbles: true })
+                );
+                await new Promise((r) => setTimeout(r, 150));
+                if (!document.querySelector(".o_grid_cell_input.is-invalid")) {
+                    throw new Error("Invalid Enter did not keep .is-invalid highlight");
+                }
                 document.querySelector(".o_grid_cell_input").dispatchEvent(
                     new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
                 );
