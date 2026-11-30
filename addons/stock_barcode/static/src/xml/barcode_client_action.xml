@@ -11,14 +11,14 @@
                     title="Back"
                     t-on-click="() => this.onBack()"
                 >
-                    <i class="fa fa-chevron-left"/>
+                    <i class="oi" data-icon="chevron_backward"/>
                 </button>
                 <div
-                    class="o_cb_header_title me-auto text-truncate"
+                    class="o_cb_header_title me-auto min-w-0"
                     t-att-class="{ 'o_cb_clickable': !this.isInventory }"
                     t-on-click="() => this.openTransferDetails()"
                 >
-                    <div class="o_cb_header_main text-truncate">
+                    <div class="o_cb_header_main">
                         <t t-if="this.isInventory">Physical Inventory</t>
                         <t t-else="">
                             <t t-out="this.state.picking.name"/>
@@ -29,10 +29,10 @@
                     </div>
                     <div
                         t-if="!this.isInventory and this.state.picking.partner_name"
-                        class="o_cb_header_sub text-muted text-truncate"
+                        class="o_cb_header_sub text-muted text-truncate d-flex align-items-center gap-1"
                     >
-                        <i class="fa fa-user-circle-o me-1"/>
-                        <t t-out="this.state.picking.partner_name"/>
+                        <i class="oi o_cb_ico_xs" data-icon="account_circle"/>
+                        <span class="text-truncate"><t t-out="this.state.picking.partner_name"/></span>
                     </div>
                 </div>
                 <button
@@ -42,7 +42,7 @@
                     title="Actions &amp; Print"
                     t-on-click="() => this.openActionsSheet()"
                 >
-                    <i class="fa fa-cog"/>
+                    <i class="oi" data-icon="settings"/>
                 </button>
                 <button
                     t-else=""
@@ -51,7 +51,7 @@
                     title="Close"
                     t-on-click="() => this.closeSubView()"
                 >
-                    <i class="fa fa-times"/>
+                    <i class="oi" data-icon="close"/>
                 </button>
             </header>
 
@@ -95,7 +95,7 @@
                 <div class="o_cb_scan_banner">
                     <t t-if="this.isClosedTransfer">
                         <div class="d-flex flex-column align-items-center justify-content-center py-4 gap-2">
-                            <i class="fa fa-exclamation-triangle fa-3x text-warning"/>
+                            <i class="oi o_cb_ico_xl text-warning" data-icon="warning"/>
                             <div class="fs-5 fw-medium">
                                 <t t-if="this.state.picking.state === 'done'">
                                     This transfer is already completed.
@@ -108,7 +108,7 @@
                     </t>
                     <t t-else="">
                         <div class="d-flex align-items-center justify-content-center gap-2 flex-wrap">
-                            <i t-attf-class="fa {{ this.scanPromptIcon }} o_cb_prompt_icon"/>
+                            <i class="oi o_cb_prompt_icon" t-att-data-icon="this.scanPromptIcon"/>
                             <span class="o_cb_prompt_text"><t t-out="this.scanPromptText"/></span>
                             <button
                                 type="button"
@@ -128,11 +128,11 @@
                             <button
                                 t-if="this.state.trackedBuffer"
                                 type="button"
-                                class="btn btn-sm btn-outline-danger ms-2"
+                                class="btn btn-sm btn-outline-danger ms-2 d-inline-flex align-items-center gap-1"
                                 title="Discard buffered tracked scan"
                                 t-on-click="() => this.clearTrackedBuffer()"
                             >
-                                <i class="fa fa-trash me-1"/>
+                                <i class="oi o_cb_ico_sm" data-icon="delete"/>
                                 <t t-out="this.state.trackedBuffer.qty"/>x <t t-out="this.state.trackedBuffer.productName"/>
                             </button>
                         </div>
@@ -155,7 +155,7 @@
                 <main t-if="!this.isClosedTransfer" class="o_cb_lines_scroll flex-grow-1">
                     <t t-if="!this.groupedLines.length">
                         <div class="text-center text-muted py-5 px-3">
-                            <i class="fa fa-barcode fa-3x mb-3 opacity-50"/>
+                            <i class="oi o_cb_ico_xl mb-3 opacity-50" data-icon="barcode"/>
                             <div class="fs-5">
                                 <t t-if="this.isInventory">No due inventory counts found.</t>
                                 <t t-else="">No lines in this transfer yet. Scan a product or tap Add Product.</t>
@@ -167,9 +167,9 @@
                         <!-- Sticky location header when multi-locations enabled -->
                         <div
                             t-if="this.state.groups.group_stock_multi_locations and grp.locationName"
-                            t-attf-class="o_cb_loc_header {{ grp.isActive ? 'o_cb_loc_active' : '' }} {{ grp.isUnexpected ? 'o_cb_loc_warning' : '' }}"
+                            t-attf-class="o_cb_loc_header d-flex align-items-center gap-2 {{ grp.isActive ? 'o_cb_loc_active' : '' }} {{ grp.isUnexpected ? 'o_cb_loc_warning' : '' }}"
                         >
-                            <i class="fa fa-map-marker me-2"/>
+                            <i class="oi o_cb_ico_sm" data-icon="location_on"/>
                             <span><t t-out="grp.locationName"/></span>
                         </div>
 
@@ -194,34 +194,37 @@
                                         <t t-out="line.description_picking"/>
                                     </div>
                                     <div
-                                        t-if="this.state.groups.group_production_lot and (line.product_tracking !== 'none' or line.lot_name)"
+                                        t-if="this.state.groups.group_production_lot and (this.isTracked(line) or line.lot_name)"
                                         class="o_cb_line_lot d-flex align-items-center gap-1 mt-1"
                                     >
-                                        <i t-attf-class="fa fa-barcode {{ this.isLotHighlight(line) ? 'text-info' : '' }}"/>
+                                        <i
+                                            t-attf-class="oi o_cb_ico_sm {{ this.isLotHighlight(line) ? 'text-info' : '' }}"
+                                            data-icon="barcode"
+                                        />
                                         <span t-if="line.lot_name" class="small"><t t-out="line.lot_name"/></span>
                                     </div>
                                     <div
                                         t-if="this.state.groups.group_tracking_owner and line.owner_name"
-                                        class="o_cb_line_meta small text-muted mt-1"
+                                        class="o_cb_line_meta small text-muted mt-1 d-flex align-items-center gap-1"
                                     >
-                                        <i class="fa fa-user me-1"/>
-                                        <t t-out="line.owner_name"/>
+                                        <i class="oi o_cb_ico_xs" data-icon="person"/>
+                                        <span><t t-out="line.owner_name"/></span>
                                     </div>
                                     <div
                                         t-if="!this.isInventory and this.state.groups.group_stock_multi_locations and this.state.picking.picking_type_code !== 'outgoing' and line.location_dest_name"
-                                        class="o_cb_line_meta small mt-1"
+                                        class="o_cb_line_meta small mt-1 d-flex align-items-center gap-1"
                                     >
-                                        <i class="fa fa-sign-in me-1"/>
+                                        <i class="oi o_cb_ico_xs" data-icon="login"/>
                                         <span t-att-class="{ 'fw-bold': line.location_processed }">
                                             <t t-out="line.location_dest_name"/>
                                         </span>
                                     </div>
                                     <div
                                         t-if="line.packaging_uom_name and line.packaging_uom_qty"
-                                        class="o_cb_line_meta small text-muted mt-1"
+                                        class="o_cb_line_meta small text-muted mt-1 d-flex align-items-center gap-1"
                                     >
-                                        <i class="fa fa-cubes me-1"/>
-                                        <t t-out="line.packaging_uom_qty"/> <t t-out="line.packaging_uom_name"/>
+                                        <i class="oi o_cb_ico_xs" data-icon="inventory_2"/>
+                                        <span><t t-out="line.packaging_uom_qty"/> <t t-out="line.packaging_uom_name"/></span>
                                     </div>
 
                                     <!-- Oversized monospace counter -->
@@ -254,7 +257,7 @@
                                         t-if="this.state.groups.group_tracking_lot and (line.package_name or line.result_package_name)"
                                         class="o_cb_line_pkg d-flex align-items-center gap-1 mt-1 small"
                                     >
-                                        <i class="fa fa-archive"/>
+                                        <i class="oi o_cb_ico_sm" data-icon="archive"/>
                                         <t t-if="line.package_name">
                                             <span><t t-out="line.package_name"/></span>
                                         </t>
@@ -284,7 +287,7 @@
                                             title="Generate lots or serial numbers"
                                             t-on-click.stop="() => this.openGenerateLotsModal(line)"
                                         >
-                                            <i class="fa fa-plus"/>
+                                            <i class="oi" data-icon="add"/>
                                         </button>
                                         <button
                                             type="button"
@@ -293,7 +296,7 @@
                                             title="Edit line"
                                             t-on-click.stop="() => this.openEditLine(line)"
                                         >
-                                            <i class="fa fa-pencil"/>
+                                            <i class="oi" data-icon="edit"/>
                                         </button>
                                     </div>
 
@@ -307,7 +310,7 @@
                                                 title="Remove unrequested zero line"
                                                 t-on-click.stop="() => this.removeInventoryLine(line)"
                                             >
-                                                <i class="fa fa-trash"/>
+                                                <i class="oi" data-icon="delete"/>
                                             </button>
                                             <button
                                                 t-if="this.isLineSelected(line) and !line.inventory_quantity_set"
@@ -360,7 +363,7 @@
                                                 title="Delete line"
                                                 t-on-click.stop="() => this.deleteTransferLine(line)"
                                             >
-                                                <i class="fa fa-trash"/>
+                                                <i class="oi" data-icon="delete"/>
                                             </button>
                                             <button
                                                 t-if="this.isLineSelected(line) and !this.isLineLocked(line) and line.qty_done &gt; 0"
@@ -462,8 +465,8 @@
                     <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
                         <div class="flex-grow-1 min-w-0">
                             <t t-if="this.state.editForm.isNew">
-                                <label class="form-label small text-muted mb-1">
-                                    <i class="fa fa-tag me-1"/> Product
+                                <label class="form-label small text-muted mb-1 d-flex align-items-center gap-1">
+                                    <i class="oi o_cb_ico_xs" data-icon="sell"/> Product
                                 </label>
                                 <div class="d-flex gap-2 mb-2">
                                     <input
@@ -492,7 +495,7 @@
                             </t>
                             <t t-else="">
                                 <div t-if="this.state.editForm.product_code" class="d-flex align-items-center gap-2 mb-1">
-                                    <i class="fa fa-tag text-muted"/>
+                                    <i class="oi o_cb_ico_sm text-muted" data-icon="sell"/>
                                     <span class="fw-medium"><t t-out="this.state.editForm.product_code"/></span>
                                 </div>
                                 <div class="o_cb_edit_prod_name">
@@ -548,7 +551,7 @@
                                 t-attf-class="btn o_cb_digi_btn {{ this.digipadFulfillClass }}"
                                 t-on-click="() => this.digipadFulfill()"
                             >
-                                <i t-if="this.digipadDiff === 0" class="fa fa-check"/>
+                                <i t-if="this.digipadDiff === 0" class="oi" data-icon="check"/>
                                 <t t-elif="this.digipadDiff &gt; 0">+<t t-out="this.fmtQty(this.digipadDiff)"/></t>
                                 <t t-else=""><t t-out="this.fmtQty(this.digipadDiff)"/></t>
                             </button>
@@ -569,8 +572,8 @@
                     <!-- Touch-sized Logistics Field Stack -->
                     <div class="o_cb_logistics_stack d-flex flex-column gap-3">
                         <div t-if="this.state.groups.group_stock_multi_locations and (this.isInventory or this.state.picking.picking_type_code !== 'incoming')">
-                            <label class="o_cb_field_label">
-                                <i class="fa fa-map-marker me-1"/>
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="location_on"/>
                                 <t t-if="this.isInventory">Location</t>
                                 <t t-else="">Source Location</t>
                             </label>
@@ -588,8 +591,8 @@
                         </div>
 
                         <div t-if="!this.isInventory and this.state.groups.group_stock_multi_locations and this.state.picking.picking_type_code !== 'outgoing'">
-                            <label class="o_cb_field_label">
-                                <i class="fa fa-map-marker me-1"/> Destination Location
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="location_on"/> Destination Location
                             </label>
                             <select
                                 class="form-select o_cb_touch_input"
@@ -604,9 +607,9 @@
                             </select>
                         </div>
 
-                        <div t-if="this.state.groups.group_production_lot and this.state.editForm.product_tracking !== 'none'">
-                            <label class="o_cb_field_label">
-                                <i class="fa fa-barcode me-1"/> Serial/Lot Number
+                        <div t-if="this.state.groups.group_production_lot and this.isTracked(this.state.editForm)">
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="barcode"/> Serial/Lot Number
                             </label>
                             <input
                                 type="text"
@@ -618,13 +621,13 @@
                         </div>
 
                         <div t-if="this.state.groups.group_tracking_lot">
-                            <label class="o_cb_field_label">
-                                <i class="fa fa-archive me-1"/>
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="archive"/>
                                 <t t-if="this.isInventory">Package</t>
                                 <t t-else="">Source Package</t>
                             </label>
                             <select
-                                class="form-select o_cb_touch_input"
+                                t-attf-class="form-select o_cb_touch_input {{ !this.state.editForm.package_id ? 'o_cb_select_placeholder' : '' }}"
                                 t-att-value="this.state.editForm.package_id || ''"
                                 t-on-change="(ev) => this.onEditFieldChange('package_id', ev.target.value ? Number(ev.target.value) : false)"
                             >
@@ -638,11 +641,11 @@
                         </div>
 
                         <div t-if="!this.isInventory and this.state.groups.group_tracking_lot">
-                            <label class="o_cb_field_label">
-                                <i class="fa fa-archive me-1"/> Destination Package
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="archive"/> Destination Package
                             </label>
                             <select
-                                class="form-select o_cb_touch_input"
+                                t-attf-class="form-select o_cb_touch_input {{ !this.state.editForm.result_package_id ? 'o_cb_select_placeholder' : '' }}"
                                 t-att-value="this.state.editForm.result_package_id || ''"
                                 t-on-change="(ev) => this.onEditFieldChange('result_package_id', ev.target.value ? Number(ev.target.value) : false)"
                             >
@@ -656,11 +659,11 @@
                         </div>
 
                         <div t-if="!this.isInventory and this.state.groups.group_tracking_lot">
-                            <label class="o_cb_field_label">
-                                <i class="fa fa-archive me-1"/> Destination Container Package
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="archive"/> Destination Container Package
                             </label>
                             <select
-                                class="form-select o_cb_touch_input"
+                                t-attf-class="form-select o_cb_touch_input {{ !this.state.editForm.outermost_result_package_id ? 'o_cb_select_placeholder' : '' }}"
                                 t-att-value="this.state.editForm.outermost_result_package_id || ''"
                                 t-on-change="(ev) => this.onEditFieldChange('outermost_result_package_id', ev.target.value ? Number(ev.target.value) : false)"
                             >
@@ -674,11 +677,11 @@
                         </div>
 
                         <div t-if="this.state.groups.group_tracking_owner">
-                            <label class="o_cb_field_label">
-                                <i class="fa fa-user me-1"/> Owner
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="person"/> Owner
                             </label>
                             <select
-                                class="form-select o_cb_touch_input"
+                                t-attf-class="form-select o_cb_touch_input {{ !this.state.editForm.owner_id ? 'o_cb_select_placeholder' : '' }}"
                                 t-att-value="this.state.editForm.owner_id || ''"
                                 t-on-change="(ev) => this.onEditFieldChange('owner_id', ev.target.value ? Number(ev.target.value) : false)"
                             >
@@ -711,8 +714,9 @@
                                     <div class="small">
                                         Available: <t t-out="q.available_quantity.toFixed(2)"/> / <t t-out="q.quantity.toFixed(2)"/> <t t-out="q.uom_name"/>
                                     </div>
-                                    <div t-if="q.lot_name" class="small text-muted">
-                                        <i class="fa fa-barcode me-1"/><t t-out="q.lot_name"/>
+                                    <div t-if="q.lot_name" class="small text-muted d-flex align-items-center gap-1">
+                                        <i class="oi o_cb_ico_xs" data-icon="barcode"/>
+                                        <span><t t-out="q.lot_name"/></span>
                                     </div>
                                 </button>
                             </t>
@@ -752,11 +756,18 @@
                             class="btn btn-secondary o_cb_action_sheet_btn d-flex align-items-center justify-content-center gap-2 mb-4"
                             t-on-click="() => this.toggleCountEntireLocations()"
                         >
-                            <i t-attf-class="fa {{ this.state.countEntireLocations ? 'fa-check-square-o text-primary' : 'fa-square-o' }}"/>
+                            <input
+                                type="checkbox"
+                                class="form-check-input m-0 pe-none"
+                                t-att-checked="this.state.countEntireLocations"
+                                readonly="readonly"
+                            />
                             <span>Count Entire Locations</span>
                         </button>
                         <div class="o_cb_section_divider">
-                            <span><i class="fa fa-print me-1"/> Print</span>
+                            <span class="d-inline-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_sm" data-icon="print"/> Print
+                            </span>
                         </div>
                         <div class="d-flex flex-column gap-2">
                             <button
@@ -770,7 +781,9 @@
                     </t>
                     <t t-else="">
                         <div class="o_cb_section_divider">
-                            <span><i class="fa fa-print me-1"/> Print</span>
+                            <span class="d-inline-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_sm" data-icon="print"/> Print
+                            </span>
                         </div>
                         <div class="d-flex flex-column gap-2 mb-4">
                             <button
@@ -819,10 +832,11 @@
                             <button
                                 t-if="this.state.picking.state !== 'done' and this.state.picking.state !== 'cancel'"
                                 type="button"
-                                class="btn btn-danger o_cb_action_sheet_btn"
+                                class="btn btn-danger o_cb_action_sheet_btn d-inline-flex align-items-center justify-content-center gap-2"
                                 t-on-click="() => this.openCancelDialog()"
                             >
-                                <i class="fa fa-trash me-2"/> Cancel Transfer
+                                <i class="oi" data-icon="delete"/>
+                                <span>Cancel Transfer</span>
                             </button>
                             <button
                                 t-if="this.state.picking.state === 'done'"

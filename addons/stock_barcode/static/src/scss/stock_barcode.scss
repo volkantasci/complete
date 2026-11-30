@@ -79,6 +79,87 @@
     justify-content: center;
 }
 
+.o_cb_home_banner .o_cb_banner_link {
+    color: var(--o-cb-teal);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.o_cb_home_banner .o_cb_banner_link:hover {
+    text-decoration: underline;
+}
+
+.o_cb_ico_xs {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.o_cb_ico_sm {
+    font-size: 1.05rem;
+    line-height: 1;
+}
+
+.o_cb_ico_xl {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.o_cb_prompt_icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.o_cb_sq_btn .oi,
+.o_cb_icon_btn .oi,
+.o_cb_digi_btn .oi {
+    font-size: 1.2rem;
+    line-height: 1;
+}
+
+.o_cb_gear_btn .oi {
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.o_cb_select_placeholder {
+    color: #9aa0a6;
+}
+
+.o_cb_header_main {
+    font-size: 0.96rem;
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+@media (max-width: 767.98px) {
+    .o_cb_header_main {
+        white-space: normal;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .o_cb_operations_kanban .o_cp_pager,
+    .o_cb_picking_kanban .o_cp_pager {
+        display: none !important;
+    }
+
+    .o_cb_operations_kanban .o_back_button,
+    .o_cb_picking_kanban .o_back_button {
+        min-width: 42px;
+        min-height: 42px;
+        border: 1px solid var(--o-cb-border);
+        border-radius: 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
 .o_cb_home_scan_zone {
     text-align: center;
 }
@@ -277,12 +358,6 @@
 
 .o_cb_clickable {
     cursor: pointer;
-}
-
-.o_cb_header_main {
-    font-size: 0.96rem;
-    font-weight: 500;
-    line-height: 1.25;
 }
 
 .o_cb_header_sub {

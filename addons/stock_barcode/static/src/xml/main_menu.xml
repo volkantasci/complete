@@ -13,7 +13,7 @@
                         title="Home Menu"
                         t-on-click="() => this.openAppLauncher()"
                     >
-                        <i class="oi oi-apps"/>
+                        <i class="oi" data-icon="apps"/>
                     </button>
                     <h2 class="o_cb_home_title mb-0 me-auto">Barcode Scanner</h2>
                     <button
@@ -23,7 +23,7 @@
                         title="Install Barcode App"
                         t-on-click="() => this.installPwa()"
                     >
-                        <i class="fa fa-download"/>
+                        <i class="oi" data-icon="download"/>
                     </button>
                     <button
                         t-if="this.state.isMobile or this.state.isStandalone"
@@ -32,7 +32,7 @@
                         title="Log out"
                         t-on-click="() => this.logout()"
                     >
-                        <i class="fa fa-sign-out"/>
+                        <i class="oi" data-icon="logout"/>
                     </button>
                 </div>
 
@@ -40,9 +40,9 @@
                 <div t-if="this.state.showDemoBanner" class="o_cb_home_banner alert alert-info d-flex align-items-start justify-content-between gap-2 mb-3">
                     <div class="small">
                         Download printable
-                        <a href="/stock_barcode/print_inventory_commands?barcode_type=demo_sheet" target="_blank" class="alert-link">sample barcodes</a>
+                        <a href="/stock_barcode/print_inventory_commands?barcode_type=demo_sheet" target="_blank" class="o_cb_banner_link">sample barcodes</a>
                         or
-                        <a href="/stock_barcode/print_inventory_commands?barcode_type=barcode_commands_and_operation_types" target="_blank" class="alert-link">command sheets</a>
+                        <a href="/stock_barcode/print_inventory_commands?barcode_type=barcode_commands_and_operation_types" target="_blank" class="o_cb_banner_link">command sheets</a>
                         to test warehouse scanning.
                     </div>
                     <button
@@ -62,7 +62,7 @@
                             t-on-click="() => this.toggleManualScanner()"
                         >
                             <div class="o_cb_barcode_art">
-                                <svg viewBox="0 0 180 110" width="160" height="98" aria-hidden="true">
+                                <svg viewBox="0 0 180 110" width="210" height="128" aria-hidden="true">
                                     <rect x="10" y="6" width="8" height="96" fill="currentColor"/>
                                     <rect x="23" y="6" width="6" height="82" fill="currentColor"/>
                                     <rect x="34" y="6" width="14" height="82" fill="currentColor"/>

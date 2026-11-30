@@ -70,21 +70,12 @@ export class BarcodePickingTypeKanbanController extends KanbanController {
     }
 
     async openRecord(record) {
-        const wh = record.data.warehouse_id && record.data.warehouse_id[1];
-        const title = wh ? `${wh}: ${record.data.name}` : record.data.name;
-        await this.actionService.doAction("stock_barcode.stock_picking_action_kanban", {
-            additionalContext: {
-                default_picking_type_id: record.resId,
-                search_default_picking_type_id: record.resId,
-                search_default_to_do_transfers: 1,
-                search_default_available: 1,
-            },
-            props: {
-                domain: [["picking_type_id", "=", record.resId]],
-            },
-            clearBreadcrumbs: false,
-            name: title,
-        });
+        const action = await this.orm.call(
+            "stock.picking.type",
+            "action_open_barcode_picking_list",
+            [[record.resId]]
+        );
+        await this.actionService.doAction(action, { clearBreadcrumbs: false });
     }
 }
 

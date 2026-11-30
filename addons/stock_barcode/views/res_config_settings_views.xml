@@ -52,21 +52,21 @@
                             name="%(stock_barcode.product_action_barcodes)d"
                             type="action"
                             string="Configure Product Barcodes"
-                            icon="oi-arrow-right"
+                            icon="arrow_forward"
                             class="btn-link p-0"
                         />
                         <button
                             name="action_print_barcode_commands_and_operation_types"
                             type="object"
                             string="Print barcode commands and operation types"
-                            icon="fa-print"
+                            icon="print"
                             class="btn-link p-0"
                         />
                         <button
                             name="action_print_storage_locations"
                             type="object"
                             string="Print storage locations"
-                            icon="fa-print"
+                            icon="print"
                             class="btn-link p-0"
                             groups="stock.group_stock_multi_locations"
                         />
@@ -74,7 +74,7 @@
                             name="action_print_barcode_demo_sheet"
                             type="object"
                             string="Print barcode demo sheet"
-                            icon="fa-print"
+                            icon="print"
                             class="btn-link p-0"
                             invisible="not stock_barcode_demo_active"
                         />

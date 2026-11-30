@@ -90,6 +90,7 @@ class StockPickingBarcode(models.Model):
             "name": _("Cancel Transfer"),
             "res_model": "stock_barcode.cancel.operation",
             "res_id": wiz.id,
+            "views": [[False, "form"]],
             "view_mode": "form",
             "target": "new",
         }
@@ -215,6 +216,12 @@ class StockPickingBarcode(models.Model):
                 demand = ml.quantity
 
             prod = ml.product_id
+            tracking_mode = prod.tracking if prod.tracking in ("lot", "serial") else "none"
+            show_lot = bool(ml.picked or ptype.show_reserved_sns)
+            visible_lot_id = (ml.lot_id.id or False) if show_lot else False
+            visible_lot_name = (
+                (ml.lot_id.name if ml.lot_id else (ml.lot_name or "")) if show_lot else ""
+            )
             lines.append({
                 "id": ml.id,
                 "move_id": move.id if move else False,
@@ -223,7 +230,7 @@ class StockPickingBarcode(models.Model):
                 "product_code": prod.default_code or "",
                 "product_barcode": prod.barcode or "",
                 "formatted_product_barcode": ml.formatted_product_barcode,
-                "product_tracking": prod.tracking,
+                "product_tracking": tracking_mode,
                 "has_image": bool(prod.image_128),
                 "image_url": (
                     f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
@@ -249,8 +256,8 @@ class StockPickingBarcode(models.Model):
                 "location_dest_name": ml.location_dest_id.complete_name,
                 "location_dest_barcode": ml.location_dest_id.barcode or "",
                 "location_processed": bool(ml.location_processed),
-                "lot_id": ml.lot_id.id or False,
-                "lot_name": ml.lot_id.name if ml.lot_id else (ml.lot_name or ""),
+                "lot_id": visible_lot_id,
+                "lot_name": visible_lot_name,
                 "package_id": ml.package_id.id or False,
                 "package_name": ml.package_id.name if ml.package_id else "",
                 "result_package_id": ml.result_package_id.id or False,
@@ -276,6 +283,7 @@ class StockPickingBarcode(models.Model):
         # Unreserved moves without move lines yet
         for move in self.move_ids.filtered(lambda m: m.state != "cancel" and not m.move_line_ids):
             prod = move.product_id
+            tracking_mode = prod.tracking if prod.tracking in ("lot", "serial") else "none"
             lines.append({
                 "id": f"move_{move.id}",
                 "move_id": move.id,
@@ -286,7 +294,7 @@ class StockPickingBarcode(models.Model):
                 "formatted_product_barcode": (
                     f"[{prod.barcode}]" if prod.barcode else _("No Barcode")
                 ),
-                "product_tracking": prod.tracking,
+                "product_tracking": tracking_mode,
                 "has_image": bool(prod.image_128),
                 "image_url": (
                     f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
@@ -498,7 +506,7 @@ class StockPickingBarcode(models.Model):
                 "barcode": p.barcode or "",
                 "uom_id": p.uom_id.id,
                 "uom_name": p.uom_id.name,
-                "tracking": p.tracking,
+                "tracking": p.tracking if p.tracking in ("lot", "serial") else "none",
                 "has_image": bool(p.image_128),
                 "image_url": f"/web/image/product.product/{p.id}/image_128" if p.image_128 else "",
             }
@@ -703,13 +711,15 @@ class StockPickingBarcode(models.Model):
         qty = float(quantity or 0.0)
         if not product.exists() or qty <= 0:
             raise UserError(_("Select a product and a positive quantity to scrap."))
-        scrap_loc = self.env["stock.location"].search(
-            [
-                ("scrap_location", "=", True),
-                ("company_id", "in", [False, self.company_id.id]),
-            ],
-            limit=1,
-        )
+        scrap_loc = self.company_id.scrap_location_id
+        if not scrap_loc:
+            scrap_loc = self.env["stock.location"].search(
+                [
+                    ("usage", "=", "inventory"),
+                    ("company_id", "in", [False, self.company_id.id]),
+                ],
+                limit=1,
+            )
         if not scrap_loc:
             raise UserError(_("No scrap location is configured for this company."))
         src_loc = (
@@ -720,9 +730,11 @@ class StockPickingBarcode(models.Model):
         scrap_move = self.env["stock.move"].create({
             "product_id": product.id,
             "product_uom_qty": qty,
+            "quantity": qty,
             "uom_id": product.uom_id.id,
             "location_id": src_loc.id,
             "location_dest_id": scrap_loc.id,
+            "company_id": self.company_id.id,
             "is_scrap": True,
             "origin": self.name,
             "picking_id": False,

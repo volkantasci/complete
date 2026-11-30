@@ -290,7 +290,7 @@ class StockBarcodeController(http.Controller):
                         "barcode": p.barcode or "",
                         "uom_id": p.uom_id.id,
                         "uom_name": p.uom_id.name,
-                        "tracking": p.tracking,
+                        "tracking": p.tracking if p.tracking in ("lot", "serial") else "none",
                         "is_storable": bool(p.is_storable),
                         "has_image": bool(p.image_128),
                     }

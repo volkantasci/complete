@@ -148,21 +148,21 @@ export class StockBarcodeClientAction extends Component {
     get scanPromptIcon() {
         if (this.isInventory) {
             if (this.state.groups.group_stock_multi_locations && !this.state.activeLocationId && !this.state.selectedLineId) {
-                return "fa-map-marker";
+                return "location_on";
             }
-            return "fa-tag";
+            return "sell";
         }
         if (this.mandatorySourceActive && !this.state.activeLocationId) {
-            return "fa-sign-out";
+            return "logout";
         }
         if (this.isTransferAllComplete) {
-            return "fa-check-circle";
+            return "check_circle";
         }
         const sel = this.selectedLine;
         if (sel && this.isLotHighlight(sel)) {
-            return "fa-barcode";
+            return "barcode";
         }
-        return "fa-tag";
+        return "sell";
     }
 
     get scanPromptText() {
@@ -325,11 +325,17 @@ export class StockBarcodeClientAction extends Component {
         return false;
     }
 
+    isTracked(line) {
+        return Boolean(
+            line && (line.product_tracking === "lot" || line.product_tracking === "serial")
+        );
+    }
+
     isTransferLineComplete(line) {
         if (line.demand <= 0 || line.qty_done < line.demand) {
             return false;
         }
-        if (line.product_tracking !== "none" && !line.lot_name) {
+        if (this.isTracked(line) && !line.lot_name) {
             return false;
         }
         return true;
@@ -355,7 +361,7 @@ export class StockBarcodeClientAction extends Component {
         return (
             !this.isInventory &&
             this.state.groups.group_production_lot &&
-            line.product_tracking !== "none" &&
+            this.isTracked(line) &&
             !line.lot_name &&
             line.qty_done > 0
         );
@@ -364,7 +370,7 @@ export class StockBarcodeClientAction extends Component {
     canGenerateLots(line) {
         return (
             this.state.groups.group_production_lot &&
-            line.product_tracking !== "none" &&
+            this.isTracked(line) &&
             this.state.picking.use_create_lots &&
             this.state.config.restrict_scan_tracking_number !== "mandatory"
         );
@@ -633,7 +639,7 @@ export class StockBarcodeClientAction extends Component {
         }
 
         // If a tracked line is currently selected, treat unknown code as new lot/serial when allowed
-        if (!this.isInventory && this.selectedLine && this.selectedLine.product_tracking !== "none" && this.state.picking.use_create_lots) {
+        if (!this.isInventory && this.selectedLine && this.isTracked(this.selectedLine) && this.state.picking.use_create_lots) {
             await this.handleLotScan(code, this.selectedLine.product_id);
             return;
         }
