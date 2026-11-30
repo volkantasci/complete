@@ -12,7 +12,7 @@
                     name="action_open_picking_client_action"
                     type="object"
                     class="oe_stat_button"
-                    icon="fa-barcode"
+                    icon="barcode"
                     string="Barcode"
                     groups="stock_barcode.group_barcode_user"
                 />
@@ -117,8 +117,10 @@
                                     <field name="partner_id"/>
                                 </div>
                                 <div class="d-flex align-items-center gap-2 flex-shrink-0 small">
-                                    <field name="scheduled_date" widget="date"/>
-                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field name="scheduled_date" options="{'show_time': false}"/>
+                                    <t t-if="record.user_id.raw_value">
+                                        <field name="user_id" widget="many2one_avatar_user"/>
+                                    </t>
                                 </div>
                             </div>
                             <div

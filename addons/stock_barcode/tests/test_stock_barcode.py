@@ -129,12 +129,59 @@ class TestStockBarcode(TransactionCase):
         ret_pick = self.env["stock.picking"].browse(ret_act["params"]["res_id"])
         self.assertTrue(ret_pick.exists())
 
-        # Cancel via wizard
+        # Cancel via wizard (verify F3: dynamic action includes views=[[False, 'form']])
         wiz_act = ret_pick.action_cancel_from_barcode()
+        self.assertEqual(wiz_act.get("views"), [[False, "form"]])
         wiz = self.env["stock_barcode.cancel.operation"].browse(wiz_act["res_id"])
         close_res = wiz.action_cancel_operation()
         self.assertTrue(close_res["infos"]["cancelled"])
         self.assertEqual(ret_pick.state, "cancel")
+
+        # Scrap action uses Odoo 20 company scrap_location_id (F3)
+        scrap_res = picking.cb_scrap_product(self.product.id, 1.0, self.stock_loc.id)
+        self.assertIn("data", scrap_res)
+
+        # Picking List action title & chips (F5)
+        list_act = self.out_type.action_open_barcode_picking_list()
+        self.assertEqual(list_act["name"], self.out_type.display_name)
+        self.assertNotIn("search_default_picking_type_id", list_act["context"])
+        self.assertEqual(list_act["context"].get("search_default_to_do_transfers"), 1)
+        self.assertEqual(list_act["context"].get("search_default_available"), 1)
+
+    def test_reserved_lot_hidden_when_show_reserved_sns_disabled_f4(self):
+        lot = self.env["stock.lot"].create({
+            "name": "LOT-RES-001",
+            "product_id": self.tracked_product.id,
+            "company_id": self.company.id,
+        })
+        self.env["stock.quant"]._update_available_quantity(
+            self.tracked_product, self.stock_loc, 1.0, lot_id=lot
+        )
+        self.out_type.show_reserved_sns = False
+        picking = self.env["stock.picking"].create({
+            "picking_type_id": self.out_type.id,
+            "location_id": self.stock_loc.id,
+            "location_dest_id": self.customer_loc.id,
+            "move_ids": [
+                Command.create({
+                    "product_id": self.tracked_product.id,
+                    "product_uom_qty": 1.0,
+                    "uom_id": self.tracked_product.uom_id.id,
+                    "location_id": self.stock_loc.id,
+                    "location_dest_id": self.customer_loc.id,
+                }),
+            ],
+        })
+        picking.action_confirm()
+        picking.action_assign()
+        data_hidden = picking._get_stock_barcode_data()["data"]
+        self.assertEqual(data_hidden["lines"][0]["lot_name"], "")
+        self.assertEqual(data_hidden["lines"][0]["product_tracking"], "serial")
+
+        self.out_type.show_reserved_sns = True
+        data_shown = picking._get_stock_barcode_data()["data"]
+        self.assertEqual(data_shown["lines"][0]["lot_name"], "LOT-RES-001")
+        self.out_type.show_reserved_sns = False
 
     def test_scan_command_barcodes_and_filter(self):
         picking = self.env["stock.picking"].create({
@@ -357,9 +404,14 @@ class TestStockBarcodeHTTPAndUI(HttpCase):
                 document.querySelector(".o_cb_manual_drawer button[type='submit']").click();
                 await waitFor(".o_cb_line_selected .o_cb_btn_plus1");
 
-                // S5: Open Line Edit Form & test Digipad (+1)
-                document.querySelector(".o_cb_line_selected .fa-pencil").closest("button").click();
+                // S5: Open Line Edit Form (verify F1 Material icon & F2 no Serial/Lot on untracked)
+                const editBtn = document.querySelector(".o_cb_line_selected [data-icon='edit']")
+                    .closest("button");
+                editBtn.click();
                 await waitFor(".o_cb_digipad .o_cb_digi_btn");
+                const lotLabel = Array.from(document.querySelectorAll(".o_cb_field_label"))
+                    .find((el) => el.textContent.includes("Serial/Lot Number"));
+                if (lotLabel) throw new Error("Untracked line wrongly showed Serial/Lot Number");
                 const sel = ".o_cb_digipad .o_cb_digi_btn";
                 const digiBtns = Array.from(document.querySelectorAll(sel));
                 const plus1 = digiBtns.find((b) => b.textContent.trim() === "+1");
@@ -370,7 +422,7 @@ class TestStockBarcodeHTTPAndUI(HttpCase):
                 confirmBtn.click();
                 await waitFor(".o_cb_line_card");
 
-                // S6: Open Actions & Print sheet
+                // S6: Open Actions & Print sheet and verify Cancel Transfer opens wizard (F3)
                 document.querySelector(".o_cb_gear_btn").click();
                 await waitFor(".o_cb_action_sheet_btn");
                 document.querySelector(".o_cb_gear_btn").click();

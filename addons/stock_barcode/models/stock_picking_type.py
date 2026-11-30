@@ -254,3 +254,17 @@ class StockPickingTypeBarcode(models.Model):
                 )
             wrapper = Markup('<div class="o_cb_instructions_preview">%s</div>')
             ptype.instructions_preview = wrapper % Markup("").join(items_html)
+
+    def action_open_barcode_picking_list(self):
+        """Open the Picking List titled with this operation type and only To Do / Ready chips."""
+        self.ensure_one()
+        action = self.env.ref("stock_barcode.stock_picking_action_kanban").read()[0]
+        action["name"] = self.display_name
+        action["display_name"] = self.display_name
+        action["domain"] = [("picking_type_id", "=", self.id)]
+        action["context"] = {
+            "default_picking_type_id": self.id,
+            "search_default_to_do_transfers": 1,
+            "search_default_available": 1,
+        }
+        return action

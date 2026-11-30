@@ -48,7 +48,7 @@ class StockQuantBarcode(models.Model):
                 "formatted_product_barcode": (
                     f"[{prod.barcode}]" if prod.barcode else _("No Barcode")
                 ),
-                "product_tracking": prod.tracking,
+                "product_tracking": prod.tracking if prod.tracking in ("lot", "serial") else "none",
                 "has_image": bool(prod.image_128),
                 "image_url": (
                     f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
