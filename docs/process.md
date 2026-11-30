@@ -65,7 +65,16 @@ A lint step rejects code in specs, copied text, and file paths of the reference 
 
 ## Additional delivery tracks
 
-Alongside the clean-room Enterprise-spec track above, Complete uses two additional tracks where Enterprise material is never consulted at all:
+Alongside the full pixel-measured clean-room track above (used for foundational shell and view frameworks such as `web_enterprise` and `web_gantt`), Complete uses three additional tracks tailored to each module's UX surface:
+
+### Track A-UX: Pragmatic Visual & UX Parity Clean Room (`addons/`, `track: clean_room`)
+
+Used for user-facing Enterprise applications, custom Owl screens, kiosks, editors, and OCA-backed UX upgrades where matching Odoo Enterprise's battle-tested visual layout and ergonomics is essential, without spending dozens of hours on hundreds of sub-pixel computed-style probes:
+
+- **Full role separation stays intact.** A separate isolated **Analyst** session runs inside the specification repository, captures desktop (`1600×900`) and mobile (`390×844`) reference screenshots (`screens/`) of every primary screen, toolbar, card, dialog, popover, and state on the live EE instance, and writes `meta.yaml`, `spec.md`, `model.md`, `acceptance.md`, and `screens/index.md` in clean spec language (no EE source code, no EE file paths, no copied text ≥ 40 chars; verified by `spec_lint` and `tools.package_hash`).
+- **Focused on visual layout and UX journeys.** Instead of exhaustive computed-style probe matrices, the Analyst documents the visual hierarchy, component anatomy, responsive behaviour, active theme colour roles, icons, keyboard/touch flows, and business rules clearly enough for a blind implementer to reproduce the screen and workflow faithfully.
+- **Blind implementation.** A separate **Implementer** session in `complete/` reads only the approved spec package and its `screens/*.png` images, writes or refactors clean AGPL-3 code/templates/SCSS with own wording and active theme tokens (zero vendor upsells or licensing), adds Odoo 20 backend + headless Chrome UI tests + dark-mode checks, and captures matching Complete screenshots.
+- **Side-by-side verification.** A separate **Verifier** session compares EE and Complete side-by-side across screenshots and live workflows, runs full `provenance_check` (≤ 5 % overlap ratio, < 5 consecutive lines), and applies the **user-noticeable stop rule**: any layout, control, or workflow difference a user notices in normal use returns for rework; 1–2 px sub-pixel trivia or EE quirks do not block approval.
 
 ### Track B: OCA module ports (`oca/`)
 
