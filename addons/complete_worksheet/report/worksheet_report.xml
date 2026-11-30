@@ -1,0 +1,54 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_report_complete_worksheet" model="ir.actions.report">
+        <field name="name">Worksheet Report</field>
+        <field name="model">complete.worksheet.entry</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_worksheet.report_worksheet_entry_doc</field>
+        <field name="binding_model_id" ref="model_complete_worksheet_entry"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_worksheet_entry_doc">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2 t-field="doc.name"/>
+                        <p>
+                            <strong>Template:</strong> <span t-field="doc.template_id.name"/><br/>
+                            <strong>Technician:</strong> <span t-field="doc.user_id.name"/><br/>
+                            <t t-if="doc.partner_id">
+                                <strong>Customer:</strong> <span t-field="doc.partner_id.name"/><br/>
+                            </t>
+                            <strong>Status:</strong> <span t-field="doc.state"/>
+                        </p>
+                        <table class="table table-sm o_main_table">
+                            <thead>
+                                <tr>
+                                    <th>Question</th>
+                                    <th>Answer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="doc.answer_ids" t-as="ans">
+                                    <td><span t-field="ans.question_name"/></td>
+                                    <td><span t-field="ans.display_answer"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div t-if="doc.notes" class="mt-3">
+                            <strong>Notes:</strong>
+                            <p t-field="doc.notes"/>
+                        </div>
+                        <div t-if="doc.signed_by" class="mt-4">
+                            <strong>Signed by:</strong> <span t-field="doc.signed_by"/>
+                            (<span t-field="doc.signed_on"/>)
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

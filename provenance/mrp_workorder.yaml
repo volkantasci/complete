@@ -1,0 +1,33 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: mrp_workorder
+track: original
+design_doc: docs/modules/operations/ee_operations_wave1.md
+public_sources:
+- Odoo 20 Community mrp, mrp.production, mrp.workorder, mrp.workcenter, mrp.routing.workcenter,
+  and stock.scrap APIs
+- OCA quality_control_oca and mrp_workorder_last_worker 20.0 APIs
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0272
+  longest_run: 1
+  reviewed_matches:
+  - file: addons/mrp_workorder/models/mrp_workorder.py
+    line: 8
+    reason: standard Odoo mrp.routing.workcenter inherit declaration
+  - file: addons/mrp_workorder/models/mrp_workorder.py
+    line: 20
+    reason: standard Odoo mrp.production inherit declaration
+  - file: addons/mrp_workorder/static/src/xml/shop_floor_app.xml
+    line: 47
+    reason: standard Bootstrap card header markup
+  - file: addons/mrp_workorder/views/mrp_workorder_views.xml
+    line: 5
+    reason: standard Odoo ir.actions.client XML field
+dates:
+  implemented: '2026-11-30'
+  verified: '2026-11-30'
+approvals:
+- 'owner: Sprint 3 Operations & Field Wave 1 scope approved (2026-11-30)'
+- 'odoo_tests: PASS (16/16 incl. headless Chrome Barcode & Shop Floor UI tests on Odoo 20)'

@@ -41,6 +41,8 @@ COMPATIBILITY_NAMES = frozenset({
     "planning",
     "sale_subscription",
     "sign",
+    "stock_barcode",
+    "mrp_workorder",
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

@@ -14,6 +14,8 @@ COMPLETE_SETTINGS_MODULE_MAP = {
     "currency_rate_live": "currency_rate_update",
     "account_batch_payment": "account_payment_order",
     "sale_commission": "sale_commission_oca",
+    "quality_control_worksheet": "complete_worksheet",
+    "maintenance_worksheet": "complete_worksheet",
 }
 
 

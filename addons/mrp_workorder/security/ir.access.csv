@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+complete_op_step_tmpl_user,Operation Step Template: mrp user,complete.operation.step.template,mrp.group_mrp_user,r,
+complete_op_step_tmpl_mgr,Operation Step Template: mrp manager,complete.operation.step.template,mrp.group_mrp_manager,crud,
+complete_wo_step_user,Workorder Step: mrp user,complete.workorder.step,mrp.group_mrp_user,cru,
+complete_wo_step_mgr,Workorder Step: mrp manager,complete.workorder.step,mrp.group_mrp_manager,crud,
+complete_wo_step_company,Workorder Step: own companies,complete.workorder.step,,crud,"[('company_id', 'in', company_ids)]"
