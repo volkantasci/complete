@@ -14,6 +14,11 @@
     background-color: var(--o-cohort-surface);
     color: var(--o-cohort-text);
 
+    .o_cohort_body {
+        min-height: 100%;
+        height: 100%;
+    }
+
     .o_cohort_toolbar {
         background-color: var(--o-cohort-surface);
 
@@ -145,24 +150,36 @@
 
     @media (max-width: 575.98px) {
         .o_cohort_table {
+            thead th,
+            tfoot td {
+                padding: 6px 4px;
+            }
+
             .o_cohort_col_start {
-                min-width: 86px;
+                min-width: 72px;
+                width: 72px;
                 white-space: normal;
             }
 
             .o_cohort_col_measure {
-                min-width: 62px;
+                min-width: 50px;
+                width: 50px;
             }
 
             .o_cohort_col_offset,
             .o_cohort_cell_pct {
-                min-width: 66px;
-                width: 66px;
+                min-width: 65px;
+                width: 65px;
+                padding: 3px !important;
             }
 
             .o_cohort_cell_date {
                 white-space: normal;
-                padding: 6px;
+                padding: 6px 4px;
+            }
+
+            .o_cohort_cell_value {
+                padding: 6px 4px;
             }
 
             .o_cohort_filler_col,
