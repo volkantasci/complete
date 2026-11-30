@@ -6,6 +6,7 @@ import {
     Component,
     markup,
     onMounted,
+    onPatched,
     onWillDestroy,
     onWillStart,
     proxy,
@@ -63,7 +64,12 @@ export class CompleteShopFloorAction extends Component {
         this.lastSyncMs = Date.now();
         this._pendingPictureStep = null;
         this._resizeObserver = null;
+        this._observedTopbarEl = null;
         this._tickInterval = null;
+        this._onWindowResize = () => {
+            this._ensureOverflowObserver();
+            this._measureOverflow();
+        };
 
         this.state = proxy({
             loading: true,
@@ -209,22 +215,33 @@ export class CompleteShopFloorAction extends Component {
 
         onMounted(() => {
             window.addEventListener("keydown", this._onKeyDown);
+            window.addEventListener("resize", this._onWindowResize);
             this.barcodePlugin.bus.addEventListener("barcode_scanned", this._onBarcodeScanned);
             this._tickInterval = window.setInterval(() => {
                 this.state.nowTick = Date.now();
             }, 1000);
-            this._setupOverflowObserver();
+            this._ensureOverflowObserver();
             this._scheduleMeasureOverflow();
+        });
+
+        onPatched(() => {
+            this._ensureOverflowObserver();
+            if (!this.state.showOnboarding && this.state.config.has_workorders) {
+                this._measureOverflow();
+            }
         });
 
         onWillDestroy(() => {
             window.removeEventListener("keydown", this._onKeyDown);
+            window.removeEventListener("resize", this._onWindowResize);
             this.barcodePlugin.bus.removeEventListener("barcode_scanned", this._onBarcodeScanned);
             if (this._tickInterval) {
                 window.clearInterval(this._tickInterval);
             }
             if (this._resizeObserver) {
                 this._resizeObserver.disconnect();
+                this._resizeObserver = null;
+                this._observedTopbarEl = null;
             }
         });
     }
@@ -557,17 +574,32 @@ export class CompleteShopFloorAction extends Component {
         window.localStorage.setItem(this._storageKey("active_tab"), String(tabId));
     }
 
-    _setupOverflowObserver() {
+    _ensureOverflowObserver() {
         const topbar = this.desktopTopbarRef();
         if (!topbar || typeof ResizeObserver === "undefined") {
+            if (this._resizeObserver) {
+                this._resizeObserver.disconnect();
+                this._resizeObserver = null;
+                this._observedTopbarEl = null;
+            }
             return;
         }
+        if (this._observedTopbarEl === topbar && this._resizeObserver) {
+            return;
+        }
+        if (this._resizeObserver) {
+            this._resizeObserver.disconnect();
+        }
+        this._observedTopbarEl = topbar;
         this._resizeObserver = new ResizeObserver(() => this._measureOverflow());
         this._resizeObserver.observe(topbar);
     }
 
     _scheduleMeasureOverflow() {
-        window.requestAnimationFrame(() => this._measureOverflow());
+        window.requestAnimationFrame(() => {
+            this._ensureOverflowObserver();
+            this._measureOverflow();
+        });
     }
 
     _measureOverflow() {
@@ -580,8 +612,8 @@ export class CompleteShopFloorAction extends Component {
             return;
         }
         // Reserve space for Overview, My WO, divider, Add/+, search bar, optional pager, burger menu
-        const rightReserve = (this.showPager ? 470 : 380) + (this.hasBackHistory ? 48 : 0);
-        const fixedTabsReserve = 225;
+        const rightReserve = (this.showPager ? 490 : 416) + (this.hasBackHistory ? 48 : 0);
+        const fixedTabsReserve = 245;
         let available = totalW - rightReserve - fixedTabsReserve;
         const wcs = this.configuredWorkcenters;
         let fit = 0;
@@ -598,7 +630,9 @@ export class CompleteShopFloorAction extends Component {
         if (fit === wcs.length && available < 58 && fit > 0) {
             fit -= 1;
         }
-        this.state.visibleWcCount = fit;
+        if (this.state.visibleWcCount !== fit) {
+            this.state.visibleWcCount = fit;
+        }
     }
 
     // -----------------------------------------------------------------------
@@ -1400,7 +1434,11 @@ export class CompleteShopFloorAction extends Component {
                     close_mo: Boolean(wo.is_last_unfinished_wo && wo.auto_close),
                 },
             });
-            if (res && res.action) {
+            if (
+                res &&
+                res.action &&
+                (res.action.target === "new" || res.action.type === "ir.actions.report")
+            ) {
                 await this.action.doAction(res.action, {
                     onClose: () => this.refreshState(),
                 });
@@ -1422,7 +1460,11 @@ export class CompleteShopFloorAction extends Component {
                 action_name: "produce_mo",
                 payload: { production_id: mo.id },
             });
-            if (res && res.action) {
+            if (
+                res &&
+                res.action &&
+                (res.action.target === "new" || res.action.type === "ir.actions.report")
+            ) {
                 await this.action.doAction(res.action, {
                     onClose: () => this.refreshState(),
                 });
@@ -1502,9 +1544,23 @@ export class CompleteShopFloorAction extends Component {
     async onOptScrap() {
         const prodId = this._optProductionId();
         this.closeModal();
+        const scrapDomain = [
+            "&",
+            "&",
+            "|",
+            ["raw_material_production_id", "=", prodId],
+            ["production_id", "=", prodId],
+            ["is_scrap", "=", true],
+            ["state", "=", "done"],
+        ];
+        const beforeScrapIds = await this.orm.search("stock.move", scrapDomain);
         const action = await this.orm.call("mrp.production", "action_scrap", [[prodId]]);
         await this.action.doAction(action, {
             onClose: async () => {
+                const afterScrapIds = await this.orm.search("stock.move", scrapDomain);
+                if (afterScrapIds.some((id) => !beforeScrapIds.includes(id))) {
+                    this.notification.add("Scrap order validated.", { type: "success" });
+                }
                 await this.refreshState();
             },
         });

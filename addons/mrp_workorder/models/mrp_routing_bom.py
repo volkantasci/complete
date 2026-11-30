@@ -36,9 +36,7 @@ class MrpRoutingWorkcenter(models.Model):
         mrp_types = self.env["stock.picking.type"].search([("code", "=", "mrp_operation")])
         for op in self:
             op_company = op.company_id
-            company_types = mrp_types.filtered(
-                lambda t, c=op_company: not c or t.company_id == c
-            )
+            company_types = mrp_types.filtered(lambda t, c=op_company: not c or t.company_id == c)
             op.default_picking_type_ids = company_types or mrp_types
 
     def write(self, vals):

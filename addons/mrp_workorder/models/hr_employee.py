@@ -249,7 +249,7 @@ class HrEmployee(models.Model):
                     {
                         "id": wc.id,
                         "name": wc.name,
-                        "color": (wc.id % 11) + 1,
+                        "color": ((wc.id - 1) % 11) + 1,
                         "duration": round(total_min, 4),
                         "open_count": len(logs),
                         "ongoing": True,

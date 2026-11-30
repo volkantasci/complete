@@ -521,7 +521,11 @@ class MrpWorkorder(models.Model):
             policy = mo.picking_type_id.create_backorder
             if policy == "ask":
                 mo.qty_producing = produced_qty
-                return mo._action_generate_backorder_wizard(mo)
+                return mo.with_context(
+                    sf_workorder_id=self.id,
+                    sf_close_mo=bool(self.is_last_unfinished_wo and mo.picking_type_auto_close),
+                    mrp_display=bool(self.env.context.get("mrp_display")),
+                )._action_generate_backorder_wizard(mo)
             if policy == "always":
                 mo.qty_producing = produced_qty
                 mo._split_productions({mo: [produced_qty, mo.product_qty - produced_qty]})

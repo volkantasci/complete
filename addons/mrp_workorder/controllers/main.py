@@ -932,7 +932,9 @@ class ShopFloorController(http.Controller):
                 if not mo.qty_producing:
                     mo.qty_producing = wo.qty_produced or mo.product_qty
                 close_res = mo.button_mark_done()
-                if isinstance(close_res, dict):
+                if isinstance(close_res, dict) and (
+                    close_res.get("target") == "new" or close_res.get("type") == "ir.actions.report"
+                ):
                     return {"action": close_res}
             return {"status": "done"}
 
@@ -943,7 +945,9 @@ class ShopFloorController(http.Controller):
             if not mo.qty_producing:
                 mo.qty_producing = mo.product_qty
             res = mo.button_mark_done()
-            if isinstance(res, dict):
+            if isinstance(res, dict) and (
+                res.get("target") == "new" or res.get("type") == "ir.actions.report"
+            ):
                 return {"action": res}
             return {"status": "done"}
 
