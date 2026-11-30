@@ -1,24 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: spreadsheet_edition
-track: original
-design_doc: docs/modules/platform/platform_views.md
-public_sources:
-  - "Approved Track A-UX clean-room specification slices/007-spreadsheet (package_sha256: a4f3db5824843cadefa1a42a5cffeae4cde27eea1d6e8c967ecc5d5be02be864)"
-  - "Odoo 20 Community spreadsheet, o-spreadsheet v20.0.6, mail, bus, and web APIs"
+track: clean_room
+slice: 007-spreadsheet
+spec_sha256: a4f3db5824843cadefa1a42a5cffeae4cde27eea1d6e8c967ecc5d5be02be864
+ee_build: "20261106"
 implementer_sessions:
   - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 87ad930c-b71b-4dc1-b5aa-a038fa1e43b8
 overlap:
   ratio: 0.0480
   longest_run: 3
   reviewed_matches:
     - category: spec-mandated compatibility identifiers (model.md)
-      summary: spreadsheet.revision, spreadsheet.cell.thread, spreadsheet.mixin fields/RPCs, /spreadsheet/* HTTP routes, WebSocket channel hook, client action tags, and o-spreadsheet registry keys
+      summary: spreadsheet.revision, spreadsheet.cell.thread, spreadsheet.mixin fields/RPCs, /spreadsheet/* HTTP routes, WebSocket channel hook, client action tags, and o-spreadsheet registry/side-panel IDs
     - category: standard Odoo OWL/QWeb and ORM boilerplate
-      summary: standard Owl component declarations, generic o-spreadsheet Model/registry hooks, and Odoo model/view boilerplate
+      summary: standard Owl component declarations, generic o-spreadsheet Model/registry hooks, UI labels, and Odoo model/view boilerplate
+audit_log_sha256: d1f57af1818c76b673f4f33dc64b2a7c74cba4ee8468a39bb9cf1d60b82ce5f4
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst b2bfb813-e692-4ff5-852d-614d1120ff12, Verifier R1 18d7516a-3270-4a25-994e-d1aa95a65102, Verifier R2 87ad930c-b71b-4dc1-b5aa-a038fa1e43b8)"
 dates:
   spec_approved: "2026-11-30"
   implemented: "2026-11-30"
   verified: "2026-11-30"
 approvals:
-  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); pending isolated Verifier sign-off"
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"
+  - "verifier_r2: PASS — 10/10 acceptance scenarios (A1-A10: 9 visual, 1 backend), F1-F8 & R1 P1-P2 resolved, 13 side-by-side screens verified (complete-specs commit 51c6953)"
+  - "odoo_tests: PASS — 19/19 fast without-demo tests + 21/21 fresh --without-demo=all & --with-demo verifier tests across spreadsheet_edition, spreadsheet_dashboard_edition, spreadsheet_edition_account, complete_spreadsheet"
