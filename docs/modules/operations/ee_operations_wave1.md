@@ -14,7 +14,7 @@ close the Operations & Field Enterprise gap on Odoo 20 Community:
      Inventory Adjustment** modal, operational command barcodes (`OCDMENU`, `OBTVALI`, `OBTPACK`,
      `OCDCANC`, `OBTSCRA`, `OBTRETU`, `OBTPRSL`, `OBTPROP`, `OBTAPPLY`, `OBTWREV`, `OBTUPCK`),
      dynamic ReportLab Code128 PDF sheets, and `complete.barcode.scan.log` audit trail.
-2. **`mrp_workorder`** (Apps Store: **Shop Floor**, replaces CE `base.module_mrp_workorder` stub; Track A-UX visual & UX parity in slice `004-mrp-shop-floor`):
+2. **`mrp_workorder`** (Apps Store: **Shop Floor**, replaces CE `base.module_mrp_workorder` stub; **Track A-UX verified 15/15 side-by-side** in slice `004-mrp-shop-floor`):
    - Full-screen Owl 3 **Shop Floor** workspace (`mrp_display`, route `/odoo/shop-floor`)
      with first-load workcenter onboarding illustration, Overview (All MO), My WO,
      color-coded workcenter tabs (with blocked danger indicator and automatic overflow
