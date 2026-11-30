@@ -1,6 +1,10 @@
-Timesheets (Grid, Timer & Validation)
-=====================================
+# Timesheets (`timesheet_grid`)
 
-AGPL-3.0-only Timesheets application for Odoo 20 Community built on ``hr_timesheet``,
-``complete_web_grid``, ``timer``, and OCA timesheet extensions. Provides weekly/monthly
-editable timesheet grids, live per-user start/stop timers, and manager validation locks.
+Clean-room AGPL-3.0-only Timesheets Grid application for Complete on Odoo 20 Community.
+
+Delivers full visual and UX parity for **My Timesheets**, **All Timesheets**,
+**To Validate** (**Last Period** and **All Timesheets**), the global navbar
+**Timesheets Systray** live timer popover (`Shift+R` / `Alt+Shift+R`), manager
+validation and last-validated-date locking, **Merge Timesheets**, Timesheets Settings
+(Time Rounding, Timesheets Assistant, Employee & Approver Reminders), automated
+reminder crons, and dark-theme / mobile responsiveness.

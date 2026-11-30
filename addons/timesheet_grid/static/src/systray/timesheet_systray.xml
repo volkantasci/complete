@@ -1,0 +1,309 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="timesheet_grid.TimesheetSystray">
+        <div t-if="this.isVisible" class="o_ts_systray_wrap position-relative d-flex align-items-center">
+            <button
+                type="button"
+                class="o_ts_systray_btn"
+                t-att-class="{
+                    'o_ts_systray_open': this.state.open,
+                    'o_ts_systray_active': this.isSessionActive,
+                }"
+                title="Timesheets Timer (Shift+R)"
+                aria-label="Timesheets Timer"
+                t-on-click.stop="this.togglePopover"
+            >
+                <svg class="o_ts_play_svg" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                    <circle
+                        cx="10"
+                        cy="10"
+                        r="9"
+                        t-att-fill="this.isSessionActive ? '#198754' : '#dc3545'"
+                    />
+                    <polygon points="8,6 14.5,10 8,14" fill="#ffffff"/>
+                </svg>
+            </button>
+
+            <!-- Popover (400px desktop / bottom sheet mobile) -->
+            <div
+                t-if="this.state.open"
+                class="o_ts_systray_popover shadow"
+                t-att-class="{ 'o_ts_systray_mobile': this.isMobile }"
+                t-on-click.stop="() => {}"
+                t-on-keydown="this.onFormKeydown"
+            >
+                <!-- S11: Idle / Checked-out state -->
+                <t t-if="!this.isSessionActive">
+                    <div class="o_ts_idle_body">
+                        <div class="o_ts_idle_greeting">
+                            <t t-if="this.sessionsToday.length">
+                                <div class="o_ts_idle_name">
+                                    Welcome back <t t-out="this.employeeName"/>!
+                                </div>
+                            </t>
+                            <t t-else="">
+                                <div class="o_ts_idle_sub">Welcome,</div>
+                                <div class="o_ts_idle_name">
+                                    <t t-out="this.employeeName"/>.
+                                </div>
+                            </t>
+                        </div>
+
+                        <div t-if="this.sessionsToday.length" class="o_ts_session_intervals">
+                            <t t-foreach="this.sessionsToday" t-as="sess" t-key="sess_index">
+                                <div class="o_ts_interval_row">
+                                    <span t-out="`${sess.startLabel} – ${sess.endLabel}`"/>
+                                    <span class="o_ts_mono" t-out="this.formatIntervalDur(sess.seconds)"/>
+                                </div>
+                            </t>
+                        </div>
+
+                        <div class="o_ts_today_summary">
+                            <span>Today</span>
+                            <span class="o_ts_mono" t-out="this.totalSessionFormatted"/>
+                        </div>
+
+                        <button
+                            type="button"
+                            class="btn btn-primary w-100 o_ts_start_session_btn"
+                            t-on-click="this.onStartSession"
+                        >
+                            <span>Start Session</span>
+                            <i class="oi ms-2" data-icon="login"/>
+                        </button>
+                    </div>
+                </t>
+
+                <!-- S2: Active running session state -->
+                <t t-else="">
+                    <div class="o_ts_pop_header">
+                        <span class="o_ts_pop_title">Timesheets</span>
+                        <button
+                            t-if="this.displayAssistant"
+                            type="button"
+                            class="o_ts_assistant_link"
+                            t-on-click="this.onOpenAssistant"
+                        >
+                            Open Assistant
+                        </button>
+                    </div>
+
+                    <div class="o_ts_pop_form">
+                        <!-- Description -->
+                        <div class="o_ts_form_row">
+                            <span class="o_ts_field_icon" title="Description">
+                                <i class="oi" data-icon="chat_bubble"/>
+                            </span>
+                            <input
+                                type="text"
+                                class="o_ts_inline_input o_ts_desc_input"
+                                placeholder="What did you work on?"
+                                t-ref="this.descInputRef"
+                                t-att-value="this.state.description"
+                                t-on-input="(ev) => { this.state.description = ev.target.value; }"
+                                t-on-keydown="this.onDescKeydown"
+                            />
+                        </div>
+
+                        <!-- Project selector -->
+                        <div class="o_ts_form_row position-relative">
+                            <span class="o_ts_field_icon" title="Project">
+                                <i class="oi" data-icon="checklist"/>
+                            </span>
+                            <input
+                                type="text"
+                                class="o_ts_inline_input o_ts_project_input"
+                                placeholder="Project..."
+                                t-att-value="this.state.projectQuery"
+                                t-on-focus="this.onProjectFocus"
+                                t-on-input="this.onProjectInput"
+                            />
+                            <div t-if="this.state.projectMenuOpen and this.state.projectChoices.length" class="o_ts_ac_menu shadow-sm">
+                                <t t-foreach="this.state.projectChoices" t-as="pr" t-key="pr[0]">
+                                    <button
+                                        type="button"
+                                        class="o_ts_ac_item"
+                                        t-on-mousedown.prevent="() => this.selectProject(pr[0], pr[1])"
+                                        t-out="pr[1]"
+                                    />
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Task selector -->
+                        <div class="o_ts_form_row position-relative">
+                            <span class="o_ts_field_icon"/>
+                            <input
+                                type="text"
+                                class="o_ts_inline_input o_ts_task_input"
+                                placeholder="Task..."
+                                t-att-disabled="!this.state.projectId"
+                                t-att-value="this.state.taskQuery"
+                                t-on-focus="this.onTaskFocus"
+                                t-on-input="this.onTaskInput"
+                            />
+                            <div t-if="this.state.taskMenuOpen and this.state.taskChoices.length" class="o_ts_ac_menu shadow-sm">
+                                <t t-foreach="this.state.taskChoices" t-as="tk" t-key="tk[0]">
+                                    <button
+                                        type="button"
+                                        class="o_ts_ac_item"
+                                        t-on-mousedown.prevent="() => this.selectTask(tk[0], tk[1])"
+                                        t-out="tk[1]"
+                                    />
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Live ticking duration -->
+                        <div class="o_ts_form_row">
+                            <span class="o_ts_field_icon" title="Duration">
+                                <i class="oi" data-icon="schedule"/>
+                            </span>
+                            <input
+                                type="text"
+                                class="o_ts_inline_input o_ts_duration_input o_ts_mono"
+                                t-att-value="this.liveDurationText"
+                                t-on-focus="this.onDurationFocus"
+                                t-on-input="this.onDurationInput"
+                                t-on-blur="this.onDurationBlur"
+                            />
+                        </div>
+
+                        <!-- Create & Reset buttons -->
+                        <div class="o_ts_form_actions">
+                            <button
+                                type="button"
+                                class="btn btn-primary btn-sm o_ts_create_btn"
+                                t-att-disabled="this.state.saving"
+                                t-on-click="this.onCreateEntry"
+                            >
+                                Create
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-secondary btn-sm o_ts_reset_btn"
+                                t-on-click="this.onResetForm"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Today's Scrollable Timesheets List -->
+                    <div t-if="this.timesheetsToday.length" class="o_ts_today_list">
+                        <t t-foreach="this.timesheetsToday" t-as="row" t-key="row.id">
+                            <!-- Expanded Inline Edit Card -->
+                            <div
+                                t-if="this.state.editingLineId === row.id"
+                                class="o_ts_edit_card"
+                            >
+                                <input
+                                    type="text"
+                                    class="form-control form-control-sm mb-2 o_ts_edit_name"
+                                    placeholder="Description"
+                                    t-att-value="this.state.editLineDraft.name"
+                                    t-on-input="(ev) => { this.state.editLineDraft.name = ev.target.value; }"
+                                />
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <span class="text-muted small text-truncate">
+                                        <t t-out="this.state.editLineDraft.projectName"/>
+                                        <t t-if="this.state.editLineDraft.taskName"> / <t t-out="this.state.editLineDraft.taskName"/></t>
+                                    </span>
+                                    <input
+                                        type="text"
+                                        class="form-control form-control-sm text-end o_ts_mono o_ts_edit_dur"
+                                        style="width: 96px;"
+                                        t-att-value="this.state.editLineDraft.durationText"
+                                        t-on-input="(ev) => { this.state.editLineDraft.durationText = ev.target.value; }"
+                                    />
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary btn-sm"
+                                        t-on-click="() => this.saveInlineEdit(row)"
+                                    >
+                                        Save
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-secondary btn-sm"
+                                        t-on-click="this.cancelInlineEdit"
+                                    >
+                                        Discard
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-danger btn-sm ms-auto"
+                                        t-on-click="() => this.deleteInlineEdit(row)"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Compact List Row -->
+                            <div
+                                t-else=""
+                                class="o_ts_today_row"
+                                t-att-class="{ 'o_ts_today_row_alt': row_index % 2 === 1 }"
+                                t-on-click="() => this.openInlineEdit(row)"
+                            >
+                                <div class="o_ts_row_main min-w-0">
+                                    <div
+                                        class="o_ts_row_desc text-truncate"
+                                        t-out="row.name || '/'"
+                                    />
+                                    <div class="o_ts_row_sub text-truncate">
+                                        <t t-if="row.project_id" t-out="row.project_id[1]"/>
+                                        <t t-if="row.task_id"> / <t t-out="row.task_id[1]"/></t>
+                                    </div>
+                                </div>
+                                <div class="o_ts_row_right">
+                                    <div class="o_ts_row_dur o_ts_mono" t-out="this.formatRowDuration(row.unit_amount)"/>
+                                    <button
+                                        type="button"
+                                        class="o_ts_copy_btn"
+                                        title="Copy and start new timer"
+                                        aria-label="Copy and start new timer"
+                                        t-on-click="(ev) => this.onCopyRowTimer(ev, row)"
+                                    >
+                                        <i class="oi" data-icon="content_copy"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Sticky Popover Footer -->
+                    <div class="o_ts_pop_footer">
+                        <button
+                            type="button"
+                            class="btn btn-secondary btn-sm o_ts_end_session_btn"
+                            t-on-click="this.onEndSession"
+                        >
+                            End Session
+                        </button>
+                        <div class="o_ts_footer_totals text-end">
+                            <div class="o_ts_footer_total_line">
+                                <span class="me-1">Total</span>
+                                <span
+                                    class="fw-bold o_ts_mono"
+                                    t-att-class="this.totalTodayToneClass"
+                                    t-out="this.formattedTotalToday"
+                                />
+                            </div>
+                            <div
+                                t-if="!this.isFullyFlexible and this.dailyWorkingHours &gt; 0"
+                                class="o_ts_footer_target_line o_ts_mono"
+                            >
+                                over <t t-out="this.formattedDailyTarget"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

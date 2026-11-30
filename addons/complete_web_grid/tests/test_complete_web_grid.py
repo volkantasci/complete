@@ -9,46 +9,50 @@ from odoo.tests import HttpCase, TransactionCase, tagged
 @tagged("post_install", "-at_install")
 class TestCompleteWebGrid(TransactionCase):
     def test_grid_view_validation_accepts_valid_arch_and_rejects_missing_measure(self):
-        view = self.env["ir.ui.view"].create({
-            "name": "test.grid.valid",
-            "model": "res.partner",
-            "type": "grid",
-            "arch": (
-                '<grid string="Partners" editable="1">'
-                '<field name="country_id" type="row"/>'
-                '<field name="create_date" type="col"/>'
-                '<field name="color" type="measure"/>'
-                "</grid>"
-            ),
-        })
+        view = self.env["ir.ui.view"].create(
+            {
+                "name": "test.grid.valid",
+                "model": "res.partner",
+                "type": "grid",
+                "arch": (
+                    '<grid string="Partners" editable="1">'
+                    '<field name="country_id" type="row"/>'
+                    '<field name="create_date" type="col"/>'
+                    '<field name="color" type="measure"/>'
+                    "</grid>"
+                ),
+            }
+        )
         self.assertEqual(view.type, "grid")
         self.assertEqual(view._get_view_info()["grid"]["icon"], "grid_view")
 
         with self.assertRaises(ValidationError):
-            self.env["ir.ui.view"].create({
-                "name": "test.grid.invalid",
-                "model": "res.partner",
-                "type": "grid",
-                "arch": (
-                    '<grid string="Broken">'
-                    '<field name="create_date" type="col"/>'
-                    "</grid>"
-                ),
-            })
+            self.env["ir.ui.view"].create(
+                {
+                    "name": "test.grid.invalid",
+                    "model": "res.partner",
+                    "type": "grid",
+                    "arch": ('<grid string="Broken"><field name="create_date" type="col"/></grid>'),
+                }
+            )
 
     def test_grid_read_and_inline_adjust(self):
         # Use res.currency.rate (date + float rate + currency_id) which exists in base.
-        currency = self.env["res.currency"].create({
-            "name": "XGD",
-            "symbol": "XG",
-        })
+        currency = self.env["res.currency"].create(
+            {
+                "name": "XGD",
+                "symbol": "XG",
+            }
+        )
         Rate = self.env["res.currency.rate"]
         mon = date(2026, 6, 1)  # Monday
         wed = date(2026, 6, 3)  # Wednesday
-        Rate.create([
-            {"currency_id": currency.id, "name": mon, "rate": 2.5},
-            {"currency_id": currency.id, "name": wed, "rate": 4.0},
-        ])
+        Rate.create(
+            [
+                {"currency_id": currency.id, "name": mon, "rate": 2.5},
+                {"currency_id": currency.id, "name": wed, "rate": 4.0},
+            ]
+        )
 
         data = Rate.complete_grid_read(
             domain=[("currency_id", "=", currency.id)],
@@ -113,31 +117,37 @@ class TestCompleteWebGridUI(HttpCase):
     def test_grid_view_renders_in_browser(self):
         currency = self.env["res.currency"].create({"name": "XGU", "symbol": "XU"})
         today = date.today()
-        self.env["res.currency.rate"].create({
-            "currency_id": currency.id,
-            "name": today,
-            "rate": 7.25,
-        })
-        view = self.env["ir.ui.view"].create({
-            "name": "test.currency.rate.grid.ui",
-            "model": "res.currency.rate",
-            "type": "grid",
-            "arch": (
-                '<grid string="Currency Grid" editable="1">'
-                '<field name="currency_id" type="row"/>'
-                '<field name="name" type="col"/>'
-                '<field name="rate" type="measure"/>'
-                "</grid>"
-            ),
-        })
-        action = self.env["ir.actions.act_window"].create({
-            "name": "Grid UI Probe",
-            "res_model": "res.currency.rate",
-            "view_mode": "grid,list",
-            "view_id": view.id,
-            "domain": [("currency_id", "=", currency.id)],
-            "path": "complete-grid-probe",
-        })
+        self.env["res.currency.rate"].create(
+            {
+                "currency_id": currency.id,
+                "name": today,
+                "rate": 7.25,
+            }
+        )
+        view = self.env["ir.ui.view"].create(
+            {
+                "name": "test.currency.rate.grid.ui",
+                "model": "res.currency.rate",
+                "type": "grid",
+                "arch": (
+                    '<grid string="Currency Grid" editable="1">'
+                    '<field name="currency_id" type="row"/>'
+                    '<field name="name" type="col"/>'
+                    '<field name="rate" type="measure"/>'
+                    "</grid>"
+                ),
+            }
+        )
+        action = self.env["ir.actions.act_window"].create(
+            {
+                "name": "Grid UI Probe",
+                "res_model": "res.currency.rate",
+                "view_mode": "grid,list",
+                "view_id": view.id,
+                "domain": [("currency_id", "=", currency.id)],
+                "path": "complete-grid-probe",
+            }
+        )
         self.assertTrue(action.id)
         self.browser_js(
             f"/odoo/action-{action.id}",
@@ -155,6 +165,6 @@ class TestCompleteWebGridUI(HttpCase):
                 console.error("Grid grand total 7.25 never appeared");
             })();
             """,
-            ready="!!document.querySelector('.o_complete_grid_view')",
+            ready="!!document.querySelector('.o_grid_view')",
             login="admin",
         )

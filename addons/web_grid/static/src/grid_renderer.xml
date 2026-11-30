@@ -1,0 +1,419 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_grid.GridRenderer">
+        <div
+            class="o_grid_renderer_wrap flex-grow-1 position-relative overflow-auto"
+            t-ref="this.scrollWrapRef"
+        >
+            <!-- Empty helper overlay when display_empty="0" -->
+            <div t-if="this.showEmptyMatrix" class="o_grid_empty_overlay">
+                <div class="o_nocontent_help text-center">
+                    <p class="o_view_nocontent_smiling_face">
+                        <t t-out="this.emptyHelperTitle"/>
+                    </p>
+                </div>
+            </div>
+
+            <div
+                t-else=""
+                class="o_grid_matrix"
+                t-att-class="{
+                    'o_grid_mobile': this.props.isMobile,
+                    'o_grid_scrollable_cols': this.modelState.columns.length &gt; 7,
+                }"
+                t-att-style="this.gridStyle"
+            >
+                <!-- ====================================================== -->
+                <!-- Sticky Header Row: Navigation + Date Columns + Measure -->
+                <!-- ====================================================== -->
+                <div class="o_grid_nav_cell o_grid_sticky_left o_grid_sticky_top">
+                    <button
+                        type="button"
+                        class="btn btn-secondary btn-sm o_grid_today_btn"
+                        t-on-click="() => this.props.onGoToday()"
+                    >
+                        Today
+                    </button>
+                    <div class="btn-group btn-group-sm o_grid_period_group" role="group">
+                        <button
+                            type="button"
+                            class="btn btn-secondary o_grid_prev_btn"
+                            title="Previous period"
+                            aria-label="Previous period"
+                            t-on-click="() => this.props.onStepPeriod(-1)"
+                        >
+                            <i class="oi" data-icon="arrow_back"/>
+                        </button>
+                        <div class="o_grid_scale_wrap position-relative">
+                            <button
+                                type="button"
+                                class="btn btn-secondary o_grid_scale_btn"
+                                t-att-class="{ 'active': this.state.scaleMenuOpen }"
+                                t-on-click="this.toggleScaleMenu"
+                            >
+                                <span t-out="this.activeRange.string"/>
+                                <i class="oi ms-1 o_grid_caret" t-att-data-icon="this.state.scaleMenuOpen ? 'arrow_drop_up' : 'arrow_drop_down'"/>
+                            </button>
+                            <div
+                                t-if="this.state.scaleMenuOpen"
+                                class="o_grid_scale_menu shadow-sm"
+                                t-on-click.stop="() => {}"
+                            >
+                                <t t-foreach="this.props.archInfo.ranges" t-as="rng" t-key="rng.name">
+                                    <button
+                                        type="button"
+                                        class="o_grid_scale_item"
+                                        t-att-class="{ 'selected': this.activeRange.name === rng.name }"
+                                        t-on-click="() => this.onPickRange(rng.name)"
+                                    >
+                                        <span class="o_grid_check_slot">
+                                            <i t-if="this.activeRange.name === rng.name" class="oi" data-icon="check"/>
+                                        </span>
+                                        <span t-out="rng.string"/>
+                                    </button>
+                                </t>
+                                <div class="o_grid_scale_divider"/>
+                                <button
+                                    type="button"
+                                    class="o_grid_scale_item"
+                                    t-att-class="{
+                                        'selected': this.modelState.showWeekends,
+                                        'disabled': !this.canShowWeekendsOption,
+                                    }"
+                                    t-att-disabled="!this.canShowWeekendsOption"
+                                    t-on-click="this.onToggleWeekendsClick"
+                                >
+                                    <span class="o_grid_check_slot">
+                                        <i t-if="this.modelState.showWeekends" class="oi" data-icon="check"/>
+                                    </span>
+                                    <span>Show weekends</span>
+                                </button>
+                            </div>
+                        </div>
+                        <button
+                            type="button"
+                            class="btn btn-secondary o_grid_next_btn"
+                            title="Next period"
+                            aria-label="Next period"
+                            t-on-click="() => this.props.onStepPeriod(1)"
+                        >
+                            <i class="oi" data-icon="arrow_forward"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Date Column Headers -->
+                <t t-foreach="this.modelState.columns" t-as="col" t-key="col.key">
+                    <div
+                        class="o_grid_col_header o_grid_sticky_top"
+                        t-att-class="{
+                            'o_grid_today': col.isToday,
+                            'o_grid_unavail': !col.isToday and this.isColUnavailable(col, false),
+                        }"
+                    >
+                        <div class="o_grid_col_line1" t-out="col.line1"/>
+                        <div t-if="col.line2" class="o_grid_col_line2" t-out="col.line2"/>
+                    </div>
+                </t>
+
+                <!-- Sticky Right Measure Header -->
+                <div
+                    t-if="!this.props.archInfo.hideLineTotal"
+                    class="o_grid_total_header o_grid_sticky_right o_grid_sticky_top"
+                >
+                    <span t-out="this.props.archInfo.measureString"/>
+                </div>
+
+                <!-- ====================================================== -->
+                <!-- Sections and Leaf Rows                                 -->
+                <!-- ====================================================== -->
+                <t t-foreach="this.modelState.sections" t-as="sec" t-key="sec.key">
+                    <t t-set="secMeta" t-value="this.getSectionInfoMeta(sec)"/>
+
+                    <!-- Section Header Band (e.g. Employee band in All/To Validate) -->
+                    <t t-if="sec.isSection">
+                        <div class="o_grid_section_header o_grid_sticky_left">
+                            <button
+                                t-if="secMeta.avatarUrl"
+                                type="button"
+                                class="o_grid_avatar_btn"
+                                t-att-title="sec.sectionInfo.label"
+                                t-on-click="(ev) => this.onAvatarClick(ev, sec)"
+                            >
+                                <img
+                                    class="o_grid_avatar_img"
+                                    t-att-src="secMeta.avatarUrl"
+                                    t-att-alt="sec.sectionInfo.label"
+                                />
+                            </button>
+                            <span class="o_grid_section_label text-truncate" t-out="sec.sectionInfo.label"/>
+                            <span
+                                t-if="secMeta.badgeText"
+                                class="o_grid_section_badge"
+                                t-att-class="secMeta.badgeClass or ''"
+                                t-out="secMeta.badgeText"
+                            />
+                        </div>
+
+                        <t t-foreach="this.modelState.columns" t-as="col" t-key="col.key">
+                            <t t-set="secDayMeta" t-value="(secMeta.daily and secMeta.daily[col_index]) or {}"/>
+                            <div
+                                class="o_grid_section_cell"
+                                t-att-class="{
+                                    'o_grid_today': col.isToday,
+                                    'o_grid_val_zero': this.isZeroValue(sec.colTotals[col_index]) and !secDayMeta.forceVisible,
+                                    'text-success': secDayMeta.tone === 'success',
+                                    'text-danger': secDayMeta.tone === 'danger',
+                                }"
+                            >
+                                <span t-out="this.formatCellValue(sec.colTotals[col_index])"/>
+                            </div>
+                        </t>
+
+                        <div
+                            t-if="!this.props.archInfo.hideLineTotal"
+                            class="o_grid_section_total o_grid_sticky_right"
+                            t-att-class="secMeta.totalClass or ''"
+                        >
+                            <span t-out="this.formatCellValue(sec.total)"/>
+                        </div>
+                    </t>
+
+                    <!-- Leaf Rows -->
+                    <t t-foreach="sec.rows" t-as="row" t-key="row.key">
+                        <t t-set="isRowHover" t-value="this.state.hoveredRowKey === row.key or (this.state.editing and this.state.editing.sectionIdx === sec_index and this.state.editing.rowIdx === row_index)"/>
+
+                        <div
+                            class="o_grid_row_header o_grid_sticky_left"
+                            t-att-class="{
+                                'o_grid_row_indented': sec.isSection,
+                                'o_grid_row_hover': isRowHover,
+                                'fst-italic': row.isCarryOver,
+                            }"
+                        >
+                            <div class="o_grid_row_parts">
+                                <t t-foreach="row.parts" t-as="part" t-key="part.field">
+                                    <t t-if="part.label">
+                                        <span
+                                            t-if="part_index &gt; 0 and !this.props.isMobile"
+                                            class="o_grid_pipe"
+                                        >|</span>
+                                        <span
+                                            class="o_grid_row_part text-truncate"
+                                            t-att-class="{ 'o_grid_part_link': !!part.res_id }"
+                                            t-att-title="part.label"
+                                            t-on-click="() => part.res_id and this.props.onRowPartClick(part, row)"
+                                            t-out="part.label"
+                                        />
+                                    </t>
+                                </t>
+                            </div>
+                        </div>
+
+                        <t t-foreach="this.modelState.columns" t-as="col" t-key="col.key">
+                            <t t-set="ckey" t-value="this.cellKey(row.key, col_index)"/>
+                            <t t-set="isEd" t-value="this.state.editing and this.state.editing.key === ckey"/>
+                            <t t-set="isCellHover" t-value="this.state.hoveredCellKey === ckey"/>
+                            <t t-set="isRo" t-value="this.isCellReadonly(row, col_index)"/>
+                            <t t-set="isUnavail" t-value="!col.isToday and this.isColUnavailable(col, row.sectionResId)"/>
+
+                            <div
+                                class="o_grid_cell"
+                                t-att-class="{
+                                    'o_grid_today': col.isToday,
+                                    'o_grid_unavail': isUnavail,
+                                    'o_grid_row_hover': isRowHover,
+                                    'o_grid_cell_active': isEd or (isCellHover and !isRo),
+                                    'o_grid_cell_editing': isEd,
+                                    'o_grid_cell_readonly': isRo,
+                                    'fst-italic': row.isCarryOver,
+                                }"
+                                t-on-mouseenter="() => this.onCellMouseEnter(row, col_index)"
+                                t-on-mouseleave="this.onCellMouseLeave"
+                                t-on-click="() => this.onCellClick(sec_index, row_index, col_index, row)"
+                            >
+                                <!-- Left-aligned magnifying glass drilldown button -->
+                                <button
+                                    t-if="isCellHover or isEd"
+                                    type="button"
+                                    class="o_grid_drilldown_btn"
+                                    title="Open records"
+                                    aria-label="Open records"
+                                    t-on-mousedown.prevent="() => {}"
+                                    t-on-click="(ev) => this.onDrilldownClick(ev, row, col_index)"
+                                >
+                                    <i class="oi" data-icon="search"/>
+                                </button>
+
+                                <t t-if="isEd">
+                                    <input
+                                        type="text"
+                                        class="o_grid_cell_input"
+                                        t-ref="this.editInputRef"
+                                        t-att-class="{ 'is-invalid': this.state.editing.invalid }"
+                                        t-att-value="this.state.editing.draft"
+                                        t-on-click.stop="() => {}"
+                                        t-on-input="this.onEditInput"
+                                        t-on-keydown="this.onEditKeydown"
+                                        t-on-blur="this.onEditBlur"
+                                    />
+                                </t>
+                                <t t-else="">
+                                    <span
+                                        class="o_grid_cell_val"
+                                        t-att-class="this.getCellExtraClass(row, col_index)"
+                                        t-out="this.formatCellValue(row.cells[col_index] ? row.cells[col_index].value : 0)"
+                                    />
+                                </t>
+                            </div>
+                        </t>
+
+                        <div
+                            t-if="!this.props.archInfo.hideLineTotal"
+                            class="o_grid_row_total o_grid_sticky_right"
+                            t-att-class="{
+                                'o_grid_row_hover': isRowHover,
+                                'o_grid_val_zero_total': this.isZeroValue(row.total),
+                                'text-bg-danger': row.total &lt; 0,
+                                'fst-italic': row.isCarryOver,
+                            }"
+                        >
+                            <span t-out="this.formatCellValue(row.total)"/>
+                        </div>
+                    </t>
+
+                    <!-- Per-Section Inline "+ Add a line" Row (when grouped into sections) -->
+                    <t t-if="sec.isSection and this.canShowInlineAdd(sec)">
+                        <div class="o_grid_add_line_row o_grid_sticky_left">
+                            <button
+                                type="button"
+                                class="o_grid_add_line_btn"
+                                t-on-click="() => this.props.onInlineAddLine(sec)"
+                            >
+                                <i class="oi" data-icon="add_circle"/>
+                                <span>Add a line</span>
+                            </button>
+                        </div>
+                        <t t-foreach="this.modelState.columns" t-as="col" t-key="col.key">
+                            <div
+                                class="o_grid_add_line_filler"
+                                t-att-class="{
+                                    'o_grid_today': col.isToday,
+                                    'o_grid_unavail': !col.isToday and this.isColUnavailable(col, sec.sectionInfo ? sec.sectionInfo.res_id : false),
+                                }"
+                            />
+                        </t>
+                        <div
+                            t-if="!this.props.archInfo.hideLineTotal"
+                            class="o_grid_add_line_filler o_grid_sticky_right"
+                        />
+                    </t>
+                </t>
+
+                <!-- Flat Inline "+ Add a line" Row (when no section grouping, including empty display) -->
+                <t t-if="(!this.modelState.sections.length or !this.modelState.sections[0].isSection) and this.canShowInlineAdd(null)">
+                    <div class="o_grid_add_line_row o_grid_sticky_left">
+                        <button
+                            type="button"
+                            class="o_grid_add_line_btn"
+                            t-on-click="() => this.props.onInlineAddLine(null)"
+                        >
+                            <i class="oi" data-icon="add_circle"/>
+                            <span>Add a line</span>
+                        </button>
+                    </div>
+                    <t t-foreach="this.modelState.columns" t-as="col" t-key="col.key">
+                        <div
+                            class="o_grid_add_line_filler"
+                            t-att-class="{
+                                'o_grid_today': col.isToday,
+                                'o_grid_unavail': !col.isToday and this.isColUnavailable(col, false),
+                            }"
+                        />
+                    </t>
+                    <div
+                        t-if="!this.props.archInfo.hideLineTotal"
+                        class="o_grid_add_line_filler o_grid_sticky_right"
+                    />
+                </t>
+
+                <!-- ====================================================== -->
+                <!-- Footer Totals Row & Proportional Bar-Chart Row         -->
+                <!-- ====================================================== -->
+                <t t-if="!this.props.archInfo.hideColumnTotal">
+                    <t t-set="grandMeta" t-value="this.getGrandTotalInfo()"/>
+
+                    <!-- Daily Totals Row -->
+                    <div class="o_grid_footer_label o_grid_sticky_left"/>
+                    <t t-foreach="this.modelState.columns" t-as="col" t-key="col.key">
+                        <t t-set="ctMeta" t-value="this.getColTotalInfo(col_index)"/>
+                        <t t-set="cVal" t-value="this.modelState.colTotals[col_index]"/>
+                        <div
+                            class="o_grid_col_total"
+                            t-att-class="{
+                                'o_grid_today_fade': col.isToday,
+                                'o_grid_unavail_fade': !col.isToday and this.isColUnavailable(col, false),
+                                'text-success': ctMeta.tone === 'success',
+                                'text-danger': ctMeta.tone === 'danger',
+                            }"
+                        >
+                            <span
+                                t-if="!this.isZeroValue(cVal) or ctMeta.showZero"
+                                t-out="this.formatCellValue(cVal)"
+                            />
+                        </div>
+                    </t>
+                    <div
+                        t-if="!this.props.archInfo.hideLineTotal"
+                        class="o_grid_grand_total o_grid_sticky_right"
+                        t-att-class="grandMeta.boxClass or 'o_grid_grand_neutral'"
+                    >
+                        <span t-out="this.formatCellValue(this.modelState.grandTotal)"/>
+                    </div>
+
+                    <!-- Proportional Bar-Chart Row -->
+                    <t t-if="this.props.archInfo.barchartTotal">
+                        <div class="o_grid_barchart_label o_grid_sticky_left"/>
+                        <t t-foreach="this.modelState.columns" t-as="col" t-key="col.key">
+                            <t t-set="ctMeta" t-value="this.getColTotalInfo(col_index)"/>
+                            <t t-set="pct" t-value="this.barHeightPercent(col_index)"/>
+                            <div class="o_grid_barchart_cell">
+                                <div
+                                    t-if="pct &gt; 0"
+                                    class="o_grid_bar_pillar"
+                                    t-attf-style="height: {{ pct }}%;"
+                                />
+                                <span
+                                    t-if="ctMeta.overtimeText"
+                                    class="o_grid_overtime_pill"
+                                    t-att-class="{
+                                        'text-success': ctMeta.overtimeTone === 'success',
+                                        'text-danger': ctMeta.overtimeTone === 'danger',
+                                        'o_grid_pill_always': this.props.isMobile,
+                                    }"
+                                    t-out="ctMeta.overtimeText"
+                                />
+                            </div>
+                        </t>
+                        <div
+                            t-if="!this.props.archInfo.hideLineTotal"
+                            class="o_grid_barchart_total o_grid_sticky_right"
+                        >
+                            <span
+                                t-if="grandMeta.overtimeText"
+                                class="o_grid_overtime_pill o_grid_overtime_total"
+                                t-att-class="{
+                                    'text-success': grandMeta.overtimeTone === 'success',
+                                    'text-danger': grandMeta.overtimeTone === 'danger',
+                                    'o_grid_pill_always': this.props.isMobile,
+                                }"
+                                t-out="grandMeta.overtimeText"
+                            />
+                        </div>
+                    </t>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

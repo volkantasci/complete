@@ -20,15 +20,17 @@ def _grid_buckets(span, anchor_date):
         cursor = first
         while cursor < end:
             nxt = cursor + timedelta(days=1)
-            cols.append({
-                "key": cursor.isoformat(),
-                "label": cursor.strftime("%a %d"),
-                "short_label": str(cursor.day),
-                "start": cursor.isoformat(),
-                "end": nxt.isoformat(),
-                "is_today": cursor == today,
-                "is_weekend": cursor.weekday() >= 5,
-            })
+            cols.append(
+                {
+                    "key": cursor.isoformat(),
+                    "label": cursor.strftime("%a %d"),
+                    "short_label": str(cursor.day),
+                    "start": cursor.isoformat(),
+                    "end": nxt.isoformat(),
+                    "is_today": cursor == today,
+                    "is_weekend": cursor.weekday() >= 5,
+                }
+            )
             cursor = nxt
         return first, end, step, period_label, cols
 
@@ -45,15 +47,17 @@ def _grid_buckets(span, anchor_date):
                 if month == 12
                 else date(anchor_date.year, month + 1, 1)
             )
-            cols.append({
-                "key": m_start.strftime("%Y-%m"),
-                "label": m_start.strftime("%b %Y"),
-                "short_label": m_start.strftime("%b"),
-                "start": m_start.isoformat(),
-                "end": m_end.isoformat(),
-                "is_today": today.year == anchor_date.year and today.month == month,
-                "is_weekend": False,
-            })
+            cols.append(
+                {
+                    "key": m_start.strftime("%Y-%m"),
+                    "label": m_start.strftime("%b %Y"),
+                    "short_label": m_start.strftime("%b"),
+                    "start": m_start.isoformat(),
+                    "end": m_end.isoformat(),
+                    "is_today": today.year == anchor_date.year and today.month == month,
+                    "is_weekend": False,
+                }
+            )
         return first, end, step, period_label, cols
 
     # Default: ISO week (Monday .. Sunday)
@@ -67,15 +71,17 @@ def _grid_buckets(span, anchor_date):
     for offset in range(7):
         cur = first + timedelta(days=offset)
         nxt = cur + timedelta(days=1)
-        cols.append({
-            "key": cur.isoformat(),
-            "label": cur.strftime("%a %d %b"),
-            "short_label": cur.strftime("%a %d"),
-            "start": cur.isoformat(),
-            "end": nxt.isoformat(),
-            "is_today": cur == today,
-            "is_weekend": cur.weekday() >= 5,
-        })
+        cols.append(
+            {
+                "key": cur.isoformat(),
+                "label": cur.strftime("%a %d %b"),
+                "short_label": cur.strftime("%a %d"),
+                "start": cur.isoformat(),
+                "end": nxt.isoformat(),
+                "is_today": cur == today,
+                "is_weekend": cur.weekday() >= 5,
+            }
+        )
     return first, end, step, period_label, cols
 
 
@@ -131,11 +137,13 @@ class Base(models.AbstractModel):
             start_bound = range_start
             end_bound = range_end
 
-        full_domain = Domain.AND([
-            Domain(domain or []),
-            Domain(col_field, ">=", start_bound),
-            Domain(col_field, "<", end_bound),
-        ])
+        full_domain = Domain.AND(
+            [
+                Domain(domain or []),
+                Domain(col_field, ">=", start_bound),
+                Domain(col_field, "<", end_bound),
+            ]
+        )
 
         valid_row_fields = [f for f in (row_fields or []) if f in self._fields]
         groupby = [*valid_row_fields, f"{col_field}:{step}"]
@@ -231,12 +239,14 @@ class Base(models.AbstractModel):
             start_bound = start_d
             end_bound = end_d
 
-        cell_domain = Domain.AND([
-            Domain(domain or []),
-            Domain(row_domain or []),
-            Domain(col_field, ">=", start_bound),
-            Domain(col_field, "<", end_bound),
-        ])
+        cell_domain = Domain.AND(
+            [
+                Domain(domain or []),
+                Domain(row_domain or []),
+                Domain(col_field, ">=", start_bound),
+                Domain(col_field, "<", end_bound),
+            ]
+        )
         existing = self.search(cell_domain, limit=1, order="id desc")
         if existing:
             self.check_access("write")

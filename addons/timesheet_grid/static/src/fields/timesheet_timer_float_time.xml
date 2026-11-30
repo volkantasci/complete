@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="timesheet_grid.TimesheetTimerFloatTimeField">
+        <input
+            type="text"
+            class="o_input o_ts_timer_float_time_input"
+            t-att-readonly="this.props.readonly"
+            t-att-value="this.state.editing ? this.state.draft : this.formattedValue"
+            t-on-focus="this.onFocus"
+            t-on-input="this.onInput"
+            t-on-blur="this.onBlur"
+        />
+    </t>
+</templates>

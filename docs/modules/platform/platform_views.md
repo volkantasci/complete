@@ -4,43 +4,43 @@ Four original AGPL-3.0-only platform modules extend Odoo 20 Community's web clie
 
 | Module | View / Action | Depends | Purpose |
 | --- | --- | --- | --- |
-| `complete_web_grid` | `<grid>` view | `web` | Editable time-bucketed matrix grid with row/column totals and inline adjustment |
+| `web_grid` | `<grid>` view | `web` | Full-featured editable time-bucketed matrix grid (`ir.ui.view` `type='grid'`, Day/Week/Month/Year ranges, sections, unavailability shading, frosted sticky rails, inline edit & drilldown, proportional barchart, dark mode) |
+| `complete_web_grid` | Compatibility bridge | `web_grid` | Retains legacy `complete_grid_read` / `complete_grid_adjust` RPC helpers on top of `web_grid` |
 | `complete_web_cohort` | `<cohort>` view | `web` | Retention and churn lifecycle matrix across day/week/month/year intervals |
 | `complete_web_map` | `<map>` view | `web`, `base_geolocalize` | Geospatial partner pin projection, Haversine routing, and OpenStreetMap links |
 | `complete_spreadsheet` | `complete_spreadsheet_editor` client action | `spreadsheet`, `spreadsheet_account`, `spreadsheet_dashboard`, `mail` | Interactive `o-spreadsheet` workbook management, templates, live Odoo data snapshots, and Dashboard publishing |
 
-All four modules ship with English and Turkish (`i18n/tr.po`) translations, backend `TransactionCase` tests, and headless Chromium `HttpCase` UI tests.
+All platform view modules ship with backend `TransactionCase` tests and headless Chromium `HttpCase` UI tests.
 
-## 1. `complete_web_grid` — Editable Matrix Grid View
+## 1. `web_grid` & `complete_web_grid` — Editable Matrix Grid View
 
 ### XML Architecture
 
 Register a `<grid>` view on any Odoo model with a date column and numeric measure:
 
 ```xml
-<grid string="Timesheet Grid" editable="1">
-    <field name="employee_id" type="row"/>
+<grid string="Timesheet Grid" editable="1" barchart_total="1" create_inline="1" display_empty="1">
+    <field name="employee_id" type="row" section="1"/>
+    <field name="project_id" type="row"/>
     <field name="date" type="col">
-        <range name="week" string="Week" span="week" step="day"/>
-        <range name="month" string="Month" span="month" step="day"/>
-        <range name="year" string="Year" span="year" step="month"/>
+        <range name="day" string="Day" span="day" step="day" hotkey="e"/>
+        <range name="week" string="Week" span="week" step="day" default="1" hotkey="w"/>
+        <range name="month" string="Month" span="month" step="day" hotkey="m"/>
     </field>
-    <field name="unit_amount" type="measure"/>
+    <field name="unit_amount" type="measure" widget="float_time"/>
+    <field name="validated" type="readonly" operator="bool_and"/>
 </grid>
 ```
 
-Server-side `ir.ui.view` validation enforces the `<grid>` root tag, valid `type` (`row`, `col`, `measure`), and valid `<range>` `span`/`step` attributes.
+Server-side `ir.ui.view` validation (`_validate_tag_grid`) enforces the `<grid>` root tag, valid `type` (`row`, `col`, `measure`, `readonly`), and valid `<range>` `span`/`step` attributes. `web_grid` is `auto_install: True` on `web`, registers `ir.ui.view` `type='grid'` and `ir.actions.act_window.view` `view_mode='grid'`, and exposes `grid_update_cell`, `grid_unavailability`, and `web_grid_read_matrix` on `models.Base`.
 
-### Backend RPC API (`models/grid_mixin.py`)
+### Compatibility Bridge (`complete_web_grid/models/grid_mixin.py`)
 
-- `complete_grid_read(domain, row_fields, col_field, measure_field, anchor_date=None, span="week", step="day")`:
-  Groups records by row keys and calendar buckets (`day` or `month` columns across `week`, `month`, or `year` spans), returning row totals, column totals, grand total, weekend/today markers, and period navigation bounds. Checks `read` access.
-- `complete_grid_adjust(row_values, col_field, col_date, measure_field, target_value, domain=None)`:
-  Adjusts a grid cell to `target_value` by updating an existing matching record or creating a new record when no record exists for the bucket. Checks `write`/`create` access.
+- `complete_grid_read(...)` and `complete_grid_adjust(...)` remain available in `complete_web_grid` (now depending on `web_grid`) for existing callers.
 
-### Frontend (`static/src/grid/`)
+### Frontend (`web_grid/static/src/`)
 
-Owl 3 controller (`CompleteGridController`) registered in `registry.category("views")` under `"grid"`. Uses Odoo 20 `Layout` and `ControlPanel` slots (`control-panel-buttons`, `control-panel-additional-actions`, `control-panel-actions`, `control-panel-navigation-additional`) with period step controls, span switcher, search bar, and click-to-edit numeric cells.
+Owl 3 controller (`GridController`), renderer (`GridRenderer`), model (`GridModel`), arch parser (`GridArchParser`), and `grid_components` registry registered in `registry.category("views")` under `"grid"`. Renders CSS Grid matrix columns with `4px` column gutters, frosted-glass sticky row-label and total rails, weekend & unavailability shading, full-row teal hover wash, cyan Today highlight, keyboard navigation (`Enter`, `Tab`, `Shift+Tab`, `Escape`), `+ Add a line` inline triggers, proportional plum column bar chart with hover/mobile overtime pills, responsive mobile Day auto-switch, and dark-mode styling (`grid.dark.scss`).
 
 ## 2. `complete_web_cohort` — Retention & Churn Cohort View
 

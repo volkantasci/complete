@@ -1,0 +1,48 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_grid.GridController">
+        <div
+            class="o_grid_view h-100 d-flex flex-column"
+            t-att-class="this.props.archInfo.className"
+        >
+            <Layout display="this.props.display" className="'h-100'">
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu/>
+                </t>
+                <t t-set-slot="control-panel-buttons">
+                    <div class="o_grid_cp_buttons d-flex align-items-center gap-1">
+                        <button
+                            t-if="this.props.archInfo.create"
+                            type="button"
+                            class="btn btn-primary o_grid_button_add"
+                            data-hotkey="c"
+                            t-on-click="() => this.onOpenCreateDialog({ inline: false })"
+                        >
+                            Add a Line
+                        </button>
+                        <t t-foreach="this.visibleHeaderButtons" t-as="btn" t-key="btn.name">
+                            <button
+                                type="button"
+                                t-attf-class="btn {{ btn.className || 'btn-primary' }} o_grid_header_btn"
+                                t-att-data-name="btn.name"
+                                t-att-data-hotkey="btn.hotkey || undefined"
+                                t-on-click="() => this.onHeaderButtonClick(btn)"
+                            >
+                                <t t-out="btn.string"/>
+                            </button>
+                        </t>
+                    </div>
+                </t>
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+
+                <t t-component="this.constructor.Renderer" t-props="this.rendererProps"/>
+            </Layout>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="group_timesheet_assistant" model="res.groups">
+            <field name="name">Timesheets Assistant</field>
+            <field name="comment">Grants access to Timesheets Assistant rules and systray link.</field>
+        </record>
+
+        <record id="hr_timesheet.timesheet_line_rule_user" model="ir.access">
+            <field name="active" eval="False"/>
+        </record>
+    </data>
+</odoo>

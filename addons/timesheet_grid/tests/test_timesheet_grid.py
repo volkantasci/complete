@@ -1,155 +1,552 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import date, timedelta
+from datetime import datetime, timedelta
 
-from odoo import fields
-from odoo.exceptions import AccessError, UserError
-from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo import Command, fields
+from odoo.exceptions import AccessError, RedirectWarning, UserError, ValidationError
+from odoo.tests import HttpCase, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
-class TestTimesheetGrid(TransactionCase):
+class TestTimesheetGridBackend(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
-        cls.project = cls.env["project.project"].create({
-            "name": "Complete ERP Delivery",
-            "allow_timesheets": True,
-        })
-        cls.task = cls.env["project.task"].create({
-            "name": "Grid Engine Integration",
-            "project_id": cls.project.id,
-        })
-        cls.employee_user = new_test_user(
-            cls.env,
-            login="ts_grid_employee",
-            groups="base.group_user,hr_timesheet.group_hr_timesheet_user",
+        cls.admin = cls.env.ref("base.user_admin")
+
+        cls.user_emp = cls.env["res.users"].create(
+            {
+                "name": "TS Regular User",
+                "login": "ts_regular_user",
+                "email": "ts_regular@example.com",
+                "group_ids": [
+                    Command.set(
+                        [
+                            cls.env.ref("base.group_user").id,
+                            cls.env.ref("hr_timesheet.group_hr_timesheet_user").id,
+                        ]
+                    )
+                ],
+            }
         )
-        cls.manager_user = new_test_user(
-            cls.env,
-            login="ts_grid_manager",
-            groups="base.group_user,hr_timesheet.group_timesheet_manager",
+        cls.user_approver = cls.env["res.users"].create(
+            {
+                "name": "TS Approver User",
+                "login": "ts_approver_user",
+                "email": "ts_approver@example.com",
+                "group_ids": [
+                    Command.set(
+                        [
+                            cls.env.ref("base.group_user").id,
+                            cls.env.ref("hr_timesheet.group_hr_timesheet_approver").id,
+                        ]
+                    )
+                ],
+            }
         )
-        cls.employee = cls.env["hr.employee"].create(
-            dict(name="Timesheet Engineer", user_id=cls.employee_user.id, company_id=cls.company.id)
+        cls.user_no_ts = cls.env["res.users"].create(
+            {
+                "name": "No Timesheet User",
+                "login": "no_ts_user",
+                "email": "no_ts@example.com",
+                "group_ids": [Command.set([cls.env.ref("base.group_user").id])],
+            }
         )
 
-    def _log_hours(self, label, entry_date, hours, user=None):
-        model = self.env["account.analytic.line"]
-        if user:
-            model = model.with_user(user)
-        return model.create(
-            dict(
-                name=label,
-                date=entry_date,
-                unit_amount=hours,
-                project_id=self.project.id,
-                task_id=self.task.id,
-                employee_id=self.employee.id,
-            )
+        cls.emp_approver = cls.env["hr.employee"].create(
+            {
+                "name": "TS Approver Employee",
+                "user_id": cls.user_approver.id,
+                "work_email": "ts_approver@example.com",
+                "company_id": cls.company.id,
+            }
+        )
+        cls.emp_regular = cls.env["hr.employee"].create(
+            {
+                "name": "TS Regular Employee",
+                "user_id": cls.user_emp.id,
+                "work_email": "ts_regular@example.com",
+                "parent_id": cls.emp_approver.id,
+                "timesheet_manager_id": cls.user_approver.id,
+                "company_id": cls.company.id,
+            }
         )
 
-    def test_module_replaces_enterprise_stub(self):
+        cls.alpha_project = cls.env["project.project"].create(
+            {
+                "name": "Grid Test Project",
+                "allow_timesheets": True,
+                "privacy_visibility": "employees",
+                "company_id": cls.company.id,
+            }
+        )
+        cls.project_no_ts = cls.env["project.project"].create(
+            {
+                "name": "No Timesheet Project",
+                "allow_timesheets": False,
+                "privacy_visibility": "employees",
+                "company_id": cls.company.id,
+            }
+        )
+        cls.task = cls.env["project.task"].create(
+            {
+                "name": "Grid Test Task",
+                "project_id": cls.alpha_project.id,
+                "allocated_hours": 10.0,
+            }
+        )
+
+    def test_01_manifest_light_group_and_settings(self):
         mod = self.env["ir.module.module"].search([("name", "=", "timesheet_grid")], limit=1)
         self.assertTrue(mod)
-        self.assertEqual(mod.state, "installed")
-        self.assertFalse(mod.to_buy)
         self.assertEqual(mod.license, "AGPL-3")
         self.assertTrue(mod.application)
+        self.assertFalse(mod.to_buy)
 
-    def test_grid_view_read_and_inline_adjust(self):
-        act_my = self.env.ref("hr_timesheet.act_hr_timesheet_line")
-        self.assertTrue(act_my.view_mode.startswith("grid"))
-        entry = self._log_hours("Initial grid work", date(2026, 6, 1), 2.5)
-        data = self.env["account.analytic.line"].complete_grid_read(
-            domain=[("project_id", "=", self.project.id)],
-            row_fields=["project_id", "task_id"],
-            col_field="date",
-            measure_field="unit_amount",
-            span="week",
-            anchor="2026-06-03",
+        light_xids = self.env["res.groups"]._get_light_group_xmlids()
+        self.assertIn("timesheet_grid.group_timesheet_assistant", light_xids)
+
+        rounding = self.env["account.analytic.line"]._get_rounding_values()
+        self.assertEqual(rounding["minimum_duration"], 15)
+        self.assertEqual(rounding["rounding"], 15)
+
+        planned = self.task.get_planned_and_worked_hours()
+        self.assertIn(self.task.id, planned)
+        self.assertAlmostEqual(planned[self.task.id]["allocated_hours"], 10.0)
+
+    def test_02_grid_update_cell_deltas_and_guards_A10(self):
+        Line = self.env["account.analytic.line"].with_user(self.user_emp)
+        today = fields.Date.today()
+        cell_dom = [
+            ("project_id", "=", self.alpha_project.id),
+            ("task_id", "=", self.task.id),
+            ("employee_id", "=", self.emp_regular.id),
+            ("date", ">=", today),
+            ("date", "<=", today),
+        ]
+
+        # 1. Empty cell (0 -> 2.5): creates new draft entry
+        rec_id = Line.grid_update_cell(cell_dom, "unit_amount", 2.5)
+        rec = Line.browse(rec_id)
+        self.assertAlmostEqual(rec.unit_amount, 2.5)
+        self.assertFalse(rec.validated)
+
+        # 2. Single draft cell (2.5 -> 4.0, delta +1.5): updates in place
+        same_id = Line.grid_update_cell(cell_dom, "unit_amount", 1.5)
+        self.assertEqual(same_id, rec.id)
+        self.assertAlmostEqual(rec.unit_amount, 4.0)
+
+        # 3. Multi-entry cell: add a second entry, then edit (+1.25) -> creates copy with '/'
+        Line.create(
+            {
+                "name": "Second draft",
+                "project_id": self.alpha_project.id,
+                "task_id": self.task.id,
+                "employee_id": self.emp_regular.id,
+                "date": today,
+                "unit_amount": 1.0,
+            }
         )
-        self.assertEqual(len(data["rows"]), 1)
-        self.assertAlmostEqual(data["rows"][0]["values"][0], 2.5)
-        self.assertAlmostEqual(data["grand_total"], 2.5)
+        copy_id = Line.grid_update_cell(cell_dom, "unit_amount", 1.25)
+        copied = Line.browse(copy_id)
+        self.assertNotIn(copied.id, [rec.id])
+        self.assertEqual(copied.name, "/")
+        self.assertAlmostEqual(copied.unit_amount, 1.25)
 
-        self.env["account.analytic.line"].complete_grid_adjust(
-            domain=[("project_id", "=", self.project.id)],
-            row_domain=data["rows"][0]["domain"],
-            col_field="date",
-            col_start="2026-06-01",
-            col_end="2026-06-02",
-            measure_field="unit_amount",
-            new_value=4.0,
-            old_value=2.5,
+        # 4. Missing project on an empty cell -> RedirectWarning with Open Form action
+        empty_day = today + timedelta(days=2)
+        with self.assertRaises(RedirectWarning):
+            Line.grid_update_cell(
+                [("employee_id", "=", self.emp_regular.id), ("date", "=", empty_day)],
+                "unit_amount",
+                1.0,
+            )
+
+        # 5. Project with allow_timesheets=False -> UserError
+        with self.assertRaises(UserError):
+            Line.grid_update_cell(
+                [
+                    ("project_id", "=", self.project_no_ts.id),
+                    ("employee_id", "=", self.emp_regular.id),
+                    ("date", "=", today),
+                ],
+                "unit_amount",
+                1.0,
+            )
+
+        # 6. Six-digit guard (> 999,999) -> UserError
+        with self.assertRaises(UserError):
+            Line.grid_update_cell(cell_dom, "unit_amount", 1_000_000.0)
+
+        # 7. Rounding helper uses Slice 000-timer (4 min -> 15 min = 0.25h)
+        short_line = Line.create(
+            {
+                "name": "Quick check",
+                "project_id": self.alpha_project.id,
+                "employee_id": self.emp_regular.id,
+                "date": today,
+                "unit_amount": 4.0 / 60.0,
+            }
         )
-        self.assertAlmostEqual(entry.unit_amount, 4.0)
+        rounded = short_line.action_round_timesheet_time()
+        self.assertAlmostEqual(rounded, 0.25)
 
-    def test_timer_rounding_rules(self):
-        self.company.write({
-            "timesheet_timer_min_minutes": 15,
-            "timesheet_timer_rounding_minutes": 15,
-        })
-        Line = self.env["account.analytic.line"]
-        self.assertAlmostEqual(Line._apply_timer_rounding(4.0, self.company), 15.0)
-        self.assertAlmostEqual(Line._apply_timer_rounding(17.0, self.company), 30.0)
-        self.assertAlmostEqual(Line._apply_timer_rounding(30.0, self.company), 30.0)
-        self.assertAlmostEqual(Line._apply_timer_rounding(0.0, self.company), 0.0)
+    def test_03_validation_reset_and_last_validated_lock_A11(self):
+        today = fields.Date.today()
+        yesterday = today - timedelta(days=1)
+        two_days_ago = today - timedelta(days=2)
+        tomorrow = today + timedelta(days=1)
 
-        # Settings wizard round-trip persists timer policy on company
-        cfg = self.env["res.config.settings"].create({
-            "timesheet_timer_min_minutes": 10,
-            "timesheet_timer_rounding_minutes": 5,
-        })
-        cfg.set_values()
-        self.assertEqual(self.company.timesheet_timer_min_minutes, 10)
-        self.assertEqual(self.company.timesheet_timer_rounding_minutes, 5)
+        LineUser = self.env["account.analytic.line"].with_user(self.user_emp)
+        ln_past = LineUser.create(
+            {
+                "name": "Past work",
+                "project_id": self.alpha_project.id,
+                "employee_id": self.emp_regular.id,
+                "date": yesterday,
+                "unit_amount": 3.0,
+            }
+        )
+        ln_today = LineUser.create(
+            {
+                "name": "Today work",
+                "project_id": self.alpha_project.id,
+                "employee_id": self.emp_regular.id,
+                "date": today,
+                "unit_amount": 2.0,
+            }
+        )
+        ln_future = LineUser.create(
+            {
+                "name": "Future work",
+                "project_id": self.alpha_project.id,
+                "employee_id": self.emp_regular.id,
+                "date": tomorrow,
+                "unit_amount": 1.0,
+            }
+        )
 
-    def test_live_timer_and_validation_lock(self):
-        self.company.write({
-            "timesheet_timer_min_minutes": 0,
-            "timesheet_timer_rounding_minutes": 0,
-        })
-        entry = self._log_hours("Timer session", date(2026, 6, 2), 1.0, user=self.employee_user)
-        entry.action_timer_start()
-        self.assertTrue(entry.is_timer_running)
-        entry.user_timer_id.sudo().write({
-            "timer_start": fields.Datetime.now() - timedelta(minutes=30),
-        })
-        elapsed = entry.action_timer_stop()
-        self.assertFalse(entry.is_timer_running)
-        self.assertGreaterEqual(elapsed, 29.0)
-        self.assertAlmostEqual(entry.unit_amount, 1.5, places=1)
-
+        # Non-approver cannot validate
         with self.assertRaises(AccessError):
-            entry.with_user(self.employee_user).action_validate_timesheet()
+            ln_past.action_validate_timesheet()
 
-        entry.with_user(self.manager_user).action_validate_timesheet()
-        self.assertTrue(entry.validated)
-        self.assertEqual(entry.validated_by_id, self.manager_user)
+        # Non-timesheet user cannot query last validated date
+        with self.assertRaises(AccessError):
+            self.env["res.users"].with_user(self.user_no_ts).get_last_validated_timesheet_date()
 
-        with self.assertRaises(UserError):
-            entry.with_user(self.employee_user).write({"unit_amount": 9.0})
-        with self.assertRaises(UserError):
-            entry.with_user(self.employee_user).unlink()
+        # Approver validates past + future -> only past validates (future excluded)
+        res = (ln_past | ln_future).with_user(self.user_approver).action_validate_timesheet()
+        self.assertEqual(res["params"]["type"], "success")
+        self.assertTrue(ln_past.validated)
+        self.assertFalse(ln_future.validated)
+        self.assertEqual(self.emp_regular.sudo().last_validated_timesheet_date, yesterday)
 
-        entry.with_user(self.manager_user).action_invalidate_timesheet()
-        self.assertFalse(entry.validated)
-        entry.with_user(self.employee_user).write({"unit_amount": 2.0})
-        self.assertAlmostEqual(entry.unit_amount, 2.0)
+        # Regular user cannot edit/delete validated entry
+        with self.assertRaises(AccessError):
+            ln_past.with_user(self.user_emp).write({"unit_amount": 5.0})
+        with self.assertRaises(AccessError):
+            ln_past.with_user(self.user_emp).unlink()
 
-    def test_batch_validation_wizard(self):
-        early = self._log_hours("Early week work", date(2026, 6, 1), 3.0)
-        later = self._log_hours("Next week work", date(2026, 6, 10), 4.0)
-        wiz = self.env["complete.timesheet.validate.wizard"].with_user(self.manager_user).create({
-            "date_upto": date(2026, 6, 7),
-            "employee_ids": [self.employee.id],
-            "project_ids": [self.project.id],
-        })
-        notif = wiz.action_validate_batch()
-        self.assertEqual(notif["tag"], "display_notification")
-        self.assertTrue(early.validated)
-        self.assertFalse(later.validated)
-        with self.assertRaises(UserError):
-            wiz.action_validate_batch()
+        # Regular user cannot create entry on or before last validated date (two_days_ago)
+        with self.assertRaises(AccessError):
+            LineUser.create(
+                {
+                    "name": "Backdated",
+                    "project_id": self.alpha_project.id,
+                    "employee_id": self.emp_regular.id,
+                    "date": two_days_ago,
+                    "unit_amount": 1.0,
+                }
+            )
+
+        # Today remains editable even if today were validated cutoff
+        ln_today.with_user(self.user_emp).write({"unit_amount": 2.5})
+        self.assertAlmostEqual(ln_today.unit_amount, 2.5)
+
+        # Approver resets to draft -> validated=False and lock date clears
+        reset_res = ln_past.with_user(self.user_approver).action_invalidate_timesheet()
+        self.assertEqual(reset_res["params"]["type"], "success")
+        self.assertFalse(ln_past.validated)
+        self.assertFalse(self.emp_regular.sudo().last_validated_timesheet_date)
+
+    def test_04_merge_timesheets_wizard_A12(self):
+        today = fields.Date.today()
+        Line = self.env["account.analytic.line"].with_user(self.user_emp)
+        l1 = Line.create(
+            {
+                "name": "Backend API",
+                "project_id": self.alpha_project.id,
+                "task_id": self.task.id,
+                "employee_id": self.emp_regular.id,
+                "date": today,
+                "unit_amount": 1.5,
+            }
+        )
+        l2 = Line.create(
+            {
+                "name": "Code review",
+                "project_id": self.alpha_project.id,
+                "task_id": self.task.id,
+                "employee_id": self.emp_regular.id,
+                "date": today,
+                "unit_amount": 2.0,
+            }
+        )
+
+        # Single line returns warning toast
+        warn = l1.action_merge_timesheets()
+        self.assertEqual(warn["params"]["type"], "warning")
+
+        # Two draft lines open merge wizard and consolidate cleanly
+        wiz_act = (l1 | l2).action_merge_timesheets()
+        self.assertEqual(wiz_act["res_model"], "hr_timesheet.merge.wizard")
+        wiz = (
+            self.env["hr_timesheet.merge.wizard"].with_user(self.user_emp).browse(wiz_act["res_id"])
+        )
+        self.assertAlmostEqual(wiz.unit_amount, 3.5)
+        self.assertEqual(wiz.name, "Backend API / Code review")
+        merge_res = wiz.action_merge()
+        self.assertEqual(merge_res["params"]["type"], "success")
+        self.assertFalse(l1.exists())
+        self.assertFalse(l2.exists())
+
+        merged = Line.search([("name", "=", "Backend API / Code review")], limit=1)
+        self.assertTrue(merged)
+        self.assertAlmostEqual(merged.unit_amount, 3.5)
+
+        # Mixing encoding units raises ValidationError
+        with self.assertRaises(ValidationError):
+            self.env["hr_timesheet.merge.wizard"].create(
+                {"timesheet_ids": [Command.set([merged.id])]}
+            )
+
+    def test_05_reminder_crons_A13(self):
+        today = fields.Date.today()
+        last_week_day = today - timedelta(days=7)
+        self.env["account.analytic.line"].create(
+            {
+                "name": "Short week entry",
+                "project_id": self.alpha_project.id,
+                "employee_id": self.emp_regular.id,
+                "date": last_week_day,
+                "unit_amount": 1.0,
+            }
+        )
+        past_dt = datetime.now() - timedelta(days=1)
+        self.company.write(
+            {
+                "timesheet_mail_employee_allow": True,
+                "timesheet_mail_employee_delay": 1,
+                "timesheet_mail_employee_interval": "weeks",
+                "timesheet_mail_allow": True,
+                "timesheet_mail_delay": 3,
+                "timesheet_mail_interval": "weeks",
+            }
+        )
+        self.env.cr.execute(
+            """
+            UPDATE res_company
+               SET timesheet_mail_employee_nextdate = %s,
+                   timesheet_mail_nextdate = %s
+             WHERE id = %s
+            """,
+            (past_dt, past_dt, self.company.id),
+        )
+        self.company.invalidate_recordset(
+            ["timesheet_mail_employee_nextdate", "timesheet_mail_nextdate"]
+        )
+
+        Mail = self.env["mail.mail"].sudo()
+        before_count = Mail.search_count([])
+        self.env["res.company"]._cron_timesheet_reminder_employee()
+        self.env["res.company"]._cron_timesheet_reminder()
+        after_count = Mail.search_count([])
+
+        self.assertGreaterEqual(after_count, before_count + 2)
+        self.assertGreater(self.company.timesheet_mail_employee_nextdate, past_dt)
+        self.assertGreater(self.company.timesheet_mail_nextdate, past_dt)
+
+
+@tagged("post_install", "-at_install")
+class TestTimesheetGridUI(HttpCase):
+    def _setup_ui_records(self):
+        company = self.env.company
+        admin = self.env.ref("base.user_admin")
+        for xid in (
+            "hr_timesheet.group_hr_timesheet_user",
+            "hr_timesheet.group_hr_timesheet_approver",
+            "hr_timesheet.group_timesheet_manager",
+            "timesheet_grid.group_timesheet_assistant",
+        ):
+            self.env.ref(xid).sudo().write({"user_ids": [Command.link(admin.id)]})
+
+        emp = admin.employee_id
+        if not emp:
+            emp = self.env["hr.employee"].create(
+                {
+                    "name": "Mitchell Admin",
+                    "user_id": admin.id,
+                    "company_id": company.id,
+                }
+            )
+        team_emp = self.env["hr.employee"].create(
+            {
+                "name": "Abigail Team Member",
+                "timesheet_manager_id": admin.id,
+                "company_id": company.id,
+            }
+        )
+
+        proj = self.env["project.project"].create(
+            {
+                "name": "TS UI Project",
+                "allow_timesheets": True,
+                "privacy_visibility": "employees",
+                "company_id": company.id,
+            }
+        )
+        task = self.env["project.task"].create(
+            {
+                "name": "TS UI Task",
+                "project_id": proj.id,
+                "user_ids": [Command.link(admin.id)],
+            }
+        )
+        today = fields.Date.today()
+        prev_week_day = today - timedelta(days=7)
+        self.env["account.analytic.line"].create(
+            [
+                {
+                    "name": "UI Grid Work",
+                    "project_id": proj.id,
+                    "task_id": task.id,
+                    "employee_id": emp.id,
+                    "date": today,
+                    "unit_amount": 2.5,
+                },
+                {
+                    "name": "Team Last Week Work",
+                    "project_id": proj.id,
+                    "task_id": task.id,
+                    "employee_id": team_emp.id,
+                    "date": prev_week_day,
+                    "unit_amount": 3.0,
+                },
+            ]
+        )
+        return emp, proj, task
+
+    def test_06_headless_chrome_grid_and_systray_walkthrough(self):
+        self._setup_ui_records()
+        self.browser_js(
+            "/odoo/timesheets",
+            """
+            (async () => {
+                for (const k of Object.keys(localStorage)) {
+                    if (
+                        k.startsWith("complete_ts_session_") ||
+                        k.startsWith("scaleOf-") ||
+                        k === "grid.isWeekendVisible"
+                    ) {
+                        localStorage.removeItem(k);
+                    }
+                }
+                const waitFor = async (sel, ms = 15000) => {
+                    const end = Date.now() + ms;
+                    while (Date.now() < end) {
+                        const el = document.querySelector(sel);
+                        if (el) return el;
+                        await new Promise((r) => setTimeout(r, 100));
+                    }
+                    throw new Error("Timed out waiting for " + sel);
+                };
+
+                // A1: My Timesheets Grid renders with Today, Add a Line, totals & barchart
+                await waitFor(".o_grid_view .o_grid_matrix");
+                await waitFor(".o_grid_col_header.o_grid_today");
+                await waitFor(".o_grid_add_line_btn");
+                await waitFor(".o_grid_grand_total");
+                await waitFor(".o_grid_barchart_cell");
+
+                // A5: Scale dropdown shows Day, Week, Month & Show weekends toggle
+                document.querySelector(".o_grid_scale_btn").click();
+                await waitFor(".o_grid_scale_menu");
+                const items = Array.from(document.querySelectorAll(".o_grid_scale_item"));
+                const monthBtn = items.find((b) => b.textContent.includes("Month"));
+                if (!monthBtn) throw new Error("Month scale option missing");
+                monthBtn.click();
+                await waitFor(".o_grid_matrix.o_grid_scrollable_cols");
+
+                // Switch back to Week
+                document.querySelector(".o_grid_scale_btn").click();
+                await waitFor(".o_grid_scale_menu");
+                const weekBtn = Array.from(document.querySelectorAll(".o_grid_scale_item"))
+                    .find((b) => b.textContent.includes("Week"));
+                weekBtn.click();
+                await new Promise((r) => setTimeout(r, 400));
+
+                // A4: Click editable cell -> preselected input + drilldown icon
+                const editCell = Array.from(document.querySelectorAll(".o_grid_cell"))
+                    .find((c) => c.textContent.includes("2h 30m"));
+                if (!editCell) throw new Error("Expected 2h 30m cell not found");
+                editCell.click();
+                await waitFor(".o_grid_cell_input");
+                await waitFor(".o_grid_drilldown_btn");
+                document.querySelector(".o_grid_cell_input").dispatchEvent(
+                    new KeyboardEvent("keydown", { key: "Escape", bubbles: true })
+                );
+
+                // A2 & A3: Open Timesheets Systray Popover (idle -> Start -> active timer)
+                const sysBtn = await waitFor(".o_ts_systray_btn");
+                sysBtn.click();
+                await waitFor(".o_ts_start_session_btn");
+                document.querySelector(".o_ts_start_session_btn").click();
+                await waitFor(".o_ts_pop_header");
+                await waitFor(".o_ts_duration_input");
+                await waitFor(".o_ts_end_session_btn");
+                document.querySelector(".o_ts_end_session_btn").click();
+                await waitFor(".o_ts_start_session_btn");
+
+                console.log("test successful");
+            })().catch((e) => { console.error(e); });
+            """,
+            login="admin",
+            timeout=90,
+        )
+
+    def test_07_dark_theme_grid_surfaces_A8(self):
+        self._setup_ui_records()
+        admin = self.env.ref("base.user_admin")
+        settings = self.env["res.users.settings"]._find_or_create_for_user(admin)
+        prev_scheme = settings.color_scheme
+        settings.color_scheme = "dark"
+        self.addCleanup(lambda: setattr(settings, "color_scheme", prev_scheme))
+
+        self.browser_js(
+            "/odoo/timesheets",
+            """
+            (async () => {
+                const waitFor = async (sel, ms = 15000) => {
+                    const end = Date.now() + ms;
+                    while (Date.now() < end) {
+                        const el = document.querySelector(sel);
+                        if (el) return el;
+                        await new Promise((r) => setTimeout(r, 100));
+                    }
+                    throw new Error("Timed out waiting for " + sel);
+                };
+                await waitFor(".o_grid_view .o_grid_matrix");
+                const bg = getComputedStyle(document.querySelector(".o_grid_view")).backgroundColor;
+                const m = bg.match(/rgba?\\((\\d+),\\s*(\\d+),\\s*(\\d+)/);
+                if (!m) throw new Error("Unparseable dark bg: " + bg);
+                const [r, g, b] = [Number(m[1]), Number(m[2]), Number(m[3])];
+                if (r > 70 || g > 70 || b > 80) {
+                    throw new Error("Light surface leaked in dark grid view: " + bg);
+                }
+                console.log("test successful");
+            })().catch((e) => { console.error(e); });
+            """,
+            login="admin",
+            timeout=90,
+        )

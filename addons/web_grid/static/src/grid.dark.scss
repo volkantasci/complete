@@ -1,0 +1,31 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Dark Theme Parity for Complete Grid View (screens/07-grid-dark.png)
+
+:root {
+    --o-grid-surface: #25262b;
+    --o-grid-sticky-bg: rgba(37, 38, 43, 0.82);
+    --o-grid-gutter-color: #25262b;
+    --o-grid-border: #383a42;
+    --o-grid-text: #e9ecef;
+    --o-grid-muted: #8b929c;
+    --o-grid-teal: #25c4b8;
+    --o-grid-hover-row: rgba(37, 196, 184, 0.12);
+    --o-grid-hover-today: rgba(37, 196, 184, 0.24);
+    --o-grid-today-bg: #4d79a3;
+    --o-grid-today-text: #a5d3ff;
+    --o-grid-unavail-bg: #1c1d21;
+    --o-grid-section-bg: #2e3038;
+    --o-grid-primary: #a86b99;
+    --o-grid-bar-bg: rgba(168, 107, 153, 0.45);
+    --o-grid-danger-box-bg: #7f2930;
+    --o-grid-danger-box-border: #dc3545;
+    --o-grid-danger-box-text: #ffc2c7;
+    --o-grid-success-box-bg: #1c5433;
+    --o-grid-success-box-border: #2ea043;
+    --o-grid-success-box-text: #b7f0ca;
+    --o-grid-neutral-box-bg: #2e3038;
+    --o-grid-neutral-box-border: #4a4d57;
+    --o-grid-pill-bg: #1c1d21;
+}

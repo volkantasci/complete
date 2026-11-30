@@ -1,0 +1,17 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ts_assistant_root {
+    background-color: var(--o-view-background-color, #ffffff);
+}
+
+// Calendar hatched draft styling
+.fc-event.o_calendar_hatched {
+    background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 6px,
+        rgba(255, 255, 255, 0.25) 6px,
+        rgba(255, 255, 255, 0.25) 12px
+    );
+}

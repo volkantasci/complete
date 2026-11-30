@@ -1,60 +1,113 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="complete_timesheet_settings_view" model="ir.ui.view">
-        <field name="name">res.config.settings.form.complete.timesheet.grid</field>
+    <record id="res_config_settings_view_form_timesheet_grid" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.timesheet.grid</field>
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="hr_timesheet.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//app[@name='hr_timesheet']/block[1]" position="after">
-                <block title="Grid &amp; Timer Policy" name="complete_timesheet_timer_policy">
-                    <setting id="complete_ts_timer_min"
-                             string="Minimum Timer Duration"
-                             help="Minimum minutes logged when stopping a live timesheet timer.">
-                        <field name="timesheet_timer_min_minutes"/>
-                    </setting>
-                    <setting id="complete_ts_timer_round"
-                             string="Timer Rounding Step"
-                             help="Round stopped timers upward to multiples of these minutes (0 = exact).">
-                        <field name="timesheet_timer_rounding_minutes"/>
-                    </setting>
-                </block>
+            <!-- Time Encoding block: Time Rounding (right) & Timesheets Assistant (below) -->
+            <xpath expr="//setting[@id='time_unit_timesheets_setting']" position="after">
+                <setting
+                    id="timesheet_rounding_setting"
+                    string="Time Rounding"
+                    help="Configure minimum duration and upward rounding step for live timer entries"
+                    invisible="is_encode_uom_days"
+                >
+                    <div class="content-group mt-2">
+                        <div class="d-flex align-items-baseline gap-2 mb-2">
+                            <label
+                                for="timesheet_min_duration"
+                                string="Minimal Duration"
+                                class="o_light_label mb-0"
+                                style="min-width: 120px;"
+                            />
+                            <field
+                                name="timesheet_min_duration"
+                                class="text-center"
+                                style="width: 72px;"
+                            />
+                            <span>min</span>
+                        </div>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <label
+                                for="timesheet_rounding"
+                                string="Round up"
+                                class="o_light_label mb-0"
+                                style="min-width: 120px;"
+                            />
+                            <field
+                                name="timesheet_rounding"
+                                class="text-center"
+                                style="width: 72px;"
+                            />
+                            <span>min</span>
+                        </div>
+                    </div>
+                </setting>
+                <setting
+                    id="timesheet_assistant_setting"
+                    string="Timesheets Assistant"
+                    help="Classify recorded workstation activity with matching rules and suggest timesheet entries"
+                    invisible="is_encode_uom_days"
+                >
+                    <field name="group_timesheet_assistant"/>
+                </setting>
+            </xpath>
+
+            <!-- Timesheets Control block: real Employee Reminder & Approver Reminder -->
+            <xpath expr="//setting[@id='reminder_user_allow']" position="replace">
+                <setting
+                    id="reminder_user_allow"
+                    company_dependent="1"
+                    string="Employee Reminder"
+                    help="Email active employees periodically when logged hours fall short for the finished period"
+                >
+                    <field name="reminder_user_allow"/>
+                    <div class="content-group mt-2" invisible="not reminder_user_allow">
+                        <div class="d-flex align-items-baseline gap-2 flex-wrap">
+                            <label
+                                for="reminder_user_delay"
+                                string="Frequency"
+                                class="o_light_label mb-0"
+                            />
+                            <field
+                                name="reminder_user_delay"
+                                class="text-center"
+                                style="width: 56px;"
+                            />
+                            <span>days</span>
+                            <field name="reminder_user_interval" class="w-auto"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+            <xpath expr="//setting[@id='reminder_allow']" position="replace">
+                <setting
+                    id="reminder_allow"
+                    company_dependent="1"
+                    string="Approver Reminder"
+                    help="Email timesheet approvers periodically when team entries remain awaiting approval"
+                >
+                    <field name="reminder_allow"/>
+                    <div class="content-group mt-2" invisible="not reminder_allow">
+                        <div class="d-flex align-items-baseline gap-2 flex-wrap">
+                            <label
+                                for="reminder_delay"
+                                string="Frequency"
+                                class="o_light_label mb-0"
+                            />
+                            <field
+                                name="reminder_delay"
+                                class="text-center"
+                                style="width: 56px;"
+                            />
+                            <span>days</span>
+                            <field name="reminder_interval" class="w-auto"/>
+                        </div>
+                    </div>
+                </setting>
             </xpath>
         </field>
     </record>
-
-    <record id="complete_ts_validate_wizard_form" model="ir.ui.view">
-        <field name="name">complete.timesheet.validate.wizard.form</field>
-        <field name="model">complete.timesheet.validate.wizard</field>
-        <field name="arch" type="xml">
-            <form string="Batch Validate Timesheets">
-                <group>
-                    <field name="date_upto"/>
-                    <field name="employee_ids" widget="many2many_tags"/>
-                    <field name="project_ids" widget="many2many_tags"/>
-                </group>
-                <footer>
-                    <button name="action_validate_batch" type="object"
-                            string="Validate Entries" class="btn-primary"/>
-                    <button string="Cancel" class="btn-secondary" special="cancel"/>
-                </footer>
-            </form>
-        </field>
-    </record>
-
-    <record id="complete_ts_validate_wizard_action" model="ir.actions.act_window">
-        <field name="name">Batch Validate Timesheets</field>
-        <field name="res_model">complete.timesheet.validate.wizard</field>
-        <field name="view_mode">form</field>
-        <field name="target">new</field>
-    </record>
-
-    <menuitem
-        id="complete_menu_timesheet_batch_validate"
-        name="Batch Validate"
-        parent="hr_timesheet.menu_hr_time_tracking"
-        action="complete_ts_validate_wizard_action"
-        groups="hr_timesheet.group_hr_timesheet_approver"
-        sequence="20"
-    />
 </odoo>

@@ -1,0 +1,125 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Merge Timesheets Wizard -->
+    <record id="hr_timesheet_merge_wizard_form" model="ir.ui.view">
+        <field name="name">complete.timesheet.merge.wizard.form</field>
+        <field name="model">hr_timesheet.merge.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Merge Timesheets">
+                <group>
+                    <group>
+                        <field name="project_id"/>
+                        <field name="task_id"/>
+                        <field name="name"/>
+                    </group>
+                    <group>
+                        <field name="employee_id"/>
+                        <field name="date"/>
+                        <field name="unit_amount" widget="timesheet_uom"/>
+                        <field name="encoding_uom_id" invisible="1"/>
+                    </group>
+                </group>
+                <field name="timesheet_ids" readonly="1">
+                    <list>
+                        <field name="date"/>
+                        <field name="employee_id"/>
+                        <field name="project_id"/>
+                        <field name="task_id"/>
+                        <field name="name"/>
+                        <field name="unit_amount" widget="timesheet_uom"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_merge" type="object" string="Merge" class="btn-primary"/>
+                    <button special="cancel" class="btn-secondary" string="Cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Timesheets Assistant Rules (aw.rule) -->
+    <record id="aw_rule_list_view" model="ir.ui.view">
+        <field name="name">complete.aw.rule.list</field>
+        <field name="model">aw.rule</field>
+        <field name="arch" type="xml">
+            <list string="Assistant Rules" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="regex"/>
+                <field name="project_id"/>
+                <field name="task_id"/>
+                <field name="applies_to"/>
+                <field name="threshold"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="aw_rule_form_view" model="ir.ui.view">
+        <field name="name">complete.aw.rule.form</field>
+        <field name="model">aw.rule</field>
+        <field name="arch" type="xml">
+            <form string="Timesheets Assistant Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type"/>
+                            <field name="regex"/>
+                            <field name="template"/>
+                            <field name="description"/>
+                        </group>
+                        <group>
+                            <field name="project_id"/>
+                            <field name="task_id"/>
+                            <field name="applies_to"/>
+                            <field name="department_ids" widget="many2many_tags" invisible="applies_to != 'departments'"/>
+                            <field name="threshold"/>
+                            <field name="always_active"/>
+                            <field name="side_activity"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_aw_rules_global" model="ir.actions.act_window">
+        <field name="name">Assistant Rules</field>
+        <field name="res_model">aw.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('applies_to', '!=', 'private')]</field>
+    </record>
+
+    <record id="action_aw_rules_local" model="ir.actions.act_window">
+        <field name="name">Local Assistant Rules</field>
+        <field name="res_model">aw.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('applies_to', '=', 'private')]</field>
+    </record>
+
+    <menuitem
+        id="menu_timesheet_assistant_config"
+        name="Timesheets Assistant"
+        parent="menu_timesheet_config_dropdown"
+        groups="timesheet_grid.group_timesheet_assistant"
+        sequence="20"
+    >
+        <menuitem
+            id="menu_timesheet_assistant_rules"
+            name="Assistant Rules"
+            action="action_aw_rules_global"
+            groups="timesheet_grid.group_timesheet_assistant"
+            sequence="10"
+        />
+        <menuitem
+            id="menu_timesheet_local_assistant_rules"
+            name="Local Assistant Rules"
+            action="action_aw_rules_local"
+            groups="base.group_no_one"
+            sequence="20"
+        />
+    </menuitem>
+</odoo>
