@@ -1,0 +1,60 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_timesheet_settings_view" model="ir.ui.view">
+        <field name="name">res.config.settings.form.complete.timesheet.grid</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_timesheet.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_timesheet']/block[1]" position="after">
+                <block title="Grid &amp; Timer Policy" name="complete_timesheet_timer_policy">
+                    <setting id="complete_ts_timer_min"
+                             string="Minimum Timer Duration"
+                             help="Minimum minutes logged when stopping a live timesheet timer.">
+                        <field name="timesheet_timer_min_minutes"/>
+                    </setting>
+                    <setting id="complete_ts_timer_round"
+                             string="Timer Rounding Step"
+                             help="Round stopped timers upward to multiples of these minutes (0 = exact).">
+                        <field name="timesheet_timer_rounding_minutes"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="complete_ts_validate_wizard_form" model="ir.ui.view">
+        <field name="name">complete.timesheet.validate.wizard.form</field>
+        <field name="model">complete.timesheet.validate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Batch Validate Timesheets">
+                <group>
+                    <field name="date_upto"/>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                    <field name="project_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_validate_batch" type="object"
+                            string="Validate Entries" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="complete_ts_validate_wizard_action" model="ir.actions.act_window">
+        <field name="name">Batch Validate Timesheets</field>
+        <field name="res_model">complete.timesheet.validate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="complete_menu_timesheet_batch_validate"
+        name="Batch Validate"
+        parent="hr_timesheet.menu_hr_time_tracking"
+        action="complete_ts_validate_wizard_action"
+        groups="hr_timesheet.group_hr_timesheet_approver"
+        sequence="20"
+    />
+</odoo>

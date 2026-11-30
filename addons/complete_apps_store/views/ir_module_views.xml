@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Hide vendor-upsell to_buy=True placeholder cards from the Apps screen -->
+    <record id="base.open_module_tree" model="ir.actions.act_window">
+        <field name="domain">[('to_buy', '=', False)]</field>
+    </record>
+
+    <!-- Remove external odoo.com/pricing Upgrade button from Apps Kanban -->
+    <record id="module_view_kanban_no_upsell" model="ir.ui.view">
+        <field name="name">ir.module.module.kanban.complete.no.upsell</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//a[contains(@href, 'odoo.com/pricing')]" position="replace"/>
+        </field>
+    </record>
+
+    <!-- Remove external odoo.com/pricing Upgrade button from Module Form -->
+    <record id="module_form_no_upsell" model="ir.ui.view">
+        <field name="name">ir.module.module.form.complete.no.upsell</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.module_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//a[contains(@href, 'odoo.com/pricing')]" position="replace"/>
+        </field>
+    </record>
+
+    <!-- Add Complete Suite quick filter in Apps search bar -->
+    <record id="view_module_filter_complete" model="ir.ui.view">
+        <field name="name">ir.module.module.search.complete</field>
+        <field name="model">ir.module.module</field>
+        <field name="inherit_id" ref="base.view_module_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='extra']" position="after">
+                <filter name="complete_suite" string="Complete Suite"
+                        domain="[('author', 'ilike', 'Complete')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

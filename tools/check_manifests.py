@@ -28,6 +28,19 @@ COMPATIBILITY_NAMES = frozenset({
     "hr_gantt",  # slice 002d2-gantt-hr-rows
     "hr_attendance_gantt",  # slice 002d2-gantt-hr-rows
     "hr_holidays_gantt",  # slice 002e-gantt-time-off-views
+    # Exact Apps Store technical names replacing CE to_buy=True Enterprise stubs
+    "accountant",
+    "web_studio",
+    "timesheet_grid",
+    "knowledge",
+    "helpdesk",
+    "hr_appraisal",
+    "marketing_automation",
+    "mrp_plm",
+    "quality_control",
+    "planning",
+    "sale_subscription",
+    "sign",
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
