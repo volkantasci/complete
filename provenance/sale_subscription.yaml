@@ -1,0 +1,20 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: sale_subscription
+track: original
+design_doc: docs/modules/platform/apps_store_and_compatibility.md
+public_sources:
+- Odoo 20 Community base/data/ir_module_module.xml app technical name and category
+- OCA subscription_oca/subscription_oca_rating and Complete complete_growth_ai
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2026-11-30'
+  verified: '2026-11-30'
+approvals:
+- 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
+- 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'

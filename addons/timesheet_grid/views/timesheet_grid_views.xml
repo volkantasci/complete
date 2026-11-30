@@ -1,0 +1,65 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_timesheet_grid_view_my" model="ir.ui.view">
+        <field name="name">complete.timesheet.grid.my</field>
+        <field name="model">account.analytic.line</field>
+        <field name="arch" type="xml">
+            <grid string="My Timesheets" editable="1">
+                <field name="project_id" type="row"/>
+                <field name="task_id" type="row"/>
+                <field name="date" type="col"/>
+                <field name="unit_amount" type="measure" widget="float_time"/>
+            </grid>
+        </field>
+    </record>
+
+    <record id="complete_timesheet_grid_view_all" model="ir.ui.view">
+        <field name="name">complete.timesheet.grid.all</field>
+        <field name="model">account.analytic.line</field>
+        <field name="arch" type="xml">
+            <grid string="All Timesheets" editable="1">
+                <field name="employee_id" type="row"/>
+                <field name="project_id" type="row"/>
+                <field name="date" type="col"/>
+                <field name="unit_amount" type="measure" widget="float_time"/>
+            </grid>
+        </field>
+    </record>
+
+    <record id="complete_ts_line_list_controls" model="ir.ui.view">
+        <field name="name">complete.timesheet.list.controls</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="validated" optional="show"/>
+                <field name="is_timer_running" column_invisible="1"/>
+                <button name="action_timer_start" type="object" string="Start"
+                        invisible="is_timer_running or validated" class="btn-link"/>
+                <button name="action_timer_stop" type="object" string="Stop"
+                        invisible="not is_timer_running" class="btn-link text-danger"/>
+                <button name="action_validate_timesheet" type="object" string="Validate"
+                        groups="hr_timesheet.group_hr_timesheet_approver"
+                        invisible="validated" class="btn-link"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="complete_timesheet_validation_action" model="ir.actions.act_window">
+        <field name="name">To Validate</field>
+        <field name="res_model">account.analytic.line</field>
+        <field name="view_mode">grid,list,form</field>
+        <field name="domain">[('project_id', '!=', False), ('validated', '=', False)]</field>
+        <field name="context">{'is_timesheet': 1}</field>
+    </record>
+
+    <menuitem
+        id="complete_menu_timesheet_to_validate"
+        name="To Validate"
+        parent="hr_timesheet.menu_hr_time_tracking"
+        action="complete_timesheet_validation_action"
+        groups="hr_timesheet.group_hr_timesheet_approver"
+        sequence="15"
+    />
+</odoo>
