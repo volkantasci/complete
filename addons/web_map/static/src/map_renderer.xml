@@ -1,0 +1,478 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Shared Pin List template used by both Desktop Sidebar and Mobile Bottom Sheet -->
+    <t t-name="web_map.PinListContent">
+        <div class="o_map_pin_list_items">
+            <!-- Grouped mode -->
+            <t t-if="this.modelState.isGrouped">
+                <t t-foreach="this.modelState.groups" t-as="grp" t-key="grp.key">
+                    <div class="o_map_group_block">
+                        <div
+                            class="o_map_group_header d-flex align-items-center"
+                            t-on-click="() => this.props.model.toggleGroupFold(grp.key)"
+                        >
+                            <i
+                                class="oi o_map_fold_icon"
+                                t-att-data-icon="grp.folded ? 'arrow_right' : 'arrow_drop_down'"
+                            />
+                            <svg class="o_map_mini_pin me-1" viewBox="0 0 27 41" width="14" height="20" aria-hidden="true">
+                                <path
+                                    d="M13.5 1C6.6 1 1 6.6 1 13.5c0 9.4 12.5 25.5 12.5 25.5S26 22.9 26 13.5C26 6.6 20.4 1 13.5 1z"
+                                    t-att-fill="grp.color"
+                                />
+                                <circle cx="13.5" cy="13.5" r="5" fill="#ffffff"/>
+                            </svg>
+                            <span class="o_map_group_label text-truncate flex-grow-1" t-out="grp.label"/>
+                            <button
+                                type="button"
+                                class="o_map_group_gmaps_btn"
+                                title="Open group in Google Maps"
+                                aria-label="Open group in Google Maps"
+                                t-on-click="(ev) => this.onOpenGroupGoogleMaps(ev, grp)"
+                            >
+                                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                    <path d="M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7z" fill="#34A853"/>
+                                    <path d="M12 2C8.1 2 5 5.1 5 9c0 1.9.8 3.9 2 5.8L12 9V2z" fill="#EA4335"/>
+                                    <path d="M12 2v7l5 5.8c1.2-1.9 2-3.9 2-5.8 0-3.9-3.1-7-7-7z" fill="#4285F4"/>
+                                    <path d="M7 14.8C8.8 17.6 12 22 12 22V9l-5 5.8z" fill="#FBBC04"/>
+                                    <circle cx="12" cy="9" r="3" fill="#ffffff"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div t-if="!grp.folded" class="o_map_group_rows">
+                            <t t-foreach="grp.records" t-as="rec" t-key="rec.id">
+                                <button
+                                    type="button"
+                                    class="o_map_list_row o_map_list_row_indented text-truncate"
+                                    t-att-class="{ 'o_map_row_active': this.isSidebarRowHighlighted(rec) }"
+                                    t-on-mouseenter="() => this.onSidebarRowHover(rec)"
+                                    t-on-mouseleave="() => this.onSidebarRowHover(null)"
+                                    t-on-click="() => this.onSidebarRecordClick(rec)"
+                                    t-out="rec.displayName"
+                                />
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+
+            <!-- Flat ungrouped mode -->
+            <t t-else="">
+                <t t-foreach="this.modelState.locatedRecords" t-as="rec" t-key="rec.id">
+                    <button
+                        type="button"
+                        class="o_map_list_row text-truncate"
+                        t-att-class="{ 'o_map_row_active': this.isSidebarRowHighlighted(rec) }"
+                        t-on-mouseenter="() => this.onSidebarRowHover(rec)"
+                        t-on-mouseleave="() => this.onSidebarRowHover(null)"
+                        t-on-click="() => this.onSidebarRecordClick(rec)"
+                        t-out="rec.displayName"
+                    />
+                </t>
+            </t>
+
+            <!-- Collapsible Unlocated Section -->
+            <div t-if="this.modelState.unlocatedRecords.length" class="o_map_unlocated_block">
+                <div
+                    class="o_map_group_header o_map_unlocated_header d-flex align-items-center"
+                    t-on-click="() => this.props.model.toggleUnlocatedFold()"
+                >
+                    <i
+                        class="oi o_map_fold_icon"
+                        t-att-data-icon="this.modelState.unlocatedFolded ? 'arrow_right' : 'arrow_drop_down'"
+                    />
+                    <i class="oi me-1 o_map_unlocated_icon" data-icon="explore"/>
+                    <span class="o_map_group_label fw-semibold">Unlocated</span>
+                </div>
+                <div t-if="!this.modelState.unlocatedFolded" class="o_map_unlocated_rows">
+                    <t t-foreach="this.modelState.unlocatedRecords" t-as="urec" t-key="urec.id">
+                        <button
+                            type="button"
+                            class="o_map_list_row o_map_list_row_indented text-truncate"
+                            t-on-click="(ev) => this.onUnlocatedClick(ev, urec)"
+                            t-out="urec.displayName"
+                        />
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web_map.MapRenderer">
+        <div
+            class="o_map_renderer d-flex flex-grow-1 position-relative overflow-hidden"
+            t-att-class="{ 'o_map_mobile flex-column': this.props.isMobile }"
+        >
+            <!-- Mobile top 54px Address + Crosshair + Locations bar -->
+            <div t-if="this.props.isMobile" class="o_map_mobile_bar d-flex align-items-center gap-2 px-3">
+                <div class="o_map_address_wrap position-relative flex-grow-1" t-on-click.stop="() => {}">
+                    <input
+                        type="text"
+                        class="o_map_address_input"
+                        placeholder="Search..."
+                        t-att-value="this.state.addressQuery"
+                        t-on-focus="this.onAddressFocus"
+                        t-on-input="this.onAddressInput"
+                        t-on-blur="this.onAddressBlur"
+                    />
+                    <i t-if="this.state.addressEditing" class="oi o_map_search_icon" data-icon="search"/>
+                    <div t-if="this.state.autocompleteOpen" class="o_map_autocomplete_menu shadow-sm">
+                        <div t-if="this.state.autocompleteHint" class="o_map_ac_hint fst-italic" t-out="this.state.autocompleteHint"/>
+                        <t t-foreach="this.state.autocompleteResults" t-as="hit" t-key="hit_index">
+                            <button
+                                type="button"
+                                class="o_map_ac_item"
+                                t-on-mousedown.prevent="() => this.onPickAutocomplete(hit)"
+                                t-out="hit.displayName"
+                            />
+                        </t>
+                    </div>
+                </div>
+                <button
+                    t-if="!this.state.addressEditing"
+                    type="button"
+                    class="o_map_gps_btn"
+                    title="Use your location"
+                    aria-label="Use your location"
+                    t-on-click="this.onUseBrowserLocation"
+                >
+                    <i class="oi" data-icon="my_location"/>
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-secondary btn-sm o_map_locations_btn"
+                    t-on-click="this.toggleMobileSheet"
+                >
+                    Locations
+                </button>
+            </div>
+
+            <!-- Interactive Map Canvas Pane -->
+            <div
+                class="o_map_canvas_pane position-relative flex-grow-1"
+                t-att-class="{ 'rounded-3 rounded-bottom-0 ms-md-3': !this.props.isMobile }"
+                t-att-style="this.mapPaneStyle"
+                t-ref="this.mapBoxRef"
+                t-on-wheel="this.onMapWheel"
+                t-on-mousedown="this.onMapMouseDown"
+                t-on-touchstart="this.onMapTouchStart"
+                t-on-touchmove="this.onMapTouchMove"
+                t-on-touchend="this.onMapTouchEnd"
+                t-on-click="this.onMapClick"
+            >
+                <!-- Floating Routing Configuration Notice (clean-room neutral copy) -->
+                <div
+                    t-if="this.props.model.showRoutingNotice"
+                    class="o_map_floating_banner alert alert-info d-flex align-items-center justify-content-between"
+                    role="alert"
+                    t-on-click.stop="() => {}"
+                >
+                    <div class="d-flex align-items-center flex-wrap gap-2 mx-auto">
+                        <span>Configure a map provider token in General Settings to calculate driving routes on this map.</span>
+                        <a
+                            href="#"
+                            class="o_map_setup_token_link fw-semibold"
+                            t-on-click.prevent="() => this.props.onOpenSettings()"
+                        >
+                            → Set up token
+                        </a>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn-close ms-2"
+                        aria-label="Close"
+                        t-on-click="() => this.props.model.dismissRoutingBanner()"
+                    />
+                </div>
+
+                <!-- Background Geocoding Notice -->
+                <div
+                    t-if="this.modelState.isLocating"
+                    class="o_map_floating_banner o_map_locating_banner alert alert-info d-flex align-items-center justify-content-center gap-2"
+                >
+                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"/>
+                    <span>Locating new addresses...</span>
+                </div>
+
+                <!-- Tile Layer (explicit LTR to prevent RTL map inversion) -->
+                <div class="o_map_tiles_layer" dir="ltr">
+                    <t t-foreach="this.tiles" t-as="tl" t-key="tl.key">
+                        <img
+                            class="o_map_tile_img"
+                            draggable="false"
+                            alt=""
+                            t-att-src="tl.url"
+                            t-attf-style="left: {{ tl.left }}px; top: {{ tl.top }}px;"
+                            t-on-error="() => this.onTileError(tl.key)"
+                        />
+                    </t>
+                </div>
+
+                <!-- SVG Route Polylines Layer -->
+                <svg
+                    t-if="this.projectedRoutes.length"
+                    class="o_map_routes_svg"
+                    t-att-width="this.state.viewportW"
+                    t-att-height="this.state.viewportH"
+                    dir="ltr"
+                >
+                    <t t-foreach="this.projectedRoutes" t-as="rt" t-key="rt.groupKey">
+                        <polyline
+                            fill="none"
+                            t-att-stroke="rt.color"
+                            stroke-width="5"
+                            stroke-opacity="0.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            t-att-points="rt.pointsAttr"
+                        />
+                    </t>
+                </svg>
+
+                <!-- Route Permanent Tooltips -->
+                <t t-foreach="this.projectedRoutes" t-as="rt" t-key="rt.groupKey">
+                    <div
+                        class="o_map_route_badge shadow-sm"
+                        t-attf-style="left: {{ rt.midX }}px; top: {{ rt.midY }}px;"
+                        t-out="rt.label"
+                    />
+                </t>
+
+                <!-- Markers Layer (explicit LTR) -->
+                <div class="o_map_markers_layer" dir="ltr">
+                    <!-- Magenta User / Company Location Pin -->
+                    <button
+                        t-if="this.projectedUserPin"
+                        type="button"
+                        class="o_map_pin_btn o_map_user_pin"
+                        title="Your location"
+                        t-attf-style="left: {{ this.projectedUserPin.px }}px; top: {{ this.projectedUserPin.py }}px;"
+                        t-on-click="this.onUserPinClick"
+                    >
+                        <svg viewBox="0 0 27 41" width="27" height="41" aria-hidden="true">
+                            <ellipse cx="13.5" cy="39" rx="7" ry="2.2" fill="rgba(0,0,0,0.28)"/>
+                            <path
+                                d="M13.5 1C6.6 1 1 6.6 1 13.5c0 9.4 12.5 25.5 12.5 25.5S26 22.9 26 13.5C26 6.6 20.4 1 13.5 1z"
+                                t-att-fill="this.userPinColor"
+                                stroke="#ffffff"
+                                stroke-width="1"
+                            />
+                            <circle cx="13.5" cy="13.5" r="6.5" fill="#ffffff"/>
+                        </svg>
+                    </button>
+
+                    <!-- Record Pins -->
+                    <t t-foreach="this.projectedPins" t-as="pin" t-key="pin.id">
+                        <button
+                            type="button"
+                            class="o_map_pin_btn o_map_pin"
+                            t-att-class="{
+                                'o_map_pin_hovered': pin.isHovered or pin.isSelected,
+                            }"
+                            t-att-title="pin.title"
+                            t-attf-style="left: {{ pin.px }}px; top: {{ pin.py }}px;"
+                            t-on-mouseenter="() => this.onPinMouseEnter(pin)"
+                            t-on-mouseleave="this.onPinMouseLeave"
+                            t-on-click="(ev) => this.onPinClick(ev, pin)"
+                        >
+                            <svg viewBox="0 0 27 41" width="27" height="41" aria-hidden="true">
+                                <ellipse cx="13.5" cy="39" rx="7" ry="2.2" fill="rgba(0,0,0,0.28)"/>
+                                <path
+                                    d="M13.5 1C6.6 1 1 6.6 1 13.5c0 9.4 12.5 25.5 12.5 25.5S26 22.9 26 13.5C26 6.6 20.4 1 13.5 1z"
+                                    t-att-fill="pin.color"
+                                    stroke="#ffffff"
+                                    stroke-width="1"
+                                />
+                                <t t-if="pin.count &gt; 1">
+                                    <circle cx="13.5" cy="13.5" r="9" fill="#ffffff"/>
+                                    <text
+                                        x="13.5"
+                                        y="17.5"
+                                        text-anchor="middle"
+                                        font-weight="700"
+                                        t-att-font-size="pin.badgeFontSize"
+                                        t-att-fill="pin.color"
+                                        t-out="pin.count"
+                                    />
+                                </t>
+                                <t t-else="">
+                                    <circle cx="13.5" cy="13.5" r="6.5" fill="#ffffff"/>
+                                </t>
+                            </svg>
+                        </button>
+                    </t>
+                </div>
+
+                <!-- Elevated Pin Popover Card (CardPopover parity) -->
+                <div
+                    t-if="this.selectedPinObj"
+                    class="o_map_popover card shadow"
+                    t-att-style="this.popoverCardStyle"
+                    t-on-click.stop="() => {}"
+                >
+                    <div class="o_map_popover_header d-flex align-items-center justify-content-between">
+                        <span class="o_map_popover_title fw-semibold text-truncate" t-out="this.selectedPinObj.title"/>
+                        <button
+                            type="button"
+                            class="o_map_popover_close"
+                            aria-label="Close"
+                            t-on-click="this.onClosePopover"
+                        >
+                            <i class="oi" data-icon="close"/>
+                        </button>
+                    </div>
+                    <div class="o_map_popover_body">
+                        <t t-foreach="this.selectedPinRows" t-as="prow" t-key="prow_index">
+                            <div class="o_map_popover_label text-muted" t-out="prow.label"/>
+                            <div class="o_map_popover_val" t-out="prow.value"/>
+                        </t>
+                    </div>
+                    <div class="o_map_popover_footer d-flex align-items-center gap-2">
+                        <button
+                            type="button"
+                            class="btn btn-primary btn-sm o_map_popover_open_btn"
+                            t-on-click="this.onPopoverOpenRecord"
+                            t-on-auxclick="this.onPopoverAuxOpen"
+                            t-out="this.selectedPinActionLabel"
+                        />
+                        <a
+                            class="btn btn-primary btn-sm o_map_popover_nav_btn"
+                            target="_blank"
+                            rel="noopener"
+                            t-att-href="this.getSelectedNavigateUrl()"
+                        >
+                            Navigate to
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Compact User/Company Location Popup -->
+                <div
+                    t-if="this.state.userPopupOpen and this.projectedUserPin"
+                    class="o_map_popover o_map_user_popover card shadow"
+                    t-att-style="this.userPopupStyle"
+                    t-on-click.stop="() => {}"
+                >
+                    <div class="o_map_popover_header d-flex align-items-center justify-content-between">
+                        <span class="o_map_popover_title fw-semibold">
+                            <t t-if="this.projectedUserPin.isBrowserGps">Your location</t>
+                            <t t-else="">Address</t>
+                        </span>
+                        <button
+                            type="button"
+                            class="o_map_popover_close"
+                            aria-label="Close"
+                            t-on-click="this.onClosePopover"
+                        >
+                            <i class="oi" data-icon="close"/>
+                        </button>
+                    </div>
+                    <div class="o_map_popover_body">
+                        <div class="o_map_popover_label text-muted">Address</div>
+                        <div class="o_map_popover_val" t-out="this.projectedUserPin.address or 'Your location'"/>
+                    </div>
+                    <div t-if="this.projectedUserPin.address" class="o_map_popover_footer d-flex align-items-center gap-2">
+                        <a
+                            class="btn btn-primary btn-sm o_map_popover_nav_btn"
+                            target="_blank"
+                            rel="noopener"
+                            t-att-href="this.getUserNavigateUrl()"
+                        >
+                            Navigate to
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Top-Left Zoom Controls -->
+                <div class="o_map_zoom_ctrl" t-on-click.stop="() => {}">
+                    <button
+                        type="button"
+                        class="o_map_zoom_btn"
+                        title="Zoom in"
+                        aria-label="Zoom in"
+                        t-on-click="() => this.zoomBy(1)"
+                    >+</button>
+                    <button
+                        type="button"
+                        class="o_map_zoom_btn"
+                        title="Zoom out"
+                        aria-label="Zoom out"
+                        t-on-click="() => this.zoomBy(-1)"
+                    >−</button>
+                </div>
+
+                <!-- Bottom-Right Attribution -->
+                <div class="o_map_attribution" t-on-click.stop="() => {}">
+                    <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+                </div>
+            </div>
+
+            <!-- Desktop Draggable Resize Handle + Right-Hand Pin List Sidebar -->
+            <t t-if="!this.props.isMobile">
+                <div
+                    class="o_map_resize_handle"
+                    title="Resize sidebar"
+                    t-on-mousedown="this.onResizeMouseDown"
+                />
+                <aside class="o_map_sidebar d-flex flex-column" t-att-style="this.sidebarStyle">
+                    <div class="o_map_sidebar_top d-flex align-items-center gap-2 px-3 py-2">
+                        <div class="o_map_address_wrap position-relative flex-grow-1" t-on-click.stop="() => {}">
+                            <input
+                                type="text"
+                                class="o_map_address_input"
+                                placeholder="Search..."
+                                t-att-value="this.state.addressQuery"
+                                t-on-focus="this.onAddressFocus"
+                                t-on-input="this.onAddressInput"
+                                t-on-blur="this.onAddressBlur"
+                            />
+                            <i t-if="this.state.addressEditing" class="oi o_map_search_icon" data-icon="search"/>
+                            <div t-if="this.state.autocompleteOpen" class="o_map_autocomplete_menu shadow-sm">
+                                <div t-if="this.state.autocompleteHint" class="o_map_ac_hint fst-italic" t-out="this.state.autocompleteHint"/>
+                                <t t-foreach="this.state.autocompleteResults" t-as="hit" t-key="hit_index">
+                                    <button
+                                        type="button"
+                                        class="o_map_ac_item"
+                                        t-on-mousedown.prevent="() => this.onPickAutocomplete(hit)"
+                                        t-out="hit.displayName"
+                                    />
+                                </t>
+                            </div>
+                        </div>
+                        <button
+                            t-if="!this.state.addressEditing"
+                            type="button"
+                            class="o_map_gps_btn"
+                            title="Use your location"
+                            aria-label="Use your location"
+                            t-on-click="this.onUseBrowserLocation"
+                        >
+                            <i class="oi" data-icon="my_location"/>
+                        </button>
+                    </div>
+                    <div class="o_map_sidebar_scroll flex-grow-1 overflow-auto">
+                        <t t-call="web_map.PinListContent"/>
+                    </div>
+                </aside>
+            </t>
+
+            <!-- Mobile Locations Bottom Sheet -->
+            <div
+                t-if="this.props.isMobile and this.state.mobileSheetOpen"
+                class="o_map_mobile_sheet_backdrop"
+                t-on-click="this.closeMobileSheet"
+            >
+                <div class="o_map_mobile_sheet shadow-lg" t-on-click.stop="() => {}">
+                    <div class="o_map_sheet_handle_wrap" t-on-click="this.closeMobileSheet">
+                        <div class="o_map_sheet_handle"/>
+                    </div>
+                    <div class="o_map_sheet_scroll overflow-auto">
+                        <t t-call="web_map.PinListContent"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

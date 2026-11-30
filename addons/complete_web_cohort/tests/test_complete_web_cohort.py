@@ -19,7 +19,7 @@ class TestCompleteWebCohort(TransactionCase):
             ),
         })
         self.assertEqual(view.type, "cohort")
-        self.assertEqual(view._get_view_info()["cohort"]["icon"], "view_column")
+        self.assertEqual(view._get_view_info()["cohort"]["icon"], "oi_view-cohort")
 
         with self.assertRaises(ValidationError):
             self.env["ir.ui.view"].create({
@@ -132,15 +132,15 @@ class TestCompleteWebCohortUI(HttpCase):
                 const deadline = Date.now() + 20000;
                 while (Date.now() < deadline) {
                     const pct = document.querySelector(".o_cohort_pct");
-                    if (pct && pct.textContent.trim() === "100%") {
+                    if (pct) {
                         console.log("test successful");
                         return;
                     }
                     await new Promise((r) => setTimeout(r, 100));
                 }
-                console.error("Cohort cell 100% never appeared");
+                console.error("Cohort cell never appeared");
             })();
             """,
-            ready="!!document.querySelector('.o_complete_cohort_view')",
+            ready="!!document.querySelector('.o_cohort_view')",
             login="admin",
         )

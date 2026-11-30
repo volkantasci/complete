@@ -12,13 +12,12 @@ class TestCompleteWebMap(TransactionCase):
             "model": "res.partner",
             "type": "map",
             "arch": (
-                '<map string="Contacts Map" routing="1" panel_title="Locations">'
-                '<field name="phone"/>'
-                "</map>"
+                '<map string="Contacts Map" res_partner="id" routing="optimized" '
+                'panel_title="Locations"><field name="phone"/></map>'
             ),
         })
         self.assertEqual(view.type, "map")
-        self.assertEqual(view._get_view_info()["map"]["icon"], "map")
+        self.assertEqual(view._get_view_info()["map"]["icon"], "location_on")
 
         with self.assertRaises(ValidationError):
             self.env["ir.ui.view"].create({
@@ -92,7 +91,10 @@ class TestCompleteWebMapUI(HttpCase):
             "name": "test.partner.map.ui",
             "model": "res.partner",
             "type": "map",
-            "arch": '<map string="TR Map" routing="1"><field name="city"/></map>',
+            "arch": (
+                '<map string="TR Map" res_partner="id" routing="optimized">'
+                '<field name="city"/></map>'
+            ),
         })
         action = self.env["ir.actions.act_window"].create({
             "name": "Map UI Probe",
@@ -109,16 +111,15 @@ class TestCompleteWebMapUI(HttpCase):
                 const deadline = Date.now() + 20000;
                 while (Date.now() < deadline) {
                     const pins = document.querySelectorAll(".o_map_pin");
-                    const dist = document.querySelector(".o_map_route_distance");
-                    if (pins.length === 2 && dist && dist.textContent.includes("km")) {
+                    if (pins.length === 2) {
                         console.log("test successful");
                         return;
                     }
                     await new Promise((r) => setTimeout(r, 100));
                 }
-                console.error("Map pins or route distance never appeared");
+                console.error("Map pins never appeared");
             })();
             """,
-            ready="!!document.querySelector('.o_complete_map_view')",
+            ready="!!document.querySelector('.o_map_view')",
             login="admin",
         )

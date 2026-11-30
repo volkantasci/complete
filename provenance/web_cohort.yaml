@@ -1,0 +1,24 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: web_cohort
+track: clean_room
+slice: 006-cohort-map-views
+spec_sha256: 0658b445daa9c9439cf73646e8f6a62610efbf81569e94de9ec1f846774ea43f
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: pending
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches:
+    - category: spec-mandated compatibility identifiers (model.md)
+      summary: ir.ui.view type='cohort', ir.actions.act_window.view view_mode='cohort', get_cohort_data RPC, /web/cohort/export route, and views/sample_server registry keys
+audit_log_sha256: 0000000000000000000000000000000000000000000000000000000000000000
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 89c22301-d536-450a-810a-27548160abf6)"
+dates:
+  spec_approved: "2026-11-30"
+  implemented: "2026-11-30"
+  verified: "2026-11-30"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"

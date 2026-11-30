@@ -1,0 +1,21 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+:root {
+    --o-map-surface: #25262b;
+    --o-map-text: #e6e8ec;
+    --o-map-muted: #9aa0ac;
+    --o-map-border: #3a3d47;
+    --o-map-row-hover: rgba(255, 255, 255, 0.06);
+    --o-map-row-active: rgba(1, 160, 157, 0.24);
+    --o-map-group-bg: #2e3038;
+    --o-map-popover-bg: #2b2d34;
+}
+
+.o_map_view {
+    .o_map_floating_banner {
+        background-color: rgba(12, 84, 96, 0.92);
+        border-color: rgba(120, 210, 224, 0.3);
+        color: #d8f4f8;
+    }
+}

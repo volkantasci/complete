@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_inherit_map" model="ir.ui.view">
+        <field name="name">complete.res.config.settings.form.map.token</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='base_geolocalize']" position="after">
+                <setting
+                    id="map_box_token_setting"
+                    string="Mapbox"
+                    help="Configure an optional token to enable custom Mapbox tile styles and driving routes on Map views."
+                >
+                    <div class="content-group mt-2">
+                        <div class="row align-items-center">
+                            <label for="map_box_token" string="Token" class="col-lg-3 o_light_label"/>
+                            <field name="map_box_token" class="col-lg-9"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

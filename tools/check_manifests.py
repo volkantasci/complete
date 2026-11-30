@@ -44,6 +44,8 @@ COMPATIBILITY_NAMES = frozenset({
     "stock_barcode",
     "mrp_workorder",
     "web_grid",  # slice 005-grid-timesheet
+    "web_cohort",  # slice 006-cohort-map-views
+    "web_map",  # slice 006-cohort-map-views
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

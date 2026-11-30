@@ -1,0 +1,136 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="web_cohort.CohortRenderer">
+        <div class="o_cohort_renderer d-flex flex-column flex-grow-1">
+            <!-- Toolbar: Measures, Interval, Download as Excel -->
+            <div class="o_cohort_toolbar px-3 py-2 d-flex align-items-center gap-1 flex-wrap">
+                <Dropdown>
+                    <button type="button" class="btn btn-primary o_cohort_measures_btn">
+                        <span>Measures</span>
+                        <i class="oi ms-1" data-icon="arrow_drop_down"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="this.numericMeasures" t-as="m" t-key="m.name">
+                            <DropdownItem
+                                class="{ 'o_menu_item': true, 'selected': this.meta.measure === m.name }"
+                                onSelected="() => this.props.onMeasureSelected(m.name)"
+                                attrs="{ 'data-tooltip': m.help }"
+                            >
+                                <span t-out="m.string"/>
+                            </DropdownItem>
+                        </t>
+                        <div
+                            t-if="this.numericMeasures.length and this.countMeasure"
+                            role="separator"
+                            class="dropdown-divider"
+                        />
+                        <DropdownItem
+                            t-if="this.countMeasure"
+                            class="{ 'o_menu_item': true, 'selected': this.meta.measure === '__count' }"
+                            onSelected="() => this.props.onMeasureSelected('__count')"
+                        >
+                            <span t-out="this.countMeasure.string"/>
+                        </DropdownItem>
+                    </t>
+                </Dropdown>
+
+                <Dropdown>
+                    <button type="button" class="btn btn-secondary o_cohort_interval_btn">
+                        <span t-out="this.activeIntervalLabel"/>
+                        <i class="oi ms-1" data-icon="arrow_drop_down"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <t t-foreach="this.intervals" t-as="iv" t-key="iv.key">
+                            <DropdownItem
+                                class="{ 'o_menu_item': true, 'selected': this.meta.interval === iv.key }"
+                                onSelected="() => this.props.onIntervalSelected(iv.key)"
+                            >
+                                <span t-out="iv.label"/>
+                            </DropdownItem>
+                        </t>
+                    </t>
+                </Dropdown>
+
+                <button
+                    type="button"
+                    class="btn btn-secondary o_cohort_download_btn"
+                    title="Download as Excel file"
+                    aria-label="Download as Excel file"
+                    t-att-disabled="!this.hasData or this.isSample"
+                    t-on-click="() => this.props.onDownloadExcel()"
+                >
+                    <i class="oi" data-icon="download"/>
+                </button>
+            </div>
+
+            <!-- Cohort Matrix Table -->
+            <div t-if="this.hasData" class="table-responsive o_cohort_table_wrap">
+                <table
+                    class="table table-bordered text-center mb-0 o_cohort_table"
+                    t-att-class="{
+                        'o_cohort_clickable': !this.meta.disableLinking and !this.isSample,
+                        'o_sample_data_disabled': this.isSample,
+                    }"
+                >
+                    <thead>
+                        <tr>
+                            <th rowspan="2" class="o_cohort_col_start align-middle" t-out="this.meta.dateStartString"/>
+                            <th rowspan="2" class="o_cohort_col_measure align-middle" t-out="this.activeMeasureObj.string"/>
+                            <th
+                                t-att-colspan="this.visibleColIndices.length + 1"
+                                class="o_cohort_col_stop_banner align-middle"
+                                t-out="this.stopHeaderTitle"
+                            />
+                        </tr>
+                        <tr>
+                            <t t-foreach="this.visibleColIndices" t-as="cIdx" t-key="cIdx">
+                                <th class="o_cohort_col_offset align-middle" t-out="this.getOffsetLabel(cIdx)"/>
+                            </t>
+                            <th class="o_cohort_filler_col"/>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <t t-foreach="this.visibleRows" t-as="row" t-key="row.date">
+                            <tr
+                                class="o_cohort_row"
+                                t-on-click="(ev) => this.onRowClick(ev, row)"
+                                t-on-auxclick="(ev) => this.onRowAuxClick(ev, row)"
+                            >
+                                <td class="o_cohort_cell_date align-middle" t-out="row.date"/>
+                                <td class="o_cohort_cell_value align-middle" t-out="this.formatMeasureValue(row.value)"/>
+                                <t t-foreach="row.visibleCols" t-as="col" t-key="col_index">
+                                    <td class="o_cohort_cell_pct p-0 align-middle">
+                                        <div
+                                            class="o_cohort_pill m-1 rounded p-1"
+                                            t-att-style="this.getPillStyle(col.percentage)"
+                                            t-att-title="this.getCellTooltip(col)"
+                                        >
+                                            <span class="o_cohort_pct" t-out="this.formatPct(col.percentage)"/>
+                                        </div>
+                                    </td>
+                                </t>
+                                <td
+                                    t-att-colspan="(this.visibleColIndices.length - row.visibleCols.length) + 1"
+                                    class="o_cohort_filler_cell"
+                                />
+                            </tr>
+                        </t>
+                    </tbody>
+
+                    <tfoot>
+                        <tr class="o_cohort_footer_row">
+                            <td class="align-middle fw-bold">Average</td>
+                            <td class="align-middle fw-bold" t-out="this.formatMeasureValue(this.data.avg.avg_value)"/>
+                            <t t-foreach="this.visibleColIndices" t-as="cIdx" t-key="cIdx">
+                                <td class="align-middle fw-bold" t-out="this.getColAvgText(cIdx)"/>
+                            </t>
+                            <td class="o_cohort_filler_col"/>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </t>
+</templates>

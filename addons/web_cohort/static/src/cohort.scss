@@ -1,0 +1,174 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+:root {
+    --o-cohort-surface: var(--o-view-background-color, #ffffff);
+    --o-cohort-header-bg: #f0f0f2;
+    --o-cohort-border: #dee2e6;
+    --o-cohort-row-hover: rgba(0, 0, 0, 0.035);
+    --o-cohort-primary: var(--o-brand-odoo, #714b67);
+    --o-cohort-text: #212529;
+}
+
+.o_cohort_view {
+    background-color: var(--o-cohort-surface);
+    color: var(--o-cohort-text);
+
+    .o_cohort_toolbar {
+        background-color: var(--o-cohort-surface);
+
+        .o_cohort_measures_btn,
+        .o_cohort_interval_btn,
+        .o_cohort_download_btn {
+            font-size: 13px;
+            font-weight: 500;
+            height: 31px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .o_cohort_download_btn {
+            width: 34px;
+            padding: 0;
+        }
+    }
+
+    .o_cohort_table_wrap {
+        width: 100%;
+        overflow-x: auto;
+        background-color: var(--o-cohort-surface);
+    }
+
+    .o_cohort_table {
+        width: 100%;
+        table-layout: auto;
+        border-collapse: collapse;
+        color: var(--o-cohort-text);
+        font-size: 13px;
+        font-variant-numeric: tabular-nums;
+        border-color: var(--o-cohort-border);
+
+        th,
+        td {
+            border-color: var(--o-cohort-border);
+            vertical-align: middle;
+        }
+
+        thead th {
+            background-color: var(--o-cohort-header-bg);
+            color: var(--o-cohort-text);
+            font-weight: 500;
+            padding: 8px 10px;
+            white-space: nowrap;
+        }
+
+        tfoot td {
+            background-color: var(--o-cohort-header-bg);
+            color: var(--o-cohort-text);
+            padding: 9px 10px;
+            white-space: nowrap;
+        }
+
+        .o_cohort_col_start {
+            min-width: 120px;
+            width: 13%;
+        }
+
+        .o_cohort_col_measure {
+            min-width: 72px;
+            width: 8%;
+        }
+
+        .o_cohort_col_offset {
+            min-width: 76px;
+            width: 106px;
+        }
+
+        .o_cohort_filler_col,
+        .o_cohort_filler_cell {
+            width: auto;
+            min-width: 0;
+            padding: 0;
+            border-left-color: var(--o-cohort-border);
+            border-right: none;
+        }
+
+        .o_cohort_cell_date {
+            padding: 6px 12px;
+            white-space: nowrap;
+        }
+
+        .o_cohort_cell_value {
+            padding: 6px 10px;
+            white-space: nowrap;
+        }
+
+        .o_cohort_cell_pct {
+            min-width: 76px;
+            width: 106px;
+        }
+
+        .o_cohort_pill {
+            font-size: 13px;
+            font-weight: 400;
+            line-height: 1.45;
+            min-height: 27px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+        }
+
+        &.o_cohort_clickable {
+            tbody tr.o_cohort_row {
+                cursor: pointer;
+
+                @media (min-width: 992px) {
+                    &:hover {
+                        background-color: var(--o-cohort-row-hover);
+
+                        > td:first-child {
+                            box-shadow: inset 3px 0 0 0 var(--o-cohort-primary);
+                        }
+                    }
+                }
+            }
+        }
+
+        &.o_sample_data_disabled {
+            opacity: 0.45;
+            pointer-events: none;
+            user-select: none;
+        }
+    }
+
+    @media (max-width: 575.98px) {
+        .o_cohort_table {
+            .o_cohort_col_start {
+                min-width: 86px;
+                white-space: normal;
+            }
+
+            .o_cohort_col_measure {
+                min-width: 62px;
+            }
+
+            .o_cohort_col_offset,
+            .o_cohort_cell_pct {
+                min-width: 66px;
+                width: 66px;
+            }
+
+            .o_cohort_cell_date {
+                white-space: normal;
+                padding: 6px;
+            }
+
+            .o_cohort_filler_col,
+            .o_cohort_filler_cell {
+                display: none;
+            }
+        }
+    }
+}
