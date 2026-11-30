@@ -153,14 +153,14 @@
                         <text x="380" y="148" text-anchor="end" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Feedback Loop</text>
 
                         <!-- 4. Time Clock -->
-                        <path d="M472 126 L448 126 L448 210" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
+                        <path d="M472 108 L448 108 L448 210" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
                         <circle cx="448" cy="210" r="3" fill="var(--o-sf-svg-stroke)"/>
-                        <text x="480" y="130" text-anchor="start" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Time Clock</text>
+                        <text x="480" y="112" text-anchor="start" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Time Clock</text>
 
                         <!-- 5. Quality Control -->
-                        <path d="M498 156 L474 156 L474 236" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
+                        <path d="M492 134 L474 134 L474 236" stroke="var(--o-sf-svg-stroke)" stroke-width="2"/>
                         <circle cx="474" cy="236" r="3" fill="var(--o-sf-svg-stroke)"/>
-                        <text x="506" y="160" text-anchor="start" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Quality Control</text>
+                        <text x="500" y="138" text-anchor="start" fill="var(--o-sf-svg-stroke)" font-size="14" font-weight="600">Quality Control</text>
                     </svg>
 
                     <div class="o_sf_onboarding_cta_bar">

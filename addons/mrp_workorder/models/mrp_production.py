@@ -99,6 +99,12 @@ class MrpProduction(models.Model):
             mo.workorder_ids._create_checks()
         return res
 
+    def _action_confirm_mo_backorders(self):
+        res = super()._action_confirm_mo_backorders()
+        for mo in self:
+            mo.workorder_ids._create_checks()
+        return res
+
     def write(self, vals):
         res = super().write(vals)
         if "lot_producing_ids" in vals:

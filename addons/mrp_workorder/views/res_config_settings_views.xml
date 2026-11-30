@@ -32,14 +32,14 @@
                 >
                     <field name="group_mrp_wo_shop_floor"/>
                     <div class="content-group mt-2" invisible="not group_mrp_wo_shop_floor">
-                        <div class="row align-items-baseline">
+                        <div class="d-flex align-items-baseline gap-3">
                             <label
-                                class="col-lg-7 o_light_label"
+                                class="o_light_label text-nowrap mb-0"
                                 for="wo_shop_floor_maximum_card_count"
                                 string="Maximum number of cards per page"
                             />
                             <field
-                                class="col-lg-3"
+                                class="w-auto"
                                 name="wo_shop_floor_maximum_card_count"
                             />
                         </div>

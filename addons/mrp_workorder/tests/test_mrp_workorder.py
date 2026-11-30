@@ -449,6 +449,97 @@ class TestMrpWorkorderBackend(TransactionCase):
         self.assertTrue(added_wo.time_ids)
         self.assertAlmostEqual(sum(added_wo.time_ids.mapped("duration")), 15.0, places=1)
 
+    def test_04b_partial_backorder_multi_wo_and_sidebar_color(self):
+        # Verify sidebar active workcenter color matches topbar formula (F2)
+        self.emp_mitchell.login(False, True)
+        mo_color = self._create_confirmed_mo()
+        mo_color.workorder_ids[:1].with_context(mrp_display=True).button_start()
+        roster = self.env["hr.employee"].get_all_employees()
+        active_wcs = roster["admin"]["workcenters"]
+        self.assertTrue(active_wcs)
+        expected_color = ((self.wc_asm1.id - 1) % 11) + 1
+        self.assertEqual(active_wcs[0]["color"], expected_color)
+        mo_color.workorder_ids[:1].stop_employee([self.emp_mitchell.id])
+
+        # Verify partial backorder on a 2-WO MO under 'ask' policy (F4)
+        mrp_pt = self.env["stock.picking.type"].search(
+            [("code", "=", "mrp_operation"), ("company_id", "=", self.company.id)], limit=1
+        )
+        mrp_pt.create_backorder = "ask"
+
+        prod_part = self.env["product.product"].create(
+            {"name": "Multi-Op Frame", "is_storable": True}
+        )
+        bom2 = self.env["mrp.bom"].create(
+            {
+                "product_tmpl_id": prod_part.product_tmpl_id.id,
+                "product_id": prod_part.id,
+                "product_qty": 1.0,
+                "company_id": self.company.id,
+            }
+        )
+        op1 = self.env["mrp.routing.workcenter"].create(
+            {
+                "name": "Step 1 Cut",
+                "bom_id": bom2.id,
+                "workcenter_id": self.wc_asm1.id,
+                "sequence": 10,
+                "time_cycle_manual": 20.0,
+            }
+        )
+        self.env["mrp.routing.workcenter"].create(
+            {
+                "name": "Step 2 Finish",
+                "bom_id": bom2.id,
+                "workcenter_id": self.wc_drill.id,
+                "sequence": 20,
+                "time_cycle_manual": 20.0,
+            }
+        )
+        self.env["quality.point"].create(
+            {
+                "title": "Cut inspection",
+                "operation_id": op1.id,
+                "test_type_id": self.env.ref("mrp_workorder.test_type_instructions").id,
+            }
+        )
+        mo2 = self.env["mrp.production"].create(
+            {
+                "product_id": prod_part.id,
+                "product_qty": 4.0,
+                "bom_id": bom2.id,
+                "picking_type_id": mrp_pt.id,
+                "company_id": self.company.id,
+            }
+        )
+        mo2.action_confirm()
+        wo_cut = mo2.workorder_ids.filtered(lambda w: w.name == "Step 1 Cut")[:1]
+        wo_fin = mo2.workorder_ids.filtered(lambda w: w.name == "Step 2 Finish")[:1]
+        wo_cut.with_context(mrp_display=True).button_start()
+        wo_cut.qty_produced = 2.0
+
+        # Finishing partial Step 1 returns the backorder wizard with Shop Floor context
+        wiz_action = wo_cut.with_context(mrp_display=True).do_finish()
+        self.assertIsInstance(wiz_action, dict)
+        self.assertEqual(wiz_action.get("res_model"), "mrp.production.backorder")
+
+        wiz_ctx = wiz_action.get("context") or {}
+        self.assertEqual(wiz_ctx.get("sf_workorder_id"), wo_cut.id)
+        wiz = self.env["mrp.production.backorder"].with_context(**wiz_ctx).create({})
+        close_res = wiz.action_backorder()
+        # Must stay inside Shop Floor (act_window_close), NOT eject
+        self.assertEqual(close_res.get("type"), "ir.actions.act_window_close")
+        # Step 1 is done, Step 2 remains OPEN/READY for the 2-unit batch (NOT done!)
+        self.assertEqual(wo_cut.state, "done")
+        self.assertNotEqual(wo_fin.state, "done")
+        self.assertEqual(mo2.product_qty, 2.0)
+        # Backorder -002 created for remaining 2 units with checks instantiated
+        backorder = mo2.production_group_id.production_ids - mo2
+        self.assertEqual(len(backorder), 1)
+        self.assertEqual(backorder.product_qty, 2.0)
+        bo_cut = backorder.workorder_ids.filtered(lambda w: w.name == "Step 1 Cut")[:1]
+        self.assertTrue(bo_cut.check_ids)
+
 
 @tagged("post_install", "-at_install")
 class TestMrpWorkorderUI(HttpCase):
@@ -490,24 +581,24 @@ class TestMrpWorkorderUI(HttpCase):
 
         wc1 = self.env["mrp.workcenter"].create(
             {
-                "name": "Assembly 1",
-                "code": "ASM1",
+                "name": "SF Assembly 1",
+                "code": "SFASM1",
                 "barcode": "WC-UI-ASM1",
                 "company_id": company.id,
             }
         )
         wc2 = self.env["mrp.workcenter"].create(
             {
-                "name": "Drill 1",
-                "code": "DRL1",
+                "name": "SF Drill 1",
+                "code": "SFDRL1",
                 "barcode": "WC-UI-DRL1",
                 "company_id": company.id,
             }
         )
         wc3 = self.env["mrp.workcenter"].create(
             {
-                "name": "Assembly 2",
-                "code": "ASM2",
+                "name": "SF Assembly 2",
+                "code": "SFASM2",
                 "barcode": "WC-UI-ASM2",
                 "company_id": company.id,
             }
@@ -711,7 +802,9 @@ class TestMrpWorkorderUI(HttpCase):
                 if (onboardBtn) {
                     onboardBtn.click();
                     await waitFor(".o_sf_wc_tile");
-                    document.querySelectorAll(".o_sf_wc_tile").forEach((t) => t.click());
+                    document.querySelectorAll(".o_sf_wc_tile").forEach((t) => {
+                        if (t.textContent.includes("SF ")) t.click();
+                    });
                     document.querySelector(".o_sf_modal_footer .o_sf_btn_primary").click();
                     await waitGone(".o_sf_modal");
                 }
@@ -724,10 +817,19 @@ class TestMrpWorkorderUI(HttpCase):
                     throw new Error("Expected blocked workcenter tab styled with o_sf_tab_blocked");
                 }
 
-                // A3: Switch to Assembly 1 workcenter tab
+                // F1: Resizing to tablet (1024px) after onboarding collapses tabs into '+'
+                const sfRoot = document.querySelector(".o_sf_root");
+                sfRoot.style.width = "1024px";
+                window.dispatchEvent(new Event("resize"));
+                await waitFor(".o_sf_overflow_btn");
+                sfRoot.style.width = "";
+                window.dispatchEvent(new Event("resize"));
+                await waitGone(".o_sf_overflow_btn");
+
+                // A3: Switch to SF Assembly 1 workcenter tab
                 const asmTab = Array.from(document.querySelectorAll(".o_sf_tab_btn"))
-                    .find((b) => b.textContent.includes("Assembly 1"));
-                if (!asmTab) throw new Error("Assembly 1 tab missing");
+                    .find((b) => b.textContent.includes("SF Assembly 1"));
+                if (!asmTab) throw new Error("SF Assembly 1 tab missing");
                 asmTab.click();
                 await waitFor(".o_sf_btn_start");
 
@@ -805,7 +907,9 @@ class TestMrpWorkorderUI(HttpCase):
                 if (onboardBtn) {
                     onboardBtn.click();
                     await waitFor(".o_sf_wc_tile");
-                    document.querySelectorAll(".o_sf_wc_tile").forEach((t) => t.click());
+                    document.querySelectorAll(".o_sf_wc_tile").forEach((t) => {
+                        if (t.textContent.includes("SF ")) t.click();
+                    });
                     document.querySelector(".o_sf_modal_footer .o_sf_btn_primary").click();
                 }
                 await waitFor(".o_sf_grid .o_sf_card");
