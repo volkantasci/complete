@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_employee_view_form_inherit_timesheet_grid" model="ir.ui.view">
+        <field name="name">hr.employee.form.timesheet.grid</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_employee_view_form_inherit_timesheet"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='application_group']" position="inside">
+                <field name="timesheet_manager_id"/>
+                <field
+                    name="last_validated_timesheet_date"
+                    groups="hr_timesheet.group_timesheet_manager"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

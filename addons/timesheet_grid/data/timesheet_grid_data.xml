@@ -1,0 +1,87 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="param_timesheet_min_duration" model="ir.config_parameter">
+            <field name="key">timesheet_grid.timesheet_min_duration</field>
+            <field name="value">15</field>
+        </record>
+        <record id="param_timesheet_rounding" model="ir.config_parameter">
+            <field name="key">timesheet_grid.timesheet_rounding</field>
+            <field name="value">15</field>
+        </record>
+
+        <record model="mail.template" id="mail_template_timesheet_reminder_user">
+            <field name="name">Timesheets: Employee Timesheet Reminder</field>
+            <field name="model_id" ref="hr.model_hr_employee"/>
+            <field name="subject">Reminder: Complete your timesheets for the last period</field>
+            <field name="email_to">{{ object.work_email or (object.user_id.email if object.user_id else '') }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello <t t-out="object.name"/>,</p>
+                    <p>
+                        Your recorded hours for the completed period appear to be below your
+                        scheduled working hours. Please review and log any remaining activities
+                        in your timesheet grid.
+                    </p>
+                    <p style="margin: 16px 0;">
+                        <a
+                            t-attf-href="{{ object.get_base_url() }}/odoo/timesheets?reminder_interval={{ object.company_id.timesheet_mail_employee_interval or 'weeks' }}"
+                            style="background-color:#714B67;color:#ffffff;padding:8px 16px;text-decoration:none;border-radius:4px;"
+                        >
+                            Open My Timesheets
+                        </a>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record model="mail.template" id="mail_template_timesheet_reminder">
+            <field name="name">Timesheets: Approver Timesheet Reminder</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="subject">Reminder: Team timesheets awaiting your validation</field>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello <t t-out="object.name"/>,</p>
+                    <p>
+                        One or more members of your team have unvalidated timesheets from the
+                        completed period ready for your review and approval.
+                    </p>
+                    <p style="margin: 16px 0;">
+                        <a
+                            t-attf-href="{{ object.get_base_url() }}/odoo/validate-timesheets"
+                            style="background-color:#714B67;color:#ffffff;padding:8px 16px;text-decoration:none;border-radius:4px;"
+                        >
+                            Review Team Timesheets
+                        </a>
+                    </p>
+                </div>
+            </field>
+        </record>
+
+        <record model="ir.cron" id="timesheet_reminder_user">
+            <field name="name">Timesheets: Send Employee Reminders</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="state">code</field>
+            <field name="code">
+model._cron_timesheet_reminder_employee()
+            </field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record model="ir.cron" id="timesheet_reminder">
+            <field name="name">Timesheets: Send Approver Reminders</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="state">code</field>
+            <field name="code">
+model._cron_timesheet_reminder()
+            </field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

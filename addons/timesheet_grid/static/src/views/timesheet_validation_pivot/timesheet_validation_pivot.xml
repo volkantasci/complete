@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="timesheet_grid.TimesheetValidationPivotView" t-inherit="web.PivotView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-set-slot='control-panel-additional-actions']" position="before">
+            <t t-set-slot="control-panel-buttons">
+                <button
+                    type="button"
+                    class="btn btn-primary o_ts_pivot_validate_btn"
+                    data-hotkey="q"
+                    t-on-click="this.onValidatePivot"
+                >
+                    Validate
+                </button>
+            </t>
+        </xpath>
+    </t>
+</templates>

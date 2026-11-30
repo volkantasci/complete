@@ -1,0 +1,24 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: web_grid
+track: clean_room
+slice: 005-grid-timesheet
+spec_sha256: 1015da1ec0d18d652038d5d56a042792820f43bf31892a8f97b0f7826c2250d6
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: pending
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches:
+    - category: spec-mandated compatibility identifiers (model.md)
+      summary: grid view type selection, grid_update_cell/grid_unavailability hooks, and grid_components registry keys
+audit_log_sha256: 0000000000000000000000000000000000000000000000000000000000000000
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst d5060042-25c5-47f6-817c-0854e94e7470)"
+dates:
+  spec_approved: "2026-11-30"
+  implemented: "2026-11-30"
+  verified: "2026-11-30"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"

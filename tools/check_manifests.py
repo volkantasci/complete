@@ -43,6 +43,7 @@ COMPATIBILITY_NAMES = frozenset({
     "sign",
     "stock_barcode",
     "mrp_workorder",
+    "web_grid",  # slice 005-grid-timesheet
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

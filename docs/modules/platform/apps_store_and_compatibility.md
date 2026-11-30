@@ -21,18 +21,22 @@ Enterprise placeholder cards directly inside the Apps screen and Settings.
    `module_sale_commission`) map seamlessly to their Complete and OCA equivalents, while
    unavailable external vendor stubs raise a clear local message instead of opening an external
    pricing popup or failing with missing-module errors.
-4. **Full Timesheets Grid, Live Timer & Validation (`timesheet_grid`):** Connects
-   `complete_web_grid`, `timer`, and `hr_timesheet` to deliver editable weekly/monthly
-   Project × Task × Employee timesheet grids, live Start/Stop per-user timers that log elapsed
-   hours onto `unit_amount`, and manager approval locks (`validated`, `action_validate_timesheet`,
-   `action_invalidate_timesheet`, and **To Validate** queue).
+4. **Full Timesheets Grid, Global Systray Timer & Validation (`timesheet_grid`):** Connects
+   `web_grid`, `timer`, and `hr_timesheet` to deliver editable Day/Week/Month Project × Task and
+   Employee × Project timesheet grids (with proportional bar charts, overtime variance badges,
+   and previous-period carry-over), the global navbar Timesheets Systray timer popover
+   (`Shift+R` / `Alt+Shift+R`, live ticking, Today's list, Copy-to-start, rounding), Merge
+   Timesheets wizard, scheduled employee/approver reminder emails, and manager approval locks
+   (`validated`, `action_validate_timesheet`, `action_invalidate_timesheet`, and **To Validate**
+   Last Period / All Timesheets queues).
 
 ## Modules Covered
 
 | Module | Display Name | Capabilities Bundled |
 |---|---|---|
 | `complete_apps_store` | Complete Apps Store & Settings Bridge | Hides remaining `to_buy=True` stubs, strips `odoo.com/pricing` links, removes `"Enterprise"` badges and `UpgradeDialog` upsells, bridges Settings toggles to Complete/OCA |
-| `timesheet_grid` | Timesheets | Editable `<grid>` views on My/All Timesheets, `timer.mixin` live timers, manager validation lock + To Validate menu, OCA timesheet controls |
+| `web_grid` | Grid View | Core `<grid>` view engine (`type='grid'`, Day/Week/Month/Year ranges, sections, unavailability shading, frosted sticky rails, inline edit & drilldown, barchart, dark mode) |
+| `timesheet_grid` | Timesheets | Editable `<grid>` views on My/All Timesheets & To Validate, global navbar Systray live timer (`timer.mixin`), Merge Timesheets wizard, Timesheets Assistant (`aw.rule`), reminder crons, manager validation lock |
 | `accountant` | Accounting | Full 21-module OCA + Complete OCR accounting suite (ledgers, reconciliation, assets, MIS reports/budgets, payment orders, credit control, lock dates, live FX, OCR) |
 | `web_studio` | Studio | `complete_studio` + `complete_studio_ai` |
 | `knowledge` | Knowledge | `document_knowledge` + `document_page*` suite + `complete_productivity_ai` |
