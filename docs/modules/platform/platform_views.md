@@ -10,6 +10,9 @@ Four original AGPL-3.0-only platform modules extend Odoo 20 Community's web clie
 | `complete_web_cohort` | Compatibility bridge | `web_cohort` | Retains legacy `complete_cohort_read` RPC helper on top of `web_cohort` |
 | `web_map` | `<map>` view | `web_enterprise`, `base_geolocalize` | Interactive slippy-tile OpenStreetMap / optional Mapbox view (`ir.ui.view` `type='map'`, resizable split pane, grouped colored pins, stacking & offsets, popover cards, routing, Google Maps export, mobile Locations sheet, dark mode) |
 | `complete_web_map` | Compatibility bridge | `web_map` | Retains legacy `complete_map_read` RPC helper on top of `web_map` |
+| `spreadsheet_edition` | Fullscreen collaborative Spreadsheet Editor + View insertions | `spreadsheet`, `mail`, `web_enterprise` | Collaborative revision engine, real-time bus sync, periodic snapshots, Global Filters / Pivot / List / Chart / Comments / Version History panels, and Pivot/Graph/List/Kanban **Insert in Spreadsheet** bridges |
+| `spreadsheet_dashboard_edition` | `action_edit_dashboard` + Dashboards authoring | `spreadsheet_dashboard`, `spreadsheet_edition` | Live Dashboards spreadsheet editing, **Published** toggle switch, **New** & **Edit in Spreadsheet** configuration actions, debug-mode sidebar edit button, **Dashboards** insertion tab + **Blank dashboard** modal |
+| `spreadsheet_edition_account` | Fiscal-year metadata bridge | `spreadsheet_edition`, `spreadsheet_account` | Injects active company fiscal-year start/end dates into Spreadsheet Editor config for accounting date filters |
 | `complete_spreadsheet` | `complete_spreadsheet_editor` client action | `spreadsheet`, `spreadsheet_account`, `spreadsheet_dashboard`, `mail` | Interactive `o-spreadsheet` workbook management, templates, live Odoo data snapshots, and Dashboard publishing |
 
 All platform view modules ship with backend `TransactionCase` tests and headless Chromium `HttpCase` UI tests.

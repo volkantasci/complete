@@ -1,0 +1,86 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.OdooPivotSidePanel">
+        <div class="d-flex flex-column h-100 justify-content-between overflow-hidden o_sp_data_panel">
+            <div class="flex-grow-1 position-relative overflow-x-hidden overflow-y-auto" t-ref="this.scrollContainerRef">
+                <div
+                    t-att="this.lockedSheet ? ['inert', 1] : []"
+                    t-att-class="{ 'pe-none opacity-50': this.lockedSheet }"
+                >
+                    <PivotTitleSection pivotId="this.props.pivotId" flipAxis.bind="this.swapPivotAxes"/>
+
+                    <Section title="'Model'">
+                        <div class="small" t-out="this.modelTitle"/>
+                        <div t-if="this.panelState.invalidModel" class="alert alert-danger py-2 mt-2 small">
+                            <div>The model for this pivot is no longer available.</div>
+                            <button
+                                type="button"
+                                class="btn btn-danger btn-sm mt-2"
+                                t-on-click="this.removePivot"
+                            >
+                                Delete Pivot
+                            </button>
+                        </div>
+                    </Section>
+
+                    <div t-if="this.unreferencedPivot" class="mx-3 mb-2 alert alert-warning py-1 small">
+                        This pivot is not referenced by any cell in this workbook.
+                    </div>
+
+                    <PivotLayoutConfigurator
+                        t-if="!this.panelState.invalidModel"
+                        unusedGroupableFields="this.pivotStore.unusedGroupableFields"
+                        measureFields="this.pivotStore.measureFields"
+                        unusedGranularities="this.pivotStore.unusedGranularities"
+                        dateGranularities="this.pivotStore.dateGranularities"
+                        datetimeGranularities="this.pivotStore.datetimeGranularities"
+                        definition="this.runtimeDef"
+                        onDimensionsUpdated.bind="this.handleDimensionChange"
+                        onFiltersUpdated.bind="this.handleFilterChange"
+                        getScrollableContainerEl.bind="this.resolveScrollContainer"
+                        pivotId="this.props.pivotId"
+                    />
+
+                    <Section t-if="!this.panelState.invalidModel" title="'Domain'">
+                        <div class="small text-muted text-break mb-2" t-out="this.domainSummary"/>
+                        <button
+                            type="button"
+                            class="btn btn-secondary btn-sm"
+                            t-on-click="this.openDomainModal"
+                        >
+                            Edit domain
+                        </button>
+                    </Section>
+
+                    <Section t-if="this.matchedFilters.length" title="'Related Filters'">
+                        <div class="d-flex flex-wrap gap-1">
+                            <t t-foreach="this.matchedFilters" t-as="rf" t-key="rf.id">
+                                <span
+                                    class="o_sp_related_filter_badge"
+                                    t-on-click="this.openGlobalFilters"
+                                    t-out="rf.label"
+                                />
+                            </t>
+                        </div>
+                    </Section>
+
+                    <Section>
+                        <div class="small fst-italic text-muted">
+                            Last updated at <t t-out="this.panelState.refreshedAt"/>
+                        </div>
+                    </Section>
+                </div>
+            </div>
+
+            <PivotDeferUpdate
+                t-if="!this.lockedSheet and !this.panelState.invalidModel"
+                deferUpdate="this.pivotStore.updatesAreDeferred"
+                toggleDeferUpdate="(value) => this.pivotStore.deferUpdates(value)"
+                isDirty="this.pivotStore.isDirty"
+                discard="() => this.pivotStore.discardPendingUpdate()"
+                apply="() => this.pivotStore.applyUpdate()"
+            />
+        </div>
+    </t>
+</templates>

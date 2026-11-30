@@ -1,0 +1,77 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.OdooChartConfigSection">
+        <div
+            class="o_sp_data_panel"
+            t-att="this.isReadonly ? ['inert', 1] : []"
+            t-att-class="{ 'pe-none opacity-50': this.isReadonly }"
+        >
+            <Section t-if="this.props.definition.type === 'line' or this.props.definition.type === 'bar'">
+                <div class="d-flex flex-column gap-1">
+                    <Checkbox
+                        t-if="this.props.definition.type === 'line'"
+                        name="'cumulative'"
+                        label="'Cumulative'"
+                        value="Boolean(this.props.definition.cumulative)"
+                        onChange.bind="this.onToggleCumulative"
+                    />
+                    <Checkbox
+                        name="'stacked'"
+                        label="'Stacked'"
+                        value="Boolean(this.props.definition.stacked)"
+                        onChange.bind="this.onToggleStacked"
+                    />
+                </div>
+            </Section>
+
+            <Section title="'Model'">
+                <div class="small" t-out="this.modelLabel"/>
+                <div t-if="this.state.modelInvalid" class="alert alert-danger py-2 mt-2 small">
+                    <div>The model for this chart is no longer available.</div>
+                    <button type="button" class="btn btn-danger btn-sm mt-2" t-on-click="this.onDeleteChart">
+                        Delete Chart
+                    </button>
+                </div>
+            </Section>
+
+            <Section t-if="!this.state.modelInvalid" title="'Domain'">
+                <div class="small text-muted text-break mb-2" t-out="this.domainPreview"/>
+                <button type="button" class="btn btn-secondary btn-sm" t-on-click="this.onEditDomain">
+                    Edit domain
+                </button>
+            </Section>
+
+            <Section t-if="this.relatedFilters.length" title="'Related Filters'">
+                <div class="d-flex flex-wrap gap-1">
+                    <t t-foreach="this.relatedFilters" t-as="rf" t-key="rf.id">
+                        <span
+                            class="o_sp_related_filter_badge"
+                            t-on-click="() => this.env.openSidePanel('GLOBAL_FILTERS_SIDE_PANEL', {})"
+                            t-out="rf.label"
+                        />
+                    </t>
+                </div>
+            </Section>
+
+            <Section title="'Link to Odoo menu'">
+                <select
+                    class="o-input w-100 small"
+                    t-att-value="this.linkedMenuId"
+                    t-on-change="this.onMenuLinkChange"
+                >
+                    <option value="">None</option>
+                    <t t-foreach="this.availableMenus" t-as="m" t-key="m.id">
+                        <option t-att-value="m.id" t-out="m.name"/>
+                    </t>
+                </select>
+            </Section>
+
+            <Section>
+                <div class="small fst-italic text-muted">
+                    Last updated at <t t-out="this.state.lastUpdated"/>
+                </div>
+            </Section>
+        </div>
+    </t>
+</templates>

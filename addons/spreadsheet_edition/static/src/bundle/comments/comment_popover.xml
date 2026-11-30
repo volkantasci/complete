@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.CellCommentPopover">
+        <div class="o_sp_comment_popover" t-on-click.stop="() => {}">
+            <div t-if="this.state.messages.length" class="o_sp_comment_messages">
+                <t t-foreach="this.state.messages" t-as="msg" t-key="msg.id">
+                    <div class="o_sp_comment_msg_row justify-content-end">
+                        <div class="flex-grow-1 text-end">
+                            <div class="small text-muted mb-1" t-out="msg.dateLabel"/>
+                            <div class="text-start" t-out="msg.text"/>
+                        </div>
+                        <img t-att-src="this.getPartnerAvatar(msg.authorId)" t-att-alt="msg.authorName"/>
+                    </div>
+                </t>
+            </div>
+
+            <div t-if="!this.isReadonly" class="o_sp_comment_composer">
+                <img
+                    t-if="this.currentUserAvatar"
+                    t-att-src="this.currentUserAvatar"
+                    alt=""
+                    style="width: 26px; height: 26px; border-radius: 50%; object-fit: cover;"
+                />
+                <div class="o_sp_composer_input_wrap">
+                    <input
+                        type="text"
+                        placeholder="Add a comment..."
+                        t-att-value="this.state.draft"
+                        t-on-input="this.onDraftInput"
+                        t-on-keydown="this.onKeyDown"
+                    />
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-link text-muted p-0 ms-1"
+                        title="Send comment"
+                        aria-label="Send comment"
+                        t-att-disabled="this.state.sending"
+                        t-on-click="this.onSendReply"
+                    >
+                        <i class="oi" data-icon="send"/>
+                    </button>
+                </div>
+            </div>
+
+            <div class="o_sp_comment_popover_footer">
+                <button type="button" t-on-click="this.onOpenAllComments">
+                    Open all comments
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>

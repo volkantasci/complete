@@ -1,0 +1,67 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.CommentsSidePanel">
+        <div class="o_sp_comments_panel">
+            <div>
+                <label class="form-label small text-muted mb-1">Filter comments</label>
+                <select
+                    class="o-input w-100"
+                    t-att-value="this.state.filterMode"
+                    t-on-change="this.onFilterModeChange"
+                >
+                    <option value="all_sheets">All sheets</option>
+                    <option value="active_sheet">Current sheet</option>
+                    <option value="unresolved">Unresolved</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+            </div>
+
+            <t t-foreach="this.sheetSections" t-as="sec" t-key="sec.sheetId">
+                <div class="o_sp_comment_sheet_section">
+                    <div class="o_sp_comment_sheet_head">
+                        <span t-out="sec.sheetName"/>
+                        <span class="text-muted small" t-out="sec.countLabel"/>
+                    </div>
+                    <t t-foreach="sec.threads" t-as="th" t-key="th.xc">
+                        <div
+                            class="o_sp_comment_thread_card d-flex align-items-center justify-content-between"
+                            t-att-class="{ 'o_sp_thread_active': this.isActiveThread(th) }"
+                            t-on-click="() => this.onSelectThread(th)"
+                        >
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="o_sp_cell_coord_pill" t-out="th.xc"/>
+                                <i
+                                    t-if="th.isResolved"
+                                    class="oi text-success"
+                                    data-icon="check_circle"
+                                    title="Resolved"
+                                />
+                            </div>
+                            <div t-if="!this.isReadonly" t-on-click.stop="() => {}">
+                                <Dropdown>
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-link text-muted p-0"
+                                        aria-label="Comment thread options"
+                                    >
+                                        <i class="oi" data-icon="more_vert"/>
+                                    </button>
+                                    <t t-set-slot="content">
+                                        <DropdownItem onSelected="() => this.onToggleResolve(th)">
+                                            <t t-if="th.isResolved">Reopen</t>
+                                            <t t-else="">Resolve</t>
+                                        </DropdownItem>
+                                        <DropdownItem onSelected="() => this.onDeleteThread(th)">
+                                            Delete
+                                        </DropdownItem>
+                                    </t>
+                                </Dropdown>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

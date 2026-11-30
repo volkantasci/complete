@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.Icon.HISTORY">
+        <i class="oi" data-icon="history"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.CAMERA">
+        <i class="oi" data-icon="photo_camera"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.COMMENT">
+        <i class="oi" data-icon="chat_bubble_outline"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.FILTER">
+        <i class="oi" data-icon="filter_list"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.HELP">
+        <i class="oi" data-icon="help_outline"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.COPY">
+        <i class="oi" data-icon="content_copy"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.DOWNLOAD">
+        <i class="oi" data-icon="download"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.NEW_SHEET">
+        <i class="oi" data-icon="note_add"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.PIVOT">
+        <i class="oi" data-icon="pivot_table_chart"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.LIST">
+        <i class="oi" data-icon="view_list"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.CHART">
+        <i class="oi" data-icon="insert_chart_outlined"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.REFRESH">
+        <i class="oi" data-icon="refresh"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.SEARCH">
+        <i class="oi" data-icon="search"/>
+    </t>
+    <t t-name="spreadsheet_edition.Icon.COG">
+        <i class="oi" data-icon="settings"/>
+    </t>
+</templates>

@@ -1,0 +1,32 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+:root {
+    --o-sp-surface: #1e2029;
+    --o-sp-card-bg: #262936;
+    --o-sp-subtle-bg: #20232e;
+    --o-sp-border: #383d4d;
+    --o-sp-text: #e6e8ef;
+    --o-sp-muted: #9da4b4;
+    --o-sp-teal: #20b2b8;
+    --o-sp-teal-soft: rgba(32, 178, 184, 0.14);
+    --o-sp-caution-fg: #f59e0b;
+}
+
+.o_spreadsheet_navbar {
+    background-color: var(--o-sp-surface);
+    border-bottom-color: var(--o-sp-border);
+
+    .o_sp_brand_btn:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.o_sp_topbar_filters_btn:hover,
+.o_sp_topbar_filters_btn.o_sp_active {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.o_sp_history_sidebar .o_sp_revision_card .o_sp_current_pill {
+    background-color: #4b5563;
+}

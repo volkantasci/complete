@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.PublicUnavailablePanel">
+        <div class="p-3 text-muted small">
+            This configuration panel is available only to signed-in internal users.
+        </div>
+    </t>
+
+    <t t-name="spreadsheet_edition.PublicSpreadsheet">
+        <div class="o_public_collaborative_spreadsheet vh-100 w-100">
+            <Spreadsheet t-if="this.model" model="this.model"/>
+        </div>
+    </t>
+</templates>

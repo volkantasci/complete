@@ -1,0 +1,94 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.GlobalFiltersSidePanel">
+        <div class="o_sp_global_filters_panel">
+            <t t-foreach="this.filterList" t-as="filter" t-key="filter.id">
+                <div
+                    class="o_sp_filter_card"
+                    t-att-class="{ 'o_sp_drag_over': this.panelState.dragTargetId === filter.id }"
+                    t-att-draggable="!this.lockedWorkbook ? 'true' : 'false'"
+                    t-on-dragstart="(ev) => this.beginDrag(filter, ev)"
+                    t-on-dragover="(ev) => this.hoverDrag(filter, ev)"
+                    t-on-drop="(ev) => this.completeDrop(filter, ev)"
+                    t-on-dragend="this.cancelDrag"
+                >
+                    <div class="o_sp_filter_card_head">
+                        <i class="oi text-muted" t-att-data-icon="this.iconForType(filter.type)"/>
+                        <span class="flex-grow-1 text-truncate" t-out="this.translatedLabel(filter)"/>
+                        <Dropdown t-if="!this.lockedWorkbook">
+                            <button
+                                type="button"
+                                class="o_sp_filter_gear_btn"
+                                title="Filter options"
+                                aria-label="Filter options"
+                            >
+                                <i class="oi" data-icon="settings"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem onSelected="() => this.openFilterEditor(filter)">
+                                    Edit
+                                </DropdownItem>
+                                <DropdownItem onSelected="() => this.deleteFilter(filter)">
+                                    Delete
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </div>
+
+                    <div t-if="this.operatorsFor(filter).length" class="mb-2">
+                        <select
+                            class="o-input w-100 small"
+                            t-att-value="this.activeOperator(filter)"
+                            t-on-change="(ev) => this.changeOperator(filter, ev)"
+                        >
+                            <t t-foreach="this.operatorsFor(filter)" t-as="op" t-key="op.value">
+                                <option t-att-value="op.value" t-out="op.label"/>
+                            </t>
+                        </select>
+                    </div>
+
+                    <FilterValue
+                        filter="filter"
+                        model="this.env.model"
+                        globalFilterValue="this.currentValueOf(filter)"
+                        setGlobalFilterValue.bind="this.applyFilterValue"
+                        showClear="true"
+                    />
+                </div>
+            </t>
+
+            <div t-if="!this.lockedWorkbook" class="mt-2">
+                <div class="small fw-semibold text-muted mb-2">Create filter</div>
+                <div class="o_sp_create_filter_grid">
+                    <t t-foreach="this.filterCreationGrid" t-as="opt" t-key="opt.type">
+                        <button
+                            type="button"
+                            class="o_sp_create_filter_btn"
+                            t-on-click="() => this.createFilter(opt.type)"
+                        >
+                            <i class="oi text-muted" t-att-data-icon="opt.icon"/>
+                            <span t-out="opt.label"/>
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <div t-if="!this.lockedWorkbook and this.panelState.recommended.length" class="mt-2">
+                <div class="small fw-semibold text-muted mb-2">Suggestions</div>
+                <div class="d-flex flex-wrap gap-2">
+                    <t t-foreach="this.panelState.recommended" t-as="sug" t-key="sug.modelName">
+                        <button
+                            type="button"
+                            class="o_sp_suggestion_chip"
+                            t-on-click="() => this.addRecommendedFilter(sug)"
+                        >
+                            <i class="oi" data-icon="add"/>
+                            <span t-out="sug.label"/>
+                        </button>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

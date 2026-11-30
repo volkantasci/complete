@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_dashboard_edition.DashboardPublishSwitch">
+        <div
+            role="switch"
+            tabindex="0"
+            t-att-aria-checked="this.publishedFlag ? 'true' : 'false'"
+            t-att-aria-disabled="this.lockedMode ? 'true' : 'false'"
+            class="o_sp_published_switch"
+            t-att-class="{ 'o_sp_is_published': this.publishedFlag, 'o_sp_readonly': this.lockedMode }"
+            t-on-click="this.handleSwitchClick"
+        >
+            <span class="o_sp_switch_track"/>
+            <span t-out="this.statusCaption"/>
+        </div>
+    </t>
+</templates>

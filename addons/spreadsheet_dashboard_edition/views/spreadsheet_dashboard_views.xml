@@ -1,0 +1,77 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="spreadsheet_dashboard_view_list">
+        <field name="model">spreadsheet.dashboard</field>
+        <field name="name">spreadsheet.dashboard.list.edition</field>
+        <field name="inherit_id" ref="spreadsheet_dashboard.spreadsheet_dashboard_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="create">true</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_open_dashboard']" position="after">
+                <field name="is_from_data" column_invisible="True"/>
+                <button
+                    type="object"
+                    name="action_edit_dashboard"
+                    string="Edit in Spreadsheet"
+                    icon="edit"
+                    groups="spreadsheet_dashboard.group_dashboard_manager"
+                    invisible="is_from_data"
+                />
+                <button
+                    type="object"
+                    name="action_edit_dashboard"
+                    string="Edit in Spreadsheet"
+                    icon="edit"
+                    class="o_dashboard_edit_standard text-warning"
+                    title="Built-in dashboard: direct modifications may be overwritten on future upgrades. Consider duplicating it first."
+                    groups="spreadsheet_dashboard.group_dashboard_manager"
+                    invisible="not is_from_data"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="spreadsheet_dashboard_kanban_view_inherit">
+        <field name="model">spreadsheet.dashboard</field>
+        <field name="name">spreadsheet.dashboard.kanban.edition</field>
+        <field name="inherit_id" ref="spreadsheet_dashboard.spreadsheet_dashboard_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <button
+                    type="object"
+                    name="action_edit_dashboard"
+                    class="btn btn-link btn-sm"
+                    groups="spreadsheet_dashboard.group_dashboard_manager"
+                >
+                    Edit in Spreadsheet
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_spreadsheet_dashboard_edit">
+        <field name="state">code</field>
+        <field name="binding_view_types">form</field>
+        <field ref="spreadsheet_dashboard.model_spreadsheet_dashboard" name="model_id"/>
+        <field name="code">action = record.action_edit_dashboard()</field>
+        <field ref="spreadsheet_dashboard.model_spreadsheet_dashboard" name="binding_model_id"/>
+        <field name="name">Edit in Spreadsheet</field>
+        <field eval="[Command.link(ref('spreadsheet_dashboard.group_dashboard_manager'))]" name="group_ids"/>
+    </record>
+
+    <record model="ir.ui.view" id="spreadsheet_dashboard_creation_dialog_view_form">
+        <field name="model">spreadsheet.dashboard</field>
+        <field name="name">spreadsheet.dashboard.creation.dialog.form</field>
+        <field name="arch" type="xml">
+            <form string="Create a New Dashboard">
+                <group>
+                    <field name="name" required="True" placeholder="e.g. Regional Sales"/>
+                    <field name="dashboard_group_id" required="True" string="Section"/>
+                    <field name="group_ids" widget="many2many_tags" string="Access Groups"/>
+                </group>
+            </form>
+        </field>
+    </record>
+</odoo>

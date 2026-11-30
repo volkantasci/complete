@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_spreadsheet_revision_system,spreadsheet.revision system,spreadsheet.revision,base.group_system,crud,
+access_spreadsheet_cell_thread_user_deny,spreadsheet.cell.thread user default deny,spreadsheet.cell.thread,base.group_user,cru,"[(0, '=', 1)]"
+access_spreadsheet_cell_thread_system_deny,spreadsheet.cell.thread system default deny,spreadsheet.cell.thread,base.group_system,crud,"[(0, '=', 1)]"

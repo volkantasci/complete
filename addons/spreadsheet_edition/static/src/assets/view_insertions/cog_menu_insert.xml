@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.SpreadsheetCogMenu">
+        <Dropdown>
+            <button type="button" class="o-dropdown-item dropdown-item o_spreadsheet_cog_trigger d-flex align-items-center gap-2">
+                <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="3" fill="#00a09d"/>
+                    <rect x="5" y="6" width="5" height="3" fill="#ffffff"/>
+                    <rect x="12" y="6" width="7" height="3" fill="#ffffff"/>
+                    <rect x="5" y="11" width="5" height="3" fill="#ffffff"/>
+                    <rect x="12" y="11" width="7" height="3" fill="#ffffff"/>
+                    <rect x="5" y="16" width="5" height="3" fill="#ffffff"/>
+                    <rect x="12" y="16" width="7" height="3" fill="#ffffff"/>
+                </svg>
+                <span>Spreadsheet</span>
+            </button>
+            <t t-set-slot="content">
+                <DropdownItem onSelected="() => this.onLinkMenuInSpreadsheet()">
+                    Link menu in spreadsheet
+                </DropdownItem>
+                <DropdownItem t-if="this.isListView" onSelected="() => this.onInsertListInSpreadsheet()">
+                    Insert list in spreadsheet
+                </DropdownItem>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

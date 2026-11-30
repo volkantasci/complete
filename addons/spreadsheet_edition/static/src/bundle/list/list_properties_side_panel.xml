@@ -1,0 +1,177 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_edition.OdooListPropertiesSidePanel">
+        <div
+            class="o_sp_data_panel h-100 overflow-y-auto"
+            t-att="this.isReadonly ? ['inert', 1] : []"
+            t-att-class="{ 'pe-none opacity-50': this.isReadonly }"
+        >
+            <Section title="'List Name'">
+                <div class="d-flex align-items-center gap-2">
+                    <input
+                        type="text"
+                        class="o-input flex-grow-1"
+                        t-att-value="this.definition.name"
+                        t-on-change="this.onRename"
+                    />
+                    <Dropdown t-if="!this.isReadonly">
+                        <button type="button" class="btn btn-sm btn-link text-muted p-1" aria-label="List options">
+                            <i class="oi" data-icon="settings"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.onReinsert('dynamic')">
+                                Re-insert dynamic list
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.onReinsert('static')">
+                                Re-insert static list
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.onDuplicate()">
+                                Duplicate
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.onDeleteList()">
+                                Delete
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                </div>
+            </Section>
+
+            <Section title="'Model'">
+                <div class="small" t-out="this.modelLabel"/>
+                <button
+                    t-if="!this.state.modelInvalid"
+                    type="button"
+                    class="btn btn-link btn-sm p-0 mt-1"
+                    t-on-click="this.onFetchMoreRecords"
+                >
+                    Fetch more records (<t t-out="this.state.fetchedCount"/>)
+                </button>
+                <div t-if="this.state.modelInvalid" class="alert alert-danger py-2 mt-2 small">
+                    <div>The model for this list is no longer available.</div>
+                    <button type="button" class="btn btn-danger btn-sm mt-2" t-on-click="this.onDeleteList">
+                        Delete List
+                    </button>
+                </div>
+            </Section>
+
+            <Section t-if="!this.state.modelInvalid" title="'Columns'">
+                <t t-foreach="this.definition.columns" t-as="col" t-key="col.name + '_' + col_index">
+                    <div class="o_sp_list_col_card">
+                        <span class="text-truncate" t-att-class="{ 'text-muted text-decoration-line-through': col.hidden }" t-out="col.string or col.name"/>
+                        <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-link text-muted p-0"
+                                title="Toggle visibility"
+                                t-on-click="() => this.onToggleHideColumn(col_index)"
+                            >
+                                <i class="oi" t-att-data-icon="col.hidden ? 'visibility_off' : 'visibility'"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-link text-danger p-0"
+                                title="Remove column"
+                                t-on-click="() => this.onRemoveColumn(col_index)"
+                            >
+                                <i class="oi" data-icon="delete"/>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+
+                <div class="d-flex gap-1 mt-2">
+                    <select
+                        class="o-input flex-grow-1 small"
+                        t-att-value="this.state.fieldToAdd"
+                        t-on-change="this.onFieldToAddChange"
+                    >
+                        <option value="">Add field...</option>
+                        <t t-foreach="this.state.availableFields" t-as="f" t-key="f.name">
+                            <option t-att-value="f.name" t-out="f.string"/>
+                        </t>
+                    </select>
+                    <button type="button" class="btn btn-secondary btn-sm" t-on-click="this.onAddColumn">
+                        Add
+                    </button>
+                </div>
+
+                <div class="mt-2">
+                    <button
+                        type="button"
+                        class="btn btn-link btn-sm p-0"
+                        t-on-click="this.toggleAddingCalc"
+                    >
+                        + Add calculated column
+                    </button>
+                    <div t-if="this.state.addingCalc" class="border rounded p-2 mt-1 d-flex flex-column gap-2">
+                        <input
+                            type="text"
+                            class="o-input small"
+                            placeholder="Column name"
+                            t-att-value="this.state.calcName"
+                            t-on-input="this.onCalcNameInput"
+                        />
+                        <input
+                            type="text"
+                            class="o-input small"
+                            placeholder="=formula"
+                            t-att-value="this.state.calcFormula"
+                            t-on-input="this.onCalcFormulaInput"
+                        />
+                        <button type="button" class="btn btn-primary btn-sm" t-on-click="this.onAddCalculatedColumn">
+                            Save column
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-2">
+                    <Checkbox
+                        name="'translateHeaders'"
+                        label="'Translate headers'"
+                        value="Boolean(this.definition.translateHeaders)"
+                        onChange.bind="this.onToggleTranslateHeaders"
+                    />
+                </div>
+            </Section>
+
+            <Section t-if="!this.state.modelInvalid" title="'Sorting'">
+                <select
+                    class="o-input w-100 small"
+                    t-att-value="(this.definition.orderBy and this.definition.orderBy[0] and this.definition.orderBy[0].name) or ''"
+                    t-on-change="this.onSortChange"
+                >
+                    <option value="">Default order</option>
+                    <t t-foreach="this.definition.columns" t-as="c" t-key="c.name">
+                        <option t-att-value="c.name" t-out="c.string or c.name"/>
+                    </t>
+                </select>
+            </Section>
+
+            <Section t-if="!this.state.modelInvalid" title="'Domain'">
+                <div class="small text-muted text-break mb-2" t-out="this.domainPreview"/>
+                <button type="button" class="btn btn-secondary btn-sm" t-on-click="this.onEditDomain">
+                    Edit domain
+                </button>
+            </Section>
+
+            <Section t-if="this.relatedFilters.length" title="'Related Filters'">
+                <div class="d-flex flex-wrap gap-1">
+                    <t t-foreach="this.relatedFilters" t-as="rf" t-key="rf.id">
+                        <span
+                            class="o_sp_related_filter_badge"
+                            t-on-click="() => this.env.openSidePanel('GLOBAL_FILTERS_SIDE_PANEL', {})"
+                            t-out="rf.label"
+                        />
+                    </t>
+                </div>
+            </Section>
+
+            <Section>
+                <div class="small fst-italic text-muted">
+                    Last updated at <t t-out="this.state.lastUpdated"/>
+                </div>
+            </Section>
+        </div>
+    </t>
+</templates>
