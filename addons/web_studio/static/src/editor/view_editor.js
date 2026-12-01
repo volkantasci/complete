@@ -363,8 +363,13 @@ export class ViewEditor extends Component {
                     }
                 }
             }
+            if (subList && subList.querySelector("field[name='display_type']")) {
+                if (!subNames.includes("display_type")) {
+                    subNames.push("display_type");
+                }
+            }
             const reqCols = Array.from(
-                new Set(["display_name", ...(subNames.length ? subNames.slice(0, 14) : [])])
+                new Set(["display_name", ...(subNames.length ? subNames.slice(0, 20) : [])])
             );
             try {
                 const subRows = await this.orm.searchRead(

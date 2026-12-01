@@ -121,7 +121,7 @@ function extractSubListColumns(subList, evalCtx, showInvisible) {
     ]);
     const monetaryNames = new Set(["price_subtotal", "price_total"]);
 
-    const pushCol = (fname, label, widget) => {
+    const pushCol = (fname, label, widget, subFields = null) => {
         if (!fname || seen.has(fname)) {
             return;
         }
@@ -134,6 +134,7 @@ function extractSubListColumns(subList, evalCtx, showInvisible) {
             isMonetary,
             isNumeric,
             isTags: widget === "many2many_tax_tags" || widget === "many2many_tags" || fname === "tax_ids",
+            subFields: subFields && subFields.length ? subFields : [{ name: fname, invisible: "", decorationIt: "" }],
         });
     };
 
@@ -159,24 +160,51 @@ function extractSubListColumns(subList, evalCtx, showInvisible) {
                 continue;
             }
             const fieldEls = Array.from(child.querySelectorAll(":scope > field"));
-            const primary = fieldEls.find((f) => {
+            const visibleSub = [];
+            const seenSub = new Set();
+            let primaryAttrs = null;
+            for (const f of fieldEls) {
                 const fa = readAttrs(f);
                 if (!fa.name || fa.widget === "handle") {
-                    return false;
+                    continue;
                 }
                 if (!showInvisible) {
                     if (fa.optional === "hide") {
-                        return false;
+                        continue;
                     }
                     if (evalInvisible(fa.column_invisible, parentCtx)) {
-                        return false;
+                        continue;
                     }
                 }
-                return true;
-            });
-            if (primary) {
-                const fa = readAttrs(primary);
-                pushCol(fa.name, colAttrs.string || fa.string, fa.widget);
+                if (!primaryAttrs) {
+                    primaryAttrs = fa;
+                }
+                if (!seenSub.has(fa.name)) {
+                    seenSub.add(fa.name);
+                    visibleSub.push({
+                        name: fa.name,
+                        invisible: fa.invisible || "",
+                        decorationIt: fa["decoration-it"] || "",
+                    });
+                }
+            }
+            if (primaryAttrs && visibleSub.length) {
+                // Render primary product label before secondary description when both share a column
+                const hasLabel = visibleSub.some((s) => s.name === "label");
+                const hasName = visibleSub.some((s) => s.name === "name");
+                if (hasLabel && hasName) {
+                    visibleSub.sort((a, b) => {
+                        if (a.name === "label") return -1;
+                        if (b.name === "label") return 1;
+                        return 0;
+                    });
+                }
+                pushCol(
+                    primaryAttrs.name,
+                    colAttrs.string || primaryAttrs.string,
+                    primaryAttrs.widget,
+                    visibleSub
+                );
             }
         }
         if (cols.length >= 7) {
@@ -597,6 +625,32 @@ export class FormCanvas extends Component {
             return resolved;
         }
         return [];
+    }
+
+    getO2mCellLines(row, col) {
+        const subFields =
+            col.subFields && col.subFields.length ? col.subFields : [{ name: col.name }];
+        if (subFields.length <= 1) {
+            const txt = this.formatO2mCell(row, col);
+            return txt ? [{ text: txt, italic: false }] : [];
+        }
+        const rowCtx = buildEvalContext(row, {});
+        const lines = [];
+        const seenTexts = new Set();
+        for (const sf of subFields) {
+            if (sf.invisible && evalInvisible(sf.invisible, rowCtx)) {
+                continue;
+            }
+            const txt = this.formatO2mCell(row, { ...col, name: sf.name });
+            const trimmed = (txt || "").trim();
+            if (!trimmed || seenTexts.has(trimmed)) {
+                continue;
+            }
+            seenTexts.add(trimmed);
+            const italic = Boolean(sf.decorationIt && evalInvisible(sf.decorationIt, rowCtx));
+            lines.push({ text: trimmed, italic });
+        }
+        return lines;
     }
 
     formatTaxTotals(pf) {
