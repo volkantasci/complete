@@ -1,20 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: sign
-track: original
-design_doc: docs/modules/platform/apps_store_and_compatibility.md
-public_sources:
-- Odoo 20 Community base/data/ir_module_module.xml app technical name and category
-- Complete complete_sign
+track: clean_room
+slice: 009-sign
+spec_sha256: ef9b161e53c11d7fffb49b3f2ff7e091e17e714291169d80e0ea37acfaa5711d
+ee_build: "20261106"
 implementer_sessions:
-- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 2dfbb59d-2e3a-431a-87fc-7cba28f59912
 overlap:
-  ratio: 0.0
-  longest_run: 0
-  reviewed_matches: []
+  ratio: 0.0477
+  longest_run: 4
+  reviewed_matches:
+    - category: spec-mandated model, field, method, route, and view identifiers (model.md)
+      summary: sign.* model/field/constraint/method signatures, /sign/* and /my/signature* controller routes, built-in sign.item.type data records, and standard action/menu external IDs
+    - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
+      summary: standard Owl component/template wrappers, Odoo 20 ir.ui.view / mail.template XML tags, Material Symbols icon tags, and generic single-line Python/JS/CSS framework idioms
+audit_log_sha256: b24b3dd63263648fa25cb04728af2bee75c25d2cf83b5eef4fbec562ef2adca5
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 46e220b5-16ca-4442-b1b1-eb134ce14dc6; Verifiers R1 bee11861-a0a1-4330-a94c-25b18951d5c4, R2 2dfbb59d-2e3a-431a-87fc-7cba28f59912)"
 dates:
-  implemented: '2026-11-30'
-  verified: '2026-11-30'
+  spec_approved: "2026-12-01"
+  implemented: "2026-12-01"
+  verified: "2026-12-01"
 approvals:
-- 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
-- 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"
+  - "verifier_r2: PASS — 10/10 acceptance scenarios (A1-A10: 7 visual, 1 ui, 2 backend), F1-F6 & P1-P4 resolved, 0 rework, 0 polish, all 20 side-by-side screens verified (complete-specs commit 74fd204)"
+  - "odoo_tests: PASS — 10/10 tests (incl. 3 headless Chrome UI suites with painted PDF pixel, ghost card, public button fill, and security frame checks) on fresh --without-demo=all (sign) and --with-demo (sign,contacts) with zero UserWarnings"
