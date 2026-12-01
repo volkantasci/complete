@@ -635,20 +635,30 @@ export class FormCanvas extends Component {
             return txt ? [{ text: txt, italic: false }] : [];
         }
         const rowCtx = buildEvalContext(row, {});
+        const hasLabel = subFields.some((s) => s.name === "label");
+        const hasName = subFields.some((s) => s.name === "name");
+        const nameTrimmed = hasName
+            ? (this.formatO2mCell(row, { ...col, name: "name" }) || "").trim()
+            : "";
         const lines = [];
         const seenTexts = new Set();
         for (const sf of subFields) {
             if (sf.invisible && evalInvisible(sf.invisible, rowCtx)) {
                 continue;
             }
-            const txt = this.formatO2mCell(row, { ...col, name: sf.name });
-            const trimmed = (txt || "").trim();
-            if (!trimmed || seenTexts.has(trimmed)) {
+            let txt = (this.formatO2mCell(row, { ...col, name: sf.name }) || "").trim();
+            if (sf.name === "label" && hasLabel && nameTrimmed && txt.endsWith(nameTrimmed)) {
+                const stripped = txt.slice(0, txt.length - nameTrimmed.length).trim();
+                if (stripped) {
+                    txt = stripped;
+                }
+            }
+            if (!txt || seenTexts.has(txt)) {
                 continue;
             }
-            seenTexts.add(trimmed);
+            seenTexts.add(txt);
             const italic = Boolean(sf.decorationIt && evalInvisible(sf.decorationIt, rowCtx));
-            lines.push({ text: trimmed, italic });
+            lines.push({ text: txt, italic });
         }
         return lines;
     }
