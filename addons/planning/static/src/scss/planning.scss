@@ -41,6 +41,7 @@
         border-radius: 4px;
         object-fit: cover;
         flex-shrink: 0;
+        margin-right: 6px;
         cursor: pointer;
     }
 
@@ -53,34 +54,17 @@
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
+        margin-right: 6px;
 
         &.o_clickable {
             cursor: pointer;
         }
     }
 
-    .o_planning_row_title_wrap {
-        display: flex;
-        align-items: baseline;
-        gap: 4px;
-        min-width: 0;
-        overflow: hidden;
-
-        .o_planning_row_name {
-            font-weight: 600;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .o_planning_row_sub {
-            color: #6c757d;
-            font-weight: 400;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            font-size: 12px;
-        }
+    .o_planning_row_sub {
+        color: #6c757d;
+        font-weight: 400;
+        font-size: 13px;
     }
 
     /* Needs Attention / Shifts Planned highlight dimming (spec.md S1) */
@@ -158,16 +142,28 @@
         white-space: nowrap;
     }
 
-    /* Total row progress bar (09-employee-my-planning-gantt.png) */
+    /* Total row header shares standard row flex-wrap layout so bar sits cleanly below (09) */
     .o_tl_total_row .o_tl_row_header {
-        flex-direction: column;
-        align-items: stretch;
-        justify-content: center;
-        gap: 2px;
+        justify-content: flex-start;
+        text-align: left;
     }
 }
 
 /* Gantt Shift Popover Card (03-gantt-shift-popover.png) */
+.o_tl_popover:has(.o_planning_popover_card) {
+    max-width: 440px;
+    width: max-content;
+}
+
+.o_planning_popover_card {
+    min-width: 280px;
+}
+
+.o_planning_send_period_row .o_planning_send_daterange {
+    width: auto !important;
+    flex: 0 1 auto;
+}
+
 .o_planning_conflict_badge {
     background-color: #714b67 !important;
     color: #ffffff !important;
@@ -203,6 +199,17 @@
     background-color: #fff3cd;
     border-color: #ffe69c;
     color: #664d03;
+}
+
+.o_planning_repeat_toggle .btn {
+    border-color: rgba(113, 75, 103, 0.35);
+    color: #714b67;
+    background-color: rgba(113, 75, 103, 0.06);
+
+    &:hover {
+        border-color: #714b67;
+        background-color: rgba(113, 75, 103, 0.14);
+    }
 }
 
 .o_planning_repeat_toggle .btn.btn-primary,

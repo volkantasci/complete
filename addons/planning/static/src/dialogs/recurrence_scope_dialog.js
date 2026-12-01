@@ -23,13 +23,13 @@ export class RecurrenceScopeDialog extends Component {
 
     onConfirm() {
         const chosen = this.state.scope;
-        this.props.close();
         this.props.onConfirm(chosen);
+        this.props.close();
     }
 
     onCancel() {
-        this.props.close();
         this.props.onCancel?.();
+        this.props.close();
     }
 }
 

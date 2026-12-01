@@ -37,7 +37,23 @@ export class PlanningAnalysisPivotRenderer extends PivotRenderer {
     }
 }
 
+function formatAxisHours(value) {
+    const num = Number(value) || 0;
+    const sign = num < 0 ? "-" : "";
+    const mins = Math.round(Math.abs(num) * 60);
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    return m === 0 ? `${sign}${h}h` : `${sign}${h}h ${m}m`;
+}
+
 export class PlanningAnalysisGraphRenderer extends GraphRenderer {
+    formatValue(value, measure, allIntegers = true) {
+        if (measure === "allocated_hours") {
+            return formatAxisHours(value);
+        }
+        return super.formatValue(value, measure, allIntegers);
+    }
+
     openView(domain, _views, context, newWindow) {
         openPlanningSlotsDrilldown(
             this.actionService,

@@ -8,7 +8,6 @@
             <pivot js_class="planning_slot_analysis_pivot" sample="1" string="Planning Analysis">
                 <field interval="month" type="row" name="start_datetime"/>
                 <field type="measure" widget="float_time" name="allocated_hours"/>
-                <field type="measure" name="allocated_percentage"/>
             </pivot>
         </field>
     </record>

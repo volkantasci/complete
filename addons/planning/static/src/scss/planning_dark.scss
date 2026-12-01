@@ -8,7 +8,7 @@
 }
 
 .o_planning_gantt_view {
-    .o_planning_row_title_wrap .o_planning_row_sub {
+    .o_planning_row_sub {
         color: #9ba3b4;
     }
 
@@ -51,6 +51,12 @@
     background-color: rgba(245, 158, 11, 0.18);
     border-color: rgba(245, 158, 11, 0.42);
     color: #ffe066;
+}
+
+.o_planning_repeat_toggle .btn:not(.btn-primary):not(.active) {
+    border-color: rgba(183, 119, 165, 0.45);
+    color: #d6a4c7;
+    background-color: rgba(183, 119, 165, 0.12);
 }
 
 .o_planning_calendar_legend {

@@ -24,7 +24,7 @@
 
     <!-- Planned Date Range + inline muted (allocated time) suffix (03, 11, 22) -->
     <t t-name="planning.PlannedDateRangeWithAllocatedHoursField">
-        <span t-if="this.props.readonly" class="o_planning_daterange_hours d-inline-flex align-items-center flex-wrap gap-1">
+        <span t-if="this.props.readonly" class="o_planning_daterange_hours d-inline-flex align-items-center flex-nowrap text-nowrap gap-1">
             <span t-out="this.formattedRange"/>
             <span t-if="this.hoursSuffix" class="text-muted fw-normal" t-out="this.hoursSuffix"/>
         </span>

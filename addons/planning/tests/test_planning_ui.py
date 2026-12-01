@@ -83,8 +83,18 @@ class TestPlanningUI(HttpCase):
         )
 
         # Seed current-week shifts: open, assigned, conflicting, draft, unscheduled
+        # Plus one shift in the previous week to verify Copy Previous Week (F2)
+        prev_tue = tue - timedelta(days=7)
         self.env["planning.slot"].create(
             [
+                {
+                    "resource_ids": [(6, 0, [emp.resource_id.id])],
+                    "role_id": role_dev.id,
+                    "start_datetime": datetime(prev_tue.year, prev_tue.month, prev_tue.day, 8, 0),
+                    "end_datetime": datetime(prev_tue.year, prev_tue.month, prev_tue.day, 12, 0),
+                    "state": "2_published",
+                    "name": "Prev week shift",
+                },
                 {
                     "role_id": role_cm.id,
                     "start_datetime": datetime(week_mon.year, week_mon.month, week_mon.day, 7, 0),
@@ -150,6 +160,24 @@ class TestPlanningUI(HttpCase):
     if (!btnsText.some((t) => t.includes("Publish"))) throw new Error("Missing Publish button");
     if (!btnsText.some((t) => t.includes("Actions"))) throw new Error("Missing Actions button");
 
+    // F1: Single-week viewport (7 columns, not 21) and side panel starts collapsed
+    const weekCols = document.querySelectorAll(".o_tl_col");
+    if (weekCols.length !== 7) {
+        throw new Error("Expected 7 columns in single-week Gantt, got: " + weekCols.length);
+    }
+    if (document.querySelector(".o_tl_panel")) {
+        throw new Error("Side panel should start collapsed on fresh load");
+    }
+
+    // F1: Single-line inline row header truncation (no vertical wrap/clip)
+    const subEl = document.querySelector(".o_planning_row_sub");
+    if (subEl) {
+        const labelRect = subEl.closest(".o_tl_row_label").getBoundingClientRect();
+        if (labelRect.height > 34) {
+            throw new Error("Row header label wrapped onto multiple lines: " + labelRect.height);
+        }
+    }
+
     // Verify row headers: Open Shifts, employee avatar + job title, material wrench
     const headersText = [...document.querySelectorAll(".o_tl_row_header")]
         .map((h) => h.textContent.trim());
@@ -174,11 +202,26 @@ class TestPlanningUI(HttpCase):
     if (!hasActions) {
         throw new Error("Actions dropdown missing items: " + menuText);
     }
-    document.body.click();
+    // F2: Copy previous week must copy prior week's shift and show Undo toast
+    document.querySelector(".o_planning_action_copy_prev").click();
+    const copyToast = await waitFor(
+        () => document.querySelector(".o_notification"),
+        "Copy toast"
+    );
+    if (!copyToast.textContent.includes("Undo")) {
+        throw new Error("Copy previous week failed: " + copyToast.textContent);
+    }
+    const undoCopyBtn = [...copyToast.querySelectorAll("button")].find((b) =>
+        b.textContent.includes("Undo")
+    );
+    if (undoCopyBtn) undoCopyBtn.click();
+    await new Promise((r) => setTimeout(r, 300));
 
-    // Click a pill -> verify Shift Popover with Edit, Unschedule, Delete
-    const pill = document.querySelector(".o_tl_pill");
-    pill.click();
+    // F3: Click conflicting Crane pill -> verify Shift Popover single-line header + footer
+    const cranePill = [...document.querySelectorAll(".o_tl_pill")].find((p) =>
+        p.textContent.includes("Crane")
+    ) || document.querySelector(".o_tl_pill");
+    cranePill.click();
     const pop = await waitFor(
         () => document.querySelector(".o_planning_popover_footer"),
         "shift popover"
@@ -188,6 +231,20 @@ class TestPlanningUI(HttpCase):
     }
     if (!pop.querySelector(".o_planning_popover_delete")) {
         throw new Error("Shift popover missing delete icon button");
+    }
+    const conflictBadge = document.querySelector(".o_planning_conflict_badge");
+    const rangeSpan = document.querySelector(
+        ".o_planning_popover_card .o_planning_daterange_hours"
+    );
+    if (conflictBadge && rangeSpan) {
+        const bRect = conflictBadge.getBoundingClientRect();
+        const rRect = rangeSpan.getBoundingClientRect();
+        if (Math.abs(bRect.top - rRect.top) > 12) {
+            throw new Error(
+                "Popover conflict badge wrapped onto another line: " +
+                    JSON.stringify({ badgeTop: bRect.top, rangeTop: rRect.top })
+            );
+        }
     }
 
     // Open Publish modal via toolbar Publish button
@@ -286,6 +343,15 @@ class TestPlanningUI(HttpCase):
     if (!btnText.includes("Print")) {
         throw new Error("Non-manager must see Print button on Week scale");
     }
+    // F6: Open Shifts must be pinned first above UI Employee in Resources sidebar
+    const filterItems = await waitFor(() => {
+        const items = [...document.querySelectorAll(".o_calendar_filter_item")];
+        return items.length >= 2 ? items : null;
+    }, "calendar resource filters");
+    const filterLabels = filterItems.map((el) => el.textContent.trim());
+    if (!filterLabels[0].includes("Open Shifts")) {
+        throw new Error("Open Shifts must be pinned first, got: " + JSON.stringify(filterLabels));
+    }
     console.log("test successful");
 })().catch((err) => console.error(err));
 """
@@ -337,6 +403,15 @@ class TestPlanningUI(HttpCase):
         "Add Shift modal"
     );
     assertNoFaIcons();
+    // F4: Modal title must be "Add Shift" (not "Create") and default duration 8h (not 40h)
+    const modalTitle = (modal.querySelector(".modal-title")?.textContent || "").trim();
+    if (modalTitle !== "Add Shift") {
+        throw new Error("Expected Add Shift modal title, got: " + modalTitle);
+    }
+    const allocInput = modal.querySelector("div[name='allocated_hours'] input");
+    if (allocInput && allocInput.value && allocInput.value.includes("40")) {
+        throw new Error("Expected 8h default shift duration, got: " + allocInput.value);
+    }
     if (!modal.querySelector(".o_planning_template_bar")) {
         throw new Error("Missing Shift Templates quick-fill bar in modal");
     }
@@ -519,6 +594,11 @@ class TestPlanningUI(HttpCase):
         "employee shift modal"
     );
     assertNoFaIcons();
+    // F4: Employee shift modal must display shift name, NOT generic "Open"
+    const empTitle = (modal.querySelector(".modal-title")?.textContent || "").trim();
+    if (empTitle === "Open" || !empTitle.includes("Developer")) {
+        throw new Error("Expected shift display name in modal title, got: " + empTitle);
+    }
     const footerTxt = modal.textContent;
     if (
         !footerTxt.includes("Take Shift") &&
@@ -532,5 +612,73 @@ class TestPlanningUI(HttpCase):
 """
         )
         self.browser_js(url, code_emp_modal, login=emp_user.login)
+
+    def test_06_gantt_recurring_shift_delete_prompts_scope(self):
+        """F7 regression: deleting a recurring shift from Gantt opens Delete Recurrent Shift."""
+        _, week_mon = self._seed_ui_fixtures()
+        role_dev = self.env["planning.role"].search([("name", "=", "Developer")], limit=1)
+        emp = self.env["hr.employee"].search([("name", "=", "UI Employee")], limit=1)
+        fri = week_mon + timedelta(days=4)
+        self.env["planning.slot"].create(
+            {
+                "resource_ids": [(6, 0, [emp.resource_id.id])],
+                "role_id": role_dev.id,
+                "start_datetime": datetime(fri.year, fri.month, fri.day, 9, 0),
+                "end_datetime": datetime(fri.year, fri.month, fri.day, 13, 0),
+                "name": "Recurring Standup",
+                "repeat": True,
+                "repeat_interval": 1,
+                "repeat_unit": "week",
+                "repeat_type": "x_times",
+                "repeat_number": 3,
+            }
+        )
+        code = (
+            WAIT_HELPER_JS
+            + """
+(async () => {
+    await waitFor(() => document.querySelector(".o_planning_gantt_view"), "gantt");
+    const recPill = await waitFor(() => {
+        return [...document.querySelectorAll(".o_tl_pill")].find((p) =>
+            p.textContent.includes("9:00 AM")
+        );
+    }, "recurring shift pill");
+    recPill.click();
+    const delBtn = await waitFor(
+        () => document.querySelector(".o_planning_popover_delete"),
+        "popover delete icon"
+    );
+    delBtn.click();
+    const dlg = await waitFor(
+        () => document.querySelector(".modal-content"),
+        "Delete Recurrent Shift dialog"
+    );
+    const txt = dlg.textContent;
+    if (
+        !txt.includes("Delete Recurrent Shift") ||
+        !txt.includes("This and following shifts") ||
+        !txt.includes("All shifts")
+    ) {
+        throw new Error("Expected Delete Recurrent Shift scope dialog, got: " + txt);
+    }
+    // Select All shifts and confirm deletion
+    const allRadio = dlg.querySelector("#planning_scope_all");
+    if (allRadio) allRadio.click();
+    const confirmBtn = dlg.querySelector(".modal-footer .btn-danger");
+    confirmBtn.click();
+    await waitFor(() => !document.querySelector(".modal-content"), "scope dialog closed");
+    await waitFor(
+        () => ![...document.querySelectorAll(".o_tl_pill")].some(
+            (p) => p.textContent.includes("9:00 AM")
+        ),
+        "recurring pill removed from Gantt after action_unlink"
+    );
+    console.log("test successful");
+})().catch((err) => console.error(err));
+"""
+        )
+        self.browser_js("/odoo/planning", code, login="admin")
+        remaining = self.env["planning.slot"].search([("name", "=", "Recurring Standup")])
+        self.assertEqual(len(remaining), 0)
 
 
