@@ -1,0 +1,426 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Documents List View (S1 / 02-documents-list.png) -->
+    <record model="ir.ui.view" id="view_sign_request_list">
+        <field name="name">complete.sign.request.list</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <list
+                string="Signature Requests"
+                js_class="sign_request_list"
+                decoration-muted="state == 'canceled'"
+                sample="1"
+            >
+                <header>
+                    <button
+                        name="action_send"
+                        type="object"
+                        string="Send reminder"
+                        class="btn-secondary"
+                    />
+                    <button
+                        name="action_batch_download"
+                        type="object"
+                        string="Download"
+                        class="btn-secondary"
+                    />
+                </header>
+                <field name="need_my_signature" column_invisible="1"/>
+                <field name="create_date" string="Date" widget="datetime"/>
+                <field name="reference" string="Name"/>
+                <field name="send_channel" string="Channel" optional="hide"/>
+                <field name="create_uid" string="Sent by" widget="many2one_avatar_user"/>
+                <field name="template_document_ids" string="Documents" widget="many2many_tags" optional="hide"/>
+                <field name="request_item_infos" string="Signers" widget="sign_request_signers_pills"/>
+                <field
+                    name="template_tags"
+                    string="Tags"
+                    widget="many2many_tags"
+                    options="{'color_field': 'color'}"
+                    optional="hide"
+                />
+                <field name="reference_doc" string="Linked To" optional="hide"/>
+                <field
+                    name="state"
+                    string="Status"
+                    widget="badge"
+                    decoration-muted="state in ('sent', 'scheduled')"
+                    decoration-success="state == 'signed'"
+                    decoration-danger="state == 'canceled'"
+                    decoration-warning="state == 'expired'"
+                    decoration-info="state == 'shared'"
+                />
+                <field name="validity" string="Valid Until"/>
+                <field name="completion_date" string="Completed on" optional="hide"/>
+                <button
+                    name="action_send"
+                    type="object"
+                    string="Reminder"
+                    icon="notifications"
+                    class="btn-link text-info"
+                    invisible="state != 'sent'"
+                />
+                <button
+                    name="go_to_signable_document"
+                    type="object"
+                    string="Sign"
+                    icon="edit_square"
+                    class="btn-link text-info"
+                    invisible="not need_my_signature"
+                />
+                <button
+                    name="action_open_details"
+                    type="object"
+                    string="Details"
+                    icon="info"
+                    class="btn-link text-info"
+                    invisible="state != 'canceled'"
+                />
+                <button
+                    name="action_download_completed"
+                    type="object"
+                    string="Download"
+                    icon="download"
+                    class="btn-link text-info"
+                    invisible="state != 'signed'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <!-- Documents Kanban View (S1 / 01-documents-kanban.png, 17-documents-dark.png, 19-documents-mobile.mobile.png) -->
+    <record model="ir.ui.view" id="view_sign_request_kanban">
+        <field name="name">complete.sign.request.kanban</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <kanban
+                js_class="sign_request_kanban"
+                class="o_sign_request_kanban"
+                highlight_color="color"
+                sample="1"
+            >
+                <field name="id"/>
+                <field name="reference"/>
+                <field name="state"/>
+                <field name="color"/>
+                <field name="is_favorite"/>
+                <field name="active"/>
+                <field name="create_date"/>
+                <field name="create_uid"/>
+                <field name="request_item_infos"/>
+                <field name="template_tags"/>
+                <field name="activity_ids"/>
+                <field name="activity_state"/>
+                <templates>
+                    <t t-name="menu">
+                        <a role="menuitem" type="object" name="action_open_details" class="dropdown-item">Details</a>
+                        <a role="menuitem" type="object" name="go_to_document" class="dropdown-item">Template</a>
+                        <a
+                            t-if="record.state.raw_value === 'sent' || record.state.raw_value === 'scheduled'"
+                            role="menuitem"
+                            type="object"
+                            name="action_cancel"
+                            class="dropdown-item"
+                        >Cancel</a>
+                        <a
+                            t-if="record.state.raw_value === 'shared'"
+                            role="menuitem"
+                            type="delete"
+                            class="dropdown-item"
+                        >Stop Sharing</a>
+                        <a
+                            t-if="record.active.raw_value"
+                            role="menuitem"
+                            type="archive"
+                            class="dropdown-item"
+                        >Archive</a>
+                        <a
+                            t-if="!record.active.raw_value"
+                            role="menuitem"
+                            type="unarchive"
+                            class="dropdown-item"
+                        >Restore</a>
+                        <div role="separator" class="dropdown-divider"/>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card" class="o_sign_request_card">
+                        <div class="d-flex flex-column h-100 o_sign_request_card_body">
+                            <div class="d-flex align-items-start gap-2 mb-1">
+                                <field name="is_favorite" widget="boolean_favorite" nolabel="1"/>
+                                <a
+                                    type="object"
+                                    name="go_to_document"
+                                    class="fw-semibold text-reset text-decoration-none text-truncate flex-grow-1"
+                                >
+                                    <field name="reference"/>
+                                </a>
+                            </div>
+                            <div class="mb-2" t-if="record.template_tags.raw_value.length">
+                                <field
+                                    name="template_tags"
+                                    widget="many2many_tags"
+                                    options="{'color_field': 'color'}"
+                                />
+                            </div>
+                            <div class="mb-2 flex-grow-1">
+                                <field name="request_item_infos" widget="sign_request_items_kanban"/>
+                            </div>
+                            <footer class="d-flex align-items-center justify-content-between pt-2 mt-auto">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="fst-italic text-muted small">
+                                        <field name="create_date" widget="datetime"/>
+                                    </span>
+                                    <field name="activity_ids" widget="kanban_activity"/>
+                                    <span
+                                        t-if="record.state.raw_value === 'shared'"
+                                        class="badge rounded-pill text-bg-success fw-normal"
+                                    >Shared</span>
+                                </div>
+                                <field name="create_uid" widget="many2one_avatar_user"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Documents Details Form View (S6 / 09-request-form.png) -->
+    <record model="ir.ui.view" id="view_sign_request_form">
+        <field name="name">complete.sign.request.form</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <form string="Signature Request">
+                <field name="integrity" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <header>
+                    <button
+                        name="go_to_document"
+                        type="object"
+                        string="Preview"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_download_completed"
+                        type="object"
+                        string="Download"
+                        class="btn-primary"
+                    />
+                    <button
+                        name="action_download_certificate"
+                        type="object"
+                        string="Certificate"
+                        class="btn-secondary"
+                        invisible="state != 'signed'"
+                    />
+                    <button
+                        name="action_cancel"
+                        type="object"
+                        string="Cancel"
+                        class="btn-secondary"
+                        confirm="Cancel this signature request and invalidate all pending links?"
+                        invisible="state not in ('sent', 'scheduled')"
+                    />
+                    <field
+                        name="state"
+                        widget="statusbar"
+                        statusbar_visible="sent,signed"
+                    />
+                </header>
+                <div class="alert alert-danger mb-0 rounded-0" role="alert" invisible="integrity">
+                    <strong>Integrity Warning:</strong>
+                    The SHA-256 audit log chain no longer matches the recorded field values for this document.
+                </div>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Signed"
+                        bg_color="text-bg-success"
+                        invisible="state != 'signed'"
+                    />
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title mb-3">
+                        <label for="template_id" string="Template"/>
+                        <h1>
+                            <field name="reference" placeholder="Document Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                name="template_tags"
+                                widget="many2many_tags"
+                                options="{'color_field': 'color'}"
+                            />
+                            <field name="validity"/>
+                            <label for="reminder_enabled" string="Reminder"/>
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="reminder_enabled" widget="boolean_toggle" nolabel="1"/>
+                                <span invisible="not reminder_enabled">Send a reminder every</span>
+                                <field
+                                    name="reminder"
+                                    nolabel="1"
+                                    class="oe_inline"
+                                    style="max-width: 50px;"
+                                    invisible="not reminder_enabled"
+                                />
+                                <span invisible="not reminder_enabled">days.</span>
+                            </div>
+                            <field name="reference_doc"/>
+                        </group>
+                        <group invisible="1">
+                            <field name="template_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Signers" name="signers">
+                            <field name="request_item_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="partner_id" string="Signer" readonly="state != 'sent'"/>
+                                    <field name="signer_email" string="Email"/>
+                                    <field name="change_authorized" string="Can Delegate" readonly="1"/>
+                                    <field name="role_id" string="Role" readonly="1"/>
+                                    <field name="auth_method" string="Authentication" readonly="1"/>
+                                    <field name="state" string="State" readonly="1"/>
+                                    <button
+                                        name="action_resend"
+                                        type="object"
+                                        string="Resend"
+                                        icon="check_box"
+                                        class="btn-link text-info"
+                                        invisible="state != 'sent'"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Contacts in copy" name="cc">
+                            <field name="cc_partner_ids" widget="many2many_tags_email"/>
+                        </page>
+                        <page
+                            string="Activity Logs"
+                            name="logs"
+                            groups="sign.group_sign_manager"
+                        >
+                            <field name="sign_log_ids" readonly="1">
+                                <list create="0" edit="0" delete="0">
+                                    <field name="action"/>
+                                    <field name="log_date"/>
+                                    <field name="partner_id"/>
+                                    <field name="ip"/>
+                                    <field name="latitude" optional="hide"/>
+                                    <field name="longitude" optional="hide"/>
+                                    <field name="log_hash" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Pivot, Graph, Activity, Search Views for Documents -->
+    <record model="ir.ui.view" id="view_sign_request_pivot">
+        <field name="name">complete.sign.request.pivot</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Signature Requests Analysis">
+                <field name="template_id" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sign_request_graph">
+        <field name="name">complete.sign.request.graph</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <graph string="Signature Requests Analysis">
+                <field name="create_date" interval="month"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sign_request_activity">
+        <field name="name">complete.sign.request.activity</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <activity string="Signature Requests">
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="reference" display="full"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sign_request_search">
+        <field name="name">complete.sign.request.search</field>
+        <field name="model">sign.request</field>
+        <field name="arch" type="xml">
+            <search string="Signature Requests">
+                <field name="reference"/>
+                <field name="template_id"/>
+                <field name="template_tags"/>
+                <field name="request_item_ids" string="Signer" filter_domain="['|', ('request_item_ids.partner_id.name', 'ilike', self), ('request_item_ids.signer_email', 'ilike', self)]"/>
+                <filter name="my_docs" string="My Documents" domain="[('create_uid', '=', uid)]"/>
+                <filter name="my_requests" string="My Requests" domain="[('request_item_ids.partner_id.user_ids', 'in', [uid])]"/>
+                <separator/>
+                <filter name="awaiting_signatures" string="Awaiting Signatures" domain="[('need_my_signature', '=', True)]"/>
+                <filter name="scheduled" string="Scheduled" domain="[('state', '=', 'scheduled')]"/>
+                <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+                <filter name="signed" string="Signed" domain="[('state', '=', 'signed')]"/>
+                <filter name="canceled" string="Cancelled" domain="[('state', '=', 'canceled')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_template" string="Template" context="{'group_by': 'template_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_create_date" string="Created On" context="{'group_by': 'create_date'}"/>
+                    <filter name="group_create_uid" string="Sent By" context="{'group_by': 'create_uid'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Actions: My Documents & All Documents -->
+    <record model="ir.actions.act_window" id="sign_request_action_my_documents">
+        <field name="name">My Documents</field>
+        <field name="res_model">sign.request</field>
+        <field name="view_mode">list,kanban,form,pivot,graph,activity</field>
+        <field name="domain">[('state', '!=', 'shared')]</field>
+        <field name="context">{'search_default_my_docs': 1, 'search_default_my_requests': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Upload a PDF to request signatures</p>
+            <p>Drop a PDF anywhere on this screen or start from one of your saved templates.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sign_request_action_all_documents">
+        <field name="name">All Documents</field>
+        <field name="res_model">sign.request</field>
+        <field name="view_mode">list,kanban,form,pivot,graph,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No signature requests yet</p>
+            <p>Upload a PDF document or open Templates to prepare and send your first signature request.</p>
+        </field>
+    </record>
+
+    <!-- Save as template batch server action -->
+    <record model="ir.actions.server" id="action_sign_request_save_as_template">
+        <field name="name">Save as template</field>
+        <field name="model_id" ref="model_sign_request"/>
+        <field name="binding_model_id" ref="model_sign_request"/>
+        <field name="state">code</field>
+        <field name="code">action = records[:1].action_save_as_template()</field>
+    </record>
+</odoo>

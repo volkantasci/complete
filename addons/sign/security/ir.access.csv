@@ -1,0 +1,37 @@
+id,name,model_id,group_id/id,operation,domain
+access_sign_template_user,sign.template.user,sign.template,group_sign_user,crud,"['|', '|', ('user_id', '=', user.id), ('authorized_ids', 'in', user.id), ('group_ids', 'in', user.all_group_ids.ids)]"
+access_sign_template_manager,sign.template.manager,sign.template,group_sign_manager,crud,
+access_sign_document_user_r,sign.document.user.read,sign.document,group_sign_user,r,"['|', '|', '|', ('template_id.user_id', '=', user.id), ('template_id.authorized_ids', 'in', user.id), ('template_id.group_ids', 'in', user.all_group_ids.ids), ('template_id.sign_request_ids.request_item_ids.partner_id', '=', user.partner_id.id)]"
+access_sign_document_user_cud,sign.document.user.write,sign.document,group_sign_user,cud,"['|', '|', ('template_id.user_id', '=', user.id), ('template_id.authorized_ids', 'in', user.id), ('template_id.group_ids', 'in', user.all_group_ids.ids)]"
+access_sign_document_manager,sign.document.manager,sign.document,group_sign_manager,crud,
+access_sign_item_user_r,sign.item.user.read,sign.item,group_sign_user,r,"['|', '|', '|', ('template_id.user_id', '=', user.id), ('template_id.authorized_ids', 'in', user.id), ('template_id.group_ids', 'in', user.all_group_ids.ids), ('template_id.sign_request_ids.request_item_ids.partner_id', '=', user.partner_id.id)]"
+access_sign_item_user_cud,sign.item.user.write,sign.item,group_sign_user,cud,"['|', '|', ('template_id.user_id', '=', user.id), ('template_id.authorized_ids', 'in', user.id), ('template_id.group_ids', 'in', user.all_group_ids.ids)]"
+access_sign_item_manager,sign.item.manager,sign.item,group_sign_manager,crud,
+access_sign_item_type_user_r,sign.item.type.user.read,sign.item.type,group_sign_user,r,"['|', '|', '|', '|', ('custom', '=', False), ('shared', '=', True), ('create_uid', '=', user.id), ('authorized_users', 'in', user.id), ('authorized_group_ids', 'in', user.all_group_ids.ids)]"
+access_sign_item_type_user_c,sign.item.type.user.create,sign.item.type,group_sign_user,c,
+access_sign_item_type_user_ud,sign.item.type.user.write,sign.item.type,group_sign_user,ud,"[('create_uid', '=', user.id), ('custom', '=', True)]"
+access_sign_item_type_manager,sign.item.type.manager,sign.item.type,group_sign_manager,crud,
+access_sign_item_role_user,sign.item.role.user,sign.item.role,group_sign_user,crud,
+access_sign_item_role_manager,sign.item.role.manager,sign.item.role,group_sign_manager,crud,
+access_sign_item_option_user,sign.item.option.user,sign.item.option,group_sign_user,cr,
+access_sign_item_option_manager,sign.item.option.manager,sign.item.option,group_sign_manager,crud,
+access_sign_item_radio_set_user,sign.item.radio.set.user,sign.item.radio.set,group_sign_user,crud,
+access_sign_item_radio_set_manager,sign.item.radio.set.manager,sign.item.radio.set,group_sign_manager,crud,
+access_sign_template_tag_user,sign.template.tag.user,sign.template.tag,group_sign_user,r,
+access_sign_template_tag_manager,sign.template.tag.manager,sign.template.tag,group_sign_manager,crud,
+access_sign_request_user_creator,sign.request.user.creator,sign.request,group_sign_user,crud,"[('create_uid', '=', user.id)]"
+access_sign_request_user_participant,sign.request.user.participant,sign.request,group_sign_user,ru,"['|', ('message_partner_ids', 'in', [user.partner_id.id]), ('request_item_ids.partner_id', '=', user.partner_id.id)]"
+access_sign_request_manager,sign.request.manager,sign.request,group_sign_manager,crud,
+access_sign_request_item_user,sign.request.item.user,sign.request.item,group_sign_user,cru,"['|', '|', ('sign_request_id.create_uid', '=', user.id), ('sign_request_id.message_partner_ids', 'in', [user.partner_id.id]), ('partner_id', '=', user.partner_id.id)]"
+access_sign_request_item_manager,sign.request.item.manager,sign.request.item,group_sign_manager,crud,
+access_sign_request_item_value_user,sign.request.item.value.user,sign.request.item.value,group_sign_user,cru,
+access_sign_request_item_value_manager,sign.request.item.value.manager,sign.request.item.value,group_sign_manager,crud,
+access_sign_request_document_user,sign.request.document.user,sign.request.document,group_sign_user,r,"['|', '|', ('sign_request_id.create_uid', '=', user.id), ('sign_request_id.message_partner_ids', 'in', [user.partner_id.id]), ('sign_request_id.request_item_ids.partner_id', '=', user.partner_id.id)]"
+access_sign_request_document_manager,sign.request.document.manager,sign.request.document,group_sign_manager,r,
+access_sign_log_user,sign.log.user,sign.log,group_sign_user,r,"['|', '|', ('sign_request_id.create_uid', '=', user.id), ('sign_request_id.message_partner_ids', 'in', [user.partner_id.id]), ('sign_request_id.request_item_ids.partner_id', '=', user.partner_id.id)]"
+access_sign_log_manager,sign.log.manager,sign.log,group_sign_manager,r,
+access_sign_send_request_user,sign.send.request.user,sign.send.request,group_sign_user,crud,
+access_sign_send_request_signer_user,sign.send.request.signer.user,sign.send.request.signer,group_sign_user,crud,
+access_sign_request_share_user,sign.request.share.user,sign.request.share,group_sign_user,crud,
+access_sign_template_preview_user,sign.template.preview.user,sign.template.preview,group_sign_user,crud,
+access_certificate_wizard_system,certificate.wizard.system,certificate.wizard,base.group_system,crud,

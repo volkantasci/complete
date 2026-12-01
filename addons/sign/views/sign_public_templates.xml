@@ -1,0 +1,240 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Assets snippet for /sign/render_assets_pdf_iframe -->
+    <template id="assets_pdf_iframe_snippet">
+        <t t-call-assets="sign.assets_pdf_iframe"/>
+    </template>
+
+    <!-- Standalone Public & Portal Signer Page (S7 / 10-signer-document.png, 18-signer-mobile.mobile.png) -->
+    <template id="doc_sign" name="Sign Document">
+        <t t-set="title" t-value="sign_request.reference"/>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <t t-call-assets="web.material_symbols_outlined" t-binary="True"/>
+            <t t-call-assets="web.odoo_ui_icons" t-binary="True"/>
+            <script type="text/javascript">
+                odoo.__session_info__ = <t t-out="session_info_json"/>;
+                window.__SIGN_PUBLIC_PAYLOAD__ = <t t-out="sign_payload_json"/>;
+            </script>
+            <t t-call-assets="sign.assets_public_sign"/>
+        </t>
+        <t t-call="web.layout">
+            <div id="o_sign_public_root" class="o_sign_public_root"/>
+        </t>
+    </template>
+
+    <!-- Expired HMAC Email Link Recovery Page (R9) -->
+    <template id="sign_page_expired_link" name="Expired Signature Link">
+        <t t-set="title">Link Expired</t>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <t t-call-assets="web.assets_frontend"/>
+        </t>
+        <t t-call="web.layout">
+            <div class="container py-5" style="max-width: 560px;">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h4 mb-3">This signing link has expired</h2>
+                        <t t-if="resent">
+                            <div class="alert alert-success">
+                                A fresh signing link has been emailed to your address. Please check your inbox.
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted mb-4">
+                                For your security, emailed signature links expire automatically after a limited period.
+                                Click below to receive a new link for <strong t-out="sign_request.reference"/>.
+                            </p>
+                            <form
+                                method="post"
+                                t-attf-action="/sign/resend_expired_link/{{sign_request.id}}/{{token}}"
+                            >
+                                <button type="submit" class="btn btn-primary">Send a new link</button>
+                            </form>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- 404 / Unavailable Signature Request Page -->
+    <template id="sign_page_not_found" name="Signature Request Unavailable">
+        <t t-set="title">Document Unavailable</t>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <t t-call-assets="web.assets_frontend"/>
+        </t>
+        <t t-call="web.layout">
+            <div class="container py-5" style="max-width: 540px;">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4 text-center">
+                        <h2 class="h4 mb-3">
+                            <t t-if="expired_doc">This signature request has expired</t>
+                            <t t-else="">Document not found</t>
+                        </h2>
+                        <p class="text-muted mb-0">
+                            <t t-if="expired_doc">
+                                The validity window for this document has passed. Contact the sender to request a new copy.
+                            </t>
+                            <t t-else="">
+                                This signature link is invalid, revoked, or no longer available.
+                            </t>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Company Sign Terms & Conditions Public Page -->
+    <template id="sign_terms_template" name="Signature Terms &amp; Conditions">
+        <t t-set="title">Terms &amp; Conditions</t>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <t t-call-assets="web.assets_frontend"/>
+        </t>
+        <t t-call="web.layout">
+            <div class="container py-5" style="max-width: 820px;">
+                <h1 class="h3 mb-3">
+                    <t t-out="company.name"/> — Signature Terms &amp; Conditions
+                </h1>
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <t t-out="terms_html"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Portal Breadcrumbs Extension -->
+    <template id="portal_breadcrumbs_sign" inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'signatures'" class="breadcrumb-item active">Signature requests</li>
+            <li t-if="page_name == 'signature_detail'" class="breadcrumb-item">
+                <a href="/my/signatures">Signature requests</a>
+            </li>
+            <li t-if="page_name == 'signature_detail'" class="breadcrumb-item active">
+                <t t-out="sign_request.reference"/>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Portal List Page: /my/signatures -->
+    <template id="portal_my_signatures" name="My Signature Requests">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Signature requests</t>
+            </t>
+            <div t-if="not sign_items" class="alert alert-info mt-3">
+                You currently have no signature requests assigned.
+            </div>
+            <t t-else="" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Document</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th class="text-end">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="sign_items" t-as="item">
+                        <td>
+                            <a t-attf-href="/my/signature/{{item.id}}" t-out="item.sign_request_id.reference"/>
+                        </td>
+                        <td t-out="item.role_id.name"/>
+                        <td>
+                            <span t-if="item.state == 'completed'" class="badge text-bg-success">Signed</span>
+                            <span t-elif="item.state == 'canceled' or item.sign_request_id.state in ('canceled', 'expired')" class="badge text-bg-danger">Cancelled</span>
+                            <span t-else="" class="badge text-bg-secondary">To sign</span>
+                        </td>
+                        <td t-out="item.signing_date or item.create_date"/>
+                        <td class="text-end">
+                            <a
+                                t-if="item.state == 'sent' and item.sign_request_id.state == 'sent'"
+                                t-attf-href="/sign/document/{{item.sign_request_id.id}}/{{item.access_token}}?portal=1"
+                                class="btn btn-primary btn-sm me-1"
+                            >Sign</a>
+                            <a
+                                t-attf-href="/my/signature/{{item.id}}"
+                                class="btn btn-secondary btn-sm"
+                            >View</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </t>
+        </t>
+    </template>
+
+    <!-- Portal Detail Page: /my/signature/<item_id> -->
+    <template id="portal_my_signature_detail" name="Signature Request Detail">
+        <t t-call="portal.portal_layout">
+            <div class="row mt-3 g-4">
+                <div class="col-lg-4">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <div class="d-grid gap-2 mb-3">
+                                <a
+                                    t-if="sign_item.state == 'sent' and sign_request.state == 'sent'"
+                                    t-att-href="sign_url"
+                                    class="btn btn-primary"
+                                >Sign Now</a>
+                                <a t-else="" t-att-href="sign_url" class="btn btn-primary">View Document</a>
+                                <a t-att-href="download_url" class="btn btn-secondary">Download</a>
+                                <a
+                                    t-if="sign_request.state == 'signed'"
+                                    t-att-href="certificate_url"
+                                    class="btn btn-outline-secondary"
+                                >Certificate</a>
+                            </div>
+                            <div class="small mb-2">
+                                <div class="text-muted">Sender</div>
+                                <div class="fw-semibold" t-out="sign_request.create_uid.name"/>
+                            </div>
+                            <div class="small">
+                                <div class="text-muted mb-1">Signers</div>
+                                <div t-foreach="sign_request.request_item_ids" t-as="ri" class="d-flex justify-content-between py-1 border-top">
+                                    <span t-out="ri.partner_id.name if ri.partner_id else 'Public Signer'"/>
+                                    <span t-if="ri.state == 'completed'" class="badge text-bg-success">Signed</span>
+                                    <span t-elif="ri.state == 'canceled'" class="badge text-bg-danger">Cancelled</span>
+                                    <span t-else="" class="badge text-bg-secondary">To sign</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card shadow-sm mb-3">
+                        <div class="card-body">
+                            <h2 class="h4 mb-2" t-out="sign_request.reference"/>
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span
+                                    t-foreach="sign_request.template_id.document_ids"
+                                    t-as="doc"
+                                    class="badge text-bg-light border text-dark"
+                                    t-out="doc.name"
+                                />
+                            </div>
+                            <div t-if="sign_request.validity" class="small text-muted mb-2">
+                                Valid Until: <strong t-out="sign_request.validity"/>
+                            </div>
+                            <div t-if="sign_request.message" class="border-top pt-3 mt-2">
+                                <t t-out="sign_request.message"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="sign_request_communication">
+                        <t t-set="object" t-value="sign_request"/>
+                        <t t-set="token" t-value="sign_request.access_token"/>
+                        <t t-call="portal.message_thread"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,319 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="sign.SignPdfCanvas">
+        <div class="o_sign_pdf_stage">
+            <!-- PDF.js Toolbar (04, 08, 10, 16, 18, 20) -->
+            <div class="o_sign_pdf_toolbar">
+                <div class="o_sign_pdf_tb_group">
+                    <button
+                        type="button"
+                        class="o_sign_pdf_tb_btn d-md-none"
+                        title="Find in document"
+                        t-on-click="this.toggleSearchBar"
+                    >
+                        <i class="oi" data-icon="search"/>
+                    </button>
+                </div>
+
+                <!-- Center Page & Zoom controls (desktop) -->
+                <div class="o_sign_pdf_tb_group d-none d-md-flex">
+                    <button
+                        type="button"
+                        class="o_sign_pdf_tb_btn"
+                        title="Previous page"
+                        t-att-disabled="this.state.currentPage &lt;= 1"
+                        t-on-click="this.prevPage"
+                    >
+                        <i class="oi" data-icon="keyboard_arrow_up"/>
+                    </button>
+                    <input
+                        type="number"
+                        class="o_sign_pdf_page_input"
+                        min="1"
+                        t-att-max="this.state.numPages"
+                        t-att-value="this.state.currentPage"
+                        t-on-change="this.onPageInputChange"
+                    />
+                    <span class="small text-muted">of <t t-out="this.state.numPages"/></span>
+                    <button
+                        type="button"
+                        class="o_sign_pdf_tb_btn"
+                        title="Next page"
+                        t-att-disabled="this.state.currentPage &gt;= this.state.numPages"
+                        t-on-click="this.nextPage"
+                    >
+                        <i class="oi" data-icon="keyboard_arrow_down"/>
+                    </button>
+
+                    <span class="mx-2 text-muted">|</span>
+
+                    <button
+                        type="button"
+                        class="o_sign_pdf_tb_btn"
+                        title="Zoom out"
+                        t-on-click="this.zoomOut"
+                    >
+                        <i class="oi" data-icon="remove"/>
+                    </button>
+                    <select
+                        class="o_sign_pdf_zoom_select"
+                        t-att-value="this.state.zoomMode"
+                        t-on-change="this.onZoomSelect"
+                    >
+                        <option value="auto">Automatic Zoom</option>
+                        <option value="page-fit">Page Fit</option>
+                        <option value="0.75">75%</option>
+                        <option value="1">100%</option>
+                        <option value="1.25">125%</option>
+                        <option value="1.5">150%</option>
+                    </select>
+                    <button
+                        type="button"
+                        class="o_sign_pdf_tb_btn"
+                        title="Zoom in"
+                        t-on-click="this.zoomIn"
+                    >
+                        <i class="oi" data-icon="add"/>
+                    </button>
+
+                    <span class="mx-2 text-muted">|</span>
+
+                    <button
+                        type="button"
+                        class="o_sign_pdf_tb_btn"
+                        title="Find in document"
+                        t-on-click="this.toggleSearchBar"
+                    >
+                        <i class="oi" data-icon="search"/>
+                    </button>
+                </div>
+
+                <!-- Right Thumbnail Sidebar Toggle -->
+                <div class="o_sign_pdf_tb_group">
+                    <button
+                        type="button"
+                        class="o_sign_pdf_tb_btn"
+                        title="Toggle page thumbnails"
+                        t-on-click="this.toggleThumbs"
+                    >
+                        <i class="oi" data-icon="left_panel_open"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Inline Quick Find Bar -->
+            <div t-if="this.state.searchOpen" class="px-3 py-1 bg-light border-bottom d-flex align-items-center gap-2">
+                <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    style="max-width: 240px;"
+                    placeholder="Find in document..."
+                    t-att-value="this.state.searchQuery"
+                    t-on-input="(ev) => this.onSearchText(ev)"
+                />
+                <span class="small text-muted" t-if="this.state.searchMatchInfo" t-out="this.state.searchMatchInfo"/>
+                <button type="button" class="btn btn-sm btn-link p-0 ms-auto" t-on-click="this.toggleSearchBar">
+                    <i class="oi" data-icon="close"/>
+                </button>
+            </div>
+
+            <!-- Main Scrollable Viewport + Optional Thumbnails -->
+            <div class="d-flex flex-grow-1 min-h-0 overflow-hidden position-relative">
+                <div t-if="this.state.thumbsOpen" class="o_sign_pdf_thumbs">
+                    <t t-foreach="this.state.pages" t-as="pg" t-key="pg.pageNum">
+                        <div
+                            class="o_sign_thumb_item"
+                            t-att-class="{ 'o_active': this.state.currentPage === pg.pageNum }"
+                            t-on-click="() => this.scrollToPage(pg.pageNum)"
+                        >
+                            <div class="border bg-light py-3 mb-1 small fw-semibold">
+                                Page <t t-out="pg.pageNum"/>
+                            </div>
+                            <span><t t-out="pg.pageNum"/></span>
+                        </div>
+                    </t>
+                </div>
+
+                <div
+                    class="o_sign_pdf_scroll_area"
+                    t-ref="this.scrollRef"
+                    t-on-scroll="this.onViewportScroll"
+                    t-on-click="this.onStageBackgroundClick"
+                >
+                    <div t-if="this.state.loading" class="p-5 text-center text-muted">
+                        Loading PDF document...
+                    </div>
+                    <div t-elif="this.state.error" class="p-5 text-center text-danger" t-out="this.state.error"/>
+                    <div t-else="" class="o_sign_pdf_pages_col">
+                        <t t-foreach="this.state.pages" t-as="pg" t-key="pg.pageNum">
+                            <div
+                                class="o_sign_pdf_page_wrap"
+                                t-att-data-page-number="pg.pageNum"
+                                t-attf-style="width: {{pg.width}}px; height: {{pg.height}}px;"
+                                t-on-dragover.prevent="this.onPageDragOver"
+                                t-on-drop.prevent="(ev) => this.onPageDrop(pg.pageNum, ev)"
+                            >
+                                <canvas
+                                    class="o_sign_pdf_page_canvas"
+                                    t-att-data-page-canvas="pg.pageNum"
+                                />
+
+                                <!-- Field Overlays on this Page -->
+                                <t t-foreach="this.itemsForPage(pg.pageNum)" t-as="item" t-key="item.id">
+                                    <div
+                                        t-att-class="this.overlayClasses(item)"
+                                        t-att-style="this.overlayStyle(item)"
+                                        t-att-data-sign-item-id="item.id"
+                                        t-att-data-item-type="item.item_type"
+                                        t-on-mousedown.stop="(ev) => this.onItemMouseDown(item, ev)"
+                                        t-on-click.stop="(ev) => this.onItemClick(item, ev)"
+                                    >
+                                        <!-- EDITOR MODE CONTENT -->
+                                        <t t-if="this.props.mode === 'edit'">
+                                            <span
+                                                t-if="item.item_type === 'signature' or item.item_type === 'initial'"
+                                                class="o_sign_cursive_preview"
+                                                t-out="this.roleNameFor(item)"
+                                            />
+                                            <span
+                                                t-elif="item.item_type === 'checkbox'"
+                                                class="w-100 text-center"
+                                            >☐</span>
+                                            <span
+                                                t-elif="item.item_type === 'radio'"
+                                                class="w-100 text-center"
+                                            >◉</span>
+                                            <span
+                                                t-elif="item.item_type === 'strikethrough'"
+                                                class="w-100 border-top border-dark"
+                                            />
+                                            <div
+                                                t-elif="item.item_type === 'selection'"
+                                                class="d-flex align-items-center justify-content-between w-100 overflow-hidden"
+                                            >
+                                                <span class="text-truncate" t-out="item.name or 'Selection'"/>
+                                                <i class="oi flex-shrink-0" style="font-size: 14px;" data-icon="keyboard_arrow_down"/>
+                                            </div>
+                                            <span
+                                                t-else=""
+                                                class="text-truncate w-100"
+                                                t-att-style="'text-align:' + (item.alignment or 'left')"
+                                                t-out="item.name or item.type_name"
+                                            />
+                                            <div
+                                                t-if="!this.props.readonly"
+                                                class="o_sign_resize_handle"
+                                                t-on-mousedown.stop="(ev) => this.onResizeMouseDown(item, ev)"
+                                            />
+                                        </t>
+
+                                        <!-- SIGN MODE CONTENT (Interactive) -->
+                                        <t t-elif="this.props.mode === 'sign' and item.editable">
+                                            <t t-if="item.item_type === 'signature' or item.item_type === 'initial'">
+                                                <img
+                                                    t-if="this.getValue(item)"
+                                                    t-att-src="this.getDisplayImage(item)"
+                                                    class="w-100 h-100"
+                                                    style="object-fit: contain;"
+                                                    alt="Signature"
+                                                />
+                                                <span
+                                                    t-else=""
+                                                    class="w-100 text-center small fw-semibold text-muted"
+                                                    t-out="item.placeholder or item.type_name"
+                                                />
+                                            </t>
+                                            <input
+                                                t-elif="item.item_type === 'checkbox'"
+                                                type="checkbox"
+                                                class="form-check-input m-auto"
+                                                t-att-checked="this.isTruthy(this.getValue(item))"
+                                                t-on-change="(ev) => this.onValueChange(item, ev.target.checked ? 'on' : '')"
+                                            />
+                                            <input
+                                                t-elif="item.item_type === 'radio'"
+                                                type="radio"
+                                                class="form-check-input m-auto"
+                                                t-att-name="'sign_radio_' + (item.radio_set_id or item.id)"
+                                                t-att-checked="this.isTruthy(this.getValue(item))"
+                                                t-on-change="() => this.onRadioSelect(item)"
+                                            />
+                                            <div
+                                                t-elif="item.item_type === 'strikethrough'"
+                                                class="w-100 h-100 d-flex align-items-center justify-content-center"
+                                                t-on-click.stop="() => this.onValueChange(item, this.isTruthy(this.getValue(item)) ? '' : 'on')"
+                                            >
+                                                <span
+                                                    t-if="this.isTruthy(this.getValue(item))"
+                                                    class="w-100 border-top border-2 border-dark"
+                                                />
+                                            </div>
+                                            <select
+                                                t-elif="item.item_type === 'selection'"
+                                                class="o_sign_field_input"
+                                                t-att-value="this.getValue(item)"
+                                                t-on-change="(ev) => this.onValueChange(item, ev.target.value)"
+                                            >
+                                                <option value="" t-out="item.placeholder or 'Select...'"/>
+                                                <t t-foreach="item.option_ids or []" t-as="opt" t-key="opt">
+                                                    <option t-att-value="opt" t-out="opt"/>
+                                                </t>
+                                            </select>
+                                            <textarea
+                                                t-elif="item.item_type === 'textarea' or item.item_type === 'stamp'"
+                                                class="o_sign_field_input"
+                                                style="resize: none;"
+                                                t-att-placeholder="item.placeholder or item.type_name"
+                                                t-att-style="'resize: none; text-align:' + (item.alignment or 'left')"
+                                                t-att-value="this.getValue(item)"
+                                                t-on-input="(ev) => this.onValueChange(item, ev.target.value)"
+                                            />
+                                            <input
+                                                t-else=""
+                                                type="text"
+                                                class="o_sign_field_input"
+                                                t-att-placeholder="item.placeholder or item.type_name"
+                                                t-att-style="'text-align:' + (item.alignment or 'left')"
+                                                t-att-value="this.getValue(item)"
+                                                t-on-input="(ev) => this.onValueChange(item, ev.target.value)"
+                                            />
+                                        </t>
+
+                                        <!-- PREVIEW / READONLY SIGN VALUE CONTENT -->
+                                        <t t-else="">
+                                            <t t-if="(item.item_type === 'signature' or item.item_type === 'initial') and this.getValue(item)">
+                                                <img
+                                                    t-att-src="this.getDisplayImage(item)"
+                                                    class="w-100 h-100"
+                                                    style="object-fit: contain;"
+                                                    alt="Signature"
+                                                />
+                                            </t>
+                                            <span
+                                                t-elif="item.item_type === 'checkbox'"
+                                                class="w-100 text-center"
+                                                t-out="this.isTruthy(this.getValue(item)) ? '✓' : '☐'"
+                                            />
+                                            <span
+                                                t-elif="item.item_type === 'radio'"
+                                                class="w-100 text-center"
+                                                t-out="this.isTruthy(this.getValue(item)) ? '◉' : '○'"
+                                            />
+                                            <span
+                                                t-else=""
+                                                class="text-truncate w-100"
+                                                t-att-style="'text-align:' + (item.alignment or 'left')"
+                                                t-out="this.getValue(item) or item.placeholder or item.type_name"
+                                            />
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

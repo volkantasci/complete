@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Signer Checklist on Documents Kanban Cards (01, 17, 19) -->
+    <t t-name="sign.SignRequestItemsKanbanField">
+        <div class="o_sign_kanban_signers">
+            <t t-foreach="this.signers" t-as="sg" t-key="sg.id or sg_index">
+                <div
+                    class="o_sign_ks_row"
+                    t-att-class="{
+                        'o_sign_ks_completed': sg.state === 'completed',
+                        'o_sign_ks_canceled': sg.state === 'canceled',
+                        'o_sign_ks_sent': sg.state !== 'completed' and sg.state !== 'canceled',
+                    }"
+                >
+                    <i
+                        t-if="sg.state === 'canceled'"
+                        class="oi o_sign_ks_x"
+                        data-icon="close"
+                    />
+                    <span t-else="" class="o_sign_ks_box">
+                        <i t-if="sg.state === 'completed'" class="oi" style="font-size: 10px;" data-icon="check"/>
+                    </span>
+                    <span class="text-truncate">
+                        <t t-out="sg.partner_name"/>
+                        <t t-if="(sg.state === 'completed' or sg.state === 'canceled') and sg.signing_date">
+                            <t t-out="' ' + sg.signing_date"/>
+                        </t>
+                    </span>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <!-- Signer Pill Tags on Documents List View (02-documents-list.png) -->
+    <t t-name="sign.SignRequestSignersPillsField">
+        <div class="o_sign_list_signers_pills">
+            <t t-foreach="this.signers" t-as="sg" t-key="sg.id or sg_index">
+                <span
+                    class="o_sign_signer_pill"
+                    t-att-class="{ 'o_sign_signer_done': sg.state === 'completed' }"
+                    t-out="sg.partner_name"
+                />
+            </t>
+        </div>
+    </t>
+</templates>

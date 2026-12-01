@@ -1,0 +1,304 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Signature / Initials Adoption Modal (S7 / 11-signer-adopt-modal.png) -->
+    <t t-name="sign.AdoptSignatureModal">
+        <div class="o_sign_modal_backdrop" t-on-click.self="this.props.onClose">
+            <div class="o_sign_modal_card o_sign_adopt_modal">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+                    <h4 class="modal-title fs-5 mb-0" t-out="this.modalTitle"/>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="this.props.onClose"/>
+                </div>
+                <div class="px-4 py-3">
+                    <div class="d-flex justify-content-end align-items-center mb-1">
+                        <label class="form-check-label d-inline-flex align-items-center gap-2 small cursor-pointer">
+                            <input
+                                type="checkbox"
+                                class="form-check-input mt-0"
+                                t-att-checked="this.state.useFrame"
+                                t-on-change="(ev) => this.toggleFrame(ev.target.checked)"
+                            />
+                            <span>Frame</span>
+                        </label>
+                    </div>
+                    <div
+                        class="o_sign_security_frame_wrap rounded"
+                        t-att-class="{ 'o_frame_enabled': this.state.useFrame }"
+                    >
+                        <span t-if="this.state.useFrame" class="o_sign_frame_top_lbl">
+                            Signed with Complete Sign
+                        </span>
+                        <NameAndSignature
+                            signature="this.signature"
+                            signatureType="this.props.signatureType or 'signature'"
+                            fontColor="'#1a2d7c'"
+                        />
+                        <span t-if="this.state.useFrame and this.shortHash" class="o_sign_frame_hash_lbl" t-out="this.shortHash"/>
+                    </div>
+                    <p class="small text-muted mt-3 mb-0">
+                        By signing, I confirm that this electronic signature represents my binding intent to sign the document on par with a handwritten signature.
+                    </p>
+                    <div t-if="this.state.error" class="alert alert-danger py-2 small mt-2 mb-0" t-out="this.state.error"/>
+                </div>
+                <div class="d-flex align-items-center gap-2 px-4 py-3 border-top">
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        t-on-click="() => this.onConfirm(true)"
+                    >Sign all</button>
+                    <button
+                        type="button"
+                        class="btn btn-warning text-dark"
+                        t-on-click="() => this.onConfirm(false)"
+                    >Sign</button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        t-on-click="this.props.onClose"
+                    >Discard</button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Thank-You Completion Dialog (S7 / 12-signer-completed.png — ZERO vendor upsells!) -->
+    <t t-name="sign.ThankYouModal">
+        <div class="o_sign_modal_backdrop">
+            <div class="o_sign_modal_card o_sign_thankyou_modal">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+                    <h4 class="modal-title fs-5 mb-0 d-flex align-items-center gap-2">
+                        <span>It's signed!</span>
+                        <i class="oi text-success" data-icon="check"/>
+                    </h4>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="this.onCloseAction"/>
+                </div>
+                <div class="px-4 py-4 text-center">
+                    <p class="mb-3">
+                        <t t-if="this.props.completed">
+                            Your signed document is ready. A copy has also been sent to your email address.
+                        </t>
+                        <t t-else="">
+                            Your signature has been recorded. You will receive the completed copy once all participants finish signing.
+                        </t>
+                    </p>
+                    <div class="d-flex justify-content-center gap-2 mb-3">
+                        <a
+                            t-if="this.props.downloadUrl"
+                            t-att-href="this.props.downloadUrl"
+                            class="btn btn-primary px-4"
+                        >Download</a>
+                        <a
+                            t-if="this.props.certificateUrl"
+                            t-att-href="this.props.certificateUrl"
+                            class="btn btn-outline-secondary"
+                        >Certificate</a>
+                    </div>
+
+                    <div t-if="this.props.otherDocuments and this.props.otherDocuments.length" class="text-start border-top pt-3 mt-3">
+                        <div class="small fw-semibold text-muted mb-2">
+                            Other documents waiting for your signature:
+                        </div>
+                        <t t-foreach="this.props.otherDocuments" t-as="odoc" t-key="odoc.id">
+                            <div class="py-2 border-bottom">
+                                <div class="fw-semibold small" t-out="odoc.name"/>
+                                <div class="text-muted small mb-2">
+                                    Sent by <t t-out="odoc.sender"/> - <t t-out="odoc.date"/>
+                                </div>
+                                <div class="d-flex gap-2">
+                                    <a t-att-href="odoc.sign_url" class="btn btn-primary btn-sm">Sign</a>
+                                    <a t-att-href="odoc.sign_url" class="btn btn-secondary btn-sm">View</a>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-end px-4 py-3 border-top">
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        t-on-click="this.onCloseAction"
+                        t-out="(this.props.closeValues and this.props.closeValues.label) or 'Close'"
+                    />
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Decline Signature Modal -->
+    <t t-name="sign.DeclineModal">
+        <div class="o_sign_modal_backdrop" t-on-click.self="this.props.onClose">
+            <div class="o_sign_modal_card" style="max-width: 480px;">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+                    <h4 class="modal-title fs-5 mb-0">Decline Signature</h4>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="this.props.onClose"/>
+                </div>
+                <div class="px-4 py-3 d-flex flex-column gap-3">
+                    <div t-if="this.props.isShared">
+                        <label class="form-label small fw-semibold">Full Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            t-att-value="this.state.name"
+                            t-on-input="(ev) => this.state.name = ev.target.value"
+                        />
+                    </div>
+                    <div t-if="this.props.isShared">
+                        <label class="form-label small fw-semibold">Email</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            t-att-value="this.state.email"
+                            t-on-input="(ev) => this.state.email = ev.target.value"
+                        />
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold">Reason for declining</label>
+                        <textarea
+                            class="form-control"
+                            rows="3"
+                            placeholder="Explain why you are declining this document..."
+                            t-att-value="this.state.reason"
+                            t-on-input="(ev) => this.state.reason = ev.target.value"
+                        />
+                    </div>
+                    <div t-if="this.state.error" class="alert alert-danger py-2 small mb-0" t-out="this.state.error"/>
+                </div>
+                <div class="d-flex justify-content-end gap-2 px-4 py-3 border-top">
+                    <button type="button" class="btn btn-secondary" t-on-click="this.props.onClose">Cancel</button>
+                    <button type="button" class="btn btn-danger" t-on-click="this.onSubmit">Decline</button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Delegate Signing Modal -->
+    <t t-name="sign.DelegateModal">
+        <div class="o_sign_modal_backdrop" t-on-click.self="this.props.onClose">
+            <div class="o_sign_modal_card" style="max-width: 460px;">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+                    <h4 class="modal-title fs-5 mb-0">Delegate Signature</h4>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="this.props.onClose"/>
+                </div>
+                <div class="px-4 py-3 d-flex flex-column gap-3">
+                    <p class="small text-muted mb-0">
+                        Reassign your signing role to another person. Your current signing link will be revoked immediately.
+                    </p>
+                    <div>
+                        <label class="form-label small fw-semibold">Delegate Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="Full name"
+                            t-att-value="this.state.name"
+                            t-on-input="(ev) => this.state.name = ev.target.value"
+                        />
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold">Delegate Email</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            placeholder="name@example.com"
+                            t-att-value="this.state.email"
+                            t-on-input="(ev) => this.state.email = ev.target.value"
+                        />
+                    </div>
+                    <div t-if="this.state.error" class="alert alert-danger py-2 small mb-0" t-out="this.state.error"/>
+                </div>
+                <div class="d-flex justify-content-end gap-2 px-4 py-3 border-top">
+                    <button type="button" class="btn btn-secondary" t-on-click="this.props.onClose">Cancel</button>
+                    <button type="button" class="btn btn-primary" t-on-click="this.onSubmit">Delegate</button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Shared Link Public Identification Modal -->
+    <t t-name="sign.PublicIdentifyModal">
+        <div class="o_sign_modal_backdrop" t-on-click.self="this.props.onClose">
+            <div class="o_sign_modal_card" style="max-width: 440px;">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+                    <h4 class="modal-title fs-5 mb-0">Identify Yourself</h4>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="this.props.onClose"/>
+                </div>
+                <div class="px-4 py-3 d-flex flex-column gap-3">
+                    <p class="small text-muted mb-0">
+                        Provide your name and email address to finalize your signed copy and receive the completed document.
+                    </p>
+                    <div>
+                        <label class="form-label small fw-semibold">Full Name</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            t-att-value="this.state.name"
+                            t-on-input="(ev) => this.state.name = ev.target.value"
+                        />
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold">Email</label>
+                        <input
+                            type="email"
+                            class="form-control"
+                            t-att-value="this.state.mail"
+                            t-on-input="(ev) => this.state.mail = ev.target.value"
+                        />
+                    </div>
+                    <div t-if="this.state.error" class="alert alert-danger py-2 small mb-0" t-out="this.state.error"/>
+                </div>
+                <div class="d-flex justify-content-end gap-2 px-4 py-3 border-top">
+                    <button type="button" class="btn btn-secondary" t-on-click="this.props.onClose">Cancel</button>
+                    <button type="button" class="btn btn-primary" t-on-click="this.onSubmit">Validate &amp; Sign</button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- SMS One-Time Code Verification Modal -->
+    <t t-name="sign.SmsVerifyModal">
+        <div class="o_sign_modal_backdrop" t-on-click.self="this.props.onClose">
+            <div class="o_sign_modal_card" style="max-width: 440px;">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+                    <h4 class="modal-title fs-5 mb-0">SMS Verification</h4>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="this.props.onClose"/>
+                </div>
+                <div class="px-4 py-3 d-flex flex-column gap-3">
+                    <div>
+                        <label class="form-label small fw-semibold">Phone Number</label>
+                        <div class="input-group">
+                            <input
+                                type="tel"
+                                class="form-control"
+                                placeholder="+1 555 0100"
+                                t-att-value="this.state.phone"
+                                t-on-input="(ev) => this.state.phone = ev.target.value"
+                            />
+                            <button type="button" class="btn btn-outline-primary" t-on-click="this.onSendCode">
+                                Send Code
+                            </button>
+                        </div>
+                    </div>
+                    <div t-if="this.state.sent">
+                        <label class="form-label small fw-semibold">6-Digit Code</label>
+                        <input
+                            type="text"
+                            class="form-control"
+                            placeholder="123456"
+                            t-att-value="this.state.code"
+                            t-on-input="(ev) => this.state.code = ev.target.value"
+                        />
+                    </div>
+                    <div t-if="this.state.error" class="alert alert-danger py-2 small mb-0" t-out="this.state.error"/>
+                </div>
+                <div class="d-flex justify-content-end gap-2 px-4 py-3 border-top">
+                    <button type="button" class="btn btn-secondary" t-on-click="this.props.onClose">Cancel</button>
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        t-att-disabled="!this.state.sent"
+                        t-on-click="this.onVerify"
+                    >Verify &amp; Sign</button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

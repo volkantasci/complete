@@ -1,0 +1,291 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Templates Library Kanban (S2 / 03-templates-kanban.png) -->
+    <record model="ir.ui.view" id="view_sign_template_kanban">
+        <field name="name">complete.sign.template.kanban</field>
+        <field name="model">sign.template</field>
+        <field name="arch" type="xml">
+            <kanban
+                js_class="sign_template_kanban"
+                class="o_sign_template_kanban"
+                highlight_color="color"
+                sample="1"
+            >
+                <field name="id"/>
+                <field name="name"/>
+                <field name="color"/>
+                <field name="active"/>
+                <field name="is_favorite"/>
+                <field name="is_sharing"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+                <field name="tag_ids"/>
+                <field name="in_progress_count"/>
+                <field name="signed_count"/>
+                <field name="responsible_count"/>
+                <templates>
+                    <t t-name="menu">
+                        <a role="menuitem" type="object" name="go_to_custom_template" class="dropdown-item">Edit</a>
+                        <a
+                            t-if="record.is_sharing.raw_value"
+                            role="menuitem"
+                            type="object"
+                            name="stop_sharing"
+                            class="dropdown-item"
+                        >Stop Sharing</a>
+                        <a role="menuitem" type="object" name="action_duplicate" class="dropdown-item">Duplicate</a>
+                        <a
+                            t-if="record.active.raw_value"
+                            role="menuitem"
+                            type="archive"
+                            class="dropdown-item"
+                        >Archive</a>
+                        <a
+                            t-if="!record.active.raw_value"
+                            role="menuitem"
+                            type="unarchive"
+                            class="dropdown-item"
+                        >Restore</a>
+                        <a role="menuitem" type="object" name="action_template_configuration" class="dropdown-item">Configuration</a>
+                        <div role="separator" class="dropdown-divider"/>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card" class="o_sign_template_row_card">
+                        <div class="o_sign_tpl_row d-flex align-items-center gap-3 w-100 py-2 px-3">
+                            <!-- Zone 1: Identity -->
+                            <div class="o_sign_tpl_identity d-flex flex-column flex-grow-1 min-w-0">
+                                <div class="d-flex align-items-center gap-2">
+                                    <field name="is_favorite" widget="boolean_favorite" nolabel="1"/>
+                                    <a
+                                        type="object"
+                                        name="go_to_custom_template"
+                                        class="fw-semibold text-reset text-decoration-none text-truncate"
+                                    >
+                                        <field name="name"/>
+                                    </a>
+                                    <span
+                                        t-if="record.is_sharing.raw_value"
+                                        class="badge rounded-pill text-bg-success fw-normal ms-1"
+                                    >Shared</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 mt-1 text-muted small">
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <span class="fst-italic">
+                                        <field name="create_date" widget="datetime" options="{'show_time': false}"/>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Zone 2: Tags -->
+                            <div class="o_sign_tpl_tags d-none d-md-flex align-items-center">
+                                <field
+                                    name="tag_ids"
+                                    widget="many2many_tags"
+                                    options="{'color_field': 'color'}"
+                                />
+                            </div>
+
+                            <!-- Zone 3: KPI Counters -->
+                            <div class="o_sign_tpl_kpis d-none d-lg-flex align-items-center gap-4">
+                                <a
+                                    type="object"
+                                    name="get_action_in_progress_requests"
+                                    class="text-decoration-none d-flex flex-column align-items-start"
+                                >
+                                    <span class="fs-5 fw-normal text-info lh-sm">
+                                        <field name="in_progress_count"/>
+                                    </span>
+                                    <span class="small text-muted">In Progress</span>
+                                </a>
+                                <a
+                                    type="object"
+                                    name="get_action_signed_requests"
+                                    class="text-decoration-none d-flex flex-column align-items-start"
+                                >
+                                    <span class="fs-5 fw-normal text-info lh-sm">
+                                        <field name="signed_count"/>
+                                    </span>
+                                    <span class="small text-muted">Signed</span>
+                                </a>
+                            </div>
+
+                            <!-- Zone 4: Actions -->
+                            <div class="o_sign_tpl_actions d-flex align-items-center gap-1 flex-shrink-0">
+                                <button
+                                    name="open_sign_send_dialog"
+                                    type="object"
+                                    class="btn btn-primary btn-sm"
+                                >Send</button>
+                                <button
+                                    name="open_sign_send_dialog"
+                                    type="object"
+                                    context="{'sign_directly_without_mail': True}"
+                                    class="btn btn-primary btn-sm"
+                                >Sign Now</button>
+                                <button
+                                    t-if="record.active.raw_value &amp;&amp; record.responsible_count.raw_value &lt;= 1"
+                                    name="open_shared_sign_request"
+                                    type="object"
+                                    class="btn btn-secondary btn-sm"
+                                >Share</button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Templates List View -->
+    <record model="ir.ui.view" id="view_sign_template_list">
+        <field name="name">complete.sign.template.list</field>
+        <field name="model">sign.template</field>
+        <field name="arch" type="xml">
+            <list string="Templates" js_class="sign_template_list">
+                <field name="name"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="in_progress_count"/>
+                <field name="signed_count"/>
+                <field name="responsible_count" optional="hide"/>
+                <button name="go_to_custom_template" type="object" string="Edit" class="btn-link"/>
+                <button name="open_sign_send_dialog" type="object" string="Send" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Template Configuration Form View (S4 / 15-template-config-signers.png) -->
+    <record model="ir.ui.view" id="view_sign_template_form">
+        <field name="name">complete.sign.template.form</field>
+        <field name="model">sign.template</field>
+        <field name="arch" type="xml">
+            <form string="Template Configuration">
+                <field name="active" invisible="1"/>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="open_requests"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="edit_square"
+                        >
+                            <field name="signed_count" widget="statinfo" string="Signed Document"/>
+                        </button>
+                    </div>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title mb-3">
+                        <h1>
+                            <field name="name" placeholder="Template Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="model_id" placeholder="All apps"/>
+                            <field
+                                name="authorized_ids"
+                                widget="many2many_tags"
+                                placeholder="Anyone"
+                            />
+                            <field
+                                name="group_ids"
+                                widget="many2many_tags"
+                                groups="sign.manage_template_access"
+                            />
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="cc_partner_ids" widget="many2many_tags_email"/>
+                        </group>
+                        <group>
+                            <label for="signature_request_validity" string="Valid for"/>
+                            <div class="d-flex align-items-center gap-2">
+                                <field
+                                    name="signature_request_validity"
+                                    nolabel="1"
+                                    class="oe_inline"
+                                    style="max-width: 72px;"
+                                />
+                                <span>days</span>
+                            </div>
+                            <field
+                                name="tag_ids"
+                                widget="many2many_tags"
+                                options="{'color_field': 'color'}"
+                            />
+                            <field
+                                name="redirect_url"
+                                placeholder="Redirect signers to a page after signing"
+                            />
+                            <field name="redirect_url_text" invisible="not redirect_url"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Communication" name="communication">
+                            <field
+                                name="message"
+                                placeholder="Write a default message included in signature request emails..."
+                            />
+                        </page>
+                        <page string="Signers" name="signers">
+                            <field name="sign_item_role_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="name"/>
+                                    <field name="assign_to" string="Linked to"/>
+                                    <field name="auth_method" string="Authentication"/>
+                                    <field name="change_authorized" string="Can Delegate"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Templates Search View with SearchPanel (S2 / 03-templates-kanban.png) -->
+    <record model="ir.ui.view" id="view_sign_template_search">
+        <field name="name">complete.sign.template.search</field>
+        <field name="model">sign.template</field>
+        <field name="arch" type="xml">
+            <search string="Templates">
+                <field name="name"/>
+                <field name="tag_ids"/>
+                <filter name="my_templates" string="My Templates" domain="[('user_id', '=', uid)]"/>
+                <filter name="my_favorites" string="My Favorites" domain="[('favorited_ids', 'in', [uid])]"/>
+                <separator/>
+                <filter
+                    name="archived"
+                    string="Archived"
+                    domain="[('active', '=', False), ('is_one_time_request', '=', False)]"
+                />
+                <group>
+                    <filter name="group_model" string="Model" context="{'group_by': 'model_id'}"/>
+                </group>
+                <searchpanel>
+                    <field name="tag_ids" string="Tags" icon="label" icon_class="oi-filled" select="multi" enable_counters="1"/>
+                    <field name="model_id" string="Linked To" icon="description" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Templates Action -->
+    <record model="ir.actions.act_window" id="sign_template_action">
+        <field name="name">Templates</field>
+        <field name="res_model">sign.template</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_one_time_request', '=', False)]</field>
+        <field name="context">{'search_default_my_favorites': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Upload your first PDF template</p>
+            <p>Upload a PDF document or try our sample template to place interactive signature fields.</p>
+            <p>
+                <a href="#" role="button" class="btn btn-primary o_sign_try_sample_btn">Try our sample document</a>
+            </p>
+        </field>
+    </record>
+</odoo>

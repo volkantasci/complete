@@ -1,0 +1,152 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_sign_request_certificate" model="ir.actions.report">
+        <field name="name">Certificate of Completion</field>
+        <field name="model">sign.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">sign.report_certificate_completion</field>
+    </record>
+
+    <template id="report_certificate_completion">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 12px;">
+                        <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                            <div>
+                                <h2 class="mb-1" style="color: #714B67;">Certificate of Completion</h2>
+                                <div class="text-muted">Reference: <strong t-out="o.reference"/></div>
+                            </div>
+                            <div class="text-end">
+                                <span
+                                    t-if="o.integrity"
+                                    class="badge text-bg-success px-3 py-2"
+                                >Integrity Verified</span>
+                                <span
+                                    t-else=""
+                                    class="badge text-bg-danger px-3 py-2"
+                                >Integrity Check Failed</span>
+                            </div>
+                        </div>
+
+                        <h4 class="h6 text-uppercase text-muted mb-2">Document Details</h4>
+                        <table class="table table-sm table-bordered mb-4">
+                            <tbody>
+                                <tr>
+                                    <th style="width: 24%;">Title</th>
+                                    <td t-out="o.reference"/>
+                                    <th style="width: 20%;">Status</th>
+                                    <td t-out="o.state"/>
+                                </tr>
+                                <tr>
+                                    <th>Created By</th>
+                                    <td t-out="o.create_uid.name"/>
+                                    <th>Created On</th>
+                                    <td t-out="o.create_date"/>
+                                </tr>
+                                <tr>
+                                    <th>Documents</th>
+                                    <td colspan="3">
+                                        <t t-out="', '.join(o.template_id.document_ids.mapped('name'))"/>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>Final SHA-256 Hash</th>
+                                    <td colspan="3" style="font-family: monospace; font-size: 10px; word-break: break-all;">
+                                        <t t-set="last_hash" t-value="o.sign_log_ids.filtered(lambda l: l.log_hash)[-1:]"/>
+                                        <t t-out="last_hash.log_hash if last_hash else 'N/A'"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="h6 text-uppercase text-muted mb-2">Participants</h4>
+                        <table class="table table-sm table-bordered mb-4">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Signer</th>
+                                    <th>Role</th>
+                                    <th>Verification</th>
+                                    <th>Signed On</th>
+                                    <th>Signer Hash</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.request_item_ids" t-as="ri">
+                                    <td>
+                                        <strong t-out="ri.partner_id.name if ri.partner_id else 'Public Signer'"/>
+                                        <div class="text-muted small" t-out="ri.signer_email or ''"/>
+                                    </td>
+                                    <td t-out="ri.role_id.name"/>
+                                    <td>
+                                        <span t-if="o.send_channel == 'shared'">Shared Link</span>
+                                        <span t-else="">Email Verified</span>
+                                        <div t-if="ri.sms_number" class="small text-muted">
+                                            SMS: ******<t t-out="(ri.sms_number or '')[-4:]"/>
+                                        </div>
+                                    </td>
+                                    <td t-out="ri.signing_date or '—'"/>
+                                    <td style="font-family: monospace; font-size: 10px;">
+                                        <t t-out="(ri.frame_hash or '')[:16]"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="h6 text-uppercase text-muted mb-2">Signing Events</h4>
+                        <table class="table table-sm table-bordered mb-4">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Action</th>
+                                    <th>Participant</th>
+                                    <th>Timestamp (UTC)</th>
+                                    <th>Signature</th>
+                                    <th>Event Hash</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.sign_log_ids.filtered(lambda l: l.action in ('create', 'sign', 'refuse', 'cancel'))" t-as="lg">
+                                    <td t-out="lg.action"/>
+                                    <td t-out="lg.partner_id.name if lg.partner_id else 'System'"/>
+                                    <td t-out="lg.log_date"/>
+                                    <td>
+                                        <img
+                                            t-if="lg.action == 'sign' and lg.sign_request_item_id and lg.sign_request_item_id.signature"
+                                            t-att-src="image_data_uri(lg.sign_request_item_id.signature)"
+                                            style="max-height: 30px; max-width: 100px;"
+                                            alt="Signature"
+                                        />
+                                    </td>
+                                    <td style="font-family: monospace; font-size: 9px; word-break: break-all;">
+                                        <t t-out="(lg.log_hash or '')[:24]"/>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h4 class="h6 text-uppercase text-muted mb-2">Access Logs</h4>
+                        <table class="table table-sm table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Event</th>
+                                    <th>Participant</th>
+                                    <th>IP Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="o.sign_log_ids" t-as="lg">
+                                    <td t-out="lg.log_date"/>
+                                    <td t-out="lg.action"/>
+                                    <td t-out="lg.partner_id.name if lg.partner_id else 'Visitor'"/>
+                                    <td t-out="lg.sudo().ip or '0.0.0.0'"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

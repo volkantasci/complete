@@ -1,0 +1,44 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.report" id="action_sign_green_savings_report">
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">sign.green_savings_report</field>
+        <field name="model">sign.request</field>
+        <field name="name">Green Savings</field>
+    </record>
+
+    <template id="green_savings_report">
+        <t t-call="web.html_container">
+            <t t-call-assets="sign.assets_green_report"/>
+            <section class="o_sign_green_report container py-4">
+                <header class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h1 class="h3 mb-1">Green Savings</h1>
+                        <p class="text-muted mb-0">
+                            Estimated environmental savings across
+                            <strong t-out="metrics['sent_count'] + metrics['signed_count']"/>
+                            electronic signature requests (<strong t-out="metrics['sheets']"/> paper sheets saved).
+                        </p>
+                    </div>
+                </header>
+                <div class="row g-3">
+                    <div class="col-md-4" t-foreach="metrics['cards']" t-as="card">
+                        <article class="o_sign_green_metric_card border rounded-3 bg-white p-3 h-100 shadow-sm">
+                            <div class="text-uppercase text-muted small fw-semibold" t-out="card['title']"/>
+                            <div t-attf-class="display-6 fw-bold mt-2 {{card['tone']}}" t-out="card['headline']"/>
+                            <div class="text-muted small mt-1" t-out="card['sub']"/>
+                        </article>
+                    </div>
+                </div>
+                <aside class="o_sign_green_notes mt-4 p-3 rounded-3 bg-light small text-muted">
+                    <strong>Calculation Methodology:</strong>
+                    Each active request multiplies document pages by assigned signers; completed requests include copied recipients.
+                    Paper mass is estimated at 5 g per sheet with a 10% recycled fiber factor (4.5 g net virgin fiber),
+                    converted using industry lifecycle factors for water (88.578 L/kg), wood (3.62 kg/kg), CO₂ (8.482 kg/kg),
+                    solid waste (0.585 kg/kg), and energy (7.913 kWh/kg).
+                </aside>
+            </section>
+        </t>
+    </template>
+</odoo>
