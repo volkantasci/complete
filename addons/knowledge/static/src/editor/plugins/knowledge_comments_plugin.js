@@ -90,7 +90,7 @@ export class KnowledgeCommentsPlugin extends Plugin {
         startRange.collapse(true);
         startRange.insertNode(makeBeacon("threadBeaconStart"));
 
-        this.dependencies.history.addStep();
+        this.dependencies.history.commit();
         this.config.knowledgeOnCommentThreadCreated?.(thread);
     }
 }

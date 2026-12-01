@@ -158,6 +158,25 @@ class TestKnowledgeModelsAndWizard(TransactionCase):
         favs.filtered(lambda f: f.article_id == a1).write({"sequence": 2})
         self.assertLess(a2.user_favorite_sequence, a1.user_favorite_sequence)
 
+        # Articles directory SQL ordering puts current user's favorites strictly first (F4)
+        a3_other_fav = Article.create({"name": "Gamma Other Fav", "internal_permission": "write"})
+        a3_other_fav.with_user(self.teammate).action_toggle_favorite()
+        a3_other_fav.with_user(self.env.user).action_toggle_favorite()
+        a3_other_fav.invalidate_recordset()
+        self.assertEqual(a3_other_fav.favorite_count, 2)
+        ordered = Article.search(
+            [("id", "in", [a1.id, a2.id, a3_other_fav.id])],
+            order="is_user_favorite desc, user_favorite_sequence asc, favorite_count desc, id asc",
+        )
+        self.assertEqual(ordered.ids, [a2.id, a1.id, a3_other_fav.id])
+
+        # Editing body as another user does NOT log Last Editor Name tracking noise (P2)
+        self.assertNotIn("last_edition_user_name", Article._track_get_fields())
+        msg_count_before = len(a1.sudo().message_ids)
+        a1.with_user(self.teammate).write({"body": "<h1>Alpha Guide</h1><p>Updated by peer.</p>"})
+        self.env.flush_all()
+        self.assertEqual(len(a1.sudo().message_ids), msg_count_before)
+
         # Untoggling removes only the current user's favorite
         a1.action_toggle_favorite()
         self.assertFalse(a1.is_user_favorite)

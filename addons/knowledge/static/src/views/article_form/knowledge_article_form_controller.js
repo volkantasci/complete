@@ -200,14 +200,17 @@ export class KnowledgeArticleFormController extends FormController {
         onMounted(() => {
             window.addEventListener("resize", this._resizeListener);
             syncActiveArticle();
+            this._syncMobileDrawerBodyClass();
             this.refreshTocAndHighlights();
         });
         onPatched(() => {
             syncActiveArticle();
+            this._syncMobileDrawerBodyClass();
             this.updateCommentOverlays();
         });
         onWillUnmount(() => {
             window.removeEventListener("resize", this._resizeListener);
+            document.body.classList.remove("o_knowledge_mobile_drawer_open");
         });
     }
 
@@ -399,8 +402,11 @@ export class KnowledgeArticleFormController extends FormController {
         }
         const editable = container.querySelector(".o_knowledge_editor_editable, .o_readonly");
         if (!editable) {
-            this.kState.commentRects = [];
-            this.kState.commentAvatars = [];
+            if (this.kState.commentRects.length || this.kState.commentAvatars.length) {
+                this._lastOverlaySig = "";
+                this.kState.commentRects = [];
+                this.kState.commentAvatars = [];
+            }
             return;
         }
         const containerRect = container.getBoundingClientRect();
@@ -455,17 +461,40 @@ export class KnowledgeArticleFormController extends FormController {
                 // Ignore invalid cross-node ranges
             }
         }
-        this.kState.commentRects = rects;
-        this.kState.commentAvatars = avatars;
+        const sig = JSON.stringify([rects, avatars]);
+        if (sig !== this._lastOverlaySig) {
+            this._lastOverlaySig = sig;
+            this.kState.commentRects = rects;
+            this.kState.commentAvatars = avatars;
+        }
     }
 
     // ------------------------------------------------------------------
     // Sidebar & Navigation Actions
     // ------------------------------------------------------------------
 
+    _syncMobileDrawerBodyClass() {
+        const open = Boolean(
+            this.isMobile && (this.kState.mobileSidebarOpen || this.kState.activePanel)
+        );
+        document.body.classList.toggle("o_knowledge_mobile_drawer_open", open);
+    }
+
+    _dismissMobileEditorFocus() {
+        if (document.activeElement && typeof document.activeElement.blur === "function") {
+            document.activeElement.blur();
+        }
+        window.getSelection?.()?.removeAllRanges?.();
+    }
+
     onToggleSidebar() {
         if (this.isMobile) {
-            this.kState.mobileSidebarOpen = !this.kState.mobileSidebarOpen;
+            const nextOpen = !this.kState.mobileSidebarOpen;
+            if (nextOpen) {
+                this._dismissMobileEditorFocus();
+            }
+            this.kState.mobileSidebarOpen = nextOpen;
+            this._syncMobileDrawerBodyClass();
         } else {
             this.kState.sidebarCollapsed = !this.kState.sidebarCollapsed;
             this.sidebarStore.setCollapsed(this.kState.sidebarCollapsed);
@@ -492,6 +521,7 @@ export class KnowledgeArticleFormController extends FormController {
         }
         if (this.isMobile) {
             this.kState.mobileSidebarOpen = false;
+            this._syncMobileDrawerBodyClass();
         }
         if (this.record?.dirty) {
             await this.record.save();
@@ -730,6 +760,9 @@ export class KnowledgeArticleFormController extends FormController {
         if (this.kState.activePanel === panelName) {
             this.kState.activePanel = null;
         } else {
+            if (this.isMobile) {
+                this._dismissMobileEditorFocus();
+            }
             this.kState.activePanel = panelName;
             if (panelName === "toc") {
                 this.refreshTocAndHighlights();
@@ -737,7 +770,13 @@ export class KnowledgeArticleFormController extends FormController {
                 this.loadThreads();
             }
         }
+        this._syncMobileDrawerBodyClass();
         setTimeout(() => this.updateCommentOverlays(), 80);
+    }
+
+    closePanel() {
+        this.kState.activePanel = null;
+        this._syncMobileDrawerBodyClass();
     }
 
     onAddPropertiesFromMenu() {

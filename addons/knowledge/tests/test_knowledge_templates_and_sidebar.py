@@ -297,11 +297,23 @@ class TestKnowledgeTemplatesAndSidebar(TransactionCase):
             .exists()
         )
 
-        # Cover creation and URL computation + embedded view ID rewriting on copy_batch
+        # Cover creation (raw attachment + base64 upload RPC) and embedded ID rewriting on copy
         svg = b"<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16'></svg>"
         att = self.env["ir.attachment"].sudo().create({"name": "tile.svg", "raw": svg})
         cover = self.env["knowledge.cover"].sudo().create({"attachment_id": att.id})
         self.assertTrue(cover.attachment_url)
+
+        png_b64 = (
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk"
+            "+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+        )
+        uploaded = (
+            self.env["knowledge.cover"]
+            .with_user(self.writer)
+            .create_from_upload("pixel.png", png_b64)
+        )
+        self.assertTrue(uploaded.get("id"))
+        self.assertTrue(uploaded.get("attachment_url"))
 
         embedded = json.dumps(
             {

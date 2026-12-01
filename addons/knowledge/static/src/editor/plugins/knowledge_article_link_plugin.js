@@ -72,7 +72,7 @@ export class KnowledgeArticleLinkPlugin extends Plugin {
                     : article.name || _t("Untitled");
                 this.dependencies.dom.insert(anchor);
                 this.dependencies.dom.insert(this.document.createTextNode("\u00A0"));
-                this.dependencies.history.addStep();
+                this.dependencies.history.commit();
             },
         });
     }

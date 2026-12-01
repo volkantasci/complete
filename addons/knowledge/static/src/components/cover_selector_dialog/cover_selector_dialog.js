@@ -105,19 +105,13 @@ export class KnowledgeCoverSelectorDialog extends Component {
                 reader.onerror = reject;
                 reader.readAsDataURL(file);
             });
-            const [attId] = await this.orm.create("ir.attachment", [
-                {
-                    name: file.name,
-                    datas: base64,
-                    mimetype: file.type || "image/png",
-                    res_model: "knowledge.cover",
-                    res_id: 0,
-                },
+            const created = await this.orm.call("knowledge.cover", "create_from_upload", [
+                file.name || "cover.png",
+                base64,
             ]);
-            const [coverId] = await this.orm.create("knowledge.cover", [
-                { attachment_id: attId },
-            ]);
-            await this.selectCover(coverId);
+            if (created && created.id) {
+                await this.selectCover(created.id);
+            }
         } catch {
             this.notification.add(_t("Unable to upload cover image."), { type: "danger" });
         } finally {

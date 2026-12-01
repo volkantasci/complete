@@ -154,12 +154,14 @@
 
 // Cover Banner, Large Emoji & Editor Body
 .o_knowledge_cover {
+    position: relative;
+    z-index: 1;
     height: 200px;
     overflow: hidden;
     background-color: var(--k-sidebar-bg);
 
     &.o_repositioning { cursor: ns-resize; user-select: none; }
-    .o_knowledge_cover_actions { opacity: 0; transition: opacity 0.14s ease; }
+    .o_knowledge_cover_actions { opacity: 0; transition: opacity 0.14s ease; z-index: 5; }
     &:hover .o_knowledge_cover_actions,
     &.o_repositioning .o_knowledge_cover_actions { opacity: 1; }
 
@@ -177,6 +179,7 @@
 }
 
 .o_knowledge_body_wrapper {
+    display: flow-root;
     max-width: calc(750px + 4rem);
     margin: 0 auto;
     padding: 0 2rem 4rem;
@@ -187,7 +190,8 @@
 
     .o_knowledge_article_icon_wrap {
         position: relative;
-        z-index: 2;
+        z-index: 3;
+        width: fit-content;
         overflow: visible;
         &.o_has_cover { margin-top: -0.7em; font-size: 5em; line-height: 1; }
     }
@@ -340,7 +344,16 @@
                 font-size: 0.85rem;
                 color: var(--bs-secondary-color, #6c757d);
             }
-            .o_field_property_many2one_value { flex-wrap: nowrap; }
+            .o_field_property_many2one_value {
+                flex-wrap: nowrap;
+                .o_field_many2one_selection {
+                    display: flex;
+                    align-items: center;
+                    flex-wrap: nowrap;
+                    width: 100%;
+                    .o-autocomplete { flex: 1 1 auto; min-width: 0; }
+                }
+            }
         }
     }
 
@@ -389,7 +402,7 @@
 }
 
 .o_knowledge_template_picker_dialog {
-    height: 82vh;
+    height: 88vh;
     .modal-body { padding: 0; overflow: hidden; }
     .o_knowledge_template_sidebar {
         width: 250px;
@@ -419,20 +432,27 @@
 
 // Responsive Mobile Layout (< 768px)
 @media (max-width: 767.98px) {
-    .o_knowledge_mobile_scrim { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.35); z-index: 1040; }
+    .o_knowledge_mobile_scrim { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.35); z-index: 1055; }
 
     .o_knowledge_aside {
         position: fixed !important;
         inset: 0 auto 0 0;
         width: calc(100vw - 50px) !important;
         max-width: 340px;
-        z-index: 1050;
+        z-index: 1060;
         box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
         transition: transform 0.2s ease;
         &.o_mobile_closed { transform: translateX(-105%); pointer-events: none; }
         &.o_mobile_open { transform: translateX(0); }
         .o_knowledge_section_actions,
         .o_knowledge_tree_row_actions { opacity: 1 !important; }
+    }
+
+    body.o_knowledge_mobile_drawer_open {
+        .o-toolbar-above-keyboard,
+        .o-we-toolbar {
+            display: none !important;
+        }
     }
 
     .o_knowledge_main_pane { padding: 0 !important; }

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-name="knowledge.TemplatePickerDialog">
-        <Dialog title="'Select a Template'" size="'xl'" contentClass="'o_knowledge_template_picker_dialog'">
+        <Dialog title="'Select a Template'" size="'fs'" contentClass="'o_knowledge_template_picker_dialog'">
             <div class="o_knowledge_template_picker d-flex h-100">
                 <!-- Left template directory -->
                 <aside class="o_knowledge_template_sidebar border-end overflow-auto p-3 flex-shrink-0">
