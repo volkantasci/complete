@@ -215,10 +215,14 @@
                                                         >
                                                             <t t-if="sc.isTags and this.getO2mCellTags(orow, sc).length">
                                                                 <t t-foreach="this.getO2mCellTags(orow, sc)" t-as="tagLbl" t-key="tagLbl">
-                                                                    <span class="badge rounded-pill text-bg-light border me-1" t-out="tagLbl"/>
+                                                                    <span class="o_studio_tax_pill me-1" t-out="tagLbl"/>
                                                                 </t>
                                                             </t>
-                                                            <t t-else="" t-out="this.formatO2mCell(orow, sc)"/>
+                                                            <t t-else="">
+                                                                <t t-foreach="this.getO2mCellLines(orow, sc)" t-as="cline" t-key="cline_index">
+                                                                    <div t-att-class="{ 'fst-italic text-muted': cline.italic }" t-out="cline.text"/>
+                                                                </t>
+                                                            </t>
                                                         </td>
                                                     </t>
                                                 </tr>

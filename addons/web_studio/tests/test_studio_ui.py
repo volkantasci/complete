@@ -280,7 +280,9 @@ class TestWebStudioUI(HttpCase):
             sale_action = self.env.ref(
                 "sale.action_quotations_with_onboarding", raise_if_not_found=False
             )
-            draft_so = self.env["sale.order"].search([("state", "=", "draft")], limit=1)
+            draft_so = self.env["sale.order"].search(
+                [("state", "=", "draft"), ("order_line", "!=", False)], limit=1
+            )
             if sale_action and draft_so:
                 js_sale = """
                 (async () => {
@@ -337,13 +339,17 @@ class TestWebStudioUI(HttpCase):
                             tick();
                         });
 
+                    await waitFor(
+                        () => document.querySelector(".o_form_view .o_form_sheet"),
+                        "Sales Order Form view mounted"
+                    );
                     const tSel = ".o_web_studio_navbar_item .o_studio_toggle_btn:not([disabled])";
                     const toggleBtn = await waitFor(
                         () => document.querySelector(tSel),
                         "Studio toggle on Sales Order Form"
                     );
                     toggleBtn.click();
-                    const thSel = ".o_studio_form_sheet table thead th";
+                    const thSel = ".o_studio_sheet table thead th";
                     const headers = await waitFor(() => {
                         const ths = Array.from(document.querySelectorAll(thSel));
                         return ths.length >= 4 ? ths.map((el) => el.textContent.trim()) : null;
@@ -355,6 +361,13 @@ class TestWebStudioUI(HttpCase):
                     }
                     if (headers.includes("Invoiced")) {
                         throw new Error("Hidden Invoiced col rendered: " + headers);
+                    }
+                    const descTd = await waitFor(() => {
+                        const td = document.querySelector(".o_studio_sheet table tbody tr td");
+                        return td && td.textContent.trim() ? td : null;
+                    }, "Non-empty first Order Line description cell");
+                    if (!descTd || !descTd.textContent.trim()) {
+                        throw new Error("Order Line Row 1 Description cell is empty");
                     }
                     console.log("test successful");
                 })().catch((e) => {
