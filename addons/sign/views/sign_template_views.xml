@@ -20,6 +20,7 @@
                 <field name="is_sharing"/>
                 <field name="user_id"/>
                 <field name="create_date"/>
+                <field name="create_month_year"/>
                 <field name="tag_ids"/>
                 <field name="in_progress_count"/>
                 <field name="signed_count"/>
@@ -70,9 +71,13 @@
                                     >Shared</span>
                                 </div>
                                 <div class="d-flex align-items-center gap-2 mt-1 text-muted small">
-                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                    <field
+                                        name="user_id"
+                                        widget="many2one_avatar_user"
+                                        options="{'display_avatar_name': true}"
+                                    />
                                     <span class="fst-italic">
-                                        <field name="create_date" widget="datetime" options="{'show_time': false}"/>
+                                        <field name="create_month_year"/>
                                     </span>
                                 </div>
                             </div>
@@ -93,7 +98,7 @@
                                     name="get_action_in_progress_requests"
                                     class="text-decoration-none d-flex flex-column align-items-start"
                                 >
-                                    <span class="fs-5 fw-normal text-info lh-sm">
+                                    <span class="fs-5 fw-normal o_sign_kpi_count lh-sm">
                                         <field name="in_progress_count"/>
                                     </span>
                                     <span class="small text-muted">In Progress</span>
@@ -103,7 +108,7 @@
                                     name="get_action_signed_requests"
                                     class="text-decoration-none d-flex flex-column align-items-start"
                                 >
-                                    <span class="fs-5 fw-normal text-info lh-sm">
+                                    <span class="fs-5 fw-normal o_sign_kpi_count lh-sm">
                                         <field name="signed_count"/>
                                     </span>
                                     <span class="small text-muted">Signed</span>

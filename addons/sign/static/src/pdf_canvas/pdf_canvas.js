@@ -13,7 +13,10 @@ async function ensurePdfJs() {
     }
     if (!pdfJsPromise) {
         pdfJsPromise = (async () => {
-            await loadJS("/web/static/lib/pdfjs/build/pdf.js", { type: "module" });
+            await Promise.all([
+                loadJS("/web/static/lib/pdfjs/build/pdf.js", { type: "module" }),
+                loadJS("/web/static/lib/pdfjs/build/pdf.worker.js", { type: "module" }),
+            ]);
             if (globalThis.pdfjsLib && globalThis.pdfjsLib.GlobalWorkerOptions) {
                 globalThis.pdfjsLib.GlobalWorkerOptions.workerSrc =
                     "/web/static/lib/pdfjs/build/pdf.worker.js";
@@ -52,6 +55,7 @@ export class SignPdfCanvas extends Component {
     setup() {
         this.pdfDoc = null;
         this.renderNonce = 0;
+        this.activeRenderTasks = [];
         this.dragState = null;
 
         this.state = proxy({
@@ -90,10 +94,22 @@ export class SignPdfCanvas extends Component {
         });
 
         onWillUnmount(() => {
+            this._cancelActiveRenders();
             window.removeEventListener("mousemove", this._onWindowMouseMove);
             window.removeEventListener("mouseup", this._onWindowMouseUp);
             window.removeEventListener("resize", this._onWindowResize);
         });
+    }
+
+    _cancelActiveRenders() {
+        for (const task of this.activeRenderTasks) {
+            try {
+                task.cancel();
+            } catch {
+                // Ignore cancellation errors on completed tasks
+            }
+        }
+        this.activeRenderTasks = [];
     }
 
     async _loadPdf(url) {
@@ -110,10 +126,12 @@ export class SignPdfCanvas extends Component {
             this.pdfDoc = await loadingTask.promise;
             this.state.numPages = this.pdfDoc.numPages || 1;
             this.state.currentPage = 1;
+            // Clear loading flag BEFORE painting so Owl mounts the <canvas> elements
+            this.state.loading = false;
             await this._renderAllPages();
-        } catch {
+        } catch (err) {
+            console.error("SignPdfCanvas failed to load PDF:", err);
             this.state.error = "Unable to render this PDF document.";
-        } finally {
             this.state.loading = false;
         }
     }
@@ -137,6 +155,7 @@ export class SignPdfCanvas extends Component {
         if (!this.pdfDoc) {
             return;
         }
+        this._cancelActiveRenders();
         const nonce = ++this.renderNonce;
         const pagesMeta = [];
         for (let num = 1; num <= this.pdfDoc.numPages; num++) {
@@ -155,6 +174,7 @@ export class SignPdfCanvas extends Component {
         if (nonce !== this.renderNonce) {
             return;
         }
+        this.state.loading = false;
         this.state.scale = pagesMeta.length ? pagesMeta[0].scale : 1.0;
         this.state.pages = pagesMeta.map((p) => ({
             pageNum: p.pageNum,
@@ -162,12 +182,20 @@ export class SignPdfCanvas extends Component {
             height: p.height,
         }));
 
-        // Paint each canvas once Owl commits DOM elements
-        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-        if (nonce !== this.renderNonce) {
-            return;
+        // Wait until Owl commits the <canvas> elements to the DOM
+        let rootEl = null;
+        for (let attempt = 0; attempt < 10; attempt++) {
+            await new Promise((resolve) =>
+                requestAnimationFrame(() => requestAnimationFrame(resolve))
+            );
+            if (nonce !== this.renderNonce) {
+                return;
+            }
+            rootEl = this.scrollRef();
+            if (rootEl && rootEl.querySelector("canvas[data-page-canvas='1']")) {
+                break;
+            }
         }
-        const rootEl = this.scrollRef();
         if (!rootEl) {
             return;
         }
@@ -183,9 +211,21 @@ export class SignPdfCanvas extends Component {
             const vp = meta.page.getViewport({ scale: meta.scale * dpr });
             canvas.width = Math.round(vp.width);
             canvas.height = Math.round(vp.height);
+            canvas.style.width = `${meta.width}px`;
+            canvas.style.height = `${meta.height}px`;
             const ctx = canvas.getContext("2d");
             if (ctx) {
-                await meta.page.render({ canvasContext: ctx, viewport: vp }).promise;
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                const renderTask = meta.page.render({ canvasContext: ctx, viewport: vp });
+                this.activeRenderTasks.push(renderTask);
+                try {
+                    await renderTask.promise;
+                } catch (err) {
+                    if (err && err.name !== "RenderingCancelledException") {
+                        console.error("SignPdfCanvas page render error:", err);
+                    }
+                }
             }
         }
     }

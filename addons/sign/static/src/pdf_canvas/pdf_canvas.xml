@@ -35,7 +35,7 @@
                         t-att-value="this.state.currentPage"
                         t-on-change="this.onPageInputChange"
                     />
-                    <span class="small text-muted">of <t t-out="this.state.numPages"/></span>
+                    <span class="small text-muted text-nowrap o_sign_pdf_page_count">of <t t-out="this.state.numPages"/></span>
                     <button
                         type="button"
                         class="o_sign_pdf_tb_btn"

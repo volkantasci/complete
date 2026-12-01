@@ -8,7 +8,7 @@
         padding: 12px 16px;
     }
 
-    .o_kanban_record {
+    .o_kanban_record:not(.o_kanban_ghost) {
         border-radius: 6px;
         border: 1px solid #dee2e6;
         background: #ffffff;
@@ -21,13 +21,22 @@
         }
     }
 
+    .o_kanban_record.o_kanban_ghost {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        pointer-events: none;
+    }
+
     @media (max-width: 767.98px) {
         .o_kanban_renderer {
             padding: 0;
             gap: 0;
         }
 
-        .o_kanban_record {
+        .o_kanban_record:not(.o_kanban_ghost) {
             border-radius: 0;
             border-left: 0;
             border-right: 0;
@@ -36,6 +45,23 @@
             width: 100% !important;
         }
     }
+}
+
+/* Inline Teal Action Links (02-documents-list.png, 09-request-form.png) & KPI Counters (03) */
+.o_list_renderer button.o_sign_action_link,
+.o_sign_action_link {
+    color: #017e84 !important;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+        color: #016065 !important;
+        text-decoration: underline;
+    }
+}
+
+.o_sign_kpi_count {
+    color: #017e84;
 }
 
 /* Signer Checklist on Kanban Cards */
@@ -125,27 +151,30 @@
         background: transparent;
     }
 
-    .o_kanban_record {
+    .o_kanban_record:not(.o_kanban_ghost) {
         width: 100% !important;
         max-width: none !important;
         min-width: 0 !important;
-        margin: 0 !important;
+        margin: -1px 0 0 !important;
         padding: 0 !important;
         border: 1px solid #dee2e6;
-        border-bottom: 0;
         border-radius: 0;
         background: #ffffff;
 
         &:first-child {
+            margin-top: 0 !important;
             border-top-left-radius: 8px;
             border-top-right-radius: 8px;
         }
 
         &:last-of-type {
-            border-bottom: 1px solid #dee2e6;
             border-bottom-left-radius: 8px;
             border-bottom-right-radius: 8px;
         }
+    }
+
+    .o_kanban_record.o_kanban_ghost {
+        display: none !important;
     }
 
     .o_sign_tpl_row {
