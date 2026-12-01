@@ -1,0 +1,88 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Welcome article rendered automatically for every new internal user -->
+    <template id="knowledge_article_user_onboarding" name="Knowledge User Onboarding Article">
+        <h1><t t-out="article_title"/></h1>
+        <p>Welcome to your personal Knowledge workspace. Use this private space to draft notes, collect quick references, or start team handbooks before moving them into Workspace.</p>
+        <h2>Getting Started</h2>
+        <ul>
+            <li>Type <strong>/</strong> anywhere in the page to insert headings, checklists, callouts, Clipboard blocks, Foldable Sections, or Item databases.</li>
+            <li>Click <strong>Share</strong> in the top bar whenever you want to invite teammates or external guests.</li>
+            <li>Star your most-used documents to pin them under <strong>Favorites</strong> in the sidebar.</li>
+        </ul>
+    </template>
+
+    <!-- Invitation email sent when sharing an article -->
+    <template id="knowledge_article_mail_invite" name="Knowledge Article Invitation Email">
+        <div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #212529; line-height: 1.5;">
+            <p>
+                <strong><t t-out="inviter.name"/></strong> invited you to access
+                <strong><t t-out="article.display_name"/></strong>
+                with <strong><t t-out="permission_label"/></strong> permission.
+            </p>
+            <div t-if="extra_message" style="margin: 12px 0; padding: 10px 14px; border-left: 3px solid #714B67; background-color: #f8f9fa;">
+                <t t-out="extra_message"/>
+            </div>
+            <p style="margin: 20px 0;">
+                <a t-att-href="access_url"
+                   style="display: inline-block; padding: 10px 18px; background-color: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">
+                    Open Article
+                </a>
+            </p>
+        </div>
+    </template>
+
+    <!-- Notification email sent to internal members when articles are sent to Trash -->
+    <template id="knowledge_article_trash_notification" name="Knowledge Article Trash Notification">
+        <div style="font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: #212529; line-height: 1.5;">
+            <p>
+                <strong><t t-out="actor.name"/></strong> moved the following Knowledge article(s) to Trash:
+            </p>
+            <ul>
+                <li t-foreach="articles" t-as="art">
+                    <a t-att-href="art.article_url"><t t-out="art.display_name"/></a>
+                </li>
+            </ul>
+            <p>
+                Trashed items remain recoverable for <strong><t t-out="limit_days"/></strong> days before automatic permanent removal.
+            </p>
+            <p style="margin: 18px 0;">
+                <a t-att-href="trash_url"
+                   style="display: inline-block; padding: 8px 16px; background-color: #017E84; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">
+                    View Trash
+                </a>
+            </p>
+        </div>
+    </template>
+
+    <!-- Streamlined mail layout for inline comment mentions -->
+    <template id="knowledge_mail_notification_layout" name="Knowledge Inline Comment Notification Layout">
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="background-color: #f8f9fa; padding: 20px 0; font-family: Arial, Helvetica, sans-serif;">
+            <tr>
+                <td align="center">
+                    <table role="presentation" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; border: 1px solid #dee2e6; border-radius: 6px; padding: 24px;">
+                        <tr>
+                            <td style="font-size: 14px; color: #212529; line-height: 1.5;">
+                                <p style="margin-top: 0; color: #495057;">
+                                    <t t-if="message and message.author_id">
+                                        <strong><t t-out="message.author_id.name"/></strong> mentioned you in an inline comment:
+                                    </t>
+                                </p>
+                                <div style="margin: 12px 0; padding: 12px; background-color: #f8f9fa; border-radius: 4px;">
+                                    <t t-out="message.body if message else ''"/>
+                                </div>
+                                <p t-if="record and record._name == 'knowledge.article.thread'" style="margin: 18px 0 0;">
+                                    <a t-attf-href="/knowledge/article/#{record.article_id.id}"
+                                       style="display: inline-block; padding: 8px 16px; background-color: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">
+                                        Open Article
+                                    </a>
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </template>
+</odoo>

@@ -1,0 +1,60 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.EmbeddedArticleIndex">
+        <div class="o_knowledge_behavior_type_index border rounded my-3" contenteditable="false">
+            <div class="o_knowledge_index_header d-flex align-items-center justify-content-between gap-2 px-3 py-2 border-bottom">
+                <span class="text-muted small fw-medium">Index</span>
+                <div class="d-flex align-items-center gap-3 small">
+                    <button type="button"
+                            class="btn btn-sm btn-link text-body text-decoration-none p-0 d-inline-flex align-items-center gap-1"
+                            t-on-click="this.onToggleNested">
+                        <i class="oi" data-icon="account_tree"/>
+                        <t t-if="this.state.showNested">Hide Sub-Articles</t>
+                        <t t-else="">Show Sub-Articles</t>
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-link text-body text-decoration-none p-0"
+                            t-on-click="this.onRefresh">
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="o_knowledge_index_body px-3 py-2">
+                <div t-if="this.state.loading" class="text-muted small py-2">Loading articles...</div>
+                <ul t-elif="this.state.items.length" class="list-unstyled mb-2">
+                    <li t-foreach="this.state.items"
+                        t-as="item"
+                        t-key="item.id"
+                        class="o_knowledge_index_row d-flex align-items-center gap-2 py-1"
+                        t-attf-style="padding-left: #{item.depth * 18}px">
+                        <i class="oi text-muted small o_knowledge_index_drag" data-icon="drag_indicator"/>
+                        <a href="#"
+                           class="d-inline-flex align-items-center gap-2 text-body text-decoration-none text-truncate"
+                           t-on-click.prevent="() => this.onOpenArticle(item.id)">
+                            <span t-if="item.icon" t-out="item.icon"/>
+                            <i t-else="" class="oi text-muted" data-icon="description"/>
+                            <span t-out="item.name || 'Untitled'"/>
+                        </a>
+                    </li>
+                </ul>
+                <div t-else="" class="text-muted small py-1 mb-1">
+                    No sub-articles yet.
+                </div>
+                <div t-if="this.state.canWrite" class="d-flex align-items-center gap-3 pt-1">
+                    <button t-if="this.state.hasAnnexes"
+                            type="button"
+                            class="btn btn-sm btn-link px-0 py-0 text-decoration-none o_knowledge_accent_link"
+                            t-on-click="this.onLoadTemplateAnnexe">
+                        Load a Template
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-link px-0 py-0 text-decoration-none o_knowledge_accent_link"
+                            t-on-click="this.onAddArticle">
+                        Add an Article
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

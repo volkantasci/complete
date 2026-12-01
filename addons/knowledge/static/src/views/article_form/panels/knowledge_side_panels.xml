@@ -1,0 +1,168 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.SidePanels">
+        <div t-if="this.props.isMobile" class="o_knowledge_mobile_scrim" t-on-click="this.props.onClose"/>
+
+        <aside t-attf-class="o_knowledge_side_panel d-flex flex-column {{ this.props.isMobile ? 'o_mobile_side_panel' : '' }}">
+            <div class="o_knowledge_side_panel_header d-flex align-items-center justify-content-between gap-2 px-3 py-2 flex-shrink-0">
+                <h6 class="m-0 fw-semibold fs-5 text-truncate" t-out="this.panelTitle"/>
+                <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                    <t t-call-slot="toolbar"/>
+                </div>
+            </div>
+
+            <div class="o_knowledge_side_panel_body flex-grow-1 overflow-auto px-3 pb-4">
+                <!-- 1. Properties Panel -->
+                <t t-if="this.props.panel === 'properties'">
+                    <div class="o_knowledge_properties_panel pt-2">
+                        <div t-if="!this.props.record.data.parent_id" class="text-muted small py-3">
+                            Properties are shared among sub-articles of a parent article. Open or create a child article to configure properties.
+                        </div>
+                        <t t-else="">
+                            <div t-if="!this.hasPropertiesDefined" class="text-center py-4 px-2 text-muted small">
+                                <i class="oi fs-2 mb-2 d-block opacity-50" data-icon="tune"/>
+                                <p class="mb-2">No properties have been added to this section yet.</p>
+                            </div>
+                            <PropertiesField
+                                name="'article_properties'"
+                                record="this.props.record"
+                                readonly="!this.canEditProperties"
+                                columns="1"/>
+                            <button t-if="this.canEditProperties"
+                                    type="button"
+                                    class="btn btn-sm btn-link px-0 mt-1 text-decoration-none o_knowledge_accent_link"
+                                    t-on-click="this.onAddFirstProperty">
+                                + Add Property
+                            </button>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- 2. Table of Contents Panel -->
+                <t t-elif="this.props.panel === 'toc'">
+                    <div class="o_knowledge_toc_card border rounded p-3 mt-1 bg-view">
+                        <div t-if="!this.props.headings.length" class="text-muted small">
+                            Add headings (H1–H6) to generate an article outline.
+                        </div>
+                        <ul t-else="" class="list-unstyled m-0 p-0 d-flex flex-column gap-1">
+                            <li t-foreach="this.props.headings"
+                                t-as="h"
+                                t-key="h_index"
+                                class="o_knowledge_toc_item"
+                                t-attf-style="padding-left: #{h.depth * 14}px">
+                                <a href="#"
+                                   class="text-body text-decoration-none d-block py-1 text-truncate"
+                                   t-on-click.prevent="() => this.props.onSelectHeading(h)"
+                                   t-out="h.name"/>
+                            </li>
+                        </ul>
+                    </div>
+                </t>
+
+                <!-- 3. Inline Comments Panel -->
+                <t t-elif="this.props.panel === 'comments'">
+                    <div class="o_knowledge_comments_panel pt-1">
+                        <div class="btn-group w-100 mb-3 o_knowledge_comments_filter" role="group">
+                            <button type="button"
+                                    t-attf-class="btn btn-sm {{ this.state.commentFilter === 'all' ? 'o_active' : 'btn-outline-secondary' }}"
+                                    t-on-click="() => (this.state.commentFilter = 'all')">
+                                All
+                            </button>
+                            <button type="button"
+                                    t-attf-class="btn btn-sm {{ this.state.commentFilter === 'open' ? 'o_active' : 'btn-outline-secondary' }}"
+                                    t-on-click="() => (this.state.commentFilter = 'open')">
+                                Open
+                            </button>
+                            <button type="button"
+                                    t-attf-class="btn btn-sm {{ this.state.commentFilter === 'resolved' ? 'o_active' : 'btn-outline-secondary' }}"
+                                    t-on-click="() => (this.state.commentFilter = 'resolved')">
+                                Resolved
+                            </button>
+                        </div>
+
+                        <div t-if="!this.filteredThreads.length" class="text-muted small text-center py-4">
+                            No comments in this view yet. Highlight text in the article to start a comment thread.
+                        </div>
+
+                        <div t-else="" class="d-flex flex-column gap-3">
+                            <div t-foreach="this.filteredThreads"
+                                 t-as="thread"
+                                 t-key="thread.id"
+                                 t-attf-class="o_knowledge_comment_card border rounded p-3 bg-view {{ this.props.activeThreadId === thread.id ? 'o_active' : '' }}"
+                                 t-on-click="() => this.props.onSelectThread(thread.id)">
+
+                                <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                                    <div class="o_knowledge_comment_quote ps-2 small text-muted flex-grow-1">
+                                        <div t-out="this.quoteText(thread)"/>
+                                        <button t-if="this.isQuoteTruncated(thread.article_anchor_text)"
+                                                type="button"
+                                                class="btn btn-sm btn-link p-0 text-decoration-none o_knowledge_accent_link mt-1"
+                                                t-on-click.stop="() => this.toggleQuote(thread.id)">
+                                            <t t-if="this.state.expandedQuotes[thread.id]">Show Less</t>
+                                            <t t-else="">Show More</t>
+                                        </button>
+                                    </div>
+                                    <button type="button"
+                                            class="btn btn-sm btn-link p-0 text-muted flex-shrink-0 o_knowledge_resolve_btn"
+                                            t-att-title="thread.is_resolved ? 'Reopen thread' : 'Resolve thread'"
+                                            t-on-click.stop="() => this.onToggleResolve(thread)">
+                                        <i class="oi" t-att-data-icon="thread.is_resolved ? 'undo' : 'check_circle'"/>
+                                    </button>
+                                </div>
+
+                                <div class="d-flex flex-column gap-2 mb-2">
+                                    <t t-set="msgs" t-value="this.state.messagesByThread[thread.id] || []"/>
+                                    <div t-foreach="msgs"
+                                         t-as="msg"
+                                         t-key="msg.id"
+                                         class="d-flex align-items-start gap-2">
+                                        <img class="o_knowledge_comment_avatar rounded flex-shrink-0"
+                                             t-att-src="this.authorAvatarUrl(msg.authorId)"
+                                             t-att-alt="msg.authorName"/>
+                                        <div class="flex-grow-1 min-w-0">
+                                            <div class="small mb-1">
+                                                <span class="fw-semibold me-1" t-out="msg.authorName"/>
+                                                <span class="text-muted" t-out="msg.dateLabel"/>
+                                            </div>
+                                            <div class="o_knowledge_comment_bubble rounded px-2 py-2 small"
+                                                 t-out="msg.bodyMarkup"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div t-if="!thread.is_resolved and (this.props.activeThreadId === thread.id or !(this.state.messagesByThread[thread.id] || []).length)"
+                                     class="mt-2 pt-2 border-top"
+                                     t-on-click.stop="">
+                                    <div class="input-group input-group-sm">
+                                        <input type="text"
+                                               class="form-control"
+                                               placeholder="Add a Comment..."
+                                               t-att-value="this.state.replyDrafts[thread.id] || ''"
+                                               t-on-input="(ev) => (this.state.replyDrafts[thread.id] = ev.target.value)"
+                                               t-on-keydown="(ev) => this.onReplyKeydown(ev, thread)"/>
+                                        <button type="button"
+                                                class="btn btn-primary"
+                                                t-att-disabled="this.state.postingThreadId === thread.id ? 'disabled' : undefined"
+                                                t-on-click="() => this.onPostReply(thread)">
+                                            <i class="oi" data-icon="send"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- 4. Chatter / Discussions Panel -->
+                <t t-elif="this.props.panel === 'chatter'">
+                    <div class="o_knowledge_chatter_panel h-100">
+                        <Chatter t-key="this.props.record.resId"
+                                 threadId="this.props.record.resId"
+                                 threadModel="'knowledge.article'"/>
+                    </div>
+                </t>
+            </div>
+        </aside>
+    </t>
+</templates>

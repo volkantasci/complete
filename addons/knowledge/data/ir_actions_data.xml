@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.server" id="ir_actions_server_knowledge_home_page">
+        <field name="model_id" ref="knowledge.model_knowledge_article"/>
+        <field name="state">code</field>
+        <field name="path">knowledge</field>
+        <field name="name">Knowledge</field>
+        <field name="group_ids" eval="[(4, ref('base.group_user')), (4, ref('base.group_portal'))]"/>
+        <field name="code">action = model.action_home_page()</field>
+    </record>
+</odoo>

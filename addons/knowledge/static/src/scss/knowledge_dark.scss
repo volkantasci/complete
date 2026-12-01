@@ -1,0 +1,31 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_knowledge_form_view,
+.o_knowledge_portal_webclient {
+    --k-canvas-bg: #1b1d26;
+    --k-sidebar-bg: #20232e;
+    --k-card-bg: #2b2f3c;
+    --k-border: #3c4252;
+    --k-active-bg: rgba(1, 126, 132, 0.28);
+    --k-active-fg: #5bc2c7;
+    --k-hover-bg: rgba(255, 255, 255, 0.06);
+    --k-comment-hl: rgba(80, 165, 245, 0.28);
+    --k-comment-bubble: #243a2e;
+    --k-block-hdr-bg: #232733;
+    --k-fold-bar-bg: #232733;
+    --k-brand-btn: #a3578e;
+}
+
+.o_knowledge_share_popover_shell,
+.o_knowledge_options_menu,
+.o_knowledge_template_picker_dialog .modal-content {
+    background-color: #2b2f3c;
+    border-color: #3c4252;
+    color: #e9ecef;
+}
+
+.o_knowledge_share_popover .btn-primary {
+    background-color: #a3578e;
+    border-color: #a3578e;
+}

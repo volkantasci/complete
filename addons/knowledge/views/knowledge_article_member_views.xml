@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="knowledge_article_member_view_list">
+        <field name="model">knowledge.article.member</field><field name="name">knowledge.member.list</field>
+        <field name="arch" type="xml">
+            <list string="Article Members" create="0" edit="0" delete="0">
+                <field name="article_id"/><field name="partner_id"/>
+                <field name="permission"/><field name="article_permission"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="knowledge_article_member_view_form">
+        <field name="model">knowledge.article.member</field><field name="name">knowledge.member.form</field>
+        <field name="arch" type="xml">
+            <form string="Article Member" create="0" edit="0" delete="0">
+                <sheet><group>
+                    <field name="article_id"/><field name="partner_id"/>
+                    <field name="permission"/><field name="article_permission"/>
+                </group></sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="knowledge_article_member_action">
+        <field name="res_model">knowledge.article.member</field><field name="name">Members</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

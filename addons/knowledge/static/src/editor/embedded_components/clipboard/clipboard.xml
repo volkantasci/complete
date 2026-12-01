@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.EmbeddedClipboard">
+        <div class="o_knowledge_behavior_type_clipboard border rounded my-3" contenteditable="false">
+            <div class="o_knowledge_clipboard_header d-flex align-items-center justify-content-between gap-2 px-3 py-2 border-bottom">
+                <span class="o_knowledge_clipboard_label text-muted small fw-medium">Clipboard</span>
+                <div class="d-flex align-items-center gap-2">
+                    <button t-if="this.macroTarget and this.macroTarget.hasChatter"
+                            type="button"
+                            class="btn btn-sm btn-link text-decoration-none p-0 d-inline-flex align-items-center gap-1 o_knowledge_macro_send_btn"
+                            t-on-click="this.onSendAsMessage">
+                        <i class="oi" data-icon="send"/>
+                        <span>Send as Message</span>
+                    </button>
+                    <button t-if="this.macroTarget and this.macroTarget.htmlField"
+                            type="button"
+                            class="btn btn-sm btn-link text-decoration-none p-0 d-inline-flex align-items-center gap-1 o_knowledge_macro_desc_btn"
+                            t-on-click="this.onUseAsDescription">
+                        <i class="oi" data-icon="edit"/>
+                        <span>Use as <t t-out="this.macroTarget.htmlField.label"/></span>
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-link text-body text-decoration-none p-0 d-inline-flex align-items-center gap-1 o_knowledge_clipboard_copy_btn"
+                            title="Copy"
+                            t-on-click="this.onCopy">
+                        <i class="oi" data-icon="content_copy"/>
+                        <span class="d-none d-sm-inline">Copy</span>
+                    </button>
+                </div>
+            </div>
+            <div class="o_knowledge_clipboard_content px-3 py-2"
+                 t-ref="this.descendantRefs.clipboardContent"/>
+        </div>
+    </t>
+</templates>

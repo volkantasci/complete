@@ -1,0 +1,10 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.DynamicElementPlaceholder">
+        <div class="o_knowledge_dynamic_placeholder my-3 p-4 rounded text-center text-muted" contenteditable="false">
+            <i class="oi me-2" data-icon="view_module"/>
+            <span>Dynamic element</span>
+        </div>
+    </t>
+</templates>

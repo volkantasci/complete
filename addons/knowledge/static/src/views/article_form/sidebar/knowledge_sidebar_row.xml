@@ -1,0 +1,145 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.SidebarRow">
+        <li class="o_knowledge_tree_li"
+            t-att-data-article-id="this.props.article.id"
+            t-att-data-section="this.props.section">
+            <div t-attf-class="o_knowledge_tree_row d-flex align-items-center gap-1 rounded py-1 pe-1 {{ this.isActive ? 'o_active' : '' }} {{ this.dropIndicatorClass }}"
+                 t-att-style="this.indentStyle"
+                 draggable="true"
+                 t-on-mouseenter="() => (this.state.hover = true)"
+                 t-on-mouseleave="() => (this.state.hover = false)"
+                 t-on-click="this.onClickRow"
+                 t-on-dragstart="this.onDragStart"
+                 t-on-dragover="this.onDragOver"
+                 t-on-drop="this.onDrop"
+                 t-on-dragend="this.props.onDragEndRow">
+
+                <!-- Icon / Hover Expand Caret -->
+                <button type="button"
+                        class="btn btn-sm p-0 border-0 bg-transparent o_knowledge_tree_caret d-inline-flex align-items-center justify-content-center flex-shrink-0"
+                        t-on-click="this.onClickCaret"
+                        t-att-title="this.props.article.has_article_children ? (this.isExpanded ? 'Collapse' : 'Expand') : ''">
+                    <t t-if="this.props.article.has_article_children and (this.state.hover or this.isExpanded)">
+                        <i class="oi" t-att-data-icon="this.isExpanded ? 'arrow_drop_down' : 'chevron_right'"/>
+                    </t>
+                    <t t-elif="this.props.article.icon">
+                        <span class="o_knowledge_row_emoji" t-out="this.props.article.icon"/>
+                    </t>
+                    <t t-else="">
+                        <i class="oi text-muted o_knowledge_row_doc_icon" data-icon="description"/>
+                    </t>
+                </button>
+
+                <span t-if="this.props.article.has_article_children and (this.state.hover or this.isExpanded) and this.props.article.icon"
+                      class="o_knowledge_row_emoji flex-shrink-0"
+                      t-out="this.props.article.icon"/>
+
+                <!-- Title or inline rename input -->
+                <div class="o_knowledge_tree_title flex-grow-1 min-w-0 text-truncate">
+                    <input t-if="this.state.renaming"
+                           type="text"
+                           class="form-control form-control-sm py-0 px-1"
+                           t-att-value="this.state.renameValue"
+                           t-on-click.stop=""
+                           t-on-input="(ev) => (this.state.renameValue = ev.target.value)"
+                           t-on-blur="this.onCommitRename"
+                           t-on-keydown="this.onRenameKeydown"/>
+                    <span t-else="" t-out="this.props.article.name || 'Untitled'"/>
+                </div>
+
+                <!-- Row Actions -->
+                <div class="o_knowledge_tree_row_actions d-flex align-items-center gap-0 flex-shrink-0"
+                     t-on-click.stop="">
+                    <Dropdown position="'bottom-end'" menuClass="'o_knowledge_row_menu shadow-sm'">
+                        <button type="button"
+                                class="btn btn-sm p-0 border-0 bg-transparent o_knowledge_row_action_btn"
+                                title="Article options"
+                                aria-label="Article options">
+                            <i class="oi" data-icon="more_vert"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="this.onOpenNewTab">
+                                <i class="oi me-2" data-icon="open_in_new"/>
+                                Open in new tab
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.props.onToggleFavorite(this.props.article.id)">
+                                <i class="oi me-2" data-icon="star"/>
+                                <t t-if="this.props.article.is_user_favorite">Remove from Favorites</t>
+                                <t t-else="">Add to Favorites</t>
+                            </DropdownItem>
+                            <DropdownItem t-if="!this.props.isPortal" onSelected="() => this.props.onOpenShare(this.props.article.id)">
+                                <i class="oi me-2" data-icon="share"/>
+                                Share
+                            </DropdownItem>
+                            <DropdownItem t-if="this.props.article.user_can_write and !this.props.article.is_locked"
+                                          onSelected="this.onStartRename">
+                                <i class="oi me-2" data-icon="edit"/>
+                                Rename
+                            </DropdownItem>
+                            <DropdownItem t-if="!this.props.isPortal and this.props.article.user_can_write"
+                                          onSelected="() => this.props.onMoveArticle(this.props.article)">
+                                <i class="oi me-2" data-icon="keyboard_double_arrow_right"/>
+                                Move To
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.props.onDuplicateArticle(this.props.article.id)">
+                                <i class="oi me-2" data-icon="content_copy"/>
+                                Create a Copy
+                            </DropdownItem>
+                            <DropdownItem t-if="this.props.article.user_can_write and (!this.props.isPortal or this.props.article.category === 'private')"
+                                          class="'text-danger'"
+                                          onSelected="() => this.props.onTrashArticle(this.props.article.id)">
+                                <i class="oi me-2" data-icon="delete"/>
+                                Send to Trash
+                            </DropdownItem>
+                            <t t-if="this.props.article.last_edition_uid">
+                                <div class="dropdown-divider"/>
+                                <div class="px-3 py-1 text-muted small">
+                                    Last edited by <t t-out="this.props.article.last_edition_uid"/>
+                                </div>
+                            </t>
+                        </t>
+                    </Dropdown>
+                    <button t-if="this.props.article.user_can_write"
+                            type="button"
+                            class="btn btn-sm p-0 border-0 bg-transparent o_knowledge_row_action_btn"
+                            title="Create an Article inside"
+                            aria-label="Create an Article inside"
+                            t-on-click="() => this.props.onCreateChild(this.props.article.id)">
+                        <i class="oi" data-icon="add"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Nested children -->
+            <ul t-if="this.isExpanded and this.childArticles.length" class="list-unstyled m-0 p-0">
+                <t t-foreach="this.childArticles" t-as="child" t-key="child.id">
+                    <KnowledgeSidebarRow
+                        article="child"
+                        section="this.props.section"
+                        depth="this.props.depth + 1"
+                        activeArticleId="this.props.activeArticleId"
+                        childrenByParent="this.props.childrenByParent"
+                        unfoldedIds="this.props.unfoldedIds"
+                        isFavoriteTree="this.props.isFavoriteTree"
+                        isPortal="this.props.isPortal"
+                        dragState="this.props.dragState"
+                        onSelectArticle="this.props.onSelectArticle"
+                        onToggleExpand="this.props.onToggleExpand"
+                        onCreateChild="this.props.onCreateChild"
+                        onToggleFavorite="this.props.onToggleFavorite"
+                        onOpenShare="this.props.onOpenShare"
+                        onRenameArticle="this.props.onRenameArticle"
+                        onMoveArticle="this.props.onMoveArticle"
+                        onDuplicateArticle="this.props.onDuplicateArticle"
+                        onTrashArticle="this.props.onTrashArticle"
+                        onDragStartRow="this.props.onDragStartRow"
+                        onDragOverRow="this.props.onDragOverRow"
+                        onDropRow="this.props.onDropRow"
+                        onDragEndRow="this.props.onDragEndRow"/>
+                </t>
+            </ul>
+        </li>
+    </t>
+</templates>

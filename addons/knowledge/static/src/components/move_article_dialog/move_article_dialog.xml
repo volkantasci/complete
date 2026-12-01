@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.MoveArticleDialog">
+        <Dialog title="'Move an Article'" size="'md'">
+            <div class="o_knowledge_move_dialog py-1">
+                <p class="mb-2">
+                    Move "<span class="fw-medium" t-out="this.formattedArticleTitle"/>" under:
+                </p>
+                <SelectMenu groups="this.state.groups"
+                            value="this.state.selectedValue"
+                            placeholder="'Choose an Article...'"
+                            searchable="true"
+                            autoSort="false"
+                            onSelect.bind="this.onSelectTarget"/>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button"
+                        class="btn btn-primary"
+                        t-att-disabled="!this.state.selectedValue ? 'disabled' : undefined"
+                        t-on-click="this.onConfirmMove">
+                    Move Article
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

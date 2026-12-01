@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="portal.entry" id="portal_knowledge_entry">
+        <field name="url">/knowledge/home</field>
+        <field name="placeholder_count">knowledge_count</field>
+        <field name="name">Knowledge</field>
+        <field name="description">Access and collaborate on shared articles</field>
+        <field name="image" type="bytes" file="knowledge/static/src/img/portal-knowledge.svg"/>
+        <field name="sequence">25</field>
+    </record>
+</odoo>

@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="0">
+        <record id="digest_tip_knowledge_0" model="digest.tip">
+            <field name="name">Tip: Fine-tune Knowledge access per user</field>
+            <field name="sequence">3100</field>
+            <field name="group_id" ref="base.group_user"/>
+            <field name="tip_description" type="html">
+                <div>
+                    <p class="tip_title">Tip: Control access on every Knowledge article</p>
+                    <p class="tip_content">Use the Share button in the article header to set default Workspace permissions, keep drafts Private, or invite teammates and portal guests with Read or Edit rights.</p>
+                </div>
+            </field>
+        </record>
+
+        <record id="digest_tip_knowledge_1" model="digest.tip">
+            <field name="name">Tip: Reuse formatted answers with Clipboard blocks</field>
+            <field name="sequence">3200</field>
+            <field name="group_id" ref="base.group_user"/>
+            <field name="tip_description" type="html">
+                <div>
+                    <p class="tip_title">Tip: Build reusable snippets with /clipboard</p>
+                    <p class="tip_content">Type /clipboard inside any Knowledge article to insert a copyable snippet card. When opened from another record's form view, you can inject it directly into a message or description.</p>
+                </div>
+            </field>
+        </record>
+
+        <record id="digest_tip_knowledge_2" model="digest.tip">
+            <field name="name">Tip: Organize team guides with nested articles and items</field>
+            <field name="sequence">3300</field>
+            <field name="group_id" ref="base.group_user"/>
+            <field name="tip_description" type="html">
+                <div>
+                    <p class="tip_title">Tip: Structure documentation with Item databases</p>
+                    <p class="tip_content">Nest sub-articles in the sidebar, define custom Properties on a parent article, and insert an Item Kanban, List, Cards, or Calendar view straight inside the document body.</p>
+                </div>
+            </field>
+        </record>
+    </data>
+</odoo>

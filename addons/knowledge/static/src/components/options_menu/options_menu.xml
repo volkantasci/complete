@@ -1,0 +1,122 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.OptionsMenu">
+        <Dropdown position="'bottom-end'" menuClass="'o_knowledge_options_menu shadow'">
+            <button type="button"
+                    class="btn btn-sm o_knowledge_topbar_icon_btn o_knowledge_options_btn"
+                    data-hotkey="p"
+                    title="More actions"
+                    aria-label="More actions">
+                <i class="oi" data-icon="more_vert"/>
+            </button>
+            <t t-set-slot="content">
+                <t t-if="this.isActive">
+                    <t t-if="this.canEditUnlocked">
+                        <DropdownItem onSelected="this.props.onToggleIcon">
+                            <i class="oi me-2" t-att-data-icon="this.data.icon ? 'cancel' : 'add_circle'"/>
+                            <t t-if="this.data.icon">Remove Icon</t>
+                            <t t-else="">Add Icon</t>
+                        </DropdownItem>
+                        <DropdownItem t-if="!this.props.isPortal" onSelected="this.props.onToggleCover">
+                            <i class="oi me-2" t-att-data-icon="this.data.cover_image_id ? 'close' : 'image'"/>
+                            <t t-if="this.data.cover_image_id">Remove Cover</t>
+                            <t t-else="">Add Cover</t>
+                        </DropdownItem>
+                        <DropdownItem t-if="this.showAddProperties"
+                                      class="this.isRoot ? 'disabled text-muted' : ''"
+                                      attrs="this.isRoot ? { title: 'Properties can only be added to sub-articles.' } : {}"
+                                      onSelected="() => !this.isRoot and this.props.onAddProperties()">
+                            <i class="oi me-2" data-icon="tune"/>
+                            Add Properties
+                        </DropdownItem>
+                        <div class="dropdown-item d-flex align-items-center justify-content-between gap-3 o_knowledge_menu_toggle"
+                             t-on-click.stop="this.props.onToggleFullWidth">
+                            <span class="d-flex align-items-center">
+                                <i class="oi me-2" data-icon="swap_horiz"/>
+                                Full Width
+                            </span>
+                            <div class="form-check form-switch m-0">
+                                <input class="form-check-input" type="checkbox" role="switch"
+                                       t-att-checked="this.data.full_width ? 'checked' : undefined"
+                                       t-on-click.stop="this.props.onToggleFullWidth"/>
+                            </div>
+                        </div>
+                        <div class="dropdown-divider"/>
+                    </t>
+
+                    <DropdownItem t-if="!this.props.isPortal and this.canWrite and !this.data.is_article_item"
+                                  onSelected="this.props.onMoveTo">
+                        <i class="oi me-2" data-icon="keyboard_double_arrow_right"/>
+                        Move To
+                    </DropdownItem>
+
+                    <div t-if="this.canWrite"
+                         class="dropdown-item d-flex align-items-center justify-content-between gap-3 o_knowledge_menu_toggle"
+                         t-on-click.stop="this.props.onToggleLock">
+                        <span class="d-flex align-items-center">
+                            <i class="oi me-2" t-att-data-icon="this.data.is_locked ? 'lock_open' : 'lock'"/>
+                            <t t-if="this.data.is_locked">Unlock</t>
+                            <t t-else="">Lock Content</t>
+                        </span>
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input" type="checkbox" role="switch"
+                                   t-att-checked="this.data.is_locked ? 'checked' : undefined"
+                                   t-on-click.stop="this.props.onToggleLock"/>
+                        </div>
+                    </div>
+
+                    <DropdownItem onSelected="this.props.onDuplicate">
+                        <i class="oi me-2" data-icon="content_copy"/>
+                        Create a Copy
+                    </DropdownItem>
+
+                    <DropdownItem t-if="this.showVersionHistory" onSelected="this.props.onOpenHistory">
+                        <i class="oi me-2" data-icon="history"/>
+                        Open Version History
+                    </DropdownItem>
+
+                    <DropdownItem t-if="this.canConvertToItem" onSelected="this.props.onToggleArticleItem">
+                        <i class="oi me-2" data-icon="view_module"/>
+                        Convert into Article Item
+                    </DropdownItem>
+                    <DropdownItem t-elif="this.canConvertToArticle" onSelected="this.props.onToggleArticleItem">
+                        <i class="oi me-2" data-icon="article"/>
+                        Convert into Article
+                    </DropdownItem>
+
+                    <DropdownItem onSelected="this.props.onDownloadPdf">
+                        <i class="oi me-2" data-icon="download"/>
+                        Download PDF
+                    </DropdownItem>
+
+                    <DropdownItem t-if="!this.props.isPortal and this.canWrite" onSelected="this.props.onToggleTemplateGallery">
+                        <i class="oi me-2" data-icon="brush"/>
+                        <t t-if="this.data.is_listed_in_templates_gallery">Remove from Templates</t>
+                        <t t-else="">Add to Templates</t>
+                    </DropdownItem>
+
+                    <DropdownItem t-if="this.canTrash" onSelected="this.props.onSendToTrash">
+                        <i class="oi me-2" data-icon="delete"/>
+                        Move to Trash
+                    </DropdownItem>
+                </t>
+                <t t-else="">
+                    <DropdownItem t-if="this.canWrite" onSelected="this.props.onRestore">
+                        <i class="oi me-2" data-icon="unarchive"/>
+                        <t t-if="this.isTrashed">Restore from Trash</t>
+                        <t t-else="">Unarchive</t>
+                    </DropdownItem>
+                </t>
+
+                <t t-if="this.lastEditorName">
+                    <div class="dropdown-divider"/>
+                    <div class="px-3 py-1 text-muted small o_knowledge_options_footer" t-att-title="this.lastEditFull">
+                        <div>Last edited by <t t-out="this.lastEditorName"/></div>
+                        <div t-if="this.lastEditRelative" t-out="this.lastEditRelative"/>
+                    </div>
+                </t>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

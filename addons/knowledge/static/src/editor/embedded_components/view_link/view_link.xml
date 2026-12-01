@@ -1,0 +1,31 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.EmbeddedViewLink">
+        <Dropdown position="'bottom-start'">
+            <span class="o_knowledge_view_link_chip badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-1 px-2 py-1"
+                  contenteditable="false">
+                <i class="oi" data-icon="link"/>
+                <span t-out="this.linkLabel"/>
+            </span>
+            <t t-set-slot="content">
+                <DropdownItem onSelected="this.onOpen">
+                    <i class="oi me-2" data-icon="open_in_new"/>
+                    Open
+                </DropdownItem>
+                <DropdownItem onSelected="this.onCopy">
+                    <i class="oi me-2" data-icon="content_copy"/>
+                    Copy
+                </DropdownItem>
+                <DropdownItem t-if="!this.props.readonly" onSelected="this.onEdit">
+                    <i class="oi me-2" data-icon="edit"/>
+                    Edit
+                </DropdownItem>
+                <DropdownItem t-if="!this.props.readonly" class="'text-danger'" onSelected="this.onRemove">
+                    <i class="oi me-2" data-icon="delete"/>
+                    Remove
+                </DropdownItem>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

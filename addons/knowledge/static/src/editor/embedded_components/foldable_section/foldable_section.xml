@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.EmbeddedFoldableSection">
+        <div class="o_knowledge_behavior_type_foldable my-3" contenteditable="false">
+            <div class="o_knowledge_foldable_header d-flex align-items-center gap-2 px-2 py-2 rounded">
+                <button type="button"
+                        t-attf-class="o_knowledge_foldable_switch border-0 p-0 flex-shrink-0 {{ this.isOpen ? 'is-open' : '' }}"
+                        role="switch"
+                        t-att-aria-checked="this.isOpen ? 'true' : 'false'"
+                        title="Toggle section"
+                        t-on-click="this.onToggle">
+                    <span class="o_knowledge_foldable_knob"/>
+                </button>
+                <div class="o_knowledge_foldable_title flex-grow-1 min-w-0"
+                     t-ref="this.descendantRefs.title"/>
+            </div>
+            <div t-attf-class="o_knowledge_foldable_content pt-2 pb-1 {{ this.isOpen ? '' : 'd-none' }}"
+                 t-ref="this.descendantRefs.content"/>
+            <hr t-if="this.isOpen" class="o_knowledge_foldable_divider mt-2 mb-0"/>
+        </div>
+    </t>
+</templates>
