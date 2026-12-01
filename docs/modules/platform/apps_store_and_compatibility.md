@@ -40,7 +40,7 @@ Enterprise placeholder cards directly inside the Apps screen and Settings.
 | `accountant` | Accounting | Full 21-module OCA + Complete OCR accounting suite (ledgers, reconciliation, assets, MIS reports/budgets, payment orders, credit control, lock dates, live FX, OCR) |
 | `web_studio` | Studio | `complete_studio` + `complete_studio_ai` |
 | `knowledge` | Knowledge | `document_knowledge` + `document_page*` suite + `complete_productivity_ai` |
-| `helpdesk` | Helpdesk | `helpdesk_mgmt*` + `helpdesk_type` + `complete_helpdesk_ai` |
+| `helpdesk` | Helpdesk | Standalone clean-room Helpdesk application (`addons/helpdesk`, optional AI bridge `complete_helpdesk_ai`) |
 | `hr_appraisal` | Appraisal | `complete_appraisal` |
 | `marketing_automation` | Marketing Automation | `complete_marketing_automation` |
 | `mrp_plm` | Product Lifecycle Management (PLM) | `complete_plm` |

@@ -1,0 +1,71 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Ticket Mail Subtypes -->
+    <record model="mail.message.subtype" id="mt_ticket_new">
+        <field name="name">Ticket Opened</field>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field eval="False" name="default"/>
+        <field eval="True" name="hidden"/>
+        <field name="description">Ticket opened</field>
+    </record>
+
+    <record model="mail.message.subtype" id="mt_ticket_rated">
+        <field name="name" eval="'Ticket Rated'"/>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field eval="False" name="default"/>
+        <field name="description">Customer rating received</field>
+    </record>
+
+    <record model="mail.message.subtype" id="mt_ticket_stage">
+        <field name="name">Stage Changed</field>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field eval="False" name="default"/>
+        <field name="description">Ticket stage changed</field>
+    </record>
+
+    <record model="mail.message.subtype" id="mt_ticket_refund_status">
+        <field name="name" eval="'Refund Status'"/>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field eval="False" name="default"/>
+        <field name="description">Refund status updated</field>
+    </record>
+
+    <record model="mail.message.subtype" id="mt_ticket_return_status">
+        <field name="name" eval="'Return Status'"/>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field eval="False" name="default"/>
+        <field name="description">Return status updated</field>
+    </record>
+
+    <record model="mail.message.subtype" id="mt_ticket_delivery_status">
+        <field name="name" eval="'Delivery Status'"/>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field eval="False" name="default"/>
+        <field name="description">Delivery status updated</field>
+    </record>
+
+    <record model="mail.message.subtype" id="mt_ticket_repair_status">
+        <field name="name" eval="'Repair Status'"/>
+        <field name="res_model" eval="'helpdesk.ticket'"/>
+        <field eval="False" name="default"/>
+        <field name="description">Repair status updated</field>
+    </record>
+
+    <!-- Team Mail Subtypes (linked to Ticket Subtypes) -->
+    <record model="mail.message.subtype" id="mt_team_ticket_new">
+        <field name="name">Ticket Opened</field>
+        <field name="res_model" eval="'helpdesk.team'"/>
+        <field eval="True" name="default"/>
+        <field ref="helpdesk.mt_ticket_new" name="parent_id"/>
+        <field name="relation_field" eval="'team_id'"/>
+    </record>
+
+    <record model="mail.message.subtype" id="mt_team_ticket_rated">
+        <field name="name" eval="'Ticket Rated'"/>
+        <field name="res_model" eval="'helpdesk.team'"/>
+        <field eval="False" name="default"/>
+        <field ref="helpdesk.mt_ticket_rated" name="parent_id"/>
+        <field name="relation_field" eval="'team_id'"/>
+    </record>
+</odoo>

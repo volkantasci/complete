@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="helpdesk.HelpdeskSmileyBadgeField">
+        <span t-if="this.sentimentInfo" class="d-inline-flex align-items-center" t-att-title="this.sentimentInfo.title">
+            <i
+                t-attf-class="oi oi-filled fs-5 {{ this.sentimentInfo.colorClass }}"
+                t-att-data-icon="this.sentimentInfo.icon"
+            />
+        </span>
+    </t>
+</templates>

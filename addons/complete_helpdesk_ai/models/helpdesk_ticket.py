@@ -55,20 +55,20 @@ class HelpdeskTicket(models.Model):
 
     def _ai_build_ticket_prompt(self) -> str:
         self.ensure_one()
-        categories = self.env["helpdesk.ticket.category"].search(
-            ["|", ("company_id", "=", False), ("company_id", "=", self.company_id.id)],
-            limit=50,
-        )
-        teams = self.env["helpdesk.ticket.team"].search(
+        tags = self.env["helpdesk.tag"].search([], limit=50)
+        teams = self.env["helpdesk.team"].search(
             ["|", ("company_id", "=", False), ("company_id", "=", self.company_id.id)],
             limit=50,
         )
         lines = [
-            f"Ticket: {self.number} — {self.name}",
+            f"Ticket: {self.ticket_ref or self.id} — {self.name}",
             f"Customer: {self.partner_id.display_name or self.partner_name or '-'}",
             f"Stage: {self.stage_id.name or '-'} | Priority: {self.priority}",
-            f"Current Team: {self.team_id.name or '-'} | Category: {self.category_id.name or '-'}",
-            f"Available Categories: {', '.join(categories.mapped('name')) or 'None'}",
+            (
+                f"Current Team: {self.team_id.name or '-'} | "
+                f"Tags: {', '.join(self.tag_ids.mapped('name')) or '-'}"
+            ),
+            f"Available Categories: {', '.join(tags.mapped('name')) or 'None'}",
             f"Available Teams: {', '.join(teams.mapped('name')) or 'None'}",
             "",
             "Description:",
@@ -87,8 +87,8 @@ class HelpdeskTicket(models.Model):
     def action_ai_triage(self):
         """Run AI triage via Complete AI Gateway and populate summary/draft/suggestions."""
         gateway = self.env["complete.ai.gateway"]
-        Category = self.env["helpdesk.ticket.category"]
-        Team = self.env["helpdesk.ticket.team"]
+        Tag = self.env["helpdesk.tag"]
+        Team = self.env["helpdesk.team"]
         for ticket in self:
             prompt = ticket._ai_build_ticket_prompt()
             result = gateway.olg_chat(
@@ -115,22 +115,14 @@ class HelpdeskTicket(models.Model):
                     applied.append(_("Priority → %s", suggested_prio))
 
             suggested_cat = str(data.get("suggested_category") or "").strip()
-            if suggested_cat and not ticket.category_id:
-                cat = Category.search(
-                    [
-                        ("name", "=ilike", suggested_cat),
-                        "|",
-                        ("company_id", "=", False),
-                        ("company_id", "=", ticket.company_id.id),
-                    ],
-                    limit=1,
-                )
-                if cat:
-                    vals["category_id"] = cat.id
-                    applied.append(_("Category → %s", cat.name))
+            if suggested_cat:
+                tag = Tag.search([("name", "=ilike", suggested_cat)], limit=1)
+                if tag and tag not in ticket.tag_ids:
+                    vals["tag_ids"] = [(4, tag.id)]
+                    applied.append(_("Tag → %s", tag.name))
 
             suggested_team = str(data.get("suggested_team") or "").strip()
-            if suggested_team and not ticket.team_id:
+            if suggested_team:
                 team = Team.search(
                     [
                         ("name", "=ilike", suggested_team),
@@ -140,7 +132,7 @@ class HelpdeskTicket(models.Model):
                     ],
                     limit=1,
                 )
-                if team:
+                if team and ticket.team_id != team:
                     vals["team_id"] = team.id
                     applied.append(_("Team → %s", team.name))
 

@@ -1,0 +1,415 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Ensure Demo Agent & Admin Hold Helpdesk Roles + Personal Daily Targets -->
+    <record model="res.users" id="base.user_admin">
+        <field eval="[Command.link(ref('helpdesk.group_helpdesk_manager'))]" name="group_ids"/>
+        <field name="helpdesk_target_closed">5</field>
+        <field name="helpdesk_target_success">87</field>
+        <field name="helpdesk_target_rating">4.5</field>
+    </record>
+    <record model="res.users" id="base.user_demo">
+        <field eval="[Command.link(ref('helpdesk.group_helpdesk_user'))]" name="group_ids"/>
+    </record>
+
+    <!-- Enrich Default Customer Care Team -->
+    <record model="helpdesk.team" id="helpdesk.helpdesk_team1">
+        <field name="description" type="html">
+            <p>Frontline support for customer orders, warranty claims, and general product inquiries.</p>
+        </field>
+        <field name="color">4</field>
+        <field eval="True" name="auto_assignment"/>
+        <field name="assign_method" eval="'randomly'"/>
+        <field eval="[Command.set([ref('base.user_admin'), ref('base.user_demo')])]" name="member_ids"/>
+        <field eval="True" name="allow_portal_ticket_closing"/>
+        <field eval="True" name="auto_close_ticket"/>
+        <field name="auto_close_day">7</field>
+        <field eval="True" name="auto_close_ticket_reminder"/>
+        <field name="auto_close_reminder_delay">2</field>
+        <field ref="helpdesk.stage_solved" name="to_stage_id"/>
+        <field eval="[
+            {'name': 'product_line', 'type': 'char', 'string': 'Product Line', 'view_in_cards': True},
+            {'name': 'asset_ref', 'type': 'char', 'string': 'Asset Reference', 'view_in_cards': False},
+            {'name': 'tier2_escalated', 'type': 'boolean', 'string': 'Escalated to Tier 2', 'view_in_cards': True},
+        ]" name="ticket_properties"/>
+    </record>
+
+    <!-- Second Team: Enterprise VIP Desk -->
+    <record model="helpdesk.team" id="helpdesk_team_vip">
+        <field name="name">Enterprise VIP Desk</field>
+        <field name="sequence">2</field>
+        <field name="color">10</field>
+        <field name="description" type="html">
+            <p>Dedicated priority desk with accelerated response targets for enterprise accounts.</p>
+        </field>
+        <field eval="True" name="use_alias"/>
+        <field name="alias_name" eval="'vip-support'"/>
+        <field eval="True" name="use_sla"/>
+        <field name="privacy_visibility">portal</field>
+        <field eval="True" name="auto_assignment"/>
+        <field name="assign_method" eval="'balanced'"/>
+        <field eval="[Command.set([ref('base.user_admin'), ref('base.user_demo')])]" name="member_ids"/>
+        <field eval="True" name="allow_portal_ticket_closing"/>
+        <field eval="[Command.set([
+            ref('helpdesk.stage_new'),
+            ref('helpdesk.stage_in_progress'),
+            ref('helpdesk.stage_on_hold'),
+            ref('helpdesk.stage_solved'),
+            ref('helpdesk.stage_cancelled'),
+        ])]" name="stage_ids"/>
+    </record>
+
+    <!-- Third Team: IT Operations (Tag Routing) -->
+    <record model="helpdesk.team" id="helpdesk_team_it">
+        <field name="name">IT Operations (Tag Routing)</field>
+        <field name="sequence">3</field>
+        <field name="color">6</field>
+        <field name="description" type="html">
+            <p>Internal IT desk routing tickets automatically to specialists based on issue tags.</p>
+        </field>
+        <field eval="True" name="use_alias"/>
+        <field name="alias_name" eval="'it-support'"/>
+        <field eval="True" name="use_sla"/>
+        <field name="privacy_visibility">internal</field>
+        <field eval="True" name="auto_assignment"/>
+        <field name="assign_method" eval="'tags'"/>
+        <field eval="[Command.set([ref('base.user_admin'), ref('base.user_demo')])]" name="member_ids"/>
+        <field eval="[Command.set([
+            ref('helpdesk.stage_new'),
+            ref('helpdesk.stage_in_progress'),
+            ref('helpdesk.stage_solved'),
+            ref('helpdesk.stage_cancelled'),
+        ])]" name="stage_ids"/>
+    </record>
+
+    <!-- Demo Tags -->
+    <record model="helpdesk.tag" id="tag_repair">
+        <field name="name">Repair</field>
+        <field name="color">1</field>
+    </record>
+    <record model="helpdesk.tag" id="tag_service">
+        <field name="name">Service</field>
+        <field name="color">4</field>
+    </record>
+    <record model="helpdesk.tag" id="tag_warranty">
+        <field name="name">Warranty</field>
+        <field name="color">10</field>
+    </record>
+    <record model="helpdesk.tag" id="tag_hardware">
+        <field name="name">Hardware</field>
+        <field name="color">2</field>
+    </record>
+    <record model="helpdesk.tag" id="tag_network">
+        <field name="name">Network</field>
+        <field name="color">5</field>
+    </record>
+
+    <!-- Tag Assignments for IT Support -->
+    <record model="helpdesk.tag.assignment" id="tag_assign_hardware">
+        <field ref="helpdesk.helpdesk_team_it" name="team_id"/>
+        <field ref="helpdesk.tag_hardware" name="tag_id"/>
+        <field eval="[Command.set([ref('base.user_admin')])]" name="user_ids"/>
+    </record>
+    <record model="helpdesk.tag.assignment" id="tag_assign_network">
+        <field ref="helpdesk.helpdesk_team_it" name="team_id"/>
+        <field ref="helpdesk.tag_network" name="tag_id"/>
+        <field eval="[Command.set([ref('base.user_demo')])]" name="user_ids"/>
+    </record>
+
+    <!-- Demo SLA Policies -->
+    <record model="helpdesk.sla" id="sla_care_start">
+        <field name="name">First Response Target (16h)</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_in_progress" name="stage_id"/>
+        <field name="time">16.0</field>
+        <field eval="[Command.set([ref('helpdesk.stage_on_hold')])]" name="exclude_stage_ids"/>
+    </record>
+    <record model="helpdesk.sla" id="sla_care_finish">
+        <field name="name">Standard Resolution Target (56h)</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_solved" name="stage_id"/>
+        <field name="time">56.0</field>
+        <field eval="[Command.set([ref('helpdesk.stage_on_hold')])]" name="exclude_stage_ids"/>
+    </record>
+    <record model="helpdesk.sla" id="sla_vip_urgent">
+        <field name="name">Urgent VIP Resolution (8h)</field>
+        <field ref="helpdesk.helpdesk_team_vip" name="team_id"/>
+        <field ref="helpdesk.stage_solved" name="stage_id"/>
+        <field name="time">8.0</field>
+        <field name="criteria_domain">[('priority', '=', '3')]</field>
+    </record>
+
+    <!-- Demo Canned Responses -->
+    <record model="mail.canned.response" id="canned_greeting">
+        <field name="source">greeting</field>
+        <field name="substitution">Hello! Thank you for reaching out to our support team. I am looking into your request right away.</field>
+    </record>
+    <record model="mail.canned.response" id="canned_warranty">
+        <field name="source">warranty</field>
+        <field name="substitution">Could you please share your order reference and serial number so we can confirm warranty coverage?</field>
+    </record>
+    <record model="mail.canned.response" id="canned_closing">
+        <field name="source">closing</field>
+        <field name="substitution">Glad we could resolve this for you! Please let us know if anything else comes up.</field>
+    </record>
+    <record model="mail.canned.response" id="canned_followup">
+        <field name="source">followup</field>
+        <field name="substitution">Checking in to see whether the proposed steps resolved the issue on your side.</field>
+    </record>
+
+    <!-- Demo Tickets: Customer Care -->
+    <record model="helpdesk.ticket" id="ticket_demo_01">
+        <field name="name">Kitchen cabinet hinge misaligned</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_in_progress" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field name="priority">3</field>
+        <field name="kanban_state">done</field>
+        <field eval="[Command.set([ref('helpdesk.tag_repair'), ref('helpdesk.tag_warranty')])]" name="tag_ids"/>
+        <field eval="{
+            'product_line': 'Office Furniture',
+            'asset_ref': 'AST-4021',
+            'tier2_escalated': True,
+        }" name="properties"/>
+        <field name="description" type="html">
+            <div>
+                <p>The upper cabinet hinge started slipping after installation. Please arrange a replacement kit:</p>
+                <ul>
+                    <li>Soft-close hinge bracket (x2)</li>
+                    <li>Mounting screws and alignment guide</li>
+                </ul>
+            </div>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_02">
+        <field name="name">Portal login reset for branch manager</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_new" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field name="priority">2</field>
+        <field name="kanban_state">blocked</field>
+        <field eval="[Command.set([ref('helpdesk.tag_service')])]" name="tag_ids"/>
+        <field eval="{
+            'product_line': 'Warranty Care',
+            'asset_ref': 'PRT-109',
+            'tier2_escalated': False,
+        }" name="properties"/>
+        <field name="description" type="html">
+            <p>Our branch manager cannot sign in to review open service tickets after switching devices. Please resend the portal access link.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_03">
+        <field name="name">Conference table scratch on delivery</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_in_progress" name="stage_id"/>
+        <field ref="base.user_demo" name="user_id"/>
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field name="priority">3</field>
+        <field eval="[Command.set([ref('helpdesk.tag_repair')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>Surface mark noticed along the corner edge upon unpacking delivery #SH-204. Photos attached in our follow-up message.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_04">
+        <field name="name">Invoice copy requested for Q3 order</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_new" name="stage_id"/>
+        <field eval="False" name="user_id"/>
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field name="priority">1</field>
+        <field eval="[Command.set([ref('helpdesk.tag_service')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>Please share a PDF copy of our latest furniture order invoice for accounting reconciliation.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_05">
+        <field name="name">Replacement armrest pad shipped</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_solved" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field name="priority">1</field>
+        <field eval="[Command.set([ref('helpdesk.tag_warranty')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>Customer confirmed the spare armrest pad arrived and fits properly.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_06">
+        <field name="name">Duplicate shipping address inquiry</field>
+        <field ref="helpdesk.helpdesk_team1" name="team_id"/>
+        <field ref="helpdesk.stage_cancelled" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.res_partner_1" name="partner_id"/>
+        <field name="priority">0</field>
+        <field name="description" type="html">
+            <p>Customer cancelled the duplicate inquiry after updating their primary address in the portal.</p>
+        </field>
+    </record>
+
+    <!-- Demo Tickets: VIP Support -->
+    <record model="helpdesk.ticket" id="ticket_demo_07">
+        <field name="name">Executive suite desk motor unresponsive</field>
+        <field ref="helpdesk.helpdesk_team_vip" name="team_id"/>
+        <field ref="helpdesk.stage_in_progress" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.res_partner_2" name="partner_id"/>
+        <field name="priority">3</field>
+        <field eval="[Command.set([ref('helpdesk.tag_repair'), ref('helpdesk.tag_warranty')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>Standing desk height controller flashes an error code after a power outage. Needs rapid technician dispatch.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_08">
+        <field name="name">Priority freight rerouting for showroom</field>
+        <field ref="helpdesk.helpdesk_team_vip" name="team_id"/>
+        <field ref="helpdesk.stage_new" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.res_partner_3" name="partner_id"/>
+        <field name="priority">3</field>
+        <field eval="[Command.set([ref('helpdesk.tag_service')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>Need to update loading dock window for Friday morning showroom installation.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_09">
+        <field name="name">Annual preventive maintenance completed</field>
+        <field ref="helpdesk.helpdesk_team_vip" name="team_id"/>
+        <field ref="helpdesk.stage_solved" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.res_partner_2" name="partner_id"/>
+        <field name="priority">2</field>
+        <field name="description" type="html">
+            <p>All 24 workstations inspected, calibrated, and signed off by site operations.</p>
+        </field>
+    </record>
+
+    <!-- Demo Tickets: IT Support -->
+    <record model="helpdesk.ticket" id="ticket_demo_10">
+        <field name="name">VPN tunnel drops every 15 minutes</field>
+        <field ref="helpdesk.helpdesk_team_it" name="team_id"/>
+        <field ref="helpdesk.stage_in_progress" name="stage_id"/>
+        <field ref="base.user_demo" name="user_id"/>
+        <field ref="base.res_partner_4" name="partner_id"/>
+        <field name="priority">3</field>
+        <field eval="[Command.set([ref('helpdesk.tag_network')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>Remote engineers experience periodic disconnects when syncing large repositories over the EU gateway.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_11">
+        <field name="name">Docking station external display flicker</field>
+        <field ref="helpdesk.helpdesk_team_it" name="team_id"/>
+        <field ref="helpdesk.stage_new" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.res_partner_4" name="partner_id"/>
+        <field name="priority">2</field>
+        <field eval="[Command.set([ref('helpdesk.tag_hardware')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>USB-C dock intermittently blanks out the secondary 4K monitor after waking from sleep.</p>
+        </field>
+    </record>
+
+    <record model="helpdesk.ticket" id="ticket_demo_12">
+        <field name="name">Printer firmware update verified</field>
+        <field ref="helpdesk.helpdesk_team_it" name="team_id"/>
+        <field ref="helpdesk.stage_solved" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field name="priority">1</field>
+        <field eval="[Command.set([ref('helpdesk.tag_hardware')])]" name="tag_ids"/>
+        <field name="description" type="html">
+            <p>Updated network printer firmware to latest patch and verified duplex printing across floors.</p>
+        </field>
+    </record>
+
+    <!-- Scheduled Demo Activities -->
+    <record model="mail.activity" id="activity_demo_01">
+        <field ref="helpdesk.model_helpdesk_ticket" name="res_model_id"/>
+        <field ref="helpdesk.ticket_demo_01" name="res_id"/>
+        <field ref="mail.mail_activity_data_todo" name="activity_type_id"/>
+        <field name="summary">Confirm replacement kit dispatch</field>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="(DateTime.today() + relativedelta(days=2)).strftime('%Y-%m-%d')" name="date_deadline"/>
+    </record>
+    <record model="mail.activity" id="activity_demo_02">
+        <field ref="helpdesk.model_helpdesk_ticket" name="res_model_id"/>
+        <field ref="helpdesk.ticket_demo_07" name="res_id"/>
+        <field ref="mail.mail_activity_data_call" name="activity_type_id"/>
+        <field name="summary">Call site facilities lead</field>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="DateTime.today().strftime('%Y-%m-%d')" name="date_deadline"/>
+    </record>
+
+    <!-- Consumed Demo Customer Ratings -->
+    <record model="rating.rating" id="rating_demo_01">
+        <field ref="helpdesk.model_helpdesk_ticket" name="res_model_id"/>
+        <field ref="helpdesk.ticket_demo_05" name="res_id"/>
+        <field ref="helpdesk.model_helpdesk_team" name="parent_res_model_id"/>
+        <field ref="helpdesk.helpdesk_team1" name="parent_res_id"/>
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field ref="base.partner_admin" name="rated_partner_id"/>
+        <field name="rating">5</field>
+        <field eval="True" name="consumed"/>
+        <field eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')" name="rated_on"/>
+        <field name="feedback">Fast shipping and clear communication throughout.</field>
+    </record>
+    <record model="rating.rating" id="rating_demo_02">
+        <field ref="helpdesk.model_helpdesk_ticket" name="res_model_id"/>
+        <field ref="helpdesk.ticket_demo_09" name="res_id"/>
+        <field ref="helpdesk.model_helpdesk_team" name="parent_res_model_id"/>
+        <field ref="helpdesk.helpdesk_team_vip" name="parent_res_id"/>
+        <field ref="base.res_partner_2" name="partner_id"/>
+        <field ref="base.partner_admin" name="rated_partner_id"/>
+        <field name="rating">5</field>
+        <field eval="True" name="consumed"/>
+        <field eval="(DateTime.now() - relativedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')" name="rated_on"/>
+        <field name="feedback">Everything completed ahead of schedule with zero disruption.</field>
+    </record>
+    <record model="rating.rating" id="rating_demo_03">
+        <field ref="helpdesk.model_helpdesk_ticket" name="res_model_id"/>
+        <field ref="helpdesk.ticket_demo_01" name="res_id"/>
+        <field ref="helpdesk.model_helpdesk_team" name="parent_res_model_id"/>
+        <field ref="helpdesk.helpdesk_team1" name="parent_res_id"/>
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field ref="base.partner_admin" name="rated_partner_id"/>
+        <field name="rating">3</field>
+        <field eval="True" name="consumed"/>
+        <field eval="(DateTime.now() - relativedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')" name="rated_on"/>
+        <field name="feedback">Helpful agent, waiting for spare hinge delivery.</field>
+    </record>
+    <record model="rating.rating" id="rating_demo_04">
+        <field ref="helpdesk.model_helpdesk_ticket" name="res_model_id"/>
+        <field ref="helpdesk.ticket_demo_12" name="res_id"/>
+        <field ref="helpdesk.model_helpdesk_team" name="parent_res_model_id"/>
+        <field ref="helpdesk.helpdesk_team_it" name="parent_res_id"/>
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field ref="base.partner_admin" name="rated_partner_id"/>
+        <field name="rating">5</field>
+        <field eval="True" name="consumed"/>
+        <field eval="(DateTime.now() - relativedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')" name="rated_on"/>
+        <field name="feedback">Quick remote fix, printing works reliably now.</field>
+    </record>
+    <record model="rating.rating" id="rating_demo_05">
+        <field ref="helpdesk.model_helpdesk_ticket" name="res_model_id"/>
+        <field ref="helpdesk.ticket_demo_03" name="res_id"/>
+        <field ref="helpdesk.model_helpdesk_team" name="parent_res_model_id"/>
+        <field ref="helpdesk.helpdesk_team1" name="parent_res_id"/>
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field ref="base.partner_demo" name="rated_partner_id"/>
+        <field name="rating">1</field>
+        <field eval="True" name="consumed"/>
+        <field eval="(DateTime.now() - relativedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')" name="rated_on"/>
+        <field name="feedback">Delivery arrived damaged and took two follow-ups to schedule a replacement.</field>
+    </record>
+
+</odoo>

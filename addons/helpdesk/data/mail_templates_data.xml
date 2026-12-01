@@ -1,0 +1,170 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- New Ticket Acknowledgement -->
+    <record model="mail.template" id="new_ticket_request_email_template">
+        <field name="name">Helpdesk: Ticket Received</field>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field name="subject">{{ object.display_name }}</field>
+        <field name="email_from">{{ (object.team_id.alias_email_from or user.email_formatted or '') }}</field>
+        <field name="email_to">{{ (not object.partner_id and object.partner_email or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or object.partner_name or 'there'"/>,</p>
+                <p>
+                    We have logged your support request
+                    <strong><t t-out="object.name"/></strong>
+                    (reference <strong>#<t t-out="object.ticket_ref"/></strong>)
+                    with our <t t-out="object.team_id.name"/> team.
+                </p>
+                <p>Reply directly to this email to share additional details or follow updates online:</p>
+                <p t-if="object.team_id.privacy_visibility == 'portal'">
+                    <a t-att-href="object.get_portal_url()"
+                       style="display:inline-block;padding:8px 16px;background-color:#714B67;color:#FFFFFF;text-decoration:none;border-radius:4px;">
+                        View Ticket
+                    </a>
+                </p>
+                <p>Best regards,<br/><t t-out="object.team_id.name"/></p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Solved Ticket Notification -->
+    <record model="mail.template" id="solved_ticket_request_email_template">
+        <field name="name">Helpdesk: Ticket Solved</field>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field name="subject">{{ object.display_name }} - Resolved</field>
+        <field name="email_from">{{ (object.team_id.alias_email_from or user.email_formatted or '') }}</field>
+        <field name="email_to">{{ (not object.partner_id and object.partner_email or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or object.partner_name or 'there'"/>,</p>
+                <p>
+                    Your support ticket <strong><t t-out="object.name"/> (#<t t-out="object.ticket_ref"/>)</strong>
+                    has been marked as <strong><t t-out="object.stage_id.name"/></strong>.
+                </p>
+                <p>If you still need assistance, please reply to this message and our team will reopen it.</p>
+                <p>Best regards,<br/><t t-out="object.team_id.name"/></p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Auto-Close Inactivity Reminder -->
+    <record model="mail.template" id="auto_close_reminder_email_template">
+        <field name="name">Helpdesk: Auto-Close Reminder</field>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field name="subject">Reminder: {{ object.display_name }} will close soon</field>
+        <field name="email_from">{{ (object.team_id.alias_email_from or user.email_formatted or '') }}</field>
+        <field name="email_to">{{ (not object.partner_id and object.partner_email or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or object.partner_name or 'there'"/>,</p>
+                <p>
+                    Your ticket <strong><t t-out="object.name"/> (#<t t-out="object.ticket_ref"/>)</strong>
+                    has had no recent activity and will automatically close in
+                    <strong><t t-out="object.team_id.auto_close_reminder_delay"/></strong> day(s).
+                </p>
+                <p>Reply to this email if you would like us to keep working on it.</p>
+                <p>Best regards,<br/><t t-out="object.team_id.name"/></p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Customer Satisfaction Rating Request -->
+    <record model="mail.template" id="rating_ticket_request_email_template">
+        <field name="name">Helpdesk: Customer Rating Request</field>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field name="subject">{{ object.company_id.name }}: How did we do on {{ object.display_name }}?</field>
+        <field name="email_from">{{ (object.team_id.alias_email_from or user.email_formatted or '') }}</field>
+        <field name="email_to">{{ (not object.partner_id and object.partner_email or '') }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <t t-set="access_token" t-value="object._rating_get_access_token()"/>
+                <p>Hello <t t-out="object.partner_id.name or object.partner_name or 'there'"/>,</p>
+                <p>
+                    Please take a moment to rate the support you received for
+                    <strong><t t-out="object.name"/> (#<t t-out="object.ticket_ref"/>)</strong>:
+                </p>
+                <table role="presentation" style="margin:16px 0;border-collapse:collapse;">
+                    <tr>
+                        <td style="padding:8px 16px;text-align:center;">
+                            <a t-attf-href="/rate/{{ access_token }}/5" style="text-decoration:none;color:#198754;font-weight:bold;">
+                                Satisfied (5/5)
+                            </a>
+                        </td>
+                        <td style="padding:8px 16px;text-align:center;">
+                            <a t-attf-href="/rate/{{ access_token }}/3" style="text-decoration:none;color:#d97706;font-weight:bold;">
+                                Okay (3/5)
+                            </a>
+                        </td>
+                        <td style="padding:8px 16px;text-align:center;">
+                            <a t-attf-href="/rate/{{ access_token }}/1" style="text-decoration:none;color:#dc3545;font-weight:bold;">
+                                Dissatisfied (1/5)
+                            </a>
+                        </td>
+                    </tr>
+                </table>
+                <p>Thank you for helping us improve.<br/><t t-out="object.team_id.name"/></p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Follower Invitation & Internal Creation / Conversion Templates -->
+    <record model="mail.template" id="ticket_invitation_follower">
+        <field name="name">Helpdesk: Follower Invitation</field>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field name="subject">You have been invited to follow {{ object.display_name }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>You have been added as a follower on ticket <strong><t t-out="object.display_name"/></strong>.</p>
+            </div>
+        </field>
+    </record>
+
+    <record model="mail.template" id="ticket_creation">
+        <field name="name">Helpdesk: Ticket Created Notification</field>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field name="subject">New ticket {{ object.display_name }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>A new support ticket <strong><t t-out="object.display_name"/></strong> has been created.</p>
+            </div>
+        </field>
+    </record>
+
+    <record model="mail.template" id="ticket_conversion_link">
+        <field name="name">Helpdesk: Ticket Conversion Link</field>
+        <field ref="helpdesk.model_helpdesk_ticket" name="model_id"/>
+        <field name="subject">Converted to ticket {{ object.display_name }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>This record was converted into ticket <strong><t t-out="object.display_name"/></strong>.</p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Attach Default Stage Templates -->
+    <record model="helpdesk.stage" id="stage_new">
+        <field ref="helpdesk.new_ticket_request_email_template" name="template_id"/>
+    </record>
+
+    <record model="helpdesk.stage" id="stage_solved">
+        <field ref="helpdesk.rating_ticket_request_email_template" name="rating_template_id"/>
+    </record>
+</odoo>

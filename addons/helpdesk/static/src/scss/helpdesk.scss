@@ -1,0 +1,208 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_field_helpdesk_rotting_statusbar_duration {
+    @extend .o_field_rotting_statusbar_duration;
+}
+
+.o_helpdesk_banner {
+    position: relative;
+    overflow: hidden;
+    padding: 0.75rem 1rem;
+
+    &.o_helpdesk_banner_sample {
+        .o_helpdesk_kpi_section {
+            opacity: 0.65;
+            pointer-events: none;
+        }
+    }
+
+    .o_helpdesk_sample_ribbon {
+        position: absolute;
+        top: 14px;
+        right: -34px;
+        width: 130px;
+        padding: 3px 0;
+        text-align: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #ffffff;
+        background-color: #714b67;
+        transform: rotate(45deg);
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    .o_helpdesk_kpi_table {
+        width: 100%;
+        table-layout: fixed;
+        border-collapse: separate;
+        border-spacing: 4px;
+
+        th,
+        td {
+            padding: 0;
+            vertical-align: middle;
+            height: 1px;
+        }
+    }
+
+    .o_helpdesk_row_label {
+        width: 24%;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding-right: 0.5rem;
+    }
+
+    .o_helpdesk_section_title {
+        font-size: 1.15rem;
+        font-weight: 600;
+        line-height: 1.2;
+    }
+
+    .o_helpdesk_kpi_tile {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        min-height: 40px;
+        padding: 0.35rem 0.5rem;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        text-align: center;
+        transition: filter 0.12s ease;
+
+        &.o_helpdesk_kpi_tile_tall {
+            min-height: 68px;
+            padding: 0.5rem 0.35rem;
+        }
+
+        &:hover:not(:disabled) {
+            filter: brightness(0.95);
+        }
+    }
+
+    .o_helpdesk_kpi_value {
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    .o_helpdesk_kpi_value_sm {
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+    }
+
+    .o_helpdesk_kpi_caption {
+        font-size: 0.78rem;
+        line-height: 1.15;
+        margin-top: 2px;
+        opacity: 0.92;
+    }
+
+    .o_helpdesk_kpi_stars {
+        position: absolute;
+        top: 4px;
+        right: 6px;
+        display: inline-flex;
+        gap: 1px;
+        font-size: 0.78rem;
+        color: #f3cc00;
+    }
+
+    .o_helpdesk_target_cell {
+        position: relative;
+        cursor: pointer;
+
+        .o_helpdesk_target_edit_icon {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.12s ease;
+        }
+
+        &:hover .o_helpdesk_target_edit_icon,
+        &:focus-within .o_helpdesk_target_edit_icon {
+            opacity: 0.75;
+        }
+
+        .o_helpdesk_target_input {
+            width: 100%;
+            max-width: 90px;
+            height: 28px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    }
+}
+
+.o_helpdesk_team_kanban {
+    --Kanban-padding: 1rem;
+
+    @media (min-width: 768px) {
+        --KanbanGroup-width: 420px;
+        --KanbanRecord-width: 420px;
+    }
+
+    .o_helpdesk_team_card_footer {
+        .o_helpdesk_team_counter {
+            color: inherit;
+
+            &:hover {
+                opacity: 0.85;
+            }
+        }
+    }
+}
+
+.o_helpdesk_sla_strip {
+    .o_helpdesk_sla_tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.25rem 0.65rem;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 500;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_helpdesk_banner {
+        padding: 0.5rem;
+
+        .o_helpdesk_section_title {
+            font-size: 1em;
+            margin-bottom: 0.25rem;
+        }
+
+        .o_helpdesk_row_label {
+            width: 26%;
+            font-size: 0.76rem;
+        }
+
+        .o_helpdesk_kpi_tile_tall {
+            min-height: 60px;
+        }
+
+        .o_helpdesk_kpi_value {
+            font-size: 0.95rem;
+        }
+
+        .o_helpdesk_kpi_caption {
+            font-size: 0.7rem;
+        }
+    }
+}

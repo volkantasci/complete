@@ -1,49 +1,73 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo.tests import TransactionCase, tagged
+from odoo.tests.common import TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
-class TestHelpdeskApp(TransactionCase):
-    """Verify helpdesk replaces the CE upsell stub with Complete's AGPL-3 app."""
+class TestHelpdeskInstall(TransactionCase):
+    def test_core_data_and_models_loaded(self):
+        team = self.env.ref("helpdesk.helpdesk_team1", raise_if_not_found=False)
+        self.assertTrue(team, "Default Customer Care team must exist")
+        self.assertEqual(team.name, "Customer Care")
 
-    def test_module_metadata_is_agpl_and_installable(self):
-        module = self.env["ir.module.module"].search(
-            [("name", "=", "helpdesk")], limit=1
-        )
-        self.assertTrue(module, "Module record helpdesk must exist")
-        self.assertEqual(module.state, "installed")
-        self.assertFalse(module.to_buy, "Enterprise upsell flag to_buy must be cleared")
-        self.assertEqual(module.license, "AGPL-3")
-        self.assertEqual(module.author, "Complete contributors")
-        self.assertTrue(module.application)
+        for xmlid in (
+            "helpdesk.stage_new",
+            "helpdesk.stage_in_progress",
+            "helpdesk.stage_on_hold",
+            "helpdesk.stage_solved",
+            "helpdesk.stage_cancelled",
+            "helpdesk.seq_helpdesk_ticket",
+            "helpdesk.ir_cron_auto_close_ticket",
+            "helpdesk.portal_helpdesk_ticket_entry",
+        ):
+            rec = self.env.ref(xmlid, raise_if_not_found=False)
+            self.assertTrue(rec, f"Expected XML ID {xmlid} to exist")
 
-    def test_bundled_dependencies_and_models_are_active(self):
-        expected_deps = [
-            "helpdesk_mgmt",
-            "helpdesk_mgmt_merge",
-            "helpdesk_mgmt_project",
-            "helpdesk_mgmt_rating",
-            "helpdesk_mgmt_sla",
-            "helpdesk_mgmt_timesheet",
-            "helpdesk_mgmt_fieldservice",
-            "helpdesk_type",
-            "complete_helpdesk_ai",
-        ]
-        installed = set(
-            self.env["ir.module.module"]
-            .search([("name", "in", expected_deps), ("state", "=", "installed")])
-            .mapped("name")
-        )
-        self.assertEqual(installed, set(expected_deps))
-
-        expected_models = [
+        for model_name in (
+            "helpdesk.team",
             "helpdesk.ticket",
-            "helpdesk.ticket.team",
-            "helpdesk.ticket.stage",
+            "helpdesk.stage",
             "helpdesk.sla",
-            "helpdesk.ticket.sla",
-        ]
-        for model_name in expected_models:
-            self.assertIn(model_name, self.env, f"Missing model {model_name}")
-            self.assertGreaterEqual(self.env[model_name].search_count([]), 0)
+            "helpdesk.sla.status",
+            "helpdesk.tag",
+            "helpdesk.tag.assignment",
+            "helpdesk.stage.delete.wizard",
+            "helpdesk.ticket.report.analysis",
+            "helpdesk.sla.report.analysis",
+        ):
+            self.assertIn(model_name, self.env)
+
+    def test_new_company_provisions_default_team(self):
+        new_company = self.env["res.company"].create({"name": "Nordic Support Corp"})
+        team = self.env["helpdesk.team"].search([("company_id", "=", new_company.id)], limit=1)
+        self.assertTrue(team)
+        self.assertEqual(team.name, "Customer Care")
+        self.assertTrue(team.stage_ids)
+
+    def test_dashboard_and_personal_targets(self):
+        dashboard = self.env["helpdesk.team"].retrieve_dashboard()
+        for key in (
+            "my_all",
+            "my_high",
+            "my_urgent",
+            "today",
+            "7days",
+            "helpdesk_target_closed",
+            "helpdesk_target_rating",
+            "helpdesk_target_success",
+            "helpdesk_sla_enable",
+            "show_demo",
+        ):
+            self.assertIn(key, dashboard)
+
+        self.env.user.write(
+            {
+                "helpdesk_target_closed": 9,
+                "helpdesk_target_rating": 4.8,
+                "helpdesk_target_success": 92.5,
+            }
+        )
+        updated = self.env["helpdesk.team"].retrieve_dashboard()
+        self.assertEqual(updated["helpdesk_target_closed"], 9)
+        self.assertAlmostEqual(updated["helpdesk_target_rating"], 4.8, places=1)
+        self.assertAlmostEqual(updated["helpdesk_target_success"], 92.5, places=1)

@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_partner_view_form_helpdesk">
+        <field name="name">complete.res.partner.form.helpdesk</field>
+        <field name="model" eval="'res.partner'"/>
+        <field ref="base.view_partner_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_helpdesk_ticket"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="confirmation_number"
+                    groups="helpdesk.group_helpdesk_user"
+                    invisible="ticket_count == 0"
+                >
+                    <field name="ticket_count" widget="statinfo" string="Tickets"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

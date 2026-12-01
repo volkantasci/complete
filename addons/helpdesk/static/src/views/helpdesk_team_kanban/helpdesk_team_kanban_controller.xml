@@ -1,0 +1,9 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="helpdesk.HelpdeskTeamKanbanView" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <xpath expr="//Layout/t[@t-component='this.props.Renderer']" position="before">
+            <HelpdeskDashboard/>
+        </xpath>
+    </t>
+</templates>

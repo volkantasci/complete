@@ -1,7 +1,7 @@
 # Complete Helpdesk AI Assistant
 
 AI ticket triage and customer reply drafting bridge between `complete_ai_gateway`
-and OCA `helpdesk_mgmt`.
+and Complete `helpdesk`.
 
 ## Features
 

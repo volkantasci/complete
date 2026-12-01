@@ -1,0 +1,146 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Stage List View -->
+    <record model="ir.ui.view" id="helpdesk_stage_view_tree">
+        <field name="name">complete.helpdesk.stage.list</field>
+        <field name="model" eval="'helpdesk.stage'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <list string="Stages" delete="0" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="team_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="template_id" optional="show"/>
+                <field name="rating_active" optional="show"/>
+                <field name="rating_template_id" optional="show"/>
+                <field name="rotting_threshold_days" optional="hide"/>
+                <field name="fold"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Stage Form View -->
+    <record model="ir.ui.view" id="helpdesk_stage_view_form">
+        <field name="name">complete.helpdesk.stage.form</field>
+        <field name="model" eval="'helpdesk.stage'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <form string="Stage" delete="0">
+                <sheet>
+                    <field name="active" invisible="True"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_helpdesk_ticket"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="confirmation_number"
+                        >
+                            <field name="ticket_count" widget="statinfo" string="Tickets"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g. Solved"/>
+                            <field name="template_id" options="{'no_create': False}"/>
+                            <label for="rotting_threshold_days" string="Rotting in"/>
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="rotting_threshold_days" class="oe_inline o_input_5ch"/>
+                                <span>days</span>
+                            </div>
+                            <field name="rating_active" widget="boolean_toggle"/>
+                            <field
+                                name="rating_template_id"
+                                invisible="not rating_active"
+                                required="rating_active"
+                            />
+                        </group>
+                        <group>
+                            <field name="team_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="fold"/>
+                            <field name="sequence" groups="base.group_no_one"/>
+                        </group>
+                    </group>
+
+                    <group string="Tooltips" groups="base.group_no_one">
+                        <field name="legend_normal"/>
+                        <field name="legend_done"/>
+                        <field name="legend_blocked"/>
+                    </group>
+
+                    <group string="Stage Description">
+                        <field name="description" nolabel="1" placeholder="Internal notes explaining this stage..."/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Stage Kanban View -->
+    <record model="ir.ui.view" id="helpdesk_stage_view_kanban">
+        <field name="name">complete.helpdesk.stage.kanban</field>
+        <field name="model" eval="'helpdesk.stage'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <kanban delete="0">
+                <field name="name"/>
+                <field name="fold"/>
+                <field name="ticket_count"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold fs-6"><field name="name"/></span>
+                            <span t-if="record.fold.raw_value" class="badge text-bg-secondary">Folded</span>
+                        </div>
+                        <field name="team_ids" widget="many2many_tags" options="{'color_field': 'color'}" class="mt-2"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Stage Search View -->
+    <record model="ir.ui.view" id="helpdesk_stage_view_search">
+        <field name="name">complete.helpdesk.stage.search</field>
+        <field name="model" eval="'helpdesk.stage'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <search string="Stages">
+                <field name="name"/>
+                <field name="team_ids"/>
+                <field name="template_id"/>
+                <field name="rating_template_id"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Stage Safe Delete Server Action -->
+    <record model="ir.actions.server" id="action_helpdesk_stage_delete_wizard">
+        <field name="name">Delete</field>
+        <field ref="helpdesk.model_helpdesk_stage" name="model_id"/>
+        <field ref="helpdesk.model_helpdesk_stage" name="binding_model_id"/>
+        <field name="binding_view_types" eval="'list,form,kanban'"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_unlink_wizard()</field>
+    </record>
+
+    <!-- Stages Action -->
+    <record model="ir.actions.act_window" id="helpdesk_stage_action">
+        <field name="name">Stages</field>
+        <field name="path" eval="'helpdesk-stages'"/>
+        <field name="res_model" eval="'helpdesk.stage'"/>
+        <field name="view_mode" eval="'list,form,kanban'"/>
+        <field ref="helpdesk.helpdesk_stage_view_search" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add a new pipeline stage
+            </p>
+            <p>
+                Configure workflow stages, automated entry emails, and customer rating triggers.
+            </p>
+        </field>
+    </record>
+</odoo>

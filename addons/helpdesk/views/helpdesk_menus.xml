@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_helpdesk_root_main" name="Helpdesk" sequence="90" web_icon="base,static/img/icons/helpdesk.png" action="helpdesk.helpdesk_team_dashboard_action_main" groups="helpdesk.group_helpdesk_user"/>
+
+    <menuitem id="helpdesk_menu_overview" name="Overview" sequence="5" parent="helpdesk.menu_helpdesk_root_main" action="helpdesk.helpdesk_team_dashboard_action_main" groups="helpdesk.group_helpdesk_user"/>
+
+    <menuitem id="helpdesk_ticket_menu_main" name="Tickets" sequence="10" parent="helpdesk.menu_helpdesk_root_main" groups="helpdesk.group_helpdesk_user"/>
+    <menuitem id="helpdesk_ticket_menu_my" name="My Tickets" sequence="10" parent="helpdesk.helpdesk_ticket_menu_main" action="helpdesk.helpdesk_ticket_action_main_my" groups="helpdesk.group_helpdesk_user"/>
+    <menuitem id="helpdesk_ticket_menu_all" name="All Tickets" sequence="20" parent="helpdesk.helpdesk_ticket_menu_main" action="helpdesk.helpdesk_ticket_action_main_tree" groups="helpdesk.group_helpdesk_user"/>
+
+    <menuitem id="helpdesk_menu_reporting" name="Reporting" sequence="20" parent="helpdesk.menu_helpdesk_root_main" groups="helpdesk.group_helpdesk_manager"/>
+    <menuitem id="helpdesk_ticket_report_menu_main" name="Tickets Analysis" sequence="10" parent="helpdesk.helpdesk_menu_reporting" action="helpdesk.helpdesk_ticket_analysis_action" groups="helpdesk.group_helpdesk_manager"/>
+    <menuitem id="helpdesk_sla_report_menu_main" name="SLA Status Analysis" sequence="20" parent="helpdesk.helpdesk_menu_reporting" action="helpdesk.helpdesk_sla_report_action" groups="helpdesk.group_use_sla"/>
+    <menuitem id="helpdesk_rating_menu_main" name="Customer Ratings" sequence="30" parent="helpdesk.helpdesk_menu_reporting" action="helpdesk.rating_rating_action_helpdesk" groups="helpdesk.group_helpdesk_manager"/>
+
+    <menuitem id="helpdesk_menu_config" name="Configuration" sequence="100" parent="helpdesk.menu_helpdesk_root_main" groups="helpdesk.group_helpdesk_manager"/>
+    <menuitem id="helpdesk_team_menu" name="Helpdesk Teams" sequence="0" parent="helpdesk.helpdesk_menu_config" action="helpdesk.helpdesk_team_action" groups="helpdesk.group_helpdesk_manager"/>
+    <menuitem id="helpdesk_stage_menu" name="Stages" sequence="3" parent="helpdesk.helpdesk_menu_config" action="helpdesk.helpdesk_stage_action" groups="base.group_no_one"/>
+    <menuitem id="helpdesk_sla_menu_main" name="SLA Policies" sequence="7" parent="helpdesk.helpdesk_menu_config" action="helpdesk.helpdesk_sla_action" groups="helpdesk.group_use_sla"/>
+    <menuitem id="helpdesk_tag_menu" name="Tags" sequence="15" parent="helpdesk.helpdesk_menu_config" action="helpdesk.helpdesk_tag_action" groups="base.group_no_one"/>
+    <menuitem id="helpdesk_canned_response_menu" name="Canned Responses" sequence="17" parent="helpdesk.helpdesk_menu_config" action="mail.mail_canned_response_action" groups="helpdesk.group_helpdesk_manager"/>
+    <menuitem id="helpdesk_activity_type_menu" name="Activity Types" sequence="20" parent="helpdesk.helpdesk_menu_config" action="helpdesk.helpdesk_activity_type_action" groups="base.group_no_one"/>
+</odoo>

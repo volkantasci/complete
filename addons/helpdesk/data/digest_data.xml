@@ -1,0 +1,62 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="digest.digest" id="digest.digest_digest_default">
+        <field eval="True" name="kpi_helpdesk_tickets_closed"/>
+    </record>
+
+    <record model="digest.tip" id="digest_tip_helpdesk_0">
+        <field name="name">Tip: Speed up replies with canned responses</field>
+        <field name="sequence">1500</field>
+        <field ref="helpdesk.group_helpdesk_user" name="group_id"/>
+        <field name="tip_description" type="html">
+            <div>
+                <p><strong>Reply faster with shortcuts:</strong> Type <code>::</code> inside any ticket chatter composer to insert pre-written canned responses.</p>
+            </div>
+        </field>
+    </record>
+
+    <record model="digest.tip" id="digest_tip_helpdesk_1">
+        <field name="name">Tip: Balance ticket workload automatically</field>
+        <field name="sequence">1600</field>
+        <field ref="helpdesk.group_helpdesk_user" name="group_id"/>
+        <field name="tip_description" type="html">
+            <div>
+                <p><strong>Auto-assign incoming requests:</strong> Enable Automatic Assignment on a Helpdesk Team to route new tickets by rotation, open load, or tag mappings.</p>
+            </div>
+        </field>
+    </record>
+
+    <record model="digest.tip" id="digest_tip_helpdesk_2">
+        <field name="name">Tip: Pause SLA timers while waiting on customers</field>
+        <field name="sequence">1700</field>
+        <field ref="helpdesk.group_helpdesk_user" name="group_id"/>
+        <field name="tip_description" type="html">
+            <div>
+                <p><strong>Keep SLA targets fair:</strong> Add waiting stages such as On Hold under Excluding Stages in your SLA policy so deadlines pause automatically.</p>
+            </div>
+        </field>
+    </record>
+
+    <record model="digest.tip" id="digest_tip_helpdesk_3">
+        <field name="name">Tip: Collect feedback automatically when tickets close</field>
+        <field name="sequence">1800</field>
+        <field ref="helpdesk.group_helpdesk_user" name="group_id"/>
+        <field name="tip_description" type="html">
+            <div>
+                <p><strong>Measure satisfaction effortlessly:</strong> Turn on Ask for Ratings on your Solved stage to send one-click rating links when tickets close.</p>
+            </div>
+        </field>
+    </record>
+
+    <record model="digest.tip" id="digest_tip_helpdesk_4">
+        <field name="name">Tip: Track personal daily goals from Overview</field>
+        <field name="sequence">1900</field>
+        <field ref="helpdesk.group_helpdesk_user" name="group_id"/>
+        <field name="tip_description" type="html">
+            <div>
+                <p><strong>Customize your KPI targets:</strong> Click any Daily Target cell on Helpdesk Overview to adjust your personal goals for closed tickets, SLA success, and ratings.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

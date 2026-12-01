@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="digest_digest_view_form_helpdesk">
+        <field name="name">complete.digest.digest.form.helpdesk</field>
+        <field name="model" eval="'digest.digest'"/>
+        <field ref="digest.digest_digest_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <xpath expr="//group[@name='kpis']" position="inside">
+                <group name="kpi_helpdesk" string="Helpdesk" groups="helpdesk.group_helpdesk_user">
+                    <field name="kpi_helpdesk_tickets_closed"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

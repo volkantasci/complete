@@ -1,0 +1,85 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Helpdesk-Tailored Customer Ratings Search View -->
+    <record model="ir.ui.view" id="rating_rating_view_search_helpdesk">
+        <field name="name">complete.rating.rating.search.helpdesk</field>
+        <field name="model" eval="'rating.rating'"/>
+        <field ref="rating.rating_rating_view_search" name="inherit_id"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <xpath expr="//field[@name='rated_partner_id']" position="attributes">
+                <attribute name="string">Assigned to</attribute>
+            </xpath>
+            <xpath expr="//field[@name='res_name']" position="attributes">
+                <attribute name="string">Ticket</attribute>
+            </xpath>
+            <xpath expr="//field[@name='parent_res_name']" position="attributes">
+                <attribute name="string">Helpdesk Team</attribute>
+            </xpath>
+            <xpath expr="//field[@name='res_name']" position="after">
+                <field name="feedback" string="Comment"/>
+            </xpath>
+            <xpath expr="//filter[@name='responsible']" position="attributes">
+                <attribute name="string">Assigned to</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='responsible']" position="after">
+                <filter string="Helpdesk Team" name="helpdesk_team" context="{'group_by': 'parent_res_name'}"/>
+            </xpath>
+            <xpath expr="//filter[@name='resource']" position="replace"/>
+            <xpath expr="//filter[@name='month']" position="attributes">
+                <attribute name="string">Rated On</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Reporting -> Customer Ratings Action -->
+    <record model="ir.actions.act_window" id="rating_rating_action_helpdesk">
+        <field name="name">Customer Ratings</field>
+        <field name="path" eval="'ticket-ratings'"/>
+        <field name="res_model" eval="'rating.rating'"/>
+        <field name="view_mode" eval="'kanban,list,pivot,graph,form'"/>
+        <field name="domain">[('res_model', '=', 'helpdesk.ticket'), ('consumed', '=', True), ('ticket_id', '!=', False)]</field>
+        <field ref="helpdesk.rating_rating_view_search_helpdesk" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No customer ratings yet
+            </p>
+            <p>
+                Customer satisfaction ratings submitted on tickets will appear here.
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="rating_rating_action_helpdesk_view_kanban">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode" eval="'kanban'"/>
+        <field ref="rating.rating_rating_view_kanban" name="view_id"/>
+        <field ref="helpdesk.rating_rating_action_helpdesk" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="rating_rating_action_helpdesk_view_list">
+        <field eval="2" name="sequence"/>
+        <field name="view_mode" eval="'list'"/>
+        <field ref="rating.rating_rating_view_tree" name="view_id"/>
+        <field ref="helpdesk.rating_rating_action_helpdesk" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="rating_rating_action_helpdesk_view_pivot">
+        <field eval="3" name="sequence"/>
+        <field name="view_mode" eval="'pivot'"/>
+        <field ref="rating.rating_rating_view_pivot" name="view_id"/>
+        <field ref="helpdesk.rating_rating_action_helpdesk" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="rating_rating_action_helpdesk_view_graph">
+        <field eval="4" name="sequence"/>
+        <field name="view_mode" eval="'graph'"/>
+        <field ref="rating.rating_rating_view_graph" name="view_id"/>
+        <field ref="helpdesk.rating_rating_action_helpdesk" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="rating_rating_action_helpdesk_view_form">
+        <field eval="5" name="sequence"/>
+        <field name="view_mode" eval="'form'"/>
+        <field ref="rating.rating_rating_view_form" name="view_id"/>
+        <field ref="helpdesk.rating_rating_action_helpdesk" name="act_window_id"/>
+    </record>
+</odoo>

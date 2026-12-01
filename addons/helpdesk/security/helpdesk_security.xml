@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_helpdesk">
+        <field name="name">Helpdesk</field>
+        <field ref="base.module_category_services" name="category_id"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record model="res.groups" id="group_use_sla">
+        <field name="name">Show SLA Policies</field>
+    </record>
+
+    <record model="res.groups" id="group_auto_assignment">
+        <field name="name">Auto Assignment</field>
+    </record>
+
+    <record model="res.groups" id="group_helpdesk_user">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field ref="res_groups_privilege_helpdesk" name="privilege_id"/>
+        <field eval="[(4, ref('base.group_user')), (4, ref('helpdesk.group_use_sla'))]" name="implied_ids"/>
+    </record>
+
+    <record model="res.groups" id="group_helpdesk_manager">
+        <field name="name">Administrator</field>
+        <field name="sequence">20</field>
+        <field ref="res_groups_privilege_helpdesk" name="privilege_id"/>
+        <field eval="[(4, ref('helpdesk.group_helpdesk_user')), (4, ref('mail.group_mail_canned_response_admin'))]" name="implied_ids"/>
+        <field eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" name="user_ids"/>
+    </record>
+
+    <record model="res.groups" id="base.default_user_group">
+        <field eval="[(4, ref('helpdesk.group_helpdesk_manager'))]" name="implied_ids"/>
+    </record>
+</odoo>

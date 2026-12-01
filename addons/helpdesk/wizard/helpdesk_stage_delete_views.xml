@@ -1,0 +1,94 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_helpdesk_stage_delete_wizard">
+        <field name="name">complete.helpdesk.stage.delete.wizard.form</field>
+        <field name="model" eval="'helpdesk.stage.delete.wizard'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <form string="Delete Stage">
+                <field name="stage_ids" invisible="True"/>
+                <field name="team_ids" invisible="True"/>
+                <field name="ticket_count" invisible="True"/>
+                <field name="stages_active" invisible="True"/>
+                <p invisible="ticket_count == 0">
+                    There are still <strong><field name="ticket_count" readonly="1" class="oe_inline"/></strong>
+                    ticket(s) in the selected stage(s). You can archive the stage(s) and their tickets
+                    instead of permanently deleting them.
+                </p>
+                <p invisible="ticket_count &gt; 0">
+                    Are you sure you want to delete the selected stage(s)?
+                </p>
+                <footer>
+                    <button
+                        name="action_archive"
+                        string="Archive Stage"
+                        type="object"
+                        class="btn-primary"
+                        invisible="ticket_count == 0 or not stages_active"
+                    />
+                    <button
+                        name="action_unlink"
+                        string="Delete"
+                        type="object"
+                        class="btn-primary"
+                        invisible="ticket_count &gt; 0"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_helpdesk_stage_delete_confirmation_wizard">
+        <field name="name">complete.helpdesk.stage.delete.confirmation.wizard.form</field>
+        <field name="model" eval="'helpdesk.stage.delete.wizard'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <form string="Archive Stage">
+                <field name="stage_ids" invisible="True"/>
+                <field name="ticket_count" invisible="True"/>
+                <p>
+                    The selected stage(s) are shared across multiple Helpdesk Teams:
+                </p>
+                <field name="team_ids" widget="many2many_tags" readonly="1"/>
+                <p class="mt-2">
+                    Archiving will archive the stage(s) and their tickets across all linked teams.
+                </p>
+                <footer>
+                    <button
+                        name="action_confirm"
+                        string="Archive Stage"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_helpdesk_stage_unarchive_wizard">
+        <field name="name">complete.helpdesk.stage.unarchive.wizard.form</field>
+        <field name="model" eval="'helpdesk.stage.delete.wizard'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <form string="Unarchive Tickets">
+                <field name="stage_ids" invisible="True"/>
+                <field name="ticket_count" invisible="True"/>
+                <p>
+                    Would you like to restore the archived tickets belonging to the unarchived stage(s)?
+                </p>
+                <footer>
+                    <button
+                        name="action_unarchive_ticket"
+                        string="Unarchive Tickets"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Keep Archived" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
