@@ -58,7 +58,7 @@
                     type="object"
                     string="Reminder"
                     icon="notifications"
-                    class="btn-link text-info"
+                    class="btn-link o_sign_action_link"
                     invisible="state != 'sent'"
                 />
                 <button
@@ -66,7 +66,7 @@
                     type="object"
                     string="Sign"
                     icon="edit_square"
-                    class="btn-link text-info"
+                    class="btn-link o_sign_action_link"
                     invisible="not need_my_signature"
                 />
                 <button
@@ -74,7 +74,7 @@
                     type="object"
                     string="Details"
                     icon="info"
-                    class="btn-link text-info"
+                    class="btn-link o_sign_action_link"
                     invisible="state != 'canceled'"
                 />
                 <button
@@ -82,7 +82,7 @@
                     type="object"
                     string="Download"
                     icon="download"
-                    class="btn-link text-info"
+                    class="btn-link o_sign_action_link"
                     invisible="state != 'signed'"
                 />
             </list>
@@ -260,17 +260,22 @@
                             />
                             <field name="validity"/>
                             <label for="reminder_enabled" string="Reminder"/>
-                            <div class="d-flex align-items-center gap-2">
-                                <field name="reminder_enabled" widget="boolean_toggle" nolabel="1"/>
-                                <span invisible="not reminder_enabled">Send a reminder every</span>
+                            <div class="o_row d-flex align-items-center gap-2 flex-nowrap">
+                                <field
+                                    name="reminder_enabled"
+                                    widget="boolean_toggle"
+                                    nolabel="1"
+                                    class="w-auto mb-0 flex-shrink-0"
+                                />
+                                <span class="text-nowrap" invisible="not reminder_enabled">Send a reminder every</span>
                                 <field
                                     name="reminder"
                                     nolabel="1"
-                                    class="oe_inline"
-                                    style="max-width: 50px;"
+                                    class="oe_inline text-center"
+                                    style="width: 48px; flex: 0 0 48px;"
                                     invisible="not reminder_enabled"
                                 />
-                                <span invisible="not reminder_enabled">days.</span>
+                                <span class="text-nowrap" invisible="not reminder_enabled">days.</span>
                             </div>
                             <field name="reference_doc"/>
                         </group>
@@ -293,7 +298,7 @@
                                         type="object"
                                         string="Resend"
                                         icon="check_box"
-                                        class="btn-link text-info"
+                                        class="btn-link o_sign_action_link"
                                         invisible="state != 'sent'"
                                     />
                                 </list>

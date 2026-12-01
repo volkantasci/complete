@@ -47,7 +47,13 @@
                             Send
                         </button>
                         <Dropdown>
-                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split"/>
+                            <button
+                                type="button"
+                                class="btn btn-primary btn-sm o_sign_mobile_split_toggle"
+                                aria-label="More send options"
+                            >
+                                <i class="oi text-white" style="font-size: 16px;" data-icon="keyboard_arrow_down"/>
+                            </button>
                             <t t-set-slot="content">
                                 <DropdownItem onSelected="() => this.onSend(true)">Sign Now</DropdownItem>
                                 <DropdownItem
@@ -119,7 +125,7 @@
                     <div class="d-flex align-items-center gap-1 flex-wrap">
                         <t t-foreach="this.state.tpl.tag_ids or []" t-as="tg" t-key="tg.id">
                             <span
-                                t-attf-class="badge rounded-pill o_tag_color_{{tg.color or 0}} d-inline-flex align-items-center gap-1"
+                                t-attf-class="o_tag o_badge badge rounded-pill o_sign_tag_pill o_tag_color_{{tg.color or 0}} d-inline-flex align-items-center gap-1"
                             >
                                 <span t-out="tg.name"/>
                                 <i

@@ -134,6 +134,20 @@ class SignTemplate(models.Model):
     )
     model_name = fields.Char(related="model_id.model", string="Model Name", readonly=True)
     message = fields.Html(string="Message")
+    create_month_year = fields.Char(
+        string="Created Month",
+        compute="_compute_create_month_year",
+    )
+
+    @api.depends("create_date")
+    def _compute_create_month_year(self):
+        for rec in self:
+            dt = (
+                fields.Datetime.context_timestamp(rec, rec.create_date)
+                if rec.create_date
+                else None
+            )
+            rec.create_month_year = dt.strftime("%b %Y") if dt else ""
 
     @api.depends("document_ids.sign_item_ids.responsible_id")
     def _compute_sign_item_role_ids(self):

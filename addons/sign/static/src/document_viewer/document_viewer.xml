@@ -83,7 +83,7 @@
                     <div class="d-none d-xl-flex align-items-center gap-2">
                         <span class="small text-muted fw-medium">Tags</span>
                         <t t-foreach="this.state.doc.tag_ids or []" t-as="tg" t-key="tg.id">
-                            <span t-attf-class="badge rounded-pill o_tag_color_{{tg.color or 0}}" t-out="tg.name"/>
+                            <span t-attf-class="o_tag o_badge badge rounded-pill o_sign_tag_pill o_tag_color_{{tg.color or 0}}" t-out="tg.name"/>
                         </t>
                     </div>
 

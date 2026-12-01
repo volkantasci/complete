@@ -131,6 +131,7 @@
                     data-string="Sign"
                     string="Sign"
                     name="sign"
+                    logo="/base/static/img/icons/sign.png"
                     groups="sign.group_sign_manager"
                 >
                     <block title="Sign Settings" name="sign_settings">

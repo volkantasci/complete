@@ -10,6 +10,38 @@
     background: #f8f9fa;
     color: #212529;
     overflow: hidden;
+
+    .btn-primary {
+        background-color: #714b67;
+        border-color: #714b67;
+        color: #ffffff;
+
+        &:hover,
+        &:focus {
+            background-color: #5e3d55;
+            border-color: #56374e;
+            color: #ffffff;
+        }
+    }
+
+    .btn-secondary {
+        background-color: #e9ecef;
+        border-color: #ced4da;
+        color: #212529;
+
+        &:hover,
+        &:focus {
+            background-color: #dde2e6;
+            border-color: #bfc6cd;
+            color: #212529;
+        }
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        border-color: #dc3545;
+        color: #ffffff;
+    }
 }
 
 .o_sign_public_header {

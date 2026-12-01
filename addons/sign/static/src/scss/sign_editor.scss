@@ -268,6 +268,13 @@ $sign-role-palettes: (
         display: flex;
         align-items: center;
         gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+    }
+
+    .o_sign_pdf_page_count {
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .o_sign_pdf_tb_btn {
@@ -620,46 +627,85 @@ $sign-role-palettes: (
     }
 }
 
-/* Signature Security Frame Preview (11-signer-adopt-modal.png) */
-.o_sign_security_frame_wrap {
-    position: relative;
-    padding: 18px 14px 18px 22px;
+/* Soft Secondary Warm Peach Action Button (11-signer-adopt-modal.png, 12-signer-completed.png) */
+.o_sign_btn_soft {
+    background-color: #f6d4a7;
+    border: 1px solid #ecc28a;
+    color: #212529;
+    font-weight: 500;
+
+    &:hover,
+    &:focus {
+        background-color: #efc186;
+        border-color: #e4af6c;
+        color: #212529;
+    }
+}
+
+/* Control Bar Tag Pills & Mobile Split Dropdown Caret (04, 08, 16, 20) */
+.o_sign_control_bar .o_sign_tag_pill {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
+.o_sign_mobile_split_toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+    border-left: 1px solid rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Signature Security Frame Canvas Box (11-signer-adopt-modal.png) */
+.o_sign_frame_checkbox:checked {
+    background-color: #714b67;
+    border-color: #714b67;
+}
+
+.o_sign_frame_canvas_box {
     background: #ffffff;
+    padding: 24px 18px 24px 28px;
 
     &.o_frame_enabled {
         &::before {
             content: "";
             position: absolute;
-            left: 10px;
-            top: 12px;
-            bottom: 12px;
-            width: 34px;
-            border-left: 2px solid #17a2b8;
-            border-top: 2px solid #17a2b8;
-            border-bottom: 2px solid #17a2b8;
+            left: 14px;
+            top: 16px;
+            bottom: 16px;
+            width: 58px;
+            border-left: 2px solid #2b9eb3;
+            border-top: 2px solid #2b9eb3;
+            border-bottom: 2px solid #2b9eb3;
             border-radius: 10px 0 0 10px;
             pointer-events: none;
+            z-index: 2;
         }
     }
 
     .o_sign_frame_top_lbl {
         position: absolute;
-        top: 4px;
-        left: 50px;
-        font-size: 12px;
+        top: 6px;
+        left: 78px;
+        font-size: 13px;
         font-weight: 600;
-        color: #17a2b8;
+        color: #2b9eb3;
         pointer-events: none;
+        z-index: 2;
     }
 
     .o_sign_frame_hash_lbl {
         position: absolute;
-        bottom: 4px;
-        left: 50px;
+        bottom: 6px;
+        left: 78px;
         font-family: monospace;
-        font-size: 12px;
-        color: #17a2b8;
+        font-size: 13px;
+        color: #2b9eb3;
         pointer-events: none;
+        z-index: 2;
     }
 }
 

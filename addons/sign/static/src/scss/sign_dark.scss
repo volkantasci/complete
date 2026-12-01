@@ -7,11 +7,22 @@
         background: #1f232c;
     }
 
-    .o_kanban_record {
+    .o_kanban_record:not(.o_kanban_ghost) {
         background: #2e3340;
         border-color: #3e4454;
         color: #e9ecef;
     }
+
+    .o_kanban_record.o_kanban_ghost {
+        background: transparent !important;
+        border-color: transparent !important;
+    }
+}
+
+.o_list_renderer button.o_sign_action_link,
+.o_sign_action_link,
+.o_sign_kpi_count {
+    color: #4cc2c8 !important;
 }
 
 .o_sign_kanban_signers {
@@ -40,7 +51,7 @@
     }
 }
 
-.o_sign_template_kanban .o_kanban_record {
+.o_sign_template_kanban .o_kanban_record:not(.o_kanban_ghost) {
     background: #2e3340;
     border-color: #3e4454;
     color: #e9ecef;

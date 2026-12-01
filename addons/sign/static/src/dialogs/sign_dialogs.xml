@@ -1,46 +1,56 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
+    <!-- Extended NameAndSignature with inline Frame checkbox & canvas-only security bracket (11-signer-adopt-modal.png) -->
+    <t t-name="sign.NameAndSignature" t-inherit="web.NameAndSignature" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('division')]" position="after">
+            <div class="col-auto d-flex align-items-center me-2 o_sign_frame_toggle_col">
+                <label class="form-check-label d-inline-flex align-items-center gap-1 small mb-0 cursor-pointer">
+                    <input
+                        type="checkbox"
+                        class="form-check-input mt-0 o_sign_frame_checkbox"
+                        t-att-checked="this.props.signature.useFrame"
+                        t-on-change="(ev) => this.props.signature.useFrame = ev.target.checked"
+                    />
+                    <span>Frame</span>
+                </label>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_web_sign_signature_container')]" position="attributes">
+            <attribute name="t-att-class">{ 'o_sign_frame_canvas_box': true, 'o_frame_enabled': !!this.props.signature.useFrame }</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_web_sign_signature_container')]" position="inside">
+            <span t-if="this.props.signature.useFrame" class="o_sign_frame_top_lbl">
+                Signed with Complete Sign
+            </span>
+            <span
+                t-if="this.props.signature.useFrame and this.props.signature.shortHash"
+                class="o_sign_frame_hash_lbl"
+                t-out="this.props.signature.shortHash"
+            />
+        </xpath>
+    </t>
+
     <!-- Signature / Initials Adoption Modal (S7 / 11-signer-adopt-modal.png) -->
     <t t-name="sign.AdoptSignatureModal">
         <div class="o_sign_modal_backdrop" t-on-click.self="this.props.onClose">
             <div class="o_sign_modal_card o_sign_adopt_modal">
-                <div class="d-flex align-items-center justify-content-between px-4 py-3 border-bottom">
+                <div class="d-flex align-items-center justify-content-between px-4 py-3">
                     <h4 class="modal-title fs-5 mb-0" t-out="this.modalTitle"/>
                     <button type="button" class="btn-close" aria-label="Close" t-on-click="this.props.onClose"/>
                 </div>
-                <div class="px-4 py-3">
-                    <div class="d-flex justify-content-end align-items-center mb-1">
-                        <label class="form-check-label d-inline-flex align-items-center gap-2 small cursor-pointer">
-                            <input
-                                type="checkbox"
-                                class="form-check-input mt-0"
-                                t-att-checked="this.state.useFrame"
-                                t-on-change="(ev) => this.toggleFrame(ev.target.checked)"
-                            />
-                            <span>Frame</span>
-                        </label>
-                    </div>
-                    <div
-                        class="o_sign_security_frame_wrap rounded"
-                        t-att-class="{ 'o_frame_enabled': this.state.useFrame }"
-                    >
-                        <span t-if="this.state.useFrame" class="o_sign_frame_top_lbl">
-                            Signed with Complete Sign
-                        </span>
-                        <NameAndSignature
-                            signature="this.signature"
-                            signatureType="this.props.signatureType or 'signature'"
-                            fontColor="'#1a2d7c'"
-                        />
-                        <span t-if="this.state.useFrame and this.shortHash" class="o_sign_frame_hash_lbl" t-out="this.shortHash"/>
-                    </div>
+                <div class="px-4 pb-3">
+                    <SignNameAndSignature
+                        signature="this.signature"
+                        signatureType="this.props.signatureType or 'signature'"
+                        fontColor="'#00008b'"
+                    />
                     <p class="small text-muted mt-3 mb-0">
-                        By signing, I confirm that this electronic signature represents my binding intent to sign the document on par with a handwritten signature.
+                        By signing, I agree that the chosen signature/initials will be a valid electronic representation of my handwritten signature/initials for all purposes when used on documents, including legally binding contracts.
                     </p>
                     <div t-if="this.state.error" class="alert alert-danger py-2 small mt-2 mb-0" t-out="this.state.error"/>
                 </div>
-                <div class="d-flex align-items-center gap-2 px-4 py-3 border-top">
+                <div class="d-flex align-items-center gap-2 px-4 pb-4 pt-1">
                     <button
                         type="button"
                         class="btn btn-primary"
@@ -48,12 +58,12 @@
                     >Sign all</button>
                     <button
                         type="button"
-                        class="btn btn-warning text-dark"
+                        class="btn o_sign_btn_soft"
                         t-on-click="() => this.onConfirm(false)"
                     >Sign</button>
                     <button
                         type="button"
-                        class="btn btn-secondary"
+                        class="btn o_sign_btn_soft"
                         t-on-click="this.props.onClose"
                     >Discard</button>
                 </div>
@@ -106,7 +116,7 @@
                                 </div>
                                 <div class="d-flex gap-2">
                                     <a t-att-href="odoc.sign_url" class="btn btn-primary btn-sm">Sign</a>
-                                    <a t-att-href="odoc.sign_url" class="btn btn-secondary btn-sm">View</a>
+                                    <a t-att-href="odoc.sign_url" class="btn o_sign_btn_soft btn-sm">View</a>
                                 </div>
                             </div>
                         </t>

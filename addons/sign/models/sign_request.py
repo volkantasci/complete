@@ -100,9 +100,13 @@ class SignRequest(models.Model):
         "sign_request_id",
         string="Request Documents",
     )
-    nb_wait = fields.Integer(string="Pending Signers", compute="_compute_progress", store=True)
-    nb_closed = fields.Integer(string="Completed Signers", compute="_compute_progress", store=True)
-    nb_total = fields.Integer(string="Total Signers", compute="_compute_progress", store=True)
+    nb_wait = fields.Integer(
+        string="Pending Signers", compute="_compute_signer_counts", store=True
+    )
+    nb_closed = fields.Integer(
+        string="Completed Signers", compute="_compute_signer_counts", store=True
+    )
+    nb_total = fields.Integer(string="Total Signers", compute="_compute_signer_counts", store=True)
     progress = fields.Char(string="Progress", compute="_compute_progress")
     start_sign = fields.Boolean(string="Signing Started", compute="_compute_progress")
     integrity = fields.Boolean(
@@ -223,17 +227,18 @@ class SignRequest(models.Model):
             rec.template_document_ids = rec.template_id.document_ids
 
     @api.depends("request_item_ids.state")
-    def _compute_progress(self):
+    def _compute_signer_counts(self):
         for rec in self:
             items = rec.request_item_ids
-            total = len(items)
-            closed = len(items.filtered(lambda i: i.state == "completed"))
-            wait = len(items.filtered(lambda i: i.state == "sent"))
-            rec.nb_total = total
-            rec.nb_closed = closed
-            rec.nb_wait = wait
-            rec.progress = f"{closed} / {total}"
-            rec.start_sign = closed > 0
+            rec.nb_total = len(items)
+            rec.nb_closed = len(items.filtered(lambda i: i.state == "completed"))
+            rec.nb_wait = len(items.filtered(lambda i: i.state == "sent"))
+
+    @api.depends("nb_closed", "nb_total")
+    def _compute_progress(self):
+        for rec in self:
+            rec.progress = f"{rec.nb_closed} / {rec.nb_total}"
+            rec.start_sign = rec.nb_closed > 0
 
     @api.depends("sign_log_ids", "sign_log_ids.log_hash", "request_item_ids.sign_item_value_ids")
     def _compute_integrity(self):
@@ -388,7 +393,6 @@ class SignRequest(models.Model):
             )
             # Pre-populate read-only (constant) items
             rec._populate_constant_items()
-            rec.message_post(body=_("Signature Request created"))
             if rec.state == "sent" and not self.env.context.get("no_sign_mail"):
                 rec.send_signature_accesses()
         return records

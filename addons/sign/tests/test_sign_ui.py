@@ -19,6 +19,24 @@ const waitFor = (fn, label, ms = 18000) =>
         };
         tick();
     });
+const waitForPaintedPdfCanvas = (label) =>
+    waitFor(() => {
+        const canvas = document.querySelector("canvas.o_sign_pdf_page_canvas");
+        if (!canvas || canvas.width <= 300 || canvas.height <= 200) {
+            return null;
+        }
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return null;
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let nonWhite = 0;
+        for (let i = 0; i < data.length; i += 64) {
+            if (data[i] < 245 || data[i + 1] < 245 || data[i + 2] < 245) {
+                nonWhite++;
+                if (nonWhite > 20) return canvas;
+            }
+        }
+        return null;
+    }, label, 20000);
 """
 
 
@@ -196,6 +214,13 @@ class TestSignUI(HttpCase):
                 () => document.querySelector(".o_sign_kanban_signers"),
                 "Kanban signer checklist"
             );
+            const ghost = document.querySelector(".o_sign_request_kanban .o_kanban_ghost");
+            if (ghost) {{
+                const gStyle = getComputedStyle(ghost);
+                if (gStyle.borderTopWidth !== "0px" && gStyle.borderTopStyle !== "none") {{
+                    throw new Error("Kanban ghost card must not draw borders");
+                }}
+            }}
 
             const reqLinks = Array.from(
                 document.querySelectorAll(".o_sign_request_card_body a")
@@ -207,10 +232,7 @@ class TestSignUI(HttpCase):
                 () => document.querySelector(".o_sign_doc_viewer_shell"),
                 "Backend Document Preview"
             );
-            await waitFor(
-                () => document.querySelector(".o_sign_pdf_page_canvas"),
-                "PDF.js canvas"
-            );
+            await waitForPaintedPdfCanvas("Painted Document Preview PDF.js canvas");
 
             const cogBtn = await waitFor(
                 () => document.querySelector(".o_sign_doc_viewer_shell .o_sign_cog_btn"),
@@ -330,10 +352,7 @@ class TestSignUI(HttpCase):
                 () => document.querySelector(".o_sign_editor_shell"),
                 "Template Editor"
             );
-            await waitFor(
-                () => document.querySelector(".o_sign_pdf_page_canvas"),
-                "Editor PDF canvas"
-            );
+            await waitForPaintedPdfCanvas("Painted Editor PDF.js canvas");
             const paletteTiles = document.querySelectorAll(
                 ".o_sign_palette_grid .o_sign_field_tile"
             );
@@ -402,10 +421,18 @@ class TestSignUI(HttpCase):
                 () => document.querySelector(".o_sign_public_header"),
                 "Public Sign header"
             );
-            await waitFor(
-                () => document.querySelector(".o_sign_pdf_page_canvas"),
-                "Public PDF.js canvas"
-            );
+            const pubOptBtn = document.querySelector(".o_sign_public_header button.btn-primary");
+            if (!pubOptBtn) {{
+                throw new Error("Missing Options primary button on public signer header");
+            }}
+            const optBg = getComputedStyle(pubOptBtn).backgroundColor;
+            if (!optBg || optBg === "rgba(0, 0, 0, 0)" || optBg === "transparent") {{
+                throw new Error(
+                    "Public signer Options button must have filled primary background, got: " +
+                        optBg
+                );
+            }}
+            await waitForPaintedPdfCanvas("Painted Public PDF.js canvas");
             const arrow = await waitFor(
                 () => document.querySelector(".o_sign_arrow_ribbon"),
                 "CLICK TO START arrow"
@@ -428,8 +455,13 @@ class TestSignUI(HttpCase):
             if (!adoptModal.textContent.includes("Adopt Your Signature")) {{
                 throw new Error("Missing Adopt Your Signature title");
             }}
-            if (!adoptModal.textContent.includes("Frame")) {{
-                throw new Error("Missing Frame toggle in Adopt modal");
+            if (!adoptModal.querySelector(".card-header .o_sign_frame_checkbox")) {{
+                throw new Error("Frame checkbox must live inline in NameAndSignature card-header");
+            }}
+            const frameBoxSel =
+                ".o_web_sign_signature_container.o_sign_frame_canvas_box.o_frame_enabled";
+            if (!adoptModal.querySelector(frameBoxSel)) {{
+                throw new Error("Security frame bracket must scope strictly to canvas box");
             }}
             await new Promise((r) => setTimeout(r, 400));
             const btns = Array.from(adoptModal.querySelectorAll("button"));

@@ -5,9 +5,13 @@
 import { Component, proxy, t, useProps } from "@odoo/owl";
 import { NameAndSignature } from "@web/core/signature/name_and_signature";
 
+export class SignNameAndSignature extends NameAndSignature {
+    static template = "sign.NameAndSignature";
+}
+
 export class AdoptSignatureModal extends Component {
     static template = "sign.AdoptSignatureModal";
-    static components = { NameAndSignature };
+    static components = { SignNameAndSignature };
 
     props = useProps({
         defaultName: t.string().optional(),
@@ -21,9 +25,10 @@ export class AdoptSignatureModal extends Component {
         this.signature = proxy({
             name: this.props.defaultName || "",
             isSignatureEmpty: false,
+            useFrame: true,
+            shortHash: this.shortHash,
         });
         this.state = proxy({
-            useFrame: true,
             error: "",
         });
     }
@@ -39,12 +44,8 @@ export class AdoptSignatureModal extends Component {
         return h ? `${h.slice(0, 10)}...` : "";
     }
 
-    toggleFrame(checked) {
-        this.state.useFrame = Boolean(checked);
-    }
-
     _buildFramedDataUrl(rawDataUrl) {
-        if (!this.state.useFrame) {
+        if (!this.signature.useFrame) {
             return Promise.resolve("");
         }
         return new Promise((resolve) => {
@@ -98,7 +99,7 @@ export class AdoptSignatureModal extends Component {
         this.props.onAdopt({
             signature: rawImg,
             frame_value: frameImg,
-            frame_has_hash: this.state.useFrame,
+            frame_has_hash: !!this.signature.useFrame,
             signAll: Boolean(signAll),
         });
     }
