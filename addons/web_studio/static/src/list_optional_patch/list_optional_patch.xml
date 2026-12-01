@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-inherit="web.ListRenderer" t-inherit-mode="extension">
-        <xpath expr="//Dropdown[@menuClass=&quot;'o_optional_columns_dropdown'&quot;]/t[@t-set-slot='content']" position="inside">
+        <xpath expr="//div[contains(@class, 'o_optional_columns')]//t[@t-set-slot='content']" position="inside">
             <t t-if="this.canOpenStudioFromList">
                 <div role="separator" class="dropdown-divider"/>
                 <DropdownItem class="'o_studio_add_custom_field_item text-primary fw-medium'" onSelected="() => this.onOpenStudioAddCustomField()">

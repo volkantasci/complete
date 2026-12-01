@@ -8,11 +8,15 @@
                 <t t-foreach="this.parsed.statButtons" t-as="sb" t-key="sb.key">
                     <button
                         type="button"
-                        class="btn btn-outline-secondary btn-sm o_studio_editable_node"
-                        t-att-class="{ 'o_studio_selected': this.isSelected(sb.xpath) }"
+                        class="btn btn-outline-secondary btn-sm o_studio_editable_node d-inline-flex align-items-center gap-1"
+                        t-att-class="{
+                            'o_studio_selected': this.isSelected(sb.xpath),
+                            'o_studio_invisible_preview': sb.isInvisible,
+                        }"
                         t-on-click.stop="() => this.props.onSelectNode(sb)"
                     >
-                        <i t-if="sb.attrs.icon" t-att-class="'fa me-1 ' + sb.attrs.icon"/>
+                        <i t-if="sb.oiIcon" class="oi" t-att-data-icon="sb.oiIcon"/>
+                        <span t-if="sb.countVal !== null" class="fw-semibold" t-out="sb.countVal"/>
                         <span t-out="sb.label"/>
                     </button>
                 </t>
@@ -174,11 +178,11 @@
                         <li class="nav-item ms-1">
                             <button
                                 type="button"
-                                class="btn btn-sm btn-outline-secondary"
+                                class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center justify-content-center"
                                 title="Add tab"
                                 t-on-click="this.props.onAddTab"
                             >
-                                <i class="fa fa-plus"/>
+                                <i class="oi" data-icon="add"/>
                             </button>
                         </li>
                     </ul>
@@ -187,25 +191,52 @@
                         <t t-foreach="this.activePage.fields" t-as="pf" t-key="pf.key">
                             <div
                                 t-if="pf.isOne2Many"
-                                class="o_studio_editable_node border rounded p-2 mb-2"
+                                class="o_studio_editable_node border rounded p-2 mb-3"
                                 t-att-class="{ 'o_studio_selected': this.isSelected(pf.xpath) }"
                                 t-on-click.stop="() => this.props.onSelectNode(pf)"
                             >
-                                <div class="small fw-semibold text-muted mb-2" t-out="pf.label"/>
                                 <table class="table table-sm mb-0 small">
                                     <thead>
                                         <tr>
-                                            <t t-foreach="pf.subColumns" t-as="sc" t-key="sc">
-                                                <th t-out="sc"/>
+                                            <t t-foreach="pf.subColumns" t-as="sc" t-key="sc.name">
+                                                <th t-out="sc.label"/>
                                             </t>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
+                                        <t t-set="o2mRows" t-value="this.getO2mRows(pf)"/>
+                                        <t t-if="o2mRows.length">
+                                            <t t-foreach="o2mRows" t-as="orow" t-key="orow.id or orow_index">
+                                                <tr>
+                                                    <t t-foreach="pf.subColumns" t-as="sc" t-key="sc.name">
+                                                        <td t-out="this.formatO2mCell(orow, sc)"/>
+                                                    </t>
+                                                </tr>
+                                            </t>
+                                        </t>
+                                        <tr t-else="">
                                             <td t-att-colspan="pf.subColumns.length or 1" class="text-muted">
                                                 <t t-out="this.formatO2mSummary(pf)"/>
                                             </td>
                                         </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div
+                                t-elif="pf.isTaxTotals"
+                                class="o_studio_editable_node d-flex justify-content-end mb-2"
+                                t-att-class="{ 'o_studio_selected': this.isSelected(pf.xpath) }"
+                                t-on-click.stop="() => this.props.onSelectNode(pf)"
+                            >
+                                <t t-set="taxRows" t-value="this.formatTaxTotals(pf)"/>
+                                <table t-if="taxRows.length" class="table table-sm table-borderless mb-0 small" style="width: 260px;">
+                                    <tbody>
+                                        <t t-foreach="taxRows" t-as="tr" t-key="tr.key">
+                                            <tr t-att-class="{ 'border-top fw-bold fs-6': tr.bold }">
+                                                <td class="text-end text-muted pe-3" t-out="tr.label"/>
+                                                <td class="text-end" t-out="tr.value"/>
+                                            </tr>
+                                        </t>
                                     </tbody>
                                 </table>
                             </div>
@@ -231,15 +262,17 @@
                         />
                     </div>
                 </div>
-            </div>
 
-            <!-- Add Chatter hover hook (S4) -->
-            <div
-                t-if="!this.parsed.hasChatter"
-                class="o_studio_add_chatter_bar"
-                t-on-click="this.props.onAddChatter"
-            >
-                + Add Chatter
+                <!-- Chatter Drop Hook when model has no chatter yet -->
+                <div t-if="!this.parsed.hasChatter" class="mt-4 pt-3 border-top text-center">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm"
+                        t-on-click="this.props.onAddChatter"
+                    >
+                        + Add Chatter
+                    </button>
+                </div>
             </div>
         </div>
     </t>

@@ -18,7 +18,7 @@
                             t-att-class="{ 'o_locked': row.isRoot }"
                             title="Drag to reorder or nest"
                         >
-                            <i class="fa fa-bars"/>
+                            <i class="oi" data-icon="drag_indicator"/>
                         </div>
                         <div class="o_studio_menu_label" t-out="row.name"/>
                         <button
@@ -28,7 +28,7 @@
                             aria-label="Edit menu"
                             t-on-click="() => this.onEditRow(row)"
                         >
-                            <i class="fa fa-pencil-square-o"/>
+                            <i class="oi" data-icon="edit_square"/>
                         </button>
                         <button
                             type="button"
@@ -38,7 +38,7 @@
                             t-att-disabled="row.isRoot ? 'disabled' : undefined"
                             t-on-click="() => this.onDeleteRow(row)"
                         >
-                            <i class="fa fa-trash-o"/>
+                            <i class="oi" data-icon="delete"/>
                         </button>
                     </div>
                 </t>
@@ -62,9 +62,9 @@
                             Discard
                         </button>
                     </div>
-                    <button type="button" class="btn btn-outline-secondary" t-on-click="this.onNewMenu">
-                        <i class="fa fa-plus-circle me-1"/>
-                        New Menu
+                    <button type="button" class="btn btn-outline-secondary d-inline-flex align-items-center gap-1" t-on-click="this.onNewMenu">
+                        <i class="oi" data-icon="add_circle"/>
+                        <span>New Menu</span>
                     </button>
                 </div>
             </t>

@@ -60,7 +60,10 @@ export class ListCanvas extends Component {
             const hidden =
                 attrs.column_invisible === "1" ||
                 attrs.column_invisible === "True" ||
-                attrs.invisible === "1";
+                attrs.column_invisible === "true" ||
+                attrs.invisible === "1" ||
+                attrs.invisible === "True" ||
+                attrs.optional === "hide";
             if (hidden && !this.props.showInvisible) {
                 return;
             }

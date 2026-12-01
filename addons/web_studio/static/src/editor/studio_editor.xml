@@ -27,6 +27,7 @@
                     resModel="this.resModel"
                     viewType="this.state.activeViewType"
                     resId="this.studio.editedResId"
+                    editedAction="this.editedAction"
                     onHistoryChange.bind="this.onHistoryChange"
                     onSaveStatus.bind="this.onSaveStatus"
                     registerHistoryApi.bind="this.registerHistoryApi"

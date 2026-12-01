@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, proxy, t, usePlugin, useProps } from "@odoo/owl";
+import { Component, onWillUpdateProps, proxy, t, usePlugin, useProps } from "@odoo/owl";
 import { DebugModePlugin } from "@web/core/debug_mode_plugin";
 
 import { fieldBadgeForType, STUDIO_NEW_FIELDS } from "@web_studio/client_action/studio_icons";
@@ -29,6 +29,13 @@ export class SidebarAdd extends Component {
             existingOpen: defaultOpen,
             search: "",
         });
+        onWillUpdateProps((nextProps) => {
+            if (nextProps.viewType !== this.props.viewType) {
+                this.state.existingOpen =
+                    nextProps.viewType === "kanban" || nextProps.viewType === "search";
+                this.state.search = "";
+            }
+        });
     }
 
     get isExistingOpen() {
@@ -46,25 +53,25 @@ export class SidebarAdd extends Component {
     get componentsList() {
         if (this.props.viewType === "form") {
             return [
-                { id: "notebook", label: "Tabs", oi: "tab" },
+                { id: "notebook", label: "Tabs", oi: "table" },
                 { id: "group", label: "Column", oi: "view_column" },
             ];
         }
         if (this.props.viewType === "kanban") {
             const present = new Set(this.props.presentKanbanComponents || []);
             const all = [
-                { id: "aside", label: "Side panel", oi: "view_sidebar" },
-                { id: "footer", label: "Footer", oi: "view_agenda" },
+                { id: "aside", label: "Side panel", oi: "view_module" },
+                { id: "footer", label: "Footer", oi: "view_list" },
                 { id: "menu", label: "Menu", oi: "more_vert" },
                 { id: "ribbon", label: "Ribbon", oi: "bookmark" },
-                { id: "color_picker", label: "Color Picker", oi: "colorize" },
+                { id: "color_picker", label: "Color Picker", oi: "palette" },
             ];
             return all.filter((c) => !present.has(c.id));
         }
         if (this.props.viewType === "search") {
             return [
                 { id: "filter", label: "Filter", oi: "filter_alt" },
-                { id: "separator", label: "Separator", oi: "horizontal_rule" },
+                { id: "separator", label: "Separator", oi: "remove" },
             ];
         }
         return [];

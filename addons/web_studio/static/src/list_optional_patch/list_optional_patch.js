@@ -14,6 +14,10 @@ patch(ListRenderer.prototype, {
         this.uiSvc = useService("ui");
     },
 
+    get displayOptionalFields() {
+        return super.displayOptionalFields || this.canOpenStudioFromList;
+    },
+
     get canOpenStudioFromList() {
         return Boolean(
             user.isSystem &&

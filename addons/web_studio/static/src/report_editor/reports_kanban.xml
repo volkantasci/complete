@@ -21,7 +21,7 @@
                                 title="Duplicate report"
                                 t-on-click.stop="() => this.onDuplicateReport(rep)"
                             >
-                                <i class="fa fa-copy"/>
+                                <i class="oi" data-icon="content_copy"/>
                             </button>
                         </div>
                         <div class="fw-semibold" t-out="rep.name"/>
@@ -60,7 +60,7 @@
                         class="border rounded p-3 text-center h-100 cursor-pointer"
                         t-on-click="() => this.onPick('web.basic_layout')"
                     >
-                        <i class="oi oi-3x text-secondary mb-2" data-icon="draft"/>
+                        <i class="oi oi-3x text-secondary mb-2" data-icon="description"/>
                         <div class="fw-semibold mb-1">Blank</div>
                         <div class="small text-muted">Clean canvas with no company header or footer.</div>
                     </div>

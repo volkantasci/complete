@@ -283,7 +283,12 @@ class TestWebStudioHttpAndExport(HttpCase):
         self.assertIn("x_studio_contract_doc", self.env["res.partner"]._fields)
         self.assertIn("x_studio_contract_doc_filename", self.env["res.partner"]._fields)
 
-        # 2. Export Studio customizations ZIP via /web_studio/export
+        # 2. Create a custom Studio model + export ZIP via /web_studio/export
+        custom_model, _extra = self.env["ir.model"].studio_model_create(
+            "Export Widget",
+            {"use_active": True, "use_sequence": True, "use_mail": False},
+        )
+        self.assertTrue(custom_model.exists())
         wiz = self.env["studio.export.wizard"].create({})
         exp_resp = self.url_open(f"/web_studio/export?active_id={wiz.id}")
         self.assertEqual(exp_resp.status_code, 200)
@@ -293,6 +298,65 @@ class TestWebStudioHttpAndExport(HttpCase):
         self.assertIn("studio_customization/__manifest__.py", names)
         self.assertIn("studio_customization/__init__.py", names)
         self.assertTrue(any(n.startswith("studio_customization/data/") for n in names))
+
+        # Verify topological manifest order: ir_model before ir_model_fields before ir_access/views
+        import ast
+
+        manifest_dict = ast.literal_eval(
+            zf.read("studio_customization/__manifest__.py").decode("utf-8")
+        )
+        data_list = manifest_dict.get("data", [])
+        self.assertIn("data/ir_model.xml", data_list)
+        self.assertIn("data/ir_model_fields.xml", data_list)
+        self.assertIn("data/ir_access.xml", data_list)
+        self.assertLess(data_list.index("data/ir_model.xml"), data_list.index("data/ir_access.xml"))
+        self.assertLess(
+            data_list.index("data/ir_model.xml"), data_list.index("data/ir_model_fields.xml")
+        )
+        self.assertLess(
+            data_list.index("data/ir_model_fields.xml"), data_list.index("data/ir_access.xml")
+        )
+
+        # Round-trip import through Community's module importer onto a clean state
+        # (remove exported records first so every XMLID must be created from scratch)
+        custom_model_name = custom_model.model
+        with self.env.cr.savepoint():
+            imd_rows = (
+                self.env["ir.model.data"]
+                .sudo()
+                .search([("module", "=", "studio_customization")])
+            )
+            imd_pairs = [(r.model, r.res_id) for r in imd_rows]
+            for mod_name in (
+                "ir.default",
+                "ir.ui.menu",
+                "ir.actions.act_window",
+                "ir.ui.view",
+                "ir.access",
+                "ir.model.fields",
+                "ir.model",
+            ):
+                ids = [res_id for model, res_id in imd_pairs if model == mod_name]
+                if ids and mod_name in self.env:
+                    self.env[mod_name].sudo().browse(ids).exists().unlink()
+            imd_rows.exists().unlink()
+            self.env["ir.module.module"]._import_zipfile(
+                io.BytesIO(exp_resp.content), force=True
+            )
+            recreated = (
+                self.env["ir.model"]
+                .sudo()
+                .search([("model", "=", custom_model_name)], limit=1)
+            )
+            self.assertTrue(
+                recreated,
+                "Round-trip ZIP import must recreate exported custom model",
+            )
+            self.assertIn(
+                "x_name",
+                recreated.field_id.mapped("name"),
+                "Round-trip ZIP import must recreate x_name on custom model",
+            )
 
         # 3. Restore default view cleanly removes the Studio extension view
         restore_payload = {

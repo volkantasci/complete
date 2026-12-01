@@ -369,11 +369,11 @@
                 <div class="o_studio_sb_divider"/>
                 <div class="o_studio_debug_row">
                     <button type="button" class="o_studio_dark_btn" t-on-click="this.props.onOpenViewMore">
-                        <i class="fa fa-cog"/>
+                        <i class="oi" data-icon="settings"/>
                         <span>More</span>
                     </button>
                     <button type="button" class="o_studio_dark_btn" t-on-click="this.props.onOpenXmlEditor">
-                        <i class="fa fa-code"/>
+                        <i class="oi" data-icon="code"/>
                         <span>XML</span>
                     </button>
                 </div>

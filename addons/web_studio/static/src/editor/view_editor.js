@@ -99,6 +99,7 @@ export class ViewEditor extends Component {
         resModel: t.string(),
         viewType: t.string(),
         resId: t.any().optional(),
+        editedAction: t.any().optional(),
         onHistoryChange: t.function(),
         onSaveStatus: t.function(),
         registerHistoryApi: t.function().optional(),
@@ -121,6 +122,8 @@ export class ViewEditor extends Component {
             sampleRecord: null,
             sampleRecordId: this.props.resId || false,
             sampleRecords: [],
+            o2mSampleRows: {},
+            m2mTagNames: {},
             selectedNode: null,
             showInvisible: false,
             xmlEditorOpen: false,
@@ -176,14 +179,41 @@ export class ViewEditor extends Component {
         });
     }
 
+    get actionSearchViewId() {
+        const act = this.props.editedAction;
+        if (!act || !act.search_view_id) {
+            return false;
+        }
+        return Array.isArray(act.search_view_id) ? act.search_view_id[0] : act.search_view_id;
+    }
+
+    _resolveActionViewId(viewType) {
+        const act = this.props.editedAction;
+        if (!act) {
+            return false;
+        }
+        if (viewType === "search") {
+            return this.actionSearchViewId || false;
+        }
+        if (Array.isArray(act.views)) {
+            const pair = act.views.find((p) => p && p[1] === viewType);
+            if (pair && pair[0]) {
+                return pair[0];
+            }
+        }
+        return false;
+    }
+
     async loadView(resModel, viewType, resId) {
         this.state.loading = true;
         try {
+            const actionViewId = this._resolveActionViewId(viewType);
             const info = await rpc("/web_studio/get_studio_view_arch", {
                 model: resModel,
                 view_type: viewType,
+                view_id: actionViewId || false,
             });
-            this.state.mainViewId = (info && info.main_view_id) || false;
+            this.state.mainViewId = (info && info.main_view_id) || actionViewId || false;
             this.state.studioViewId = (info && info.studio_view_id) || false;
             this.state.studioViewArch = (info && info.studio_view_arch) || "<data/>";
 
@@ -212,9 +242,14 @@ export class ViewEditor extends Component {
     }
 
     async _loadSampleRecords(resModel, viewType, resId) {
-        const readFields = Array.from(
-            new Set(["display_name", ...extractPresentFields(this.state.arch)])
-        ).filter((f) => Boolean(this.state.modelFields[f]));
+        const allFields = this.state.modelFields || {};
+        const archFields = extractPresentFields(this.state.arch);
+        const readFields = Array.from(new Set(["display_name", ...archFields])).filter((f) => {
+            const meta = allFields[f];
+            return Boolean(meta && meta.type !== "binary");
+        });
+        this.state.o2mSampleRows = {};
+        this.state.m2mTagNames = {};
         if (!readFields.length) {
             this.state.sampleRecord = null;
             this.state.sampleRecords = [];
@@ -222,17 +257,17 @@ export class ViewEditor extends Component {
         }
         try {
             if (viewType === "list") {
-                const rows = await this.orm.searchRead(resModel, [], readFields.slice(0, 20), {
+                const rows = await this.orm.searchRead(resModel, [], readFields.slice(0, 30), {
                     limit: 12,
                 });
                 this.state.sampleRecords = rows || [];
             } else if (viewType === "form" || viewType === "kanban") {
                 const domain = resId ? [["id", "=", Number(resId)]] : [];
-                let rows = await this.orm.searchRead(resModel, domain, readFields.slice(0, 30), {
+                let rows = await this.orm.searchRead(resModel, domain, readFields, {
                     limit: 1,
                 });
                 if ((!rows || !rows.length) && resId) {
-                    rows = await this.orm.searchRead(resModel, [], readFields.slice(0, 30), {
+                    rows = await this.orm.searchRead(resModel, [], readFields, {
                         limit: 1,
                     });
                 }
@@ -240,11 +275,98 @@ export class ViewEditor extends Component {
                 this.state.sampleRecordId = this.state.sampleRecord
                     ? this.state.sampleRecord.id
                     : false;
+                if (this.state.sampleRecord && viewType === "form") {
+                    await this._loadO2mSamples(this.state.sampleRecord, allFields);
+                }
+                if (this.state.sampleRecord && viewType === "kanban") {
+                    await this._loadM2mTagNames(this.state.sampleRecord, allFields);
+                }
             }
         } catch {
             this.state.sampleRecord = null;
             this.state.sampleRecords = [];
         }
+    }
+
+    async _loadO2mSamples(rec, allFields) {
+        if (!this.state.arch) {
+            return;
+        }
+        const doc = new DOMParser().parseFromString(this.state.arch, "application/xml");
+        if (doc.querySelector("parsererror")) {
+            return;
+        }
+        const loaded = {};
+        for (const fEl of Array.from(doc.querySelectorAll("notebook field"))) {
+            if (fEl.parentElement && fEl.parentElement.closest("field")) {
+                continue;
+            }
+            const fname = fEl.getAttribute("name");
+            const meta = fname && allFields[fname];
+            if (!meta || meta.type !== "one2many" || !meta.relation) {
+                continue;
+            }
+            const ids = Array.isArray(rec[fname]) ? rec[fname].slice(0, 8) : [];
+            if (!ids.length) {
+                loaded[fname] = [];
+                continue;
+            }
+            const subList = fEl.querySelector("list, tree");
+            const subNames = subList
+                ? Array.from(subList.querySelectorAll(":scope > field"))
+                      .filter((c) => {
+                          const ci = c.getAttribute("column_invisible");
+                          const inv = c.getAttribute("invisible");
+                          const opt = c.getAttribute("optional");
+                          return (
+                              ci !== "1" &&
+                              ci !== "True" &&
+                              ci !== "true" &&
+                              inv !== "1" &&
+                              inv !== "True" &&
+                              inv !== "true" &&
+                              opt !== "hide"
+                          );
+                      })
+                      .map((c) => c.getAttribute("name"))
+                      .filter(Boolean)
+                      .slice(0, 8)
+                : ["display_name"];
+            const reqCols = Array.from(new Set(["display_name", ...subNames]));
+            try {
+                loaded[fname] = await this.orm.searchRead(
+                    meta.relation,
+                    [["id", "in", ids]],
+                    reqCols,
+                    { limit: 8 }
+                );
+            } catch {
+                loaded[fname] = [];
+            }
+        }
+        this.state.o2mSampleRows = loaded;
+    }
+
+    async _loadM2mTagNames(rec, allFields) {
+        const tagMap = {};
+        for (const [fname, meta] of Object.entries(allFields)) {
+            if (meta.type === "many2many" && meta.relation && Array.isArray(rec[fname]) && rec[fname].length) {
+                if (fname.includes("category") || fname.includes("tag")) {
+                    try {
+                        const rows = await this.orm.searchRead(
+                            meta.relation,
+                            [["id", "in", rec[fname].slice(0, 6)]],
+                            ["display_name"],
+                            { limit: 6 }
+                        );
+                        tagMap[fname] = rows.map((r) => r.display_name).filter(Boolean);
+                    } catch {
+                        // ignore non-readable tag relations
+                    }
+                }
+            }
+        }
+        this.state.m2mTagNames = tagMap;
     }
 
     async reloadViewData() {
