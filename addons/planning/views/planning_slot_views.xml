@@ -90,7 +90,7 @@
                         </group>
                         <group>
                             <label for="start_datetime" string="Date"/>
-                            <div class="d-flex align-items-center gap-2">
+                            <div class="o_planning_shift_date_row d-flex align-items-center gap-2 w-100">
                                 <field class="flex-grow-1" options="{'end_date_field': 'end_datetime'}" readonly="not can_edit" widget="daterange" name="start_datetime"/>
                                 <field class="o_planning_repeat_toggle" groups="planning.group_planning_manager" invisible="not can_edit" nolabel="1" options="{'icon': 'repeat'}" string="Repeat" widget="boolean_icon" name="repeat"/>
                             </div>

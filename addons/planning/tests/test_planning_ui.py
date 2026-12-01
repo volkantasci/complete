@@ -380,6 +380,23 @@ class TestPlanningUI(HttpCase):
     if (document.querySelector(".o_planning_btn_publish")) {
         throw new Error("Non-manager saw Publish button");
     }
+    // F8: Total row header must render visible "Total" label above the progress bar
+    const totalRow = document.querySelector(".o_tl_total_row .o_tl_row_header");
+    if (totalRow) {
+        const lbl = totalRow.querySelector(".o_tl_row_label");
+        const line = totalRow.querySelector(".o_tl_row_line");
+        const bar = totalRow.querySelector(".o_tl_progress");
+        if (!lbl || lbl.getBoundingClientRect().width < 25) {
+            throw new Error("Total row label collapsed: " + lbl?.getBoundingClientRect().width);
+        }
+        if (
+            bar &&
+            line &&
+            bar.getBoundingClientRect().top < line.getBoundingClientRect().bottom - 2
+        ) {
+            throw new Error("Total row progress bar overlapped label row");
+        }
+    }
     console.log("test successful");
 })().catch((err) => console.error(err));
 """
