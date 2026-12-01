@@ -1,0 +1,81 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Ticket Reference Sequence -->
+    <record model="ir.sequence" id="seq_helpdesk_ticket">
+        <field name="name" eval="'Helpdesk Ticket'"/>
+        <field name="code" eval="'helpdesk.ticket'"/>
+        <field name="padding">5</field>
+        <field eval="False" name="company_id"/>
+    </record>
+
+    <!-- Default Helpdesk Team -->
+    <record model="helpdesk.team" id="helpdesk_team1">
+        <field name="name" eval="'Customer Care'"/>
+        <field name="sequence">1</field>
+        <field name="color">4</field>
+        <field eval="True" name="use_alias"/>
+        <field name="alias_name" eval="'customer-care'"/>
+        <field eval="True" name="use_sla"/>
+        <field name="privacy_visibility">portal</field>
+    </record>
+
+    <!-- Default Pipeline Stages -->
+    <record model="helpdesk.stage" id="stage_new">
+        <field name="name">New</field>
+        <field name="sequence">0</field>
+        <field eval="False" name="fold"/>
+        <field eval="[Command.link(ref('helpdesk.helpdesk_team1'))]" name="team_ids"/>
+    </record>
+
+    <record model="helpdesk.stage" id="stage_in_progress">
+        <field name="name">In Progress</field>
+        <field name="sequence">1</field>
+        <field eval="False" name="fold"/>
+        <field eval="[Command.link(ref('helpdesk.helpdesk_team1'))]" name="team_ids"/>
+    </record>
+
+    <record model="helpdesk.stage" id="stage_on_hold">
+        <field name="name" eval="'On Hold'"/>
+        <field name="sequence">2</field>
+        <field eval="False" name="fold"/>
+        <field eval="[Command.link(ref('helpdesk.helpdesk_team1'))]" name="team_ids"/>
+    </record>
+
+    <record model="helpdesk.stage" id="stage_solved">
+        <field name="name" eval="'Solved'"/>
+        <field name="sequence">3</field>
+        <field eval="True" name="fold"/>
+        <field eval="True" name="rating_active"/>
+        <field eval="[Command.link(ref('helpdesk.helpdesk_team1'))]" name="team_ids"/>
+    </record>
+
+    <record model="helpdesk.stage" id="stage_cancelled">
+        <field name="name">Cancelled</field>
+        <field name="sequence">4</field>
+        <field eval="True" name="fold"/>
+        <field eval="[Command.link(ref('helpdesk.helpdesk_team1'))]" name="team_ids"/>
+    </record>
+
+    <!-- Automatic Ticket Closing Cron -->
+    <record model="ir.cron" id="ir_cron_auto_close_ticket">
+        <field name="name">Helpdesk: Auto-close inactive tickets</field>
+        <field ref="model_helpdesk_team" name="model_id"/>
+        <field name="state">code</field>
+        <field name="code" eval="'model._cron_auto_close_tickets()'"/>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field eval="False" name="active"/>
+    </record>
+
+    <!-- Customer Portal Home Card -->
+    <record model="portal.entry" id="portal_helpdesk_ticket_entry">
+        <field name="name">Your Tickets</field>
+        <field name="description">Follow and manage your support requests</field>
+        <field name="url" eval="'/my/tickets'"/>
+        <field name="image" type="bytes" file="helpdesk/static/src/img/portal-helpdesk.svg"/>
+        <field name="placeholder_count" eval="'ticket_count'"/>
+        <field name="category">service_category</field>
+        <field eval="110" name="sequence"/>
+    </record>
+</odoo>

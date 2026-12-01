@@ -1,10 +1,10 @@
 # Phase 4 — Services Suite
 
-Complete's Services phase combines 23 ported OCA 20.0 modules (`oca/`) with 3 original AGPL-3.0-only apps (`addons/`) built on Complete's Phase 1 `web_gantt` and Phase 2 `complete_ai_gateway`.
+Complete's Services phase combines Complete's standalone clean-room `helpdesk` application, 15 ported OCA 20.0 modules (`oca/`), and 3 original AGPL-3.0-only apps (`addons/`) built on Complete's Phase 1 `web_gantt` and Phase 2 `complete_ai_gateway`.
 
-## OCA 20.0 Services Modules (`oca/`)
+## Clean-Room & OCA 20.0 Services Modules
 
-- **Helpdesk (`OCA/helpdesk`, 8 modules):** `helpdesk_mgmt`, `helpdesk_mgmt_sla`, `helpdesk_mgmt_project`, `helpdesk_mgmt_timesheet`, `helpdesk_mgmt_rating`, `helpdesk_mgmt_merge`, `helpdesk_type`, `helpdesk_mgmt_fieldservice` — full ticketing, teams, stages, portal submission & tracking, SLA deadlines, CSAT ratings, duplicate merging, project/task links, live timesheets, and Field Service order escalation.
+- **Helpdesk (`addons/helpdesk`):** Standalone AGPL-3.0-only Helpdesk application (`helpdesk.team`, `helpdesk.ticket`, `helpdesk.stage`, `helpdesk.sla`, `helpdesk.sla.status`, `helpdesk.tag`, `helpdesk.tag.assignment`) with personal KPI Overview dashboard, multi-view ticket management (Kanban, List, Activity, Pivot, Graph, Cohort, Form), working-hours SLA policies with stage-pause exclusions, three auto-assignment strategies, email alias gateway & response-time tracking, per-stage customer satisfaction ratings, auto-close reminders, SQL analytics, and Customer Portal (`/my/tickets`, `/my/ticket/<id>`).
 - **Field Service (`OCA/field-service`, 7 modules):** `base_territory`, `fieldservice`, `fieldservice_project`, `fieldservice_account`, `fieldservice_stock`, `fieldservice_timesheet`, `fieldservice_calendar` — service orders, workers, teams, territories, locations, equipment, calendar dispatch, parts inventory (`stock.move`), timesheets, and invoicing.
 - **Project & Timesheets (`OCA/project` & `OCA/timesheet`, 8 modules):** `project_key`, `project_task_default_stage`, `project_department`, `project_task_stage_auto_state`, `hr_employee_cost_history`, `hr_timesheet_task_domain`, `sale_timesheet_invoice_link`, `hr_timesheet_time_control` — readable task keys (`PRJ-101`), default project stages, department categorization, auto-state sync, historical employee costs, timesheet invoice linkage, and start/stop time control.
 

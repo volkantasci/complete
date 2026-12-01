@@ -1,0 +1,225 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Ticket Analysis Views (SQL Report) -->
+    <record model="ir.ui.view" id="helpdesk_ticket_report_analysis_view_graph">
+        <field name="name">complete.helpdesk.ticket.report.analysis.graph</field>
+        <field name="model" eval="'helpdesk.ticket.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <graph
+                string="Tickets Analysis"
+                js_class="helpdesk_ticket_analysis_graph"
+                type="bar"
+                stacked="1"
+                sample="1"
+            >
+                <field name="team_id"/>
+                <field name="stage_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_ticket_report_analysis_view_pivot">
+        <field name="name">complete.helpdesk.ticket.report.analysis.pivot</field>
+        <field name="model" eval="'helpdesk.ticket.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <pivot
+                string="Tickets Analysis"
+                js_class="helpdesk_ticket_analysis_pivot"
+                display_quantity="1"
+                sample="1"
+            >
+                <field type="row" name="team_id"/>
+                <field type="col" name="stage_id"/>
+                <field type="measure" name="ticket_assignation_hours"/>
+                <field type="measure" name="first_response_hours"/>
+                <field type="measure" name="avg_response_hours"/>
+                <field type="measure" name="ticket_close_hours"/>
+                <field type="measure" name="ticket_open_hours"/>
+                <field type="measure" name="rating_avg"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_ticket_report_analysis_view_cohort">
+        <field name="name">complete.helpdesk.ticket.report.analysis.cohort</field>
+        <field name="model" eval="'helpdesk.ticket.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <cohort
+                string="Tickets Analysis"
+                js_class="helpdesk_ticket_analysis_cohort"
+                date_start="create_date"
+                date_stop="close_date"
+                interval="day"
+                mode="churn"
+                sample="1"
+            />
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_ticket_report_analysis_view_search">
+        <field name="name">complete.helpdesk.ticket.report.analysis.search</field>
+        <field name="model" eval="'helpdesk.ticket.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <search string="Tickets Analysis">
+                <field name="name" string="Ticket" filter_domain="['|', ('name', 'ilike', self), ('ticket_ref', 'ilike', self)]"/>
+                <field name="team_id"/>
+                <field name="user_id"/>
+                <field name="partner_id"/>
+                <field name="stage_id"/>
+                <field name="tag_ids"/>
+
+                <filter string="My Tickets" name="my_ticket" domain="[('user_id', '=', uid)]"/>
+                <filter string="Unassigned" name="unassigned" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter string="Open" name="is_open" domain="[('close_date', '=', False)]"/>
+                <filter string="Closed" name="is_closed" domain="[('close_date', '!=', False)]"/>
+                <separator/>
+                <filter string="Urgent" name="urgent" domain="[('priority', '=', '3')]"/>
+                <filter string="High Priority" name="high_priority" domain="[('priority', '=', '2')]"/>
+                <separator/>
+                <filter string="SLA Success" name="sla_success" domain="[('sla_success', '=', True)]" groups="helpdesk.group_use_sla"/>
+                <filter string="SLA Failed" name="sla_failed" domain="[('sla_fail', '=', True)]" groups="helpdesk.group_use_sla"/>
+                <separator/>
+                <filter string="Happy" name="rating_happy" domain="[('rating_last_value', '&gt;=', 3.5)]"/>
+                <filter string="Neutral" name="rating_neutral" domain="[('rating_last_value', '&gt;=', 2.0), ('rating_last_value', '&lt;', 3.5)]"/>
+                <filter string="Unhappy" name="rating_unhappy" domain="[('rating_last_value', '&gt;', 0), ('rating_last_value', '&lt;', 2.0)]"/>
+                <separator/>
+                <filter string="Create Date" name="create_date" date="create_date"/>
+                <filter string="Close Date" name="close_date" date="close_date"/>
+
+                <group>
+                    <filter string="Create Date" name="group_create_date" context="{'group_by': 'create_date:month'}"/>
+                    <filter string="Helpdesk Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Assigned to" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Priority" name="group_priority" context="{'group_by': 'priority'}"/>
+                    <filter string="SLA Deadline" name="group_sla_deadline" context="{'group_by': 'sla_deadline'}" groups="helpdesk.group_use_sla"/>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="helpdesk_ticket_analysis_action">
+        <field name="name" eval="'Tickets Analysis'"/>
+        <field name="path" eval="'tickets-analysis'"/>
+        <field name="res_model" eval="'helpdesk.ticket.report.analysis'"/>
+        <field name="view_mode" eval="'graph,pivot,cohort'"/>
+        <field ref="helpdesk.helpdesk_ticket_report_analysis_view_search" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No ticket data yet
+            </p>
+            <p>
+                Track ticket volumes, response times, closing hours, and customer ratings here.
+            </p>
+        </field>
+    </record>
+
+    <!-- SLA Status Analysis Views (SQL Report) -->
+    <record model="ir.ui.view" id="helpdesk_sla_report_analysis_view_pivot">
+        <field name="name">complete.helpdesk.sla.report.analysis.pivot</field>
+        <field name="model" eval="'helpdesk.sla.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <pivot string="SLA Status Analysis" disable_linking="1" display_quantity="1" sample="1">
+                <field type="row" name="team_id"/>
+                <field type="row" name="sla_id"/>
+                <field type="col" name="sla_status"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_sla_report_analysis_view_graph">
+        <field name="name">complete.helpdesk.sla.report.analysis.graph</field>
+        <field name="model" eval="'helpdesk.sla.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <graph string="SLA Status Analysis" type="bar" stacked="1" disable_linking="1" sample="1">
+                <field name="team_id"/>
+                <field name="sla_status"/>
+                <field type="measure" name="sla_status_failed"/>
+                <field type="measure" name="sla_exceeded_hours"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_sla_report_analysis_view_cohort">
+        <field name="name">complete.helpdesk.sla.report.analysis.cohort</field>
+        <field name="model" eval="'helpdesk.sla.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <cohort
+                string="SLA Status Analysis"
+                date_start="create_date"
+                date_stop="close_date"
+                interval="day"
+                mode="churn"
+                disable_linking="1"
+                sample="1"
+            />
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_sla_report_analysis_view_search">
+        <field name="name">complete.helpdesk.sla.report.analysis.search</field>
+        <field name="model" eval="'helpdesk.sla.report.analysis'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <search string="SLA Status Analysis">
+                <field name="team_id"/>
+                <field name="sla_id"/>
+                <field name="user_id"/>
+                <field name="partner_id"/>
+                <field name="stage_id"/>
+                <field name="tag_ids"/>
+
+                <filter string="My Tickets" name="my_ticket" domain="[('user_id', '=', uid)]"/>
+                <filter string="Open" name="is_open" domain="[('ticket_closed', '=', False)]"/>
+                <filter string="Closed" name="is_closed" domain="[('ticket_closed', '=', True)]"/>
+                <separator/>
+                <filter string="SLA Failed" name="sla_failed" domain="[('sla_status', '=', 'failed')]"/>
+                <filter string="SLA Reached" name="sla_reached" domain="[('sla_status', '=', 'reached')]"/>
+                <filter string="SLA Ongoing" name="sla_ongoing" domain="[('sla_status', '=', 'ongoing')]"/>
+                <separator/>
+                <filter string="Happy" name="rating_happy" domain="[('rating_last_value', '&gt;=', 3.5)]"/>
+                <filter string="Neutral" name="rating_neutral" domain="[('rating_last_value', '&gt;=', 2.0), ('rating_last_value', '&lt;', 3.5)]"/>
+                <filter string="Unhappy" name="rating_unhappy" domain="[('rating_last_value', '&gt;', 0), ('rating_last_value', '&lt;', 2.0)]"/>
+                <separator/>
+                <filter string="Create Date" name="create_date" date="create_date"/>
+
+                <group>
+                    <filter string="Helpdesk Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="SLA" name="group_sla" context="{'group_by': 'sla_id'}"/>
+                    <filter string="SLA Status" name="group_sla_status" context="{'group_by': 'sla_status'}"/>
+                    <filter string="Customer" name="group_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Assigned to" name="group_user" context="{'group_by': 'user_id'}"/>
+                    <filter string="Priority" name="group_priority" context="{'group_by': 'priority'}"/>
+                    <filter string="SLA Deadline" name="group_sla_deadline" context="{'group_by': 'sla_deadline'}"/>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="helpdesk_sla_report_action">
+        <field name="name" eval="'SLA Status Analysis'"/>
+        <field name="path" eval="'sla-status-analysis'"/>
+        <field name="res_model" eval="'helpdesk.sla.report.analysis'"/>
+        <field name="view_mode" eval="'pivot,graph,cohort'"/>
+        <field ref="helpdesk.helpdesk_sla_report_analysis_view_search" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">
+                No SLA status data yet
+            </p>
+            <p>
+                Monitor SLA attainment, overdue targets, and response efficiency across teams.
+            </p>
+        </field>
+    </record>
+</odoo>

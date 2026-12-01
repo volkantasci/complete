@@ -1,0 +1,270 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="helpdesk.HelpdeskDashboard">
+        <div
+            t-if="this.state.data"
+            class="o_helpdesk_banner bg-view border-bottom"
+            t-att-class="{ 'o_helpdesk_banner_sample': this.isSample }"
+        >
+            <div t-if="this.isSample" class="o_helpdesk_sample_ribbon">Sample</div>
+
+            <div class="d-flex flex-column flex-lg-row gap-3">
+                <!-- Left Panel: My Tickets -->
+                <div class="o_helpdesk_kpi_section flex-fill">
+                    <div class="o_helpdesk_section_title d-md-none">My Tickets</div>
+                    <table class="o_helpdesk_kpi_table">
+                        <tbody>
+                            <!-- Row 1: Open Tickets -->
+                            <tr>
+                                <th class="o_helpdesk_row_label">
+                                    <div class="o_helpdesk_section_title d-none d-md-block mb-1">My Tickets</div>
+                                    <span class="text-muted fw-normal">Open Tickets</span>
+                                </th>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile o_helpdesk_kpi_tile_tall"
+                                        t-att-class="this.getOpenTileClass(this.data.my_all.count)"
+                                        data-hotkey="t"
+                                        t-on-click="() => this.openMyTickets()"
+                                    >
+                                        <span class="o_helpdesk_kpi_value" t-out="this.data.my_all.count"/>
+                                        <span class="o_helpdesk_kpi_caption">Tickets</span>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile o_helpdesk_kpi_tile_tall"
+                                        t-att-class="this.getOpenTileClass(this.data.my_high.count)"
+                                        data-hotkey="p"
+                                        t-on-click="() => this.openMyTickets({ search_default_high_priority: true })"
+                                    >
+                                        <span class="o_helpdesk_kpi_stars d-none d-sm-flex" aria-hidden="true">
+                                            <i class="oi oi-filled" data-icon="star"/>
+                                            <i class="oi oi-filled" data-icon="star"/>
+                                        </span>
+                                        <span class="o_helpdesk_kpi_value" t-out="this.data.my_high.count"/>
+                                        <span class="o_helpdesk_kpi_caption">High Priority</span>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile o_helpdesk_kpi_tile_tall"
+                                        t-att-class="this.getOpenTileClass(this.data.my_urgent.count)"
+                                        data-hotkey="o"
+                                        t-on-click="() => this.openMyTickets({ search_default_urgent: true })"
+                                    >
+                                        <span class="o_helpdesk_kpi_stars d-none d-sm-flex" aria-hidden="true">
+                                            <i class="oi oi-filled" data-icon="star"/>
+                                            <i class="oi oi-filled" data-icon="star"/>
+                                            <i class="oi oi-filled" data-icon="star"/>
+                                        </span>
+                                        <span class="o_helpdesk_kpi_value" t-out="this.data.my_urgent.count"/>
+                                        <span class="o_helpdesk_kpi_caption">Urgent</span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Row 2: Avg Open Hours -->
+                            <tr>
+                                <th class="o_helpdesk_row_label">Avg Open Hours</th>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn btn-light bg-100 o_helpdesk_kpi_tile"
+                                        data-hotkey="a"
+                                        t-on-click="() => this.openAnalysis()"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.formatHours(this.data.my_all.hours)"/>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn btn-light bg-100 o_helpdesk_kpi_tile"
+                                        data-hotkey="b"
+                                        t-on-click="() => this.openAnalysis({ search_default_high_priority: true })"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.formatHours(this.data.my_high.hours)"/>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn btn-light bg-100 o_helpdesk_kpi_tile"
+                                        data-hotkey="y"
+                                        t-on-click="() => this.openAnalysis({ search_default_urgent: true })"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.formatHours(this.data.my_urgent.hours)"/>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Row 3: Failed Tickets (only when SLA is enabled) -->
+                            <tr t-if="this.showSla">
+                                <th class="o_helpdesk_row_label">Failed Tickets</th>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile"
+                                        t-att-class="this.getFailedTileClass(this.data.my_all.failed)"
+                                        data-hotkey="d"
+                                        t-on-click="() => this.openMyTickets({ search_default_sla_failed: true })"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.data.my_all.failed"/>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile"
+                                        t-att-class="this.getFailedTileClass(this.data.my_high.failed)"
+                                        data-hotkey="e"
+                                        t-on-click="() => this.openMyTickets({ search_default_high_priority: true, search_default_sla_failed: true })"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.data.my_high.failed"/>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile"
+                                        t-att-class="this.getFailedTileClass(this.data.my_urgent.failed)"
+                                        data-hotkey="f"
+                                        t-on-click="() => this.openMyTickets({ search_default_urgent: true, search_default_sla_failed: true })"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.data.my_urgent.failed"/>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Right Panel: My Performance -->
+                <div class="o_helpdesk_kpi_section flex-fill">
+                    <div class="o_helpdesk_section_title d-md-none">My Performance</div>
+                    <table class="o_helpdesk_kpi_table">
+                        <tbody>
+                            <!-- Row 1: Today -->
+                            <tr>
+                                <th class="o_helpdesk_row_label">
+                                    <div class="o_helpdesk_section_title d-none d-md-block mb-1">My Performance</div>
+                                    <span class="text-muted fw-normal">Today</span>
+                                </th>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile o_helpdesk_kpi_tile_tall"
+                                        t-att-class="this.getTodayPerfClass(this.data.today.count, this.data.helpdesk_target_closed)"
+                                        data-hotkey="i"
+                                        t-on-click="() => this.openClosedTickets('today')"
+                                    >
+                                        <span class="o_helpdesk_kpi_value" t-out="this.data.today.count"/>
+                                        <span class="o_helpdesk_kpi_caption">Closed Tickets</span>
+                                    </button>
+                                </td>
+                                <td t-if="this.showSla">
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile o_helpdesk_kpi_tile_tall"
+                                        t-att-class="this.getTodayPerfClass(this.data.today.success, this.data.helpdesk_target_success)"
+                                        data-hotkey="k"
+                                        t-on-click="() => this.openSlaSuccess('today')"
+                                    >
+                                        <span class="o_helpdesk_kpi_value" t-out="this.formatRate(this.data.today.success)"/>
+                                        <span class="o_helpdesk_kpi_caption">SLA Success Rate</span>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile o_helpdesk_kpi_tile_tall"
+                                        t-att-class="this.getTodayPerfClass(this.data.today.rating, this.data.helpdesk_target_rating)"
+                                        data-hotkey="j"
+                                        t-on-click="() => this.openRatings('today')"
+                                    >
+                                        <span class="o_helpdesk_kpi_value" t-out="this.formatRating(this.data.today.rating)"/>
+                                        <span class="o_helpdesk_kpi_caption">Average Rating</span>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Row 2: Avg Last 7 days -->
+                            <tr>
+                                <th class="o_helpdesk_row_label">Avg Last 7 days</th>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile"
+                                        t-att-class="this.get7DaysPerfClass(this.data['7days'].count, this.data.helpdesk_target_closed)"
+                                        data-hotkey="l"
+                                        t-on-click="() => this.openClosedTickets('7days')"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.data['7days'].count"/>
+                                    </button>
+                                </td>
+                                <td t-if="this.showSla">
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile"
+                                        t-att-class="this.get7DaysPerfClass(this.data['7days'].success, this.data.helpdesk_target_success)"
+                                        data-hotkey="n"
+                                        t-on-click="() => this.openSlaSuccess('7days')"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.formatRate(this.data['7days'].success)"/>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button
+                                        type="button"
+                                        class="btn o_helpdesk_kpi_tile"
+                                        t-att-class="this.get7DaysPerfClass(this.data['7days'].rating, this.data.helpdesk_target_rating)"
+                                        data-hotkey="m"
+                                        t-on-click="() => this.openRatings('7days')"
+                                    >
+                                        <span class="o_helpdesk_kpi_value_sm" t-out="this.formatRating(this.data['7days'].rating)"/>
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!-- Row 3: Daily Target -->
+                            <tr>
+                                <th class="o_helpdesk_row_label">Daily Target</th>
+                                <td>
+                                    <HelpdeskTeamTarget
+                                        value="this.data.helpdesk_target_closed"
+                                        hotkey="'v'"
+                                        disabled="this.isSample"
+                                        update="(val) => this.updateTarget('helpdesk_target_closed', val)"
+                                    />
+                                </td>
+                                <td t-if="this.showSla">
+                                    <HelpdeskTeamTarget
+                                        value="this.data.helpdesk_target_success"
+                                        percentage="true"
+                                        hotkey="'x'"
+                                        disabled="this.isSample"
+                                        update="(val) => this.updateTarget('helpdesk_target_success', val)"
+                                    />
+                                </td>
+                                <td>
+                                    <HelpdeskTeamTarget
+                                        value="this.data.helpdesk_target_rating"
+                                        rating="true"
+                                        hotkey="'w'"
+                                        disabled="this.isSample"
+                                        update="(val) => this.updateTarget('helpdesk_target_rating', val)"
+                                    />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

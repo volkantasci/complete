@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="helpdesk.HelpdeskSlaMany2ManyTagsField">
+        <div class="d-inline-flex flex-wrap gap-1 align-items-center">
+            <t t-foreach="this.slaTags" t-as="tag" t-key="tag.id">
+                <span class="o_helpdesk_sla_tag bg-200 text-body border" t-att-title="tag.text">
+                    <i
+                        t-if="tag.status === 'reached'"
+                        class="oi oi-filled text-success"
+                        data-icon="check_circle"
+                        aria-hidden="true"
+                    />
+                    <i
+                        t-elif="tag.status === 'failed'"
+                        class="oi oi-filled text-danger"
+                        data-icon="cancel"
+                        aria-hidden="true"
+                    />
+                    <span t-out="tag.text"/>
+                </span>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,34 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="helpdesk.HelpdeskTeamTarget">
+        <div
+            class="o_helpdesk_kpi_tile o_helpdesk_target_cell bg-100"
+            t-att-data-hotkey="this.props.hotkey"
+            t-on-click="this.startEditing"
+            role="button"
+            tabindex="0"
+        >
+            <t t-if="this.state.isEditing">
+                <input
+                    t-ref="this.inputRef"
+                    type="text"
+                    class="form-control form-control-sm o_helpdesk_target_input"
+                    t-model="this.state.draftValue"
+                    t-on-keydown="this.onInputKeydown"
+                    t-on-blur="this.commitTarget"
+                    t-on-click.stop=""
+                />
+            </t>
+            <t t-else="">
+                <span class="o_helpdesk_kpi_value_sm" t-out="this.formattedValue"/>
+                <i
+                    t-if="!this.props.disabled"
+                    class="oi o_helpdesk_target_edit_icon text-muted"
+                    data-icon="edit"
+                    title="Edit daily target"
+                />
+            </t>
+        </div>
+    </t>
+</templates>

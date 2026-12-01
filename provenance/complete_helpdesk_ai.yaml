@@ -4,7 +4,7 @@ module: complete_helpdesk_ai
 track: original
 design_doc: docs/modules/services/services.md
 public_sources:
-- 'Complete AI Gateway (/api/olg/1/chat) and OCA helpdesk_mgmt helpdesk.ticket model'
+- 'Complete AI Gateway (/api/olg/1/chat) and Complete standalone helpdesk.ticket model'
 - 'Odoo 20 Community mail.thread APIs'
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b

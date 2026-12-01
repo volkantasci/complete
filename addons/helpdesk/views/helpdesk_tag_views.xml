@@ -1,0 +1,85 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Helpdesk Tags List & Form -->
+    <record model="ir.ui.view" id="helpdesk_tag_view_tree">
+        <field name="name">complete.helpdesk.tag.list</field>
+        <field name="model" eval="'helpdesk.tag'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <list string="Tags" editable="top">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_tag_view_form">
+        <field name="name">complete.helpdesk.tag.form</field>
+        <field name="model" eval="'helpdesk.tag'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <form string="Tag">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color_picker"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="helpdesk_tag_action">
+        <field name="name">Tags</field>
+        <field name="path" eval="'helpdesk-tags'"/>
+        <field name="res_model" eval="'helpdesk.tag'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create ticket tags
+            </p>
+            <p>
+                Categorize tickets and drive tag-based automatic assignment.
+            </p>
+        </field>
+    </record>
+
+    <!-- Tag Assignment Rules List (Team Form -> Configure tags handled by team members) -->
+    <record model="ir.ui.view" id="helpdesk_tag_assignment_view_tree">
+        <field name="name">complete.helpdesk.tag.assignment.list</field>
+        <field name="model" eval="'helpdesk.tag.assignment'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <list string="Tag Assignments" editable="bottom">
+                <field name="team_id" column_invisible="context.get('default_team_id')"/>
+                <field name="tag_id"/>
+                <field name="user_ids" widget="many2many_avatar_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="helpdesk_tag_assignment_action">
+        <field name="name">Tag Assignments</field>
+        <field name="res_model" eval="'helpdesk.tag.assignment'"/>
+        <field name="view_mode" eval="'list'"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Assign team members to ticket tags
+            </p>
+            <p>
+                Incoming tickets tagged with these labels will route automatically to mapped agents.
+            </p>
+        </field>
+    </record>
+
+    <!-- Activity Types Action (Configuration -> Activity Types) -->
+    <record model="ir.actions.act_window" id="helpdesk_activity_type_action">
+        <field name="name">Activity Types</field>
+        <field name="path" eval="'helpdesk-activity-types'"/>
+        <field name="res_model" eval="'mail.activity.type'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="domain">['|', ('res_model', '=', False), ('res_model', '=', 'helpdesk.ticket')]</field>
+        <field name="context">{'default_res_model': 'helpdesk.ticket'}</field>
+    </record>
+</odoo>

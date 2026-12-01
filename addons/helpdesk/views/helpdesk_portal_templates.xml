@@ -1,0 +1,295 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Portal Breadcrumbs -->
+    <template
+        id="portal_my_home_menu_helpdesk"
+        name="Portal layout : helpdesk menu entries"
+        inherit_id="portal.portal_breadcrumbs"
+        priority="30"
+    >
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'ticket'" t-attf-class="breadcrumb-item #{'active ' if not ticket else ''}">
+                <a t-if="ticket" t-attf-href="/my/tickets?{{ keep_query() }}">Tickets</a>
+                <t t-else="">Tickets</t>
+            </li>
+            <li t-if="ticket" class="breadcrumb-item active text-truncate">
+                <span t-out="ticket.name"/>
+                <span t-if="ticket.ticket_ref" class="text-muted"> (#<t t-out="ticket.ticket_ref"/>)</span>
+            </li>
+        </xpath>
+    </template>
+
+    <!-- Portal Stage Pill Helper -->
+    <template id="portal_helpdesk_stage_badge" name="Helpdesk Portal Stage Badge">
+        <span
+            t-if="ticket.stage_id.fold"
+            class="badge rounded-pill text-bg-success"
+            t-att-title="ticket.stage_id.name"
+            t-out="ticket.stage_id.name"
+        />
+        <span
+            t-else=""
+            t-attf-class="badge rounded-pill o_tag o_badge_color_#{ticket.color or 0}"
+            t-att-title="ticket.stage_id.name"
+            t-out="ticket.stage_id.name"
+        />
+    </template>
+
+    <!-- Portal Tickets Table (/my/tickets) -->
+    <template id="portal_helpdesk_ticket" name="My Tickets">
+        <t t-call="portal.portal_layout" breadcrumbs_searchbar="True">
+            <t t-call="portal.portal_searchbar" breadcrumbs_searchbar="True" title.translate="Tickets"/>
+
+            <div t-if="not grouped_tickets" class="alert alert-warning mt-3" role="alert">
+                There are no support tickets matching your criteria.
+            </div>
+
+            <t t-if="grouped_tickets">
+                <t t-call="portal.portal_table">
+                    <thead>
+                        <tr>
+                            <th>Ticket</th>
+                            <th>Reported on</th>
+                            <th>Assigned to</th>
+                            <th class="text-end">Stage</th>
+                        </tr>
+                    </thead>
+                    <t t-foreach="grouped_tickets" t-as="tickets">
+                        <tbody t-if="tickets">
+                            <tr t-if="groupby != 'none'" class="table-light">
+                                <th colspan="4">
+                                    <t t-if="groupby == 'stage'">
+                                        <span t-field="tickets[0].sudo().stage_id.name"/>
+                                    </t>
+                                    <t t-elif="groupby == 'status'">
+                                        <span t-if="tickets[0].sudo().fold">Closed</span>
+                                        <span t-else="">Open</span>
+                                    </t>
+                                    <t t-elif="groupby == 'user'">
+                                        <span t-if="tickets[0].sudo().user_id" t-field="tickets[0].sudo().user_id.name"/>
+                                        <span t-else="">Unassigned</span>
+                                    </t>
+                                    <t t-elif="groupby == 'team'">
+                                        <span t-field="tickets[0].sudo().team_id.name"/>
+                                    </t>
+                                    <t t-elif="groupby == 'partner'">
+                                        <span t-if="tickets[0].sudo().partner_id" t-field="tickets[0].sudo().partner_id.name"/>
+                                        <span t-else="">No Customer</span>
+                                    </t>
+                                </th>
+                            </tr>
+                            <t t-foreach="tickets" t-as="ticket">
+                                <tr>
+                                    <td class="text-wrap">
+                                        <a t-attf-href="/my/ticket/#{ticket.id}?{{ keep_query() }}" class="text-decoration-none">
+                                            <span t-if="ticket.ticket_ref" class="text-muted me-1">#<t t-out="ticket.ticket_ref"/></span>
+                                            <span t-field="ticket.name"/>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <t t-if="ticket.create_date and ticket.create_date.year == datetime.date.today().year">
+                                            <span t-out="ticket.create_date" t-options='{"widget": "datetime", "format": "MMM d, HH:mm"}'/>
+                                        </t>
+                                        <t t-else="">
+                                            <span t-field="ticket.create_date" t-options='{"widget": "datetime", "format": "medium"}'/>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <div t-if="ticket.sudo().user_id" class="d-inline-flex align-items-center gap-2">
+                                            <t t-set="assignee" t-value="ticket.sudo().user_id.partner_id"/>
+                                            <t t-set="avatar_token" t-value="assignee._get_avatar_128_access_token()"/>
+                                            <img
+                                                class="o_avatar rounded"
+                                                t-attf-src="/web/image/#{assignee._name}/#{assignee.id}/avatar_128?access_token=#{avatar_token}"
+                                                alt="Assignee"
+                                            />
+                                            <span t-field="ticket.sudo().user_id.name"/>
+                                        </div>
+                                        <span t-else="" class="text-muted">—</span>
+                                    </td>
+                                    <td class="text-end">
+                                        <t t-call="helpdesk.portal_helpdesk_stage_badge"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <!-- Portal Ticket Detail (/my/ticket/<id>) -->
+    <template id="tickets_followup" name="Helpdesk Ticket Followup" inherit_id="portal.portal_sidebar" primary="True">
+        <xpath expr="//t[@t-call='portal.portal_layout']" position="before">
+            <t t-set="title" t-value="ticket.display_name"/>
+            <t t-set="o_portal_fullwidth_alert" groups="helpdesk.group_helpdesk_user">
+                <t
+                    t-call="portal.portal_back_in_edit_mode"
+                    backend_url="'/odoo/all-tickets/%s' % ticket.id"
+                />
+            </t>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_portal_sidebar')]" position="inside">
+            <div class="row o_helpdesk_portal_sidebar">
+                <t t-set="entries">
+                    <div class="d-flex flex-column gap-4">
+                        <div
+                            t-if="ticket.team_id.allow_portal_ticket_closing and not ticket.stage_id.fold and not ticket.closed_by_partner"
+                            class="d-grid"
+                        >
+                            <button
+                                type="button"
+                                class="btn btn-primary"
+                                data-bs-toggle="modal"
+                                data-bs-target="#helpdesk_ticket_close_modal"
+                            >
+                                Close Ticket
+                            </button>
+                        </div>
+
+                        <div id="ticket-nav" role="complementary">
+                            <ul class="nav flex-column gap-1">
+                                <li class="nav-item">
+                                    <a class="nav-link p-0" href="#card_header">Ticket</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link p-0" href="#ticket_chat">History</a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div t-if="ticket.user_id or ticket.partner_id" class="d-flex flex-column gap-4">
+                            <div t-if="ticket.user_id">
+                                <h6><small class="text-muted">Assigned to</small></h6>
+                                <t
+                                    t-call="portal.portal_my_contact"
+                                    _contact_no_card="True"
+                                    _contact_avatar="image_data_uri(ticket.user_id.avatar_128)"
+                                    _contact_name="ticket.user_id.name"
+                                >
+                                    <div t-out="ticket.user_id.partner_id" t-options='{"widget": "contact", "fields": ["email", "phone"]}'/>
+                                </t>
+                            </div>
+                            <div t-if="ticket.partner_id">
+                                <h6><small class="text-muted">Customer</small></h6>
+                                <t
+                                    t-call="portal.portal_my_contact"
+                                    _contact_no_card="True"
+                                    _contact_avatar="image_data_uri(ticket.partner_id.avatar_128)"
+                                    _contact_name="ticket.partner_id.display_name"
+                                >
+                                    <div t-field="ticket.partner_id" t-options='{"widget": "contact", "fields": ["email", "phone"]}'/>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <t
+                    t-call="portal.portal_record_sidebar"
+                    classes.f="col-lg-4 col-xxl-3 d-print-none"
+                    entries="entries"
+                />
+
+                <div id="ticket_content" class="o_portal_content col-12 col-lg-8 col-xxl-9">
+                    <div
+                        t-if="request.params.get('ticket_closed')"
+                        class="alert alert-success alert-dismissible fade show mb-3"
+                        role="alert"
+                    >
+                        Your ticket has been closed. Thank you for confirming!
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"/>
+                    </div>
+
+                    <div id="card">
+                        <div id="card_header" data-anchor="true">
+                            <div class="row justify-content-between align-items-start mb-3">
+                                <div class="col-12 col-md-9">
+                                    <h3 class="my-0">
+                                        <span t-field="ticket.name"/>
+                                        <small t-if="ticket.ticket_ref" class="text-muted">
+                                            (#<span t-field="ticket.ticket_ref"/>)
+                                        </small>
+                                    </h3>
+                                </div>
+                                <div class="col-auto d-flex align-items-center gap-2 mt-2 mt-md-0">
+                                    <small class="text-muted">Stage:</small>
+                                    <t t-call="helpdesk.portal_helpdesk_stage_badge"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card_body">
+                            <div class="row mb-4">
+                                <div class="col-12 col-md-6">
+                                    <div t-if="ticket.create_date">
+                                        <strong>Reported on:</strong>
+                                        <span t-field="ticket.create_date" t-options='{"widget": "datetime", "format": "medium"}'/>
+                                    </div>
+                                    <div t-if="ticket.team_id">
+                                        <strong>Team:</strong>
+                                        <span t-field="ticket.team_id.name"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div t-if="not is_html_empty(ticket.description)" class="mb-4">
+                                <h5 class="mb-1">Description</h5>
+                                <hr class="mt-1 mb-2"/>
+                                <div class="py-2 px-3 bg-100 rounded overflow-auto" t-field="ticket.description"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr/>
+                    <div id="ticket_chat" data-anchor="true">
+                        <t
+                            t-call="portal.message_thread"
+                            object="ticket"
+                            token="ticket.access_token"
+                            disable_composer="ticket.stage_id.fold"
+                        />
+                    </div>
+                </div>
+            </div>
+
+            <!-- Self-Service Ticket Close Confirmation Modal -->
+            <div
+                t-if="ticket.team_id.allow_portal_ticket_closing and not ticket.stage_id.fold and not ticket.closed_by_partner"
+                class="modal fade"
+                id="helpdesk_ticket_close_modal"
+                tabindex="-1"
+                role="dialog"
+                aria-labelledby="helpdesk_ticket_close_modal_label"
+                aria-hidden="true"
+            >
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                        <form
+                            method="post"
+                            t-attf-action="/my/ticket/close/#{ticket.id}#{('/' + token) if token else ''}"
+                        >
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="helpdesk_ticket_close_modal_label">Close Ticket</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"/>
+                            </div>
+                            <div class="modal-body">
+                                <p class="mb-0">
+                                    Are you sure your request is resolved and ready to be closed?
+                                </p>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="submit" class="btn btn-primary">Close Ticket</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

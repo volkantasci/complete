@@ -1,0 +1,159 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- SLA Policy List View -->
+    <record model="ir.ui.view" id="helpdesk_sla_view_tree">
+        <field name="name">complete.helpdesk.sla.list</field>
+        <field name="model" eval="'helpdesk.sla'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <list string="SLA Policies" multi_edit="1" default_order="team_id, name">
+                <field name="name"/>
+                <field name="team_id" domain="[('use_sla', '=', True)]"/>
+                <field name="stage_id" string="Reach Stage"/>
+                <field name="time" string="Within" widget="float_time"/>
+                <field name="exclude_stage_ids" widget="many2many_tags" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- SLA Policy Form View -->
+    <record model="ir.ui.view" id="helpdesk_sla_view_form">
+        <field name="name">complete.helpdesk.sla.form</field>
+        <field name="model" eval="'helpdesk.sla'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <form string="SLA Policy">
+                <sheet>
+                    <field name="active" invisible="True"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_open_helpdesk_ticket"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="confirmation_number"
+                        >
+                            <field name="ticket_count" widget="statinfo" string="Tickets"/>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <div class="oe_title">
+                        <label for="name" string="SLA Policy"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Urgent tickets solved within 8 hours"/>
+                        </h1>
+                    </div>
+
+                    <div class="mb-3">
+                        <field name="description" placeholder="Add internal details about this SLA target..."/>
+                    </div>
+
+                    <group string="Target">
+                        <group>
+                            <field
+                                name="stage_id"
+                                string="Reach Stage"
+                                required="1"
+                                domain="[('team_ids', 'in', [team_id]), ('id', 'not in', exclude_stage_ids)]"
+                                options="{'no_create': True}"
+                            />
+                            <label for="time" string="Within"/>
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="time" widget="float_time" class="oe_inline o_input_8ch"/>
+                                <span>Working Hours</span>
+                            </div>
+                            <field
+                                name="exclude_stage_ids"
+                                widget="many2many_tags"
+                                domain="[('team_ids', 'in', [team_id]), ('id', '!=', stage_id)]"
+                                options="{'no_create': True}"
+                            />
+                        </group>
+                    </group>
+
+                    <group string="Criteria">
+                        <group>
+                            <field
+                                name="team_id"
+                                domain="[('use_sla', '=', True)]"
+                                options="{'no_create': True}"
+                            />
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group colspan="2">
+                            <field
+                                name="criteria_domain"
+                                string="Tickets"
+                                widget="domain"
+                                options="{'model': 'helpdesk.ticket', 'foldable': true}"
+                            />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- SLA Policy Kanban View -->
+    <record model="ir.ui.view" id="helpdesk_sla_view_kanban">
+        <field name="name">complete.helpdesk.sla.kanban</field>
+        <field name="model" eval="'helpdesk.sla'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <kanban>
+                <field name="name"/>
+                <field name="team_id"/>
+                <field name="stage_id"/>
+                <field name="time"/>
+                <templates>
+                    <t t-name="card">
+                        <span class="fw-bold fs-6"><field name="name"/></span>
+                        <div class="text-muted small mt-1"><field name="team_id"/></div>
+                        <div class="d-flex justify-content-between align-items-center mt-2 small">
+                            <span>Stage: <field name="stage_id"/></span>
+                            <span class="badge text-bg-light"><field name="time" widget="float_time"/> h</span>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- SLA Policy Search View -->
+    <record model="ir.ui.view" id="helpdesk_sla_view_search">
+        <field name="name">complete.helpdesk.sla.search</field>
+        <field name="model" eval="'helpdesk.sla'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Helpdesk view -->
+            <search string="SLA Policies">
+                <field name="name"/>
+                <field name="team_id"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Helpdesk Team" name="group_team" context="{'group_by': 'team_id'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- SLA Policies Action -->
+    <record model="ir.actions.act_window" id="helpdesk_sla_action">
+        <field name="name">SLA Policies</field>
+        <field name="path" eval="'sla-policies'"/>
+        <field name="res_model" eval="'helpdesk.sla'"/>
+        <field name="view_mode" eval="'list,form,kanban'"/>
+        <field ref="helpdesk.helpdesk_sla_view_search" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define your first SLA Policy
+            </p>
+            <p>
+                Set target working hours for tickets to reach key workflow stages.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+id,name,model_id,group_id/id,operation,domain
+access_helpdesk_team_company,helpdesk.team company,helpdesk.team,,crud,"[('company_id', 'in', company_ids)]"
+access_helpdesk_team_portal,helpdesk.team portal read,helpdesk.team,base.group_portal,r,"[('privacy_visibility', '=', 'portal')]"
+access_helpdesk_team_internal,helpdesk.team internal read,helpdesk.team,base.group_user,r,"['|', ('privacy_visibility', '!=', 'invited_internal'), ('message_partner_ids', 'in', [user.partner_id.id])]"
+access_helpdesk_team_manager,helpdesk.team manager crud,helpdesk.team,group_helpdesk_manager,crud,
+access_helpdesk_stage_portal,helpdesk.stage portal read,helpdesk.stage,base.group_portal,r,
+access_helpdesk_stage_internal,helpdesk.stage internal read,helpdesk.stage,base.group_user,r,
+access_helpdesk_stage_manager,helpdesk.stage manager crud,helpdesk.stage,group_helpdesk_manager,crud,
+access_helpdesk_ticket_company,helpdesk.ticket company,helpdesk.ticket,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_helpdesk_ticket_portal,helpdesk.ticket portal read,helpdesk.ticket,base.group_portal,r,"[('team_privacy_visibility', '=', 'portal'), '|', '|', ('message_partner_ids', 'child_of', [user.commercial_partner_id.id]), ('team_id.message_partner_ids', 'child_of', [user.commercial_partner_id.id]), ('partner_id', 'child_of', [user.commercial_partner_id.id])]"
+access_helpdesk_ticket_internal,helpdesk.ticket internal read,helpdesk.ticket,base.group_user,r,"['|', '|', '|', '|', ('create_uid', '=', user.id), ('partner_id', 'child_of', [user.commercial_partner_id.id]), ('message_partner_ids', 'in', [user.partner_id.id]), ('team_id.message_partner_ids', 'in', [user.partner_id.id]), ('user_id', '=', user.id)]"
+access_helpdesk_ticket_user,helpdesk.ticket user crud,helpdesk.ticket,group_helpdesk_user,crud,"['|', '|', '|', '|', '|', ('team_privacy_visibility', '!=', 'invited_internal'), ('team_id.message_partner_ids', 'in', [user.partner_id.id]), ('message_partner_ids', 'in', [user.partner_id.id]), ('create_uid', '=', user.id), ('user_id', '=', user.id), ('partner_id', 'child_of', [user.commercial_partner_id.id])]"
+access_helpdesk_ticket_manager,helpdesk.ticket manager crud,helpdesk.ticket,group_helpdesk_manager,crud,
+access_helpdesk_sla_company,helpdesk.sla company,helpdesk.sla,,crud,"[('company_id', 'in', company_ids)]"
+access_helpdesk_sla_internal,helpdesk.sla internal read,helpdesk.sla,base.group_user,r,
+access_helpdesk_sla_manager,helpdesk.sla manager crud,helpdesk.sla,group_helpdesk_manager,crud,
+access_helpdesk_sla_status_internal,helpdesk.sla.status internal read,helpdesk.sla.status,base.group_user,r,
+access_helpdesk_sla_status_manager,helpdesk.sla.status manager crud,helpdesk.sla.status,group_helpdesk_manager,crud,
+access_helpdesk_tag_internal,helpdesk.tag internal read,helpdesk.tag,base.group_user,r,
+access_helpdesk_tag_user,helpdesk.tag user crud,helpdesk.tag,group_helpdesk_user,crud,
+access_helpdesk_tag_assignment_manager,helpdesk.tag.assignment manager crud,helpdesk.tag.assignment,group_helpdesk_manager,crud,
+access_helpdesk_stage_delete_wizard_manager,helpdesk.stage.delete.wizard manager,helpdesk.stage.delete.wizard,group_helpdesk_manager,cru,
+access_helpdesk_ticket_report_company,helpdesk.ticket.report.analysis company,helpdesk.ticket.report.analysis,,r,"[('company_id', 'in', company_ids)]"
+access_helpdesk_ticket_report_manager,helpdesk.ticket.report.analysis manager,helpdesk.ticket.report.analysis,group_helpdesk_manager,r,
+access_helpdesk_sla_report_company,helpdesk.sla.report.analysis company,helpdesk.sla.report.analysis,,r,"[('company_id', 'in', company_ids)]"
+access_helpdesk_sla_report_manager,helpdesk.sla.report.analysis manager,helpdesk.sla.report.analysis,group_helpdesk_manager,r,
+access_mail_activity_type_helpdesk_manager,mail.activity.type helpdesk manager,mail.activity.type,group_helpdesk_manager,crud,

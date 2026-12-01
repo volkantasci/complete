@@ -26,8 +26,8 @@ class TestCompleteHelpdeskAi(TransactionCase):
         super().setUpClass()
         params = cls.env["ir.config_parameter"].sudo()
         params.set_str("complete_ai_gateway.endpoint", "http://ai-gateway.local:8000")
-        cls.billing_cat = cls.env["helpdesk.ticket.category"].create({"name": "Faturalama"})
-        cls.finance_team = cls.env["helpdesk.ticket.team"].create({"name": "Finans Destek"})
+        cls.billing_tag = cls.env["helpdesk.tag"].create({"name": "Faturalama"})
+        cls.finance_team = cls.env["helpdesk.team"].create({"name": "Finans Destek"})
         cls.customer = cls.env["res.partner"].create({"name": "Ege Tekstil A.Ş."})
 
     def test_01_ai_triage_routes_and_posts_draft_reply(self):
@@ -61,7 +61,7 @@ class TestCompleteHelpdeskAi(TransactionCase):
             ticket.action_ai_triage()
 
         self.assertEqual(ticket.priority, "3")
-        self.assertEqual(ticket.category_id, self.billing_cat)
+        self.assertIn(self.billing_tag, ticket.tag_ids)
         self.assertEqual(ticket.team_id, self.finance_team)
         self.assertIn("e-Fatura PDF", ticket.ai_summary)
         self.assertIn("portalınıza yükledik", ticket.ai_draft_reply)
