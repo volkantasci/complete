@@ -369,6 +369,19 @@ class TestWebStudioUI(HttpCase):
                     if (!descTd || !descTd.textContent.trim()) {
                         throw new Error("Order Line Row 1 Description cell is empty");
                     }
+                    // F12 regression: no duplicated lines inside multi-field Description cells
+                    const rows = document.querySelectorAll(".o_studio_sheet table tbody tr");
+                    for (const tr of rows) {
+                        const firstTd = tr.querySelector("td");
+                        if (!firstTd) continue;
+                        const parts = firstTd.innerText
+                            .split("\\n")
+                            .map((s) => s.trim())
+                            .filter(Boolean);
+                        if (new Set(parts).size !== parts.length) {
+                            throw new Error("Duplicate description line in O2M cell: " + parts);
+                        }
+                    }
                     console.log("test successful");
                 })().catch((e) => {
                     console.error("STUDIO_R3_SALE_FORM_FAIL:", e && e.message ? e.message : e);
