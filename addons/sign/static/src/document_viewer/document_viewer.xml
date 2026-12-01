@@ -1,0 +1,193 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="sign.DocumentViewer">
+        <div class="o_sign_doc_viewer_shell">
+            <!-- Control Bar (S6 / 08-request-detail.png) -->
+            <div class="o_sign_control_bar">
+                <div class="o_sign_cb_left">
+                    <button
+                        t-if="!this.isSignMode and this.state.doc.need_my_signature"
+                        type="button"
+                        class="btn btn-primary btn-sm"
+                        t-on-click="this.onSignNow"
+                    >Sign Now</button>
+
+                    <Dropdown>
+                        <button type="button" class="btn btn-primary btn-sm">Download</button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.onDownload('origin')">Original Document</DropdownItem>
+                            <DropdownItem
+                                t-if="this.state.doc.state === 'signed'"
+                                onSelected="() => this.onDownload('completed')"
+                            >Completed Document</DropdownItem>
+                            <DropdownItem
+                                t-if="this.state.doc.state === 'signed'"
+                                onSelected="() => this.onDownload('log')"
+                            >Certificate</DropdownItem>
+                        </t>
+                    </Dropdown>
+
+                    <div class="o_sign_cb_breadcrumb">
+                        <a href="#" class="o_sign_bc_parent" t-on-click.prevent="this.onBackToDocuments">
+                            All Documents
+                        </a>
+                        <div class="o_sign_bc_title_row">
+                            <span class="text-truncate" style="max-width: 340px;" t-out="this.state.doc.reference"/>
+                            <Dropdown>
+                                <button type="button" class="btn btn-link btn-sm p-0 text-reset o_sign_cog_btn" title="Document options">
+                                    <i class="oi oi-filled" data-icon="settings"/>
+                                </button>
+                                <t t-set-slot="content">
+                                    <DropdownItem onSelected="() => this.onOpenDetails()">Details</DropdownItem>
+                                    <DropdownItem onSelected="() => this.onSaveAsTemplate()">Save as template</DropdownItem>
+                                    <DropdownItem
+                                        t-if="this.state.doc.state === 'sent' or this.state.doc.state === 'scheduled'"
+                                        class="'text-danger'"
+                                        onSelected="() => this.onCancelRequest()"
+                                    >Cancel request</DropdownItem>
+                                </t>
+                            </Dropdown>
+                        </div>
+                    </div>
+
+                    <!-- Multi-document pager when bundled -->
+                    <div
+                        t-if="(this.state.doc.documents or []).length &gt; 1"
+                        class="btn-group btn-group-sm ms-2"
+                    >
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            t-att-disabled="this.state.docIdx &lt;= 0"
+                            t-on-click="() => this.stepDoc(-1)"
+                        >
+                            <i class="oi" data-icon="chevron_backward"/>
+                        </button>
+                        <span class="btn btn-outline-secondary disabled">
+                            <t t-out="this.state.docIdx + 1"/> / <t t-out="this.state.doc.documents.length"/>
+                        </span>
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            t-att-disabled="this.state.docIdx &gt;= this.state.doc.documents.length - 1"
+                            t-on-click="() => this.stepDoc(1)"
+                        >
+                            <i class="oi" data-icon="chevron_forward"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Tags & Signer Status Indicators -->
+                <div class="o_sign_cb_right">
+                    <div class="d-none d-xl-flex align-items-center gap-2">
+                        <span class="small text-muted fw-medium">Tags</span>
+                        <t t-foreach="this.state.doc.tag_ids or []" t-as="tg" t-key="tg.id">
+                            <span t-attf-class="badge rounded-pill o_tag_color_{{tg.color or 0}}" t-out="tg.name"/>
+                        </t>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-3">
+                        <t t-foreach="(this.state.doc.signers or []).slice(0, 2)" t-as="sg" t-key="sg.id">
+                            <div class="text-end lh-sm">
+                                <div class="small fw-semibold d-flex align-items-center justify-content-end gap-1">
+                                    <span t-out="sg.name"/>
+                                    <button
+                                        t-if="sg.state === 'sent'"
+                                        type="button"
+                                        class="btn btn-link btn-sm p-0 text-muted"
+                                        title="Resend invitation"
+                                        t-on-click="() => this.onResendSigner(sg.id)"
+                                    >
+                                        <i class="oi" style="font-size: 13px;" data-icon="send"/>
+                                    </button>
+                                </div>
+                                <div
+                                    t-if="sg.state === 'completed'"
+                                    class="small text-success d-inline-flex align-items-center gap-1"
+                                >
+                                    <i class="oi" style="font-size: 12px;" data-icon="check"/>
+                                    <span>Signed <t t-out="sg.signing_date"/></span>
+                                </div>
+                                <div
+                                    t-elif="sg.state === 'canceled'"
+                                    class="small text-danger d-inline-flex align-items-center gap-1"
+                                >
+                                    <i class="oi" style="font-size: 12px;" data-icon="close"/>
+                                    <span>Cancelled</span>
+                                </div>
+                                <div
+                                    t-else=""
+                                    class="small text-muted d-inline-flex align-items-center gap-1"
+                                >
+                                    <i class="oi text-warning" style="font-size: 12px;" data-icon="schedule"/>
+                                    <span>Awaiting Signature</span>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive PDF Canvas -->
+            <SignPdfCanvas
+                t-if="this.activeDocument"
+                pdfUrl="this.activeDocument.pdf_url"
+                mode="this.isSignMode ? 'sign' : 'preview'"
+                items="this.activeDocument.items or []"
+                values="this.state.values"
+                frameValues="this.state.frameValues"
+                activeItemId="this.state.activeItemId"
+                invalidItemIds="this.state.invalidItemIds"
+                onValueChange="(item, val) => this.onValueChange(item, val)"
+                onClickSignatureField="(item) => this.openSignatureModal(item)"
+            />
+
+            <!-- Guided Arrow & Validate button when in direct Sign mode -->
+            <t t-if="this.isSignMode and this.state.doc.is_signable">
+                <div
+                    class="o_sign_guided_arrow_desktop d-none d-md-flex"
+                    t-attf-style="top: {{this.state.arrowTop}}px;"
+                >
+                    <button type="button" class="o_sign_arrow_ribbon" t-on-click="this.onGuidedNext">
+                        <t t-out="this.guidedLabel"/>
+                    </button>
+                    <div class="o_sign_arrow_line"/>
+                </div>
+                <button
+                    t-if="this.allRequiredFilled"
+                    type="button"
+                    class="btn btn-primary btn-lg o_sign_validate_banner_desktop d-none d-md-inline-flex"
+                    t-on-click="this.onValidateAndSend"
+                >Validate &amp; Send Completed Document</button>
+                <button
+                    type="button"
+                    class="o_sign_mobile_sticky_bar d-md-none"
+                    t-att-class="{ 'o_validate_bar': this.allRequiredFilled }"
+                    t-on-click="() => this.allRequiredFilled ? this.onValidateAndSend() : this.onGuidedNext()"
+                >
+                    <t t-out="this.allRequiredFilled ? 'VALIDATE' : this.guidedLabel"/>
+                </button>
+            </t>
+
+            <!-- Modals for Direct Signing -->
+            <AdoptSignatureModal
+                t-if="this.state.sigModalItem"
+                defaultName="(this.state.doc.current_signer and this.state.doc.current_signer.name) or ''"
+                signatureType="this.state.sigModalItem.item_type"
+                frameHash="(this.state.doc.current_signer and this.state.doc.current_signer.frame_hash) or ''"
+                onAdopt="(res) => this.onAdoptSignature(res)"
+                onClose="() => this.state.sigModalItem = null"
+            />
+            <ThankYouModal
+                t-if="this.state.thankYou"
+                completed="!!this.state.thankYou.completed"
+                downloadUrl="this.state.thankYou.download_url"
+                certificateUrl="this.state.thankYou.certificate_url"
+                otherDocuments="this.state.otherDocuments"
+                closeValues="this.state.thankYou.close_values"
+                onClose="() => this.onAfterSignClose()"
+            />
+        </div>
+    </t>
+</templates>

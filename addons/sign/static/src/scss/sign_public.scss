@@ -1,0 +1,107 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Standalone Public Signer Page (light-only, 10-signer-document.png, 18-signer-mobile.mobile.png) */
+.o_sign_public_root {
+    min-height: 100vh;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: #f8f9fa;
+    color: #212529;
+    overflow: hidden;
+}
+
+.o_sign_public_header {
+    height: 58px;
+    flex: 0 0 58px;
+    padding: 0 18px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    .o_sign_pub_logo img {
+        max-height: 36px;
+        max-width: 150px;
+        object-fit: contain;
+    }
+
+    .o_sign_pub_emblem {
+        font-size: 20px;
+        font-weight: 700;
+        color: #868e96;
+        letter-spacing: -0.02em;
+    }
+
+    .o_sign_pub_right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .o_sign_pub_signer_meta {
+        text-align: right;
+        line-height: 1.2;
+
+        .o_sign_pub_signer_name {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #212529;
+        }
+
+        .o_sign_pub_signer_state {
+            font-size: 12px;
+            color: #017e84;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+
+            &.o_signed {
+                color: #198754;
+            }
+        }
+    }
+}
+
+.o_sign_public_body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+
+    .o_sign_pdf_stage {
+        border: 1px solid #dee2e6;
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
+    }
+
+    @media (max-width: 767.98px) {
+        padding: 0 8px 40px;
+    }
+}
+
+.o_sign_modal_backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1055;
+    background: rgba(15, 20, 28, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+
+    .o_sign_modal_card {
+        width: 100%;
+        max-width: 560px;
+        max-height: 92vh;
+        overflow-y: auto;
+        background: #ffffff;
+        color: #212529;
+        border-radius: 8px;
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.25);
+    }
+}

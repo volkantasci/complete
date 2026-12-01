@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="sign.SignUploadButtons">
+        <button
+            type="button"
+            class="btn btn-primary o_sign_upload_pdf_btn"
+            t-on-click="this.onClickUploadPdf"
+        >Upload PDF</button>
+        <input
+            type="file"
+            accept="application/pdf"
+            multiple="multiple"
+            class="d-none"
+            t-ref="this.pdfInputRef"
+            t-on-change="this.onPdfFilesSelected"
+        />
+    </t>
+
+    <t t-name="sign.SignRequestListView.Buttons">
+        <t t-call="sign.SignUploadButtons"/>
+    </t>
+
+    <t t-name="sign.SignRequestKanbanView.Buttons">
+        <t t-call="sign.SignUploadButtons"/>
+    </t>
+
+    <t t-name="sign.SignTemplateKanbanView.Buttons">
+        <t t-call="sign.SignUploadButtons"/>
+    </t>
+
+    <t t-name="sign.SignTemplateListView.Buttons">
+        <t t-call="sign.SignUploadButtons"/>
+    </t>
+</templates>

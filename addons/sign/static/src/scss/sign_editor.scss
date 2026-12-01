@@ -1,0 +1,727 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Role Color Palette (04-template-editor.png: 0=lavender Customer, 1=green Company, ...) */
+$sign-role-palettes: (
+    0: (#7456e0, rgba(116, 86, 224, 0.14), #e8e3fb, #452e96),
+    1: (#389e5c, rgba(56, 158, 92, 0.16), #d5eedd, #1d6437),
+    2: (#228be6, rgba(34, 139, 230, 0.15), #d6ecff, #14538d),
+    3: (#e67700, rgba(230, 119, 0, 0.15), #ffebd6, #8f4900),
+    4: (#e0315a, rgba(224, 49, 90, 0.14), #fde0e7, #8e1834),
+    5: (#0b8a8f, rgba(11, 138, 143, 0.15), #d4f0f1, #07595d),
+    6: (#4c6ef5, rgba(76, 110, 245, 0.15), #dde4fe, #283f9c),
+    7: (#ae3ec9, rgba(174, 62, 201, 0.14), #f4dff9, #6b1d7f),
+    8: (#1098ad, rgba(16, 152, 173, 0.15), #d4f1f5, #095c69),
+    9: (#74b816, rgba(116, 184, 22, 0.15), #e6f5d0, #46700c),
+    10: (#714b67, rgba(113, 75, 103, 0.15), #eee3eb, #4b2f44),
+    11: (#5c6c7d, rgba(92, 108, 125, 0.15), #e3e7ec, #333e49),
+);
+
+@each $idx, $vals in $sign-role-palettes {
+    $border: nth($vals, 1);
+    $bg: nth($vals, 2);
+    $badge-bg: nth($vals, 3);
+    $badge-fg: nth($vals, 4);
+
+    .o_color_responsible_#{$idx} {
+        --sign-role-border: #{$border};
+        --sign-role-bg: #{$bg};
+        --sign-role-badge-bg: #{$badge-bg};
+        --sign-role-badge-fg: #{$badge-fg};
+    }
+}
+
+/* Template Editor & Backend Document Viewer Shell (04, 08, 16, 20) */
+.o_sign_editor_shell,
+.o_sign_doc_viewer_shell {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background: #f8f9fa;
+}
+
+.o_sign_control_bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    flex: 0 0 auto;
+    min-height: 52px;
+
+    .o_sign_cb_left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+    }
+
+    .o_sign_cb_breadcrumb {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+
+        .o_sign_bc_parent {
+            font-size: 12px;
+            color: #017e84;
+            cursor: pointer;
+            line-height: 1.2;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        .o_sign_bc_title_row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #212529;
+        }
+    }
+
+    .o_sign_cb_right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-shrink: 0;
+    }
+}
+
+.o_sign_editor_body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Left Desktop Sidebar (320px max, matching 04-template-editor.png) */
+.o_sign_editor_sidebar {
+    width: 318px;
+    max-width: 320px;
+    flex: 0 0 318px;
+    background: #ffffff;
+    border-right: 1px solid #dee2e6;
+    overflow-y: auto;
+    padding: 12px 10px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    .o_sign_sb_section_hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px 4px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        color: #6c757d;
+        text-transform: uppercase;
+
+        .o_sign_sb_add_link {
+            border: 0;
+            background: transparent;
+            color: #017e84;
+            font-size: 12.5px;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            padding: 0 2px;
+            cursor: pointer;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .o_sign_doc_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px 10px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        border-left: 3px solid transparent;
+
+        &:hover {
+            background: #f1f3f5;
+        }
+
+        &.o_active {
+            background: #eceff2;
+            border-left-color: #017e84;
+            font-weight: 500;
+        }
+    }
+
+    .o_sign_role_card {
+        border-radius: 8px;
+        border-left: 3px solid transparent;
+        margin-bottom: 4px;
+        transition: background 0.15s ease;
+
+        &.o_expanded {
+            background: #eef1f4;
+            border-left-color: #017e84;
+            padding-bottom: 8px;
+        }
+
+        .o_sign_role_hdr {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 10px;
+            cursor: pointer;
+            font-size: 13.5px;
+            font-weight: 500;
+
+            .o_sign_role_count_badge {
+                width: 24px;
+                height: 24px;
+                border-radius: 999px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 12px;
+                font-weight: 600;
+                background: var(--sign-role-badge-bg, #e8e3fb);
+                color: var(--sign-role-badge-fg, #452e96);
+                flex-shrink: 0;
+            }
+        }
+    }
+
+    .o_sign_palette_grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        padding: 4px 8px 2px;
+    }
+
+    .o_sign_field_tile {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 6px 8px;
+        border-radius: 5px;
+        font-size: 12.5px;
+        font-weight: 500;
+        cursor: grab;
+        user-select: none;
+        background: var(--sign-role-badge-bg, #d5eedd);
+        color: #1f2933;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        transition: transform 0.1s ease, filter 0.1s ease;
+
+        &:hover {
+            filter: brightness(0.96);
+        }
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        .oi {
+            font-size: 14px;
+            opacity: 0.85;
+            flex-shrink: 0;
+        }
+    }
+}
+
+/* PDF.js Interactive Canvas Viewport (04, 08, 10, 16, 18, 20) */
+.o_sign_pdf_stage {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background: #e9ecef;
+    position: relative;
+}
+
+.o_sign_pdf_toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 40px;
+    padding: 0 14px;
+    background: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+    flex: 0 0 40px;
+    font-size: 13px;
+    color: #495057;
+
+    .o_sign_pdf_tb_group {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .o_sign_pdf_tb_btn {
+        border: 0;
+        background: transparent;
+        color: inherit;
+        width: 28px;
+        height: 28px;
+        border-radius: 4px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+
+        &:hover:not(:disabled) {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        &:disabled {
+            opacity: 0.4;
+            cursor: default;
+        }
+    }
+
+    .o_sign_pdf_page_input {
+        width: 38px;
+        height: 24px;
+        text-align: center;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 12px;
+        background: #f1f3f5;
+        color: #212529;
+    }
+
+    .o_sign_pdf_zoom_select {
+        height: 26px;
+        border: 1px solid #ced4da;
+        border-radius: 4px;
+        font-size: 12px;
+        padding: 0 6px;
+        background: #f1f3f5;
+        color: #212529;
+    }
+}
+
+.o_sign_pdf_scroll_area {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.o_sign_pdf_thumbs {
+    width: 148px;
+    flex: 0 0 148px;
+    background: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    overflow-y: auto;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .o_sign_thumb_item {
+        border: 2px solid transparent;
+        border-radius: 4px;
+        padding: 4px;
+        background: #ffffff;
+        cursor: pointer;
+        text-align: center;
+        font-size: 11px;
+        color: #6c757d;
+
+        &.o_active {
+            border-color: #714b67;
+            color: #714b67;
+            font-weight: 600;
+        }
+    }
+}
+
+.o_sign_pdf_pages_col {
+    padding: 18px 24px 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+}
+
+.o_sign_pdf_page_wrap {
+    position: relative;
+    background: #ffffff;
+    color-scheme: light;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+    flex-shrink: 0;
+    user-select: none;
+
+    canvas.o_sign_pdf_page_canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Placed Interactive Field Overlays */
+.o_sign_field_overlay {
+    position: absolute;
+    box-sizing: border-box;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    line-height: 1.2;
+    transition: box-shadow 0.12s ease;
+
+    &.o_mode_editor {
+        background: var(--sign-role-bg, rgba(116, 86, 224, 0.14));
+        border: 1px solid var(--sign-role-border, #7456e0);
+        color: #1f2933;
+        cursor: move;
+        padding: 0 5px;
+
+        &.o_selected {
+            box-shadow: 0 0 0 2px var(--sign-role-border, #7456e0);
+            z-index: 25;
+        }
+    }
+
+    &.o_mode_preview {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px dashed #adb5bd;
+        color: #495057;
+        padding: 0 4px;
+    }
+
+    &.o_mode_sign {
+        background: rgba(255, 245, 245, 0.72);
+        border: 1.5px dashed #714b67;
+        color: #212529;
+        cursor: pointer;
+
+        &.o_filled {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(113, 75, 103, 0.35);
+        }
+
+        &.o_active_field {
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.55);
+            border-color: #f59e0b;
+            z-index: 20;
+        }
+
+        &.o_invalid_field {
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.45);
+            border-color: #dc3545;
+        }
+    }
+
+    &.o_type_stamp {
+        border: 1.5px solid #1f3a6d !important;
+        color: #1f3a6d;
+    }
+
+    .o_sign_cursive_preview {
+        width: 100%;
+        text-align: center;
+        font-family: "Brush Script MT", "Segoe Script", "Comic Sans MS", cursive;
+        font-size: clamp(14px, 2.2vw, 28px);
+        color: #1a2d7c;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .o_sign_field_input {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: transparent;
+        padding: 0 4px;
+        font-size: inherit;
+        color: #212529;
+        outline: none;
+    }
+
+    .o_sign_resize_handle {
+        position: absolute;
+        right: -5px;
+        bottom: -5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1.5px solid var(--sign-role-border, #7456e0);
+        cursor: nwse-resize;
+        z-index: 30;
+    }
+
+    @media (max-width: 767.98px) {
+        .o_sign_resize_handle {
+            width: 14px;
+            height: 14px;
+            right: -7px;
+            bottom: -7px;
+        }
+    }
+}
+
+/* Field Properties Floating Popover (05-template-editor-popover.png) */
+.o_sign_item_popover {
+    position: fixed;
+    z-index: 1060;
+    width: 310px;
+    max-width: 25rem;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    color: #212529;
+    overflow: hidden;
+
+    .o_sign_pop_hdr {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        background: #eef1f4;
+        border-bottom: 1px solid #dee2e6;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .o_sign_pop_body {
+        padding: 12px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .o_sign_align_group {
+        display: flex;
+
+        button {
+            flex: 1 1 0;
+            border: 1px solid #ced4da;
+            background: #ffffff;
+            color: #495057;
+            padding: 5px 8px;
+            cursor: pointer;
+
+            &:first-child {
+                border-radius: 4px 0 0 4px;
+            }
+            &:last-child {
+                border-radius: 0 4px 4px 0;
+            }
+            &.o_active {
+                border-color: #017e84;
+                background: #e6f4f5;
+                color: #017e84;
+                z-index: 1;
+            }
+        }
+    }
+
+    .o_sign_pop_footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 6px;
+    }
+}
+
+/* Guided Floating Purple Arrow Navigator (10-signer-document.png, 18-signer-mobile.mobile.png) */
+.o_sign_guided_arrow_desktop {
+    position: fixed;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+    width: 100%;
+    transition: top 0.25s ease;
+
+    .o_sign_arrow_ribbon {
+        pointer-events: auto;
+        height: 48px;
+        padding: 0 26px 0 18px;
+        background: #714b67;
+        color: #ffffff;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        border: 0;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 50%, calc(100% - 16px) 100%, 0 100%);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+
+        &:hover {
+            background: #5e3d55;
+        }
+    }
+
+    .o_sign_arrow_line {
+        flex: 1 1 auto;
+        border-top: 1.5px dashed rgba(113, 75, 103, 0.28);
+    }
+}
+
+.o_sign_validate_banner_desktop {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 18px;
+    z-index: 45;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+
+.o_sign_mobile_sticky_bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 50;
+    height: 40px;
+    background: #714b67;
+    color: #ffffff;
+    border: 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    &.o_validate_bar {
+        height: 46px;
+        background: #613d58;
+    }
+}
+
+/* Signature Security Frame Preview (11-signer-adopt-modal.png) */
+.o_sign_security_frame_wrap {
+    position: relative;
+    padding: 18px 14px 18px 22px;
+    background: #ffffff;
+
+    &.o_frame_enabled {
+        &::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 12px;
+            bottom: 12px;
+            width: 34px;
+            border-left: 2px solid #17a2b8;
+            border-top: 2px solid #17a2b8;
+            border-bottom: 2px solid #17a2b8;
+            border-radius: 10px 0 0 10px;
+            pointer-events: none;
+        }
+    }
+
+    .o_sign_frame_top_lbl {
+        position: absolute;
+        top: 4px;
+        left: 50px;
+        font-size: 12px;
+        font-weight: 600;
+        color: #17a2b8;
+        pointer-events: none;
+    }
+
+    .o_sign_frame_hash_lbl {
+        position: absolute;
+        bottom: 4px;
+        left: 50px;
+        font-family: monospace;
+        font-size: 12px;
+        color: #17a2b8;
+        pointer-events: none;
+    }
+}
+
+/* Mobile Template Editor Bottom Sheet (20-template-editor-mobile.mobile.png) */
+.o_sign_mobile_sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    background: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.12);
+    display: flex;
+    flex-direction: column;
+
+    .o_sign_sheet_handle_area {
+        padding: 8px 0 4px;
+        display: flex;
+        justify-content: center;
+        cursor: pointer;
+
+        .o_sign_sheet_pill {
+            width: 44px;
+            height: 4px;
+            border-radius: 999px;
+            background: #ced4da;
+        }
+    }
+
+    .o_sign_sheet_content {
+        max-height: 48vh;
+        overflow-y: auto;
+        padding: 8px 12px 12px;
+        border-bottom: 1px solid #dee2e6;
+    }
+
+    .o_sign_sheet_tabs {
+        display: flex;
+        height: 54px;
+        background: #f8f9fa;
+
+        button {
+            flex: 1 1 0;
+            border: 0;
+            background: transparent;
+            color: #6c757d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            font-size: 12px;
+            border-bottom: 2.5px solid transparent;
+            cursor: pointer;
+
+            &.o_active {
+                color: #714b67;
+                font-weight: 600;
+                border-bottom-color: #714b67;
+            }
+        }
+    }
+}

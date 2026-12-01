@@ -1,0 +1,60 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="web.FileViewer" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o-FileViewer-download')]" position="before">
+            <div
+                t-if="this.canSignPdfFile"
+                class="o-FileViewer-sign o-FileViewer-headerButton d-flex align-items-center px-3 cursor-pointer"
+                role="button"
+                title="Sign Document"
+                t-on-click.stop="this.onClickSignPdf"
+            >
+                <div class="text-reset d-flex align-items-baseline">
+                    <i class="oi oi-fw me-1" data-icon="edit_square" role="img"/>
+                    <span>Sign</span>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-inherit="mail.Activity" t-inherit-mode="extension">
+        <xpath expr="//t[@name='tools']" position="inside">
+            <t t-if="this.activity().activity_category === 'sign_request'">
+                <button
+                    t-if="!this.activity().sign_request_id"
+                    type="button"
+                    class="o-mail-Activity-signSend btn btn-link text-action p-0 me-3"
+                    t-on-click="this.onClickSignSend"
+                >
+                    <i class="oi oi-filled" data-icon="edit_square" role="img"/> Send
+                </button>
+                <t t-else="">
+                    <button
+                        type="button"
+                        class="o-mail-Activity-signView btn btn-link text-action p-0 me-3"
+                        t-on-click="this.onClickSignView"
+                    >
+                        <i class="oi" data-icon="visibility" role="img"/> View
+                    </button>
+                    <button
+                        t-if="this.activity().sign_request_state === 'sent'"
+                        type="button"
+                        class="o-mail-Activity-signResend btn btn-link text-action p-0 me-3"
+                        t-on-click="this.onClickSignResend"
+                    >
+                        <i class="oi" data-icon="send" role="img"/> Resend
+                    </button>
+                    <button
+                        t-if="this.activity().sign_need_my_signature"
+                        type="button"
+                        class="o-mail-Activity-signNow btn btn-link text-action p-0 me-3"
+                        t-on-click="this.onClickSignNow"
+                    >
+                        <i class="oi" data-icon="edit_square" role="img"/> Sign Now
+                    </button>
+                </t>
+            </t>
+        </xpath>
+    </t>
+</templates>

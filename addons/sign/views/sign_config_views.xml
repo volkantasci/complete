@@ -1,0 +1,333 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Signature Fields List & Form (S8 / 13-config-fields.png) -->
+    <record model="ir.ui.view" id="view_sign_item_type_list">
+        <field name="name">complete.sign.item.type.list</field>
+        <field name="model">sign.item.type</field>
+        <field name="arch" type="xml">
+            <list string="Signature Fields">
+                <field name="name"/>
+                <field name="item_type"/>
+                <field name="model_id" groups="base.group_system"/>
+                <field name="auto_field" groups="base.group_system"/>
+                <field name="auto_write" groups="base.group_system"/>
+                <field name="create_uid" string="Created by" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sign_item_type_form">
+        <field name="name">complete.sign.item.type.form</field>
+        <field name="model">sign.item.type</field>
+        <field name="arch" type="xml">
+            <form string="Signature Field">
+                <field name="custom" invisible="1"/>
+                <field name="model_name" invisible="1"/>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Field Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="item_type" widget="radio" options="{'horizontal': true}"/>
+                    </group>
+                    <notebook>
+                        <page string="Default values" name="defaults">
+                            <group>
+                                <group>
+                                    <field name="placeholder"/>
+                                    <field name="tip"/>
+                                    <field name="required"/>
+                                    <field name="constant" invisible="item_type in ('signature', 'initial', 'selection', 'checkbox', 'radio')"/>
+                                </group>
+                                <group>
+                                    <field name="model_id" groups="base.group_system" invisible="item_type not in ('text', 'textarea', 'date', 'stamp')"/>
+                                    <field name="auto_field" groups="base.group_system" invisible="item_type not in ('text', 'textarea', 'date', 'stamp')"/>
+                                    <field name="auto_write" groups="base.group_system" invisible="not (model_id and auto_field)"/>
+                                    <field name="alignment" groups="base.group_no_one"/>
+                                    <field name="field_size" groups="base.group_no_one" invisible="item_type != 'text'"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Sharing" name="sharing" invisible="not custom">
+                            <group>
+                                <field name="shared"/>
+                                <field name="authorized_group_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sign_item_type_search">
+        <field name="name">complete.sign.item.type.search</field>
+        <field name="model">sign.item.type</field>
+        <field name="arch" type="xml">
+            <search string="Signature Fields">
+                <field name="name"/>
+                <field name="model_id" groups="base.group_system"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_creator" string="Created by" context="{'group_by': 'create_uid'}"/>
+                    <filter name="group_model" string="Linked to" context="{'group_by': 'model_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sign_item_type_action">
+        <field name="name">Signature Fields</field>
+        <field name="res_model">sign.item.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Signer Role Form Modal (opened from Template Editor Signer menu) -->
+    <record model="ir.ui.view" id="view_sign_item_role_form">
+        <field name="name">complete.sign.item.role.form</field>
+        <field name="model">sign.item.role</field>
+        <field name="arch" type="xml">
+            <form string="Signer Role">
+                <group>
+                    <field name="name"/>
+                    <field name="assign_to" string="Linked to"/>
+                    <field name="auth_method"/>
+                    <field name="change_authorized"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Template Tags List -->
+    <record model="ir.ui.view" id="view_sign_template_tag_list">
+        <field name="name">complete.sign.template.tag.list</field>
+        <field name="model">sign.template.tag</field>
+        <field name="arch" type="xml">
+            <list string="Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sign_template_tag_action">
+        <field name="name">Tags</field>
+        <field name="res_model">sign.template.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Sign Settings inside General Settings (S8 / 14-config-settings.png) -->
+    <record model="ir.ui.view" id="res_config_settings_view_form_sign">
+        <field name="name">complete.res.config.settings.view.form.inherit.sign</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    data-string="Sign"
+                    string="Sign"
+                    name="sign"
+                    groups="sign.group_sign_manager"
+                >
+                    <block title="Sign Settings" name="sign_settings">
+                        <setting
+                            id="sign_terms_setting"
+                            help="Include terms and conditions in outgoing signature request emails"
+                        >
+                            <field name="use_sign_terms"/>
+                            <div class="content-group mt-2" invisible="not use_sign_terms">
+                                <field name="sign_terms_type" widget="radio"/>
+                                <div class="mt-2" invisible="sign_terms_type != 'plain'">
+                                    <field
+                                        name="sign_terms"
+                                        placeholder="Enter default terms and conditions..."
+                                    />
+                                </div>
+                                <div class="mt-2 d-flex align-items-center gap-3" invisible="sign_terms_type != 'html'">
+                                    <button
+                                        name="action_update_sign_terms"
+                                        type="object"
+                                        string="Update Terms"
+                                        class="btn-link"
+                                    />
+                                    <a href="/sign/terms" target="_blank" class="btn-link">Preview</a>
+                                </div>
+                            </div>
+                        </setting>
+
+                        <setting
+                            id="sign_manage_template_access"
+                            help="Restrict which users and security groups may open or edit individual templates"
+                        >
+                            <field name="group_manage_template_access"/>
+                        </setting>
+
+                        <setting
+                            id="sign_cryptographic_certificate"
+                            string="Cryptographic signature"
+                            help="Seal finalized PDF documents using a company .pfx or .p12 certificate"
+                        >
+                            <div class="content-group mt-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <label for="signing_certificate_id" class="o_light_label mb-0"/>
+                                    <field name="signing_certificate_id" class="flex-grow-1"/>
+                                </div>
+                                <div class="mt-2" groups="base.group_system">
+                                    <button
+                                        name="action_open_certificate_wizard"
+                                        type="object"
+                                        string="Upload PKCS#12 Certificate"
+                                        class="btn-link p-0"
+                                    />
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sign_config_settings_action">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'sign', 'bin_size': False}</field>
+    </record>
+
+    <!-- Contact Smart Button: Signature Requests -->
+    <record model="ir.ui.view" id="res_partner_view_form_sign">
+        <field name="name">complete.res.partner.form.inherit.sign</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="open_signatures"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="edit_square"
+                    groups="sign.group_sign_user"
+                    invisible="signature_count == 0"
+                >
+                    <field name="signature_count" widget="statinfo" string="Signature Requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Mail Activity Type & Server Action Extensions -->
+    <record model="ir.ui.view" id="mail_activity_type_view_form_sign">
+        <field name="name">complete.mail.activity.type.form.inherit.sign</field>
+        <field name="model">mail.activity.type</field>
+        <field name="inherit_id" ref="mail.mail_activity_type_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category']" position="after">
+                <field name="default_sign_template_id" invisible="category != 'sign_request'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="ir_actions_server_view_form_sign">
+        <field name="name">complete.ir.actions.server.form.inherit.sign</field>
+        <field name="model">ir.actions.server</field>
+        <field name="inherit_id" ref="base.view_server_action_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="sign_template_id" invisible="state != 'sign'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Top-Level Application Menu Structure -->
+    <menuitem
+        id="menu_document"
+        name="Sign"
+        sequence="105"
+        web_icon="base,static/img/icons/sign.png"
+        groups="sign.group_sign_user"
+    />
+
+    <menuitem
+        id="menu_sign_documents"
+        name="Documents"
+        parent="menu_document"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_sign_my_documents"
+        name="My Documents"
+        parent="menu_sign_documents"
+        action="sign_request_action_my_documents"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_sign_all_documents"
+        name="All Documents"
+        parent="menu_sign_documents"
+        action="sign_request_action_all_documents"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_sign_templates"
+        name="Templates"
+        parent="menu_document"
+        action="sign_template_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_sign_reports"
+        name="Reports"
+        parent="menu_document"
+        sequence="30"
+    />
+
+    <menuitem
+        id="menu_sign_green_savings"
+        name="Green Savings"
+        parent="menu_sign_reports"
+        action="action_sign_green_savings_report"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_sign_configuration"
+        name="Configuration"
+        parent="menu_document"
+        sequence="40"
+    />
+
+    <menuitem
+        id="menu_sign_settings"
+        name="Settings"
+        parent="menu_sign_configuration"
+        action="sign_config_settings_action"
+        groups="sign.group_sign_manager"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_sign_fields"
+        name="Fields"
+        parent="menu_sign_configuration"
+        action="sign_item_type_action"
+        sequence="20"
+    />
+
+    <menuitem
+        id="menu_sign_tags"
+        name="Tags"
+        parent="menu_sign_configuration"
+        action="sign_template_tag_action"
+        groups="sign.group_sign_manager"
+        sequence="30"
+    />
+</odoo>

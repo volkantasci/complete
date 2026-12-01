@@ -1,0 +1,84 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="sign_mail_request">
+        <div style="margin: 0; padding: 16px; font-family: Arial, Helvetica, sans-serif; color: #212529; font-size: 14px; line-height: 1.5;">
+            <p style="margin: 0 0 12px 0;">
+                <strong><t t-out="sender_name"/></strong>
+                <t t-if="sender_email"> (<t t-out="sender_email"/>)</t>
+                has invited you to review and sign
+                <strong><t t-out="record.reference"/></strong>.
+            </p>
+            <div t-if="body" style="margin: 12px 0; padding: 12px 14px; background: #f8f9fa; border-left: 3px solid #714B67;">
+                <t t-out="body"/>
+            </div>
+            <div style="margin: 22px 0;">
+                <a t-att-href="sign_link" style="display: inline-block; padding: 10px 22px; background: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">
+                    Sign document
+                </a>
+            </div>
+            <p t-if="validity_str" style="margin: 0 0 8px 0; color: #6c757d; font-size: 13px;">
+                This signature request remains valid until <strong><t t-out="validity_str"/></strong>.
+            </p>
+            <p style="margin: 0 0 12px 0; color: #6c757d; font-size: 12px;">
+                Keep this personal signing link private; forwarding it grants access to sign on your behalf.
+                <t t-if="refuse_link">
+                    If you received this document in error, you may
+                    <a t-att-href="refuse_link" style="color: #714B67;">decline to sign</a>.
+                </t>
+            </p>
+            <div t-if="terms_html" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #dee2e6; font-size: 12px; color: #495057;">
+                <t t-out="terms_html"/>
+            </div>
+            <p t-elif="terms_url" style="margin-top: 14px; font-size: 12px;">
+                <a t-att-href="terms_url" style="color: #714B67;">View Signature Terms &amp; Conditions</a>
+            </p>
+            <div t-if="signature_html" style="margin-top: 14px; font-size: 13px; color: #495057;">
+                <t t-out="signature_html"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="sign_mail_refusal">
+        <div style="margin: 0; padding: 16px; font-family: Arial, Helvetica, sans-serif; color: #212529; font-size: 14px; line-height: 1.5;">
+            <p style="margin: 0 0 12px 0;">
+                <strong><t t-out="refuser_name"/></strong> has declined to sign
+                <strong><t t-out="record.reference"/></strong>.
+            </p>
+            <div t-if="refusal_reason" style="margin: 12px 0; padding: 12px 14px; background: #fff5f5; border-left: 3px solid #dc3545;">
+                <strong>Reason:</strong> <t t-out="refusal_reason"/>
+            </div>
+            <div t-if="view_link" style="margin: 18px 0;">
+                <a t-att-href="view_link" style="display: inline-block; padding: 9px 18px; background: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">
+                    View document
+                </a>
+            </div>
+        </div>
+    </template>
+
+    <template id="sign_mail_completed">
+        <div style="margin: 0; padding: 16px; font-family: Arial, Helvetica, sans-serif; color: #212529; font-size: 14px; line-height: 1.5;">
+            <p style="margin: 0 0 12px 0;">
+                All required signatures have been collected for
+                <strong><t t-out="record.reference"/></strong>.
+                The finalized PDF document(s) and Certificate of Completion are attached for your records.
+            </p>
+            <ul t-if="participants" style="margin: 8px 0 16px 0; padding-left: 20px;">
+                <li t-foreach="participants" t-as="p">
+                    <strong><t t-out="p['name']"/></strong>
+                    <t t-if="p.get('role')"> (<t t-out="p['role']"/>)</t>
+                    <t t-if="p.get('date')"> — signed <t t-out="p['date']"/></t>
+                    <t t-if="p.get('local')"> (signed locally)</t>
+                </li>
+            </ul>
+            <div t-if="body" style="margin: 12px 0; padding: 12px 14px; background: #f8f9fa; border-left: 3px solid #198754;">
+                <t t-out="body"/>
+            </div>
+            <div t-if="view_link" style="margin: 18px 0;">
+                <a t-att-href="view_link" style="display: inline-block; padding: 9px 18px; background: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px; font-weight: 600;">
+                    View completed document
+                </a>
+            </div>
+        </div>
+    </template>
+</odoo>

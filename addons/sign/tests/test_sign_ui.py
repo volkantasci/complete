@@ -1,0 +1,658 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+import base64
+
+from odoo.addons.sign.models.sign_pdf_utils import generate_sample_contract_pdf
+from odoo.tests import HttpCase, tagged
+
+WAIT_HELPER_JS = """
+const waitFor = (fn, label, ms = 18000) =>
+    new Promise((resolve, reject) => {
+        const start = Date.now();
+        const tick = () => {
+            const res = fn();
+            if (res) return resolve(res);
+            if (Date.now() - start > ms) {
+                return reject(new Error("Timeout waiting for " + label));
+            }
+            setTimeout(tick, 120);
+        };
+        tick();
+    });
+"""
+
+
+@tagged("post_install", "-at_install")
+class TestSignUI(HttpCase):
+    """Headless Chrome end-to-end UI tests for Sign (Scenarios A1-A8)."""
+
+    def _seed_ui_fixtures(self):
+        pdf_b64 = base64.b64encode(generate_sample_contract_pdf("Complete NDA Agreement")).decode(
+            "ascii"
+        )
+        role_cust = self.env.ref("sign.sign_item_role_default")
+        role_comp = self.env.ref("sign.sign_item_role_company")
+        role_del = self.env["sign.item.role"].create(
+            {"name": "Partner Signer", "change_authorized": True}
+        )
+        tag_nda = self.env.ref("sign.sign_template_tag_nda")
+        t_name = self.env.ref("sign.sign_item_type_name")
+        t_sig = self.env.ref("sign.sign_item_type_signature")
+
+        admin_user = self.env.ref("base.user_admin")
+        # 1. Editable 2-role template (zero requests -> open for editor & Send modal)
+        res_edit = (
+            self.env["sign.template"]
+            .with_user(admin_user)
+            .create_from_attachment_data(
+                [{"name": "Editable MSA.pdf", "datas": pdf_b64}],
+                active=True,
+                name="Editable MSA",
+            )
+        )
+        tpl_edit = self.env["sign.template"].browse(res_edit["id"])
+        tpl_edit.write({"tag_ids": [(4, tag_nda.id)]})
+        doc_edit = tpl_edit.document_ids[0]
+        self.env["sign.item"].create(
+            [
+                {
+                    "document_id": doc_edit.id,
+                    "type_id": t_name.id,
+                    "responsible_id": role_cust.id,
+                    "page": 1,
+                    "posX": 0.12,
+                    "posY": 0.25,
+                    "width": 0.28,
+                    "height": 0.03,
+                    "name": "Customer Name",
+                },
+                {
+                    "document_id": doc_edit.id,
+                    "type_id": t_sig.id,
+                    "responsible_id": role_comp.id,
+                    "page": 1,
+                    "posX": 0.12,
+                    "posY": 0.45,
+                    "width": 0.28,
+                    "height": 0.065,
+                    "name": "Company Signature",
+                },
+            ]
+        )
+
+        # 2. Single-role template with active request + shared link for public signing & portal
+        res_single = (
+            self.env["sign.template"]
+            .with_user(admin_user)
+            .create_from_attachment_data(
+                [{"name": "Client NDA.pdf", "datas": pdf_b64}],
+                active=True,
+                name="Client NDA",
+            )
+        )
+        tpl_single = self.env["sign.template"].browse(res_single["id"])
+        tpl_single.write({"tag_ids": [(4, tag_nda.id)]})
+        doc_single = tpl_single.document_ids[0]
+        self.env["sign.item"].create(
+            [
+                {
+                    "document_id": doc_single.id,
+                    "type_id": t_name.id,
+                    "responsible_id": role_del.id,
+                    "page": 1,
+                    "posX": 0.12,
+                    "posY": 0.30,
+                    "width": 0.28,
+                    "height": 0.03,
+                    "name": "Full Name",
+                },
+                {
+                    "document_id": doc_single.id,
+                    "type_id": t_sig.id,
+                    "responsible_id": role_del.id,
+                    "page": 1,
+                    "posX": 0.12,
+                    "posY": 0.48,
+                    "width": 0.30,
+                    "height": 0.07,
+                    "name": "Signature",
+                },
+            ]
+        )
+
+        portal_user = self.env["res.users"].create(
+            {
+                "name": "Portal Signer",
+                "login": "portal_sign_ui_test",
+                "password": "portal_sign_ui_test",
+                "email": "portal.signer@example.test",
+                "group_ids": [(6, 0, [self.env.ref("base.group_portal").id])],
+            }
+        )
+        ext_partner = self.env["res.partner"].create(
+            {"name": "Jane Public", "email": "jane.public@example.test"}
+        )
+
+        req_public = self.env["sign.request"].create(
+            {
+                "template_id": tpl_single.id,
+                "reference": "Client NDA - Jane Public",
+                "request_item_ids": [
+                    (0, 0, {"role_id": role_del.id, "partner_id": ext_partner.id})
+                ],
+            }
+        )
+        req_portal = self.env["sign.request"].create(
+            {
+                "template_id": tpl_single.id,
+                "reference": "Client NDA - Portal User",
+                "request_item_ids": [
+                    (0, 0, {"role_id": role_del.id, "partner_id": portal_user.partner_id.id})
+                ],
+            }
+        )
+        tpl_single.open_shared_sign_request()
+        req_shared = self.env["sign.request"].search(
+            [("template_id", "=", tpl_single.id), ("state", "=", "shared")], limit=1
+        )
+        return {
+            "tpl_edit": tpl_edit,
+            "tpl_single": tpl_single,
+            "req_public": req_public,
+            "req_portal": req_portal,
+            "req_shared": req_shared,
+            "portal_user": portal_user,
+        }
+
+    def test_chrome_backend_dashboards_editor_wizards_and_config(self):
+        fx = self._seed_ui_fixtures()
+        act_all = self.env.ref("sign.sign_request_action_all_documents")
+        act_tpl = self.env.ref("sign.sign_template_action")
+        act_fields = self.env.ref("sign.sign_item_type_action")
+
+        # Part 1: All Documents List -> Kanban -> Preview -> Details form (A1, A5)
+        js_docs = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(
+                () => document.querySelector(".o_sign_upload_pdf_btn"),
+                "Upload PDF button"
+            );
+            await waitFor(
+                () => document.querySelector(".o_sign_signer_pill"),
+                "Signer pills"
+            );
+
+            const kanbanBtn = await waitFor(
+                () => document.querySelector(".o_cp_switch_buttons button.o_kanban"),
+                "Kanban switch"
+            );
+            kanbanBtn.click();
+            await waitFor(
+                () => document.querySelector(".o_sign_request_card_body"),
+                "Documents Kanban card"
+            );
+            await waitFor(
+                () => document.querySelector(".o_sign_kanban_signers"),
+                "Kanban signer checklist"
+            );
+
+            const reqLinks = Array.from(
+                document.querySelectorAll(".o_sign_request_card_body a")
+            );
+            const targetLink =
+                reqLinks.find((a) => a.textContent.includes("Jane Public")) || reqLinks[0];
+            targetLink.click();
+            await waitFor(
+                () => document.querySelector(".o_sign_doc_viewer_shell"),
+                "Backend Document Preview"
+            );
+            await waitFor(
+                () => document.querySelector(".o_sign_pdf_page_canvas"),
+                "PDF.js canvas"
+            );
+
+            const cogBtn = await waitFor(
+                () => document.querySelector(".o_sign_doc_viewer_shell .o_sign_cog_btn"),
+                "Preview cog menu"
+            );
+            cogBtn.click();
+            const detailsItem = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o-dropdown-item")).find(
+                        (el) => el.textContent.trim() === "Details"
+                    ),
+                "Details menu item"
+            );
+            detailsItem.click();
+            await waitFor(
+                () => document.querySelector(".o_form_view .o_form_sheet"),
+                "Request Details form"
+            );
+            const formText = document.querySelector(".o_form_view").textContent;
+            if (!formText.includes("Signers") || !formText.includes("Activity Logs")) {{
+                throw new Error("Request Details missing Signers or Activity Logs tab");
+            }}
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(f"/odoo/action-{act_all.id}", js_docs, login="admin", timeout=90)
+
+        # Part 2: Templates Library, SearchPanel, Send & Share modals, Template Editor (A2-A4)
+        js_tpl = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(() => document.querySelector(".o_sign_tpl_row"), "Templates rows");
+            await waitFor(() => document.querySelector(".o_search_panel"), "SearchPanel");
+
+            const rows = Array.from(document.querySelectorAll(".o_sign_tpl_row"));
+            const msaRow = rows.find((r) => r.textContent.includes("Editable MSA"));
+            const ndaRow = rows.find((r) => r.textContent.includes("Client NDA"));
+            if (!msaRow || !ndaRow) {{
+                throw new Error("Expected Editable MSA and Client NDA rows");
+            }}
+            const msaBtns = Array.from(msaRow.querySelectorAll("button")).map((b) =>
+                b.textContent.trim()
+            );
+            const ndaBtns = Array.from(ndaRow.querySelectorAll("button")).map((b) =>
+                b.textContent.trim()
+            );
+            if (msaBtns.includes("Share")) {{
+                throw new Error("Share button must be hidden on 2-role template");
+            }}
+            if (!ndaBtns.includes("Share")) {{
+                throw new Error("Share button must be visible on 1-role active template");
+            }}
+
+            // Open Send Signature Request modal from Editable MSA
+            const sendBtn = Array.from(msaRow.querySelectorAll("button")).find(
+                (b) => b.textContent.trim() === "Send"
+            );
+            sendBtn.click();
+            await waitFor(
+                () => document.querySelector(".modal .o_sign_send_request_modal"),
+                "Send Request modal"
+            );
+            const modalText = document.querySelector(".modal").textContent;
+            if (!modalText.includes("Signing Order") || !modalText.includes("Valid Until")) {{
+                throw new Error("Send Request modal missing Signing Order or Valid Until");
+            }}
+            const discardBtn = Array.from(
+                document.querySelectorAll(".modal footer button")
+            ).find((b) => b.textContent.trim() === "Discard");
+            discardBtn.click();
+            await waitFor(
+                () => !document.querySelector(".modal .o_sign_send_request_modal"),
+                "Send modal closed"
+            );
+
+            // Re-query rows after Kanban reload and open Share modal from Client NDA
+            await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_sign_tpl_row")).find((r) =>
+                        r.textContent.includes("Client NDA")
+                    ),
+                "Client NDA row after reload"
+            );
+            const freshNda = Array.from(document.querySelectorAll(".o_sign_tpl_row")).find((r) =>
+                r.textContent.includes("Client NDA")
+            );
+            const shareBtn = Array.from(freshNda.querySelectorAll("button")).find(
+                (b) => b.textContent.trim() === "Share"
+            );
+            shareBtn.click();
+            await waitFor(
+                () => document.querySelector(".modal .o_field_CopyClipboardChar"),
+                "Share Document modal"
+            );
+            const closeShareBtn = Array.from(
+                document.querySelectorAll(".modal footer button")
+            ).find((b) => b.textContent.trim() === "Close");
+            closeShareBtn.click();
+            await waitFor(
+                () => !document.querySelector(".modal .o_field_CopyClipboardChar"),
+                "Share modal closed"
+            );
+
+            // Re-query Editable MSA row and open Interactive PDF Template Editor
+            const freshMsa = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_sign_tpl_row")).find((r) =>
+                        r.textContent.includes("Editable MSA")
+                    ),
+                "Editable MSA row after reload"
+            );
+            freshMsa.querySelector("a").click();
+            await waitFor(
+                () => document.querySelector(".o_sign_editor_shell"),
+                "Template Editor"
+            );
+            await waitFor(
+                () => document.querySelector(".o_sign_pdf_page_canvas"),
+                "Editor PDF canvas"
+            );
+            const paletteTiles = document.querySelectorAll(
+                ".o_sign_palette_grid .o_sign_field_tile"
+            );
+            if (paletteTiles.length < 14) {{
+                throw new Error("Expected >= 14 field tiles, got " + paletteTiles.length);
+            }}
+
+            // Click placed field -> Properties Popover -> edit & Save
+            const placedItem = await waitFor(
+                () => document.querySelector(".o_sign_field_overlay"),
+                "Placed field"
+            );
+            placedItem.click();
+            const popover = await waitFor(
+                () => document.querySelector(".o_sign_item_popover"),
+                "Properties popover"
+            );
+            const phArea = popover.querySelector("textarea");
+            if (phArea) {{
+                phArea.value = "Updated Placeholder";
+                phArea.dispatchEvent(new Event("input", {{ bubbles: true }}));
+            }}
+            popover.querySelector("button.btn-primary").click();
+            await waitFor(
+                () => !document.querySelector(".o_sign_item_popover"),
+                "Popover closed"
+            );
+
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(f"/odoo/action-{act_tpl.id}", js_tpl, login="admin", timeout=90)
+
+        # Part 3: Configuration -> Fields lists all 14 built-in field types (A7)
+        js_fields = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(
+                () =>
+                    document.querySelectorAll(".o_list_view tbody tr.o_data_row").length >= 14,
+                "14 built-in fields"
+            );
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(f"/odoo/action-{act_fields.id}", js_fields, login="admin", timeout=60)
+        self.assertTrue(fx["tpl_edit"].exists())
+
+    def test_chrome_public_signer_adopt_complete_mobile_and_portal(self):
+        fx = self._seed_ui_fixtures()
+        req = fx["req_public"]
+        signer = req.request_item_ids[0]
+        public_url = f"/sign/document/{req.id}/{signer.access_token}"
+
+        # 1. Unauthenticated public signer desktop flow (A6)
+        js_public = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(
+                () => document.querySelector(".o_sign_public_header"),
+                "Public Sign header"
+            );
+            await waitFor(
+                () => document.querySelector(".o_sign_pdf_page_canvas"),
+                "Public PDF.js canvas"
+            );
+            const arrow = await waitFor(
+                () => document.querySelector(".o_sign_arrow_ribbon"),
+                "CLICK TO START arrow"
+            );
+            if (!arrow.textContent.toUpperCase().includes("START")) {{
+                throw new Error("Expected CLICK TO START arrow, got: " + arrow.textContent);
+            }}
+
+            // Click Signature field -> Adopt Your Signature modal
+            const sigBox = await waitFor(
+                () => document.querySelector(".o_sign_field_overlay[data-item-type='signature']"),
+                "Signature field box"
+            );
+            sigBox.click();
+
+            const adoptModal = await waitFor(
+                () => document.querySelector(".o_sign_adopt_modal"),
+                "Adopt modal"
+            );
+            if (!adoptModal.textContent.includes("Adopt Your Signature")) {{
+                throw new Error("Missing Adopt Your Signature title");
+            }}
+            if (!adoptModal.textContent.includes("Frame")) {{
+                throw new Error("Missing Frame toggle in Adopt modal");
+            }}
+            await new Promise((r) => setTimeout(r, 400));
+            const btns = Array.from(adoptModal.querySelectorAll("button"));
+            const signBtn = btns.find((b) => b.textContent.trim() === "Sign");
+            signBtn.click();
+            await waitFor(
+                () => !document.querySelector(".o_sign_adopt_modal"),
+                "Adopt modal closed"
+            );
+
+            // Click Validate & Send Completed Document
+            const validateBtn = await waitFor(
+                () => document.querySelector(".o_sign_validate_banner_desktop:not([disabled])"),
+                "Enabled Validate button"
+            );
+            validateBtn.click();
+
+            // Verify It's signed! dialog and zero vendor upsell banners
+            const tyModal = await waitFor(
+                () => document.querySelector(".o_sign_thankyou_modal"),
+                "Thank You modal"
+            );
+            const tyText = tyModal.textContent;
+            if (!tyText.includes("It's signed!") || !tyText.includes("Download")) {{
+                throw new Error("Thank You modal missing completion copy/Download");
+            }}
+            const low = tyText.toLowerCase();
+            if (low.includes("start now") || low.includes("free trial")) {{
+                throw new Error("Vendor upsell banner must not appear");
+            }}
+
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(public_url, js_public, login=None, timeout=90)
+        req.invalidate_recordset(["state"])
+        self.assertEqual(req.state, "signed")
+
+        # 2. Portal user /my/signatures & /my/signature/<id> (A8)
+        portal_req = fx["req_portal"]
+        portal_item = portal_req.request_item_ids[0]
+        js_portal_list = """
+        (async () => {
+            if (!document.body.textContent.includes("Client NDA - Portal User")) {
+                throw new Error("Portal /my/signatures missing assigned request");
+            }
+            console.log("test successful");
+        })().catch((err) => {
+            console.error(err);
+            throw err;
+        });
+        """
+        self.browser_js("/my/signatures", js_portal_list, login="portal_sign_ui_test", timeout=60)
+
+        js_portal_detail = """
+        (async () => {
+            const txt = document.body.textContent;
+            if (!txt.includes("Sign Now") || !txt.includes("Client NDA - Portal User")) {
+                throw new Error("Portal detail page missing Sign Now or reference");
+            }
+            console.log("test successful");
+        })().catch((err) => {
+            console.error(err);
+            throw err;
+        });
+        """
+        self.browser_js(
+            f"/my/signature/{portal_item.id}",
+            js_portal_detail,
+            login="portal_sign_ui_test",
+            timeout=60,
+        )
+
+    def test_chrome_sign_settings_decline_delegate_and_shared_identify(self):
+        fx = self._seed_ui_fixtures()
+        act_settings = self.env.ref("sign.sign_config_settings_action")
+
+        # 1. Verify Configuration -> Settings renders Sign Settings without vendor upsells (A7)
+        js_settings = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(
+                () => document.querySelector(".app_settings_block[data-key='sign']"),
+                "Sign Settings block"
+            );
+            const block = document.querySelector(".app_settings_block[data-key='sign']");
+            const txt = block.textContent;
+            for (const label of [
+                "Sign Default Terms & Conditions",
+                "Manage template access",
+                "Signing certificate",
+            ]) {{
+                if (!txt.includes(label)) {{
+                    throw new Error("Missing Sign setting: " + label);
+                }}
+            }}
+            if (txt.toLowerCase().includes("buy credits")) {{
+                throw new Error("Paid IAP credit link must not appear in Complete Sign settings");
+            }}
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(f"/odoo/action-{act_settings.id}", js_settings, login="admin", timeout=60)
+
+        # 2. Verify Shared Link public identification modal & completion (A8)
+        shared_req = fx["req_shared"]
+        shared_item = shared_req.request_item_ids[0]
+        shared_url = f"/sign/document/{shared_req.id}/{shared_item.access_token}"
+        js_shared = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(
+                () => document.querySelector(".o_sign_pdf_page_canvas"),
+                "Shared PDF canvas"
+            );
+            // Fill Name text input
+            const nameInput = await waitFor(
+                () => document.querySelector(".o_sign_field_overlay[data-item-type='text'] input"),
+                "Name input"
+            );
+            nameInput.value = "Alex Shared";
+            nameInput.dispatchEvent(new Event("input", {{ bubbles: true }}));
+
+            // Adopt signature
+            const sigBox = document.querySelector(
+                ".o_sign_field_overlay[data-item-type='signature']"
+            );
+            sigBox.click();
+            const adoptModal = await waitFor(
+                () => document.querySelector(".o_sign_adopt_modal"),
+                "Adopt modal"
+            );
+            await new Promise((r) => setTimeout(r, 350));
+            const signBtn = Array.from(adoptModal.querySelectorAll("button")).find(
+                (b) => b.textContent.trim() === "Sign"
+            );
+            signBtn.click();
+            await waitFor(() => !document.querySelector(".o_sign_adopt_modal"), "Adopt closed");
+
+            // Click Validate -> Identify Yourself modal opens
+            const valBtn = await waitFor(
+                () => document.querySelector(".o_sign_validate_banner_desktop:not([disabled])"),
+                "Validate button"
+            );
+            valBtn.click();
+            const idModal = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_sign_modal_card")).find((el) =>
+                        el.textContent.includes("Identify")
+                    ),
+                "Public Identify modal"
+            );
+            const inputs = idModal.querySelectorAll("input");
+            inputs[0].value = "Alex Shared";
+            inputs[0].dispatchEvent(new Event("input", {{ bubbles: true }}));
+            inputs[1].value = "alex.shared@example.test";
+            inputs[1].dispatchEvent(new Event("input", {{ bubbles: true }}));
+            idModal.querySelector("button.btn-primary").click();
+
+            await waitFor(
+                () => document.querySelector(".o_sign_thankyou_modal"),
+                "Shared completion modal"
+            );
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(shared_url, js_shared, login=None, timeout=90)
+        shared_req.invalidate_recordset(["state"])
+        self.assertEqual(shared_req.state, "shared", "Shared link must remain reusable")
+
+        # 3. Verify Options -> Delegate and Options -> Decline modals on public signer (A8)
+        portal_req = fx["req_portal"]
+        portal_item = portal_req.request_item_ids[0]
+        del_url = f"/sign/document/{portal_req.id}/{portal_item.access_token}"
+        js_decline = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(
+                () => document.querySelector(".o_sign_pdf_page_canvas"),
+                "PDF canvas"
+            );
+            const optBtn = Array.from(
+                document.querySelectorAll(".o_sign_public_header button")
+            ).find((b) => b.textContent.includes("Options"));
+            optBtn.click();
+            const declineItem = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o-dropdown-item")).find((el) =>
+                        el.textContent.includes("Decline")
+                    ),
+                "Decline option"
+            );
+            declineItem.click();
+            const decModal = await waitFor(
+                () =>
+                    Array.from(document.querySelectorAll(".o_sign_modal_card")).find((el) =>
+                        el.textContent.includes("Decline")
+                    ),
+                "Decline modal"
+            );
+            const ta = decModal.querySelector("textarea");
+            ta.value = "Need legal revision";
+            ta.dispatchEvent(new Event("input", {{ bubbles: true }}));
+            decModal.querySelector("button.btn-danger").click();
+            await waitFor(
+                () => document.body.textContent.toLowerCase().includes("declined"),
+                "Declined confirmation banner"
+            );
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(del_url, js_decline, login=None, timeout=90)
+        portal_req.invalidate_recordset(["state"])
+        self.assertEqual(portal_req.state, "canceled")

@@ -1,0 +1,523 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="sign.TemplateEditor">
+        <div class="o_sign_editor_shell">
+            <!-- Hidden PDF file inputs for Add Document & Replace Document -->
+            <input
+                type="file"
+                accept="application/pdf"
+                multiple="multiple"
+                class="d-none"
+                t-ref="this.addDocInputRef"
+                t-on-change="this.onAddDocumentFiles"
+            />
+            <input
+                type="file"
+                accept="application/pdf"
+                class="d-none"
+                t-ref="this.replaceDocInputRef"
+                t-on-change="this.onReplaceDocumentFile"
+            />
+
+            <!-- Top Control Bar (04, 16, 20) -->
+            <div class="o_sign_control_bar">
+                <div class="o_sign_cb_left">
+                    <!-- Desktop primary buttons -->
+                    <div class="d-none d-md-flex align-items-center gap-1">
+                        <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.onSend(false)">
+                            Send
+                        </button>
+                        <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.onSend(true)">
+                            Sign Now
+                        </button>
+                        <button
+                            t-if="this.state.tpl.active and this.state.tpl.responsible_count &lt;= 1"
+                            type="button"
+                            class="btn btn-secondary btn-sm"
+                            t-on-click="this.onShare"
+                        >
+                            Share
+                        </button>
+                    </div>
+
+                    <!-- Mobile split primary Send button (20-template-editor-mobile.mobile.png) -->
+                    <div class="btn-group d-md-none">
+                        <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.onSend(false)">
+                            Send
+                        </button>
+                        <Dropdown>
+                            <button type="button" class="btn btn-primary btn-sm dropdown-toggle dropdown-toggle-split"/>
+                            <t t-set-slot="content">
+                                <DropdownItem onSelected="() => this.onSend(true)">Sign Now</DropdownItem>
+                                <DropdownItem
+                                    t-if="this.state.tpl.active and this.state.tpl.responsible_count &lt;= 1"
+                                    onSelected="() => this.onShare()"
+                                >Share</DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </div>
+
+                    <!-- Breadcrumb + Cog Menu -->
+                    <div class="o_sign_cb_breadcrumb">
+                        <a
+                            href="#"
+                            class="o_sign_bc_parent d-none d-md-inline"
+                            t-on-click.prevent="this.onBackToTemplates"
+                        >Templates</a>
+                        <div class="o_sign_bc_title_row">
+                            <span
+                                t-if="!this.state.editingTitle"
+                                class="text-truncate d-none d-md-inline"
+                                style="max-width: 340px; cursor: text;"
+                                t-on-dblclick="this.startRenameTemplate"
+                                t-out="this.state.tpl.name"
+                            />
+                            <input
+                                t-else=""
+                                type="text"
+                                class="form-control form-control-sm"
+                                style="width: 240px;"
+                                t-att-value="this.state.titleDraft"
+                                t-on-input="(ev) => this.state.titleDraft = ev.target.value"
+                                t-on-blur="this.commitRenameTemplate"
+                                t-on-keydown="(ev) => ev.key === 'Enter' and this.commitRenameTemplate()"
+                            />
+                            <Dropdown>
+                                <button type="button" class="btn btn-link btn-sm p-0 text-reset" title="Template actions">
+                                    <i class="oi oi-filled" data-icon="settings"/>
+                                </button>
+                                <t t-set-slot="content">
+                                    <DropdownItem t-if="!this.state.tpl.has_sign_requests" onSelected="() => this.startRenameTemplate()">
+                                        Rename
+                                    </DropdownItem>
+                                    <DropdownItem t-if="this.state.tpl.has_sign_requests" onSelected="() => this.onDuplicate()">
+                                        Duplicate &amp; Edit
+                                    </DropdownItem>
+                                    <DropdownItem t-if="this.state.tpl.is_one_time_request" onSelected="() => this.onSaveAsTemplate()">
+                                        Save as Template
+                                    </DropdownItem>
+                                    <DropdownItem t-if="this.state.tpl.manage_template_access" onSelected="() => this.onOpenConfiguration()">
+                                        Access Rights
+                                    </DropdownItem>
+                                    <DropdownItem onSelected="() => this.onOpenConfiguration()">
+                                        Configuration
+                                    </DropdownItem>
+                                    <DropdownItem onSelected="() => this.onPreview()">
+                                        Preview
+                                    </DropdownItem>
+                                </t>
+                            </Dropdown>
+                            <span t-if="this.state.saving" class="badge text-bg-light text-muted small">Saving...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right inline Tags (hidden on compact screens) -->
+                <div class="o_sign_cb_right d-none d-xl-flex">
+                    <span class="small fw-medium text-muted">Tags</span>
+                    <div class="d-flex align-items-center gap-1 flex-wrap">
+                        <t t-foreach="this.state.tpl.tag_ids or []" t-as="tg" t-key="tg.id">
+                            <span
+                                t-attf-class="badge rounded-pill o_tag_color_{{tg.color or 0}} d-inline-flex align-items-center gap-1"
+                            >
+                                <span t-out="tg.name"/>
+                                <i
+                                    class="oi cursor-pointer"
+                                    style="font-size: 11px;"
+                                    data-icon="close"
+                                    t-on-click="() => this.onRemoveTag(tg.id)"
+                                />
+                            </span>
+                        </t>
+                        <Dropdown t-if="this.availableTags.length">
+                            <button type="button" class="btn btn-sm btn-link text-muted p-0 px-1" title="Add tag">
+                                <i class="oi" data-icon="keyboard_arrow_down"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <t t-foreach="this.availableTags" t-as="atg" t-key="atg.id">
+                                    <DropdownItem onSelected="() => this.onAddTag(atg.id)">
+                                        <span t-out="atg.name"/>
+                                    </DropdownItem>
+                                </t>
+                            </t>
+                        </Dropdown>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Workspace: Desktop Left Sidebar + PDF.js Stage -->
+            <div class="o_sign_editor_body">
+                <aside class="o_sign_editor_sidebar d-none d-md-flex">
+                    <!-- View-only Lock Notice (R2) -->
+                    <div t-if="this.state.tpl.has_sign_requests" class="alert alert-warning py-2 px-3 small mb-0">
+                        <div class="fw-semibold mb-1">View only mode</div>
+                        <div class="mb-2">This template already has linked signature requests.</div>
+                        <button type="button" class="btn btn-primary btn-sm w-100" t-on-click="this.onDuplicate">
+                            Duplicate &amp; Edit
+                        </button>
+                    </div>
+
+                    <!-- DOCUMENTS Section -->
+                    <div>
+                        <div class="o_sign_sb_section_hdr">
+                            <span>Documents</span>
+                            <button
+                                t-if="!this.state.tpl.has_sign_requests"
+                                type="button"
+                                class="o_sign_sb_add_link"
+                                t-on-click="this.onClickAddDocument"
+                            >Add</button>
+                        </div>
+                        <div class="d-flex flex-column gap-1">
+                            <t t-foreach="this.state.tpl.documents or []" t-as="doc" t-key="doc.id">
+                                <div
+                                    class="o_sign_doc_row"
+                                    t-att-class="{ 'o_active': this.state.activeDocId === doc.id }"
+                                    t-on-click="() => this.selectDocument(doc.id)"
+                                >
+                                    <span class="text-truncate flex-grow-1" t-out="doc.name"/>
+                                    <div t-if="!this.state.tpl.has_sign_requests" class="d-flex align-items-center" t-on-click.stop="">
+                                        <Dropdown>
+                                            <button type="button" class="btn btn-link btn-sm p-0 text-muted">
+                                                <i class="oi" data-icon="more_vert"/>
+                                            </button>
+                                            <t t-set-slot="content">
+                                                <DropdownItem onSelected="() => this.onRenameDocument(doc)">Rename</DropdownItem>
+                                                <DropdownItem t-if="doc_index &gt; 0" onSelected="() => this.onMoveDocument(doc, -1)">Move Up</DropdownItem>
+                                                <DropdownItem t-if="doc_index &lt; (this.state.tpl.documents.length - 1)" onSelected="() => this.onMoveDocument(doc, 1)">Move Down</DropdownItem>
+                                                <DropdownItem onSelected="() => this.onClickReplaceDocument(doc.id)">Replace document</DropdownItem>
+                                                <DropdownItem
+                                                    t-if="this.state.tpl.documents.length &gt; 1"
+                                                    class="'text-danger'"
+                                                    onSelected="() => this.onDeleteDocument(doc)"
+                                                >Delete</DropdownItem>
+                                            </t>
+                                        </Dropdown>
+                                    </div>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- SIGNERS Section & Draggable Field Palette -->
+                    <div>
+                        <div class="o_sign_sb_section_hdr">
+                            <span>Signers</span>
+                            <button
+                                t-if="!this.state.tpl.has_sign_requests"
+                                type="button"
+                                class="o_sign_sb_add_link"
+                                t-on-click="this.onAddRole"
+                            >Add</button>
+                        </div>
+                        <t t-foreach="this.state.tpl.roles or []" t-as="role" t-key="role.id">
+                            <div
+                                t-attf-class="o_sign_role_card o_color_responsible_{{role.color_idx}} {{ this.state.expandedRoleId === role.id ? 'o_expanded' : '' }}"
+                            >
+                                <div class="o_sign_role_hdr" t-on-click="() => this.toggleRole(role.id)">
+                                    <span class="text-truncate flex-grow-1" t-out="role.name"/>
+                                    <img
+                                        t-if="role.assign_to"
+                                        t-attf-src="/web/image/res.partner/{{role.assign_to[0]}}/avatar_128"
+                                        class="rounded-circle"
+                                        style="width: 24px; height: 24px; object-fit: cover;"
+                                        t-att-title="role.assign_to[1]"
+                                        alt=""
+                                    />
+                                    <span class="o_sign_role_count_badge" t-out="this.countItemsForRole(role.id)"/>
+                                    <div t-if="!this.state.tpl.has_sign_requests" t-on-click.stop="">
+                                        <Dropdown>
+                                            <button type="button" class="btn btn-link btn-sm p-0 text-muted">
+                                                <i class="oi" data-icon="more_vert"/>
+                                            </button>
+                                            <t t-set-slot="content">
+                                                <DropdownItem onSelected="() => this.onEditRole(role)">Edit</DropdownItem>
+                                                <DropdownItem t-if="role_index &gt; 0" onSelected="() => this.onMoveRole(role, -1)">Move Up</DropdownItem>
+                                                <DropdownItem t-if="role_index &lt; (this.state.tpl.roles.length - 1)" onSelected="() => this.onMoveRole(role, 1)">Move Down</DropdownItem>
+                                                <DropdownItem
+                                                    t-if="!role.default"
+                                                    class="'text-danger'"
+                                                    onSelected="() => this.onDeleteRole(role)"
+                                                >Delete</DropdownItem>
+                                            </t>
+                                        </Dropdown>
+                                    </div>
+                                </div>
+
+                                <!-- 2-Column Field Palette when expanded & editable -->
+                                <div
+                                    t-if="!this.state.tpl.has_sign_requests and this.state.expandedRoleId === role.id"
+                                    class="o_sign_palette_grid"
+                                >
+                                    <t t-foreach="this.state.tpl.item_types or []" t-as="ftype" t-key="ftype.id">
+                                        <div
+                                            class="o_sign_field_tile"
+                                            draggable="true"
+                                            t-on-dragstart="(ev) => this.onDragFieldTile(ftype, role, ev)"
+                                            t-on-click="() => this.onQuickAddField(ftype, role)"
+                                        >
+                                            <i class="oi" t-att-data-icon="ftype.icon or 'text_fields'"/>
+                                            <span class="text-truncate" t-out="ftype.name"/>
+                                        </div>
+                                    </t>
+                                    <div
+                                        t-if="this.state.tpl.is_manager"
+                                        class="o_sign_field_tile"
+                                        t-on-click="this.onCreateCustomFieldType"
+                                    >
+                                        <i class="oi" data-icon="add"/>
+                                        <span>Add Field</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </aside>
+
+                <!-- Interactive PDF.js Canvas -->
+                <SignPdfCanvas
+                    t-if="this.activeDocument"
+                    pdfUrl="this.activeDocument.pdf_url"
+                    mode="'edit'"
+                    items="this.activeItems"
+                    roles="this.state.tpl.roles or []"
+                    selectedItemId="this.state.selectedItemId"
+                    readonly="!!this.state.tpl.has_sign_requests"
+                    onSelectItem="(item, rect) => this.onSelectItem(item, rect)"
+                    onDropNewItem="(payload) => this.onDropNewItem(payload)"
+                    onMoveItem="(id, x, y) => this.onMoveItem(id, x, y)"
+                    onResizeItem="(id, w, h) => this.onResizeItem(id, w, h)"
+                    onBackgroundClick="() => this.closePopover()"
+                />
+                <div t-else="" class="flex-grow-1 d-flex align-items-center justify-content-center text-muted">
+                    Loading template...
+                </div>
+            </div>
+
+            <!-- Anchored Field Properties Popover (S3 / 05-template-editor-popover.png) -->
+            <div
+                t-if="this.selectedItem and !this.state.tpl.has_sign_requests"
+                class="o_sign_item_popover"
+                t-att-style="this.popoverStyle"
+                t-on-click.stop=""
+            >
+                <div class="o_sign_pop_hdr">
+                    <span t-out="this.selectedItem.type_name or 'Field'"/>
+                    <button type="button" class="btn-close btn-sm" aria-label="Close" t-on-click="this.closePopover"/>
+                </div>
+                <div class="o_sign_pop_body">
+                    <!-- Placeholder / Value (omitted for checkbox, radio, strikethrough) -->
+                    <div t-if="!this.hidePlaceholder(this.selectedItem)">
+                        <label class="form-label small fw-semibold mb-1" t-out="this.state.popDraft.constant ? 'Value' : 'Placeholder'"/>
+                        <textarea
+                            class="form-control form-control-sm"
+                            rows="2"
+                            t-att-value="this.state.popDraft.name"
+                            t-on-input="(ev) => this.state.popDraft.name = ev.target.value"
+                        />
+                    </div>
+
+                    <!-- Selection Options -->
+                    <div t-if="this.selectedItem.item_type === 'selection'">
+                        <label class="form-label small fw-semibold mb-1">Options (one per line)</label>
+                        <textarea
+                            class="form-control form-control-sm"
+                            rows="3"
+                            placeholder="Option 1&#10;Option 2"
+                            t-att-value="this.state.popDraft.optionsText"
+                            t-on-input="(ev) => this.state.popDraft.optionsText = ev.target.value"
+                        />
+                    </div>
+
+                    <!-- Radio Options Count -->
+                    <div t-if="this.selectedItem.item_type === 'radio'">
+                        <label class="form-label small fw-semibold mb-1">Options</label>
+                        <input
+                            type="number"
+                            class="form-control form-control-sm"
+                            min="2"
+                            max="12"
+                            t-att-value="this.state.popDraft.num_options"
+                            t-on-input="(ev) => this.state.popDraft.num_options = (+ev.target.value) || 2"
+                        />
+                    </div>
+
+                    <!-- Alignment 3-way segmented toggle -->
+                    <div t-if="this.supportsAlignment(this.selectedItem)">
+                        <label class="form-label small fw-semibold mb-1">Alignment</label>
+                        <div class="o_sign_align_group">
+                            <button
+                                type="button"
+                                t-att-class="{ 'o_active': this.state.popDraft.alignment === 'left' }"
+                                t-on-click="() => this.state.popDraft.alignment = 'left'"
+                            >
+                                <i class="oi" data-icon="format_align_left"/>
+                            </button>
+                            <button
+                                type="button"
+                                t-att-class="{ 'o_active': this.state.popDraft.alignment === 'center' }"
+                                t-on-click="() => this.state.popDraft.alignment = 'center'"
+                            >
+                                <i class="oi" data-icon="format_align_center"/>
+                            </button>
+                            <button
+                                type="button"
+                                t-att-class="{ 'o_active': this.state.popDraft.alignment === 'right' }"
+                                t-on-click="() => this.state.popDraft.alignment = 'right'"
+                            >
+                                <i class="oi" data-icon="format_align_right"/>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mandatory & Read-only checkboxes -->
+                    <div class="d-flex flex-column gap-1">
+                        <label class="form-check-label d-flex align-items-center gap-2 cursor-pointer">
+                            <input
+                                type="checkbox"
+                                class="form-check-input mt-0"
+                                t-att-checked="this.state.popDraft.required"
+                                t-on-change="(ev) => this.state.popDraft.required = ev.target.checked"
+                            />
+                            <span>Mandatory field</span>
+                        </label>
+                        <label
+                            t-if="this.supportsReadonly(this.selectedItem)"
+                            class="form-check-label d-flex align-items-center gap-2 cursor-pointer"
+                        >
+                            <input
+                                type="checkbox"
+                                class="form-check-input mt-0"
+                                t-att-checked="this.state.popDraft.constant"
+                                t-on-change="(ev) => this.state.popDraft.constant = ev.target.checked"
+                            />
+                            <span>Read-only</span>
+                        </label>
+                    </div>
+
+                    <div class="o_sign_pop_footer">
+                        <button type="button" class="btn btn-primary btn-sm px-3" t-on-click="this.onSavePopover">
+                            Save
+                        </button>
+                        <div class="btn-group btn-group-sm">
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                title="Duplicate"
+                                t-on-click="this.onDuplicateSelectedItem"
+                            >
+                                <i class="oi" data-icon="content_copy"/>
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-outline-secondary"
+                                title="Delete"
+                                t-on-click="this.onDeleteSelectedItem"
+                            >
+                                <i class="oi" data-icon="delete"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Bottom Sheet Shell (20-template-editor-mobile.mobile.png) -->
+            <div class="o_sign_mobile_sheet d-md-none">
+                <div class="o_sign_sheet_handle_area" t-on-click="this.toggleMobileSheet">
+                    <div class="o_sign_sheet_pill"/>
+                </div>
+                <div t-if="this.state.mobileSheetOpen" class="o_sign_sheet_content">
+                    <t t-if="this.state.mobileTab === 'fields'">
+                        <div
+                            t-if="this.activeRole"
+                            t-attf-class="o_color_responsible_{{this.activeRole.color_idx}}"
+                        >
+                            <div class="small fw-semibold text-muted mb-2">
+                                Tap to add field for <t t-out="this.activeRole.name"/>
+                            </div>
+                            <div class="row g-2">
+                                <t t-foreach="this.state.tpl.item_types or []" t-as="ftype" t-key="ftype.id">
+                                    <div class="col-6">
+                                        <div
+                                            class="o_sign_field_tile"
+                                            t-on-click="() => this.onQuickAddField(ftype, this.activeRole)"
+                                        >
+                                            <i class="oi" t-att-data-icon="ftype.icon or 'text_fields'"/>
+                                            <span class="text-truncate" t-out="ftype.name"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-elif="this.state.mobileTab === 'signers'">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small fw-semibold text-muted">SIGNERS</span>
+                            <button
+                                t-if="!this.state.tpl.has_sign_requests"
+                                type="button"
+                                class="btn btn-link btn-sm p-0"
+                                t-on-click="this.onAddRole"
+                            >Add</button>
+                        </div>
+                        <t t-foreach="this.state.tpl.roles or []" t-as="role" t-key="role.id">
+                            <div
+                                t-attf-class="d-flex align-items-center justify-content-between py-2 px-2 rounded mb-1 o_color_responsible_{{role.color_idx}} {{ this.state.expandedRoleId === role.id ? 'bg-white border' : '' }}"
+                                t-on-click="() => this.toggleRole(role.id)"
+                            >
+                                <span t-out="role.name"/>
+                                <span class="badge rounded-pill text-bg-secondary" t-out="this.countItemsForRole(role.id)"/>
+                            </div>
+                        </t>
+                    </t>
+                    <t t-elif="this.state.mobileTab === 'documents'">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <span class="small fw-semibold text-muted">DOCUMENTS</span>
+                            <button
+                                t-if="!this.state.tpl.has_sign_requests"
+                                type="button"
+                                class="btn btn-link btn-sm p-0"
+                                t-on-click="this.onClickAddDocument"
+                            >Add</button>
+                        </div>
+                        <t t-foreach="this.state.tpl.documents or []" t-as="doc" t-key="doc.id">
+                            <div
+                                class="py-2 px-2 rounded mb-1"
+                                t-att-class="{ 'bg-white border fw-semibold': this.state.activeDocId === doc.id }"
+                                t-on-click="() => this.selectDocument(doc.id)"
+                                t-out="doc.name"
+                            />
+                        </t>
+                    </t>
+                </div>
+                <div class="o_sign_sheet_tabs">
+                    <button
+                        type="button"
+                        t-att-class="{ 'o_active': this.state.mobileTab === 'fields' }"
+                        t-on-click="() => this.selectMobileTab('fields')"
+                    >
+                        <i class="oi" data-icon="add"/>
+                        <span>Fields</span>
+                    </button>
+                    <button
+                        type="button"
+                        t-att-class="{ 'o_active': this.state.mobileTab === 'signers' }"
+                        t-on-click="() => this.selectMobileTab('signers')"
+                    >
+                        <i class="oi" data-icon="group"/>
+                        <span>Signers</span>
+                    </button>
+                    <button
+                        type="button"
+                        t-att-class="{ 'o_active': this.state.mobileTab === 'documents' }"
+                        t-on-click="() => this.selectMobileTab('documents')"
+                    >
+                        <i class="oi" data-icon="description"/>
+                        <span>Documents</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

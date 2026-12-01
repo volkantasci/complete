@@ -1,0 +1,211 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Documents Kanban (01-documents-kanban.png, 19-documents-mobile.mobile.png) */
+.o_sign_request_kanban {
+    .o_kanban_renderer {
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .o_kanban_record {
+        border-radius: 6px;
+        border: 1px solid #dee2e6;
+        background: #ffffff;
+        padding: 12px 14px;
+        min-height: 128px;
+        transition: box-shadow 0.15s ease;
+
+        &:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .o_kanban_renderer {
+            padding: 0;
+            gap: 0;
+        }
+
+        .o_kanban_record {
+            border-radius: 0;
+            border-left: 0;
+            border-right: 0;
+            border-top: 0;
+            margin: 0 !important;
+            width: 100% !important;
+        }
+    }
+}
+
+/* Signer Checklist on Kanban Cards */
+.o_sign_kanban_signers {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 13px;
+
+    .o_sign_ks_row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        line-height: 1.35;
+
+        &.o_sign_ks_completed {
+            color: #198754;
+        }
+
+        &.o_sign_ks_canceled {
+            color: #dc3545;
+        }
+
+        &.o_sign_ks_sent {
+            color: #495057;
+        }
+
+        .o_sign_ks_box {
+            width: 13px;
+            height: 13px;
+            border-radius: 2px;
+            border: 1.5px solid #adb5bd;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 11px;
+        }
+
+        &.o_sign_ks_completed .o_sign_ks_box {
+            background: #b8e3cc;
+            border-color: #198754;
+            color: #198754;
+        }
+
+        &.o_sign_ks_canceled .o_sign_ks_x {
+            color: #dc3545;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+    }
+}
+
+/* Signer Pills on Documents List View (02-documents-list.png) */
+.o_sign_list_signers_pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    .o_sign_signer_pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 1px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+        background: #e2e5e9;
+        color: #343a40;
+        border: 1px solid #ced4da;
+
+        &.o_sign_signer_done {
+            background: #c8f0d8;
+            color: #146c43;
+            border-color: #9ddcb7;
+        }
+    }
+}
+
+/* Templates Library Horizontal Row Kanban (03-templates-kanban.png) */
+.o_sign_template_kanban {
+    .o_kanban_renderer {
+        display: flex !important;
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+        gap: 0 !important;
+        padding: 12px 20px;
+        background: transparent;
+    }
+
+    .o_kanban_record {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: 1px solid #dee2e6;
+        border-bottom: 0;
+        border-radius: 0;
+        background: #ffffff;
+
+        &:first-child {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        &:last-of-type {
+            border-bottom: 1px solid #dee2e6;
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+    }
+
+    .o_sign_tpl_row {
+        min-height: 68px;
+    }
+
+    .o_sign_tpl_tags {
+        min-width: 160px;
+        max-width: 240px;
+    }
+
+    .o_sign_tpl_kpis {
+        min-width: 185px;
+    }
+
+    .o_sign_tpl_actions {
+        min-width: 205px;
+        justify-content: flex-end;
+    }
+}
+
+/* Drag-and-Drop PDF Upload Overlay */
+.o_sign_drop_overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    background: rgba(113, 75, 103, 0.14);
+    border: 3px dashed #714b67;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+
+    .o_sign_drop_badge {
+        background: #ffffff;
+        color: #714b67;
+        padding: 18px 32px;
+        border-radius: 10px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
+        font-size: 16px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+}
+
+/* Wizard clean borderless signers table */
+.o_sign_send_request_modal .o_sign_wizard_signers_table {
+    table {
+        margin-bottom: 0;
+    }
+
+    thead {
+        display: none;
+    }
+
+    td {
+        border: 0 !important;
+        padding: 4px 6px !important;
+        vertical-align: middle;
+    }
+}

@@ -1,0 +1,175 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Dark Theme Sign Overrides (16-template-editor-dark.png, 17-documents-dark.png) */
+.o_sign_request_kanban {
+    .o_kanban_renderer {
+        background: #1f232c;
+    }
+
+    .o_kanban_record {
+        background: #2e3340;
+        border-color: #3e4454;
+        color: #e9ecef;
+    }
+}
+
+.o_sign_kanban_signers {
+    .o_sign_ks_row.o_sign_ks_sent {
+        color: #ced4da;
+    }
+
+    .o_sign_ks_row.o_sign_ks_completed {
+        color: #4dd48e;
+    }
+
+    .o_sign_ks_row.o_sign_ks_canceled {
+        color: #f46a76;
+    }
+}
+
+.o_sign_list_signers_pills .o_sign_signer_pill {
+    background: #363c4a;
+    color: #e9ecef;
+    border-color: #4c5466;
+
+    &.o_sign_signer_done {
+        background: rgba(25, 135, 84, 0.25);
+        color: #75e0a7;
+        border-color: rgba(77, 212, 142, 0.45);
+    }
+}
+
+.o_sign_template_kanban .o_kanban_record {
+    background: #2e3340;
+    border-color: #3e4454;
+    color: #e9ecef;
+}
+
+.o_sign_editor_shell,
+.o_sign_doc_viewer_shell {
+    background: #1f232c;
+    color: #e9ecef;
+}
+
+.o_sign_control_bar {
+    background: #262a36;
+    border-bottom-color: #383e4e;
+
+    .o_sign_cb_breadcrumb {
+        .o_sign_bc_parent {
+            color: #4cc2c8;
+        }
+        .o_sign_bc_title_row {
+            color: #f1f3f5;
+        }
+    }
+}
+
+.o_sign_editor_sidebar {
+    background: #262a36;
+    border-right-color: #383e4e;
+    color: #e9ecef;
+
+    .o_sign_sb_section_hdr {
+        color: #9ba3b4;
+
+        .o_sign_sb_add_link {
+            color: #4cc2c8;
+        }
+    }
+
+    .o_sign_doc_row {
+        color: #e9ecef;
+
+        &:hover {
+            background: #303542;
+        }
+        &.o_active {
+            background: #303542;
+            border-left-color: #4cc2c8;
+        }
+    }
+
+    .o_sign_role_card {
+        &.o_expanded {
+            background: #303542;
+            border-left-color: #4cc2c8;
+        }
+
+        .o_sign_role_hdr {
+            color: #f1f3f5;
+        }
+    }
+
+    .o_sign_field_tile {
+        background: #294c3d;
+        color: #e9f5ee;
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.o_sign_pdf_stage {
+    background: #2b2f3a;
+}
+
+.o_sign_pdf_toolbar {
+    background: #262a36;
+    border-bottom-color: #383e4e;
+    color: #dce1ea;
+
+    .o_sign_pdf_page_input,
+    .o_sign_pdf_zoom_select {
+        background: #1f232c;
+        border-color: #454c5e;
+        color: #f1f3f5;
+    }
+}
+
+.o_sign_pdf_thumbs {
+    background: #222631;
+    border-right-color: #383e4e;
+
+    .o_sign_thumb_item {
+        background: #2e3340;
+        color: #ced4da;
+    }
+}
+
+/* White PDF page stays pure light on dark surround (16-template-editor-dark.png) */
+.o_sign_pdf_page_wrap {
+    background: #ffffff;
+    color-scheme: light;
+}
+
+.o_sign_item_popover {
+    background: #2b303c;
+    border-color: #434a5c;
+    color: #f1f3f5;
+
+    .o_sign_pop_hdr {
+        background: #222631;
+        border-bottom-color: #3e4556;
+    }
+
+    .o_sign_align_group button {
+        background: #1f232c;
+        border-color: #434a5c;
+        color: #dce1ea;
+
+        &.o_active {
+            border-color: #4cc2c8;
+            background: #243f45;
+            color: #4cc2c8;
+        }
+    }
+}
+
+.o_sign_mobile_sheet {
+    background: #262a36;
+    border-top-color: #3e4454;
+
+    .o_sign_sheet_tabs {
+        background: #262a36;
+    }
+}

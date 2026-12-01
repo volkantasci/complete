@@ -1,0 +1,92 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Seed all 14 built-in signature field types with stable XMLIDs -->
+    <function model="sign.item.type" name="_seed_builtin_types"/>
+
+    <!-- Default Signer Roles -->
+    <record model="sign.item.role" id="sign_item_role_default">
+        <field name="sequence">1</field>
+        <field name="default" eval="True"/>
+        <field name="change_authorized" eval="True"/>
+        <field name="name">Customer</field>
+    </record>
+
+    <record model="sign.item.role" id="sign_item_role_company">
+        <field name="sequence">2</field>
+        <field name="name">Company</field>
+    </record>
+
+    <record model="sign.item.role" id="sign_item_role_employee">
+        <field name="sequence">3</field>
+        <field name="name">Employee</field>
+    </record>
+
+    <!-- Seeded Template Tags -->
+    <record model="sign.template.tag" id="sign_template_tag_hr">
+        <field name="color">2</field>
+        <field name="name">HR</field>
+    </record>
+
+    <record model="sign.template.tag" id="sign_template_tag_nda">
+        <field name="color">3</field>
+        <field name="name">NDA</field>
+    </record>
+
+    <record model="sign.template.tag" id="sign_template_tag_rental">
+        <field name="color">5</field>
+        <field name="name">Rental</field>
+    </record>
+
+    <record model="sign.template.tag" id="sign_template_tag_sales">
+        <field name="color">4</field>
+        <field name="name">Sales</field>
+    </record>
+
+    <!-- Signature Mail Activity Type -->
+    <record model="mail.activity.type" id="mail_activity_data_signature_request">
+        <field name="category">sign_request</field>
+        <field name="icon">edit_square</field>
+        <field name="sequence">15</field>
+        <field name="name">Signature</field>
+    </record>
+
+    <!-- Portal Home Entries (Odoo 20 portal.entry) -->
+    <record model="portal.entry" id="portal_entry_sign_alert">
+        <field name="category">alert</field>
+        <field name="url">/my/signatures?filterby=to_sign</field>
+        <field name="placeholder_count">sign_pending_count</field>
+        <field name="description">Review and sign pending documents</field>
+        <field name="name">Document(s) to sign</field>
+    </record>
+
+    <record model="portal.entry" id="portal_entry_sign_requests">
+        <field name="category">client_category</field>
+        <field name="sequence" eval="65"/>
+        <field name="url">/my/signatures</field>
+        <field name="placeholder_count">sign_count</field>
+        <field name="description">View and sign documents assigned to you</field>
+        <field name="name">Signature requests</field>
+    </record>
+
+    <!-- Scheduled Jobs -->
+    <record model="ir.cron" id="ir_cron_sign_reminder">
+        <field name="active" eval="True"/>
+        <field name="interval_type">days</field>
+        <field name="interval_number">1</field>
+        <field name="state">code</field>
+        <field name="code">model._cron_reminder()</field>
+        <field name="model_id" ref="model_sign_request"/>
+        <field name="name">Sign: Send mail reminder</field>
+    </record>
+
+    <record model="ir.cron" id="ir_cron_sign_update_state">
+        <field name="active" eval="True"/>
+        <field name="interval_type">days</field>
+        <field name="interval_number">1</field>
+        <field name="state">code</field>
+        <field name="code">model._cron_update_state()</field>
+        <field name="model_id" ref="model_sign_request"/>
+        <field name="name">Sign: Update requests state</field>
+    </record>
+</odoo>
