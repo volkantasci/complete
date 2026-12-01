@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="knowledge_invite_view_form">
+        <field name="model">knowledge.invite</field>
+        <field name="name">knowledge.invite.modal_form</field>
+        <field name="arch" type="xml">
+            <form string="Share">
+                <field name="article_id" invisible="1"/><field name="have_share_partners" invisible="1"/>
+                <group>
+                    <field name="permission"/>
+                    <field name="partner_ids" widget="many2many_tags_email" placeholder="Add people or email addresses" options="{'no_quick_create': True}"/>
+                </group>
+                <div class="alert alert-info mb-3" role="alert" invisible="not have_share_partners or permission != 'none'">
+                    External portal contacts do not have access unless granted Read or Edit rights.
+                </div>
+                <field name="message" placeholder="Extra Comment" nolabel="1" invisible="permission == 'none'"/>
+                <footer>
+                    <button name="action_invite_members" string="Share" type="object" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="knowledge_invite_action_from_article">
+        <field name="res_model">knowledge.invite</field>
+        <field name="name">Share</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

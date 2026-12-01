@@ -1,0 +1,31 @@
+id,name,model_id,group_id/id,operation,domain
+access_knowledge_article_portal_read,knowledge.article portal read,knowledge.article,base.group_portal,r,"[('user_has_access', '=', True)]"
+access_knowledge_article_portal_write,knowledge.article portal create/write,knowledge.article,base.group_portal,cu,"[('user_has_write_access', '=', True)]"
+access_knowledge_article_user_read,knowledge.article user read,knowledge.article,base.group_user,r,"[('user_has_access', '=', True)]"
+access_knowledge_article_regular_write,knowledge.article regular user create/write,knowledge.article,base.group_user_regular,cu,"[('user_has_write_access', '=', True)]"
+access_knowledge_article_system,knowledge.article system admin,knowledge.article,base.group_system,crud,
+access_knowledge_article_thread_portal_read,knowledge.article.thread portal read,knowledge.article.thread,base.group_portal,r,"[('article_id.user_has_access', '=', True)]"
+access_knowledge_article_thread_portal_write,knowledge.article.thread portal create/write,knowledge.article.thread,base.group_portal,cu,"[('article_id.user_has_write_access', '=', True)]"
+access_knowledge_article_thread_user_read,knowledge.article.thread user read,knowledge.article.thread,base.group_user,r,"[('article_id.user_has_access', '=', True)]"
+access_knowledge_article_thread_regular_write,knowledge.article.thread regular user create/write,knowledge.article.thread,base.group_user_regular,cu,"[('article_id.user_has_write_access', '=', True)]"
+access_knowledge_article_thread_system,knowledge.article.thread system admin,knowledge.article.thread,base.group_system,cud,"[('article_id.user_has_write_access', '=', True)]"
+access_knowledge_article_member_portal_read,knowledge.article.member portal read,knowledge.article.member,base.group_portal,r,"[('article_id.user_has_access', '=', True)]"
+access_knowledge_article_member_user_read,knowledge.article.member user read,knowledge.article.member,base.group_user,r,"[('article_id.user_has_access', '=', True)]"
+access_knowledge_article_member_system,knowledge.article.member system admin,knowledge.article.member,base.group_system,crud,
+access_knowledge_article_favorite_portal,knowledge.article.favorite portal,knowledge.article.favorite,base.group_portal,crud,"[('user_id', '=', user.id), ('article_id.user_has_access', '=', True)]"
+access_knowledge_article_favorite_user_read,knowledge.article.favorite user read,knowledge.article.favorite,base.group_user,r,"[('user_id', '=', user.id), ('article_id.user_has_access', '=', True)]"
+access_knowledge_article_favorite_regular_write,knowledge.article.favorite regular user cud,knowledge.article.favorite,base.group_user_regular,cud,"[('user_id', '=', user.id), ('article_id.user_has_access', '=', True)]"
+access_knowledge_article_favorite_system,knowledge.article.favorite system admin,knowledge.article.favorite,base.group_system,crud,
+access_knowledge_article_stage_portal_read,knowledge.article.stage portal read,knowledge.article.stage,base.group_portal,r,"[('parent_id.user_has_access', '=', True)]"
+access_knowledge_article_stage_user_read,knowledge.article.stage user read,knowledge.article.stage,base.group_user,r,"[('parent_id.user_has_access', '=', True)]"
+access_knowledge_article_stage_portal_write,knowledge.article.stage portal cud,knowledge.article.stage,base.group_portal,cud,"[('parent_id.user_has_write_access', '=', True)]"
+access_knowledge_article_stage_regular_write,knowledge.article.stage regular user cud,knowledge.article.stage,base.group_user_regular,cud,"[('parent_id.user_has_write_access', '=', True)]"
+access_knowledge_article_stage_system,knowledge.article.stage system admin,knowledge.article.stage,base.group_system,crud,
+access_knowledge_template_category_user,knowledge.article.template.category user read,knowledge.article.template.category,base.group_user,r,
+access_knowledge_template_category_system,knowledge.article.template.category system admin,knowledge.article.template.category,base.group_system,crud,
+access_knowledge_cover_user_read,knowledge.cover user read,knowledge.cover,base.group_user,r,
+access_knowledge_cover_regular_write,knowledge.cover regular user cud,knowledge.cover,base.group_user_regular,cud,
+access_knowledge_cover_system,knowledge.cover system admin,knowledge.cover,base.group_system,crud,
+access_knowledge_invite_user_read,knowledge.invite user read,knowledge.invite,base.group_user,r,"[('article_id.user_has_write_access', '=', True)]"
+access_knowledge_invite_regular_write,knowledge.invite regular user cu,knowledge.invite,base.group_user_regular,cu,"[('article_id.user_has_write_access', '=', True)]"
+access_knowledge_invite_system,knowledge.invite system admin,knowledge.invite,base.group_system,crud,

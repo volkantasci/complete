@@ -1,0 +1,88 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.CalendarConfigDialog">
+        <Dialog title="'Insert a Calendar View'" size="'md'">
+            <div class="d-flex flex-column gap-3">
+                <div>
+                    <label class="form-label fw-medium">What do you want to manage?</label>
+                    <input type="text"
+                           class="form-control"
+                           t-att-value="this.state.name"
+                           t-on-input="(ev) => (this.state.name = ev.target.value)"/>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-medium">Start Date</label>
+                        <select class="form-select form-select-sm"
+                                t-on-change="(ev) => (this.state.dateStartProperty = ev.target.value)">
+                            <option t-foreach="this.dateOptions" t-as="opt" t-key="opt.name"
+                                    t-att-value="opt.name"
+                                    t-att-selected="this.state.dateStartProperty === opt.name ? 'selected' : undefined"
+                                    t-out="opt.label"/>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-medium">Stop Date</label>
+                        <select class="form-select form-select-sm"
+                                t-on-change="(ev) => (this.state.dateStopProperty = ev.target.value)">
+                            <option value="">None</option>
+                            <option t-foreach="this.dateOptions" t-as="opt" t-key="opt.name"
+                                    t-att-value="opt.name"
+                                    t-att-selected="this.state.dateStopProperty === opt.name ? 'selected' : undefined"
+                                    t-out="opt.label"/>
+                        </select>
+                    </div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-6">
+                        <label class="form-label small fw-medium">Base Color On</label>
+                        <select class="form-select form-select-sm"
+                                t-on-change="(ev) => (this.state.colorProperty = ev.target.value)">
+                            <option t-foreach="this.colorOptions" t-as="opt" t-key="opt.name"
+                                    t-att-value="opt.name"
+                                    t-att-selected="this.state.colorProperty === opt.name ? 'selected' : undefined"
+                                    t-out="opt.label"/>
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <label class="form-label small fw-medium">Default Scale</label>
+                        <select class="form-select form-select-sm"
+                                t-on-change="(ev) => (this.state.defaultScale = ev.target.value)">
+                            <option value="day" t-att-selected="this.state.defaultScale === 'day' ? 'selected' : undefined">Day</option>
+                            <option value="week" t-att-selected="this.state.defaultScale === 'week' ? 'selected' : undefined">Week</option>
+                            <option value="month" t-att-selected="this.state.defaultScale === 'month' ? 'selected' : undefined">Month</option>
+                            <option value="year" t-att-selected="this.state.defaultScale === 'year' ? 'selected' : undefined">Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row g-2 align-items-end">
+                    <div class="col-4">
+                        <label class="form-label small fw-medium">Hours Display (Start)</label>
+                        <input type="time" class="form-control form-control-sm"
+                               t-att-value="this.state.minTime"
+                               t-on-input="(ev) => (this.state.minTime = ev.target.value)"/>
+                    </div>
+                    <div class="col-4">
+                        <label class="form-label small fw-medium">Hours Display (End)</label>
+                        <input type="time" class="form-control form-control-sm"
+                               t-att-value="this.state.maxTime"
+                               t-on-input="(ev) => (this.state.maxTime = ev.target.value)"/>
+                    </div>
+                    <div class="col-4">
+                        <div class="form-check form-switch mb-1">
+                            <input class="form-check-input" type="checkbox" id="k_cal_weekends"
+                                   t-att-checked="this.state.showWeekends ? 'checked' : undefined"
+                                   t-on-change="(ev) => (this.state.showWeekends = ev.target.checked)"/>
+                            <label class="form-check-label small" for="k_cal_weekends">Show Weekends?</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="this.onConfirm">Insert</button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Discard</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

@@ -1,0 +1,149 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.SharePopover">
+        <div class="o_knowledge_share_popover p-3">
+            <div t-if="this.state.loading" class="text-center py-3 text-muted small">
+                Loading permissions...
+            </div>
+            <t t-elif="this.state.panel">
+                <!-- Desynchronized banner -->
+                <div t-if="this.state.panel.is_desynchronized"
+                     class="o_knowledge_desync_banner alert alert-warning d-flex align-items-start gap-2 p-2 mb-3 small">
+                    <i class="oi mt-1 flex-shrink-0" data-icon="lock"/>
+                    <div class="flex-grow-1">
+                        <div>
+                            Access is independent from
+                            <a href="#" class="fw-semibold" t-on-click.prevent="() => this.onNavigateArticle(this.state.panel.parent_id)" t-out="this.state.panel.parent_name"/>.
+                        </div>
+                        <button t-if="this.canEditPermissions"
+                                type="button"
+                                class="btn btn-sm btn-link p-0 mt-1 fw-semibold"
+                                t-on-click="this.onRestoreAccess">
+                            Restore
+                        </button>
+                    </div>
+                </div>
+
+                <!-- General Access (internal users) -->
+                <t t-if="this.state.panel.is_internal_user">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <div class="min-w-0">
+                            <div class="fw-medium">General Access</div>
+                            <div t-if="this.state.panel.inherited_permission_parent" class="text-muted small text-truncate">
+                                Based on
+                                <a href="#" t-on-click.prevent="() => this.onNavigateArticle(this.state.panel.inherited_permission_parent.id)"
+                                   t-out="this.state.panel.inherited_permission_parent.name"/>
+                            </div>
+                        </div>
+                        <Dropdown t-if="this.canEditPermissions" menuClass="'o_knowledge_perm_dropdown'">
+                            <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 o_knowledge_general_access_btn">
+                                <span t-out="this.generalAccessLabel"/>
+                                <i class="oi" data-icon="arrow_drop_down"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem onSelected="() => this.onChangeGeneralAccess('write')">Can Edit</DropdownItem>
+                                <DropdownItem onSelected="() => this.onChangeGeneralAccess('read')">Can Read</DropdownItem>
+                                <DropdownItem onSelected="() => this.onChangeGeneralAccess('none')">Members only</DropdownItem>
+                            </t>
+                        </Dropdown>
+                        <span t-else="" class="badge text-bg-light border" t-out="this.generalAccessLabel"/>
+                    </div>
+
+                    <!-- Show in Workspace (root non-private articles only) -->
+                    <div t-if="this.showWorkspaceVisibility" class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <div class="small text-muted">Show in Workspace</div>
+                        <Dropdown t-if="this.canEditPermissions" menuClass="'o_knowledge_perm_dropdown'">
+                            <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1 o_knowledge_workspace_vis_btn">
+                                <span t-out="this.workspaceVisibilityLabel"/>
+                                <i class="oi" data-icon="arrow_drop_down"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem onSelected="() => this.onChangeWorkspaceVisibility(true)">Everyone</DropdownItem>
+                                <DropdownItem onSelected="() => this.onChangeWorkspaceVisibility(false)">Members only</DropdownItem>
+                            </t>
+                        </Dropdown>
+                        <span t-else="" class="badge text-bg-light border" t-out="this.workspaceVisibilityLabel"/>
+                    </div>
+
+                    <hr class="my-3"/>
+                </t>
+
+                <!-- Admin override info -->
+                <div t-if="this.state.panel.is_admin_override" class="alert alert-info py-1 px-2 small mb-2">
+                    <i class="oi me-1" data-icon="settings"/>
+                    Administrator override grants edit access on this article.
+                </div>
+
+                <!-- Members Header -->
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="fw-medium">Members</div>
+                    <button t-if="this.canEditPermissions"
+                            type="button"
+                            class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1 o_knowledge_invite_btn"
+                            t-on-click="this.onOpenInviteModal">
+                        <i class="oi" data-icon="add"/>
+                        <span>Share</span>
+                    </button>
+                </div>
+
+                <!-- Members List -->
+                <div class="o_knowledge_members_list d-flex flex-column gap-2">
+                    <div t-foreach="this.state.panel.members"
+                         t-as="member"
+                         t-key="member.partner_id"
+                         class="o_knowledge_member_row d-flex align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <img class="o_knowledge_member_avatar rounded flex-shrink-0"
+                                 t-att-src="this.partnerAvatarUrl(member.partner_id)"
+                                 t-att-alt="member.partner_name"/>
+                            <div class="min-w-0">
+                                <div class="d-flex align-items-center gap-1 text-truncate">
+                                    <span class="fw-medium text-truncate" t-out="member.partner_name"/>
+                                    <span t-if="member.is_current_user" class="text-muted small">(You)</span>
+                                    <span t-if="member.partner_share" class="text-muted small">(Guest)</span>
+                                    <i t-if="member.is_admin" class="oi small" data-icon="settings" title="Administrator"/>
+                                </div>
+                                <div t-if="member.partner_email" class="text-muted small text-truncate" t-out="member.partner_email"/>
+                                <div t-if="member.based_on" class="text-muted small text-truncate">
+                                    Based on
+                                    <a href="#" t-on-click.prevent="() => this.onNavigateArticle(member.based_on.id)"
+                                       t-out="member.based_on.name"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex-shrink-0">
+                            <Dropdown t-if="this.canEditPermissions and !member.is_sole_writer" menuClass="'o_knowledge_perm_dropdown'">
+                                <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1">
+                                    <span t-out="this.memberPermissionLabel(member.permission)"/>
+                                    <i class="oi" data-icon="arrow_drop_down"/>
+                                </button>
+                                <t t-set-slot="content">
+                                    <DropdownItem onSelected="() => this.onChangeMemberPermission(member, 'write')">Can Edit</DropdownItem>
+                                    <DropdownItem onSelected="() => this.onChangeMemberPermission(member, 'read')">Can Read</DropdownItem>
+                                    <DropdownItem onSelected="() => this.onChangeMemberPermission(member, 'none')">No Access</DropdownItem>
+                                    <div class="dropdown-divider"/>
+                                    <DropdownItem class="'text-danger'" onSelected="() => this.onRemoveMember(member)">
+                                        <t t-if="member.is_current_user">Leave</t>
+                                        <t t-else="">Remove</t>
+                                    </DropdownItem>
+                                </t>
+                            </Dropdown>
+                            <button t-else=""
+                                    type="button"
+                                    class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
+                                    disabled="disabled">
+                                <span t-out="this.memberPermissionLabel(member.permission)"/>
+                                <i t-if="this.canEditPermissions" class="oi" data-icon="arrow_drop_down"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div t-if="!this.state.panel.members.length" class="text-muted small py-1">
+                        No explicit members listed.
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

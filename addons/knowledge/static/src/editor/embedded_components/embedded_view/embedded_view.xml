@@ -1,0 +1,55 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.EmbeddedView">
+        <div class="o_knowledge_behavior_type_embedded_view my-3 rounded" contenteditable="false">
+            <div t-if="this.state.error"
+                 class="o_knowledge_dynamic_placeholder border rounded p-4 text-center text-muted">
+                <i class="oi me-2" data-icon="info"/>
+                <span>This embedded view is currently unavailable or cannot be accessed.</span>
+            </div>
+            <t t-elif="this.state.ready and this.state.resolvedViewProps">
+                <div class="o_knowledge_embedded_view_header d-flex align-items-center justify-content-between gap-2 px-2 py-1">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <t t-if="this.state.editingTitle">
+                            <input type="text"
+                                   class="form-control form-control-sm"
+                                   t-att-value="this.state.titleDraft"
+                                   t-on-input="(ev) => (this.state.titleDraft = ev.target.value)"
+                                   t-on-blur="this.onCommitRename"
+                                   t-on-keydown="(ev) => ev.key === 'Enter' and this.onCommitRename()"/>
+                        </t>
+                        <span t-else="" class="fw-semibold text-truncate o_knowledge_embedded_view_title" t-out="this.displayTitle"/>
+                        <Dropdown position="'bottom-start'">
+                            <button type="button"
+                                    class="btn btn-sm btn-link text-muted p-0"
+                                    title="View actions">
+                                <i class="oi" data-icon="more_vert"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem onSelected="this.onOpenFullScreen">
+                                    <i class="oi me-2" data-icon="open_in_new"/>
+                                    Open
+                                </DropdownItem>
+                                <DropdownItem t-if="!this.props.readonly" onSelected="this.onStartRename">
+                                    <i class="oi me-2" data-icon="edit"/>
+                                    Edit
+                                </DropdownItem>
+                                <DropdownItem t-if="!this.props.readonly" class="'text-danger'" onSelected="this.onRemoveView">
+                                    <i class="oi me-2" data-icon="delete"/>
+                                    Remove
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </div>
+                </div>
+                <div class="o_knowledge_embedded_view_canvas">
+                    <View t-props="this.state.resolvedViewProps"/>
+                </div>
+            </t>
+            <div t-else="" class="text-muted small py-3 px-2">
+                Loading embedded view...
+            </div>
+        </div>
+    </t>
+</templates>

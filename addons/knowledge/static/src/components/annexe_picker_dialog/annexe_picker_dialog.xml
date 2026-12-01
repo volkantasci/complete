@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.AnnexePickerDialog">
+        <Dialog title="'Load a Template'" size="'md'">
+            <div t-if="this.state.loading" class="text-center py-4 text-muted">Loading available sub-templates...</div>
+            <div t-elif="this.state.annexes.length" class="list-group list-group-flush">
+                <button t-foreach="this.state.annexes"
+                        t-as="annexe"
+                        t-key="annexe.id"
+                        type="button"
+                        class="list-group-item list-group-item-action d-flex flex-column gap-1 py-2"
+                        t-on-click="() => this.onPickAnnexe(annexe)">
+                    <div class="d-flex align-items-center justify-content-between">
+                        <span class="fw-medium">
+                            <span t-if="annexe.icon" class="me-2" t-out="annexe.icon"/>
+                            <t t-out="annexe.name"/>
+                        </span>
+                        <span t-if="annexe.already_loaded" class="badge text-bg-secondary">Loaded</span>
+                    </div>
+                    <div t-if="annexe.description" class="text-muted small" t-out="annexe.description"/>
+                </button>
+            </div>
+            <div t-else="" class="text-center py-4 text-muted">
+                No additional sub-templates are configured for this article.
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Discard</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

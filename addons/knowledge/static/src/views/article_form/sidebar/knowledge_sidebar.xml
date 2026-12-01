@@ -1,0 +1,272 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.Sidebar">
+        <!-- Mobile backdrop -->
+        <div t-if="this.props.isMobile and this.props.mobileOpen"
+             class="o_knowledge_mobile_scrim"
+             t-on-click="this.props.onToggleCollapse"/>
+
+        <aside t-attf-class="o_knowledge_aside d-flex flex-column position-relative {{ this.props.collapsed and !this.props.isMobile ? 'o_collapsed' : '' }} {{ this.props.isMobile ? (this.props.mobileOpen ? 'o_mobile_open' : 'o_mobile_closed') : '' }}"
+               t-att-style="this.sidebarStyle">
+
+            <!-- Sidebar Top Controls -->
+            <div class="o_knowledge_sidebar_header d-flex align-items-center justify-content-between gap-2 px-3 py-2 flex-shrink-0">
+                <div class="d-flex align-items-center gap-1">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary o_knowledge_sidebar_icon_btn"
+                            title="Hide sidebar"
+                            aria-label="Hide sidebar"
+                            t-on-click="this.props.onToggleCollapse">
+                        <i class="oi" data-icon="left_panel_close"/>
+                    </button>
+                    <a t-if="this.props.isPortal"
+                       href="/my"
+                       class="btn btn-sm btn-outline-secondary o_knowledge_sidebar_icon_btn"
+                       title="Back to My Account"
+                       aria-label="Back to My Account">
+                        <i class="oi" data-icon="home"/>
+                    </a>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary o_knowledge_sidebar_icon_btn o_knowledge_search_btn"
+                            data-hotkey="f"
+                            title="Search articles (F)"
+                            aria-label="Search articles"
+                            t-on-click="this.props.onOpenSearch">
+                        <i class="oi" data-icon="search"/>
+                    </button>
+                    <button t-if="!this.props.isPortal and this.props.canCreate"
+                            type="button"
+                            class="btn btn-sm btn-primary o_knowledge_sidebar_icon_btn o_knowledge_new_btn"
+                            data-hotkey="n"
+                            title="New private article (N)"
+                            aria-label="New article"
+                            t-on-click="() => this.props.onCreateArticle({ isPrivate: true })">
+                        <i class="oi" data-icon="add"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Tree Sections -->
+            <div class="o_knowledge_tree_container flex-grow-1 overflow-auto px-2 pb-3">
+                <!-- Favorites -->
+                <section t-if="this.props.treeData.favorites and this.props.treeData.favorites.length"
+                         class="o_knowledge_section mb-3">
+                    <div class="o_knowledge_section_header d-flex align-items-center justify-content-between px-2 py-1"
+                         t-on-click="() => this.toggleSection('favorites')">
+                        <span class="o_knowledge_section_label text-muted small">Favorites</span>
+                    </div>
+                    <ul t-if="!this.state.foldedSections.favorites" class="list-unstyled m-0 p-0">
+                        <t t-foreach="this.props.treeData.favorites" t-as="art" t-key="'fav-' + art.id">
+                            <KnowledgeSidebarRow
+                                article="art"
+                                section="'favorites'"
+                                depth="0"
+                                activeArticleId="this.props.activeArticleId"
+                                childrenByParent="this.props.treeData.children_by_parent || {}"
+                                unfoldedIds="this.props.unfoldedFavIds"
+                                isFavoriteTree="true"
+                                isPortal="this.props.isPortal"
+                                dragState="this.state.dragState"
+                                onSelectArticle="this.props.onSelectArticle"
+                                onToggleExpand="this.props.onToggleExpand"
+                                onCreateChild="(pid) => this.props.onCreateArticle({ parentId: pid })"
+                                onToggleFavorite="this.props.onToggleFavorite"
+                                onOpenShare="this.props.onOpenShare"
+                                onRenameArticle="this.props.onRenameArticle"
+                                onMoveArticle="this.props.onMoveArticle"
+                                onDuplicateArticle="this.props.onDuplicateArticle"
+                                onTrashArticle="this.props.onTrashArticle"
+                                onDragStartRow.bind="this.onDragStartRow"
+                                onDragOverRow.bind="this.onDragOverRow"
+                                onDropRow.bind="this.onDropRow"
+                                onDragEndRow.bind="this.onDragEndRow"/>
+                        </t>
+                    </ul>
+                </section>
+
+                <!-- Workspace -->
+                <section class="o_knowledge_section mb-3"
+                         t-on-dragover="(ev) => this.onDragOverSection(ev, 'workspace')"
+                         t-on-drop="(ev) => this.onDropSection(ev, 'workspace')">
+                    <div class="o_knowledge_section_header d-flex align-items-center justify-content-between px-2 py-1"
+                         t-on-click="() => this.toggleSection('workspace')">
+                        <span class="o_knowledge_section_label text-muted small">Workspace</span>
+                        <div t-if="!this.props.isPortal"
+                             class="o_knowledge_section_actions d-flex align-items-center gap-1"
+                             t-on-click.stop="">
+                            <button type="button"
+                                    class="btn btn-sm p-0 border-0 bg-transparent text-muted o_knowledge_section_btn"
+                                    title="Join a hidden article"
+                                    aria-label="Join a hidden article"
+                                    t-on-click="this.props.onOpenHiddenSearch">
+                                <i class="oi" data-icon="visibility"/>
+                            </button>
+                            <button t-if="this.props.canCreate"
+                                    type="button"
+                                    class="btn btn-sm p-0 border-0 bg-transparent text-muted o_knowledge_section_btn"
+                                    title="Create an article in Workspace"
+                                    aria-label="Create an article in Workspace"
+                                    t-on-click="() => this.props.onCreateArticle({ isPrivate: false })">
+                                <i class="oi" data-icon="add"/>
+                            </button>
+                        </div>
+                    </div>
+                    <t t-if="!this.state.foldedSections.workspace">
+                        <ul t-if="this.props.treeData.workspace and this.props.treeData.workspace.length"
+                            class="list-unstyled m-0 p-0">
+                            <t t-foreach="this.props.treeData.workspace" t-as="art" t-key="'ws-' + art.id">
+                                <KnowledgeSidebarRow
+                                    article="art"
+                                    section="'workspace'"
+                                    depth="0"
+                                    activeArticleId="this.props.activeArticleId"
+                                    childrenByParent="this.props.treeData.children_by_parent || {}"
+                                    unfoldedIds="this.props.unfoldedMainIds"
+                                    isFavoriteTree="false"
+                                    isPortal="this.props.isPortal"
+                                    dragState="this.state.dragState"
+                                    onSelectArticle="this.props.onSelectArticle"
+                                    onToggleExpand="this.props.onToggleExpand"
+                                    onCreateChild="(pid) => this.props.onCreateArticle({ parentId: pid })"
+                                    onToggleFavorite="this.props.onToggleFavorite"
+                                    onOpenShare="this.props.onOpenShare"
+                                    onRenameArticle="this.props.onRenameArticle"
+                                    onMoveArticle="this.props.onMoveArticle"
+                                    onDuplicateArticle="this.props.onDuplicateArticle"
+                                    onTrashArticle="this.props.onTrashArticle"
+                                    onDragStartRow.bind="this.onDragStartRow"
+                                    onDragOverRow.bind="this.onDragOverRow"
+                                    onDropRow.bind="this.onDropRow"
+                                    onDragEndRow.bind="this.onDragEndRow"/>
+                            </t>
+                        </ul>
+                        <div t-elif="!this.props.isPortal" class="text-muted small px-2 py-1 opacity-75">
+                            No articles in Workspace yet.
+                        </div>
+                    </t>
+                </section>
+
+                <!-- Shared -->
+                <section t-if="this.props.treeData.shared and this.props.treeData.shared.length"
+                         class="o_knowledge_section mb-3"
+                         t-on-dragover="(ev) => this.onDragOverSection(ev, 'shared')"
+                         t-on-drop="(ev) => this.onDropSection(ev, 'shared')">
+                    <div class="o_knowledge_section_header d-flex align-items-center justify-content-between px-2 py-1"
+                         t-on-click="() => this.toggleSection('shared')">
+                        <span class="o_knowledge_section_label text-muted small">Shared</span>
+                    </div>
+                    <ul t-if="!this.state.foldedSections.shared" class="list-unstyled m-0 p-0">
+                        <t t-foreach="this.props.treeData.shared" t-as="art" t-key="'sh-' + art.id">
+                            <KnowledgeSidebarRow
+                                article="art"
+                                section="'shared'"
+                                depth="0"
+                                activeArticleId="this.props.activeArticleId"
+                                childrenByParent="this.props.treeData.children_by_parent || {}"
+                                unfoldedIds="this.props.unfoldedMainIds"
+                                isFavoriteTree="false"
+                                isPortal="this.props.isPortal"
+                                dragState="this.state.dragState"
+                                onSelectArticle="this.props.onSelectArticle"
+                                onToggleExpand="this.props.onToggleExpand"
+                                onCreateChild="(pid) => this.props.onCreateArticle({ parentId: pid })"
+                                onToggleFavorite="this.props.onToggleFavorite"
+                                onOpenShare="this.props.onOpenShare"
+                                onRenameArticle="this.props.onRenameArticle"
+                                onMoveArticle="this.props.onMoveArticle"
+                                onDuplicateArticle="this.props.onDuplicateArticle"
+                                onTrashArticle="this.props.onTrashArticle"
+                                onDragStartRow.bind="this.onDragStartRow"
+                                onDragOverRow.bind="this.onDragOverRow"
+                                onDropRow.bind="this.onDropRow"
+                                onDragEndRow.bind="this.onDragEndRow"/>
+                        </t>
+                    </ul>
+                </section>
+
+                <!-- Private -->
+                <section class="o_knowledge_section mb-2"
+                         t-on-dragover="(ev) => this.onDragOverSection(ev, 'private')"
+                         t-on-drop="(ev) => this.onDropSection(ev, 'private')">
+                    <div class="o_knowledge_section_header d-flex align-items-center justify-content-between px-2 py-1"
+                         t-on-click="() => this.toggleSection('private')">
+                        <span class="o_knowledge_section_label text-muted small">Private</span>
+                        <div t-if="this.props.canCreate"
+                             class="o_knowledge_section_actions d-flex align-items-center"
+                             t-on-click.stop="">
+                            <button type="button"
+                                    class="btn btn-sm p-0 border-0 bg-transparent text-muted o_knowledge_section_btn"
+                                    title="Create a Private article"
+                                    aria-label="Create a Private article"
+                                    t-on-click="() => this.props.onCreateArticle({ isPrivate: true })">
+                                <i class="oi" data-icon="add"/>
+                            </button>
+                        </div>
+                    </div>
+                    <t t-if="!this.state.foldedSections.private">
+                        <ul t-if="this.props.treeData.private and this.props.treeData.private.length"
+                            class="list-unstyled m-0 p-0">
+                            <t t-foreach="this.props.treeData.private" t-as="art" t-key="'pr-' + art.id">
+                                <KnowledgeSidebarRow
+                                    article="art"
+                                    section="'private'"
+                                    depth="0"
+                                    activeArticleId="this.props.activeArticleId"
+                                    childrenByParent="this.props.treeData.children_by_parent || {}"
+                                    unfoldedIds="this.props.unfoldedMainIds"
+                                    isFavoriteTree="false"
+                                    isPortal="this.props.isPortal"
+                                    dragState="this.state.dragState"
+                                    onSelectArticle="this.props.onSelectArticle"
+                                    onToggleExpand="this.props.onToggleExpand"
+                                    onCreateChild="(pid) => this.props.onCreateArticle({ parentId: pid })"
+                                    onToggleFavorite="this.props.onToggleFavorite"
+                                    onOpenShare="this.props.onOpenShare"
+                                    onRenameArticle="this.props.onRenameArticle"
+                                    onMoveArticle="this.props.onMoveArticle"
+                                    onDuplicateArticle="this.props.onDuplicateArticle"
+                                    onTrashArticle="this.props.onTrashArticle"
+                                    onDragStartRow.bind="this.onDragStartRow"
+                                    onDragOverRow.bind="this.onDragOverRow"
+                                    onDropRow.bind="this.onDropRow"
+                                    onDragEndRow.bind="this.onDragEndRow"/>
+                            </t>
+                        </ul>
+                        <div t-elif="!this.props.isPortal" class="text-muted small px-2 py-1 opacity-75">
+                            No private articles yet.
+                        </div>
+                    </t>
+                </section>
+            </div>
+
+            <!-- Sticky Bottom Footer -->
+            <div t-if="!this.props.isPortal" class="o_knowledge_sidebar_footer px-3 py-2 flex-shrink-0">
+                <button t-if="!this.state.dragging"
+                        type="button"
+                        class="btn btn-sm btn-link text-body text-decoration-none d-flex align-items-center gap-2 px-1 py-1 w-100 text-start o_knowledge_templates_btn"
+                        t-on-click="this.props.onOpenTemplates">
+                    <i class="oi" data-icon="design_services"/>
+                    <span>Templates</span>
+                </button>
+                <button type="button"
+                        t-attf-class="btn btn-sm btn-link text-body text-decoration-none d-flex align-items-center gap-2 px-1 py-1 w-100 text-start o_knowledge_trash_btn {{ this.state.dragging ? 'o_trash_drop_active' : '' }} {{ this.state.overTrash ? 'o_trash_drop_hover' : '' }}"
+                        t-on-click="this.props.onOpenTrash"
+                        t-on-dragover="this.onDragOverTrash"
+                        t-on-dragleave="this.onDragLeaveTrash"
+                        t-on-drop="this.onDropTrash">
+                    <i class="oi" data-icon="delete"/>
+                    <t t-if="this.state.dragging">Drop here to delete this article</t>
+                    <t t-else="">Trash</t>
+                </button>
+            </div>
+
+            <!-- Desktop Right-Edge Resize Handle -->
+            <div t-if="!this.props.isMobile and !this.props.collapsed"
+                 class="o_knowledge_sidebar_resizer"
+                 t-on-pointerdown="this.onStartResize"/>
+        </aside>
+    </t>
+</templates>

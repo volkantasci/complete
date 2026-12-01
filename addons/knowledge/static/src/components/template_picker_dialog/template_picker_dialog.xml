@@ -1,0 +1,83 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.TemplatePickerDialog">
+        <Dialog title="'Select a Template'" size="'xl'" contentClass="'o_knowledge_template_picker_dialog'">
+            <div class="o_knowledge_template_picker d-flex h-100">
+                <!-- Left template directory -->
+                <aside class="o_knowledge_template_sidebar border-end overflow-auto p-3 flex-shrink-0">
+                    <div t-if="this.state.loading" class="text-muted small py-3">Loading templates...</div>
+                    <t t-else="">
+                        <div t-if="this.state.sharedTemplates.length" class="mb-3">
+                            <div class="o_knowledge_template_cat_title text-muted small mb-1">Shared Templates</div>
+                            <div t-foreach="this.state.sharedTemplates"
+                                 t-as="tpl"
+                                 t-key="tpl.id"
+                                 t-attf-class="o_knowledge_template_item d-flex align-items-center justify-content-between gap-2 px-2 py-1 rounded {{ this.state.selected and this.state.selected.id === tpl.id ? 'active fw-semibold' : '' }}"
+                                 t-on-click="() => this.onSelectTemplate(tpl)">
+                                <span class="d-flex align-items-center gap-2 text-truncate">
+                                    <span t-if="tpl.icon" t-out="tpl.icon"/>
+                                    <i t-else="" class="oi text-muted" data-icon="description"/>
+                                    <span class="text-truncate" t-out="tpl.name"/>
+                                </span>
+                                <button t-if="tpl.can_remove"
+                                        type="button"
+                                        class="btn btn-sm btn-link p-0 text-muted o_knowledge_tpl_remove"
+                                        title="Remove from Shared Templates"
+                                        t-on-click="(ev) => this.onRemoveTemplate(ev, tpl)">
+                                    <i class="oi" data-icon="delete"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div t-foreach="this.state.categories" t-as="cat" t-key="cat.id" class="mb-3">
+                            <div class="o_knowledge_template_cat_title text-muted small mb-1" t-out="cat.name"/>
+                            <div t-foreach="cat.templates"
+                                 t-as="tpl"
+                                 t-key="tpl.id"
+                                 t-attf-class="o_knowledge_template_item d-flex align-items-center justify-content-between gap-2 px-2 py-1 rounded {{ this.state.selected and this.state.selected.id === tpl.id ? 'active fw-semibold' : '' }}"
+                                 t-on-click="() => this.onSelectTemplate(tpl)">
+                                <span class="d-flex align-items-center gap-2 text-truncate">
+                                    <span t-if="tpl.icon" t-out="tpl.icon"/>
+                                    <i t-else="" class="oi text-muted" data-icon="description"/>
+                                    <span class="text-truncate" t-out="tpl.name"/>
+                                </span>
+                                <button t-if="tpl.can_remove"
+                                        type="button"
+                                        class="btn btn-sm btn-link p-0 text-muted o_knowledge_tpl_remove"
+                                        title="Delete Template"
+                                        t-on-click="(ev) => this.onRemoveTemplate(ev, tpl)">
+                                    <i class="oi" data-icon="delete"/>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </aside>
+
+                <!-- Right full-fidelity live preview -->
+                <div class="o_knowledge_template_preview flex-grow-1 d-flex flex-column overflow-hidden">
+                    <div t-if="this.state.selected" class="flex-grow-1 overflow-auto">
+                        <div t-if="this.state.selected.cover_image_url" class="o_knowledge_template_cover">
+                            <img t-att-src="this.state.selected.cover_image_url" alt="Template cover" class="w-100 h-100 object-fit-cover"/>
+                        </div>
+                        <div class="o_knowledge_template_preview_body px-4 py-3">
+                            <div t-if="this.state.selected.icon"
+                                 t-attf-class="o_knowledge_template_preview_icon {{ this.state.selected.cover_image_url ? 'o_over_cover' : '' }}"
+                                 t-out="this.state.selected.icon"/>
+                            <HtmlViewer t-key="this.state.selected.id" config="this.previewConfig"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button"
+                        class="btn btn-primary"
+                        t-att-disabled="(!this.state.selected or this.state.applying) ? 'disabled' : undefined"
+                        t-on-click="this.onLoadTemplate">
+                    Load Template
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Discard</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

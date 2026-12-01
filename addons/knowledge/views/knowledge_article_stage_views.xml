@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="knowledge_article_stage_view_list">
+        <field name="model">knowledge.article.stage</field><field name="name">knowledge.stage.list</field>
+        <field name="arch" type="xml">
+            <list string="Item Stages" editable="bottom">
+                <field name="sequence" widget="handle"/><field name="name"/>
+                <field name="parent_id"/><field name="fold"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="knowledge_article_stage_view_form">
+        <field name="model">knowledge.article.stage</field><field name="name">knowledge.stage.form</field>
+        <field name="arch" type="xml">
+            <form string="Item Stage">
+                <sheet><group>
+                    <field name="name"/><field name="parent_id"/>
+                    <field name="sequence"/><field name="fold"/>
+                </group></sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="knowledge_article_stage_action">
+        <field name="res_model">knowledge.article.stage</field><field name="name">Stages</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record model="ir.actions.act_window" id="knowledge_article_template_stage_action">
+        <field name="res_model">knowledge.article.stage</field><field name="name">Template Stages</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('parent_id.is_template', '=', True)]</field>
+    </record>
+</odoo>

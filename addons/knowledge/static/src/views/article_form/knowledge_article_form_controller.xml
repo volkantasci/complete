@@ -1,0 +1,442 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.ArticleFormView">
+        <div class="o_knowledge_form_view d-flex h-100 w-100 overflow-hidden" t-ref="this.rootRef">
+            <!-- Region 1: Left Article Tree Sidebar -->
+            <KnowledgeSidebar
+                treeData="this.kState.treeData"
+                activeArticleId="this.record and this.record.resId"
+                unfoldedMainIds="this.kState.unfoldedMainIds"
+                unfoldedFavIds="this.kState.unfoldedFavIds"
+                width="this.kState.sidebarWidth"
+                collapsed="this.kState.sidebarCollapsed"
+                isMobile="this.isMobile"
+                mobileOpen="this.kState.mobileSidebarOpen"
+                isPortal="this.isPortal"
+                canCreate="this.canCreateArticle"
+                onToggleCollapse.bind="this.onToggleSidebar"
+                onResizeWidth.bind="this.onResizeSidebar"
+                onOpenSearch.bind="this.onOpenSearch"
+                onOpenHiddenSearch.bind="this.onOpenHiddenSearch"
+                onCreateArticle.bind="this.onCreateArticle"
+                onSelectArticle.bind="this.openArticle"
+                onToggleExpand.bind="this.onToggleExpandNode"
+                onToggleFavorite.bind="this.onToggleFavorite"
+                onOpenShare.bind="this.onToggleSharePopover"
+                onRenameArticle.bind="this.onRenameSidebarArticle"
+                onMoveArticle.bind="this.onOpenMoveDialog"
+                onDuplicateArticle.bind="this.onDuplicateArticle"
+                onTrashArticle.bind="this.onTrashArticle"
+                onOpenTemplates="() => this.onOpenTemplates(false)"
+                onOpenTrash.bind="this.onOpenTrash"
+                onTreeMutated.bind="this.onTreeMutated"/>
+
+            <!-- Region 2: Center Framed Article Card -->
+            <div class="o_knowledge_main_pane flex-grow-1 d-flex flex-column min-w-0 h-100">
+                <div t-if="!this.hasArticle"
+                     class="o_knowledge_article_card o_knowledge_empty_state bg-view flex-grow-1 d-flex flex-column align-items-center justify-content-center text-center p-5">
+                    <i class="oi fs-1 text-muted mb-3" data-icon="book"/>
+                    <h4 class="fw-semibold mb-2">Welcome to Knowledge</h4>
+                    <p class="text-muted mb-3">
+                        Centralize team guides, notes, and structured databases in one collaborative space.
+                    </p>
+                    <button t-if="this.canCreateArticle"
+                            type="button"
+                            class="btn btn-primary"
+                            t-on-click="() => this.onCreateArticle({ isPrivate: true })">
+                        Create an article
+                    </button>
+                </div>
+
+                <div t-else="" class="o_knowledge_article_card bg-view flex-grow-1 d-flex flex-column min-w-0 overflow-hidden">
+                    <!-- Sticky Article Topbar -->
+                    <header class="o_knowledge_topbar d-flex align-items-center justify-content-between gap-2 px-3 py-2 border-bottom flex-shrink-0">
+                        <!-- Left: Expand Sidebar + Hierarchy Breadcrumb + Inline Title + Save Status -->
+                        <div class="d-flex align-items-center gap-1 min-w-0 flex-grow-1">
+                            <button t-if="this.kState.sidebarCollapsed or this.isMobile"
+                                    type="button"
+                                    class="btn btn-sm o_knowledge_topbar_icon_btn me-1 flex-shrink-0"
+                                    title="Show sidebar"
+                                    aria-label="Show sidebar"
+                                    t-on-click="this.onToggleSidebar">
+                                <i class="oi" data-icon="left_panel_open"/>
+                            </button>
+
+                            <nav class="o_knowledge_hierarchy d-flex align-items-center gap-1 min-w-0" aria-label="Article hierarchy">
+                                <t t-set="bc" t-value="this.breadcrumbAncestors"/>
+                                <t t-if="bc.root and !this.isMobile">
+                                    <a href="#"
+                                       class="o_knowledge_bc_link text-muted text-decoration-none text-truncate"
+                                       t-on-click.prevent="() => this.openArticle(bc.root.id)">
+                                        <span t-if="bc.root.icon" class="me-1" t-out="bc.root.icon"/>
+                                        <t t-out="bc.root.name"/>
+                                    </a>
+                                    <i class="oi text-muted small flex-shrink-0" data-icon="chevron_right"/>
+                                </t>
+                                <t t-if="bc.middle.length and !this.isMobile">
+                                    <Dropdown position="'bottom-start'">
+                                        <button type="button" class="btn btn-sm btn-link text-muted text-decoration-none px-1 py-0">
+                                            …
+                                        </button>
+                                        <t t-set-slot="content">
+                                            <DropdownItem t-foreach="bc.middle" t-as="anc" t-key="anc.id"
+                                                          onSelected="() => this.openArticle(anc.id)">
+                                                <span t-if="anc.icon" class="me-2" t-out="anc.icon"/>
+                                                <t t-out="anc.name"/>
+                                            </DropdownItem>
+                                        </t>
+                                    </Dropdown>
+                                    <i class="oi text-muted small flex-shrink-0" data-icon="chevron_right"/>
+                                </t>
+                                <t t-if="bc.parent and !this.isMobile">
+                                    <a href="#"
+                                       class="o_knowledge_bc_link text-muted text-decoration-none text-truncate"
+                                       t-on-click.prevent="() => this.openArticle(bc.parent.id)">
+                                        <span t-if="bc.parent.icon" class="me-1" t-out="bc.parent.icon"/>
+                                        <t t-out="bc.parent.name"/>
+                                    </a>
+                                    <i class="oi text-muted small flex-shrink-0" data-icon="chevron_right"/>
+                                </t>
+
+                                <!-- Active Article Icon + Inline Title -->
+                                <div t-if="!this.isMobile" class="d-flex align-items-center gap-1 min-w-0">
+                                    <button type="button"
+                                            t-ref="this.breadcrumbEmojiRef"
+                                            class="btn btn-sm p-0 border-0 bg-transparent o_knowledge_bc_icon flex-shrink-0"
+                                            t-att-disabled="!this.canWriteCurrent ? 'disabled' : undefined"
+                                            title="Change icon">
+                                        <span t-if="this.record.data.icon" t-out="this.record.data.icon"/>
+                                        <i t-else="" class="oi text-muted" data-icon="description"/>
+                                    </button>
+                                    <input type="text"
+                                           class="o_knowledge_bc_title_input form-control form-control-sm border-0 shadow-none bg-transparent fw-medium px-1"
+                                           placeholder="Untitled"
+                                           t-att-readonly="!this.canWriteCurrent ? 'readonly' : undefined"
+                                           t-att-value="this.displayedTitle"
+                                           t-on-input="this.onTitleInput"
+                                           t-on-blur="this.onTitleBlur"
+                                           t-on-keydown="(ev) => ev.key === 'Enter' and ev.target.blur()"/>
+                                    <i t-if="this.record.data.is_locked"
+                                       class="oi text-muted small flex-shrink-0"
+                                       data-icon="lock"
+                                       title="Locked"/>
+                                    <t t-if="this.record.dirty">
+                                        <button type="button"
+                                                class="btn btn-sm p-1 border-0 bg-transparent text-muted o_knowledge_save_btn"
+                                                title="Save manually (Ctrl+S)"
+                                                t-on-click="this.onSaveArticle">
+                                            <i class="oi" data-icon="cloud_upload"/>
+                                        </button>
+                                        <button type="button"
+                                                class="btn btn-sm p-1 border-0 bg-transparent text-muted o_knowledge_discard_btn"
+                                                title="Discard changes"
+                                                t-on-click="this.onDiscardArticle">
+                                            <i class="oi" data-icon="close"/>
+                                        </button>
+                                    </t>
+                                </div>
+                            </nav>
+                        </div>
+
+                        <!-- Right: Share / Members + Favorite Star + (Unrelocated) Side Panel Toolbar -->
+                        <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                            <button type="button"
+                                    t-ref="this.shareButtonRef"
+                                    t-attf-class="btn btn-sm o_knowledge_share_btn {{ this.kState.shareOpen ? 'o_active' : '' }}"
+                                    data-hotkey="shift+s"
+                                    title="Share &amp; Permissions"
+                                    t-on-click="() => this.onToggleSharePopover()">
+                                <i t-if="this.isMobile" class="oi" data-icon="share"/>
+                                <t t-else="">
+                                    <t t-if="this.isPortal">Members</t>
+                                    <t t-else="">Share</t>
+                                </t>
+                            </button>
+
+                            <button type="button"
+                                    class="btn btn-sm o_knowledge_topbar_icon_btn o_knowledge_favorite_btn"
+                                    data-hotkey="t"
+                                    title="Toggle Favorite (T)"
+                                    aria-label="Toggle Favorite"
+                                    t-on-click="() => this.onToggleFavorite()">
+                                <i t-attf-class="oi {{ this.record.data.is_user_favorite ? 'oi-filled o_knowledge_star_gold' : '' }}"
+                                   data-icon="star"/>
+                            </button>
+
+                            <!-- Side Panel Toolbar (rendered here only when no right side panel is open) -->
+                            <t t-if="!this.kState.activePanel">
+                                <t t-call="knowledge.SidePanelToolbar"/>
+                            </t>
+                        </div>
+                    </header>
+
+                    <!-- Contextual Banners -->
+                    <div t-if="!this.isPortal and !this.record.data.is_article_visible and this.record.data.category === 'workspace' and this.record.data.user_has_access_parent_path"
+                         class="alert alert-info rounded-0 border-0 border-bottom mb-0 py-2 px-3 d-flex align-items-center justify-content-between small flex-shrink-0">
+                        <span>This workspace article is hidden from your sidebar. Join it to add it to your Workspace tree.</span>
+                        <button type="button" class="btn btn-sm btn-link fw-semibold p-0" t-on-click="this.onJoinHiddenArticle">
+                            Join
+                        </button>
+                    </div>
+                    <div t-if="!this.record.data.active and this.record.data.to_delete"
+                         class="alert alert-warning rounded-0 border-0 border-bottom mb-0 py-2 px-3 d-flex align-items-center justify-content-between small flex-shrink-0">
+                        <span>
+                            This article is in Trash and scheduled for permanent deletion
+                            <t t-if="this.record.data.deletion_date"> on <strong t-out="this.record.data.deletion_date.toFormat ? this.record.data.deletion_date.toFormat('LLL d, yyyy') : this.record.data.deletion_date"/></t>.
+                        </span>
+                        <button t-if="this.record.data.user_can_write"
+                                type="button"
+                                class="btn btn-sm btn-link fw-semibold p-0"
+                                t-on-click="this.onRestoreArticle">
+                            Restore
+                        </button>
+                    </div>
+                    <div t-elif="!this.record.data.active"
+                         class="alert alert-warning rounded-0 border-0 border-bottom mb-0 py-2 px-3 d-flex align-items-center justify-content-between small flex-shrink-0">
+                        <span>This article is archived and currently read-only.</span>
+                        <button t-if="this.record.data.user_can_write"
+                                type="button"
+                                class="btn btn-sm btn-link fw-semibold p-0"
+                                t-on-click="this.onRestoreArticle">
+                            Unarchive
+                        </button>
+                    </div>
+
+                    <!-- Scrollable Article Body & Cover -->
+                    <div class="o_knowledge_article_scroller flex-grow-1 overflow-auto position-relative">
+                        <!-- Cover Image Banner -->
+                        <div t-if="this.record.data.cover_image_url"
+                             t-ref="this.coverContainerRef"
+                             t-attf-class="o_knowledge_cover position-relative w-100 {{ this.kState.repositioningCover ? 'o_repositioning' : '' }}"
+                             t-on-pointerdown="this.onCoverPointerDown">
+                            <img t-att-src="this.record.data.cover_image_url"
+                                 alt="Article cover"
+                                 class="w-100 h-100 object-fit-cover"
+                                 t-att-style="this.coverStyle"/>
+                            <div t-if="this.canWriteCurrent and !this.isPortal"
+                                 class="o_knowledge_cover_actions position-absolute bottom-0 end-0 m-2 d-flex align-items-center gap-1">
+                                <t t-if="this.kState.repositioningCover">
+                                    <button type="button" class="btn btn-sm btn-primary" t-on-click.stop="this.onSaveCoverPosition">
+                                        Save position
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-secondary" t-on-click.stop="this.onCancelCoverPosition">
+                                        Cancel
+                                    </button>
+                                </t>
+                                <t t-else="">
+                                    <button type="button"
+                                            class="btn btn-sm o_knowledge_cover_btn"
+                                            t-on-click.stop="this.onOpenCoverSelector">
+                                        <i class="oi me-1" data-icon="image"/>
+                                        <t t-if="this.isMobile">Replace</t>
+                                        <t t-else="">Replace cover</t>
+                                    </button>
+                                    <button t-if="!this.isMobile"
+                                            type="button"
+                                            class="btn btn-sm o_knowledge_cover_btn"
+                                            t-on-click.stop="this.onStartRepositionCover">
+                                        <i class="oi me-1" data-icon="open_with"/>
+                                        Reposition
+                                    </button>
+                                    <button type="button"
+                                            class="btn btn-sm o_knowledge_cover_btn"
+                                            title="Remove cover"
+                                            t-on-click.stop="this.onToggleCover">
+                                        <i class="oi" data-icon="delete"/>
+                                        <span t-if="!this.isMobile" class="ms-1">Remove</span>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Article Body Wrapper (centered 750px or full-width) -->
+                        <div t-ref="this.articleBodyContainerRef"
+                             t-attf-class="o_knowledge_body_wrapper position-relative {{ this.record.data.full_width ? 'o_full_width' : '' }}">
+
+                            <!-- Hover Helper Chips -->
+                            <div t-if="this.canWriteCurrent and !this.isMobile and !this.isPortal and (!this.record.data.icon or !this.record.data.cover_image_id or (this.record.data.parent_id and !this.hasPropertiesDefined))"
+                                 class="o_knowledge_header_helpers d-flex align-items-center gap-2 pt-3">
+                                <button t-if="!this.record.data.icon"
+                                        type="button"
+                                        class="btn btn-sm btn-link text-muted text-decoration-none px-1 py-0 small"
+                                        t-on-click="this.onToggleIcon">
+                                    <i class="oi me-1" data-icon="add_circle"/>
+                                    Add Icon
+                                </button>
+                                <button t-if="!this.record.data.cover_image_id"
+                                        type="button"
+                                        class="btn btn-sm btn-link text-muted text-decoration-none px-1 py-0 small"
+                                        t-on-click="this.onToggleCover">
+                                    <i class="oi me-1" data-icon="image"/>
+                                    Add Cover
+                                </button>
+                                <button t-if="this.record.data.parent_id and !this.hasPropertiesDefined"
+                                        type="button"
+                                        class="btn btn-sm btn-link text-muted text-decoration-none px-1 py-0 small"
+                                        t-on-click="this.onAddPropertiesFromMenu">
+                                    <i class="oi me-1" data-icon="tune"/>
+                                    Add Properties
+                                </button>
+                            </div>
+
+                            <!-- Large Overlapping Emoji Icon Badge -->
+                            <div t-if="this.record.data.icon"
+                                 t-attf-class="o_knowledge_article_icon_wrap {{ this.record.data.cover_image_url ? 'o_has_cover' : 'mt-3' }}">
+                                <button type="button"
+                                        t-ref="this.largeEmojiRef"
+                                        class="o_knowledge_article_large_icon btn p-0 border-0 bg-transparent lh-1"
+                                        t-att-disabled="!this.canWriteCurrent ? 'disabled' : undefined"
+                                        title="Change icon"
+                                        t-out="this.record.data.icon"/>
+                            </div>
+
+                            <!-- Non-destructive Inline Comment Highlights Layer -->
+                            <div class="o_knowledge_comment_highlights_layer pe-none" aria-hidden="true">
+                                <div t-foreach="this.kState.commentRects"
+                                     t-as="rect"
+                                     t-key="rect_index"
+                                     t-attf-class="o_knowledge_comment_highlight_rect {{ this.kState.activeThreadId === rect.threadId ? 'o_active' : '' }}"
+                                     t-attf-style="top: #{rect.top}px; left: #{rect.left}px; width: #{rect.width}px; height: #{rect.height}px;"/>
+                            </div>
+
+                            <!-- Floating Right-Margin Comment Avatar Markers -->
+                            <div t-if="!this.isMobile and this.kState.commentAvatars.length" class="o_knowledge_margin_avatars">
+                                <button t-foreach="this.kState.commentAvatars"
+                                        t-as="marker"
+                                        t-key="marker.threadId"
+                                        type="button"
+                                        class="o_knowledge_margin_avatar_btn btn p-0 border-0 shadow-sm rounded overflow-hidden"
+                                        t-attf-style="top: #{marker.top}px;"
+                                        title="View inline comment"
+                                        t-on-click="() => this.onSelectCommentThread(marker.threadId)">
+                                    <img t-att-src="marker.avatarUrl" alt="Comment author" class="w-100 h-100 object-fit-cover"/>
+                                </button>
+                            </div>
+
+                            <!-- Rich HTML Editor Body -->
+                            <div class="o_knowledge_editor_host pt-2">
+                                <KnowledgeHtmlField
+                                    name="'body'"
+                                    record="this.record"
+                                    readonly="this.isBodyReadonly"
+                                    isCollaborative="true"
+                                    embeddedComponents="true"/>
+                            </div>
+
+                            <!-- Empty-Article "Get started with" Helper Bar -->
+                            <div t-if="this.isArticleEmpty" class="o_knowledge_get_started mt-3 pt-2 border-top d-flex flex-wrap align-items-center gap-2 small text-muted">
+                                <span>Get started with:</span>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1"
+                                        t-on-click="() => this.onOpenTemplates(true)">
+                                    <i class="oi" data-icon="design_services"/>
+                                    <span>Templates</span>
+                                </button>
+                                <Dropdown position="'bottom-start'">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary d-inline-flex align-items-center gap-1">
+                                        <i class="oi" data-icon="view_kanban"/>
+                                        <span>Build an Item database</span>
+                                        <i class="oi" data-icon="arrow_drop_down"/>
+                                    </button>
+                                    <t t-set-slot="content">
+                                        <DropdownItem onSelected="() => this.onQuickBuildItemDatabase('kanban_stages')">
+                                            <i class="oi me-2" data-icon="view_kanban"/>
+                                            Kanban
+                                        </DropdownItem>
+                                        <DropdownItem onSelected="() => this.onQuickBuildItemDatabase('list')">
+                                            <i class="oi me-2" data-icon="view_list"/>
+                                            List
+                                        </DropdownItem>
+                                        <DropdownItem onSelected="() => this.onQuickBuildItemDatabase('calendar')">
+                                            <i class="oi me-2" data-icon="calendar_today"/>
+                                            Calendar
+                                        </DropdownItem>
+                                    </t>
+                                </Dropdown>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Region 3: Right-Hand Collapsible Side Panel -->
+            <KnowledgeSidePanels t-if="this.hasArticle and this.kState.activePanel"
+                panel="this.kState.activePanel"
+                record="this.record"
+                headings="this.kState.headings"
+                threads="this.kState.threads"
+                activeThreadId="this.kState.activeThreadId"
+                initialCommentFilter="this.kState.initialCommentFilter"
+                isMobile="this.isMobile"
+                onClose="() => (this.kState.activePanel = null)"
+                onSelectHeading.bind="this.onSelectTocHeading"
+                onSelectThread.bind="this.onSelectCommentThread"
+                onThreadsChanged.bind="this.loadThreads">
+                <t t-set-slot="toolbar">
+                    <t t-call="knowledge.SidePanelToolbar"/>
+                </t>
+            </KnowledgeSidePanels>
+        </div>
+    </t>
+
+    <!-- Reusable Side Panel Toolbar -->
+    <t t-name="knowledge.SidePanelToolbar">
+        <button t-if="!this.isPortal"
+                type="button"
+                t-attf-class="btn btn-sm o_knowledge_topbar_icon_btn o_knowledge_chatter_btn {{ this.kState.activePanel === 'chatter' ? 'o_active' : '' }}"
+                data-hotkey="d"
+                title="Discussions (D)"
+                aria-label="Discussions"
+                t-on-click="() => this.togglePanel('chatter')">
+            <i class="oi" data-icon="forum"/>
+        </button>
+
+        <button t-if="this.showPropertiesButton"
+                type="button"
+                t-attf-class="btn btn-sm o_knowledge_topbar_icon_btn o_knowledge_properties_btn {{ this.kState.activePanel === 'properties' ? 'o_active' : '' }}"
+                data-hotkey="o"
+                title="Properties (O)"
+                aria-label="Properties"
+                t-on-click="() => this.togglePanel('properties')">
+            <i class="oi" data-icon="tune"/>
+        </button>
+
+        <button t-if="this.showCommentsButton"
+                type="button"
+                t-attf-class="btn btn-sm o_knowledge_topbar_icon_btn o_knowledge_comments_btn {{ this.kState.activePanel === 'comments' ? 'o_active' : '' }}"
+                title="Comments"
+                aria-label="Comments"
+                t-on-click="() => this.togglePanel('comments')">
+            <i class="oi" data-icon="mode_comment"/>
+        </button>
+
+        <button t-if="this.showTocButton"
+                type="button"
+                t-attf-class="btn btn-sm o_knowledge_topbar_icon_btn o_knowledge_toc_btn {{ this.kState.activePanel === 'toc' ? 'o_active' : '' }}"
+                title="Table of Contents"
+                aria-label="Table of Contents"
+                t-on-click="() => this.togglePanel('toc')">
+            <i class="oi" data-icon="format_list_bulleted"/>
+        </button>
+
+        <KnowledgeOptionsMenu
+            record="this.record"
+            isPortal="this.isPortal"
+            hasProperties="this.hasPropertiesDefined"
+            propertiesPanelOpen="this.kState.activePanel === 'properties'"
+            onToggleIcon.bind="this.onToggleIcon"
+            onToggleCover.bind="this.onToggleCover"
+            onAddProperties.bind="this.onAddPropertiesFromMenu"
+            onToggleFullWidth.bind="this.onToggleFullWidth"
+            onMoveTo="() => this.onOpenMoveDialog()"
+            onToggleLock.bind="this.onToggleLock"
+            onDuplicate="() => this.onDuplicateArticle()"
+            onOpenHistory.bind="this.onOpenVersionHistory"
+            onToggleArticleItem.bind="this.onToggleArticleItem"
+            onDownloadPdf.bind="this.onDownloadPdf"
+            onToggleTemplateGallery.bind="this.onToggleTemplateGallery"
+            onSendToTrash="() => this.onTrashArticle()"
+            onRestore.bind="this.onRestoreArticle"/>
+    </t>
+</templates>

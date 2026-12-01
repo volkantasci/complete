@@ -1,0 +1,340 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Primary split-pane Knowledge Article form -->
+    <record model="ir.ui.view" id="knowledge_article_view_form">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.split_form</field>
+        <field name="arch" type="xml">
+            <form string="Article" js_class="knowledge_article_view_form" create="0" delete="0">
+                <field name="active" invisible="1"/><field name="to_delete" invisible="1"/><field name="deletion_date" invisible="1"/>
+                <field name="name" invisible="1"/><field name="icon" invisible="1"/>
+                <field name="cover_image_id" invisible="1"/><field name="cover_image_url" invisible="1"/><field name="cover_image_position" invisible="1"/>
+                <field name="is_locked" invisible="1"/><field name="full_width" invisible="1"/><field name="article_url" invisible="1"/>
+                <field name="category" invisible="1"/><field name="parent_id" invisible="1"/><field name="parent_emoji" invisible="1"/>
+                <field name="root_article_id" invisible="1"/><field name="root_article_emoji" invisible="1"/>
+                <field name="is_article_item" invisible="1"/><field name="has_item_parent" invisible="1"/>
+                <field name="has_item_children" invisible="1"/><field name="has_article_children" invisible="1"/>
+                <field name="is_desynchronized" invisible="1"/><field name="internal_permission" invisible="1"/><field name="inherited_permission" invisible="1"/>
+                <field name="is_article_visible_by_everyone" invisible="1"/><field name="is_article_visible" invisible="1"/>
+                <field name="user_has_access" invisible="1"/><field name="user_has_access_parent_path" invisible="1"/>
+                <field name="user_has_write_access" invisible="1"/><field name="user_can_read" invisible="1"/><field name="user_can_write" invisible="1"/>
+                <field name="user_permission" invisible="1"/><field name="is_user_favorite" invisible="1"/>
+                <field name="is_listed_in_templates_gallery" invisible="1"/>
+                <field name="last_edition_uid" invisible="1"/><field name="last_edition_user_name" invisible="1"/><field name="last_edition_date" invisible="1"/><field name="create_date" invisible="1"/>
+                <field name="origin_template_id" invisible="1"/><field name="html_field_history_metadata" invisible="1"/>
+                <field name="article_properties_definition" invisible="1"/><field name="article_properties" invisible="1"/>
+                <field name="body" widget="knowledge_html" nolabel="1" options="{'collaborative': true, 'embedded_components': true}"/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Articles directory search -->
+    <record model="ir.ui.view" id="knowledge_article_view_search">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.directory_search</field>
+        <field name="arch" type="xml">
+            <search string="Search Articles">
+                <field name="name" string="Title"/>
+                <field name="root_article_id" string="Menu Article"/>
+                <field name="body" string="Body"/>
+                <field name="last_edition_uid" string="Last Edited by"/>
+                <field name="article_properties" string="Properties"/>
+                <filter name="filter_articles" string="Articles" domain="[('is_article_item', '=', False)]"/>
+                <filter name="filter_article_items" string="Article Items" domain="[('is_article_item', '=', True)]"/>
+                <separator/>
+                <filter name="filter_favorite" string="Favorite" domain="[('is_user_favorite', '=', True)]"/>
+                <separator/>
+                <filter name="filter_workspace" string="Workspace" domain="[('category', '=', 'workspace')]"/>
+                <filter name="filter_shared" string="Shared" domain="[('category', '=', 'shared')]"/>
+                <filter name="filter_private" string="Private" domain="[('category', '=', 'private'), ('user_has_write_access', '=', True)]"/>
+                <filter name="filter_templates" string="Templates" domain="[('is_listed_in_templates_gallery', '=', True)]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False), ('to_delete', '=', False)]"/>
+                <filter name="filter_trashed" string="Trashed" domain="[('active', '=', False), ('to_delete', '=', True)]"/>
+                <separator/>
+                <filter name="activities_overdue" string="Late Activities" domain="[('my_activity_date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="activities_today" string="Today Activities" domain="[('my_activity_date_deadline', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="activities_upcoming_all" string="Future Activities" domain="[('my_activity_date_deadline', '&gt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_by_category" string="Section" context="{'group_by': 'category'}"/>
+                    <filter name="group_by_root_article" string="Menu Article" context="{'group_by': 'root_article_id'}"/>
+                    <filter name="group_by_properties" string="Properties" context="{'group_by': 'article_properties'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Articles directory list -->
+    <record model="ir.ui.view" id="knowledge_article_view_tree">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.directory_list</field>
+        <field name="arch" type="xml">
+            <list string="Articles" default_order="favorite_count desc, write_date desc" create="0">
+                <header>
+                    <button name="action_send_to_trash" string="Move to Trash" type="object" class="btn-secondary"/>
+                </header>
+                <field name="display_name" string="Name"/>
+                <field name="is_user_favorite" widget="boolean_favorite" nolabel="1" width="32px"/>
+                <field name="parent_id" string="Parent Article"/>
+                <field name="create_uid" string="Created by" widget="many2one_avatar_user"/>
+                <field name="create_date" string="Created on"/>
+                <field name="category" string="Section" optional="hide"/>
+                <field name="root_article_id" string="Menu Article" optional="hide"/>
+                <field name="last_edition_uid" string="Last Edited by" widget="many2one_avatar_user" optional="hide"/>
+                <field name="last_edition_date" string="Last Edit Date" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Articles directory kanban -->
+    <record model="ir.ui.view" id="knowledge_article_view_kanban">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.directory_kanban</field>
+        <field name="arch" type="xml">
+            <kanban class="o_knowledge_article_kanban" create="0">
+                <field name="icon"/><field name="name"/><field name="display_name"/>
+                <field name="cover_image_url"/><field name="is_user_favorite"/>
+                <field name="parent_id"/><field name="create_uid"/><field name="activity_state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-start justify-content-between gap-2">
+                            <div class="fw-semibold text-truncate"><field name="display_name"/></div>
+                            <field name="is_user_favorite" widget="boolean_favorite" nolabel="1"/>
+                        </div>
+                        <div t-if="record.parent_id.raw_value" class="text-muted small mt-1 text-truncate"><field name="parent_id"/></div>
+                        <footer class="d-flex align-items-center justify-content-between pt-2 mt-2">
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <field name="create_uid" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Articles directory hierarchy -->
+    <record model="ir.ui.view" id="knowledge_article_view_hierarchy">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.directory_hierarchy</field>
+        <field name="arch" type="xml">
+            <hierarchy child_field="child_ids" draggable="1">
+                <field name="display_name"/><field name="category"/>
+                <field name="is_user_favorite"/><field name="last_edition_uid"/>
+                <templates>
+                    <t t-name="hierarchy-box">
+                        <div class="o_hierarchy_node_header d-flex align-items-center justify-content-between px-2 py-1">
+                            <span class="fw-semibold text-truncate"><field name="display_name"/></span>
+                            <field name="is_user_favorite" widget="boolean_favorite" nolabel="1"/>
+                        </div>
+                        <div class="o_hierarchy_node_body d-flex flex-column px-2 py-1 small text-muted">
+                            <field name="category"/>
+                            <field name="last_edition_uid" widget="many2one_avatar_user" class="mt-1"/>
+                        </div>
+                    </t>
+                </templates>
+            </hierarchy>
+        </field>
+    </record>
+
+    <!-- Trash list -->
+    <record model="ir.ui.view" id="knowledge_article_view_tree_trash">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.trash_list</field>
+        <field name="arch" type="xml">
+            <list string="Trash" create="0" delete="0" default_order="write_date desc">
+                <header>
+                    <button name="action_unarchive" string="Restore" type="object" class="btn-primary"/>
+                </header>
+                <field name="display_name" string="Name"/>
+                <field name="is_user_favorite" widget="boolean_favorite" nolabel="1" width="32px"/>
+                <field name="parent_id" string="Parent Article"/>
+                <field name="last_edition_uid" string="Last Edited by" widget="many2one_avatar_user"/>
+                <field name="last_edition_date" string="Last Edit Date"/>
+                <field name="deletion_date" string="Deletion Date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Embedded Article Items search -->
+    <record model="ir.ui.view" id="knowledge_article_item_view_search">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.items_search</field>
+        <field name="arch" type="xml">
+            <search string="Search Items">
+                <field name="name" string="Title"/>
+                <field name="root_article_id" string="Menu Article"/>
+                <field name="body" string="Body"/>
+                <field name="last_edition_uid" string="Last Edited by"/>
+                <field name="article_properties" string="Properties"/>
+                <field name="stage_id" string="Item Stage"/>
+                <filter name="filter_my_items" string="My Items" domain="[('create_uid', '=', uid)]"/>
+                <filter name="filter_my_favorites" string="My Favorites" domain="[('is_user_favorite', '=', True)]"/>
+                <separator/>
+                <filter name="filter_archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_by_properties" string="Properties" context="{'group_by': 'article_properties'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Embedded Item Cards -->
+    <record model="ir.ui.view" id="knowledge_article_item_view_kanban">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.items_cards</field>
+        <field name="arch" type="xml">
+            <kanban class="o_knowledge_item_cards_kanban" quick_create_view="knowledge.knowledge_article_item_quick_create_form">
+                <field name="icon"/><field name="name"/><field name="display_name"/><field name="cover_image_url"/>
+                <field name="is_user_favorite"/><field name="stage_id"/><field name="parent_id"/>
+                <field name="create_uid"/><field name="activity_state"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <div class="fw-semibold text-truncate"><field name="display_name"/></div>
+                            <field name="is_user_favorite" widget="boolean_favorite" nolabel="1"/>
+                        </div>
+                        <field name="article_properties" widget="properties"/>
+                        <footer class="d-flex align-items-center justify-content-between pt-2 mt-auto">
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <field name="create_uid" widget="many2one_avatar_user" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Embedded Item Kanban grouped by stage (inherits card structure from item cards) -->
+    <record model="ir.ui.view" id="knowledge_article_item_view_kanban_stages">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.items_kanban_stages</field>
+        <field name="inherit_id" ref="knowledge_article_item_view_kanban"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="default_group_by">stage_id</attribute>
+                <attribute name="class">o_knowledge_item_kanban_stages</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Quick create item modal -->
+    <record model="ir.ui.view" id="knowledge_article_item_quick_create_form">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.item_quick_create</field>
+        <field name="arch" type="xml">
+            <form string="Quick Create Item">
+                <field name="parent_id" invisible="1"/><field name="is_article_item" invisible="1"/>
+                <group><field name="name" placeholder="Item title..." required="1"/></group>
+                <field name="article_properties" widget="properties" nolabel="1"/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Embedded Item List -->
+    <record model="ir.ui.view" id="knowledge_article_item_view_list">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.items_list</field>
+        <field name="arch" type="xml">
+            <list string="Article Items" default_order="sequence asc, id asc">
+                <header>
+                    <button name="action_send_to_trash" string="Trash" type="object" class="btn-secondary"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="display_name" string="Name"/>
+                <field name="is_user_favorite" widget="boolean_favorite" nolabel="1" width="32px"/>
+                <field name="stage_id" optional="show"/>
+                <field name="create_uid" string="Created by" widget="many2one_avatar_user" optional="show"/>
+                <field name="last_edition_date" string="Last Edit Date" optional="show"/>
+                <field name="article_properties" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Embedded Item Calendar -->
+    <record model="ir.ui.view" id="knowledge_article_item_view_calendar">
+        <field name="model">knowledge.article</field><field name="name">knowledge.article.items_calendar</field>
+        <field name="arch" type="xml">
+            <calendar string="Article Items Calendar" date_start="create_date" mode="month">
+                <field name="display_name"/><field name="stage_id"/>
+                <field name="create_uid" avatar_field="avatar_128"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Window Actions -->
+    <record model="ir.actions.act_window" id="knowledge_article_action_form">
+        <field name="res_model">knowledge.article</field><field name="name">Knowledge</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="knowledge_article_view_form"/>
+        <field name="target">current</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="knowledge_article_action_form_show_resolved">
+        <field name="res_model">knowledge.article</field><field name="name">Knowledge</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="knowledge_article_view_form"/>
+        <field name="context">{'knowledge_show_resolved_threads': True}</field>
+        <field name="target">current</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="knowledge_article_action">
+        <field name="res_model">knowledge.article</field><field name="name">Articles</field>
+        <field name="path">articles</field>
+        <field name="view_mode">list,kanban,hierarchy,form</field>
+        <field name="domain">[('is_template', '=', False)]</field>
+        <field name="context">{'search_default_filter_articles': 1}</field>
+        <field name="search_view_id" ref="knowledge_article_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('knowledge_article_view_tree')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('knowledge_article_view_kanban')}),
+            (0, 0, {'view_mode': 'hierarchy', 'view_id': ref('knowledge_article_view_hierarchy')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('knowledge_article_view_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No articles found yet</p>
+            <p>Create your first Knowledge article from the Home workspace to organize team guides and notes.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="knowledge_article_action_trashed">
+        <field name="res_model">knowledge.article</field><field name="name">Trash</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('is_template', '=', False)]</field>
+        <field name="context">{'search_default_filter_trashed': 1, 'active_test': False}</field>
+        <field name="search_view_id" ref="knowledge_article_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('knowledge_article_view_tree_trash')}),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('knowledge_article_view_kanban')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('knowledge_article_view_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Your Trash is empty</p>
+            <p>Articles moved to Trash remain recoverable here for 30 days before permanent cleanup.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="knowledge_article_item_action">
+        <field name="res_model">knowledge.article</field><field name="name">Article Items</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('parent_id', '=', active_id), ('is_article_item', '=', True)]</field>
+        <field name="context">{'default_parent_id': active_id, 'default_is_article_item': True}</field>
+        <field name="search_view_id" ref="knowledge_article_item_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('knowledge_article_item_view_kanban')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('knowledge_article_item_view_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('knowledge_article_view_form')})]"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="knowledge_article_item_action_stages">
+        <field name="res_model">knowledge.article</field><field name="name">Article Items</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('parent_id', '=', active_id), ('is_article_item', '=', True)]</field>
+        <field name="context">{'default_parent_id': active_id, 'default_is_article_item': True}</field>
+        <field name="search_view_id" ref="knowledge_article_item_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'kanban', 'view_id': ref('knowledge_article_item_view_kanban_stages')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('knowledge_article_item_view_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('knowledge_article_view_form')})]"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="knowledge_article_action_item_calendar">
+        <field name="res_model">knowledge.article</field><field name="name">Article Items Calendar</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="domain">[('parent_id', '=', active_id), ('is_article_item', '=', True)]</field>
+        <field name="context">{'default_parent_id': active_id, 'default_is_article_item': True}</field>
+        <field name="search_view_id" ref="knowledge_article_item_view_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'calendar', 'view_id': ref('knowledge_article_item_view_calendar')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('knowledge_article_view_form')})]"/>
+    </record>
+</odoo>

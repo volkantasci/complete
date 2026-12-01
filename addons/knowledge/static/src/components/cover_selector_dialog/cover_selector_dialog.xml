@@ -1,0 +1,92 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.CoverSelectorDialog">
+        <Dialog title="'Choose a nice cover'" size="'xl'" contentClass="'o_knowledge_cover_dialog'">
+            <div class="o_knowledge_cover_selector d-flex flex-column h-100">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 border-bottom">
+                    <div class="o_knowledge_cover_search_box d-flex align-items-center border-bottom pb-1">
+                        <input type="text"
+                               class="form-control border-0 shadow-none px-0 bg-transparent"
+                               placeholder="Search an image"
+                               t-att-value="this.state.query"
+                               t-on-input="this.onSearchInput"/>
+                        <i class="oi text-muted ms-2" data-icon="search"/>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button type="button"
+                                class="btn btn-outline-secondary btn-sm"
+                                t-on-click="this.toggleUrlInput">
+                            Add URL
+                        </button>
+                        <button type="button"
+                                class="btn btn-outline-secondary btn-sm"
+                                t-att-disabled="this.state.uploading ? 'disabled' : undefined"
+                                t-on-click="this.onTriggerUpload">
+                            Upload an image
+                        </button>
+                        <input type="file"
+                               accept="image/*"
+                               class="d-none"
+                               t-ref="this.fileInputRef"
+                               t-on-change="this.onFileChange"/>
+                    </div>
+                </div>
+
+                <div t-if="this.state.urlInputOpen" class="d-flex align-items-center gap-2 py-3 border-bottom">
+                    <input type="url"
+                           class="form-control form-control-sm"
+                           placeholder="https://example.com/cover.jpg"
+                           t-att-value="this.state.imageUrl"
+                           t-on-input="(ev) => (this.state.imageUrl = ev.target.value)"/>
+                    <button type="button" class="btn btn-primary btn-sm" t-on-click="this.onSubmitUrl">Add</button>
+                </div>
+
+                <div class="o_knowledge_cover_grid_area flex-grow-1 overflow-auto py-3">
+                    <div t-if="this.state.uploadedCovers.length" class="mb-4">
+                        <div class="text-muted small text-uppercase fw-semibold mb-2">Uploaded Covers</div>
+                        <div class="o_knowledge_cover_thumbs">
+                            <div t-foreach="this.state.uploadedCovers"
+                                 t-as="cover"
+                                 t-key="cover.id"
+                                 class="o_knowledge_cover_thumb position-relative rounded overflow-hidden border"
+                                 t-on-click="() => this.selectCover(cover.id)">
+                                <img t-att-src="cover.attachment_url" alt="Cover option" class="w-100 h-100 object-fit-cover"/>
+                                <button type="button"
+                                        class="btn btn-sm btn-dark o_knowledge_cover_delete_btn position-absolute top-0 end-0 m-1"
+                                        title="Delete cover"
+                                        t-on-click="(ev) => this.onDeleteCover(ev, cover)">
+                                    <i class="oi" data-icon="delete"/>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="this.state.unsplashResults.length" class="mb-3">
+                        <div class="text-muted small text-uppercase fw-semibold mb-2">Search Results</div>
+                        <div class="o_knowledge_cover_thumbs">
+                            <div t-foreach="this.state.unsplashResults"
+                                 t-as="photo"
+                                 t-key="photo.id"
+                                 class="o_knowledge_cover_thumb rounded overflow-hidden border"
+                                 t-on-click="() => this.onPickUnsplash(photo)">
+                                <img t-att-src="photo.urls?.small || photo.urls?.regular || photo.url"
+                                     t-att-alt="photo.alt_description || 'Cover'"
+                                     class="w-100 h-100 object-fit-cover"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div t-if="!this.state.uploadedCovers.length and !this.state.unsplashResults.length"
+                         class="o_knowledge_cover_empty d-flex flex-column align-items-start pt-4 ps-4 text-muted">
+                        <p class="fs-5 mb-1">Search above or upload a custom banner image to personalize your article.</p>
+                        <p class="small mb-0">You can also paste a direct image address via Add URL.</p>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Discard</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

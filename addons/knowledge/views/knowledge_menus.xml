@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="knowledge_menu_root" name="Knowledge" sequence="17" web_icon="base,static/img/icons/knowledge.png" action="ir_actions_server_knowledge_home_page" groups="base.group_user"/>
+    <menuitem id="knowledge_menu_home" name="Home" parent="knowledge_menu_root" action="ir_actions_server_knowledge_home_page" sequence="10" groups="base.group_user"/>
+    <menuitem id="knowledge_menu_articles" name="Articles" parent="knowledge_menu_root" action="knowledge_article_action" sequence="20" groups="base.group_user"/>
+
+    <menuitem id="knowledge_menu_configuration" name="Configuration" parent="knowledge_menu_root" sequence="90" groups="base.group_no_one"/>
+    <menuitem id="knowledge_menu_config_members" name="Members" parent="knowledge_menu_configuration" action="knowledge_article_member_action" sequence="10" groups="base.group_system"/>
+    <menuitem id="knowledge_menu_config_favorites" name="Favorites" parent="knowledge_menu_configuration" action="knowledge_article_favorite_action" sequence="20" groups="base.group_system"/>
+    <menuitem id="knowledge_menu_config_trashed" name="Trashed" parent="knowledge_menu_configuration" action="knowledge_article_action_trashed" sequence="30" groups="base.group_system"/>
+    <menuitem id="knowledge_menu_config_stages" name="Stages" parent="knowledge_menu_configuration" action="knowledge_article_stage_action" sequence="40" groups="base.group_no_one"/>
+
+    <menuitem id="knowledge_menu_technical" name="Knowledge" parent="base.menu_custom" sequence="60" groups="base.group_system"/>
+    <menuitem id="knowledge_menu_technical_templates" name="Templates" parent="knowledge_menu_technical" action="knowledge_article_template_action" sequence="10" groups="base.group_system"/>
+    <menuitem id="knowledge_menu_technical_template_categories" name="Template Categories" parent="knowledge_menu_technical" action="knowledge_article_template_category_action" sequence="20" groups="base.group_system"/>
+    <menuitem id="knowledge_menu_technical_template_stages" name="Template Stages" parent="knowledge_menu_technical" action="knowledge_article_template_stage_action" sequence="30" groups="base.group_system"/>
+</odoo>

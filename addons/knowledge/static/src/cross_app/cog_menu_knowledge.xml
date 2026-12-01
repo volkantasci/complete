@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.CogMenu">
+        <Dropdown>
+            <button class="o-dropdown-item dropdown-item o-navigable d-flex align-items-center justify-content-between gap-2">
+                <span class="d-flex align-items-center gap-2">
+                    <i class="oi" data-icon="book"/>
+                    <span>Knowledge</span>
+                </span>
+                <i class="oi" data-icon="chevron_right"/>
+            </button>
+            <t t-set-slot="content">
+                <DropdownItem onSelected="() => this.onInsertView(false)">
+                    <i class="oi me-2" data-icon="view_kanban"/>
+                    Insert view in article
+                </DropdownItem>
+                <DropdownItem onSelected="() => this.onInsertView(true)">
+                    <i class="oi me-2" data-icon="link"/>
+                    Insert link in article
+                </DropdownItem>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

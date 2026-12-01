@@ -1,0 +1,44 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="knowledge.ArticleCommandItem">
+        <div class="o_knowledge_command_item d-flex flex-column w-100 py-1" t-on-click="this.onClick">
+            <div class="d-flex align-items-center justify-content-between gap-2">
+                <div class="d-flex align-items-center gap-2 text-truncate">
+                    <span t-if="this.props.icon" class="o_knowledge_cmd_icon" t-out="this.props.icon"/>
+                    <i t-else="" class="oi text-muted" data-icon="description"/>
+                    <span class="fw-medium text-truncate">
+                        <t t-call-slot="name"/>
+                    </span>
+                    <i t-if="this.props.isFavorite" class="oi oi-filled o_knowledge_star_gold" data-icon="star"/>
+                    <span t-if="this.props.rootArticleName" class="text-muted small text-truncate">
+                        — <t t-out="this.props.rootArticleName"/>
+                    </span>
+                </div>
+                <span class="o_knowledge_cmd_newtab_hint d-none d-md-inline-flex align-items-center gap-1 text-muted small flex-shrink-0">
+                    <kbd>CTRL</kbd>
+                    <span>+</span>
+                    <i class="oi" data-icon="open_in_new"/>
+                    <span>new tab</span>
+                </span>
+            </div>
+            <div t-if="this.headlineMarkup"
+                 class="o_knowledge_command_headline mt-2 p-2 rounded border small text-muted"
+                 t-out="this.headlineMarkup"/>
+        </div>
+    </t>
+
+    <t t-name="knowledge.AdvancedSearchCommandItem">
+        <div class="d-flex align-items-center justify-content-between w-100 py-1">
+            <div class="d-flex align-items-center gap-2">
+                <i class="oi text-muted" data-icon="search"/>
+                <span t-out="this.props.name"/>
+            </div>
+            <span class="d-inline-flex align-items-center gap-1 text-muted small">
+                <kbd>ALT</kbd>
+                <span>+</span>
+                <kbd>B</kbd>
+            </span>
+        </div>
+    </t>
+</templates>

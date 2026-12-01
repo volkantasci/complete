@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="html_editor.EmbeddedFile" t-inherit-mode="extension">
+        <xpath expr="//span[hasclass('o_file_name_container')]" position="after">
+            <div t-if="this.knowledgeMacroTarget" class="d-inline-flex align-items-center gap-1 ms-2">
+                <button type="button"
+                        class="btn btn-sm btn-outline-secondary"
+                        title="Attach to record"
+                        t-on-click.stop="this.onKnowledgeAttachFile">
+                    <i class="oi me-1" data-icon="attach_file"/>
+                    Attach
+                </button>
+                <button t-if="this.knowledgeMacroTarget.hasChatter"
+                        type="button"
+                        class="btn btn-sm btn-outline-secondary"
+                        title="Send in Chatter"
+                        t-on-click.stop="this.onKnowledgeSendFile">
+                    <i class="oi me-1" data-icon="send"/>
+                    Send
+                </button>
+            </div>
+        </xpath>
+    </t>
+</templates>

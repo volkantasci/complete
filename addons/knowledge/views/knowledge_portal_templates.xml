@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="knowledge_portal_view" name="Knowledge Portal Webclient">
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+            <script type="text/javascript">
+                odoo.__session_info__ = <t t-out="json.dumps(session_info)"/>;
+                odoo.loadMenusPromise = Promise.resolve({
+                    root: { id: "root", children: [], name: "root", appID: "root" },
+                });
+                odoo.reloadMenus = () =&gt; odoo.loadMenusPromise;
+            </script>
+            <t t-call-assets="knowledge.assets_knowledge_print" media="print" t-js="false"/>
+            <t t-call-assets="knowledge.webclient" t-css="false"/>
+            <t t-call-assets="knowledge.webclient" media="screen" t-js="false"/>
+        </t>
+        <t t-call="web.layout"
+           title="title or 'Knowledge'"
+           head="head"
+           body_classname.f="o_web_client o_knowledge_portal_webclient"/>
+    </template>
+</odoo>

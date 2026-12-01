@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//CogMenu" position="after">
+            <button t-if="this.showKnowledgeButton and !this.ui.isSmall"
+                    type="button"
+                    class="btn btn-light o_knowledge_form_button ms-1"
+                    data-tooltip="Search Knowledge Articles"
+                    aria-label="Search Knowledge Articles"
+                    t-on-click="this.onOpenKnowledgeFromForm">
+                <i class="oi" data-icon="book"/>
+            </button>
+        </xpath>
+    </t>
+</templates>
