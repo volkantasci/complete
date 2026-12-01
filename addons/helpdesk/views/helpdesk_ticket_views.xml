@@ -326,7 +326,7 @@
                 <field column_invisible="True" name="legend_done"/>
 
                 <field name="ticket_ref" string="ID" readonly="1" optional="show"/>
-                <field name="priority" widget="priority" optional="show" nolabel="1"/>
+                <field name="priority" widget="priority" optional="show"/>
                 <field name="name" string="Name"/>
                 <field
                     name="team_id"
@@ -553,6 +553,7 @@
         <field name="path" eval="'tickets'"/>
         <field name="res_model" eval="'helpdesk.ticket'"/>
         <field name="view_mode" eval="'kanban,list,form,activity,pivot,graph,cohort'"/>
+        <field name="domain">[('team_id', '=', active_id)]</field>
         <field ref="helpdesk.helpdesk_ticket_view_search" name="search_view_id"/>
         <field name="context">{'default_team_id': active_id}</field>
         <field name="help" type="html">

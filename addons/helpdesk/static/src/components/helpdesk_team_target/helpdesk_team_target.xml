@@ -9,15 +9,16 @@
             role="button"
             tabindex="0"
         >
-            <t t-if="this.state.isEditing">
+            <t t-if="this.isEditing()">
                 <input
                     t-ref="this.inputRef"
                     type="text"
                     class="form-control form-control-sm o_helpdesk_target_input"
-                    t-model="this.state.draftValue"
+                    t-att-value="this.draftValue()"
+                    t-on-input="this.onDraftInput"
                     t-on-keydown="this.onInputKeydown"
                     t-on-blur="this.commitTarget"
-                    t-on-click.stop=""
+                    t-on-click.stop="(ev) => ev.stopPropagation()"
                 />
             </t>
             <t t-else="">

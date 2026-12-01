@@ -149,17 +149,22 @@
 }
 
 .o_helpdesk_team_kanban {
-    --Kanban-padding: 1rem;
+    .o_kanban_renderer.o_kanban_ungrouped {
+        --Kanban-padding: 0.5rem;
 
-    @media (min-width: 768px) {
-        --KanbanGroup-width: 420px;
-        --KanbanRecord-width: 420px;
+        @media (min-width: 768px) {
+            --Kanban-padding: 1rem;
+            --KanbanGroup-width: 480px;
+            --KanbanRecord-width: 480px;
+
+            .o_kanban_record {
+                flex: 1 1 var(--KanbanRecord-width);
+            }
+        }
     }
 
     .o_helpdesk_team_card_footer {
         .o_helpdesk_team_counter {
-            color: inherit;
-
             &:hover {
                 opacity: 0.85;
             }

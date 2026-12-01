@@ -3,13 +3,40 @@
 /** @odoo-module */
 
 import { onWillStart } from "@odoo/owl";
+import { RottingKanbanHeader } from "@mail/js/rotting_mixin/rotting_kanban_header";
 import { RottingKanbanRenderer } from "@mail/js/rotting_mixin/rotting_kanban_renderer";
 import { rottingKanbanView } from "@mail/js/rotting_mixin/rotting_kanban_view";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 
+export class HelpdeskTicketKanbanHeader extends RottingKanbanHeader {
+    get configMenuProps() {
+        const props = super.configMenuProps;
+        if (this.group.groupByField?.name === "stage_id") {
+            props.configItems = props.configItems.map(([key, desc]) => {
+                if (key === "delete_group") {
+                    return [
+                        key,
+                        {
+                            ...desc,
+                            method: () => this.props.deleteGroup(this.group),
+                        },
+                    ];
+                }
+                return [key, desc];
+            });
+        }
+        return props;
+    }
+}
+
 export class HelpdeskTicketKanbanRenderer extends RottingKanbanRenderer {
+    static components = {
+        ...RottingKanbanRenderer.components,
+        KanbanHeader: HelpdeskTicketKanbanHeader,
+    };
+
     setup() {
         super.setup();
         this.orm = useService("orm");

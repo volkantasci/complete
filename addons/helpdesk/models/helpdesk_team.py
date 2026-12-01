@@ -273,6 +273,15 @@ class HelpdeskTeam(models.Model):
         if self.auto_close_reminder_delay < 0:
             self.auto_close_reminder_delay = 0
 
+    @api.onchange("auto_close_ticket", "auto_close_ticket_reminder")
+    def _onchange_auto_close_reminder(self):
+        if self.auto_close_ticket and self.auto_close_ticket_reminder:
+            if not self.reminder_email_template_id:
+                self.reminder_email_template_id = self.env.ref(
+                    "helpdesk.auto_close_reminder_email_template",
+                    raise_if_not_found=False,
+                )
+
     @api.constrains(
         "auto_close_ticket",
         "auto_close_ticket_reminder",
@@ -499,6 +508,7 @@ class HelpdeskTeam(models.Model):
                     team.sudo().message_unsubscribe(partner_ids=portal_partners.ids)
                 team.ticket_ids.sudo()._unsubscribe_portal_users()
 
+    @api.model
     def check_features_enabled(self):
         return {
             "use_sla": bool(
@@ -509,6 +519,7 @@ class HelpdeskTeam(models.Model):
             ),
         }
 
+    @api.model
     def check_modules_to_install(self):
         return False
 
@@ -718,14 +729,15 @@ class HelpdeskTeam(models.Model):
         )
         ctx = {
             "default_team_id": self.id,
-            "search_default_team_id": self.id,
         }
         if extra_context:
             ctx.update(extra_context)
         action["context"] = ctx
         action["display_name"] = self.name
+        domain = [("team_id", "=", self.id)]
         if extra_domain:
-            action["domain"] = extra_domain
+            domain += list(extra_domain)
+        action["domain"] = domain
         return action
 
     def action_view_ticket(self):
@@ -757,7 +769,6 @@ class HelpdeskTeam(models.Model):
         seven_days_ago = today_dt - timedelta(days=7)
         return self._team_ticket_action(
             extra_domain=[
-                ("team_id", "=", self.id),
                 ("close_date", ">=", fields.Datetime.to_string(seven_days_ago)),
                 ("close_date", "<", fields.Datetime.to_string(today_dt)),
             ]
@@ -768,7 +779,6 @@ class HelpdeskTeam(models.Model):
         seven_days_ago = today_dt - timedelta(days=7)
         return self._team_ticket_action(
             extra_domain=[
-                ("team_id", "=", self.id),
                 ("sla_status_ids", "!=", False),
                 ("close_date", ">=", fields.Datetime.to_string(seven_days_ago)),
                 ("close_date", "<", fields.Datetime.to_string(today_dt)),

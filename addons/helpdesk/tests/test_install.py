@@ -71,3 +71,29 @@ class TestHelpdeskInstall(TransactionCase):
         self.assertEqual(updated["helpdesk_target_closed"], 9)
         self.assertAlmostEqual(updated["helpdesk_target_rating"], 4.8, places=1)
         self.assertAlmostEqual(updated["helpdesk_target_success"], 92.5, places=1)
+
+    def test_round2_regressions(self):
+        # F2: check_features_enabled is callable as @api.model
+        features = self.env["helpdesk.team"].check_features_enabled()
+        self.assertIn("use_sla", features)
+        self.assertIn("auto_assignment", features)
+
+        # F3: Stage delete wizard action includes explicit 'views' list for Odoo 20 client
+        stage = self.env.ref("helpdesk.stage_on_hold")
+        wiz_action = stage.action_unlink_wizard()
+        self.assertEqual(wiz_action["res_model"], "helpdesk.stage.delete.wizard")
+        self.assertTrue(wiz_action.get("views"))
+        self.assertEqual(wiz_action["views"][0][1], "form")
+
+        # F4: Default Customer Care team has reminder email template attached
+        team = self.env.ref("helpdesk.helpdesk_team1")
+        expected_tpl = self.env.ref("helpdesk.auto_close_reminder_email_template")
+        self.assertEqual(team.reminder_email_template_id, expected_tpl)
+
+        # F5: Team ticket action scopes by team_id domain without removable search pill
+        team_action_rec = self.env.ref("helpdesk.helpdesk_ticket_action_team")
+        self.assertIn("team_id", team_action_rec.domain or "")
+        act = team.action_view_ticket()
+        self.assertEqual(act["domain"], [("team_id", "=", team.id)])
+        self.assertNotIn("search_default_team_id", act.get("context", {}))
+        self.assertEqual(act["context"].get("default_team_id"), team.id)
