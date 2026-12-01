@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onPatched, proxy, signal, t, useProps } from "@odoo/owl";
+import { Component, onPatched, signal, t, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 
@@ -19,15 +19,15 @@ export class HelpdeskTeamTarget extends Component {
     });
 
     inputRef = signal.ref();
+    isEditing = signal(false);
+    draftValue = signal("");
 
     setup() {
         this.notification = useService("notification");
-        this.state = proxy({
-            isEditing: false,
-            draftValue: "",
-        });
+        this._needsFocus = false;
         onPatched(() => {
-            if (this.state.isEditing && this.inputRef()) {
+            if (this._needsFocus && this.isEditing() && this.inputRef()) {
+                this._needsFocus = false;
                 this.inputRef().focus();
                 this.inputRef().select();
             }
@@ -46,15 +46,21 @@ export class HelpdeskTeamTarget extends Component {
     }
 
     startEditing() {
-        if (this.props.disabled || this.state.isEditing) {
+        if (this.props.disabled || this.isEditing()) {
             return;
         }
-        this.state.draftValue = String(this.props.value);
-        this.state.isEditing = true;
+        this._needsFocus = true;
+        this.draftValue.set(String(this.props.value));
+        this.isEditing.set(true);
+    }
+
+    onDraftInput(ev) {
+        this.draftValue.set(ev.target.value);
     }
 
     cancelEditing() {
-        this.state.isEditing = false;
+        this._needsFocus = false;
+        this.isEditing.set(false);
     }
 
     onInputKeydown(ev) {
@@ -68,10 +74,11 @@ export class HelpdeskTeamTarget extends Component {
     }
 
     async commitTarget() {
-        if (!this.state.isEditing) {
+        if (!this.isEditing()) {
             return;
         }
-        const raw = (this.state.draftValue || "").trim().replace(",", ".");
+        const rawVal = this.inputRef() ? this.inputRef().value : this.draftValue();
+        const raw = (rawVal || "").trim().replace(",", ".");
         const parsed = Number(raw);
         let errorMsg = null;
 
@@ -85,7 +92,8 @@ export class HelpdeskTeamTarget extends Component {
             errorMsg = _t("Closed tickets target must be a whole number.");
         }
 
-        this.state.isEditing = false;
+        this._needsFocus = false;
+        this.isEditing.set(false);
 
         if (errorMsg) {
             this.notification.add(errorMsg, { type: "danger" });

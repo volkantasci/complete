@@ -26,6 +26,7 @@
         <field name="auto_close_day">7</field>
         <field eval="True" name="auto_close_ticket_reminder"/>
         <field name="auto_close_reminder_delay">2</field>
+        <field ref="helpdesk.auto_close_reminder_email_template" name="reminder_email_template_id"/>
         <field ref="helpdesk.stage_solved" name="to_stage_id"/>
         <field eval="[
             {'name': 'product_line', 'type': 'char', 'string': 'Product Line', 'view_in_cards': True},
@@ -143,18 +144,22 @@
     <record model="mail.canned.response" id="canned_greeting">
         <field name="source">greeting</field>
         <field name="substitution">Hello! Thank you for reaching out to our support team. I am looking into your request right away.</field>
+        <field eval="[Command.set([ref('helpdesk.group_helpdesk_user')])]" name="group_ids"/>
     </record>
     <record model="mail.canned.response" id="canned_warranty">
         <field name="source">warranty</field>
         <field name="substitution">Could you please share your order reference and serial number so we can confirm warranty coverage?</field>
+        <field eval="[Command.set([ref('helpdesk.group_helpdesk_user')])]" name="group_ids"/>
     </record>
     <record model="mail.canned.response" id="canned_closing">
         <field name="source">closing</field>
         <field name="substitution">Glad we could resolve this for you! Please let us know if anything else comes up.</field>
+        <field eval="[Command.set([ref('helpdesk.group_helpdesk_user')])]" name="group_ids"/>
     </record>
     <record model="mail.canned.response" id="canned_followup">
         <field name="source">followup</field>
         <field name="substitution">Checking in to see whether the proposed steps resolved the issue on your side.</field>
+        <field eval="[Command.set([ref('helpdesk.group_helpdesk_user')])]" name="group_ids"/>
     </record>
 
     <!-- Demo Tickets: Customer Care -->

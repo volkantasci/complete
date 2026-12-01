@@ -167,4 +167,9 @@
     <record model="helpdesk.stage" id="stage_solved">
         <field ref="helpdesk.rating_ticket_request_email_template" name="rating_template_id"/>
     </record>
+
+    <!-- Attach Default Auto-Close Reminder Template to Default Team -->
+    <record model="helpdesk.team" id="helpdesk_team1">
+        <field ref="helpdesk.auto_close_reminder_email_template" name="reminder_email_template_id"/>
+    </record>
 </odoo>

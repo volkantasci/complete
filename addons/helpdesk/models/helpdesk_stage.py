@@ -122,13 +122,15 @@ class HelpdeskStage(models.Model):
                     "team_ids": [(6, 0, self.team_ids.ids)],
                 }
             )
+            view_id = self.env.ref("helpdesk.view_helpdesk_stage_unarchive_wizard").id
             return {
                 "name": _("Unarchive Tickets"),
                 "type": "ir.actions.act_window",
                 "res_model": "helpdesk.stage.delete.wizard",
                 "res_id": wizard.id,
                 "view_mode": "form",
-                "view_id": self.env.ref("helpdesk.view_helpdesk_stage_unarchive_wizard").id,
+                "views": [(view_id, "form")],
+                "view_id": view_id,
                 "target": "new",
             }
         return res
@@ -142,13 +144,15 @@ class HelpdeskStage(models.Model):
             }
         )
         context = dict(self.env.context, stage_view=stage_view)
+        view_id = self.env.ref("helpdesk.view_helpdesk_stage_delete_wizard").id
         return {
             "name": _("Delete Stage"),
             "type": "ir.actions.act_window",
             "res_model": "helpdesk.stage.delete.wizard",
             "res_id": wizard.id,
             "view_mode": "form",
-            "view_id": self.env.ref("helpdesk.view_helpdesk_stage_delete_wizard").id,
+            "views": [(view_id, "form")],
+            "view_id": view_id,
             "target": "new",
             "context": context,
         }

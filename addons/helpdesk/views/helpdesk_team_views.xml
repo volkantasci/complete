@@ -108,53 +108,67 @@
                             Visibility &amp; Assignment
                         </h2>
                         <div class="row mt16 o_settings_container">
-                            <setting
-                                class="col-12 col-lg-6"
-                                id="team_visibility_setting"
-                                string="Visibility"
-                                help="Define who can access tickets handled by this team"
-                            >
-                                <field name="privacy_visibility" widget="radio"/>
-                                <div class="mt-2 text-muted small d-flex align-items-start gap-1" invisible="not access_instruction_message">
-                                    <i class="oi text-info mt-1" data-icon="lightbulb" title="Tip"/>
-                                    <field name="access_instruction_message" nolabel="1" readonly="1"/>
-                                </div>
-                                <div class="alert alert-warning mt-2 py-2 px-3 small" role="alert" invisible="not privacy_visibility_warning">
-                                    <field name="privacy_visibility_warning" nolabel="1" readonly="1"/>
-                                </div>
-                                <div class="mt-3">
-                                    <label for="message_partner_ids" string="Follow All Team's Tickets" class="fw-bold"/>
-                                    <field name="message_partner_ids" widget="many2many_tags" options="{'no_create': True}"/>
-                                </div>
-                            </setting>
+                            <div class="col-12 col-lg-6">
+                                <setting
+                                    class="col-lg-12 w-100"
+                                    id="team_visibility_setting"
+                                    string="Visibility"
+                                    help="Define who can access tickets handled by this team"
+                                >
+                                    <field name="privacy_visibility" widget="radio"/>
+                                    <div class="mt-2 text-muted small d-flex align-items-start gap-1" invisible="not access_instruction_message">
+                                        <i class="oi text-info mt-1" data-icon="lightbulb" title="Tip"/>
+                                        <field name="access_instruction_message" nolabel="1" readonly="1"/>
+                                    </div>
+                                    <div class="alert alert-warning mt-2 py-2 px-3 small" role="alert" invisible="not privacy_visibility_warning">
+                                        <field name="privacy_visibility_warning" nolabel="1" readonly="1"/>
+                                    </div>
+                                </setting>
+                            </div>
 
-                            <setting
-                                class="col-12 col-lg-6"
-                                id="team_auto_assignment_setting"
-                                string="Automatic Assignment"
-                                help="Automatically assign new tickets to available team members"
-                            >
-                                <field name="auto_assignment"/>
-                                <div class="content-group mt-2" invisible="not auto_assignment">
-                                    <div class="mt-2">
-                                        <label for="assign_method" string="Assignment Method" class="fw-bold d-block"/>
-                                        <field name="assign_method" widget="radio"/>
+                            <div class="col-12 col-lg-6 d-flex flex-column gap-3">
+                                <setting
+                                    class="col-lg-12 w-100"
+                                    id="team_followers_setting"
+                                    string="Follow All Team's Tickets"
+                                    help="Automatically follow every new ticket opened for this team"
+                                >
+                                    <field
+                                        name="message_partner_ids"
+                                        widget="many2many_tags"
+                                        options="{'no_create': True}"
+                                        placeholder="Add followers..."
+                                    />
+                                </setting>
+
+                                <setting
+                                    class="col-lg-12 w-100"
+                                    id="team_auto_assignment_setting"
+                                    string="Automatic Assignment"
+                                    help="Automatically assign new tickets to available team members"
+                                >
+                                    <field name="auto_assignment"/>
+                                    <div class="content-group mt-2" invisible="not auto_assignment">
+                                        <div class="mt-2">
+                                            <label for="assign_method" string="Assignment Method" class="fw-bold d-block"/>
+                                            <field name="assign_method" widget="radio"/>
+                                        </div>
+                                        <div class="mt-2" invisible="assign_method == 'tags'">
+                                            <label for="member_ids" string="Team Members" class="fw-bold d-block"/>
+                                            <field name="member_ids" widget="many2many_avatar_user"/>
+                                        </div>
+                                        <div class="mt-2" invisible="assign_method != 'tags'">
+                                            <button
+                                                name="action_view_tag_assignments"
+                                                type="object"
+                                                class="btn btn-link px-0"
+                                                icon="arrow_forward"
+                                                string="Configure tags handled by team members"
+                                            />
+                                        </div>
                                     </div>
-                                    <div class="mt-2" invisible="assign_method == 'tags'">
-                                        <label for="member_ids" string="Team Members" class="fw-bold d-block"/>
-                                        <field name="member_ids" widget="many2many_avatar_user"/>
-                                    </div>
-                                    <div class="mt-2" invisible="assign_method != 'tags'">
-                                        <button
-                                            name="action_view_tag_assignments"
-                                            type="object"
-                                            class="btn btn-link px-0"
-                                            icon="arrow_forward"
-                                            string="Configure tags handled by team members"
-                                        />
-                                    </div>
-                                </div>
-                            </setting>
+                                </setting>
+                            </div>
                         </div>
                     </div>
 
@@ -325,7 +339,6 @@
 
                     <field invisible="True" name="stage_ids"/>
                 </sheet>
-                <chatter/>
             </form>
         </field>
     </record>
@@ -404,12 +417,12 @@
                                     </span>
                                 </div>
                                 <div t-if="record.use_alias.raw_value and record.alias_email.raw_value" class="mb-3 small text-truncate">
-                                    <a t-attf-href="mailto:#{record.alias_email.raw_value}" class="text-primary text-decoration-none d-inline-flex align-items-center gap-1" title="Team Email Alias">
+                                    <a t-attf-href="mailto:#{record.alias_email.raw_value}" class="text-decoration-none d-inline-flex align-items-center gap-1" title="Team Email Alias">
                                         <i class="oi" data-icon="mail" title="Email"/>
                                         <field name="alias_email"/>
                                     </a>
                                 </div>
-                                <div class="row align-items-center g-2 my-2">
+                                <div class="row align-items-center g-2 my-3">
                                     <div class="col-auto">
                                         <button
                                             class="btn btn-primary"
@@ -419,51 +432,53 @@
                                             Tickets
                                         </button>
                                     </div>
-                                    <div class="col d-flex flex-column align-items-end gap-1 small">
+                                    <div class="col d-flex flex-column gap-1 small ps-3">
                                         <a
                                             name="action_view_closed_ticket"
                                             type="object"
-                                            class="o_helpdesk_team_stat_link text-decoration-none"
+                                            class="o_helpdesk_team_stat_link d-flex justify-content-between align-items-center text-decoration-none w-100"
                                             title="Tickets closed in the last 7 days"
                                         >
-                                            <span class="fw-bold"><field name="ticket_closed"/></span>
-                                            <span class="text-muted ms-1">Tickets Closed</span>
+                                            <span>Tickets Closed</span>
+                                            <span class="fw-bold text-body"><field name="ticket_closed"/></span>
                                         </a>
                                         <a
                                             t-if="record.use_sla.raw_value and record.success_rate.raw_value &gt;= 0"
                                             groups="helpdesk.group_use_sla"
                                             name="action_view_success_rate"
                                             type="object"
-                                            class="o_helpdesk_team_stat_link text-decoration-none"
+                                            class="o_helpdesk_team_stat_link d-flex justify-content-between align-items-center text-decoration-none w-100"
                                             title="SLA success rate in the last 7 days"
                                         >
-                                            <span class="fw-bold"><t t-out="record.success_rate.raw_value.toFixed(2)"/> %</span>
-                                            <span class="text-muted ms-1">SLA Success Rate</span>
+                                            <span>SLA Success Rate</span>
+                                            <span class="fw-bold text-body"><t t-out="record.success_rate.raw_value.toFixed(2)"/> %</span>
                                         </a>
                                         <a
                                             t-if="record.rating_count.raw_value &gt; 0"
                                             name="action_view_team_rating"
                                             type="object"
-                                            class="o_helpdesk_team_stat_link text-decoration-none d-inline-flex align-items-center gap-1"
+                                            class="o_helpdesk_team_stat_link d-flex justify-content-between align-items-center text-decoration-none w-100"
                                             title="Average customer satisfaction"
                                         >
-                                            <i
-                                                t-if="record.rating_avg.raw_value &gt;= 3.5"
-                                                class="oi oi-filled text-success"
-                                                data-icon="sentiment_satisfied"
-                                            />
-                                            <i
-                                                t-elif="record.rating_avg.raw_value &gt;= 2.0"
-                                                class="oi oi-filled text-warning"
-                                                data-icon="sentiment_neutral"
-                                            />
-                                            <i
-                                                t-else=""
-                                                class="oi oi-filled text-danger"
-                                                data-icon="sentiment_dissatisfied"
-                                            />
-                                            <span class="fw-bold"><t t-out="record.rating_avg.raw_value.toFixed(1)"/> / 5</span>
-                                            <span class="text-muted">Average Rating</span>
+                                            <span>Average Rating</span>
+                                            <span class="fw-bold text-body d-inline-flex align-items-center gap-1">
+                                                <i
+                                                    t-if="record.rating_avg.raw_value &gt;= 3.5"
+                                                    class="oi oi-filled text-success"
+                                                    data-icon="sentiment_satisfied"
+                                                />
+                                                <i
+                                                    t-elif="record.rating_avg.raw_value &gt;= 2.0"
+                                                    class="oi oi-filled text-warning"
+                                                    data-icon="sentiment_neutral"
+                                                />
+                                                <i
+                                                    t-else=""
+                                                    class="oi oi-filled text-danger"
+                                                    data-icon="sentiment_dissatisfied"
+                                                />
+                                                <t t-out="record.rating_avg.raw_value.toFixed(1)"/> / 5
+                                            </span>
                                         </a>
                                     </div>
                                 </div>
