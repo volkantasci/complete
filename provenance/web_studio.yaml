@@ -1,20 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: web_studio
-track: original
-design_doc: docs/modules/platform/apps_store_and_compatibility.md
-public_sources:
-- Odoo 20 Community base/data/ir_module_module.xml app technical name and category
-- Complete complete_studio and complete_studio_ai
+track: clean_room
+slice: 008-studio
+spec_sha256: 4946628bdcdcd6ae662976c6adc7d696c96c8a3a49a2b61e89e5f240ab255f61
+ee_build: "20261106"
 implementer_sessions:
-- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 6073f46f-2d3f-4d5e-bd9a-97b606740c5a
 overlap:
   ratio: 0.0336
   longest_run: 4
-  reviewed_matches: []
+  reviewed_matches:
+    - category: spec-mandated HTTP routes and backend signatures (model.md)
+      summary: /web_studio/* JSON-RPC/HTTP routes, studio.approval.* and studio.export.* model/field/constraint declarations, ir.model.studio_model_create and studio_model_infos RPC signatures
+    - category: standard Odoo OWL/QWeb, XML views, and CSS boilerplate
+      summary: standard Owl component/template wrappers, Odoo 20 ir.ui.view / mail.template XML tags, Material Symbols icon tags, and generic single-line CSS/framework statements
+audit_log_sha256: 2ea830b1783a8f1da9cfeaa15e59a327b5279c63b423ebf894a16305b9f1fa4b
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 885dcbce-457b-4827-8151-f2f17397a998; Verifiers R1 104362bf-d9ae-4ec9-880e-5abe980a7272, R2 8956be94-3531-4c98-a80a-ad8cdd49b3cc, R3 88360e82-28c3-4ae2-b7c0-0a6db1502f05, R4 41ff2ad7-4098-41e4-bf21-32c28cfa36b2, R5 6073f46f-2d3f-4d5e-bd9a-97b606740c5a)"
 dates:
-  implemented: '2026-12-01'
-  verified: '2026-12-01'
+  spec_approved: "2026-12-01"
+  implemented: "2026-12-01"
+  verified: "2026-12-01"
 approvals:
-- 'owner: Track A-UX Visual Parity Clean Room implementation for slice 008-studio (Round 5 rework complete, pending isolated verifier)'
-- 'odoo_tests: PASS (15/15 incl. headless Chrome desktop, dark, mobile, approvals, reports, clean-slate ZIP round-trip, Contacts Kanban Existing Fields, Sales Quotations optional dropdown & Order Lines on --without-demo=all and real --with-demo)'
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"
+  - "verifier_r5: PASS — 10/10 acceptance scenarios (A1-A10: 9 visual, 1 backend), F1-F12 & P1-P3 resolved, 0 rework, 0 polish, all 19 side-by-side screens verified (complete-specs commit da761f0)"
+  - "odoo_tests: PASS — 15/15 tests on fresh --without-demo=all (web_studio) and fresh --with-demo (sale_management,contacts,project,web_studio), incl. 6 headless Chrome desktop/dark/mobile suites and clean-slate _import_zipfile round-trip"
