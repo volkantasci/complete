@@ -11,12 +11,29 @@ import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 import { calendarView } from "@web/views/calendar/calendar_view";
 import { CalendarController } from "@web/views/calendar/calendar_controller";
+import { CalendarFilterSection } from "@web/views/calendar/calendar_filter_section/calendar_filter_section";
 import { CalendarModel } from "@web/views/calendar/calendar_model";
 import { CalendarSidePanel } from "@web/views/calendar/calendar_side_panel/calendar_side_panel";
 import { askRecurrenceScope } from "../../dialogs/recurrence_scope_dialog";
 
+export class CompleteCalendarFilterSection extends CalendarFilterSection {
+    getSortedFilters() {
+        const sorted = super.getSortedFilters();
+        if (this.section.fieldName === "resource_ids") {
+            const openShifts = sorted.filter((f) => f.value === false);
+            const others = sorted.filter((f) => f.value !== false);
+            return [...openShifts, ...others];
+        }
+        return sorted;
+    }
+}
+
 export class CompleteCalendarSidePanel extends CalendarSidePanel {
     static template = "planning.PlanningCalendarSidePanel";
+    static components = {
+        ...CalendarSidePanel.components,
+        FilterSection: CompleteCalendarFilterSection,
+    };
 
     setup() {
         super.setup();
@@ -33,6 +50,13 @@ export class CompleteCalendarModel extends CalendarModel {
     setup(params, services) {
         super.setup(params, services);
         this.dialog = services.dialog;
+    }
+
+    getLocalStorageScale() {
+        if (this.uiService.isSmall) {
+            return "day";
+        }
+        return super.getLocalStorageScale();
     }
 
     fetchFilters(resModel, fieldNames) {

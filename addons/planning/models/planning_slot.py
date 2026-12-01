@@ -115,6 +115,7 @@ class CompletePlanningShift(models.Model):
     role_id = fields.Many2one(
         "planning.role",
         string="Role",
+        help="Define the role required for this shift.",
         compute="_eval_shift_role",
         store=True,
         readonly=False,
@@ -1874,10 +1875,16 @@ class CompletePlanningShift(models.Model):
         stop_date=None,
         scale=None,
     ):
+        spec = dict(read_specification or {})
+        spec.setdefault("display_name", {})
+        spec.setdefault("recurrency_id", {"fields": {"display_name": {}}})
+        spec.setdefault("repeat", {})
+        spec.setdefault("allocated_percentage", {})
+        spec.setdefault("can_edit", {})
         gantt_kwargs = {
             "domain": domain,
             "groupby": groupby,
-            "read_specification": read_specification,
+            "read_specification": spec,
             "limit": limit,
             "offset": offset,
             "unavailability_fields": unavailability_fields,
@@ -2042,8 +2049,12 @@ class CompletePlanningShift(models.Model):
                 }
 
         total_cap = round(sum(res_capacity.values()), 2)
+        if group_field == "resource_ids":
+            visible_planned = sum(planned_by_res.get(r.id, 0.0) for r in resources)
+        else:
+            visible_planned = total_planned
         bars["__default"] = {
-            "value": round(total_planned, 2),
+            "value": round(visible_planned, 2),
             "max_value": total_cap,
         }
         return bars

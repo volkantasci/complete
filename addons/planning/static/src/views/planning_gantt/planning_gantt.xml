@@ -165,12 +165,15 @@
     </t>
 
     <t t-name="planning.PlanningGanttRenderer" t-inherit="web_gantt.TimelineRenderer" t-inherit-mode="primary">
-        <xpath expr="//span[hasclass('o_tl_row_label')]" position="after">
-            <span
-                t-if="row.resourceSubLabel"
-                class="o_planning_row_sub ms-1"
-                t-out="row.resourceSubLabel"
-            />
+        <xpath expr="//span[hasclass('o_tl_row_label')]" position="replace">
+            <span class="o_tl_row_label">
+                <t t-out="row.row.name"/>
+                <span
+                    t-if="row.resourceSubLabel"
+                    class="o_planning_row_sub ms-1"
+                    t-out="row.resourceSubLabel"
+                />
+            </span>
         </xpath>
         <xpath expr="//div[hasclass('o_tl_group_pill')]" position="attributes">
             <attribute name="t-att-class">segment.className || ''</attribute>

@@ -6,6 +6,7 @@ import { browser } from "@web/core/browser/browser";
 import { ConfirmationDialog, deleteConfirmationMessage } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { Domain } from "@web/core/domain";
 import { deserializeDate, serializeDateTime } from "@web/core/l10n/dates";
+import { localization } from "@web/core/l10n/localization";
 import { is24HourFormat } from "@web/core/l10n/time";
 import { _t } from "@web/core/l10n/translation";
 import { usePopover } from "@web/core/popover/popover_hook";
@@ -13,9 +14,10 @@ import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 import { imageUrl } from "@web/core/utils/urls";
+import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog";
 import { timelineView } from "@web_gantt/timeline_view";
 import { TimelineController } from "@web_gantt/timeline_controller";
-import { TimelineEditor } from "@web_gantt/timeline_editor";
+import { TimelineEditor, TimelineRecordDialog } from "@web_gantt/timeline_editor";
 import { formatHours, rowHeightFor, stackPills } from "@web_gantt/timeline_layout";
 import { TimelineModel } from "@web_gantt/timeline_model";
 import { POPOVER_DELAY, TimelinePopover } from "@web_gantt/timeline_popover";
@@ -25,6 +27,36 @@ import { askRecurrenceScope } from "../../dialogs/recurrence_scope_dialog";
 
 const { DateTime } = luxon;
 const SPLIT_EDGE_PX = 8;
+
+function startOfWeekLocal(day) {
+    const d = day.startOf("day");
+    return d.minus({ days: (d.weekday + 7 - (localization.weekStart || 7)) % 7 });
+}
+
+function singlePeriodRange(kind, focus) {
+    const day = focus.startOf("day");
+    if (kind === "day") {
+        return { kind, start: day, stop: day, focus: day };
+    }
+    if (kind === "week") {
+        const start = startOfWeekLocal(day);
+        return { kind, start, stop: start.plus({ days: 6 }), focus: day };
+    }
+    if (kind === "month") {
+        const start = day.startOf("month");
+        return { kind, start, stop: start.endOf("month").startOf("day"), focus: day };
+    }
+    if (kind === "quarter") {
+        const qMonth = Math.floor((day.month - 1) / 3) * 3 + 1;
+        const start = day.set({ month: qMonth, day: 1 }).startOf("day");
+        return { kind, start, stop: start.plus({ months: 3 }).minus({ days: 1 }), focus: day };
+    }
+    if (kind === "year") {
+        const start = day.startOf("year");
+        return { kind, start, stop: start.endOf("year").startOf("day"), focus: day };
+    }
+    return null;
+}
 
 function planningPanelTitle(count) {
     if (count === null || count === undefined) {
@@ -100,6 +132,8 @@ export class CompleteGanttModel extends TimelineModel {
     setup(params) {
         super.setup(params);
         this._resourcesInfo = {};
+        // Start side panel collapsed on fresh load until explicitly toggled open (01, 02, 19)
+        this.panel.open = browser.localStorage.getItem(this._panelKey) === "true";
     }
 
     _firstRange(context) {
@@ -121,7 +155,56 @@ export class CompleteGanttModel extends TimelineModel {
                 return { kind: "custom", start, stop, focus: start };
             }
         }
-        return super._firstRange(context);
+        const base = super._firstRange(context);
+        if (base && base.kind !== "custom") {
+            return singlePeriodRange(base.kind, base.focus) || base;
+        }
+        return base;
+    }
+
+    async setKind(kind, focus) {
+        this._dropPendingStep();
+        const targetFocus = (focus || this._focusForKind(kind)).startOf("day");
+        const range = singlePeriodRange(kind, targetFocus);
+        if (range) {
+            await this._reload({ range });
+            this.notify();
+            return;
+        }
+        return super.setKind(kind, focus);
+    }
+
+    async goToday() {
+        this._dropPendingStep();
+        const today = DateTime.now().startOf("day");
+        if (this.period && today >= this.period.start && today < this.period.stop) {
+            this.range = { ...this.range, focus: today };
+            this._focusVersion++;
+            this._publish();
+            this.notify();
+            return "scrolled";
+        }
+        if (this.range && this.range.kind !== "custom") {
+            const range = singlePeriodRange(this.range.kind, today);
+            if (range) {
+                await this._reload({ range });
+                this.notify();
+                return "reloaded";
+            }
+        }
+        return super.goToday();
+    }
+
+    _readSpecification() {
+        const spec = super._readSpecification();
+        spec.display_name = {};
+        spec.recurrency_id = { fields: { display_name: {} } };
+        spec.repeat = {};
+        spec.allocated_percentage = {};
+        spec.can_edit = {};
+        spec.role_id = { fields: { display_name: {} } };
+        spec.name = {};
+        return spec;
     }
 
     _commit(request, result) {
@@ -136,10 +219,131 @@ export class CompleteGanttModel extends TimelineModel {
 }
 
 export class CompleteGanttEditor extends TimelineEditor {
+    async _isRecurrentSlot(resId, record = null) {
+        const rec = record || this.model.data.recordsById.get(resId);
+        if (rec?.raw && ("recurrency_id" in rec.raw || "repeat" in rec.raw)) {
+            return Boolean(rec.raw.recurrency_id || rec.raw.repeat);
+        }
+        try {
+            const rows = await this.services.orm.read(
+                this.model.resModel,
+                [resId],
+                ["recurrency_id"],
+                { context: this.model.context }
+            );
+            return Boolean(rows?.[0]?.recurrency_id);
+        } catch {
+            return false;
+        }
+    }
+
+    createFor({ period, row = null }) {
+        let effPeriod = period;
+        if (
+            effPeriod?.start &&
+            effPeriod?.stop &&
+            effPeriod.start.hour === 0 &&
+            effPeriod.start.minute === 0 &&
+            Math.round(effPeriod.stop.diff(effPeriod.start, "hours").hours) === 24
+        ) {
+            const day = effPeriod.start.startOf("day");
+            effPeriod = {
+                start: day.set({ hour: 8, minute: 0, second: 0, millisecond: 0 }),
+                stop: day.set({ hour: 16, minute: 0, second: 0, millisecond: 0 }),
+            };
+        }
+        const context = this.creationContextFor({ period: effPeriod, row });
+        const { onCreate, formViewId } = this.archInfo;
+        const { dialog, action } = this.services;
+        return new Promise((resolve, reject) => {
+            const closed = async () => {
+                try {
+                    if (!this.model.disposed) {
+                        await this.model.reload();
+                    }
+                    resolve();
+                } catch (error) {
+                    reject(error);
+                }
+            };
+            if (onCreate) {
+                Promise.resolve(
+                    action.doAction(onCreate, { additionalContext: context, onClose: closed })
+                ).catch(reject);
+            } else {
+                dialog.add(
+                    FormViewDialog,
+                    {
+                        title: _t("Add Shift"),
+                        resModel: this.model.resModel,
+                        viewId: formViewId,
+                        context,
+                    },
+                    { onClose: closed }
+                );
+            }
+        });
+    }
+
+    async openRecord(resId) {
+        if (this._recordOpen) {
+            return;
+        }
+        this._recordOpen = true;
+        try {
+            await this.model.whenWritesDone();
+        } catch (error) {
+            this._recordOpen = false;
+            throw error;
+        }
+        const { model, archInfo, services } = this;
+        const { dialog } = services;
+        const { canEdit, canDelete, formViewId } = archInfo;
+        const rec = model.data.recordsById.get(resId);
+        const panelRec = (model.panel?.records || []).find((r) => r.id === resId);
+        const title = rec?.displayName || panelRec?.display_name || _t("Shift");
+        const removeRecord = async () => {
+            return Boolean(await this.deleteSlotWithRecurrence(rec || { resId }));
+        };
+        return new Promise((resolve, reject) => {
+            try {
+                dialog.add(
+                    TimelineRecordDialog,
+                    {
+                        title,
+                        resModel: model.resModel,
+                        resId,
+                        viewId: formViewId,
+                        context: model.context,
+                        readonly: !canEdit,
+                        preventEdit: !canEdit,
+                        removeRecord: canEdit && canDelete ? removeRecord : undefined,
+                    },
+                    {
+                        onClose: async () => {
+                            this._recordOpen = false;
+                            try {
+                                if (!model.disposed) {
+                                    await model.reload();
+                                }
+                                resolve();
+                            } catch (error) {
+                                reject(error);
+                            }
+                        },
+                    }
+                );
+            } catch (error) {
+                this._recordOpen = false;
+                reject(error);
+            }
+        });
+    }
+
     async applyChange({ kind, resId, values, undo }) {
         if (kind === "move" || kind === "resize") {
-            const rec = this.model.data.recordsById.get(resId);
-            if (rec?.raw?.recurrency_id) {
+            const isRecurrent = await this._isRecurrentSlot(resId);
+            if (isRecurrent) {
                 const scope = await askRecurrenceScope(this.services.dialog, {
                     title: _t("Edit Recurrent Shift"),
                     body: _t("How would you like to apply this change to the recurring shift series?"),
@@ -172,7 +376,8 @@ export class CompleteGanttEditor extends TimelineEditor {
     async deleteSlotWithRecurrence(record) {
         const resId = record.resId;
         const { model, services } = this;
-        if (record.raw?.recurrency_id) {
+        const isRecurrent = await this._isRecurrentSlot(resId, record);
+        if (isRecurrent) {
             const scope = await askRecurrenceScope(services.dialog, {
                 title: _t("Delete Recurrent Shift"),
                 body: _t("Choose which recurring shifts you want to delete."),
@@ -182,13 +387,14 @@ export class CompleteGanttEditor extends TimelineEditor {
             if (!scope) {
                 return false;
             }
-            return this._queueChange({
+            await this._queueChange({
                 send: () =>
                     services.orm.call(model.resModel, "action_unlink", [[resId], scope], {
                         context: model.context,
                     }),
                 immediate: true,
             });
+            return true;
         }
         return new Promise((resolve) => {
             services.dialog.add(
@@ -372,6 +578,11 @@ export class CompleteGanttRenderer extends TimelineRenderer {
         super._holdDrag(mode);
         this.splitState.target = null;
         this.props.onDragModeChange?.(mode);
+    }
+
+    _buildFold(data, unavailable, offset, minWidth) {
+        const effMin = data.scaleId === "week" && data.columns.length <= 7 ? 140 : minWidth;
+        return super._buildFold(data, unavailable, offset, effMin);
     }
 
     resourceAvatarUrl(info) {
@@ -748,6 +959,30 @@ export class CompletePlanningGanttController extends TimelineController {
         return ["week", "month"].includes(this.shownRange?.kind);
     }
 
+    _createForNew() {
+        const renderer = this.selection.renderer;
+        const block =
+            renderer?.isMultiSelect && this.selection.state.cellCount ? renderer.firstBlock() : null;
+        if (block) {
+            return this.editor.createFor({
+                period: renderer.partPeriod(block.fromPart, block.toPart),
+                row: renderer.rowOf(block.rowId).row,
+            });
+        }
+        const today = DateTime.now().startOf("day");
+        const period = this.data.period;
+        const focusDay =
+            period && today >= period.start && today < period.stop
+                ? today
+                : (this.model.range?.start || today).startOf("day");
+        return this.editor.createFor({
+            period: {
+                start: focusDay.set({ hour: 8, minute: 0, second: 0, millisecond: 0 }),
+                stop: focusDay.set({ hour: 16, minute: 0, second: 0, millisecond: 0 }),
+            },
+        });
+    }
+
     async onPublish() {
         const period = this.data.period;
         if (!period?.start || !period?.stop) {
@@ -786,13 +1021,14 @@ export class CompletePlanningGanttController extends TimelineController {
             );
             return;
         }
+        this.planningState.highlightedIds = new Set(copiedIds);
         await this.model.reload();
         let undone = false;
         const close = this.notification.add(
             _t("Previous week's shifts copied (%s).", copiedIds.length),
             {
                 type: "success",
-                sticky: false,
+                sticky: true,
                 buttons: [
                     {
                         name: _t("Undo"),
@@ -803,6 +1039,7 @@ export class CompletePlanningGanttController extends TimelineController {
                             }
                             undone = true;
                             close();
+                            this.planningState.highlightedIds = null;
                             await this.orm.call(
                                 this.props.resModel,
                                 "action_rollback_copy_previous_week",
@@ -815,6 +1052,9 @@ export class CompletePlanningGanttController extends TimelineController {
                         },
                     },
                 ],
+                onClose: () => {
+                    this.planningState.highlightedIds = null;
+                },
             }
         );
     }
@@ -849,7 +1089,7 @@ export class CompletePlanningGanttController extends TimelineController {
             _t("%s shift(s) automatically planned.", assignedIds.length),
             {
                 type: "success",
-                sticky: false,
+                sticky: true,
                 buttons: [
                     {
                         name: _t("Undo"),

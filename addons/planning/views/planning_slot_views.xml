@@ -161,7 +161,7 @@
         <field name="name">complete.planning.slot.gantt</field>
         <field name="model">planning.slot</field>
         <field type="xml" name="arch">
-            <gantt color="color" date_start="start_datetime" date_stop="end_datetime" decoration-danger="overlap_slot_count &gt; 0" decoration-info="state == '1_draft'" decoration-warning="publication_warning or (request_to_switch and not is_past) or resources_without_correct_role_count &gt; 0" default_range="week" display_unavailability="1" form_view_id="%(planning.complete_planning_slot_dialog_form)d" js_class="planning_gantt" multi_create_view="planning.complete_planning_slot_multi_create_form" pill_label="True" precision="{'day': 'hour:full', 'week': 'day:half', 'month': 'day:half', 'year': 'month:full'}" progress_bar="resource_ids,role_id,department_id" sample="1" scales="day,week,month,year" schedule="1" string="Schedule" total_row="1">
+            <gantt color="color" date_start="start_datetime" date_stop="end_datetime" decoration-danger="overlap_slot_count &gt; 0" decoration-info="state == '1_draft'" decoration-warning="publication_warning or (request_to_switch and not is_past) or resources_without_correct_role_count &gt; 0" default_range="week" display_unavailability="1" form_view_id="%(planning.complete_planning_slot_dialog_form)d" js_class="planning_gantt" multi_create_view="planning.complete_planning_slot_multi_create_form" pill_label="True" precision="{'day': 'hour:full', 'week': 'day:full', 'month': 'day:full', 'year': 'month:full'}" progress_bar="resource_ids,role_id,department_id" sample="1" scales="day,week,month,year" schedule="1" string="Schedule" total_row="1">
                 <field invisible="1" name="name"/>
                 <field invisible="1" name="resource_ids"/>
                 <field invisible="1" name="role_id"/>
@@ -197,12 +197,12 @@
                     <templates>
                         <t t-name="card">
                             <div class="o_planning_popover_card d-flex flex-column gap-1">
-                                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
-                                    <div class="d-flex align-items-center gap-1 fw-semibold">
-                                        <i class="oi text-muted" data-icon="calendar_today" style="font-size: 15px;" title="Planned Date"/>
-                                        <field options="{'end_date_field': 'end_datetime'}" widget="planned_date_range_with_allocated_hours" name="start_datetime"/>
+                                <div class="d-flex align-items-center justify-content-between gap-2 flex-nowrap">
+                                    <div class="d-flex align-items-center gap-1 fw-semibold text-nowrap">
+                                        <i class="oi text-muted flex-shrink-0" data-icon="calendar_today" style="font-size: 15px;" title="Planned Date"/>
+                                        <field class="text-nowrap" options="{'end_date_field': 'end_datetime'}" widget="planned_date_range_with_allocated_hours" name="start_datetime"/>
                                     </div>
-                                    <span class="badge rounded-pill o_planning_conflict_badge" t-if="record.overlap_slot_count.raw_value &gt; 0">
+                                    <span class="badge rounded-pill o_planning_conflict_badge text-nowrap flex-shrink-0" t-if="record.overlap_slot_count.raw_value &gt; 0">
                                         <t t-out="record.overlap_slot_count.raw_value"/> conflicts
                                     </span>
                                 </div>

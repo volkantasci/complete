@@ -9,9 +9,9 @@
                 <field invisible="True" name="end_datetime"/>
                 <group>
                     <label for="start_datetime" string="Period"/>
-                    <div class="d-flex flex-wrap align-items-center gap-3">
-                        <field class="flex-grow-1" options="{'end_date_field': 'end_datetime'}" widget="daterange" name="start_datetime"/>
-                        <div class="d-inline-flex align-items-center gap-2 text-nowrap">
+                    <div class="o_planning_send_period_row d-flex flex-nowrap align-items-center gap-3">
+                        <field class="o_planning_send_daterange flex-shrink-0" options="{'end_date_field': 'end_datetime'}" widget="daterange" name="start_datetime"/>
+                        <div class="d-inline-flex align-items-center gap-2 text-nowrap flex-shrink-0">
                             <field class="mb-0" nolabel="1" name="include_unassigned"/>
                             <label class="mb-0" for="include_unassigned" string="Include Open Shifts"/>
                         </div>
