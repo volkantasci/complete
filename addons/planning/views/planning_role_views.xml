@@ -1,0 +1,128 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Configuration -> Roles List View (15-config-roles.png) -->
+    <record model="ir.ui.view" id="complete_planning_role_list">
+        <field name="name">complete.planning.role.list</field>
+        <field name="model">planning.role</field>
+        <field name="arch" type="xml">
+            <list string="Roles" editable="bottom" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="resource_ids" widget="many2many_avatar_resource"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Roles Kanban View -->
+    <record model="ir.ui.view" id="complete_planning_role_kanban">
+        <field name="name">complete.planning.role.kanban</field>
+        <field name="model">planning.role</field>
+        <field name="arch" type="xml">
+            <kanban highlight_color="color">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="color"/>
+                <field name="resource_ids"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column gap-2">
+                            <div class="fw-semibold fs-6">
+                                <field name="name"/>
+                            </div>
+                            <field name="resource_ids" widget="many2many_avatar_resource"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Roles Form View -->
+    <record model="ir.ui.view" id="complete_planning_role_form">
+        <field name="name">complete.planning.role.form</field>
+        <field name="model">planning.role</field>
+        <field name="arch" type="xml">
+            <form string="Role">
+                <field name="active" invisible="1"/>
+                <sheet>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Developer"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="resource_ids" widget="many2many_avatar_resource"/>
+                        </group>
+                        <group>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Roles Search View -->
+    <record model="ir.ui.view" id="complete_planning_role_search">
+        <field name="name">complete.planning.role.search</field>
+        <field name="model">planning.role</field>
+        <field name="arch" type="xml">
+            <search string="Roles">
+                <field name="name"/>
+                <field name="resource_ids"/>
+                <filter
+                    name="my_roles"
+                    string="My Roles"
+                    domain="[('resource_ids.user_id', '=', uid)]"
+                />
+                <filter
+                    name="my_team"
+                    string="My Team"
+                    domain="[('resource_ids.employee_id.parent_id.user_id', '=', uid)]"
+                />
+                <filter
+                    name="my_department"
+                    string="My Department"
+                    domain="[('resource_ids.employee_id.member_of_department', '=', True)]"
+                />
+                <separator/>
+                <filter
+                    name="employees"
+                    string="Employees"
+                    domain="[('resource_ids.resource_type', '=', 'user')]"
+                />
+                <filter
+                    name="materials"
+                    string="Materials"
+                    domain="[('resource_ids.resource_type', '=', 'material')]"
+                />
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_resources" string="Resources" context="{'group_by': 'resource_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="planning_action_roles" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,form</field>
+        <field name="name">Roles</field>
+        <field name="res_model">planning.role</field>
+        <field name="path">planning-roles</field>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">Create your first planning role</p>
+            <p>Organize shifts by job function or equipment skill and color-code your schedule.</p>
+        </field>
+    </record>
+</odoo>

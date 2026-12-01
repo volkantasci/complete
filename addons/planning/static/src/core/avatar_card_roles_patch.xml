@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="planning.AvatarCardRolesPatch" t-inherit="mail.AvatarCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_avatar_card_details')]" position="inside">
+            <div t-if="this.planningRoles.length" class="o_planning_avatar_roles d-flex flex-column gap-1">
+                <div class="small fw-semibold text-muted">Roles</div>
+                <div class="d-flex flex-wrap gap-1">
+                    <t t-foreach="this.planningRoles" t-as="role" t-key="role.id">
+                        <span
+                            t-attf-class="o_tag o_badge badge rounded-pill o_tag_color_{{role.color or 0}} d-inline-flex align-items-center gap-1"
+                        >
+                            <i
+                                t-if="this.isDefaultPlanningRole(role)"
+                                class="oi oi-filled"
+                                style="font-size: 12px;"
+                                data-icon="star"
+                            />
+                            <span t-out="role.name"/>
+                        </span>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

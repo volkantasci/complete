@@ -1,0 +1,232 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="planning.PlanningGanttButtons">
+        <div class="d-flex align-items-center gap-1 o_tl_buttons o_planning_gantt_buttons">
+            <t t-if="this.planningState.isManager">
+                <t t-if="this.ui.isSmall">
+                    <div class="btn-group">
+                        <button
+                            type="button"
+                            class="btn btn-primary o_planning_btn_publish"
+                            data-hotkey="w"
+                            t-on-click="this.onPublish"
+                        >Publish</button>
+                        <Dropdown>
+                            <button
+                                type="button"
+                                class="btn btn-secondary dropdown-toggle-split px-2 o_planning_mobile_actions_btn"
+                                title="Actions"
+                                aria-label="Actions"
+                            >
+                                <i class="oi" data-icon="arrow_drop_down"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem t-if="this.showCopyPrevious" onSelected="() => this.onCopyPreviousWeek()">
+                                    Copy previous week
+                                </DropdownItem>
+                                <DropdownItem onSelected="() => this.onAutoPlan()">
+                                    Auto Plan
+                                </DropdownItem>
+                                <DropdownItem t-if="this.showPrint" onSelected="() => this.onPrint()">
+                                    Print
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </div>
+                </t>
+                <t t-else="">
+                    <button
+                        t-if="this.canCreate"
+                        type="button"
+                        class="btn btn-primary o_tl_button_add"
+                        data-hotkey="c"
+                        t-on-click="this.onNew"
+                    >New</button>
+                    <button
+                        type="button"
+                        class="btn btn-primary o_planning_btn_publish"
+                        data-hotkey="w"
+                        t-on-click="this.onPublish"
+                    >Publish</button>
+                    <Dropdown menuClass="'o_planning_actions_menu'">
+                        <button
+                            type="button"
+                            class="btn btn-secondary o_planning_btn_actions d-inline-flex align-items-center gap-1"
+                            data-hotkey="o"
+                        >
+                            <span>Actions</span>
+                            <i class="oi" style="font-size: 16px;" data-icon="arrow_drop_down"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem
+                                t-if="this.showCopyPrevious"
+                                class="'o_planning_action_copy_prev'"
+                                onSelected="() => this.onCopyPreviousWeek()"
+                            >Copy previous week</DropdownItem>
+                            <DropdownItem
+                                class="'o_planning_action_auto_plan'"
+                                onSelected="() => this.onAutoPlan()"
+                            >Auto Plan</DropdownItem>
+                            <DropdownItem
+                                t-if="this.showPrint"
+                                class="'o_planning_action_print'"
+                                onSelected="() => this.onPrint()"
+                            >Print</DropdownItem>
+                        </t>
+                    </Dropdown>
+                </t>
+            </t>
+            <t t-elif="this.showPrint">
+                <button
+                    type="button"
+                    class="btn btn-secondary o_planning_btn_print"
+                    t-on-click="this.onPrint"
+                >Print</button>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="planning.PlanningGanttController" t-inherit="web_gantt.TimelineController" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_timeline_view')]" position="attributes">
+            <attribute name="class">o_timeline_view o_planning_gantt_view d-flex flex-column</attribute>
+        </xpath>
+        <xpath expr="//t[@t-call='web_gantt.TimelineButtons']" position="replace">
+            <t t-call="planning.PlanningGanttButtons"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web_gantt.TimelineControls']" position="replace">
+            <t t-call="planning.PlanningGanttControls"/>
+        </xpath>
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="attributes">
+            <attribute name="isManager">this.planningState.isManager</attribute>
+            <attribute name="onDragModeChange">this.onDragModeChange</attribute>
+            <attribute name="highlightedIds">this.planningState.highlightedIds</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="planning.PlanningGanttControls" t-inherit="web_gantt.TimelineControls" t-inherit-mode="primary">
+        <xpath expr="//TimelineRescheduleMenu" position="after">
+            <span
+                t-if="this.planningState.draggingMove and !this.ui.isSmall"
+                class="o_planning_ctrl_hint ms-2"
+            >
+                <i class="oi" style="font-size: 14px;" data-icon="info"/>
+                <span>Hold Ctrl to duplicate</span>
+            </span>
+        </xpath>
+    </t>
+
+    <t t-name="planning.PlanningGanttPopover">
+        <CardPopover t-props="this.cardPopoverProps">
+            <t t-set-slot="footer">
+                <div class="o_planning_popover_footer">
+                    <button
+                        type="button"
+                        class="btn btn-primary btn-sm o_tl_popover_button"
+                        t-on-click="this.onButtonClick"
+                        t-out="this.buttonLabel"
+                    />
+                    <button
+                        t-if="this.canUnschedule"
+                        type="button"
+                        class="btn btn-secondary btn-sm o_planning_popover_unschedule"
+                        t-on-click="this.onUnscheduleClick"
+                    >Unschedule</button>
+                    <button
+                        t-if="this.canDelete"
+                        type="button"
+                        class="btn btn-outline-danger btn-sm o_planning_popover_delete"
+                        title="Delete"
+                        aria-label="Delete"
+                        t-on-click="this.onDeleteClick"
+                    >
+                        <i class="oi" style="font-size: 16px;" data-icon="delete"/>
+                    </button>
+                </div>
+            </t>
+        </CardPopover>
+    </t>
+
+    <t t-name="planning.PlanningRowLead">
+        <img
+            t-if="row.resourceInfo and row.resourceInfo.resource_type === 'user'"
+            class="o_planning_row_avatar"
+            t-att-src="this.resourceAvatarUrl(row.resourceInfo)"
+            alt=""
+            t-on-click.stop="(ev) => this.onOpenResourceCard(ev, row.resourceInfo)"
+        />
+        <span
+            t-elif="row.resourceInfo and row.resourceInfo.resource_type === 'material'"
+            t-attf-class="o_planning_row_wrench o_colorlist_item_color_{{row.resourceInfo.color}} {{row.resourceInfo.role_count > 1 ? 'o_clickable' : ''}}"
+            t-on-click.stop="(ev) => this.onOpenResourceCard(ev, row.resourceInfo)"
+        >
+            <i class="oi oi-filled" data-icon="build"/>
+        </span>
+    </t>
+
+    <t t-name="planning.PlanningGanttRenderer" t-inherit="web_gantt.TimelineRenderer" t-inherit-mode="primary">
+        <xpath expr="//span[hasclass('o_tl_row_label')]" position="after">
+            <span
+                t-if="row.resourceSubLabel"
+                class="o_planning_row_sub ms-1"
+                t-out="row.resourceSubLabel"
+            />
+        </xpath>
+        <xpath expr="//div[hasclass('o_tl_group_pill')]" position="attributes">
+            <attribute name="t-att-class">segment.className || ''</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_tl_pill')]" position="attributes">
+            <attribute name="t-on-pointermove">(ev) => this.onPillPointerMove(ev, pill, row)</attribute>
+        </xpath>
+        <xpath expr="//div[@t-if=&quot;row.kind === 'pills'&quot; and hasclass('o_tl_pills')]" position="inside">
+            <div
+                t-if="this.splitTargetForRow(row.row.id)"
+                class="o_planning_split_tool"
+                t-att-style="this.splitTargetForRow(row.row.id).style"
+            >
+                <div class="o_planning_split_line"/>
+                <i class="oi o_planning_split_scissors" data-icon="content_cut"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_tl_total_row')]/div[hasclass('o_tl_row_header')]" position="replace">
+            <div t-if="layout.hasRowHeaders" class="o_tl_row_header">
+                <div class="o_tl_row_body">
+                    <div class="o_tl_row_line">
+                        <span class="o_tl_row_name"><span class="o_tl_row_label">Total</span></span>
+                        <span
+                            t-if="layout.total.progress"
+                            class="o_tl_progress_label"
+                            t-att-class="{ o_tl_over: layout.total.progress.over }"
+                            t-att-data-tooltip="layout.total.progress.tooltip"
+                            t-out="layout.total.progress.label"
+                        />
+                    </div>
+                </div>
+                <div
+                    t-if="layout.total.progress and layout.total.progress.hasBar"
+                    class="o_tl_progress"
+                    t-att-data-tooltip="layout.total.progress.tooltip"
+                >
+                    <div
+                        t-if="layout.total.progress.fill > 0"
+                        class="o_tl_progress_fill"
+                        t-att-class="{ o_tl_over: layout.total.progress.over }"
+                        t-attf-style="width: {{layout.total.progress.fill}}%"
+                    />
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//TimelineSidePanel" position="replace">
+            <PlanningSidePanel
+                t-if="this.hasPanel and this.panel.open"
+                model="this.props.model"
+                onOpen="(id) => this.props.editor?.openRecord(id)"
+                onPress="(ev, record) => this.pressLine(ev, record)"
+                onClear="() => this.clearPicked()"
+                swallowsClick="() => this.swallowsClick()"
+                width="this.panel.width"
+                zone="this.showsDropZone"
+            />
+        </xpath>
+    </t>
+</templates>

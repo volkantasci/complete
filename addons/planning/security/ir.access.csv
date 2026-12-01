@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+access_planning_slot_company,planning.slot.company,planning.slot,,crud,"[('company_id', 'in', company_ids)]"
+access_planning_slot_internal_user,planning.slot.internal.user,planning.slot,base.group_user,r,"[('state', '!=', '1_draft'), '|', '|', ('user_ids', 'in', [user.id]), ('resource_ids', '=', False), ('switch_employee_ids', '!=', False)]"
+access_planning_slot_user,planning.slot.user,planning.slot,group_planning_user,r,"[('state', '!=', '1_draft')]"
+access_planning_slot_manager,planning.slot.manager,planning.slot,group_planning_manager,crud,
+access_planning_role_user,planning.role.user,planning.role,base.group_user,r,
+access_planning_role_manager,planning.role.manager,planning.role,group_planning_manager,crud,
+access_planning_slot_template_user,planning.slot.template.user,planning.slot.template,base.group_user,r,
+access_planning_slot_template_manager,planning.slot.template.manager,planning.slot.template,group_planning_manager,crud,
+access_planning_recurrency_company,planning.recurrency.company,planning.recurrency,,crud,"[('company_id', 'in', company_ids)]"
+access_planning_recurrency_user,planning.recurrency.user,planning.recurrency,base.group_user,r,
+access_planning_recurrency_manager,planning.recurrency.manager,planning.recurrency,group_planning_manager,crud,
+access_planning_planning_company,planning.planning.company,planning.planning,,crud,"[('company_id', 'in', company_ids)]"
+access_planning_planning_manager,planning.planning.manager,planning.planning,group_planning_manager,crud,
+access_planning_send_manager,planning.send.manager,planning.send,group_planning_manager,cru,
+access_planning_analysis_company,planning.analysis.company,planning.analysis.report,,crud,"[('company_id', 'in', company_ids)]"
+access_planning_analysis_user,planning.analysis.user,planning.analysis.report,group_planning_user,r,"[('user_ids', 'in', [user.id]), ('state', '!=', '1_draft')]"
+access_planning_analysis_manager,planning.analysis.manager,planning.analysis.report,group_planning_manager,r,
+access_planning_calendar_resource_user,planning.calendar.resource.user,planning.calendar.resource,group_planning_user,crud,

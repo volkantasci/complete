@@ -1,0 +1,108 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="planning_shift_ics_description">
+        <t t-if="slot.role_id">Role: <t t-out="slot.role_id.name"/>&#10;</t>
+        <t t-if="slot.allocated_hours">Allocated Time: <t t-out="'%.2f' % slot.allocated_hours"/>h&#10;</t>
+        <t t-if="slot.name"><t t-out="slot.name"/></t>
+    </template>
+
+    <!-- 1. Single Shift Notification -->
+    <record id="email_template_slot_single" model="mail.template">
+        <field name="name">Planning Shift Published Notice</field>
+        <field ref="model_planning_slot" name="model_id"/>
+        <field name="subject">New shift scheduled: {{ object.role_id.name or 'Shift' }}</field>
+        <field type="html" name="body_html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #212529;">
+    <p>Hello <t t-out="ctx.get('planning_employee').name if ctx.get('planning_employee') else ''"/>,</p>
+    <p>A shift has been published for you:</p>
+    <ul>
+        <li><strong>Start:</strong> <t t-out="object.start_datetime"/></li>
+        <li><strong>End:</strong> <t t-out="object.end_datetime"/></li>
+        <li t-if="object.role_id"><strong>Role:</strong> <t t-out="object.role_id.name"/></li>
+        <li t-if="object.allocated_hours">
+            <strong>Allocated Time:</strong> <t t-out="'%.2f' % object.allocated_hours"/>h
+            <t t-if="object.allocated_percentage and object.allocated_percentage != 100">
+                (<t t-out="int(round(object.allocated_percentage))"/>%)
+            </t>
+        </li>
+        <li t-if="object.name"><strong>Note:</strong> <t t-out="object.name"/></li>
+    </ul>
+    <p style="margin-top: 16px;">
+        <a
+            t-if="not object.resource_ids and ctx.get('planning_assign_url')"
+            t-att-href="ctx.get('planning_assign_url')"
+            style="background-color: #714B67; color: #ffffff; padding: 8px 14px; text-decoration: none; border-radius: 4px; margin-right: 8px;"
+        >Assign me this shift</a>
+        <a
+            t-if="object.resource_ids and object.allow_self_unassign and not object.is_unassign_deadline_passed and ctx.get('planning_unassign_url')"
+            t-att-href="ctx.get('planning_unassign_url')"
+            style="background-color: #e9ecef; color: #212529; padding: 8px 14px; text-decoration: none; border-radius: 4px; margin-right: 8px;"
+        >I am unavailable</a>
+        <a
+            t-if="ctx.get('planning_ics_url')"
+            t-att-href="ctx.get('planning_ics_url')"
+            style="color: #017E84; text-decoration: none;"
+        >Add to iCal/Outlook</a>
+    </p>
+</div>
+        </field>
+    </record>
+
+    <!-- 2. Full Schedule Publication Notification -->
+    <record id="email_template_planning_planning" model="mail.template">
+        <field name="name">Planning Schedule Published Notice</field>
+        <field ref="model_planning_planning" name="model_id"/>
+        <field name="subject">Your schedule from {{ ctx.get('planning_start_label') or object.date_start }} to {{ ctx.get('planning_end_label') or object.date_end }}</field>
+        <field type="html" name="body_html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #212529;">
+    <p>Hello <t t-out="ctx.get('planning_employee').name if ctx.get('planning_employee') else ''"/>,</p>
+    <p>
+        Your upcoming planning schedule for
+        <strong><t t-out="ctx.get('planning_start_label') or object.date_start"/></strong>
+        through
+        <strong><t t-out="ctx.get('planning_end_label') or object.date_end"/></strong>
+        is now published.
+    </p>
+    <p t-if="ctx.get('planning_message')" style="background: #f8f9fa; padding: 10px 12px; border-left: 3px solid #714B67;">
+        <t t-out="ctx.get('planning_message')"/>
+    </p>
+    <p t-if="ctx.get('planning_has_open_shifts')">
+        Additional open shifts are available during this period and can be claimed from your planning view.
+    </p>
+    <p t-if="object.allow_self_unassign and object.self_unassign_days_before">
+        Note: shifts may be unassigned up to <t t-out="object.self_unassign_days_before"/> day(s) prior to start time.
+    </p>
+    <p style="margin-top: 16px;">
+        <a
+            t-if="ctx.get('planning_url')"
+            t-att-href="ctx.get('planning_url')"
+            style="background-color: #714B67; color: #ffffff; padding: 9px 16px; text-decoration: none; border-radius: 4px; margin-right: 8px;"
+        >View Your Planning</a>
+        <a
+            t-if="ctx.get('planning_has_slots') and ctx.get('planning_ics_url')"
+            t-att-href="ctx.get('planning_ics_url')"
+            style="background-color: #e9ecef; color: #212529; padding: 9px 14px; text-decoration: none; border-radius: 4px;"
+        >Add to Calendar (.ics)</a>
+    </p>
+</div>
+        </field>
+    </record>
+
+    <!-- 3. Shift Re-assignment Notification -->
+    <record id="email_template_shift_switch_email" model="mail.template">
+        <field name="name">Planning Shift Reassignment Notice</field>
+        <field ref="model_planning_slot" name="model_id"/>
+        <field name="subject">Shift reassigned: {{ object.role_id.name or 'Shift' }}</field>
+        <field type="html" name="body_html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #212529;">
+    <p>Hello <t t-out="ctx.get('planning_old_employee').name if ctx.get('planning_old_employee') else ''"/>,</p>
+    <p>
+        Your shift (<t t-out="object.start_datetime"/> to <t t-out="object.end_datetime"/>)
+        has been reassigned to <strong><t t-out="ctx.get('planning_new_employee_names') or ''"/></strong>.
+    </p>
+    <p t-if="object.role_id"><strong>Role:</strong> <t t-out="object.role_id.name"/></p>
+</div>
+        </field>
+    </record>
+</odoo>

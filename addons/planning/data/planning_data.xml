@@ -1,0 +1,85 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Default Shift Templates -->
+        <record model="planning.slot.template" id="planning_slot_template_standard">
+            <field name="start_time">9.0</field>
+            <field name="end_time">17.0</field>
+            <field name="duration_days">1</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record model="planning.slot.template" id="planning_slot_template_morning">
+            <field name="start_time">6.0</field>
+            <field name="end_time">14.0</field>
+            <field name="duration_days">1</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record model="planning.slot.template" id="planning_slot_template_afternoon">
+            <field name="start_time">14.0</field>
+            <field name="end_time">22.0</field>
+            <field name="duration_days">1</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <record model="planning.slot.template" id="planning_slot_template_night">
+            <field name="start_time">22.0</field>
+            <field name="end_time">6.0</field>
+            <field name="duration_days">2</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <!-- Weekly Cron: Extend Recurring Shifts -->
+        <record id="ir_cron_forecast_schedule" model="ir.cron">
+            <field name="name">Planning: Extend Recurring Shift Series</field>
+            <field ref="model_planning_recurrency" name="model_id"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_schedule_next()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field eval="True" name="active"/>
+        </record>
+    </data>
+
+    <!-- Landscape A4 Paperformat for Weekly Planning PDF Grid -->
+    <record id="print_planning_slot_format" model="report.paperformat">
+        <field name="name">Planning Schedule Landscape A4</field>
+        <field eval="False" name="default"/>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">15</field>
+        <field name="margin_bottom">15</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field eval="False" name="header_line"/>
+        <field name="header_spacing">10</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <!-- Manager Digest Tips -->
+    <record model="digest.tip" id="digest_tip_planning_0">
+        <field name="name">Tip: Drag shifts and hold Ctrl to duplicate</field>
+        <field name="sequence">2400</field>
+        <field name="group_id" ref="planning.group_planning_manager"/>
+        <field name="tip_description" type="html">
+<div>
+    <p class="tip_title">Tip: Speed up shift scheduling on the Gantt board</p>
+    <p class="tip_content">Drag any shift across days or resources to reschedule it instantly. Hold the Ctrl key while dragging to drop an exact duplicate onto another slot.</p>
+</div>
+        </field>
+    </record>
+
+    <record model="digest.tip" id="digest_tip_planning_1">
+        <field name="name">Tip: Batch-create shifts with multi-cell selection</field>
+        <field name="sequence">2450</field>
+        <field name="group_id" ref="planning.group_planning_manager"/>
+        <field name="tip_description" type="html">
+<div>
+    <p class="tip_title">Tip: Schedule multiple days at once</p>
+    <p class="tip_content">Highlight several resource cells across the week and use the quick multi-create bar with your shift templates to populate a full schedule in seconds.</p>
+</div>
+        </field>
+    </record>
+</odoo>

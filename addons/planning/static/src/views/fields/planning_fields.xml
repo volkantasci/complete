@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Material Name with Colored Wrench Icon (17-config-materials.png) -->
+    <t t-name="planning.MaterialNameField">
+        <div class="d-inline-flex align-items-center gap-2 w-100">
+            <i
+                t-attf-class="oi oi-filled o_planning_material_icon rounded p-1 o_colorlist_item_color_{{this.colorIndex}}"
+                data-icon="build"
+            />
+            <t t-if="this.props.readonly">
+                <span class="text-truncate" t-out="this.value"/>
+            </t>
+            <t t-else="">
+                <input
+                    type="text"
+                    class="o_input flex-grow-1"
+                    t-att-value="this.value"
+                    t-on-change="this.onInputChange"
+                />
+            </t>
+        </div>
+    </t>
+
+    <!-- Planned Date Range + inline muted (allocated time) suffix (03, 11, 22) -->
+    <t t-name="planning.PlannedDateRangeWithAllocatedHoursField">
+        <span t-if="this.props.readonly" class="o_planning_daterange_hours d-inline-flex align-items-center flex-wrap gap-1">
+            <span t-out="this.formattedRange"/>
+            <span t-if="this.hoursSuffix" class="text-muted fw-normal" t-out="this.hoursSuffix"/>
+        </span>
+        <t t-else="" t-call="web.DateTimeField"/>
+    </t>
+
+    <!-- Clickable Conflicts Banner Widget (06-shift-recurrence-conflict.png) -->
+    <t t-name="planning.ConflictingSlotIdsField">
+        <div t-if="this.conflictCount > 0" class="o_planning_conflicts_inline d-inline-flex flex-wrap align-items-center gap-2">
+            <a
+                href="#"
+                class="o_planning_action_link fw-semibold"
+                t-on-click.prevent="this.onOpenConflicts"
+            >
+                <t t-out="this.conflictCount"/> conflicts
+            </a>
+            <span t-if="this.conflictSummary" class="o_planning_conflict_summary" t-out="this.conflictSummary"/>
+        </div>
+    </t>
+</templates>
