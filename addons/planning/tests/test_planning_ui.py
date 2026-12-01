@@ -438,6 +438,24 @@ class TestPlanningUI(HttpCase):
     if (!repeatBtn) {
         throw new Error("Missing Repeat toggle in shift modal");
     }
+    // F9: Date range start/end must stay single-line and never overlap Repeat toggle
+    const dateBtns = [
+        ...modal.querySelectorAll(".o_planning_shift_date_row .o_field_daterange .o_input"),
+    ];
+    if (dateBtns.length >= 2) {
+        const startR = dateBtns[0].getBoundingClientRect();
+        const endR = dateBtns[dateBtns.length - 1].getBoundingClientRect();
+        const repR = repeatBtn.getBoundingClientRect();
+        if (startR.height > 36) {
+            throw new Error("Date start wrapped onto multiple lines: " + startR.height);
+        }
+        if (endR.right > repR.left + 1) {
+            throw new Error(
+                "Repeat toggle overlapped date end: " +
+                    JSON.stringify({ endRight: endR.right, repeatLeft: repR.left })
+            );
+        }
+    }
     repeatBtn.click();
     await waitFor(
         () => modal.textContent.includes("Repeat every"),
