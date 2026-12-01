@@ -1,0 +1,505 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Compact Multi-Create Form for Gantt & Calendar -->
+    <record id="complete_planning_slot_multi_create_form" model="ir.ui.view">
+        <field name="priority">40</field>
+        <field name="name">complete.planning.slot.form.multi.create</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <form string="Add Shifts">
+                <field invisible="True" name="company_id"/>
+                <field invisible="True" name="template_autocomplete_ids"/>
+                <group>
+                    <field domain="[('id', 'in', template_autocomplete_ids)]" options="{'no_create': True}" string="Shift Template" name="template_id"/>
+                    <field name="role_id"/>
+                    <field string="Allocated %" name="allocated_percentage"/>
+                    <field placeholder="Internal note..." name="name"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <!-- Full-Page Shift Form View -->
+    <record id="complete_planning_slot_form" model="ir.ui.view">
+        <field name="name">complete.planning.slot.form</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <form js_class="planning_form" string="Shift">
+                <div class="d-none">
+                    <field invisible="True" name="id"/>
+                    <field invisible="True" name="can_edit"/>
+                    <field invisible="True" name="is_assigned_to_user"/>
+                    <field invisible="True" name="is_past"/>
+                    <field invisible="True" name="is_users_role"/>
+                    <field invisible="True" name="allow_self_unassign"/>
+                    <field invisible="True" name="is_unassign_deadline_passed"/>
+                    <field invisible="True" name="request_to_switch"/>
+                    <field invisible="True" name="is_user_switching"/>
+                    <field invisible="True" name="request_to_switch_msg"/>
+                    <field invisible="True" name="overlap_slot_count"/>
+                    <field invisible="True" name="resources_without_correct_role_count"/>
+                    <field invisible="True" name="resources_without_correct_role"/>
+                    <field invisible="True" name="recurrency_id"/>
+                    <field invisible="True" name="confirm_delete"/>
+                    <field invisible="True" name="allow_template_creation"/>
+                    <field invisible="True" name="template_autocomplete_ids"/>
+                    <field invisible="True" name="end_datetime"/>
+                    <field invisible="True" name="company_id"/>
+                    <field invisible="True" name="user_ids"/>
+                </div>
+
+                <header>
+                    <button class="btn-primary" groups="planning.group_planning_manager" invisible="state != '1_draft' or not start_datetime or not end_datetime" name="action_send" string="Publish" type="object"/>
+                    <button class="btn-primary" groups="planning.group_planning_manager" invisible="start_datetime" name="action_plan_shift" string="Plan" type="object"/>
+                    <button class="btn-primary" invisible="state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or not is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
+                    <button class="btn-secondary" invisible="state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
+                    <button class="btn-secondary" invisible="state != '2_published' or is_past or allow_self_unassign or is_user_switching or not is_assigned_to_user" name="action_switch_shift" string="Request Replacement" type="object"/>
+                    <button class="btn-secondary" invisible="not is_user_switching" name="action_cancel_switch" string="Cancel Request" type="object"/>
+                    <button class="btn-secondary" invisible="state != '2_published' or is_past or not allow_self_unassign or is_unassign_deadline_passed or not is_assigned_to_user" name="action_self_unassign" string="Remove Myself" type="object"/>
+                    <field options="{'clickable': '1'}" statusbar_visible="1_draft,2_published" widget="statusbar" name="state"/>
+                </header>
+
+                <div class="alert alert-info d-flex align-items-center gap-3 mb-2 mx-3 mt-2 rounded" invisible="not recurrency_id or not can_edit" role="status">
+                    <span class="fw-semibold">Apply changes to:</span>
+                    <field class="mb-0" nolabel="1" options="{'horizontal': true}" widget="radio" name="recurrence_update"/>
+                </div>
+                <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-center gap-2 mb-2 mx-3 mt-2 rounded o_planning_conflict_banner" invisible="overlap_slot_count == 0 and not request_to_switch" role="alert">
+                    <field invisible="overlap_slot_count == 0" nolabel="1" widget="conflicting_slot_ids" name="conflicting_slot_ids"/>
+                    <span class="fw-medium" invisible="not request_to_switch">
+                        <field nolabel="1" readonly="1" name="request_to_switch_msg"/>
+                    </span>
+                </div>
+                <div class="alert alert-warning d-flex align-items-center justify-content-center gap-2 mb-2 mx-3 mt-2 rounded" groups="planning.group_planning_manager" invisible="resources_without_correct_role_count == 0" role="alert">
+                    <i class="oi" data-icon="warning" title="Warning"/>
+                    <span>
+                        Assigned resource(s) lack the selected shift role:
+                        <strong class="ms-1"><field nolabel="1" readonly="1" name="resources_without_correct_role"/></strong>
+                    </span>
+                </div>
+
+                <sheet>
+                    <div class="o_planning_template_bar mb-3" groups="planning.group_planning_manager" invisible="not can_edit">
+                        <field domain="[('id', 'in', template_autocomplete_ids)]" nolabel="1" options="{'badge_limit': 4}" widget="badges_many2one" name="template_id"/>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field context="{'show_job_title': True, 'add_materials_assigned_to_employees': True}" placeholder="Open Shift" readonly="not can_edit" string="Resources" widget="planning_many2many_avatar_resource" name="resource_ids"/>
+                            <field groups="base.group_multi_company" readonly="not can_edit" name="company_id"/>
+                        </group>
+                        <group>
+                            <label for="start_datetime" string="Date"/>
+                            <div class="d-flex align-items-center gap-2">
+                                <field class="flex-grow-1" options="{'end_date_field': 'end_datetime'}" readonly="not can_edit" widget="daterange" name="start_datetime"/>
+                                <field class="o_planning_repeat_toggle" groups="planning.group_planning_manager" invisible="not can_edit" nolabel="1" options="{'icon': 'repeat'}" string="Repeat" widget="boolean_icon" name="repeat"/>
+                            </div>
+
+                            <label for="repeat_interval" invisible="not repeat" string="Repeat every"/>
+                            <div class="o_row d-flex flex-wrap align-items-center gap-2" invisible="not repeat">
+                                <field class="oe_inline" nolabel="1" readonly="not can_edit" style="max-width: 54px;" name="repeat_interval"/>
+                                <field class="oe_inline" nolabel="1" readonly="not can_edit" name="repeat_unit"/>
+                                <field class="oe_inline" nolabel="1" readonly="not can_edit" name="repeat_type"/>
+                                <field class="oe_inline" invisible="repeat_type != 'until'" nolabel="1" readonly="not can_edit" required="repeat and repeat_type == 'until'" name="repeat_until"/>
+                                <field class="oe_inline" invisible="repeat_type != 'x_times'" nolabel="1" readonly="not can_edit" required="repeat and repeat_type == 'x_times'" style="max-width: 64px;" name="repeat_number"/>
+                            </div>
+
+                            <label for="allocated_hours" string="Allocated Time"/>
+                            <div class="o_row d-flex align-items-center gap-2">
+                                <field class="oe_inline" readonly="not can_edit" widget="float_time" name="allocated_hours"/>
+                                <span class="text-muted small" invisible="allocated_percentage == 100">
+                                    (<field class="oe_inline" nolabel="1" readonly="not can_edit" name="allocated_percentage"/>%)
+                                </span>
+                            </div>
+
+                            <field groups="planning.group_planning_manager" placeholder="e.g. Bartender" readonly="not can_edit" name="role_id"/>
+                        </group>
+                    </group>
+
+                    <field columns="2" hideAddButton="1" nolabel="1" name="slot_properties"/>
+
+                    <notebook>
+                        <page name="note" string="Note">
+                            <field nolabel="1" placeholder="Internal note..." readonly="not can_edit" name="name"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Dialog Shift Form View -->
+    <record id="complete_planning_slot_dialog_form" model="ir.ui.view">
+        <field name="mode">primary</field>
+        <field name="priority">25</field>
+        <field name="name">complete.planning.slot.form.dialog</field>
+        <field name="model">planning.slot</field>
+        <field ref="complete_planning_slot_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//header" position="replace">
+                <div class="d-flex justify-content-end mb-2 px-1">
+                    <field options="{'clickable': '1'}" statusbar_visible="1_draft,2_published" widget="statusbar" name="state"/>
+                </div>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <footer class="o_planning_dialog_footer">
+                    <button class="btn-primary" data-hotkey="q" groups="planning.group_planning_manager" invisible="not can_edit" special="save" string="Save"/>
+                    <button class="btn-primary" groups="planning.group_planning_manager" invisible="not can_edit or state != '1_draft' or not start_datetime or not end_datetime" name="action_send" string="Publish" type="object"/>
+                    <button class="btn-secondary" data-hotkey="x" groups="planning.group_planning_manager" invisible="not can_edit" special="cancel" string="Discard"/>
+                    <button class="btn-primary" invisible="can_edit or state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or not is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
+                    <button class="btn-secondary" invisible="can_edit or state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching or is_users_role" name="action_self_assign" string="Take Shift" type="object"/>
+                    <button class="btn-secondary" invisible="can_edit or state != '2_published' or is_past or allow_self_unassign or is_user_switching or not is_assigned_to_user" name="action_switch_shift" string="Request Replacement" type="object"/>
+                    <button class="btn-secondary" invisible="can_edit or not is_user_switching" name="action_cancel_switch" string="Cancel Request" type="object"/>
+                    <button class="btn-secondary" invisible="can_edit or state != '2_published' or is_past or not allow_self_unassign or is_unassign_deadline_passed or not is_assigned_to_user" name="action_self_unassign" string="Remove Myself" type="object"/>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Primary Planning Gantt View -->
+    <record id="complete_planning_slot_gantt" model="ir.ui.view">
+        <field name="name">complete.planning.slot.gantt</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <gantt color="color" date_start="start_datetime" date_stop="end_datetime" decoration-danger="overlap_slot_count &gt; 0" decoration-info="state == '1_draft'" decoration-warning="publication_warning or (request_to_switch and not is_past) or resources_without_correct_role_count &gt; 0" default_range="week" display_unavailability="1" form_view_id="%(planning.complete_planning_slot_dialog_form)d" js_class="planning_gantt" multi_create_view="planning.complete_planning_slot_multi_create_form" pill_label="True" precision="{'day': 'hour:full', 'week': 'day:half', 'month': 'day:half', 'year': 'month:full'}" progress_bar="resource_ids,role_id,department_id" sample="1" scales="day,week,month,year" schedule="1" string="Schedule" total_row="1">
+                <field invisible="1" name="name"/>
+                <field invisible="1" name="resource_ids"/>
+                <field invisible="1" name="role_id"/>
+                <field invisible="1" name="color"/>
+                <field invisible="1" name="state"/>
+                <field invisible="1" name="allocated_hours"/>
+                <field invisible="1" name="allocated_percentage"/>
+                <field invisible="1" name="publication_warning"/>
+                <field invisible="1" name="overlap_slot_count"/>
+                <field invisible="1" name="conflicting_slot_ids"/>
+                <field invisible="1" name="request_to_switch"/>
+                <field invisible="1" name="request_to_switch_msg"/>
+                <field invisible="1" name="is_past"/>
+                <field invisible="1" name="resources_without_correct_role"/>
+                <field invisible="1" name="resources_without_correct_role_count"/>
+                <field invisible="1" name="recurrency_id"/>
+                <field invisible="1" name="can_edit"/>
+                <popover>
+                    <field invisible="1" name="start_datetime"/>
+                    <field invisible="1" name="end_datetime"/>
+                    <field invisible="1" name="allocated_hours"/>
+                    <field invisible="1" name="overlap_slot_count"/>
+                    <field invisible="1" name="role_id"/>
+                    <field invisible="1" name="name"/>
+                    <field invisible="1" name="resource_ids"/>
+                    <field invisible="1" name="publication_warning"/>
+                    <field invisible="1" name="request_to_switch"/>
+                    <field invisible="1" name="request_to_switch_msg"/>
+                    <field invisible="1" name="resources_without_correct_role"/>
+                    <field invisible="1" name="resources_without_correct_role_count"/>
+                    <field invisible="1" name="recurrency_id"/>
+                    <field invisible="1" name="can_edit"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_planning_popover_card d-flex flex-column gap-1">
+                                <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap">
+                                    <div class="d-flex align-items-center gap-1 fw-semibold">
+                                        <i class="oi text-muted" data-icon="calendar_today" style="font-size: 15px;" title="Planned Date"/>
+                                        <field options="{'end_date_field': 'end_datetime'}" widget="planned_date_range_with_allocated_hours" name="start_datetime"/>
+                                    </div>
+                                    <span class="badge rounded-pill o_planning_conflict_badge" t-if="record.overlap_slot_count.raw_value &gt; 0">
+                                        <t t-out="record.overlap_slot_count.raw_value"/> conflicts
+                                    </span>
+                                </div>
+                                <div class="d-flex align-items-center gap-1 text-body" t-if="record.role_id.raw_value">
+                                    <i class="oi text-muted" data-icon="verified" style="font-size: 15px;" title="Role"/>
+                                    <field name="role_id"/>
+                                </div>
+                                <div class="d-flex align-items-start gap-1 text-muted small" t-if="record.name.raw_value">
+                                    <i class="oi mt-1" data-icon="chat_bubble_outline" style="font-size: 14px;" title="Note"/>
+                                    <span class="text-truncate"><field name="name"/></span>
+                                </div>
+                                <div class="small text-warning d-flex align-items-center gap-1" t-if="record.publication_warning.raw_value">
+                                    <i class="oi" data-icon="warning" style="font-size: 14px;" title="Warning"/>
+                                    <span>Modified since last publication</span>
+                                </div>
+                                <div class="small text-warning d-flex align-items-center gap-1" t-if="record.request_to_switch.raw_value">
+                                    <i class="oi" data-icon="swap_horiz" style="font-size: 14px;" title="Replacement Requested"/>
+                                    <field readonly="True" name="request_to_switch_msg"/>
+                                </div>
+                                <div class="small text-warning d-flex align-items-center gap-1" t-if="record.resources_without_correct_role_count.raw_value &gt; 0">
+                                    <i class="oi" data-icon="warning" style="font-size: 14px;" title="Role Mismatch"/>
+                                    <span>Role mismatch: <field readonly="True" name="resources_without_correct_role"/></span>
+                                </div>
+                                <div class="d-flex justify-content-end mt-1">
+                                    <field context="{'add_materials_assigned_to_employees': True}" widget="planning_many2many_avatar_resource" name="resource_ids"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- Planning Calendar View -->
+    <record id="complete_planning_slot_calendar" model="ir.ui.view">
+        <field name="name">complete.planning.slot.calendar</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <calendar color="color" date_start="start_datetime" date_stop="end_datetime" event_open_popup="true" form_view_id="%(planning.complete_planning_slot_dialog_form)d" js_class="planning_calendar" mode="week" multi_create_view="planning.complete_planning_slot_multi_create_form" quick_create="false" schedule="1" string="Planning">
+                <field invisible="True" name="is_hatched"/>
+                <field invisible="True" name="state"/>
+                <field invisible="True" name="color"/>
+                <field invisible="True" name="recurrency_id"/>
+                <field invisible="True" name="can_edit"/>
+                <field invisible="True" name="allocated_hours"/>
+                <field avatar_field="avatar_128" filter_field="checked" filters="1" string="Resources" write_field="resource_id" write_model="planning.calendar.resource" name="resource_ids"/>
+                <field options="{'icon': 'verified'}" name="role_id"/>
+                <field invisible="not name" options="{'icon': 'chat_bubble_outline'}" name="name"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Planning Shifts List View -->
+    <record id="complete_planning_slot_list" model="ir.ui.view">
+        <field name="name">complete.planning.slot.list</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <list js_class="planning_tree" multi_edit="1" sample="1" string="Shifts">
+                <header>
+                    <button class="btn-primary" groups="planning.group_planning_manager" name="action_planning_publish_and_send" string="Publish" type="object"/>
+                </header>
+                <field column_invisible="True" name="end_datetime"/>
+                <field column_invisible="True" name="allocated_hours"/>
+                <field column_invisible="True" name="recurrency_id"/>
+                <field column_invisible="True" name="can_edit"/>
+                <field column_invisible="True" name="is_assigned_to_user"/>
+                <field column_invisible="True" name="is_past"/>
+                <field column_invisible="True" name="is_users_role"/>
+                <field column_invisible="True" name="allow_self_unassign"/>
+                <field column_invisible="True" name="is_unassign_deadline_passed"/>
+                <field column_invisible="True" name="request_to_switch"/>
+                <field column_invisible="True" name="is_user_switching"/>
+                <field column_invisible="True" name="user_ids"/>
+                <field options="{'end_date_field': 'end_datetime'}" string="Planned Date" widget="planned_date_range_with_allocated_hours" name="start_datetime"/>
+                <field context="{'add_materials_assigned_to_employees': True}" placeholder="Open Shift" string="Resources" widget="planning_many2many_avatar_resource" name="resource_ids"/>
+                <field string="Role" name="role_id"/>
+                <field groups="base.group_multi_company" optional="hide" name="company_id"/>
+                <field optional="hide" string="Note" name="name"/>
+                <field decoration-muted="state == '1_draft'" decoration-success="state == '2_published'" optional="hide" string="Status" widget="badge" name="state"/>
+                <button class="btn-link o_planning_action_link" invisible="can_edit or state != '2_published' or is_past or (resource_ids and not request_to_switch) or is_user_switching" name="action_self_assign" string="Take Shift" type="object"/>
+                <button class="btn-link o_planning_action_link" invisible="can_edit or state != '2_published' or is_past or allow_self_unassign or is_user_switching or not is_assigned_to_user" name="action_switch_shift" string="Request Replacement" type="object"/>
+                <button class="btn-link o_planning_action_link" invisible="can_edit or not is_user_switching" name="action_cancel_switch" string="Cancel Request" type="object"/>
+                <button class="btn-link o_planning_action_link" invisible="can_edit or state != '2_published' or is_past or not allow_self_unassign or is_unassign_deadline_passed or not is_assigned_to_user" name="action_self_unassign" string="Remove Myself" type="object"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Planning Day-Grouped Kanban View -->
+    <record id="complete_planning_slot_kanban" model="ir.ui.view">
+        <field name="name">complete.planning.slot.kanban</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <kanban class="o_planning_slot_kanban" default_group_by="start_datetime:day" highlight_color="color" js_class="planning_kanban" sample="1">
+                <field invisible="True" name="id"/>
+                <field invisible="True" name="color"/>
+                <field invisible="True" name="state"/>
+                <field invisible="True" name="start_datetime"/>
+                <field invisible="True" name="end_datetime"/>
+                <field invisible="True" name="allocated_hours"/>
+                <field invisible="True" name="role_id"/>
+                <field invisible="True" name="name"/>
+                <field invisible="True" name="resource_ids"/>
+                <field invisible="True" name="recurrency_id"/>
+                <templates>
+                    <t class="o_planning_shift_card" t-name="card">
+                        <div class="d-flex flex-column gap-1">
+                            <div class="fw-semibold text-body">
+                                <field options="{'end_date_field': 'end_datetime'}" widget="planned_date_range_with_allocated_hours" name="start_datetime"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-1 small text-body" t-if="record.role_id.raw_value">
+                                <i class="oi text-muted" data-icon="verified" style="font-size: 14px;" title="Role"/>
+                                <field name="role_id"/>
+                            </div>
+                            <div class="d-flex align-items-start gap-1 small text-muted" t-if="record.name.raw_value">
+                                <i class="oi mt-1" data-icon="chat_bubble_outline" style="font-size: 14px;" title="Note"/>
+                                <span class="text-truncate"><field name="name"/></span>
+                            </div>
+                            <footer class="d-flex justify-content-end pt-1">
+                                <field readonly="True" widget="planning_many2many_avatar_resource" name="resource_ids"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Slot Pivot & Graph Views -->
+    <record id="complete_planning_slot_pivot" model="ir.ui.view">
+        <field name="name">complete.planning.slot.pivot</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <pivot js_class="planning_pivot" sample="1" string="Planning">
+                <field interval="month" type="row" name="start_datetime"/>
+                <field type="measure" widget="float_time" name="allocated_hours"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="complete_planning_slot_graph" model="ir.ui.view">
+        <field name="name">complete.planning.slot.graph</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <graph js_class="planning_graph" sample="1" stacked="True" string="Planning" type="bar">
+                <field interval="month" name="start_datetime"/>
+                <field name="resource_ids"/>
+                <field type="measure" name="allocated_hours"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Search View -->
+    <record id="complete_planning_slot_search" model="ir.ui.view">
+        <field name="name">complete.planning.slot.search</field>
+        <field name="model">planning.slot</field>
+        <field type="xml" name="arch">
+            <search string="Planning">
+                <field name="resource_ids"/>
+                <field name="role_id"/>
+                <field name="name"/>
+                <filter context="{'planning_open_shifts_filter': True}" domain="[('resource_ids', '=', False)]" name="open_shifts" string="Open Shifts"/>
+                <filter domain="[('user_ids', 'in', [uid])]" name="my_shifts" string="My Shifts"/>
+                <filter domain="[('manager_id.user_id', '=', uid)]" name="my_team" string="My Team"/>
+                <filter domain="[('switch_employee_ids', '!=', False), ('end_datetime', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]" groups="!planning.group_planning_manager" name="replacement_requests" string="Replacement Requests"/>
+                <filter domain="[('is_users_role', '=', True)]" name="my_roles" string="My Roles"/>
+                <filter context="{'planning_needs_attention': True}" domain="['|', ('overlap_slot_count', '&gt;', 0), '&amp;', ('switch_employee_ids', '!=', False), ('end_datetime', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]" groups="planning.group_planning_manager" name="needs_attention" string="Needs Attention"/>
+                <separator/>
+                <filter domain="[('resource_ids.resource_type', '=', 'user')]" name="employees" string="Employees"/>
+                <filter domain="[('resource_ids.resource_type', '=', 'material')]" name="materials" string="Materials"/>
+                <separator/>
+                <filter domain="[('state', '=', '1_draft')]" groups="planning.group_planning_manager" name="draft" string="Draft"/>
+                <filter domain="[('state', '=', '2_published')]" groups="planning.group_planning_manager" name="published" string="Published"/>
+                <separator/>
+                <filter date="start_datetime" default_period="today" name="start_date_today" string="Start Date"/>
+                <filter date="end_datetime" name="end_date" string="End Date"/>
+                <group>
+                    <filter context="{'group_by': 'resource_ids'}" name="group_by_resource" string="Resources"/>
+                    <filter context="{'group_by': 'role_id'}" name="group_by_role" string="Role"/>
+                    <filter context="{'group_by': 'start_datetime:day'}" name="group_by_start_date" string="Start Date"/>
+                    <filter context="{'group_by': 'slot_properties'}" name="group_by_properties" string="Properties"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Primary Window Actions -->
+    <record id="planning_action_schedule_by_resource" model="ir.actions.act_window">
+        <field name="path">planning</field>
+        <field name="context">{'search_default_group_by_resource': 1, 'planning_expand_resource': 1}</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
+        <field name="name">Schedule by Resource</field>
+        <field name="mobile_view_mode">calendar</field>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">Schedule your first shift</p>
+            <p>Assign human employees or materials across the week, publish schedules, and detect conflicts automatically.</p>
+        </field>
+    </record>
+
+    <record id="planning_action_schedule_by_role" model="ir.actions.act_window">
+        <field name="path">planning-by-role</field>
+        <field name="context">{'search_default_group_by_role': 1, 'search_default_group_by_resource': 2, 'planning_expand_role': 1}</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
+        <field name="name">Schedule by Role</field>
+        <field name="mobile_view_mode">calendar</field>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">Plan shifts grouped by role</p>
+            <p>Monitor role demand and assign qualified resources across every shift.</p>
+        </field>
+    </record>
+
+    <record id="planning_action_my_calendar" model="ir.actions.act_window">
+        <field name="path">my-planning</field>
+        <field name="context">{'search_default_my_shifts': 1, 'search_default_start_date_today': 1, 'my_planning_action': 1}</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">calendar,gantt,list,kanban,form</field>
+        <field name="name">My Planning</field>
+        <field name="mobile_view_mode">kanban</field>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">No shifts scheduled yet</p>
+            <p>Your published shifts and available open shifts will appear here.</p>
+        </field>
+    </record>
+
+    <record id="planning_action_open_shift" model="ir.actions.act_window">
+        <field name="context">{'search_default_group_by_resource': 1, 'search_default_open_shifts': 1, 'search_default_my_shifts': 1, 'search_default_replacement_requests': 1, 'my_planning_action': 1}</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">gantt,calendar,list,form</field>
+        <field name="name">My Planning</field>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">No shifts in this window</p>
+            <p>Review your assigned shifts, claim open shifts, or request a colleague replacement.</p>
+        </field>
+    </record>
+
+    <record id="planning_action_open_shifts" model="ir.actions.act_window">
+        <field name="path">open-shifts</field>
+        <field name="context">{'search_default_open_shifts': 1, 'search_default_group_by_role': 1}</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">calendar,gantt,list,kanban,pivot,graph,form</field>
+        <field name="name">Open Shifts</field>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">All shifts are assigned</p>
+            <p>Unassigned open shifts appear here for self-assignment or automatic scheduling.</p>
+        </field>
+    </record>
+
+    <!-- Contextual Server Actions on Shifts -->
+    <record id="action_planning_slot_publish_and_send" model="ir.actions.server">
+        <field name="code">records.action_planning_publish_and_send()</field>
+        <field eval="[(4, ref('planning.group_planning_manager'))]" name="group_ids"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field ref="model_planning_slot" name="binding_model_id"/>
+        <field name="name">Publish &amp; Send</field>
+        <field ref="model_planning_slot" name="model_id"/>
+        <field name="state">code</field>
+    </record>
+
+    <record id="action_planning_slot_send" model="ir.actions.server">
+        <field name="code">records.action_send()</field>
+        <field eval="[(4, ref('planning.group_planning_manager'))]" name="group_ids"/>
+        <field name="binding_view_types">form</field>
+        <field ref="model_planning_slot" name="binding_model_id"/>
+        <field name="name">Send</field>
+        <field ref="model_planning_slot" name="model_id"/>
+        <field name="state">code</field>
+    </record>
+
+    <record id="action_planning_slot_reset_draft" model="ir.actions.server">
+        <field name="code">records.action_unpublish()</field>
+        <field eval="[(4, ref('planning.group_planning_manager'))]" name="group_ids"/>
+        <field name="binding_view_types">list,kanban,form</field>
+        <field ref="model_planning_slot" name="binding_model_id"/>
+        <field name="name">Reset to Draft</field>
+        <field ref="model_planning_slot" name="model_id"/>
+        <field name="state">code</field>
+    </record>
+
+    <record id="action_planning_slot_auto_plan" model="ir.actions.server">
+        <field name="code">action = records.auto_plan_id()</field>
+        <field eval="[(4, ref('planning.group_planning_manager'))]" name="group_ids"/>
+        <field name="binding_view_types">form</field>
+        <field ref="model_planning_slot" name="binding_model_id"/>
+        <field name="name">Auto Plan</field>
+        <field ref="model_planning_slot" name="model_id"/>
+        <field name="state">code</field>
+    </record>
+
+    <record id="action_planning_slot_save_template" model="ir.actions.server">
+        <field name="code">records.action_save_template()</field>
+        <field eval="[(4, ref('planning.group_planning_manager'))]" name="group_ids"/>
+        <field name="binding_view_types">form</field>
+        <field ref="model_planning_slot" name="binding_model_id"/>
+        <field name="name">Save Template</field>
+        <field ref="model_planning_slot" name="model_id"/>
+        <field name="state">code</field>
+    </record>
+</odoo>

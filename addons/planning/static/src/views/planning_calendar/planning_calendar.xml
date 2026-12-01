@@ -1,0 +1,87 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="planning.PlanningCalendarButtons">
+        <div class="d-flex align-items-center gap-1 o_planning_calendar_buttons">
+            <t t-if="this.planningState.isManager">
+                <t t-if="this.uiService.isSmall">
+                    <button
+                        type="button"
+                        class="btn btn-primary o_planning_cal_publish"
+                        data-hotkey="w"
+                        t-on-click="this.onPublish"
+                    >Publish</button>
+                    <Dropdown>
+                        <button
+                            type="button"
+                            class="btn btn-secondary px-2 o_planning_cal_mobile_menu"
+                            title="Actions"
+                            aria-label="Actions"
+                        >
+                            <i class="oi" data-icon="arrow_drop_down"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem t-if="this.showCopyPrevious" onSelected="() => this.onCopyPreviousWeek()">
+                                Copy previous week
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.onAutoPlan()">
+                                Auto Plan
+                            </DropdownItem>
+                            <DropdownItem t-if="this.showPrint" onSelected="() => this.onPrint()">
+                                Print
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                </t>
+                <t t-else="">
+                    <button
+                        t-if="this.showCopyPrevious"
+                        type="button"
+                        class="btn btn-primary o_planning_cal_copy_prev"
+                        t-on-click="this.onCopyPreviousWeek"
+                    >Copy previous</button>
+                    <button
+                        t-if="this.showPublish"
+                        type="button"
+                        class="btn btn-primary o_planning_cal_publish"
+                        data-hotkey="w"
+                        t-on-click="this.onPublish"
+                    >Publish</button>
+                    <button
+                        t-if="this.showPrint"
+                        type="button"
+                        class="btn btn-secondary o_planning_cal_print"
+                        t-on-click="this.onPrint"
+                    >Print</button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_planning_cal_auto_plan"
+                        t-on-click="this.onAutoPlan"
+                    >Auto Plan</button>
+                </t>
+            </t>
+            <t t-elif="this.showPrint">
+                <button
+                    type="button"
+                    class="btn btn-secondary o_planning_cal_print"
+                    t-on-click="this.onPrint"
+                >Print</button>
+            </t>
+        </div>
+    </t>
+
+    <t t-name="planning.PlanningCalendarSidePanel" t-inherit="web.CalendarSidePanel" t-inherit-mode="primary">
+        <xpath expr="//ScheduleSection" position="after">
+            <div t-if="this.isManager" class="o_planning_calendar_legend">
+                <span class="o_planning_legend_item">
+                    <span class="o_planning_legend_swatch o_published"/>
+                    <span>Published</span>
+                </span>
+                <span class="o_planning_legend_item">
+                    <span class="o_planning_legend_swatch o_draft"/>
+                    <span>Draft</span>
+                </span>
+            </div>
+        </xpath>
+    </t>
+</templates>

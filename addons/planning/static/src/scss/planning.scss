@@ -1,0 +1,266 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Planning Application Light Styles (01-22) */
+.o_planning_action_link,
+.o_list_renderer button.o_planning_action_link {
+    color: #017e84 !important;
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+        color: #016065 !important;
+        text-decoration: underline;
+    }
+}
+
+.o_planning_material_icon {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Gantt Planning Row Headers: Employee Avatar + Job Title & Material Wrench (01, 02) */
+.o_planning_gantt_view {
+    .o_planning_row_identity {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+    }
+
+    .o_planning_row_avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        object-fit: cover;
+        flex-shrink: 0;
+        cursor: pointer;
+    }
+
+    .o_planning_row_wrench {
+        width: 24px;
+        height: 24px;
+        border-radius: 5px;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        &.o_clickable {
+            cursor: pointer;
+        }
+    }
+
+    .o_planning_row_title_wrap {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        min-width: 0;
+        overflow: hidden;
+
+        .o_planning_row_name {
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .o_planning_row_sub {
+            color: #6c757d;
+            font-weight: 400;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-size: 12px;
+        }
+    }
+
+    /* Needs Attention / Shifts Planned highlight dimming (spec.md S1) */
+    .o_tl_pill.o_planning_dimmed {
+        opacity: 0.25 !important;
+    }
+
+    /* Overtime / under-planned group pill coloring (spec.md S2) */
+    .o_tl_group_pill {
+        &.o_planning_gp_success {
+            background-color: rgba(25, 135, 84, 0.16);
+            border-color: #198754;
+            color: #146c43;
+        }
+
+        &.o_planning_gp_warning {
+            background-color: rgba(245, 158, 11, 0.18);
+            border-color: #d97706;
+            color: #92400e;
+        }
+
+        &.o_planning_gp_danger {
+            background-color: rgba(220, 53, 69, 0.16);
+            border-color: #dc3545;
+            color: #b02a37;
+        }
+    }
+
+    /* Shift Split Tool Scissors Overlay (R6) */
+    .o_planning_split_tool {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        pointer-events: none;
+        z-index: 25;
+
+        .o_planning_split_line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            border-left: 2px dashed #212529;
+        }
+
+        .o_planning_split_scissors {
+            position: absolute;
+            top: 50%;
+            left: -9px;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: #ffffff;
+            color: #212529;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+        }
+    }
+
+    /* Desktop Drag Ctrl-Duplicate Hint Banner (S1) */
+    .o_planning_ctrl_hint {
+        background: #e7f5ff;
+        color: #1864ab;
+        border: 1px solid #a5d8ff;
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-size: 12px;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    /* Total row progress bar (09-employee-my-planning-gantt.png) */
+    .o_tl_total_row .o_tl_row_header {
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 2px;
+    }
+}
+
+/* Gantt Shift Popover Card (03-gantt-shift-popover.png) */
+.o_planning_conflict_badge {
+    background-color: #714b67 !important;
+    color: #ffffff !important;
+    font-weight: 600;
+    font-size: 11px;
+    padding: 4px 8px;
+}
+
+.o_planning_popover_footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+
+    .o_planning_popover_delete {
+        margin-left: auto;
+        width: 32px;
+        height: 30px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+/* Shift Form Template Quick-Fill Pills & Conflict Banner (05, 06, 20) */
+.o_planning_template_bar .o_field_badges_many2one .btn,
+.o_planning_template_bar .badge {
+    border-radius: 6px;
+}
+
+.o_planning_conflict_banner {
+    background-color: #fff3cd;
+    border-color: #ffe69c;
+    color: #664d03;
+}
+
+.o_planning_repeat_toggle .btn.btn-primary,
+.o_planning_repeat_toggle .btn.active {
+    background-color: #714b67;
+    border-color: #714b67;
+    color: #ffffff;
+}
+
+/* Calendar Sidebar Published / Draft Legend (12-shifts-calendar.png) */
+.o_planning_calendar_legend {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 0 4px;
+    margin-top: 10px;
+    border-top: 1px solid #dee2e6;
+    font-size: 13px;
+
+    .o_planning_legend_item {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .o_planning_legend_swatch {
+        width: 18px;
+        height: 12px;
+        border-radius: 3px;
+        display: inline-block;
+
+        &.o_published {
+            background-color: #714b67;
+        }
+
+        &.o_draft {
+            background-color: #714b67;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(255, 255, 255, 0.55) 0,
+                rgba(255, 255, 255, 0.55) 3px,
+                transparent 3px,
+                transparent 6px
+            );
+        }
+    }
+}
+
+/* Mobile My Planning Day-Grouped Kanban Cards (22-my-planning-mobile.mobile.png) */
+.o_planning_slot_kanban {
+    .o_kanban_record:not(.o_kanban_ghost) {
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+        padding: 12px 14px;
+        background: #ffffff;
+    }
+
+    .o_kanban_record.o_kanban_ghost {
+        display: none !important;
+    }
+}

@@ -1,0 +1,68 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Configuration -> Settings -> Planning (zero out-of-scope toggles) -->
+    <record id="res_config_settings_view_form_planning" model="ir.ui.view">
+        <field name="name">complete.res.config.settings.form.inherit.planning</field>
+        <field name="model">res.config.settings</field>
+        <field ref="base.res_config_settings_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//form" position="inside">
+                <app data-string="Planning" string="Planning" name="planning" logo="/base/static/img/icons/planning.png" groups="planning.group_planning_manager">
+                    <block title="Planning" name="planning_settings_block">
+                        <setting id="planning_shift_changes_setting" string="Shift Changes" help="Choose whether employees request colleagues to cover a shift or unassign themselves directly">
+                            <div class="content-group mt-2">
+                                <div class="mb-1 text-muted">Allow employees to:</div>
+                                <field widget="radio" name="planning_employee_unavailabilities"/>
+                                <div class="mt-3 d-flex flex-wrap align-items-center gap-2" invisible="planning_employee_unavailabilities != 'unassign'">
+                                    <span>Employees can no longer remove themselves</span>
+                                    <field class="oe_inline text-center" style="max-width: 64px;" name="planning_self_unassign_days_before"/>
+                                    <span>days before the shift starts.</span>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="planning_recurring_horizon_setting" string="Recurring Shifts" groups="base.group_no_one">
+                            <div class="content-group mt-2 d-flex align-items-center gap-2">
+                                <span>Generate shifts</span>
+                                <field class="oe_inline text-center" style="max-width: 64px;" name="planning_generation_interval"/>
+                                <span>months ahead</span>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="planning_action_settings" model="ir.actions.act_window">
+        <field name="context">{'module': 'planning', 'bin_size': False}</field>
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+    </record>
+
+    <!-- Application Menu Hierarchy -->
+    <menuitem id="planning_menu_root" name="Planning" sequence="130" web_icon="base,static/img/icons/planning.png" groups="base.group_user"/>
+
+    <!-- Schedule (Administrator) -->
+    <menuitem id="planning_menu_schedule" name="Schedule" parent="planning_menu_root" sequence="10" groups="planning.group_planning_manager"/>
+    <menuitem id="planning_menu_schedule_by_resource" name="By Resource" parent="planning_menu_schedule" action="planning_action_schedule_by_resource" sequence="10" groups="planning.group_planning_manager"/>
+    <menuitem id="planning_menu_schedule_by_role" name="By Role" parent="planning_menu_schedule" action="planning_action_schedule_by_role" sequence="20" groups="planning.group_planning_manager"/>
+
+    <!-- Planning (All Internal Users) -->
+    <menuitem id="planning_menu_planning" name="Planning" parent="planning_menu_root" sequence="20" groups="base.group_user"/>
+    <menuitem id="planning_menu_my_planning" name="My Planning" parent="planning_menu_planning" action="planning_action_my_calendar" sequence="10" groups="base.group_user"/>
+    <menuitem id="planning_menu_all_planning" name="All Planning" parent="planning_menu_planning" action="planning_action_schedule_by_resource" sequence="20" groups="planning.group_planning_user"/>
+
+    <!-- Reporting (Administrator) -->
+    <menuitem id="planning_menu_reporting" name="Reporting" parent="planning_menu_root" sequence="30" groups="planning.group_planning_manager"/>
+    <menuitem id="planning_menu_reporting_analysis" name="Planning Analysis" parent="planning_menu_reporting" action="planning_report_action_analysis" sequence="10" groups="planning.group_planning_manager"/>
+
+    <!-- Configuration (Administrator) -->
+    <menuitem id="planning_menu_configuration" name="Configuration" parent="planning_menu_root" sequence="40" groups="planning.group_planning_manager"/>
+    <menuitem id="planning_menu_settings" name="Settings" parent="planning_menu_configuration" action="planning_action_settings" sequence="10" groups="base.group_system"/>
+    <menuitem id="planning_menu_employees" name="Employees" parent="planning_menu_configuration" action="hr.open_view_employee_list_my" sequence="20" groups="planning.group_planning_manager"/>
+    <menuitem id="planning_menu_materials" name="Materials" parent="planning_menu_configuration" action="planning_action_resources" sequence="30" groups="planning.group_planning_manager"/>
+    <menuitem id="planning_menu_roles" name="Roles" parent="planning_menu_configuration" action="planning_action_roles" sequence="40" groups="planning.group_planning_manager"/>
+    <menuitem id="planning_menu_shift_templates" name="Shift Templates" parent="planning_menu_configuration" action="planning_action_shift_template" sequence="50" groups="planning.group_planning_manager"/>
+</odoo>

@@ -1,0 +1,58 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="planning.RecurrenceScopeDialog">
+        <Dialog title="this.props.title" size="'sm'">
+            <div class="d-flex flex-column gap-2 py-1">
+                <p class="mb-2 text-muted" t-out="this.props.body"/>
+                <div class="form-check">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        name="planning_recurrence_scope"
+                        id="planning_scope_this"
+                        value="this"
+                        t-att-checked="this.state.scope === 'this'"
+                        t-on-change="() => this.state.scope = 'this'"
+                    />
+                    <label class="form-check-label" for="planning_scope_this">This shift</label>
+                </div>
+                <div class="form-check">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        name="planning_recurrence_scope"
+                        id="planning_scope_subsequent"
+                        value="subsequent"
+                        t-att-checked="this.state.scope === 'subsequent'"
+                        t-on-change="() => this.state.scope = 'subsequent'"
+                    />
+                    <label class="form-check-label" for="planning_scope_subsequent">This and following shifts</label>
+                </div>
+                <div class="form-check">
+                    <input
+                        class="form-check-input"
+                        type="radio"
+                        name="planning_recurrence_scope"
+                        id="planning_scope_all"
+                        value="all"
+                        t-att-checked="this.state.scope === 'all'"
+                        t-on-change="() => this.state.scope = 'all'"
+                    />
+                    <label class="form-check-label" for="planning_scope_all">All shifts</label>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    t-att-class="this.props.confirmClass || 'btn btn-primary'"
+                    t-on-click="this.onConfirm"
+                    t-out="this.props.confirmLabel || 'Confirm'"
+                />
+                <button type="button" class="btn btn-secondary" t-on-click="this.onCancel">
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

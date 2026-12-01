@@ -18,21 +18,33 @@ class TestPlanningApp(TransactionCase):
         self.assertEqual(module.author, "Complete contributors")
         self.assertTrue(module.application)
 
-    def test_bundled_dependencies_and_models_are_active(self):
-        expected_deps = [
-            "complete_planning",
-        ]
-        installed = set(
-            self.env["ir.module.module"]
-            .search([("name", "in", expected_deps), ("state", "=", "installed")])
-            .mapped("name")
-        )
-        self.assertEqual(installed, set(expected_deps))
-
+    def test_standalone_models_menus_and_actions_are_active(self):
         expected_models = [
-            "complete.planning.slot",
-            "complete.planning.role",
+            "planning.role",
+            "planning.slot.template",
+            "planning.recurrency",
+            "planning.planning",
+            "planning.calendar.resource",
+            "planning.slot",
+            "planning.analysis.report",
+            "planning.send",
         ]
         for model_name in expected_models:
             self.assertIn(model_name, self.env, f"Missing model {model_name}")
             self.assertGreaterEqual(self.env[model_name].search_count([]), 0)
+
+        for xmlid in (
+            "planning.planning_menu_root",
+            "planning.planning_action_schedule_by_resource",
+            "planning.planning_action_schedule_by_role",
+            "planning.planning_action_my_calendar",
+            "planning.planning_action_open_shift",
+            "planning.planning_report_action_analysis",
+            "planning.planning_action_roles",
+            "planning.planning_action_shift_template",
+            "planning.planning_action_resources",
+            "planning.planning_action_settings",
+            "planning.planning_send_action",
+            "planning.report_planning_slot",
+        ):
+            self.assertTrue(self.env.ref(xmlid, raise_if_not_found=False), f"Missing {xmlid}")

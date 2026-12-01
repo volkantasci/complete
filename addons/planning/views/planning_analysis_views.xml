@@ -1,0 +1,68 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_planning_analysis_pivot" model="ir.ui.view">
+        <field name="name">complete.planning.analysis.report.pivot</field>
+        <field name="model">planning.analysis.report</field>
+        <field type="xml" name="arch">
+            <pivot js_class="planning_slot_analysis_pivot" sample="1" string="Planning Analysis">
+                <field interval="month" type="row" name="start_datetime"/>
+                <field type="measure" widget="float_time" name="allocated_hours"/>
+                <field type="measure" name="allocated_percentage"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="complete_planning_analysis_graph" model="ir.ui.view">
+        <field name="name">complete.planning.analysis.report.graph</field>
+        <field name="model">planning.analysis.report</field>
+        <field type="xml" name="arch">
+            <graph js_class="planning_slot_analysis_graph" sample="1" stacked="True" string="Planning Analysis" type="bar">
+                <field interval="month" name="start_datetime"/>
+                <field name="resource_ids"/>
+                <field type="measure" name="allocated_hours"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="complete_planning_analysis_search" model="ir.ui.view">
+        <field name="name">complete.planning.analysis.report.search</field>
+        <field name="model">planning.analysis.report</field>
+        <field type="xml" name="arch">
+            <search string="Planning Analysis">
+                <field name="resource_ids"/>
+                <field name="role_id"/>
+                <field name="name"/>
+                <filter domain="[('resource_ids', '=', False)]" name="open_shifts" string="Open Shifts"/>
+                <filter domain="[('user_ids', 'in', [uid])]" name="my_shifts" string="My Shifts"/>
+                <filter domain="[('manager_id.user_id', '=', uid)]" name="my_team" string="My Team"/>
+                <separator/>
+                <filter domain="[('resource_ids.resource_type', '=', 'user')]" name="employees" string="Employees"/>
+                <filter domain="[('resource_ids.resource_type', '=', 'material')]" name="materials" string="Materials"/>
+                <separator/>
+                <filter domain="[('state', '=', '1_draft')]" name="draft" string="Draft"/>
+                <filter domain="[('state', '=', '2_published')]" name="published" string="Published"/>
+                <separator/>
+                <filter date="start_datetime" name="start_date" string="Start Date"/>
+                <filter date="end_datetime" name="end_date" string="End Date"/>
+                <group>
+                    <filter context="{'group_by': 'resource_ids'}" name="group_resource" string="Resources"/>
+                    <filter context="{'group_by': 'role_id'}" name="group_role" string="Role"/>
+                    <filter context="{'group_by': 'department_id'}" name="group_department" string="Department"/>
+                    <filter context="{'group_by': 'start_datetime:month'}" name="group_start_date" string="Start Date"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="planning_report_action_analysis" model="ir.actions.act_window">
+        <field name="view_mode">pivot,graph</field>
+        <field name="name">Planning Analysis</field>
+        <field name="res_model">planning.analysis.report</field>
+        <field name="path">planning-analysis</field>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">No shifts to analyze yet</p>
+            <p>Schedule shifts across your resources to track planned hours by month, team, or role.</p>
+        </field>
+    </record>
+</odoo>

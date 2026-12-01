@@ -1,0 +1,61 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_planning_send_form" model="ir.ui.view">
+        <field name="name">complete.planning.send.form</field>
+        <field name="model">planning.send</field>
+        <field type="xml" name="arch">
+            <form string="Publish &amp; Send the Schedule">
+                <field invisible="True" name="end_datetime"/>
+                <group>
+                    <label for="start_datetime" string="Period"/>
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <field class="flex-grow-1" options="{'end_date_field': 'end_datetime'}" widget="daterange" name="start_datetime"/>
+                        <div class="d-inline-flex align-items-center gap-2 text-nowrap">
+                            <field class="mb-0" nolabel="1" name="include_unassigned"/>
+                            <label class="mb-0" for="include_unassigned" string="Include Open Shifts"/>
+                        </div>
+                    </div>
+                    <field placeholder="Select employees to notify..." string="Employees" widget="many2many_avatar_employee" name="employee_ids"/>
+                </group>
+                <field nolabel="1" placeholder="Additional message included in the email sent to your employees" name="note"/>
+                <footer>
+                    <button class="btn-primary" data-hotkey="q" name="action_check_emails" string="Publish &amp; Send" type="object"/>
+                    <button class="btn-secondary" data-hotkey="x" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="complete_planning_send_missing_email_form" model="ir.ui.view">
+        <field name="priority">30</field>
+        <field name="name">complete.planning.send.missing.email.form</field>
+        <field name="model">planning.send</field>
+        <field type="xml" name="arch">
+            <form string="No Email Address for Some Employees">
+                <p class="text-muted">
+                    Some scheduled employees do not have a work email address configured. Enter their
+                    addresses below or continue to publish without emailing them.
+                </p>
+                <field nolabel="1" name="employees_no_email">
+                    <list create="0" delete="0" editable="bottom">
+                        <field readonly="True" name="name"/>
+                        <field placeholder="employee@company.com" name="work_email"/>
+                    </list>
+                </field>
+                <footer>
+                    <button class="btn-primary" data-hotkey="q" name="action_send" string="Save &amp; Send Schedule" type="object"/>
+                    <button class="btn-secondary" data-hotkey="x" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="planning_send_action" model="ir.actions.act_window">
+        <field name="target">new</field>
+        <field name="view_mode">form</field>
+        <field ref="complete_planning_send_form" name="view_id"/>
+        <field name="name">Publish &amp; Send the Schedule</field>
+        <field name="res_model">planning.send</field>
+    </record>
+</odoo>

@@ -1,0 +1,70 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+/* Planning Dark Theme Overrides (19-gantt-dark.png, 20-shift-modal-dark.png) */
+.o_planning_action_link,
+.o_list_renderer button.o_planning_action_link {
+    color: #4cc2c8 !important;
+}
+
+.o_planning_gantt_view {
+    .o_planning_row_title_wrap .o_planning_row_sub {
+        color: #9ba3b4;
+    }
+
+    .o_planning_split_tool {
+        .o_planning_split_line {
+            border-left-color: #f8f9fa;
+        }
+
+        .o_planning_split_scissors {
+            background: #2c2e35;
+            color: #f8f9fa;
+        }
+    }
+
+    .o_planning_ctrl_hint {
+        background: rgba(24, 100, 171, 0.25);
+        color: #74c0fc;
+        border-color: rgba(116, 192, 252, 0.4);
+    }
+
+    .o_tl_group_pill {
+        &.o_planning_gp_success {
+            background-color: rgba(25, 135, 84, 0.26);
+            color: #75e0a7;
+        }
+
+        &.o_planning_gp_warning {
+            background-color: rgba(245, 158, 11, 0.24);
+            color: #ffd43b;
+        }
+
+        &.o_planning_gp_danger {
+            background-color: rgba(220, 53, 69, 0.26);
+            color: #ffa8a8;
+        }
+    }
+}
+
+.o_planning_conflict_banner {
+    background-color: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.42);
+    color: #ffe066;
+}
+
+.o_planning_calendar_legend {
+    border-top-color: #383e4e;
+    color: #dee2e6;
+
+    .o_planning_legend_swatch.o_published,
+    .o_planning_legend_swatch.o_draft {
+        background-color: #b777a5;
+    }
+}
+
+.o_planning_slot_kanban .o_kanban_record:not(.o_kanban_ghost) {
+    background: #2c2e35;
+    border-color: #3e4454;
+    color: #e9ecef;
+}

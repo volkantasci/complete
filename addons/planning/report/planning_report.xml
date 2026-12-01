@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="report_planning_slot" model="ir.actions.report">
+        <field name="name">Planning</field>
+        <field name="model">planning.slot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">planning.slot_report</field>
+        <field ref="planning.print_planning_slot_format" name="paperformat_id"/>
+        <field name="print_report_name">'Planning Schedule'</field>
+    </record>
+
+    <template id="slot_report">
+        <t t-call="web.html_container">
+            <t t-foreach="weeks" t-as="wk">
+                <t t-call="web.internal_layout">
+                    <div class="page" style="page-break-after: always;">
+                        <div class="d-flex justify-content-between align-items-baseline mb-2">
+                            <h3 style="margin: 0; font-size: 16px; color: #212529;" t-out="report_title"/>
+                            <span style="font-size: 13px; color: #495057; font-weight: 600;" t-out="wk['title']"/>
+                        </div>
+                        <table class="table table-sm table-bordered" style="width: 100%; table-layout: fixed; font-size: 11px;">
+                            <thead>
+                                <tr style="background-color: #f1f3f5;">
+                                    <th style="width: 16%;">Schedule</th>
+                                    <th t-foreach="wk['days']" t-as="day" class="text-center" t-out="day['label']"/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="wk['rows']" t-as="row">
+                                    <td style="font-weight: 600; vertical-align: top;" t-out="row['label']"/>
+                                    <td t-foreach="row['cells']" t-as="cell" style="vertical-align: top; padding: 3px;">
+                                        <div
+                                            t-foreach="cell"
+                                            t-as="item"
+                                            t-attf-style="padding: 3px 5px; margin-bottom: 3px; border-radius: 3px; background-color: #e9ecef; border-left: 3px solid #714B67; {{ 'opacity: 0.72; border-style: dashed;' if item['is_draft'] else '' }}"
+                                        >
+                                            <t t-out="item['label']"/>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
