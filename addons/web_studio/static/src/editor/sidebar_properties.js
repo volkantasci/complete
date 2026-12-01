@@ -2,7 +2,18 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onWillStart, onWillUpdateProps, proxy, t, usePlugin, useProps } from "@odoo/owl";
+import {
+    Component,
+    onMounted,
+    onPatched,
+    onWillStart,
+    onWillUpdateProps,
+    proxy,
+    signal,
+    t,
+    usePlugin,
+    useProps,
+} from "@odoo/owl";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { DebugModePlugin } from "@web/core/debug_mode_plugin";
 import { DomainSelectorDialog } from "@web/core/domain_selector_dialog/domain_selector_dialog";
@@ -84,6 +95,7 @@ export class SidebarProperties extends Component {
         this.notification = useService("notification");
 
         this.approvalOrders = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+        this.rootRef = signal(null);
         this.state = proxy({
             defaultValue: "",
             tracking: false,
@@ -93,6 +105,16 @@ export class SidebarProperties extends Component {
             allGroups: [],
         });
 
+        const syncIndeterminate = () => {
+            const root = this.rootRef();
+            if (!root) {
+                return;
+            }
+            for (const cb of root.querySelectorAll("input[type='checkbox']")) {
+                cb.indeterminate = cb.dataset.indeterminate === "1";
+            }
+        };
+
         onWillStart(async () => {
             await this._loadNodeContext(this.props.selectedNode);
         });
@@ -101,6 +123,8 @@ export class SidebarProperties extends Component {
                 await this._loadNodeContext(nextProps.selectedNode);
             }
         });
+        onMounted(syncIndeterminate);
+        onPatched(syncIndeterminate);
     }
 
     get isDebug() {
@@ -185,7 +209,10 @@ export class SidebarProperties extends Component {
                     field_name: node.attrs.name,
                 });
                 this.state.defaultValue =
-                    info && info.default_value !== false && info.default_value !== undefined
+                    info &&
+                    info.default_value !== false &&
+                    info.default_value !== null &&
+                    info.default_value !== undefined
                         ? String(info.default_value)
                         : "";
                 this.state.tracking = Boolean(info && info.tracking);

@@ -13,14 +13,22 @@ export class GenericViewCanvas extends Component {
         resModel: t.string(),
         viewType: t.string(),
         viewId: t.any().optional(),
+        searchViewId: t.any().optional(),
         revKey: t.number().optional(),
     });
 
     get viewProps() {
+        const vId = this.props.viewId || false;
+        const sId = this.props.searchViewId || false;
         return {
             resModel: this.props.resModel,
             type: this.props.viewType,
-            viewId: this.props.viewId || false,
+            viewId: vId,
+            searchViewId: sId,
+            views: [
+                [vId, this.props.viewType],
+                [sId, "search"],
+            ],
             display: { controlPanel: false },
             noBreadcrumbs: true,
         };

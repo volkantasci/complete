@@ -16,7 +16,7 @@
                         t-on-drop.prevent="(ev) => this.props.onDropSearch('filters', ev)"
                     >
                         <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
-                            <i class="fa fa-filter text-primary"/>
+                            <i class="oi text-primary" data-icon="filter_alt"/>
                             <span>Filters</span>
                         </div>
                         <t t-foreach="this.parsed.filters" t-as="item" t-key="item.key">
@@ -38,7 +38,7 @@
                         t-on-drop.prevent="(ev) => this.props.onDropSearch('groupby', ev)"
                     >
                         <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
-                            <i class="fa fa-bars text-info"/>
+                            <i class="oi text-info" data-icon="format_list_bulleted"/>
                             <span>Group by</span>
                         </div>
                         <t t-foreach="this.parsed.groupBys" t-as="gb" t-key="gb.key">
@@ -53,7 +53,7 @@
 
                     <div class="o_studio_search_col o_dimmed">
                         <div class="fw-semibold mb-2 d-flex align-items-center gap-2">
-                            <i class="fa fa-star text-warning"/>
+                            <i class="oi text-warning" data-icon="star"/>
                             <span>Favourites</span>
                         </div>
                     </div>
@@ -68,7 +68,7 @@
                 t-on-drop.prevent="(ev) => this.props.onDropSearch('autocomplete', ev)"
             >
                 <div class="o_studio_ac_head">
-                    <i class="fa fa-magic"/>
+                    <i class="oi" data-icon="search"/>
                     <span>Autocompletion Fields</span>
                 </div>
                 <div class="p-2">

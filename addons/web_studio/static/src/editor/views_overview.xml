@@ -39,7 +39,7 @@
 
                     <div t-if="this.isDebug" class="mt-3">
                         <button type="button" class="o_studio_dark_btn" t-on-click="this.onOpenActionMore">
-                            <i class="fa fa-cog"/>
+                            <i class="oi" data-icon="settings"/>
                             <span>More</span>
                         </button>
                     </div>
@@ -65,7 +65,7 @@
                                             class="o_studio_vo_home_badge"
                                             title="Default view"
                                         >
-                                            <i class="fa fa-home"/>
+                                            <i class="oi" data-icon="home"/>
                                         </span>
 
                                         <div class="o_studio_vo_thumb">
@@ -85,7 +85,7 @@
                                                     aria-label="View options"
                                                     t-on-click.stop=""
                                                 >
-                                                    <i class="fa fa-ellipsis-v"/>
+                                                    <i class="oi" data-icon="more_vert"/>
                                                 </button>
                                                 <t t-set-slot="content">
                                                     <DropdownItem

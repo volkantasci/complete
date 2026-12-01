@@ -13,7 +13,7 @@
                         t-att-disabled="!this.supportsAddTab ? 'disabled' : undefined"
                         t-on-click="() => this.setSidebarTab('add')"
                     >
-                        <i class="fa fa-plus"/>
+                        <i class="oi" data-icon="add"/>
                         <span>Add</span>
                     </button>
                     <button
@@ -22,7 +22,7 @@
                         t-att-class="{ 'o_active': this.state.sidebarTab === 'view' }"
                         t-on-click="() => this.setSidebarTab('view')"
                     >
-                        <i class="fa fa-television"/>
+                        <i class="oi" data-icon="desktop_windows"/>
                         <span>View</span>
                     </button>
                     <button
@@ -32,7 +32,7 @@
                         t-att-disabled="!this.state.selectedNode ? 'disabled' : undefined"
                         t-on-click="() => this.setSidebarTab('properties')"
                     >
-                        <i class="fa fa-list-alt"/>
+                        <i class="oi" data-icon="tune"/>
                         <span>Properties</span>
                     </button>
                 </div>
@@ -94,6 +94,7 @@
                     arch="this.state.arch"
                     modelFields="this.state.modelFields"
                     sampleRecord="this.state.sampleRecord"
+                    o2mSampleRows="this.state.o2mSampleRows"
                     recordId="this.state.sampleRecordId"
                     selectedNode="this.state.selectedNode"
                     showInvisible="this.state.showInvisible"
@@ -119,9 +120,11 @@
                 />
                 <KanbanCanvas
                     t-elif="this.props.viewType === 'kanban'"
+                    resModel="this.props.resModel"
                     arch="this.state.arch"
                     modelFields="this.state.modelFields"
                     sampleRecord="this.state.sampleRecord"
+                    m2mTagNames="this.state.m2mTagNames"
                     selectedNode="this.state.selectedNode"
                     onSelectNode.bind="this.onSelectNode"
                     onDropAt.bind="this.onDropAt"
@@ -141,6 +144,7 @@
                     resModel="this.props.resModel"
                     viewType="this.props.viewType"
                     viewId="this.state.mainViewId"
+                    searchViewId="this.actionSearchViewId"
                     revKey="this.state.rev"
                 />
             </div>

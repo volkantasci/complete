@@ -31,7 +31,7 @@
                             title="Undo"
                             t-on-click="this.onUndo"
                         >
-                            <i class="fa fa-undo"/>
+                            <i class="oi" data-icon="undo"/>
                         </button>
                         <button
                             type="button"
@@ -39,7 +39,7 @@
                             title="Redo"
                             t-on-click="this.onRedo"
                         >
-                            <i class="fa fa-repeat"/>
+                            <i class="oi" data-icon="redo"/>
                         </button>
                     </div>
                     <button
@@ -59,7 +59,7 @@
                         t-att-class="{ 'o_active': this.state.mode === 'editor' }"
                         t-on-click="() => this.setMode('editor')"
                     >
-                        <i class="fa fa-pencil"/>
+                        <i class="oi" data-icon="edit"/>
                         <span>Editor</span>
                     </button>
                     <button
@@ -68,7 +68,7 @@
                         t-att-class="{ 'o_active': this.state.mode === 'preview' }"
                         t-on-click="() => this.setMode('preview')"
                     >
-                        <i class="fa fa-eye"/>
+                        <i class="oi" data-icon="visibility"/>
                         <span>Preview</span>
                     </button>
                     <button
@@ -77,7 +77,7 @@
                         t-att-class="{ 'o_active': this.state.mode === 'sources' }"
                         t-on-click="() => this.setMode('sources')"
                     >
-                        <i class="fa fa-code"/>
+                        <i class="oi" data-icon="code"/>
                         <span>Sources</span>
                     </button>
                 </div>
@@ -242,5 +242,49 @@
                 />
             </div>
         </div>
+    </t>
+
+    <t t-name="web_studio.DynamicFieldPickerDialog">
+        <Dialog title="this.props.mode === 'table' ? 'Insert Dynamic Table' : 'Insert Dynamic Field'" size="'md'">
+            <div class="mb-2">
+                <input
+                    type="text"
+                    class="form-control form-control-sm"
+                    placeholder="Search field..."
+                    t-att-value="this.state.search"
+                    t-on-input="this.onSearchInput"
+                />
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-medium">Field</label>
+                <select
+                    class="form-select form-select-sm"
+                    size="8"
+                    t-att-value="this.state.selectedField"
+                    t-on-change="(ev) => this.onSelectPrimary(ev.target.value)"
+                >
+                    <t t-foreach="this.filteredFields" t-as="fld" t-key="fld.name">
+                        <option t-att-value="fld.name" t-out="fld.string + ' (' + fld.name + ')'"/>
+                    </t>
+                </select>
+            </div>
+            <div t-if="this.state.subFields.length" class="mb-2">
+                <label class="form-label small fw-medium">Related Field (optional)</label>
+                <select
+                    class="form-select form-select-sm"
+                    t-att-value="this.state.selectedSubField"
+                    t-on-change="this.onSubChange"
+                >
+                    <option value="">Direct value</option>
+                    <t t-foreach="this.state.subFields" t-as="sf" t-key="sf.name">
+                        <option t-att-value="sf.name" t-out="sf.string + ' (' + sf.name + ')'"/>
+                    </t>
+                </select>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="this.onConfirm">Insert</button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">Cancel</button>
+            </t>
+        </Dialog>
     </t>
 </templates>

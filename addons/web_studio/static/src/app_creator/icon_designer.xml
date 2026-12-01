@@ -3,7 +3,7 @@
 <templates xml:space="preserve">
     <t t-name="web_studio.IconDesigner">
         <div class="o_studio_icon_designer">
-            <div t-if="!this.props.readonly" class="small text-muted">Design your Icon</div>
+            <div t-if="!this.props.readonly" class="o_studio_icon_caption small">Design your Icon</div>
             <div class="o_studio_icon_stage">
                 <div
                     class="o_studio_icon_preview"
@@ -50,7 +50,7 @@
             </div>
 
             <div t-if="!this.props.readonly" class="small">
-                <span class="text-muted">or </span>
+                <span class="o_studio_icon_caption">or </span>
                 <input
                     type="file"
                     accept="image/*"

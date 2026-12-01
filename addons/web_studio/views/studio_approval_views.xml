@@ -91,7 +91,7 @@
                             name="%(action_studio_approval_entries)d"
                             type="action"
                             class="oe_stat_button"
-                            icon="fa-check-square-o"
+                            icon="check_box"
                             context="{'search_default_rule_id': id}"
                         >
                             <field name="entries_count" widget="statinfo" string="Entries"/>

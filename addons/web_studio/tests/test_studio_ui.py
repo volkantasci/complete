@@ -107,6 +107,17 @@ class TestWebStudioUI(HttpCase):
                 () => document.querySelector(".o_studio_sidebar .o_studio_cond_link"),
                 "Properties sidebar Conditional link"
             );
+            // F3.4 regression: unset Default value must never display literal "null"
+            const badNullInput = Array.from(
+                document.querySelectorAll(".o_studio_sidebar input.o_studio_sb_input")
+            ).find((inp) => inp.value === "null");
+            if (badNullInput) {
+                throw new Error("Properties sidebar rendered literal 'null' default value");
+            }
+            // F1 regression: zero legacy fa-* icons anywhere in Studio
+            if (document.querySelector(".o_web_studio_client_action i.fa")) {
+                throw new Error("Legacy Font Awesome <i class='fa'> found inside Studio");
+            }
 
             // Switch to Views Overview via breadcrumb
             document.querySelector(".o_studio_breadcrumb .o_studio_bc_link").click();
@@ -115,13 +126,42 @@ class TestWebStudioUI(HttpCase):
                 "Views Overview cards"
             );
 
-            // Open List Editor & Search Editor
+            // Open List Editor, then Search Editor (F4.1: Existing Fields must unfold!)
             const listCard = document.querySelector(".o_studio_vo_card[data-view-type='list']");
             listCard.click();
             await waitFor(
                 () => document.querySelector(".o_studio_list_canvas .o_studio_list_table"),
                 "List Editor canvas"
             );
+
+            // Switch to Search Editor via Views Overview -> Existing Fields unfolded
+            document.querySelector(".o_studio_breadcrumb .o_studio_bc_link").click();
+            await waitFor(
+                () => document.querySelector(".o_studio_vo_card[data-view-type='search']"),
+                "Views Overview Search card"
+            );
+            document.querySelector(".o_studio_vo_card[data-view-type='search']").click();
+            await waitFor(
+                () =>
+                    document.querySelector(".o_studio_search_canvas") &&
+                    document.querySelector(".o_studio_sidebar input[placeholder='Search...']"),
+                "Search Editor with unfolded Existing Fields"
+            );
+
+            // F5 regression: open Activity View from Views Overview without JS crash
+            document.querySelector(".o_studio_breadcrumb .o_studio_bc_link").click();
+            await waitFor(
+                () => document.querySelector(".o_studio_vo_card[data-view-type='activity']"),
+                "Views Overview Activity card"
+            );
+            const actCard = document.querySelector(".o_studio_vo_card[data-view-type='activity']");
+            if (!actCard.classList.contains("o_inactive")) {
+                actCard.click();
+                await waitFor(
+                    () => document.querySelector(".o_activity_view, .o_studio_generic_canvas"),
+                    "Activity View Editor without error"
+                );
+            }
 
             // Open Edit Menu modal
             const editMenuBtn = Array.from(
@@ -138,11 +178,22 @@ class TestWebStudioUI(HttpCase):
             );
             if (discardBtn) discardBtn.click();
 
-            // Close Studio cleanly
+            // Close Studio cleanly -> lands on Fleet Check List view
             document.querySelector(".o_studio_close_btn").click();
             await waitFor(
                 () => !document.querySelector(".o_web_studio_client_action"),
                 "Studio close"
+            );
+
+            // F4.4 regression: List optional columns dropdown exposes '+ Add Custom Field'
+            const optToggle = await waitFor(
+                () => document.querySelector(".o_optional_columns_dropdown_toggle"),
+                "List optional columns toggle"
+            );
+            optToggle.closest("button").click();
+            await waitFor(
+                () => document.querySelector(".o_studio_add_custom_field_item"),
+                "+ Add Custom Field in List optional dropdown"
             );
             console.log("test successful");
         })().catch((e) => {

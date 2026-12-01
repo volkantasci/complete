@@ -3,6 +3,8 @@
 /** @odoo-module */
 
 import { Component, proxy, t, useProps } from "@odoo/owl";
+import { evaluateBooleanExpr } from "@web/core/py_js/py";
+import { user } from "@web/core/user";
 
 import { StudioApprovalBadge } from "@web_studio/approval/studio_approval";
 
@@ -14,12 +16,121 @@ function readAttrs(el) {
     return out;
 }
 
-function isNodeHidden(attrs) {
-    const inv = attrs.invisible;
-    return inv === "1" || inv === "True" || inv === "true";
+function buildEvalContext(sampleRecord, fieldsMap) {
+    const ctx = {
+        id: sampleRecord && sampleRecord.id ? sampleRecord.id : false,
+        uid: user.userId || 2,
+        context: {},
+        parent: {},
+    };
+    for (const [fname, meta] of Object.entries(fieldsMap || {})) {
+        const ftype = meta && meta.type;
+        if (ftype === "integer" || ftype === "float" || ftype === "monetary") {
+            ctx[fname] = 0;
+        } else if (ftype === "one2many" || ftype === "many2many") {
+            ctx[fname] = [];
+        } else {
+            ctx[fname] = false;
+        }
+    }
+    if (sampleRecord) {
+        for (const [k, v] of Object.entries(sampleRecord)) {
+            if (Array.isArray(v) && v.length === 2 && typeof v[0] === "number" && typeof v[1] === "string") {
+                ctx[k] = v[0];
+            } else {
+                ctx[k] = v;
+            }
+        }
+    }
+    return ctx;
 }
 
-function parseFormArch(archXml, fieldsMap, showInvisible) {
+function evalInvisible(expr, evalCtx) {
+    if (!expr) {
+        return false;
+    }
+    const trimmed = String(expr).trim();
+    if (!trimmed || trimmed === "0" || trimmed === "False" || trimmed === "false") {
+        return false;
+    }
+    if (trimmed === "1" || trimmed === "True" || trimmed === "true") {
+        return true;
+    }
+    try {
+        return Boolean(evaluateBooleanExpr(trimmed, evalCtx));
+    } catch {
+        return false;
+    }
+}
+
+function isElementOrAncestorHidden(el, stopEl, evalCtx) {
+    let cur = el;
+    while (cur && cur !== stopEl && cur.nodeType === 1) {
+        const inv = cur.getAttribute("invisible");
+        if (inv && evalInvisible(inv, evalCtx)) {
+            return true;
+        }
+        cur = cur.parentElement;
+    }
+    return false;
+}
+
+function friendlyColumnTitle(name) {
+    const known = {
+        name: "Description",
+        product_id: "Product",
+        product_template_id: "Product",
+        product_uom_qty: "Quantity",
+        quantity: "Quantity",
+        product_uom_id: "UoM",
+        product_uom: "UoM",
+        price_unit: "Unit Price",
+        discount: "Disc.%",
+        tax_ids: "Taxes",
+        tax_id: "Taxes",
+        price_subtotal: "Amount",
+        price_total: "Total",
+    };
+    if (known[name]) {
+        return known[name];
+    }
+    return String(name || "")
+        .replace(/^x_studio_/, "")
+        .replace(/_id$/, "")
+        .replace(/_ids$/, "")
+        .replace(/_/g, " ")
+        .replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
+function extractStatButtonDisplay(btn, fieldsMap, sampleRecord) {
+    const statInfo = btn.querySelector("field[widget='statinfo'], field");
+    const statTextEl = btn.querySelector(".o_stat_text");
+    const attrs = readAttrs(btn);
+    let label =
+        attrs.string ||
+        (statTextEl && statTextEl.textContent.trim()) ||
+        (statInfo && statInfo.getAttribute("string")) ||
+        "";
+    let countVal = null;
+    if (statInfo) {
+        const fname = statInfo.getAttribute("name");
+        const meta = (fname && fieldsMap[fname]) || {};
+        if (!label) {
+            label = meta.string || friendlyColumnTitle(fname);
+        }
+        if (sampleRecord && fname && sampleRecord[fname] !== undefined && sampleRecord[fname] !== false) {
+            countVal = sampleRecord[fname];
+        }
+    }
+    if (!label) {
+        label = friendlyColumnTitle(attrs.name || "Stat");
+    }
+    const rawIcon = attrs.icon || "";
+    const oiIcon = rawIcon && !rawIcon.startsWith("fa-") ? rawIcon : "";
+    return { label, countVal, oiIcon };
+}
+
+function parseFormArch(archXml, fieldsMap, showInvisible, sampleRecord) {
     const empty = {
         statButtons: [],
         headerButtons: [],
@@ -42,20 +153,28 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
         return empty;
     }
     const root = doc.documentElement;
+    const sheet = root.querySelector("sheet") || root;
+    const evalCtx = buildEvalContext(sampleRecord, fieldsMap);
+
     empty.hasChatter = Boolean(root.querySelector("chatter, .oe_chatter"));
-    empty.hasAvatar = Boolean(root.querySelector("field.oe_avatar, field[widget='image']"));
+    // Check ONLY top-level avatar fields on the sheet (never image fields nested in notebook tabs)
+    empty.hasAvatar = Boolean(
+        sheet.querySelector(
+            ":scope > field.oe_avatar, :scope > field[widget='image'], :scope > div.oe_title field[widget='image']"
+        )
+    );
 
     // Header buttons & statusbar
     const header = root.querySelector("header");
     if (header) {
         Array.from(header.querySelectorAll("button")).forEach((btn, idx) => {
             const attrs = readAttrs(btn);
-            const hidden = isNodeHidden(attrs);
+            const hidden = isElementOrAncestorHidden(btn, header, evalCtx);
             if (hidden && !showInvisible) {
                 return;
             }
             const name = attrs.name || `btn_${idx}`;
-            const label = attrs.string || name;
+            const label = attrs.string || friendlyColumnTitle(name);
             const cls = attrs.class || "";
             empty.headerButtons.push({
                 key: `hb_${idx}_${name}`,
@@ -81,26 +200,24 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
         }
     }
 
-    // Stat buttons
+    // Stat buttons (filter hidden stat buttons via evaluateBooleanExpr)
     const bbox = root.querySelector("div.oe_button_box, div[name='button_box']");
     if (bbox) {
         Array.from(bbox.querySelectorAll("button")).forEach((btn, idx) => {
             const attrs = readAttrs(btn);
-            const hidden = isNodeHidden(attrs);
+            const hidden = isElementOrAncestorHidden(btn, bbox, evalCtx);
             if (hidden && !showInvisible) {
                 return;
             }
-            const innerField = btn.querySelector("field");
-            const label =
-                attrs.string ||
-                (innerField && (innerField.getAttribute("string") || innerField.getAttribute("name"))) ||
-                attrs.name ||
-                "Stat";
+            const info = extractStatButtonDisplay(btn, fieldsMap, sampleRecord);
             empty.statButtons.push({
                 key: `stat_${idx}`,
                 tag: "button",
                 attrs,
-                label,
+                label: info.label,
+                countVal: info.countVal,
+                oiIcon: info.oiIcon,
+                isInvisible: hidden,
                 xpath: attrs.name
                     ? `//div[@name='button_box']//button[@name='${attrs.name}']`
                     : `//div[@name='button_box']//button[${idx + 1}]`,
@@ -108,8 +225,7 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
         });
     }
 
-    // Direct sheet group columns (excluding notebook subfields)
-    const sheet = root.querySelector("sheet") || root;
+    // Selectable title field inside .oe_title / h1
     const titleEl = sheet.querySelector(".oe_title field, h1 field");
     if (titleEl) {
         const tAttrs = readAttrs(titleEl);
@@ -126,6 +242,7 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
             };
         }
     }
+
     const notebook = sheet.querySelector("notebook");
     const notebookFields = new Set(
         notebook ? Array.from(notebook.querySelectorAll("field")) : []
@@ -142,8 +259,11 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
                 if (notebookFields.has(fEl) || headerFields.has(fEl) || bboxFields.has(fEl)) {
                     return;
                 }
+                if (fEl.parentElement && fEl.parentElement.closest("field")) {
+                    return;
+                }
                 const attrs = readAttrs(fEl);
-                const hidden = isNodeHidden(attrs);
+                const hidden = isElementOrAncestorHidden(fEl, grp, evalCtx);
                 if (hidden && !showInvisible) {
                     return;
                 }
@@ -156,7 +276,7 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
                     key: `gf_${gIdx}_${fIdx}_${fname}`,
                     tag: "field",
                     attrs,
-                    label: attrs.string || meta.string || fname,
+                    label: attrs.string || meta.string || friendlyColumnTitle(fname),
                     isInvisible: hidden,
                     xpath: `//field[@name='${fname}']`,
                 });
@@ -170,14 +290,16 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
             };
         });
     } else {
-        // Fallback: split top-level visible sheet fields into 2 columns
         const flat = [];
         Array.from(sheet.querySelectorAll("field")).forEach((fEl, fIdx) => {
             if (notebookFields.has(fEl) || headerFields.has(fEl) || bboxFields.has(fEl)) {
                 return;
             }
+            if (fEl === titleEl || (fEl.parentElement && fEl.parentElement.closest("field"))) {
+                return;
+            }
             const attrs = readAttrs(fEl);
-            const hidden = isNodeHidden(attrs);
+            const hidden = isElementOrAncestorHidden(fEl, sheet, evalCtx);
             if (hidden && !showInvisible) {
                 return;
             }
@@ -190,7 +312,7 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
                 key: `ff_${fIdx}_${fname}`,
                 tag: "field",
                 attrs,
-                label: attrs.string || meta.string || fname,
+                label: attrs.string || meta.string || friendlyColumnTitle(fname),
                 isInvisible: hidden,
                 xpath: `//field[@name='${fname}']`,
             });
@@ -204,14 +326,16 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
     if (notebook) {
         Array.from(notebook.querySelectorAll(":scope > page")).forEach((pg, pIdx) => {
             const pAttrs = readAttrs(pg);
+            if (evalInvisible(pAttrs.invisible, evalCtx) && !showInvisible) {
+                return;
+            }
             const pFields = [];
             Array.from(pg.querySelectorAll("field")).forEach((fEl, fIdx) => {
-                // Skip nested list columns inside an o2m field
                 if (fEl.parentElement && fEl.parentElement.closest("field")) {
                     return;
                 }
                 const attrs = readAttrs(fEl);
-                const hidden = isNodeHidden(attrs);
+                const hidden = isElementOrAncestorHidden(fEl, pg, evalCtx);
                 if (hidden && !showInvisible) {
                     return;
                 }
@@ -223,18 +347,43 @@ function parseFormArch(archXml, fieldsMap, showInvisible) {
                 const subList = fEl.querySelector("list, tree");
                 const subCols = subList
                     ? Array.from(subList.querySelectorAll(":scope > field"))
-                          .filter((c) => !isNodeHidden(readAttrs(c)))
+                          .filter((c) => {
+                              const ca = readAttrs(c);
+                              if (
+                                  ca.column_invisible === "1" ||
+                                  ca.column_invisible === "True" ||
+                                  ca.column_invisible === "true" ||
+                                  ca.optional === "hide" ||
+                                  ca.widget === "handle"
+                              ) {
+                                  return false;
+                              }
+                              return !evalInvisible(ca.invisible, evalCtx);
+                          })
                           .slice(0, 6)
-                          .map((c) => c.getAttribute("string") || c.getAttribute("name"))
+                          .map((c) => {
+                              const ca = readAttrs(c);
+                              return {
+                                  name: ca.name,
+                                  label: ca.string || friendlyColumnTitle(ca.name),
+                              };
+                          })
                     : [];
+                const isTaxTotals =
+                    attrs.widget === "account-tax-totals-field" ||
+                    fname === "tax_totals" ||
+                    meta.type === "json";
                 pFields.push({
                     key: `pf_${pIdx}_${fIdx}_${fname}`,
                     tag: "field",
                     attrs,
-                    label: attrs.string || meta.string || fname,
+                    label: attrs.string || meta.string || friendlyColumnTitle(fname),
                     isInvisible: hidden,
                     isOne2Many: meta.type === "one2many" || Boolean(subList),
-                    subColumns: subCols.length ? subCols : ["Description"],
+                    isTaxTotals,
+                    subColumns: subCols.length
+                        ? subCols
+                        : [{ name: "display_name", label: "Description" }],
                     xpath: `//field[@name='${fname}']`,
                 });
             });
@@ -263,6 +412,7 @@ export class FormCanvas extends Component {
         arch: t.string(),
         modelFields: t.object(),
         sampleRecord: t.any().optional(),
+        o2mSampleRows: t.object().optional(),
         recordId: t.any().optional(),
         selectedNode: t.any().optional(),
         showInvisible: t.boolean().optional(),
@@ -287,7 +437,8 @@ export class FormCanvas extends Component {
         return parseFormArch(
             this.props.arch,
             this.props.modelFields || {},
-            Boolean(this.props.showInvisible)
+            Boolean(this.props.showInvisible),
+            this.props.sampleRecord
         );
     }
 
@@ -348,6 +499,78 @@ export class FormCanvas extends Component {
         return Boolean(this.props.selectedNode && this.props.selectedNode.xpath === xpath);
     }
 
+    getO2mRows(pf) {
+        const map = this.props.o2mSampleRows || {};
+        const rows = map[pf.attrs.name];
+        return Array.isArray(rows) ? rows : [];
+    }
+
+    formatO2mCell(row, col) {
+        const val = row[col.name];
+        if (val === false || val === null || val === undefined) {
+            return "";
+        }
+        if (Array.isArray(val)) {
+            if (val.length === 2 && typeof val[1] === "string") {
+                return val[1];
+            }
+            return val.length ? `${val.length} tax(es)` : "";
+        }
+        if (typeof val === "number") {
+            return val.toLocaleString(undefined, {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            });
+        }
+        return String(val);
+    }
+
+    formatTaxTotals(pf) {
+        const rec = this.props.sampleRecord;
+        const raw = rec && rec[pf.attrs.name];
+        let parsed = raw;
+        if (typeof raw === "string") {
+            try {
+                parsed = JSON.parse(raw);
+            } catch {
+                parsed = null;
+            }
+        }
+        if (!parsed || typeof parsed !== "object") {
+            return [];
+        }
+        const rows = [];
+        const fmt = (n) =>
+            typeof n === "number"
+                ? `$ ${n.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                : String(n ?? "");
+        for (const sub of parsed.subtotals || []) {
+            rows.push({
+                key: `sub_${sub.name || rows.length}`,
+                label: `${sub.name || "Untaxed Amount"}:`,
+                value: fmt(sub.base_amount_currency ?? sub.base_amount),
+                bold: false,
+            });
+            for (const tg of sub.tax_groups || []) {
+                rows.push({
+                    key: `tg_${tg.id || rows.length}`,
+                    label: `${tg.group_name || "Tax"}:`,
+                    value: fmt(tg.tax_amount_currency ?? tg.tax_amount),
+                    bold: false,
+                });
+            }
+        }
+        if (parsed.total_amount_currency !== undefined || parsed.total_amount !== undefined) {
+            rows.push({
+                key: "total",
+                label: "Total:",
+                value: fmt(parsed.total_amount_currency ?? parsed.total_amount),
+                bold: true,
+            });
+        }
+        return rows;
+    }
+
     formatFieldValue(fld) {
         const rec = this.props.sampleRecord;
         if (!rec) {
@@ -365,7 +588,7 @@ export class FormCanvas extends Component {
             return `${val.length} item(s)`;
         }
         if (typeof val === "object") {
-            return val.display_name || JSON.stringify(val);
+            return val.display_name || "";
         }
         const meta = (this.props.modelFields || {})[fname] || {};
         if (meta.selection) {
@@ -386,7 +609,7 @@ export class FormCanvas extends Component {
         if (Array.isArray(raw) && raw.length) {
             return `${raw.length} line item(s)`;
         }
-        return "Embedded lines table";
+        return "No lines yet";
     }
 
     selectPage(idx, pg) {

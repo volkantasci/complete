@@ -4,9 +4,106 @@
 
 import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { Dialog } from "@web/core/dialog/dialog";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { useService } from "@web/core/utils/hooks";
+
+class DynamicFieldPickerDialog extends Component {
+    static template = "web_studio.DynamicFieldPickerDialog";
+    static components = { Dialog };
+
+    props = useProps({
+        resModel: t.string(),
+        mode: t.string(), // "field" | "table"
+        onConfirm: t.function(),
+        close: t.function(),
+    });
+
+    setup() {
+        this.orm = useService("orm");
+        this.state = proxy({
+            search: "",
+            fields: [],
+            subFields: [],
+            selectedField: "",
+            selectedSubField: "",
+        });
+        onWillStart(async () => {
+            const raw = await this.orm.call(this.props.resModel, "fields_get", [[], ["string", "type", "relation"]]);
+            this.state.fields = Object.entries(raw || {})
+                .filter(([, m]) =>
+                    this.props.mode === "table"
+                        ? m.type === "one2many" || m.type === "many2many"
+                        : m.type !== "binary"
+                )
+                .map(([name, m]) => ({
+                    name,
+                    string: m.string || name,
+                    type: m.type,
+                    relation: m.relation || "",
+                }))
+                .sort((a, b) => a.string.localeCompare(b.string));
+            if (this.state.fields.length) {
+                await this.onSelectPrimary(this.state.fields[0].name);
+            }
+        });
+    }
+
+    get filteredFields() {
+        const q = (this.state.search || "").trim().toLowerCase();
+        if (!q) {
+            return this.state.fields;
+        }
+        return this.state.fields.filter(
+            (f) => f.string.toLowerCase().includes(q) || f.name.toLowerCase().includes(q)
+        );
+    }
+
+    async onSelectPrimary(fname) {
+        this.state.selectedField = fname;
+        this.state.selectedSubField = "";
+        this.state.subFields = [];
+        const picked = this.state.fields.find((f) => f.name === fname);
+        if (picked && picked.relation && (picked.type === "many2one" || this.props.mode === "table")) {
+            try {
+                const sub = await this.orm.call(picked.relation, "fields_get", [
+                    [],
+                    ["string", "type"],
+                ]);
+                this.state.subFields = Object.entries(sub || {})
+                    .filter(([, m]) => m.type !== "binary" && m.type !== "one2many")
+                    .map(([name, m]) => ({ name, string: m.string || name, type: m.type }))
+                    .sort((a, b) => a.string.localeCompare(b.string));
+            } catch {
+                this.state.subFields = [];
+            }
+        }
+    }
+
+    onSearchInput(ev) {
+        this.state.search = ev.target.value;
+    }
+
+    onSubChange(ev) {
+        this.state.selectedSubField = ev.target.value;
+    }
+
+    onConfirm() {
+        if (!this.state.selectedField) {
+            return;
+        }
+        const picked = this.state.fields.find((f) => f.name === this.state.selectedField);
+        const sub = this.state.subFields.find((s) => s.name === this.state.selectedSubField);
+        this.props.onConfirm({
+            field: this.state.selectedField,
+            fieldLabel: (picked && picked.string) || this.state.selectedField,
+            subField: this.state.selectedSubField || "",
+            subLabel: (sub && sub.string) || this.state.selectedSubField || "Description",
+        });
+        this.props.close();
+    }
+}
 
 export class ReportEditor extends Component {
     static template = "web_studio.ReportEditor";
@@ -219,11 +316,19 @@ export class ReportEditor extends Component {
         if (!this.state.sourceArch) {
             return;
         }
-        const snippet = '<p><span t-field="doc.display_name"/></p>';
-        this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
-        this.state.dirty = true;
-        this.notification.add(_t("Inserted Dynamic Field expression into report template."), {
-            type: "info",
+        this.dialog.add(DynamicFieldPickerDialog, {
+            resModel: this.props.resModel,
+            mode: "field",
+            onConfirm: ({ field, fieldLabel, subField, subLabel }) => {
+                const chain = subField ? `doc.${field}.${subField}` : `doc.${field}`;
+                const caption = subField ? `${fieldLabel} > ${subLabel}` : fieldLabel;
+                const snippet = `<p><strong>${caption}: </strong><span t-field="${chain}"/></p>`;
+                this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
+                this.state.dirty = true;
+                this.notification.add(_t("Inserted Dynamic Field (%s) into report template.", chain), {
+                    type: "info",
+                });
+            },
         });
     }
 
@@ -231,13 +336,21 @@ export class ReportEditor extends Component {
         if (!this.state.sourceArch) {
             return;
         }
-        const snippet =
-            '<table class="table table-sm mt-2"><thead><tr><th>Description</th></tr></thead>' +
-            '<tbody><tr><td><span t-field="doc.display_name"/></td></tr></tbody></table>';
-        this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
-        this.state.dirty = true;
-        this.notification.add(_t("Inserted Dynamic Table block into report template."), {
-            type: "info",
+        this.dialog.add(DynamicFieldPickerDialog, {
+            resModel: this.props.resModel,
+            mode: "table",
+            onConfirm: ({ field, subField, subLabel }) => {
+                const col = subField || "display_name";
+                const snippet =
+                    `<table class="table table-sm mt-2"><thead><tr><th>${subLabel}</th></tr></thead>` +
+                    `<tbody><tr t-foreach="doc.${field}" t-as="line">` +
+                    `<td><span t-field="line.${col}"/></td></tr></tbody></table>`;
+                this.state.sourceArch = this.state.sourceArch.replace("</div>", `${snippet}</div>`);
+                this.state.dirty = true;
+                this.notification.add(_t("Inserted Dynamic Table (%s) into report template.", field), {
+                    type: "info",
+                });
+            },
         });
     }
 

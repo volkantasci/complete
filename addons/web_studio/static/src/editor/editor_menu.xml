@@ -24,7 +24,7 @@
                         t-att-disabled="!this.props.canUndo ? 'disabled' : undefined"
                         t-on-click="this.props.onUndo"
                     >
-                        <i class="fa fa-undo"/>
+                        <i class="oi" data-icon="undo"/>
                         <span>Undo</span>
                     </button>
                     <span class="o_studio_snackbar_sep"/>
@@ -34,7 +34,7 @@
                         t-att-disabled="!this.props.canRedo ? 'disabled' : undefined"
                         t-on-click="this.props.onRedo"
                     >
-                        <i class="fa fa-repeat"/>
+                        <i class="oi" data-icon="redo"/>
                         <span>Redo</span>
                     </button>
                     <span t-if="this.props.saveStatus === 'saving'" class="o_studio_save_badge text-info">
@@ -59,7 +59,7 @@
                         t-att-title="tab.tooltip or tab.label"
                         t-on-click="() => this.props.onSelectTab(tab.id)"
                     >
-                        <i t-if="tab.disabled" class="fa fa-exclamation-triangle text-warning"/>
+                        <i t-if="tab.disabled" class="oi text-warning" data-icon="warning"/>
                         <span t-out="tab.label"/>
                     </button>
                 </t>

@@ -20,7 +20,7 @@
                         class="btn btn-outline-danger"
                         t-on-click="() => this.removeRow(row_index)"
                     >
-                        <i class="fa fa-trash-o"/>
+                        <i class="oi" data-icon="delete"/>
                     </button>
                 </div>
             </t>

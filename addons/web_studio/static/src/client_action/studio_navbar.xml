@@ -118,7 +118,7 @@
                         class="o_studio_nav_btn"
                         t-on-click="this.onOpenEditMenu"
                     >
-                        <i class="fa fa-pencil"/>
+                        <i class="oi" data-icon="edit"/>
                         <span>Edit Menu</span>
                     </button>
                     <button
@@ -126,7 +126,7 @@
                         class="o_studio_nav_btn"
                         t-on-click="this.onOpenNewModel"
                     >
-                        <i class="fa fa-plus"/>
+                        <i class="oi" data-icon="add"/>
                         <span>New Model</span>
                     </button>
                 </t>

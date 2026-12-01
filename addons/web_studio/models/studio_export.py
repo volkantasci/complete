@@ -194,6 +194,19 @@ def _serialize_field_xml(record, field_name, field_obj, xmlid_lookup, binary_fil
         if not refs:
             return None
         return f'      <field name="{field_name}" eval="[(6, 0, [{", ".join(refs)}])]"/>'
+    if field_obj.type == "reference":
+        # Serialize Reference fields via ref() when the referenced record has an XMLID
+        if isinstance(val, models.BaseModel) and val.exists():
+            ref_xmlid = xmlid_lookup(val._name, val.id)
+            if ref_xmlid:
+                eval_expr = f"'{val._name},%s' % ref('{ref_xmlid}')"
+                return f'      <field name="{field_name}" eval="{eval_expr}"/>'
+            warnings.append(
+                f"Skipped reference {record._name}({record.id}).{field_name} "
+                f"-> {val._name}({val.id})"
+            )
+            return None
+        return None
     if field_obj.type == "binary":
         raw_bytes = val if isinstance(val, (bytes, bytearray)) else base64.b64decode(val)
         rel_path = (
@@ -237,6 +250,20 @@ def build_studio_export_zip(env, wizard):
 
     data_files = {}
 
+    def _intra_model_sort_key(model_name, rec):
+        if model_name == "ir.model.fields":
+            return (1 if rec.ttype == "one2many" else 0, rec.id)
+        if model_name == "ir.ui.view":
+            return (1 if rec.inherit_id else 0, rec.priority, rec.id)
+        if model_name == "ir.ui.menu":
+            depth = 0
+            cur = rec.parent_id
+            while cur and depth < 12:
+                depth += 1
+                cur = cur.parent_id
+            return (depth, rec.sequence, rec.id)
+        return (0, rec.id)
+
     def render_records_xml(lines, noupdate=True):
         grouped = {}
         for ln in lines:
@@ -245,15 +272,21 @@ def build_studio_export_zip(env, wizard):
             if model_name not in env:
                 continue
             model_obj = env[model_name].sudo()
+            resolved_pairs = []
+            for ln in model_lines:
+                rec = model_obj.browse(ln.res_id).exists()
+                if not rec:
+                    continue
+                resolved_pairs.append((ln, rec))
+            if not resolved_pairs:
+                continue
+            resolved_pairs.sort(key=lambda pair: _intra_model_sort_key(model_name, pair[1]))
             chunks = [
                 '<?xml version="1.0" encoding="utf-8"?>',
                 "<odoo>",
                 f'  <data noupdate="{"1" if noupdate else "0"}">',
             ]
-            for ln in model_lines:
-                rec = model_obj.browse(ln.res_id).exists()
-                if not rec:
-                    continue
+            for ln, rec in resolved_pairs:
                 xmlid = ln.xmlid or f"studio_customization.{model_name.replace('.', '_')}_{rec.id}"
                 chunks.append(f'    <record id="{escape(xmlid)}" model="{escape(model_name)}">')
                 for fname, fobj in model_obj._fields.items():
@@ -261,8 +294,17 @@ def build_studio_export_zip(env, wizard):
                         continue
                     if fobj.type == "one2many":
                         continue
-                    if model_name == "ir.ui.view" and fname in ("arch_prev", "arch_updated"):
+                    if model_name == "ir.ui.view" and fname in (
+                        "arch_prev",
+                        "arch_updated",
+                        "arch_fs",
+                    ):
                         continue
+                    if model_name == "ir.model" and fname == "order":
+                        # Custom ordering fields are created after ir.model in ir_model_fields.xml
+                        order_val = str(rec.order or "")
+                        if "x_" in order_val:
+                            continue
                     line_xml = _serialize_field_xml(
                         rec, fname, fobj, resolve_xmlid, binary_files, warnings
                     )
@@ -329,6 +371,10 @@ def build_studio_export_zip(env, wizard):
     if len(deps) > 1 and "base" in deps:
         deps = [d for d in deps if d != "base"]
 
+    # Preserve topological dependency order (models -> fields -> groups -> access -> views -> ...)
+    ordered_data_paths = list(data_files.keys())
+    ordered_demo_paths = list(demo_files.keys())
+
     manifest_body = (
         "{\n"
         '    "name": "Studio Customizations",\n'
@@ -338,8 +384,8 @@ def build_studio_export_zip(env, wizard):
         '    "author": "Complete contributors",\n'
         '    "license": "AGPL-3",\n'
         f'    "depends": {deps!r},\n'
-        f'    "data": {sorted(data_files.keys())!r},\n'
-        f'    "demo": {sorted(demo_files.keys())!r},\n'
+        f'    "data": {ordered_data_paths!r},\n'
+        f'    "demo": {ordered_demo_paths!r},\n'
         '    "application": False,\n'
         "}\n"
     )
@@ -348,10 +394,10 @@ def build_studio_export_zip(env, wizard):
     with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
         zf.writestr("studio_customization/__manifest__.py", manifest_body)
         zf.writestr("studio_customization/__init__.py", "")
-        for rel_path, xml_text in sorted(data_files.items()):
-            zf.writestr(f"studio_customization/{rel_path}", xml_text)
-        for rel_path, xml_text in sorted(demo_files.items()):
-            zf.writestr(f"studio_customization/{rel_path}", xml_text)
+        for rel_path in ordered_data_paths:
+            zf.writestr(f"studio_customization/{rel_path}", data_files[rel_path])
+        for rel_path in ordered_demo_paths:
+            zf.writestr(f"studio_customization/{rel_path}", demo_files[rel_path])
         for rel_path, raw in sorted(binary_files.items()):
             zf.writestr(f"studio_customization/{rel_path}", raw)
         if warnings:

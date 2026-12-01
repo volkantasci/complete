@@ -34,7 +34,7 @@
                             aria-label="Edit Application Icon"
                             t-on-click.stop.prevent="() => this.onEditAppIcon(tile)"
                         >
-                            <i class="fa fa-pencil"/>
+                            <i class="oi" data-icon="edit"/>
                         </button>
                         <div class="o_studio_app_icon_box">
                             <img

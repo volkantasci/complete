@@ -34,7 +34,7 @@
                         }"
                         t-att-title="item.rule.message or 'Approval step'"
                     >
-                        <i t-if="item.rule.parent_id" class="fa fa-gavel"/>
+                        <i t-if="item.rule.parent_id" class="oi" data-icon="block"/>
                         <img
                             t-elif="item.entry and item.entry.user_id"
                             t-att-src="'/web/image/res.users/' + item.entry.user_id[0] + '/avatar_128'"
@@ -76,7 +76,7 @@
                 <div t-if="item.entry" class="small text-muted">
                     <span t-out="item.entry.approved ? 'Approved by ' : 'Rejected by '"/>
                     <strong t-out="item.entry.user_id[1]"/>
-                    <i t-if="item.rule.exclusive_user" class="fa fa-shield ms-1" title="Exclusive approval"/>
+                    <i t-if="item.rule.exclusive_user" class="oi ms-1" data-icon="security" title="Exclusive approval"/>
                     <span t-if="item.entry.write_date" class="ms-1" t-out="item.entry.write_date.slice(0, 10)"/>
                 </div>
             </div>
@@ -90,7 +90,7 @@
                         aria-label="Approve"
                         t-on-click="() => this.onDecide(item.rule.id, true)"
                     >
-                        <i class="fa fa-check"/>
+                        <i class="oi" data-icon="check"/>
                     </button>
                     <button
                         type="button"
@@ -99,7 +99,7 @@
                         aria-label="Reject"
                         t-on-click="() => this.onDecide(item.rule.id, false)"
                     >
-                        <i class="fa fa-times"/>
+                        <i class="oi" data-icon="close"/>
                     </button>
                 </t>
                 <button
@@ -125,7 +125,7 @@
                     aria-label="View approval rules"
                     t-on-click="this.onOpenKanban"
                 >
-                    <i class="oi" data-icon="view_kanban"/>
+                    <i class="oi" data-icon="view_column"/>
                 </button>
             </div>
             <div class="o_studio_approval_pop_body">
