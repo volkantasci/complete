@@ -164,14 +164,22 @@
     min-width: 280px;
 }
 
-.o_planning_shift_date_row .o_field_daterange {
-    flex: 1 1 auto;
-    min-width: 0;
+.o_planning_shift_date_row {
+    .o_field_daterange {
+        flex: 1 1 auto;
+        min-width: 0;
+        width: auto !important;
 
-    button.o_input,
-    input.o_input {
-        white-space: nowrap;
-        min-width: 120px;
+        button.o_input,
+        input.o_input {
+            white-space: nowrap;
+        }
+    }
+
+    .o_planning_repeat_toggle {
+        flex: 0 0 auto;
+        width: auto !important;
+        margin-left: auto;
     }
 }
 
