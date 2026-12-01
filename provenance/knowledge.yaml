@@ -1,20 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: knowledge
-track: original
-design_doc: docs/modules/platform/apps_store_and_compatibility.md
-public_sources:
-- Odoo 20 Community base/data/ir_module_module.xml app technical name and category
-- OCA document_knowledge/document_page suite and Complete complete_productivity_ai
+track: clean_room
+slice: 011-knowledge
+spec_sha256: 2230dacc00934479fa934bd6c3c5f640d1157dafd003673a9f72bea2d7d99c78
+ee_build: "20261106"
 implementer_sessions:
-- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 69738e07-f34f-42e8-bec8-1389dd08b980
 overlap:
-  ratio: 0.0
-  longest_run: 0
-  reviewed_matches: []
+  ratio: 0.0457
+  longest_run: 4
+  reviewed_matches:
+    - category: spec-mandated model, field, constraint, method, route, and action identifiers (model.md)
+      summary: knowledge.* model/field/constraint/method signatures, /knowledge/* portal and controller routes, embedded block attributes, mail/portal template XML IDs, and standard action/menu external IDs
+    - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
+      summary: standard Owl component/template wrappers, Odoo 20 ir.ui.view / mail.template XML tags, Material Symbols icon tags, and generic single-line Python/JS/SCSS framework idioms
+audit_log_sha256: 16034e222666ca94d4830525e3d283c848a5f688021708bf29d4f2f4d46ca47f
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst efa4cdb0-5c95-4e3c-b4b7-996e5c77a3e0; Verifiers R1 2d231333-6f20-4cb4-b66f-e1757edfbf82, R2 69738e07-f34f-42e8-bec8-1389dd08b980)"
 dates:
-  implemented: '2026-11-30'
-  verified: '2026-11-30'
+  spec_approved: "2026-12-01"
+  implemented: "2026-12-01"
+  verified: "2026-12-01"
 approvals:
-- 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
-- 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"
+  - "verifier_r2: PASS — 10/10 acceptance scenarios (A1-A10: 8 visual, 1 ui, 1 backend), F1-F8 & P1-P4 resolved, 0 rework, 0 polish, all 23 side-by-side screens verified (complete-specs commit 197fe00)"
+  - "odoo_tests: PASS — 21/21 test suites (33 tests across backend, permissions, templates, workflows, FTS, portal, and UI) on fresh --without-demo=all (knowledge) and --with-demo (web_enterprise,knowledge) with zero UserWarnings and zero schema errors"
