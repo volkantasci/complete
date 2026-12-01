@@ -67,7 +67,7 @@
     <record model="ir.ui.view" id="knowledge_article_view_tree">
         <field name="model">knowledge.article</field><field name="name">knowledge.article.directory_list</field>
         <field name="arch" type="xml">
-            <list string="Articles" default_order="favorite_count desc, write_date desc" create="0">
+            <list string="Articles" default_order="is_user_favorite desc, user_favorite_sequence asc, favorite_count desc, write_date desc" create="0">
                 <header>
                     <button name="action_send_to_trash" string="Move to Trash" type="object" class="btn-secondary"/>
                 </header>

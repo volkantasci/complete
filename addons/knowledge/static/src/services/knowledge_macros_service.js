@@ -95,6 +95,7 @@ export const knowledgeMacrosService = {
                 } else if (mode === "sendMessage") {
                     await orm.call(resModel, "message_post", [[resId]], {
                         body: htmlContent,
+                        message_type: "comment",
                         subtype_xmlid: "mail.mt_comment",
                     });
                     notification.add(_t("Posted snippet to Chatter."), { type: "success" });

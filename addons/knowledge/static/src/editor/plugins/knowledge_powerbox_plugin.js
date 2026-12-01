@@ -149,7 +149,7 @@ export class KnowledgePowerboxPlugin extends Plugin {
         trailing.innerHTML = "<br>";
         this.dependencies.dom.insert(node);
         this.dependencies.dom.insert(trailing);
-        this.dependencies.history.addStep();
+        this.dependencies.history.commit();
     }
 
     insertClipboardBlock() {

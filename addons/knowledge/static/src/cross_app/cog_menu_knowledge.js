@@ -54,11 +54,12 @@ export class KnowledgeCogMenu extends Component {
 
     onInsertView(asLink = false) {
         const payload = this._buildViewPayload();
+        const { orm, action, notification } = this.env.services;
         this.dialog.add(KnowledgeArticleSearchDialog, {
             title: asLink ? _t("Insert link in an article") : _t("Insert view in an article"),
             onlyWritable: true,
             onSelect: async (article) => {
-                const [rec] = await this.orm.read("knowledge.article", [article.id], ["body"]);
+                const [rec] = await orm.read("knowledge.article", [article.id], ["body"]);
                 const existing = (rec && rec.body) || "";
                 const embeddedProps = escapeHtmlAttr(
                     JSON.stringify(
@@ -75,16 +76,16 @@ export class KnowledgeCogMenu extends Component {
                 const snippet = asLink
                     ? `<p><span data-embedded="viewLink" data-embedded-props="${embeddedProps}" data-oe-protected="true">${escapeHtmlAttr(payload.displayName)}</span></p>`
                     : `<div data-embedded="view" data-embedded-props="${embeddedProps}" data-oe-protected="true"></div>`;
-                await this.orm.write("knowledge.article", [article.id], {
+                await orm.write("knowledge.article", [article.id], {
                     body: `${existing}${snippet}`,
                 });
-                this.notification.add(
+                notification.add(
                     asLink
                         ? _t("Inserted view link into %s.", article.display_name)
                         : _t("Inserted view into %s.", article.display_name),
                     { type: "success" }
                 );
-                this.action.doAction("knowledge.knowledge_article_action_form", {
+                action.doAction("knowledge.knowledge_article_action_form", {
                     props: { resId: article.id },
                 });
             },

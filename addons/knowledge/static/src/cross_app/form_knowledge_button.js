@@ -37,12 +37,20 @@ patch(FormController.prototype, {
             }
         }
         if (root && root.resId) {
+            const archDoc = this.archInfo?.xmlDoc;
+            const rootEl = typeof this.rootRef === "function" ? this.rootRef() : null;
+            const hasChatter = Boolean(
+                root.fields?.message_ids ||
+                archDoc?.querySelector?.("chatter, .oe_chatter") ||
+                rootEl?.querySelector?.(".o-mail-Chatter, .o-mail-Form-chatter") ||
+                document.querySelector(".o_form_view .o-mail-Chatter, .o_form_view .o-mail-Form-chatter")
+            );
             this.knowledgeMacros.registerFormTarget({
                 resModel: this.props.resModel,
                 resId: root.resId,
                 displayName: root.data?.display_name || root.data?.name || "",
                 fields: root.fields || {},
-                hasChatter: Boolean(root.fields?.message_ids),
+                hasChatter,
             });
         }
         this.knowledgeCommandService.openMainPalette({ searchValue: "?" });

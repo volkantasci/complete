@@ -1,7 +1,10 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 
-from odoo import api, fields, models
+import base64
+
+from odoo import _, api, fields, models
+from odoo.exceptions import AccessError, ValidationError
 
 
 class KnowledgeCover(models.Model):
@@ -54,6 +57,28 @@ class KnowledgeCover(models.Model):
             elif attachment and attachment.res_model == "knowledge.cover" and not attachment.res_id:
                 attachment.write({"res_id": cover.id})
         return covers
+
+    @api.model
+    def create_from_upload(self, filename, data_b64):
+        """Create a cover attachment from base64 image data using raw bytes for Odoo 20 safety."""
+        if self.env.user.share:
+            raise AccessError(_("Portal users cannot upload Knowledge cover images."))
+        try:
+            raw_bytes = base64.b64decode(data_b64 or "", validate=False)
+        except Exception as exc:
+            raise ValidationError(_("Invalid image payload.")) from exc
+        if not raw_bytes:
+            raise ValidationError(_("Uploaded cover image is empty."))
+        attachment = self.env["ir.attachment"].create(
+            {
+                "name": filename or "cover.png",
+                "raw": raw_bytes,
+                "res_model": self._name,
+                "res_id": 0,
+            }
+        )
+        cover = self.create({"attachment_id": attachment.id})
+        return {"id": cover.id, "attachment_url": cover.attachment_url}
 
     @api.autovacuum
     def _gc_unused_covers(self):

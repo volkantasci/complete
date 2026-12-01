@@ -10,7 +10,7 @@ from lxml import html as lxml_html
 from markupsafe import Markup
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tools import html2plaintext
+from odoo.tools import SQL, html2plaintext
 
 from .knowledge_article_member import PERMISSION_VALUES
 
@@ -338,7 +338,10 @@ class KnowledgeArticle(models.Model):
         string="Last Editor Avatar", related="last_edition_uid.avatar_128", readonly=True
     )
     last_edition_user_name = fields.Char(
-        string="Last Editor Name", related="last_edition_uid.name", readonly=True
+        string="Last Editor Name",
+        compute="_calc_last_edition_user_name",
+        compute_sudo=True,
+        readonly=True,
     )
     summary = fields.Text(string="Summary", compute="_calc_plain_summary")
 
@@ -665,6 +668,32 @@ class KnowledgeArticle(models.Model):
                 order="sequence asc, id asc",
             )
         return stages
+
+    def _order_field_to_sql(self, table, field_expr, direction, nulls):
+        if field_expr == "is_user_favorite":
+            return SQL(
+                "EXISTS (SELECT 1 FROM knowledge_article_favorite kfav "
+                "WHERE kfav.article_id = %s AND kfav.user_id = %s) %s %s",
+                table.id,
+                self.env.uid,
+                direction,
+                nulls,
+            )
+        if field_expr == "user_favorite_sequence":
+            return SQL(
+                "COALESCE((SELECT MIN(kfav.sequence) FROM knowledge_article_favorite kfav "
+                "WHERE kfav.article_id = %s AND kfav.user_id = %s), 2147483647) %s %s",
+                table.id,
+                self.env.uid,
+                direction,
+                nulls,
+            )
+        return super()._order_field_to_sql(table, field_expr, direction, nulls)
+
+    @api.depends("last_edition_uid", "last_edition_uid.name")
+    def _calc_last_edition_user_name(self):
+        for article in self:
+            article.last_edition_user_name = article.last_edition_uid.name or False
 
     @api.depends("body")
     def _calc_plain_summary(self):

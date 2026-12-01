@@ -71,7 +71,13 @@ export class KnowledgeSharePopover extends Component {
 
     get showWorkspaceVisibility() {
         const p = this.state.panel;
-        return Boolean(p && p.is_internal_user && p.is_root && p.category !== "private");
+        return Boolean(
+            p &&
+            p.is_internal_user &&
+            p.is_root &&
+            p.category === "workspace" &&
+            p.internal_permission !== "none"
+        );
     }
 
     memberPermissionLabel(perm) {

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-name="knowledge.ArticleFormView">
-        <div class="o_knowledge_form_view d-flex h-100 w-100 overflow-hidden" t-ref="this.rootRef">
+        <div t-attf-class="o_knowledge_form_view d-flex h-100 w-100 overflow-hidden {{ this.isMobile and (this.kState.mobileSidebarOpen or this.kState.activePanel) ? 'o_knowledge_mobile_drawer_open' : '' }}" t-ref="this.rootRef">
             <!-- Region 1: Left Article Tree Sidebar -->
             <KnowledgeSidebar
                 treeData="this.kState.treeData"
@@ -300,8 +300,8 @@
                                      t-attf-style="top: #{rect.top}px; left: #{rect.left}px; width: #{rect.width}px; height: #{rect.height}px;"/>
                             </div>
 
-                            <!-- Floating Right-Margin Comment Avatar Markers -->
-                            <div t-if="!this.isMobile and this.kState.commentAvatars.length" class="o_knowledge_margin_avatars">
+                            <!-- Floating Right-Margin Comment Avatar Markers (hidden while a side panel is open) -->
+                            <div t-if="!this.isMobile and !this.kState.activePanel and this.kState.commentAvatars.length" class="o_knowledge_margin_avatars">
                                 <button t-foreach="this.kState.commentAvatars"
                                         t-as="marker"
                                         t-key="marker.threadId"
@@ -369,7 +369,7 @@
                 activeThreadId="this.kState.activeThreadId"
                 initialCommentFilter="this.kState.initialCommentFilter"
                 isMobile="this.isMobile"
-                onClose="() => (this.kState.activePanel = null)"
+                onClose.bind="this.closePanel"
                 onSelectHeading.bind="this.onSelectTocHeading"
                 onSelectThread.bind="this.onSelectCommentThread"
                 onThreadsChanged.bind="this.loadThreads">
