@@ -215,10 +215,23 @@ class AccountAnalyticLine(models.Model):
         return True
 
     def _check_can_create(self):
+        super()._check_can_create()
         return self.check_if_allowed(vals=None, delete=False)
 
     def _check_can_write(self, vals):
-        return self.check_if_allowed(vals=vals, delete=False)
+        super()._check_can_write(vals)
+        guarded = {
+            "unit_amount",
+            "date",
+            "project_id",
+            "task_id",
+            "employee_id",
+            "name",
+            "validated",
+        }
+        if guarded.intersection(vals):
+            self.check_if_allowed(vals=vals, delete=False)
+        return True
 
     def _unlink_if_manager(self):
         return self.check_if_allowed(vals=None, delete=True)
@@ -243,20 +256,6 @@ class AccountAnalyticLine(models.Model):
         records = super().create(vals_list)
         records.filtered("project_id")._check_can_create()
         return records
-
-    def write(self, vals):
-        guarded = {
-            "unit_amount",
-            "date",
-            "project_id",
-            "task_id",
-            "employee_id",
-            "name",
-            "validated",
-        }
-        if guarded.intersection(vals):
-            self._check_can_write(vals)
-        return super().write(vals)
 
     def unlink(self):
         self._unlink_if_manager()

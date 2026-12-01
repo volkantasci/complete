@@ -25,17 +25,8 @@ def _sanitize_field_slug(label):
 def _ensure_studio_extension_view(env, base_view):
     """Return or create the high-priority Studio extension view for ``base_view``."""
     primary = base_view._get_closest_primary_view()
-    view_model = env["ir.ui.view"].sudo()
     studio_name = f"Odoo Studio: {primary.name or primary.model} customization"
-    existing = view_model.search(
-        [
-            ("inherit_id", "=", primary.id),
-            ("priority", ">=", 99),
-            ("mode", "=", "extension"),
-        ],
-        order="priority desc, id desc",
-        limit=1,
-    )
+    existing = primary._find_studio_extension_views()[:1]
     if existing:
         return existing
     return (
@@ -44,6 +35,7 @@ def _ensure_studio_extension_view(env, base_view):
         .create(
             {
                 "name": studio_name,
+                "key": f"web_studio.extension_{primary.id}",
                 "type": primary.type,
                 "model": primary.model,
                 "inherit_id": primary.id,
@@ -62,17 +54,7 @@ def _studio_response_payload(env, model_name, view_id, view_type):
     res = studio_env.get_views([(view_id or False, view_type)], options={"load_filters": True})
     base_view = env["ir.ui.view"].sudo().browse(view_id) if view_id else env["ir.ui.view"]
     studio_view = (
-        env["ir.ui.view"]
-        .sudo()
-        .search(
-            [
-                ("inherit_id", "=", base_view._get_closest_primary_view().id),
-                ("priority", ">=", 99),
-            ],
-            limit=1,
-        )
-        if base_view.exists()
-        else env["ir.ui.view"]
+        base_view._find_studio_extension_views()[:1] if base_view.exists() else env["ir.ui.view"]
     )
     return {
         "views": res.get("views", {}),
@@ -458,19 +440,7 @@ class WebStudioController(http.Controller):
         if not main_view:
             return {"studio_view_id": False, "studio_view_arch": "<data/>", "main_view_id": False}
         primary = main_view._get_closest_primary_view()
-        studio_view = (
-            env["ir.ui.view"]
-            .sudo()
-            .search(
-                [
-                    ("inherit_id", "=", primary.id),
-                    ("priority", ">=", 99),
-                    ("mode", "=", "extension"),
-                ],
-                order="priority desc, id desc",
-                limit=1,
-            )
-        )
+        studio_view = primary._find_studio_extension_views()[:1]
         return {
             "main_view_id": primary.id,
             "studio_view_id": studio_view.id or False,
@@ -485,17 +455,7 @@ class WebStudioController(http.Controller):
         if not base_view:
             raise UserError(_("View not found."))
         primary = base_view._get_closest_primary_view()
-        studio_views = (
-            env["ir.ui.view"]
-            .sudo()
-            .search(
-                [
-                    ("inherit_id", "=", primary.id),
-                    ("priority", ">=", 99),
-                    ("mode", "=", "extension"),
-                ]
-            )
-        )
+        studio_views = primary._find_studio_extension_views()
         if studio_views:
             studio_views.unlink()
         return _studio_response_payload(env, primary.model, primary.id, primary.type)

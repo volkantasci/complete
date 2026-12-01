@@ -86,9 +86,11 @@ async function gearEntries() {
     return entries;
 }
 
-/** Gear entries owned by Time Off (excluding third-party items such as board's "Dashboard"). */
+const EXTERNAL_COG_ITEMS = new Set(["Dashboard", "Spreadsheet", "Knowledge"]);
+
+/** Gear entries owned by Time Off (excluding third-party items such as board/spreadsheet/knowledge). */
 const timeOffGearEntries = async () =>
-    (await gearEntries()).filter((name) => name !== "Dashboard");
+    (await gearEntries()).filter((name) => !EXTERNAL_COG_ITEMS.has(name));
 
 /** The lines and the pencil of the card of an employee row, once it is open. */
 const cardParts = () => ({
@@ -394,9 +396,9 @@ scenario("hhg_a46_no_gear_on_the_phone", async () => {
         ),
         "the control panel offers neither"
     );
-    const ownEntries = entries.filter((name) => name !== "Dashboard");
+    const ownEntries = entries.filter((name) => !EXTERNAL_COG_ITEMS.has(name));
     assertEqual(ownEntries, [], `no Time Off gear entries on the phone: ${JSON.stringify(entries)}`);
-    if (!entries.includes("Dashboard")) {
+    if (!entries.some((name) => EXTERNAL_COG_ITEMS.has(name))) {
         assert(!$(".o_cp_action_menus .dropdown-toggle"), "no gear button beside the title");
     }
 });

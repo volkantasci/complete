@@ -784,8 +784,9 @@ scenario("hhg_a19_new_version", async () => {
 scenario("hhg_a22_import_export", async () => {
     // a search, so that the export proves it carries the current search
     await searchFor("Marc");
+    const externalCogItems = new Set(["Dashboard", "Spreadsheet", "Knowledge"]);
     assertEqual(
-        (await openGear()).filter((name) => name !== "Dashboard"),
+        (await openGear()).filter((name) => !externalCogItems.has(name)),
         ["Import", "Export"],
         "the gear holds Import then Export"
     );
