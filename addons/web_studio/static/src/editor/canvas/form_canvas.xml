@@ -199,7 +199,7 @@
                                     <thead>
                                         <tr>
                                             <t t-foreach="pf.subColumns" t-as="sc" t-key="sc.name">
-                                                <th t-out="sc.label"/>
+                                                <th t-att-class="{ 'text-end': sc.isNumeric }" t-out="sc.label"/>
                                             </t>
                                         </tr>
                                     </thead>
@@ -209,7 +209,17 @@
                                             <t t-foreach="o2mRows" t-as="orow" t-key="orow.id or orow_index">
                                                 <tr>
                                                     <t t-foreach="pf.subColumns" t-as="sc" t-key="sc.name">
-                                                        <td t-out="this.formatO2mCell(orow, sc)"/>
+                                                        <td
+                                                            t-att-class="{ 'text-end text-nowrap': sc.isNumeric }"
+                                                            style="white-space: pre-line;"
+                                                        >
+                                                            <t t-if="sc.isTags and this.getO2mCellTags(orow, sc).length">
+                                                                <t t-foreach="this.getO2mCellTags(orow, sc)" t-as="tagLbl" t-key="tagLbl">
+                                                                    <span class="badge rounded-pill text-bg-light border me-1" t-out="tagLbl"/>
+                                                                </t>
+                                                            </t>
+                                                            <t t-else="" t-out="this.formatO2mCell(orow, sc)"/>
+                                                        </td>
                                                     </t>
                                                 </tr>
                                             </t>

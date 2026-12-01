@@ -38,7 +38,11 @@
             "web_studio/static/src/systray_item/systray_item.scss",
             "web_studio/static/src/systray_item/systray_item.xml",
             "web_studio/static/src/systray_item/systray_item.js",
-            "web_studio/static/src/list_optional_patch/list_optional_patch.xml",
+            (
+                "after",
+                "web/static/src/views/list/list_renderer.xml",
+                "web_studio/static/src/list_optional_patch/list_optional_patch.xml",
+            ),
             "web_studio/static/src/list_optional_patch/list_optional_patch.js",
             "web_studio/static/src/home_menu_bg/home_menu_bg_patch.js",
             "web_studio/static/src/approval/studio_approval.scss",

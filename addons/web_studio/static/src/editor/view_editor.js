@@ -226,7 +226,27 @@ export class ViewEditor extends Component {
             const vinfo = viewData && viewData.views && viewData.views[viewType];
             const modelInfo = viewData && viewData.models && viewData.models[resModel];
             this.state.arch = (vinfo && vinfo.arch) || "";
-            this.state.modelFields = (modelInfo && modelInfo.fields) || {};
+            const viewFields = (modelInfo && modelInfo.fields) || {};
+            let fullFields = {};
+            try {
+                fullFields =
+                    (await this.orm.call(resModel, "fields_get", [], {
+                        attributes: [
+                            "string",
+                            "type",
+                            "relation",
+                            "selection",
+                            "required",
+                            "readonly",
+                            "searchable",
+                            "store",
+                            "help",
+                        ],
+                    })) || {};
+            } catch {
+                fullFields = {};
+            }
+            this.state.modelFields = { ...fullFields, ...viewFields };
             if (!this.state.mainViewId && vinfo && vinfo.id) {
                 this.state.mainViewId = vinfo.id;
             }
@@ -312,34 +332,93 @@ export class ViewEditor extends Component {
                 continue;
             }
             const subList = fEl.querySelector("list, tree");
-            const subNames = subList
-                ? Array.from(subList.querySelectorAll(":scope > field"))
-                      .filter((c) => {
-                          const ci = c.getAttribute("column_invisible");
-                          const inv = c.getAttribute("invisible");
-                          const opt = c.getAttribute("optional");
-                          return (
-                              ci !== "1" &&
-                              ci !== "True" &&
-                              ci !== "true" &&
-                              inv !== "1" &&
-                              inv !== "True" &&
-                              inv !== "true" &&
-                              opt !== "hide"
-                          );
-                      })
-                      .map((c) => c.getAttribute("name"))
-                      .filter(Boolean)
-                      .slice(0, 8)
-                : ["display_name"];
-            const reqCols = Array.from(new Set(["display_name", ...subNames]));
+            const subNames = [];
+            if (subList) {
+                for (const child of Array.from(subList.children)) {
+                    const tag = child.tagName && child.tagName.toLowerCase();
+                    const candidates =
+                        tag === "field"
+                            ? [child]
+                            : tag === "column"
+                              ? Array.from(child.querySelectorAll(":scope > field"))
+                              : [];
+                    for (const c of candidates) {
+                        const ci = c.getAttribute("column_invisible");
+                        const opt = c.getAttribute("optional");
+                        const widget = c.getAttribute("widget");
+                        const cname = c.getAttribute("name");
+                        if (
+                            !cname ||
+                            widget === "handle" ||
+                            ci === "1" ||
+                            ci === "True" ||
+                            ci === "true" ||
+                            opt === "hide"
+                        ) {
+                            continue;
+                        }
+                        if (!subNames.includes(cname)) {
+                            subNames.push(cname);
+                        }
+                    }
+                }
+            }
+            const reqCols = Array.from(
+                new Set(["display_name", ...(subNames.length ? subNames.slice(0, 14) : [])])
+            );
             try {
-                loaded[fname] = await this.orm.searchRead(
+                const subRows = await this.orm.searchRead(
                     meta.relation,
                     [["id", "in", ids]],
                     reqCols,
                     { limit: 8 }
                 );
+                // Resolve many2many tag/tax column display names (e.g. tax_ids -> "15%")
+                let comodelFields = {};
+                try {
+                    comodelFields =
+                        (await this.orm.call(meta.relation, "fields_get", [reqCols], {
+                            attributes: ["type", "relation"],
+                        })) || {};
+                } catch {
+                    comodelFields = {};
+                }
+                for (const colName of reqCols) {
+                    const cmeta = comodelFields[colName];
+                    if (!cmeta || cmeta.type !== "many2many" || !cmeta.relation) {
+                        continue;
+                    }
+                    const idSet = new Set();
+                    for (const r of subRows) {
+                        if (Array.isArray(r[colName])) {
+                            r[colName].forEach((id) => idSet.add(id));
+                        }
+                    }
+                    if (!idSet.size) {
+                        continue;
+                    }
+                    try {
+                        const targets = await this.orm.searchRead(
+                            cmeta.relation,
+                            [["id", "in", Array.from(idSet)]],
+                            ["display_name"],
+                            { limit: 30 }
+                        );
+                        const nameById = Object.fromEntries(
+                            targets.map((t) => [t.id, t.display_name])
+                        );
+                        for (const r of subRows) {
+                            if (Array.isArray(r[colName])) {
+                                r[`__studio_names_${colName}`] = r[colName]
+                                    .map((id) => nameById[id])
+                                    .filter(Boolean);
+                            }
+                        }
+                    } catch {
+                        // ignore unreadable comodel targets
+                    }
+                }
+                loaded[fname] = subRows;
             } catch {
                 loaded[fname] = [];
             }

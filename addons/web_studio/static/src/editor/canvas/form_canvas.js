@@ -102,6 +102,90 @@ function friendlyColumnTitle(name) {
         .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
+function extractSubListColumns(subList, evalCtx, showInvisible) {
+    if (!subList) {
+        return [];
+    }
+    const parentCtx = { ...evalCtx, parent: evalCtx };
+    const cols = [];
+    const seen = new Set();
+    const numericNames = new Set([
+        "product_uom_qty",
+        "quantity",
+        "qty_delivered",
+        "qty_invoiced",
+        "price_unit",
+        "discount",
+        "price_subtotal",
+        "price_total",
+    ]);
+    const monetaryNames = new Set(["price_subtotal", "price_total"]);
+
+    const pushCol = (fname, label, widget) => {
+        if (!fname || seen.has(fname)) {
+            return;
+        }
+        seen.add(fname);
+        const isMonetary = monetaryNames.has(fname) || widget === "monetary";
+        const isNumeric = isMonetary || numericNames.has(fname);
+        cols.push({
+            name: fname,
+            label: label || friendlyColumnTitle(fname),
+            isMonetary,
+            isNumeric,
+            isTags: widget === "many2many_tax_tags" || widget === "many2many_tags" || fname === "tax_ids",
+        });
+    };
+
+    for (const child of Array.from(subList.children)) {
+        const tag = child.tagName && child.tagName.toLowerCase();
+        if (tag === "field") {
+            const ca = readAttrs(child);
+            if (!ca.name || ca.widget === "handle") {
+                continue;
+            }
+            if (!showInvisible) {
+                if (ca.optional === "hide") {
+                    continue;
+                }
+                if (evalInvisible(ca.column_invisible, parentCtx)) {
+                    continue;
+                }
+            }
+            pushCol(ca.name, ca.string, ca.widget);
+        } else if (tag === "column") {
+            const colAttrs = readAttrs(child);
+            if (!showInvisible && evalInvisible(colAttrs.column_invisible, parentCtx)) {
+                continue;
+            }
+            const fieldEls = Array.from(child.querySelectorAll(":scope > field"));
+            const primary = fieldEls.find((f) => {
+                const fa = readAttrs(f);
+                if (!fa.name || fa.widget === "handle") {
+                    return false;
+                }
+                if (!showInvisible) {
+                    if (fa.optional === "hide") {
+                        return false;
+                    }
+                    if (evalInvisible(fa.column_invisible, parentCtx)) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+            if (primary) {
+                const fa = readAttrs(primary);
+                pushCol(fa.name, colAttrs.string || fa.string, fa.widget);
+            }
+        }
+        if (cols.length >= 7) {
+            break;
+        }
+    }
+    return cols;
+}
+
 function extractStatButtonDisplay(btn, fieldsMap, sampleRecord) {
     const statInfo = btn.querySelector("field[widget='statinfo'], field");
     const statTextEl = btn.querySelector(".o_stat_text");
@@ -345,30 +429,7 @@ function parseFormArch(archXml, fieldsMap, showInvisible, sampleRecord) {
                 }
                 const meta = fieldsMap[fname] || {};
                 const subList = fEl.querySelector("list, tree");
-                const subCols = subList
-                    ? Array.from(subList.querySelectorAll(":scope > field"))
-                          .filter((c) => {
-                              const ca = readAttrs(c);
-                              if (
-                                  ca.column_invisible === "1" ||
-                                  ca.column_invisible === "True" ||
-                                  ca.column_invisible === "true" ||
-                                  ca.optional === "hide" ||
-                                  ca.widget === "handle"
-                              ) {
-                                  return false;
-                              }
-                              return !evalInvisible(ca.invisible, evalCtx);
-                          })
-                          .slice(0, 6)
-                          .map((c) => {
-                              const ca = readAttrs(c);
-                              return {
-                                  name: ca.name,
-                                  label: ca.string || friendlyColumnTitle(ca.name),
-                              };
-                          })
-                    : [];
+                const subCols = extractSubListColumns(subList, evalCtx, showInvisible);
                 const isTaxTotals =
                     attrs.widget === "account-tax-totals-field" ||
                     fname === "tax_totals" ||
@@ -506,6 +567,10 @@ export class FormCanvas extends Component {
     }
 
     formatO2mCell(row, col) {
+        const resolved = row[`__studio_names_${col.name}`];
+        if (Array.isArray(resolved) && resolved.length) {
+            return resolved.join(", ");
+        }
         const val = row[col.name];
         if (val === false || val === null || val === undefined) {
             return "";
@@ -514,15 +579,24 @@ export class FormCanvas extends Component {
             if (val.length === 2 && typeof val[1] === "string") {
                 return val[1];
             }
-            return val.length ? `${val.length} tax(es)` : "";
+            return val.length ? `${val.length} item(s)` : "";
         }
         if (typeof val === "number") {
-            return val.toLocaleString(undefined, {
+            const numStr = val.toLocaleString(undefined, {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
             });
+            return col.isMonetary ? `$ ${numStr}` : numStr;
         }
         return String(val);
+    }
+
+    getO2mCellTags(row, col) {
+        const resolved = row[`__studio_names_${col.name}`];
+        if (Array.isArray(resolved) && resolved.length) {
+            return resolved;
+        }
+        return [];
     }
 
     formatTaxTotals(pf) {
