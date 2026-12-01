@@ -82,11 +82,27 @@ class IrUiViewStudio(models.Model):
 
     def _is_studio_extension_view(self):
         self.ensure_one()
-        if self.priority >= 99 and self.inherit_id:
-            return True
+        if not self.inherit_id:
+            return False
         xmlids = self.sudo().get_external_id()
         ext = xmlids.get(self.id) or ""
         return ext.startswith("studio_customization.") or "web_studio." in (self.key or "")
+
+    def _find_studio_extension_views(self):
+        self.ensure_one()
+        primary = self._get_closest_primary_view()
+        candidates = (
+            self.env["ir.ui.view"]
+            .sudo()
+            .search(
+                [
+                    ("inherit_id", "=", primary.id),
+                    ("mode", "=", "extension"),
+                ],
+                order="priority desc, id desc",
+            )
+        )
+        return candidates.filtered(lambda v: v._is_studio_extension_view())
 
     @api.model
     def create_automatic_views(self, res_model):

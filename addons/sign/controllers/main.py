@@ -240,6 +240,7 @@ class SignController(http.Controller):
         "/sign/document/<int:sign_request_id>/<string:token>",
         type="http",
         auth="public",
+        website=True,
     )
     def sign_document_public(self, sign_request_id, token, portal=None, **kw):
         req, item = self._find_request_and_item(sign_request_id, token)

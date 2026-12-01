@@ -667,15 +667,26 @@ class TestTimeOffProbesDemo(TimeOffProbeCase):
 
     def test_m37_m38_gear(self):
         gear = "document.querySelectorAll('.o_cp_action_menus .dropdown-toggle')"
-        has_board = bool(self.env['ir.module.module'].search_count(
-            [('name', '=', 'board'), ('state', '=', 'installed')]))
-        # Exclude unrelated cog-menu entries added by CE ``board`` ("Dashboard") when installed.
-        own_items = (
-            "[...document.querySelectorAll('.o-dropdown--menu .dropdown-item')]"
-            ".filter((e) => e.textContent.trim() !== 'Dashboard').length"
-            if has_board
-            else "document.querySelectorAll('.o-dropdown--menu .dropdown-item').length"
-        )
+        installed_mod = self.env['ir.module.module']
+        external_cogs = [
+            label
+            for mod_name, label in (
+                ('board', 'Dashboard'),
+                ('spreadsheet_edition', 'Spreadsheet'),
+                ('knowledge', 'Knowledge'),
+            )
+            if installed_mod.search_count([('name', '=', mod_name), ('state', '=', 'installed')])
+        ]
+        has_external_cog = bool(external_cogs)
+        # Exclude unrelated cog-menu entries added by other installed modules.
+        if has_external_cog:
+            excluded = json.dumps(external_cogs)
+            own_items = (
+                "[...document.querySelectorAll('.o-dropdown--menu .dropdown-item')]"
+                f".filter((e) => !{excluded}.includes(e.textContent.trim())).length"
+            )
+        else:
+            own_items = "document.querySelectorAll('.o-dropdown--menu .dropdown-item').length"
         for viewport in VIEWPORTS:
             for scheme in self.schemes():
                 with self.subTest(scheme=scheme, viewport=viewport), \
@@ -686,7 +697,7 @@ class TestTimeOffProbesDemo(TimeOffProbeCase):
                         self.wait("document.querySelectorAll('.o-dropdown--menu "
                                   ".dropdown-item').length > 0")
                         self.check_count('M37', own_items, scheme, viewport, 'entries of the gear')
-                    elif has_board:
+                    elif has_external_cog:
                         visible_gears = self.js(
                             f"[...{gear}].filter((e) => e.getClientRects().length > 0).length"
                         )

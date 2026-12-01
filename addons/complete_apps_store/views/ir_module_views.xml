@@ -1,10 +1,8 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Hide vendor-upsell to_buy=True placeholder cards from the Apps screen -->
-    <record id="base.open_module_tree" model="ir.actions.act_window">
-        <field name="domain">[('to_buy', '=', False)]</field>
-    </record>
+    <!-- Hide vendor-upsell to_buy=True placeholder cards from the Apps screen while preserving other filters -->
+    <function model="ir.actions.act_window" name="_complete_ensure_apps_domain"/>
 
     <!-- Remove external odoo.com/pricing Upgrade button from Apps Kanban -->
     <record id="module_view_kanban_no_upsell" model="ir.ui.view">
