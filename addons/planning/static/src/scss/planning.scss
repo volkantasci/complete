@@ -142,10 +142,15 @@
         white-space: nowrap;
     }
 
-    /* Total row header shares standard row flex-wrap layout so bar sits cleanly below (09) */
+    /* Total row header: full-width label row above full-width progress bar (09) */
     .o_tl_total_row .o_tl_row_header {
         justify-content: flex-start;
         text-align: left;
+
+        .o_tl_row_body {
+            flex: 0 0 100%;
+            width: 100%;
+        }
     }
 }
 
@@ -159,9 +164,24 @@
     min-width: 280px;
 }
 
+.o_planning_shift_date_row .o_field_daterange {
+    flex: 1 1 auto;
+    min-width: 0;
+
+    button.o_input,
+    input.o_input {
+        white-space: nowrap;
+        min-width: 120px;
+    }
+}
+
 .o_planning_send_period_row .o_planning_send_daterange {
     width: auto !important;
     flex: 0 1 auto;
+
+    input.o_input {
+        min-width: 178px;
+    }
 }
 
 .o_planning_conflict_badge {
