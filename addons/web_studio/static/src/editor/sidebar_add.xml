@@ -52,7 +52,7 @@
             </button>
 
             <div t-if="this.isExistingOpen">
-                <div t-if="this.props.viewType === 'kanban' or this.props.viewType === 'search'" class="small text-muted mb-2">
+                <div t-if="this.props.viewType === 'kanban' or this.props.viewType === 'search'" class="o_studio_sb_hint">
                     The following fields are currently not in the view.
                 </div>
                 <input

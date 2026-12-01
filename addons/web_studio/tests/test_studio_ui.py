@@ -208,6 +208,167 @@ class TestWebStudioUI(HttpCase):
             ready="document.readyState === 'complete'",
         )
 
+    def test_chrome_kanban_existing_fields_and_sale_regressions(self):
+        # F8 & P3 regression: res.partner Kanban full fields_get + bright hint + no '0 item(s)'
+        js_kanban = """
+        (async () => {
+            const waitFor = (fn, label, ms = 15000) =>
+                new Promise((resolve, reject) => {
+                    const start = Date.now();
+                    const tick = () => {
+                        const res = fn();
+                        if (res) return resolve(res);
+                        if (Date.now() - start > ms) {
+                            return reject(new Error("Timeout waiting for " + label));
+                        }
+                        setTimeout(tick, 120);
+                    };
+                    tick();
+                });
+
+            const toggleSel = ".o_web_studio_navbar_item .o_studio_toggle_btn:not([disabled])";
+            const toggleBtn = await waitFor(
+                () => document.querySelector(toggleSel),
+                "Studio toggle on Contacts"
+            );
+            toggleBtn.click();
+            await waitFor(
+                () => document.querySelector(".o_studio_editor_menu"),
+                "Studio editor bar"
+            );
+            const kbBtn = document.querySelector(".o_studio_vs_btn[title='Kanban']");
+            if (kbBtn) kbBtn.click();
+            const cardSel = ".o_studio_kanban_canvas .o_studio_kanban_active_card";
+            await waitFor(
+                () => document.querySelector(cardSel),
+                "Contacts Kanban canvas in Studio"
+            );
+            const tileSel = ".o_studio_sidebar .o_studio_tile_list .o_studio_drag_tile";
+            const tiles = await waitFor(() => {
+                const els = document.querySelectorAll(tileSel);
+                return els.length > 10 ? els : null;
+            }, "Full Existing Fields catalog (> 10 fields) on Contacts Kanban");
+            if (!tiles || tiles.length <= 10) {
+                throw new Error("Expected > 10 Existing Fields on Contacts Kanban");
+            }
+            const hint = document.querySelector(".o_studio_sidebar .o_studio_sb_hint");
+            if (!hint) {
+                throw new Error("Expected .o_studio_sb_hint helper caption");
+            }
+            const cardEl = document.querySelector(".o_studio_kanban_active_card");
+            const cardText = (cardEl && cardEl.textContent) || "";
+            if (cardText.includes("0 item(s)")) {
+                throw new Error("Kanban card must not render empty '0 item(s)' placeholder");
+            }
+            console.log("test successful");
+        })().catch((e) => {
+            console.error("STUDIO_R3_KANBAN_FAIL:", e && e.message ? e.message : e);
+            throw e;
+        });
+        """
+        action = self.env.ref("base.action_partner_form", raise_if_not_found=False)
+        if action:
+            self.browser_js(
+                f"/odoo/action-{action.id}",
+                js_kanban,
+                login="admin",
+                ready="document.readyState === 'complete'",
+            )
+
+        # F7 & F9 regressions when sale is installed (e.g. --with-demo suite)
+        if "sale.order" in self.env:
+            sale_action = self.env.ref(
+                "sale.action_quotations_with_onboarding", raise_if_not_found=False
+            )
+            draft_so = self.env["sale.order"].search([("state", "=", "draft")], limit=1)
+            if sale_action and draft_so:
+                js_sale = """
+                (async () => {
+                    const waitFor = (fn, label, ms = 15000) =>
+                        new Promise((resolve, reject) => {
+                            const start = Date.now();
+                            const tick = () => {
+                                const res = fn();
+                                if (res) return resolve(res);
+                                if (Date.now() - start > ms) {
+                                    return reject(new Error("Timeout waiting for " + label));
+                                }
+                                setTimeout(tick, 120);
+                            };
+                            tick();
+                        });
+
+                    // F9: Sales Quotations primary ListRenderer shows '+ Add Custom Field'
+                    const optToggle = await waitFor(
+                        () => document.querySelector(".o_optional_columns_dropdown_toggle"),
+                        "Sales Quotations optional columns toggle"
+                    );
+                    optToggle.closest("button").click();
+                    await waitFor(
+                        () => document.querySelector(".o_studio_add_custom_field_item"),
+                        "+ Add Custom Field in Sales Quotations List dropdown"
+                    );
+                    console.log("test successful");
+                })().catch((e) => {
+                    console.error("STUDIO_R3_SALE_LIST_FAIL:", e && e.message ? e.message : e);
+                    throw e;
+                });
+                """
+                self.browser_js(
+                    f"/odoo/action-{sale_action.id}",
+                    js_sale,
+                    login="admin",
+                    ready="document.readyState === 'complete'",
+                )
+
+                js_sale_form = """
+                (async () => {
+                    const waitFor = (fn, label, ms = 15000) =>
+                        new Promise((resolve, reject) => {
+                            const start = Date.now();
+                            const tick = () => {
+                                const res = fn();
+                                if (res) return resolve(res);
+                                if (Date.now() - start > ms) {
+                                    return reject(new Error("Timeout waiting for " + label));
+                                }
+                                setTimeout(tick, 120);
+                            };
+                            tick();
+                        });
+
+                    const tSel = ".o_web_studio_navbar_item .o_studio_toggle_btn:not([disabled])";
+                    const toggleBtn = await waitFor(
+                        () => document.querySelector(tSel),
+                        "Studio toggle on Sales Order Form"
+                    );
+                    toggleBtn.click();
+                    const thSel = ".o_studio_form_sheet table thead th";
+                    const headers = await waitFor(() => {
+                        const ths = Array.from(document.querySelectorAll(thSel));
+                        return ths.length >= 4 ? ths.map((el) => el.textContent.trim()) : null;
+                    }, "Order Lines embedded sub-list columns");
+                    for (const col of ["Description", "Quantity", "Unit Price", "Amount"]) {
+                        if (!headers.includes(col)) {
+                            throw new Error("Missing Order Lines col: " + col + " " + headers);
+                        }
+                    }
+                    if (headers.includes("Invoiced")) {
+                        throw new Error("Hidden Invoiced col rendered: " + headers);
+                    }
+                    console.log("test successful");
+                })().catch((e) => {
+                    console.error("STUDIO_R3_SALE_FORM_FAIL:", e && e.message ? e.message : e);
+                    throw e;
+                });
+                """
+                self.browser_js(
+                    f"/odoo/action-{sale_action.id}/{draft_so.id}",
+                    js_sale_form,
+                    login="admin",
+                    ready="document.readyState === 'complete'",
+                )
+
     def test_chrome_studio_dark_mode_and_mobile_hiding(self):
         admin = self.env.ref("base.user_admin")
         self.env["res.users.settings"]._find_or_create_for_user(admin).write(

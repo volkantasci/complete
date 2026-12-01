@@ -95,7 +95,11 @@ export class KanbanCanvas extends Component {
                 return;
             }
             const meta = (this.props.modelFields || {})[fname] || {};
-            if (TECHNICAL_KANBAN_FIELDS.has(fname) || meta.type === "binary") {
+            if (
+                TECHNICAL_KANBAN_FIELDS.has(fname) ||
+                meta.type === "binary" ||
+                meta.type === "properties"
+            ) {
                 return;
             }
             seen.add(fname);
@@ -120,10 +124,16 @@ export class KanbanCanvas extends Component {
                 }
                 return;
             }
-            // Hide empty secondary fields on the sample card so the card stays clean & concise
+            // Hide empty secondary fields (and empty relational arrays) on the sample card
             if (rec && idx > 0) {
                 const val = rec[fname];
-                if (val === false || val === null || val === undefined || val === "") {
+                if (
+                    val === false ||
+                    val === null ||
+                    val === undefined ||
+                    val === "" ||
+                    (Array.isArray(val) && val.length === 0)
+                ) {
                     return;
                 }
             }
@@ -172,6 +182,9 @@ export class KanbanCanvas extends Component {
             return cf.label;
         }
         if (Array.isArray(val)) {
+            if (val.length === 0) {
+                return "";
+            }
             return val.length === 2 && typeof val[1] === "string" ? val[1] : `${val.length} item(s)`;
         }
         if (typeof val === "object") {
