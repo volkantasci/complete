@@ -1,23 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: planning
-track: original
-design_doc: docs/modules/platform/apps_store_and_compatibility.md
-public_sources:
-- Odoo 20 Community base/data/ir_module_module.xml app technical name and category
-- Complete complete_planning
+track: clean_room
+slice: 010-planning
+spec_sha256: c806d0f4c8d5e0c06d079d6c6191e6242bfa2b347f4023bd00050b2d3801c5bf
+ee_build: "20261106"
 implementer_sessions:
-- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: baeb3eb9-f23b-4679-bdf6-74022b91f77b
 overlap:
-  ratio: 0.0345
-  longest_run: 1
+  ratio: 0.0459
+  longest_run: 4
   reviewed_matches:
-  - file: addons/planning/__manifest__.py
-    line: 7
-    reason: standard Odoo category string Services/Project
+    - category: spec-mandated model, field, constraint, method, route, and action identifiers (model.md)
+      summary: planning.* model/field/constraint/method signatures, /planning/* and /slot/*.ics controller routes, cron/report/mail template XML IDs, and standard action/menu external IDs
+    - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
+      summary: standard Owl component/template wrappers, Odoo 20 ir.ui.view / mail.template XML tags, Material Symbols icon tags, and generic single-line Python/JS/CSS framework idioms
+audit_log_sha256: 27e53f5b9be1e3995af35c9dc458d8d93db635f7359135d5ed14c691643c6110
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst e462936f-3ec7-46d1-b7e7-155e0c4a4cbc; Verifiers R1 03f26cf0-5e0f-44ac-a68a-ee973914377f, R2 9ad77dc8-79ed-46ab-bbc2-276280b411d7, R3 51efd8d0-bfb3-4ebd-a3be-22ed7a34a517, R4 baeb3eb9-f23b-4679-bdf6-74022b91f77b)"
 dates:
-  implemented: '2026-11-30'
-  verified: '2026-11-30'
+  spec_approved: "2026-12-01"
+  implemented: "2026-12-01"
+  verified: "2026-12-01"
 approvals:
-- 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
-- 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30)"
+  - "verifier_r4: PASS — 10/10 acceptance scenarios (A1-A10: 7 visual, 1 ui, 2 backend), F1-F9 & P1-P4 resolved, 0 rework, 0 polish, all 22 side-by-side screens verified (complete-specs commit 1f525a6)"
+  - "odoo_tests: PASS — 19/19 tests (incl. 6 headless Chrome UI suites covering single-week Gantt, row headers, popover alignment, Copy previous week, Auto Plan, Shift Split, Recurrence scope dialog, Add Shift modal geometry, My Planning Calendar, email-linked Gantt Total bar, and Settings) on fresh --without-demo=all (planning) and --with-demo (planning,hr,contacts) with zero UserWarnings and zero schema errors"
