@@ -81,7 +81,7 @@
                                 widget="many2many_tags" invisible="apply_to != 'categories'"
                                 placeholder="All categories..." name="product_category_ids"
                             />
-                            <field widget="many2many_tags" name="picking_type_ids"/>
+                            <field widget="many2many_tags" name="picking_type_ids" required="1"/>
                             <field groups="base.group_multi_company" name="company_id"/>
                             <field widget="many2one_avatar_user" name="user_id"/>
                         </group>

@@ -15,6 +15,7 @@
     "icon": "/base/static/img/icons/mrp_workorder.png",
     "depends": [
         "mrp",
+        "quality",
         "stock",
         "barcodes",
         "hr",

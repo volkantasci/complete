@@ -49,9 +49,6 @@ class CompleteQualityCheck(models.Model):
     )
     lot_ids = fields.Many2many(
         "stock.lot",
-        "quality_check_stock_lot_rel",
-        "check_id",
-        "lot_id",
         string="Lot/Serial",
     )
     lot_name = fields.Char(string="Lot/Serial Name", compute="_calc_lot_name")
@@ -76,7 +73,7 @@ class CompleteQualityCheck(models.Model):
         required=True,
         default=_default_test_type_id,
     )
-    test_type = fields.Char(related="test_type_id.technical_name", readonly=True)
+    test_type = fields.Char(related="test_type_id.technical_name", readonly=True, store=True)
 
     measure = fields.Float(string="Measure", digits="Quality Tests", tracking=True)
     measure_success = fields.Selection(

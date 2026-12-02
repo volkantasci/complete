@@ -39,6 +39,12 @@ class HelpdeskTeam(models.Model):
             stages = self.env["helpdesk.stage"].create({"name": _("New"), "sequence": 0})
         return [(6, 0, stages.ids)] if stages else []
 
+    def _default_member_ids(self):
+        user = self.env.user
+        if user.active and not user.share and user.has_group("helpdesk.group_helpdesk_user"):
+            return user
+        return self.env["res.users"]
+
     def _default_domain_member_ids(self):
         return [
             ("all_group_ids", "in", [self.env.ref("helpdesk.group_helpdesk_user").id]),
@@ -79,7 +85,7 @@ class HelpdeskTeam(models.Model):
     member_ids = fields.Many2many(
         "res.users",
         string="Team Members",
-        default=lambda self: self.env.user,
+        default=lambda self: self._default_member_ids(),
         domain=lambda self: self._default_domain_member_ids(),
     )
     privacy_visibility = fields.Selection(
