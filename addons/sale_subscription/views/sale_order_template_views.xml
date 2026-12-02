@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sale_order_template_form_subscription">
+        <field name="name">complete.sale.order.template.form.subscription</field>
+        <field name="model" eval="'sale.order.template'"/>
+        <field ref="sale_management.sale_order_template_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <xpath expr="//group[@name='sale_info']" position="inside">
+                <field name="is_subscription"/>
+                <field name="plan_id" invisible="not is_subscription"/>
+                <field name="is_unlimited" invisible="not is_subscription"/>
+                <label for="duration_value" string="Duration" invisible="not is_subscription or is_unlimited"/>
+                <div class="o_row d-flex gap-2" invisible="not is_subscription or is_unlimited">
+                    <field name="duration_value" class="oe_inline o_input_5ch"/>
+                    <field name="duration_unit" class="oe_inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_order_template_subscription_action">
+        <field name="name" eval="'Quotation Templates'"/>
+        <field name="res_model" eval="'sale.order.template'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="domain">[('is_subscription', '=', True)]</field>
+        <field name="context">{'default_is_subscription': True}</field>
+    </record>
+</odoo>

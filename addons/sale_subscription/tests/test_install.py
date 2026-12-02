@@ -4,39 +4,25 @@ from odoo.tests import TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
-class TestSaleSubscriptionApp(TransactionCase):
-    """Verify sale_subscription replaces the CE upsell stub with Complete's AGPL-3 app."""
+class TestSaleSubscriptionInstall(TransactionCase):
+    def test_models_data_and_actions_loaded(self):
+        for model_name in (
+            "sale.subscription.plan",
+            "sale.order.close.reason",
+            "sale.order.log",
+            "sale.subscription.report",
+            "sale.order.log.report",
+            "sale.subscription.close.reason.wizard",
+            "sale.subscription.change.customer.wizard",
+        ):
+            self.assertIn(model_name, self.env)
 
-    def test_module_metadata_is_agpl_and_installable(self):
-        module = self.env["ir.module.module"].search(
-            [("name", "=", "sale_subscription")], limit=1
-        )
-        self.assertTrue(module, "Module record sale_subscription must exist")
-        self.assertEqual(module.state, "installed")
-        self.assertFalse(module.to_buy, "Enterprise upsell flag to_buy must be cleared")
-        self.assertEqual(module.license, "AGPL-3")
-        self.assertEqual(module.author, "Complete contributors")
-        self.assertTrue(module.application)
-
-    def test_bundled_dependencies_and_models_are_active(self):
-        expected_deps = [
-            "subscription_oca",
-            "subscription_oca_rating",
-            "complete_growth_ai",
-        ]
-        installed = set(
-            self.env["ir.module.module"]
-            .search([("name", "in", expected_deps), ("state", "=", "installed")])
-            .mapped("name")
-        )
-        self.assertEqual(installed, set(expected_deps))
-
-        expected_models = [
-            "sale.subscription",
-            "sale.subscription.line",
-            "sale.subscription.template",
-            "sale.subscription.stage",
-        ]
-        for model_name in expected_models:
-            self.assertIn(model_name, self.env, f"Missing model {model_name}")
-            self.assertGreaterEqual(self.env[model_name].search_count([]), 0)
+        for xmlid in (
+            "sale_subscription.plan_monthly",
+            "sale_subscription.plan_yearly",
+            "sale_subscription.close_reason_auto_close",
+            "sale_subscription.sale_subscription_action",
+            "sale_subscription.sale_order_log_growth_action",
+            "sale_subscription.sale_subscription_report_cohort_action",
+        ):
+            self.assertTrue(self.env.ref(xmlid, raise_if_not_found=False), xmlid)

@@ -23,12 +23,10 @@ CRM/Sales/Delivery/POS extensions, and AI Commercial Copilot on Odoo 20 Communit
 | `sale_order_type` | `OCA/sale-workflow` | Order types controlling sequence, journal, warehouse, and workflow defaults |
 | `sales_team_security` | `OCA/sale-workflow` | Team-scoped visibility rules on sales records |
 
-#### Ported 19.0 → 20.0 (7 modules)
+#### Ported 19.0 → 20.0 (5 modules)
 
 | Module | Upstream Repo | Capabilities |
 |---|---|---|
-| `subscription_oca` | `OCA/contract` | Recurring subscriptions, templates, MRR tracking, pause/resume, automated invoicing, close reasons |
-| `subscription_oca_rating` | `OCA/contract` | Customer satisfaction ratings on recurring subscriptions |
 | `commission_oca` | `OCA/commission` | Fixed and sectioned commission plans, agent settlements, and settlement reports |
 | `account_commission_oca` | `OCA/commission` | Automatic invoice-line agent commissions and vendor bill settlement generation |
 | `sale_commission_oca` | `OCA/commission` | Sales order line commission tracking propagated to invoices |

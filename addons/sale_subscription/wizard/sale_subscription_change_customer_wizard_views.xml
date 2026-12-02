@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sale_subscription_change_customer_wizard_form">
+        <field name="name">complete.sale.subscription.change.customer.wizard.form</field>
+        <field name="model" eval="'sale.subscription.change.customer.wizard'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions wizard -->
+            <form string="Change Customer">
+                <field invisible="True" name="order_id"/>
+                <group>
+                    <field name="partner_id" widget="res_partner_many2one"/>
+                    <field name="partner_invoice_id"/>
+                    <field name="partner_shipping_id"/>
+                </group>
+                <footer>
+                    <button name="close" string="Save" type="object" class="btn-primary"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -46,7 +46,7 @@ Enterprise placeholder cards directly inside the Apps screen and Settings.
 | `mrp_plm` | Product Lifecycle Management (PLM) | `complete_plm` |
 | `quality_control` | Quality | `quality_control_oca`, `quality_control_stock_oca`, `complete_operations_ai` |
 | `planning` | Planning | `complete_planning` |
-| `sale_subscription` | Subscriptions | `subscription_oca`, `subscription_oca_rating`, `complete_growth_ai` |
+| `sale_subscription` | Subscriptions | Standalone clean-room Subscriptions application (`addons/sale_subscription`, optional AI bridge `complete_growth_ai`) |
 | `sign` | Sign | `complete_sign` |
 
 Back to the [roadmap](../../roadmap.md).

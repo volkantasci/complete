@@ -12,7 +12,7 @@
         "complete_ai_gateway",
         "crm",
         "sale_management",
-        "subscription_oca",
+        "sale_subscription",
     ],
     "data": [
         "views/growth_ai_views.xml",

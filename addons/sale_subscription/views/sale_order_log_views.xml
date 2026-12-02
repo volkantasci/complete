@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sale_order_log_view_list">
+        <field name="name">complete.sale.order.log.list</field>
+        <field name="model" eval="'sale.order.log'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <list edit="0" create="0" string="MRR History">
+                <field name="event_date"/>
+                <field name="order_id"/>
+                <field optional="show" name="plan_id"/>
+                <field optional="show" widget="many2one_avatar_user" name="user_id"/>
+                <field
+                    decoration-danger="event_type == '2_churn'"
+                    decoration-warning="event_type == '15_contraction'"
+                    decoration-success="event_type == '1_expansion'"
+                    decoration-info="event_type == '0_creation'"
+                    widget="badge"
+                    name="event_type"
+                />
+                <field sum="Net MRR Change" widget="monetary" name="amount_signed"/>
+                <field widget="monetary" name="recurring_monthly"/>
+                <field optional="show" widget="badge" name="subscription_state"/>
+                <field column_invisible="True" name="currency_id"/>
+            </list>
+        </field>
+    </record>
+</odoo>

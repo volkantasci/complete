@@ -1,0 +1,87 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sale_subscription_plan_view_list">
+        <field name="name">complete.sale.subscription.plan.list</field>
+        <field name="model" eval="'sale.subscription.plan'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <list string="Recurring Plans">
+                <field widget="handle" name="sequence"/>
+                <field name="name"/>
+                <field name="billing_period_display" string="Billing Period"/>
+                <field optional="show" name="auto_close_limit"/>
+                <field optional="show" name="active_subs_count"/>
+                <field optional="show" groups="base.group_multi_company" name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_subscription_plan_view_form">
+        <field name="name">complete.sale.subscription.plan.form</field>
+        <field name="model" eval="'sale.subscription.plan'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <form string="Subscription Plan">
+                <sheet>
+                    <field invisible="True" name="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_active_sub" type="object" class="oe_stat_button" icon="autorenew">
+                            <field name="active_subs_count" widget="statinfo" string="Subscriptions"/>
+                        </button>
+                        <button name="action_open_active_subscription_lines" type="object" class="oe_stat_button" icon="list_alt">
+                            <field name="subscription_line_count" widget="statinfo" string="Lines"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Plan Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Monthly"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Billing Schedule">
+                            <label string="Billing Period" for="billing_period_value"/>
+                            <div class="o_row d-flex gap-2">
+                                <field class="oe_inline o_input_5ch" name="billing_period_value"/>
+                                <field class="oe_inline" name="billing_period_unit"/>
+                            </div>
+                            <field name="billing_first_day"/>
+                            <field name="auto_close_limit"/>
+                            <field name="invoice_mail_template_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group string="Customer Self-Service">
+                            <field name="user_closable"/>
+                            <field invisible="not user_closable" name="user_closable_options"/>
+                            <field name="pausable_by_user" string="Pausable by customer"/>
+                            <field name="user_extend"/>
+                            <field name="user_quantity"/>
+                            <field widget="many2many_tags" name="related_plan_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="pricing" string="Pricing">
+                            <field name="subscription_rule_ids">
+                                <list editable="bottom">
+                                    <field name="pricelist_id"/>
+                                    <field name="product_tmpl_id" string="Product"/>
+                                    <field name="min_quantity"/>
+                                    <field name="fixed_price" string="Recurring Price"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_subscription_plan_action">
+        <field name="name" eval="'Recurring Plans'"/>
+        <field name="path" eval="'subscription-plans'"/>
+        <field name="res_model" eval="'sale.subscription.plan'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+</odoo>

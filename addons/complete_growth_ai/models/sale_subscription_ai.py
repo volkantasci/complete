@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-"""AI churn risk & renewal strategy advisor for OCA sale.subscription."""
+"""AI churn risk & renewal strategy advisor for standalone Complete Subscriptions."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ RENEWAL_SCHEMA: dict[str, Any] = {
 
 
 class SaleSubscriptionGrowthAi(models.Model):
-    _inherit = "sale.subscription"
+    _inherit = "sale.order"
 
     ai_churn_risk = fields.Char(string="AI Churn Risk Level", copy=False)
     ai_renewal_brief = fields.Text(string="AI Renewal Strategy", copy=False)
@@ -31,16 +31,19 @@ class SaleSubscriptionGrowthAi(models.Model):
 
     def action_ai_renewal_brief(self):
         gateway = self.env["complete.ai.gateway"]
+        state_labels = dict(self._fields["subscription_state"].selection)
         for sub in self:
             items = "\n".join(
                 f"- {ln.name}: qty={ln.product_uom_qty}, price={ln.price_unit}"
-                for ln in sub.sale_subscription_line_ids
+                for ln in sub.order_line.filtered(lambda line: not line.display_type)
             )
+            state_lbl = state_labels.get(sub.subscription_state, sub.state)
             prompt = (
                 f"Subscription: {sub.name} | Customer: {sub.partner_id.name}\n"
-                f"Stage: {sub.stage_id.name or '-'} | Recurring Total: {sub.recurring_total}\n"
-                f"Start: {sub.date_start or '-'} | "
-                f"Next Invoice: {sub.recurring_next_date or '-'}\n\n"
+                f"Status: {state_lbl} | Recurring Total: {sub.recurring_total} | "
+                f"MRR: {sub.recurring_monthly}\n"
+                f"Start: {sub.start_date or '-'} | "
+                f"Next Invoice: {sub.next_invoice_date or '-'}\n\n"
                 f"Recurring Lines:\n{items or '(none)'}"
             )
             result = gateway.olg_chat(

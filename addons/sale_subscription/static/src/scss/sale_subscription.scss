@@ -1,0 +1,30 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_sale_subscription_list {
+    tr.o_data_row.text-warning td {
+        color: var(--bs-warning-text-emphasis);
+    }
+}
+
+.o_sale_subscription_kanban {
+    .o_kanban_record {
+        .o_field_boolean_favorite {
+            line-height: 1;
+        }
+    }
+}
+
+.o_sale_order {
+    .o_subscription_discount_row {
+        font-style: italic;
+        color: var(--bs-secondary-color);
+    }
+
+    .o_sub_plan_row {
+        .o_sub_plan_field {
+            min-width: 6.5rem;
+            flex: 1 0 6.5rem;
+        }
+    }
+}

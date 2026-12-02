@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sale_subscription_close_reason_wizard_form">
+        <field name="name">complete.sale.subscription.close.reason.wizard.form</field>
+        <field name="model" eval="'sale.subscription.close.reason.wizard'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions wizard -->
+            <form string="Close Subscription">
+                <field invisible="True" name="order_id"/>
+                <group>
+                    <field name="close_reason_id" options="{'no_create': True}"/>
+                    <field name="close_date"/>
+                </group>
+                <footer>
+                    <button name="set_close" string="Close Subscription" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
