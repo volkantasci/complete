@@ -14,7 +14,7 @@
         "account",
         "account_usability",
         "account_financial_report",
-        "account_reconcile_oca",
+        "account_accountant",
         "account_asset_management",
         "account_fiscal_year",
         "account_fiscal_year_closing",

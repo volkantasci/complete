@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_accountant.ApplyAmountHtmlField">
+        <div class="o_apply_amount_html" t-on-click="this.onClick">
+            <t t-out="this.safeHtml"/>
+        </div>
+    </t>
+
+    <t t-name="account_accountant.FormattedTransactionDetailsField">
+        <div class="o_formatted_tx_details small">
+            <div t-foreach="this.pairs" t-as="pair" t-key="pair.key" class="d-flex gap-2">
+                <span class="fw-semibold" t-out="pair.key"/>:
+                <span t-out="pair.value"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="account_accountant.BankRecListMany2oneMultiId">
+        <span class="text-truncate" t-out="this.label"/>
+    </t>
+</templates>

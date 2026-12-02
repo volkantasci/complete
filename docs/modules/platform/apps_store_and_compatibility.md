@@ -37,7 +37,7 @@ Enterprise placeholder cards directly inside the Apps screen and Settings.
 | `complete_apps_store` | Complete Apps Store & Settings Bridge | Hides remaining `to_buy=True` stubs, strips `odoo.com/pricing` links, removes `"Enterprise"` badges and `UpgradeDialog` upsells, bridges Settings toggles to Complete/OCA |
 | `web_grid` | Grid View | Core `<grid>` view engine (`type='grid'`, Day/Week/Month/Year ranges, sections, unavailability shading, frosted sticky rails, inline edit & drilldown, barchart, dark mode) |
 | `timesheet_grid` | Timesheets | Editable `<grid>` views on My/All Timesheets & To Validate, global navbar Systray live timer (`timer.mixin`), Merge Timesheets wizard, Timesheets Assistant (`aw.rule`), reminder crons, manager validation lock |
-| `accountant` | Accounting | Full 21-module OCA + Complete OCR accounting suite (ledgers, reconciliation, assets, MIS reports/budgets, payment orders, credit control, lock dates, live FX, OCR) |
+| `accountant` | Accounting | Standalone clean-room Bank Matching (`addons/account_accountant`) + 19 OCA accounting modules + `complete_account_ocr` (ledgers, assets, MIS reports/budgets, payment orders, credit control, lock dates, live FX, OCR) |
 | `web_studio` | Studio | `complete_studio` + `complete_studio_ai` |
 | `knowledge` | Knowledge | `document_knowledge` + `document_page*` suite + `complete_productivity_ai` |
 | `helpdesk` | Helpdesk | Standalone clean-room Helpdesk application (`addons/helpdesk`, optional AI bridge `complete_helpdesk_ai`) |

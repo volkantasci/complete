@@ -1,0 +1,408 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_accountant.BankRecKanbanView">
+        <div t-att-class="this.className" t-ref="this.rootRef">
+            <Layout className="this.model.useSampleModel ? 'o_view_sample_data' : ''" display="this.display">
+                <t t-set-slot="control-panel-buttons">
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        t-on-click="() => this.toggleQuickCreate()"
+                    >
+                        New
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        t-on-click="() => this.onClickUpload()"
+                    >
+                        Upload
+                    </button>
+                </t>
+
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu>
+                        <DropdownItem onSelected="() => this.onRunAutoReconcile()">
+                            Run Auto Reconciliation
+                        </DropdownItem>
+                    </CogMenu>
+                </t>
+
+                <t t-set-slot="control-panel-actions">
+                    <div
+                        t-if="this.bankRec.selectedIds.length"
+                        class="o_bank_rec_bulk_bar d-flex align-items-center gap-1"
+                    >
+                        <span class="btn btn-sm btn-outline-info">
+                            <t t-out="this.bankRec.selectedIds.length"/> selected
+                            <i class="oi ms-1" data-icon="close" t-on-click="() => this.clearBulkSelection()"/>
+                        </span>
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-secondary"
+                            t-on-click="() => this.openPartnerPicker(this.bankRec.selectedIds)"
+                        >
+                            Set Partner
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-sm btn-secondary"
+                            t-on-click="() => this.openAccountPicker(this.bankRec.selectedIds)"
+                        >
+                            Set Account
+                        </button>
+                    </div>
+                    <SearchBar t-else="" toggler="this.searchBarToggler" autofocus="this.firstLoad"/>
+                </t>
+
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                    <button
+                        type="button"
+                        class="btn btn-light o_bank_rec_chatter_toggle ms-1"
+                        t-att-class="{ active: this.bankRec.chatterOpen }"
+                        title="Toggle Chatter (Alt+Shift+C)"
+                        t-on-click="() => this.toggleChatter()"
+                    >
+                        <i t-if="this.bankRec.chatterOpen" class="oi" data-icon="close"/>
+                        <i t-else="" class="oi" data-icon="forum"/>
+                    </button>
+                </t>
+
+                <div class="o_bank_rec_kanban_shell">
+                    <!-- Left Feed Pane -->
+                    <div class="o_bank_rec_feed_pane">
+                        <!-- Top Current Balance Header -->
+                        <div class="o_bank_rec_balance_bar">
+                            <span>Current Balance</span>
+                            <a
+                                href="#"
+                                class="o_bank_rec_balance_value"
+                                t-on-click.prevent="() => this.onClickBalance()"
+                                t-out="this.bankRec.balanceFmt"
+                            />
+                        </div>
+
+                        <!-- Inline Quick Create Row -->
+                        <div t-if="this.bankRec.quickCreateOpen" class="o_bank_rec_quick_create">
+                            <input
+                                type="date"
+                                class="form-control form-control-sm"
+                                t-att-value="this.bankRec.qcDate"
+                                t-on-input="(ev) => this.bankRec.qcDate = ev.target.value"
+                            />
+                            <input
+                                type="text"
+                                class="form-control form-control-sm"
+                                placeholder="Transaction label..."
+                                t-att-value="this.bankRec.qcLabel"
+                                t-on-input="(ev) => this.bankRec.qcLabel = ev.target.value"
+                            />
+                            <input
+                                type="number"
+                                step="0.01"
+                                class="form-control form-control-sm text-end"
+                                placeholder="Amount (e.g. -125.00)"
+                                t-att-value="this.bankRec.qcAmount"
+                                t-on-input="(ev) => this.bankRec.qcAmount = ev.target.value"
+                            />
+                            <div class="d-flex gap-1">
+                                <button type="button" class="btn btn-sm btn-primary" t-on-click="() => this.saveQuickCreate(false)">
+                                    Add &amp; Close
+                                </button>
+                                <button type="button" class="btn btn-sm btn-secondary" t-on-click="() => this.saveQuickCreate(true)">
+                                    Add &amp; New
+                                </button>
+                                <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.toggleQuickCreate()">
+                                    Discard
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Statement Groups & Horizontal Transaction Cards -->
+                        <t t-foreach="this.groupedRows" t-as="row" t-key="row.key">
+                            <div t-if="row.type === 'statement'" class="o_bank_rec_statement_header">
+                                <span t-out="row.card.statement_name"/>
+                                <div class="o_bank_rec_stmt_right">
+                                    <span t-if="row.card.statement_date_range" t-out="row.card.statement_date_range"/>
+                                    <span t-out="row.card.statement_balance_end_fmt"/>
+                                    <span t-if="!row.card.statement_valid or !row.card.statement_complete" class="badge text-bg-danger">
+                                        Invalid
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div
+                                t-else=""
+                                class="o_bank_rec_card"
+                                t-att-class="{
+                                    o_bank_rec_card_active: this.bankRec.activeLineId === row.card.id,
+                                    o_bank_rec_card_selected: this.isBulkSelected(row.card.id),
+                                }"
+                            >
+                                <div class="o_bank_rec_card_main" t-on-click="(ev) => this.onCardClick(row.card, ev)">
+                                    <!-- Column 1: Date & Attachment/Activity Icon -->
+                                    <div class="o_bank_rec_col_date">
+                                        <span t-out="row.card.date"/>
+                                        <i
+                                            t-if="row.card.has_attachments"
+                                            class="oi o_bank_rec_att_icon"
+                                            data-icon="attach_file"
+                                            title="Open attachments in Chatter"
+                                            t-on-click.stop="() => this.openChatterForCard(row.card)"
+                                        />
+                                        <i
+                                            t-elif="row.card.activity_state"
+                                            class="oi o_bank_rec_att_icon text-warning"
+                                            data-icon="schedule"
+                                            title="Activity scheduled"
+                                            t-on-click.stop="() => this.openChatterForCard(row.card)"
+                                        />
+                                    </div>
+
+                                    <!-- Column 2: Partner Link + Label -->
+                                    <div class="o_bank_rec_col_label">
+                                        <t t-if="row.card.partner_id">
+                                            <a
+                                                href="#"
+                                                class="o_bank_rec_partner_link"
+                                                t-on-click.prevent.stop="() => this.openPartnerForm(row.card.partner_id)"
+                                                t-out="row.card.partner_name"
+                                            />
+                                            <button
+                                                t-if="!row.card.counterpart_lines.length and !row.card.is_hashed"
+                                                type="button"
+                                                class="o_bank_rec_clear_partner"
+                                                title="Clear partner"
+                                                t-on-click.stop="() => this.clearPartner(row.card)"
+                                            >
+                                                ×
+                                            </button>
+                                            <span class="me-1"/>
+                                        </t>
+                                        <t t-elif="row.card.raw_partner_name">
+                                            <span class="text-muted me-1" t-out="row.card.raw_partner_name"/>
+                                        </t>
+                                        <span t-out="row.card.payment_ref"/>
+                                    </div>
+
+                                    <!-- Column 3: Contextual Action Strip / Reconciled Status -->
+                                    <div class="o_bank_rec_col_actions" t-on-click.stop="">
+                                        <!-- Case A: Reconciled -->
+                                        <t t-if="row.card.is_reconciled">
+                                            <button
+                                                t-if="row.card.can_review"
+                                                type="button"
+                                                class="btn btn-sm o_bank_rec_review_btn"
+                                                t-on-click="() => this.markReviewed(row.card)"
+                                            >
+                                                Review
+                                            </button>
+                                            <t t-if="this.isUnfolded(row.card.id)">
+                                                <span class="o_bank_rec_reconciled_pill">
+                                                    <i class="oi" data-icon="check"/> Reconciled
+                                                </span>
+                                                <button
+                                                    t-if="!row.card.is_hashed"
+                                                    type="button"
+                                                    class="btn btn-sm btn-link text-muted p-1"
+                                                    title="Undo reconciliation"
+                                                    t-on-click="() => this.undoReconciliation(row.card)"
+                                                >
+                                                    <i class="oi" data-icon="undo"/>
+                                                </button>
+                                            </t>
+                                            <span t-else="" class="o_bank_rec_reconciled_summary">
+                                                <span class="o_bank_rec_check_badge">
+                                                    <i class="oi" data-icon="check"/>
+                                                </span>
+                                                <span class="text-truncate" t-out="row.card.reconciled_lines_name or 'Matched'"/>
+                                            </span>
+                                        </t>
+
+                                        <!-- Case B: Unreconciled with Partner & Open Items -->
+                                        <t t-elif="row.card.partner_id and row.card.open_item_count &gt; 0">
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1"
+                                                t-on-click="() => this.openReconcileDialog(row.card)"
+                                            >
+                                                <span>Reconcile</span>
+                                                <span class="badge rounded-pill bg-dark bg-opacity-50 text-white" t-out="row.card.open_item_count"/>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-secondary"
+                                                t-on-click="() => this.applyPartnerDefaultAccount(row.card)"
+                                                t-out="row.card.amount &gt;= 0 ? 'Receivable' : 'Payable'"
+                                            />
+                                        </t>
+
+                                        <!-- Case C: Suggested Reconcile Model -->
+                                        <t t-elif="row.card.suggested_model">
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-primary"
+                                                t-on-click="() => this.triggerReconcileModel(row.card.suggested_model.id, [row.card.id])"
+                                                t-out="row.card.suggested_model.name"
+                                            />
+                                        </t>
+
+                                        <!-- Case D: Unreconciled Default (Set Partner / Set Account) -->
+                                        <t t-else="">
+                                            <button
+                                                t-if="!row.card.partner_id"
+                                                type="button"
+                                                class="btn btn-sm btn-primary"
+                                                t-on-click="() => this.openPartnerPicker([row.card.id])"
+                                            >
+                                                Set Partner
+                                            </button>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-primary"
+                                                t-on-click="() => this.openAccountPicker([row.card.id])"
+                                            >
+                                                Set Account
+                                            </button>
+                                        </t>
+
+                                        <!-- Overflow Menu Button (unreconciled lines) -->
+                                        <Dropdown t-if="!row.card.is_reconciled">
+                                            <button type="button" class="btn btn-sm btn-secondary o_bank_rec_menu_btn">
+                                                <i class="oi" data-icon="more_vert"/>
+                                                <span t-if="row.card.has_amount_suggestion" class="o_bank_rec_hint_dot"/>
+                                            </button>
+                                            <t t-set-slot="content">
+                                                <DropdownItem onSelected="() => this.openReconcileDialog(row.card)">
+                                                    Reconcile
+                                                </DropdownItem>
+                                                <DropdownItem
+                                                    t-if="!row.card.partner_id"
+                                                    onSelected="() => this.openPartnerPicker([row.card.id])"
+                                                >
+                                                    Set Partner
+                                                </DropdownItem>
+                                                <DropdownItem onSelected="() => this.openAccountPicker([row.card.id])">
+                                                    Set Account
+                                                </DropdownItem>
+                                                <t t-foreach="row.card.manual_models" t-as="mod" t-key="mod.id">
+                                                    <DropdownItem onSelected="() => this.triggerReconcileModel(mod.id, [row.card.id])">
+                                                        <t t-out="mod.name"/>
+                                                    </DropdownItem>
+                                                </t>
+                                                <DropdownItem onSelected="() => this.openManageModels()">
+                                                    Manage Models
+                                                </DropdownItem>
+                                                <DropdownItem
+                                                    t-if="!row.card.is_hashed"
+                                                    class="'text-danger'"
+                                                    onSelected="() => this.confirmDeleteLine(row.card)"
+                                                >
+                                                    Delete Transaction
+                                                </DropdownItem>
+                                            </t>
+                                        </Dropdown>
+                                    </div>
+
+                                    <!-- Column 4: Signed Amount -->
+                                    <div
+                                        class="o_bank_rec_col_amount"
+                                        t-att-class="{ 'text-danger': row.card.is_negative }"
+                                        t-out="row.card.amount_fmt"
+                                    />
+
+                                    <!-- Column 5: Fold/Unfold Chevron -->
+                                    <div class="o_bank_rec_col_fold">
+                                        <i
+                                            t-if="row.card.counterpart_lines.length"
+                                            class="oi"
+                                            t-att-data-icon="this.isUnfolded(row.card.id) ? 'expand_less' : 'expand_more'"
+                                        />
+                                    </div>
+                                </div>
+
+                                <!-- Expanded Counterpart Lines -->
+                                <div
+                                    t-if="row.card.counterpart_lines.length and (this.isUnfolded(row.card.id) or !row.card.is_reconciled)"
+                                    class="o_bank_rec_counterparts"
+                                >
+                                    <div
+                                        t-foreach="row.card.counterpart_lines"
+                                        t-as="cp"
+                                        t-key="cp.id"
+                                        class="o_bank_rec_counterpart_row"
+                                    >
+                                        <div class="o_bank_rec_cp_spacer"/>
+                                        <div class="d-flex flex-wrap align-items-baseline gap-2 min-w-0">
+                                            <a
+                                                t-if="cp.partner_id"
+                                                href="#"
+                                                class="o_bank_rec_cp_doc"
+                                                t-on-click.prevent.stop="() => this.openPartnerForm(cp.partner_id)"
+                                                t-out="cp.partner_name"
+                                            />
+                                            <span t-out="cp.account_name"/>
+                                            <span
+                                                t-foreach="cp.tax_names"
+                                                t-as="tx"
+                                                t-key="tx"
+                                                class="badge rounded-pill text-bg-secondary"
+                                                t-out="tx"
+                                            />
+                                        </div>
+                                        <div class="min-w-0">
+                                            <a
+                                                t-if="cp.reconciled_move_id"
+                                                href="#"
+                                                class="o_bank_rec_cp_doc d-block"
+                                                t-on-click.prevent.stop="() => this.openMoveForm(cp.reconciled_move_id)"
+                                            >
+                                                <div t-out="cp.reconciled_move_name"/>
+                                                <div t-if="cp.reconciled_move_ref" t-out="cp.reconciled_move_ref"/>
+                                            </a>
+                                            <span t-else="" class="text-muted" t-out="cp.name"/>
+                                        </div>
+                                        <div class="text-end" t-out="cp.balance_fmt"/>
+                                        <div class="o_bank_rec_cp_tools" t-if="!row.card.is_hashed">
+                                            <button
+                                                type="button"
+                                                title="Edit Line"
+                                                t-on-click.stop="() => this.editCounterpartLine(row.card, cp)"
+                                            >
+                                                <i class="oi" data-icon="edit"/>
+                                            </button>
+                                            <button
+                                                type="button"
+                                                title="Remove Line"
+                                                t-on-click.stop="() => this.removeCounterpartLine(row.card, cp)"
+                                            >
+                                                <i class="oi" data-icon="close"/>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Right-Hand Toggleable Chatter Drawer -->
+                    <aside t-if="this.bankRec.chatterOpen" class="o_bank_rec_chatter_aside">
+                        <Chatter
+                            t-if="this.activeCard"
+                            t-key="this.activeCard.move_id"
+                            threadModel="'account.move'"
+                            threadId="this.activeCard.move_id"
+                            has_activities="true"
+                            isAttachmentBoxVisibleInitially="true"
+                        />
+                        <div t-else="" class="p-4 text-center text-muted">
+                            Select a bank transaction to view its messages and attachments.
+                        </div>
+                    </aside>
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>

@@ -29,9 +29,10 @@ Accounting, and the same paths start there.
 
 - **account_statement_base**: the base of bank statements and statement lines that the other bank
   modules build on; adds buttons to open a statement's lines and journal items. No menu of its own.
-- **account_reconcile_oca**: reconciling bank statement lines one by one, with the open items
-  beside them, models, partial and manual reconciliation. From the bank journal on the
-  Invoicing dashboard; reconciliation models under Invoicing > Configuration > Accounting.
+- **account_accountant (`addons/`)**: standalone clean-room Odoo 20.0 Bank Matching workspace
+  (`bank_rec_widget_kanban`, `bank_rec_list` with side-by-side Attachment PDF Previewer, live
+  `Search: Journal Items to Match` modal, `Edit Line` modal, toggleable Chatter drawer, review
+  workflow, and automated reconciliation batch engine), replacing `account_reconcile_oca`.
 - **account_statement_import_base**: remembers each imported transaction so that the same one is
   not imported twice. No menu.
 - **account_statement_import_file**: imports bank statement files through a wizard. Invoicing >
