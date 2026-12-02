@@ -15,7 +15,7 @@
         "web",
         "fieldservice",
         "maintenance",
-        "quality_control_oca",
+        "quality_control",
     ],
     "data": [
         "security/ir.access.csv",

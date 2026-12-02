@@ -73,8 +73,8 @@ class MaintenanceRequest(models.Model):
         }
 
 
-class QcInspection(models.Model):
-    _inherit = "qc.inspection"
+class QualityCheckWorksheet(models.Model):
+    _inherit = "quality.check"
 
     worksheet_template_id = fields.Many2one(
         comodel_name="complete.worksheet.template",
@@ -83,7 +83,7 @@ class QcInspection(models.Model):
     )
     worksheet_entry_ids = fields.One2many(
         comodel_name="complete.worksheet.entry",
-        inverse_name="qc_inspection_id",
+        inverse_name="quality_check_id",
         string="Worksheets",
     )
     worksheet_count = fields.Integer(compute="_compute_worksheet_count")
@@ -100,9 +100,9 @@ class QcInspection(models.Model):
             "name": self.env._("Worksheets"),
             "res_model": "complete.worksheet.entry",
             "view_mode": "list,form",
-            "domain": [("qc_inspection_id", "=", self.id)],
+            "domain": [("quality_check_id", "=", self.id)],
             "context": {
-                "default_qc_inspection_id": self.id,
+                "default_quality_check_id": self.id,
                 "default_template_id": self.worksheet_template_id.id,
             },
         }

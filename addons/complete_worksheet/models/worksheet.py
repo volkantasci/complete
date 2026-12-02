@@ -121,9 +121,9 @@ class CompleteWorksheetEntry(models.Model):
         string="Maintenance Request",
         ondelete="set null",
     )
-    qc_inspection_id = fields.Many2one(
-        comodel_name="qc.inspection",
-        string="Quality Inspection",
+    quality_check_id = fields.Many2one(
+        comodel_name="quality.check",
+        string="Quality Check",
         ondelete="set null",
     )
     state = fields.Selection(
@@ -160,10 +160,12 @@ class CompleteWorksheetEntry(models.Model):
     def _populate_answers_from_template(self):
         self.ensure_one()
         cmds = [
-            Command.create({
-                "question_id": q.id,
-                "sequence": q.sequence,
-            })
+            Command.create(
+                {
+                    "question_id": q.id,
+                    "sequence": q.sequence,
+                }
+            )
             for q in self.template_id.question_ids
         ]
         if cmds:
@@ -176,12 +178,14 @@ class CompleteWorksheetEntry(models.Model):
                 lambda q, seen=existing: q.id not in seen
             )
             if missing:
-                entry.write({
-                    "answer_ids": [
-                        Command.create({"question_id": q.id, "sequence": q.sequence})
-                        for q in missing
-                    ]
-                })
+                entry.write(
+                    {
+                        "answer_ids": [
+                            Command.create({"question_id": q.id, "sequence": q.sequence})
+                            for q in missing
+                        ]
+                    }
+                )
 
     def action_complete(self):
         for entry in self:

@@ -1,0 +1,261 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- S9: Quality Checks List View -->
+    <record model="ir.ui.view" id="quality_check_view_list">
+        <field name="name">complete.quality.check.list</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <list
+                string="Quality Checks"
+                default_order="id desc"
+                decoration-info="quality_state == 'none'"
+                sample="1"
+            >
+                <field string="Reference" name="name"/>
+                <field string="Title" name="title"/>
+                <field string="Product" name="product_id"/>
+                <field string="Lot/Serial" name="lot_name"/>
+                <field string="Checked Date" name="control_date"/>
+                <field widget="many2one_avatar_user" string="Checked By" name="user_id"/>
+                <field groups="base.group_multi_company" string="Company" name="company_id"/>
+                <field
+                    widget="badge" string="Status" name="quality_state"
+                    decoration-success="quality_state == 'pass'" decoration-danger="quality_state == 'fail'"
+                    decoration-info="quality_state == 'none'"
+                />
+                <field optional="hide" name="measure_on"/>
+                <field optional="hide" name="picking_id"/>
+                <field optional="hide" name="point_id"/>
+                <field optional="hide" name="team_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Quality Checks Kanban View -->
+    <record model="ir.ui.view" id="quality_check_view_kanban">
+        <field name="name">complete.quality.check.kanban</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile" sample="1">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+                <field name="quality_state"/>
+                <field name="user_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                            <span class="fw-bold"><field name="name"/></span>
+                            <field
+                                name="quality_state" widget="label_selection"
+                                options="{'classes': {'none': 'info', 'pass': 'success', 'fail': 'danger'}}"
+                            />
+                        </div>
+                        <div t-if="record.title.raw_value" class="fw-medium mb-1">
+                            <field name="title"/>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <field name="product_id"/>
+                        </div>
+                        <footer class="pt-1 d-flex justify-content-between align-items-center">
+                            <field name="activity_ids" widget="kanban_activity"/>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- S10 & S14: Quality Check Form View -->
+    <record model="ir.ui.view" id="quality_check_view_form">
+        <field name="name">complete.quality.check.form</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <form string="Quality Check">
+                <header>
+                    <button
+                        name="do_pass" type="object" string="Pass" class="btn-primary"
+                        invisible="quality_state != 'none'"
+                    />
+                    <button
+                        name="do_fail" type="object" string="Fail" class="btn-primary"
+                        invisible="quality_state != 'none'"
+                    />
+                    <button
+                        name="do_measure" type="object" string="Measure" class="btn-secondary"
+                        invisible="test_type != 'measure' or quality_state != 'none'"
+                    />
+                    <button
+                        name="do_fail" type="object" string="Fail" class="btn-secondary"
+                        groups="quality.group_quality_manager"
+                        invisible="quality_state != 'pass'"
+                    />
+                    <button
+                        name="do_pass" type="object" string="Pass" class="btn-secondary"
+                        groups="quality.group_quality_manager"
+                        invisible="quality_state != 'fail'"
+                    />
+                    <button
+                        name="do_alert" type="object" string="Create Alert" class="btn-primary"
+                        invisible="quality_state != 'fail' or alert_count != 0"
+                    />
+                    <button
+                        name="do_alert" type="object" string="Create Alert" class="btn-secondary"
+                        invisible="quality_state != 'pass' or alert_count != 0"
+                    />
+                    <field name="quality_state" widget="statusbar" statusbar_visible="none,pass,fail"/>
+                </header>
+                <sheet>
+                    <field invisible="True" name="test_type"/>
+                    <field invisible="True" name="alert_count"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_see_alerts" type="object"
+                            class="oe_stat_button" icon="warning"
+                            invisible="alert_count == 0"
+                        >
+                            <field name="alert_count" widget="statinfo" string="Alerts"/>
+                        </button>
+                        <button
+                            name="action_open_spreadsheet" type="object"
+                            class="oe_stat_button" icon="grid_on"
+                            invisible="test_type != 'spreadsheet'"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Spreadsheet</span>
+                            </div>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="title"/>
+                            <field readonly="point_id" name="measure_on"/>
+                            <field invisible="measure_on == 'operation'" name="product_id"/>
+                            <field widget="many2many_tags" invisible="not lot_ids" name="lot_ids"/>
+                            <field invisible="test_type != 'measure'" name="measure"/>
+                            <field invisible="not failure_location_id" name="failure_location_id"/>
+                            <field widget="many2one_avatar_user" invisible="quality_state == 'none'" name="user_id"/>
+                            <field invisible="quality_state == 'none'" name="control_date"/>
+                        </group>
+                        <group>
+                            <field name="picking_id"/>
+                            <field name="point_id"/>
+                            <field readonly="point_id" options="{'no_create': True, 'no_open': True}" name="test_type_id"/>
+                            <field invisible="test_type != 'spreadsheet'" name="spreadsheet_template_id"/>
+                            <field name="team_id"/>
+                            <field groups="base.group_multi_company" name="company_id"/>
+                            <field invisible="not partner_id" name="partner_id"/>
+                        </group>
+                    </group>
+                    <group invisible="test_type != 'picture'">
+                        <field name="picture" widget="image"/>
+                    </group>
+                    <notebook>
+                        <page name="notes" string="Notes">
+                            <group>
+                                <field name="note" string="Instructions"/>
+                                <field name="additional_note" string="Notes"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quality Checks Pivot, Graph, Calendar, Search -->
+    <record model="ir.ui.view" id="quality_check_view_pivot">
+        <field name="name">complete.quality.check.pivot</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <pivot string="Quality Checks Analysis" sample="1">
+                <field type="row" name="product_id"/>
+                <field type="col" name="quality_state"/>
+                <field type="measure" name="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_graph">
+        <field name="name">complete.quality.check.graph</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <graph string="Quality Checks Analysis" type="bar" sample="1">
+                <field name="point_id"/>
+                <field name="quality_state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_calendar">
+        <field name="name">complete.quality.check.calendar</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <calendar string="Quality Checks" date_start="control_date" color="quality_state">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="quality_state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_search">
+        <field name="name">complete.quality.check.search</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <search string="Search Quality Checks">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+                <field name="picking_id"/>
+                <field name="point_id"/>
+                <field name="team_id"/>
+                <filter name="progress" string="In Progress" domain="[('quality_state', '=', 'none')]"/>
+                <filter name="passed" string="Passed" domain="[('quality_state', '=', 'pass')]"/>
+                <filter name="failed" string="Failed" domain="[('quality_state', '=', 'fail')]"/>
+                <separator/>
+                <filter name="control_date" string="Checked Date" date="control_date"/>
+                <group>
+                    <filter name="group_state" string="Status" context="{'group_by': 'quality_state'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_point" string="Control Point" context="{'group_by': 'point_id'}"/>
+                    <filter name="group_team" string="Team" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_user" string="Checked By" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_activity">
+        <field name="name">complete.quality.check.activity</field>
+        <field name="model" eval="'quality.check'"/>
+        <field name="arch" type="xml">
+            <activity string="Quality Checks">
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="name" display="full"/>
+                        <field name="product_id" muted="1" display="full"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- Quality Checks Actions -->
+    <record model="ir.actions.act_window" id="quality_check_action_main">
+        <field name="name" eval="'Quality Checks'"/>
+        <field name="path" eval="'quality-checks'"/>
+        <field name="res_model" eval="'quality.check'"/>
+        <field name="view_mode" eval="'list,kanban,pivot,graph,calendar,activity,form'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_check_action_report">
+        <field name="name" eval="'Quality Checks Analysis'"/>
+        <field name="path" eval="'quality-checks-analysis'"/>
+        <field name="res_model" eval="'quality.check'"/>
+        <field name="view_mode" eval="'graph,pivot,list,form'"/>
+    </record>
+</odoo>

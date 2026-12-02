@@ -36,10 +36,10 @@
         </field>
     </record>
 
-    <record id="qc_inspection_form_view_complete_ai" model="ir.ui.view">
-        <field name="name">qc.inspection.form.complete.ai</field>
-        <field name="model">qc.inspection</field>
-        <field name="inherit_id" ref="quality_control_oca.qc_inspection_form_view"/>
+    <record id="quality_check_form_view_complete_ai" model="ir.ui.view">
+        <field name="name">quality.check.form.complete.ai</field>
+        <field name="model">quality.check</field>
+        <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button

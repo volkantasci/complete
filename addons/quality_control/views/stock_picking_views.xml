@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="stock_picking_view_form_quality">
+        <field name="name">complete.stock.picking.form.quality</field>
+        <field name="model" eval="'stock.picking'"/>
+        <field ref="stock.view_picking_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_validate'][1]" position="before">
+                <field invisible="True" name="quality_check_todo"/>
+                <field invisible="True" name="quality_check_fail"/>
+                <field invisible="True" name="quality_alert_count"/>
+                <button
+                    class="oe_highlight" groups="quality.group_quality_user"
+                    string="Quality Checks" type="object" name="check_quality"
+                    invisible="not quality_check_todo or state in ('done', 'cancel')"
+                />
+                <button
+                    class="btn-secondary" groups="quality.group_quality_user"
+                    string="Quality Alert" type="object" name="button_quality_alert"
+                    invisible="not quality_check_fail"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button" icon="check" groups="quality.group_quality_user"
+                    type="object" name="action_open_quality_check_picking"
+                    invisible="not quality_check_ids"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_text text-success" invisible="quality_check_todo or quality_check_fail">Quality Checks</span>
+                        <span class="o_stat_text text-danger" invisible="not quality_check_fail">Quality Checks</span>
+                        <span class="o_stat_text" invisible="not quality_check_todo or quality_check_fail">Quality Checks</span>
+                    </div>
+                </button>
+                <button
+                    class="oe_stat_button" icon="warning" groups="quality.group_quality_user"
+                    type="object" name="action_see_quality_alerts"
+                    invisible="quality_alert_count == 0"
+                >
+                    <field widget="statinfo" string="Quality Alerts" name="quality_alert_count"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

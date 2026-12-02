@@ -1,0 +1,118 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- S7: Quality Overview Team Kanban -->
+    <record model="ir.ui.view" id="quality_alert_team_view_kanban">
+        <field name="name">complete.quality.alert.team.kanban</field>
+        <field name="model" eval="'quality.alert.team'"/>
+        <field name="arch" type="xml">
+            <kanban
+                class="oe_background_grey o_kanban_dashboard o_quality_team_kanban"
+                create="false"
+                highlight_color="color"
+            >
+                <field name="name"/>
+                <field name="color"/>
+                <field name="alert_count"/>
+                <field name="check_count"/>
+                <templates>
+                    <t t-name="menu" groups="quality.group_quality_manager">
+                        <a role="menuitem" type="open" class="dropdown-item">Configuration</a>
+                        <div role="separator" class="dropdown-divider"/>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card">
+                        <div class="o_quality_team_card_inner d-flex flex-column h-100 p-2">
+                            <div class="mb-3">
+                                <a type="object" name="action_open_quality_alert_team" class="fw-semibold fs-5 text-reset text-decoration-none">
+                                    <field name="name"/>
+                                </a>
+                            </div>
+                            <div class="row align-items-center g-2">
+                                <div class="col-6">
+                                    <button
+                                        type="object"
+                                        name="action_open_quality_alert_team"
+                                        class="btn btn-primary"
+                                    >
+                                        <t t-out="record.alert_count.raw_value"/> Quality Alerts
+                                    </button>
+                                </div>
+                                <div class="col-6">
+                                    <a
+                                        type="object"
+                                        name="action_open_quality_check_team"
+                                        class="o_quality_checks_link fw-medium text-decoration-none"
+                                    >
+                                        <t t-out="record.check_count.raw_value"/> Checks In Progress
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Quality Teams List View -->
+    <record model="ir.ui.view" id="quality_alert_team_view_list">
+        <field name="name">complete.quality.alert.team.list</field>
+        <field name="model" eval="'quality.alert.team'"/>
+        <field name="arch" type="xml">
+            <list string="Quality Teams">
+                <field widget="handle" name="sequence"/>
+                <field name="name"/>
+                <field name="alias_email" string="Email Alias"/>
+                <field optional="show" groups="base.group_multi_company" name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Quality Team Form View -->
+    <record model="ir.ui.view" id="quality_alert_team_view_form">
+        <field name="name">complete.quality.alert.team.form</field>
+        <field name="model" eval="'quality.alert.team'"/>
+        <field name="arch" type="xml">
+            <form string="Quality Team">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="Team Name"/>
+                        <h1><field name="name" placeholder="e.g. Incoming Inspection"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <label for="alias_name" string="Email Alias"/>
+                            <div class="oe_inline" name="alias_def">
+                                <field name="alias_name" class="oe_inline" placeholder="quality-alerts"/>
+                                <span invisible="not alias_domain">@</span>
+                                <field name="alias_domain" class="oe_inline" readonly="1" invisible="not alias_domain"/>
+                            </div>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                            <field name="color" widget="color_picker"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Overview & Configuration Actions -->
+    <record model="ir.actions.act_window" id="quality_alert_team_action">
+        <field name="name" eval="'Quality Overview'"/>
+        <field name="path" eval="'quality'"/>
+        <field name="res_model" eval="'quality.alert.team'"/>
+        <field name="view_mode" eval="'kanban,form'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_alert_team_config_action">
+        <field name="name" eval="'Quality Teams'"/>
+        <field name="path" eval="'quality-teams'"/>
+        <field name="res_model" eval="'quality.alert.team'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+</odoo>

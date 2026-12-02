@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_quality">
+        <field name="name" eval="'Quality'"/>
+        <field ref="base.module_category_supply_chain" name="category_id"/>
+        <field eval="30" name="sequence"/>
+    </record>
+
+    <record model="res.groups" id="group_quality_user">
+        <field name="name" eval="'User'"/>
+        <field eval="10" name="sequence"/>
+        <field ref="res_groups_privilege_quality" name="privilege_id"/>
+        <field eval="[(4, ref('base.group_user'))]" name="implied_ids"/>
+    </record>
+
+    <record model="res.groups" id="group_quality_manager">
+        <field name="name" eval="'Administrator'"/>
+        <field eval="20" name="sequence"/>
+        <field ref="res_groups_privilege_quality" name="privilege_id"/>
+        <field eval="[(4, ref('quality.group_quality_user'))]" name="implied_ids"/>
+        <field eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" name="user_ids"/>
+    </record>
+
+    <record model="res.groups" id="stock.group_stock_user">
+        <field eval="[(4, ref('quality.group_quality_user'))]" name="implied_ids"/>
+    </record>
+</odoo>

@@ -35,7 +35,7 @@ close the Operations & Field Enterprise gap on Odoo 20 Community:
    - Reusable custom worksheet templates (`complete.worksheet.template` + questions), filled
      worksheet entries (`complete.worksheet.entry`), required-question enforcement, customer
      signatures, QWeb PDF report (`report_worksheet_entry_doc`), and direct bridges onto
-     `fsm.order`, `maintenance.request`, and `qc.inspection`.
+     `fsm.order`, `maintenance.request`, and `quality.check`.
 4. **`complete_data_recycle`** (Apps Store: **Data Cleaning & Recycle**):
    - Field normalization (`trim`, `title_case`, `upper`, `lower`, `phone_clean`) and duplicate
      detection/archiving (`complete.cleaning.rule` / `complete.cleaning.record`).

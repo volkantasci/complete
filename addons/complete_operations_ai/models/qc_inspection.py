@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-"""AI root-cause and CAPA bridge for OCA qc.inspection."""
+"""AI root-cause and CAPA bridge for standalone quality.check."""
 
 from __future__ import annotations
 
@@ -24,61 +24,57 @@ CAPA_SCHEMA: dict[str, Any] = {
 
 CAPA_SYSTEM_PROMPT = (
     "You are a manufacturing quality assurance engineer specialized in ISO 9001 CAPA. "
-    "Inspect the passed and failed quality control measurements and respond ONLY with "
-    "valid JSON matching the requested schema. Focus on actionable containment, root-cause "
-    "verification, and corrective actions."
+    "Inspect the quality control check results and respond ONLY with valid JSON matching "
+    "the requested schema. Focus on actionable containment, root-cause verification, and "
+    "corrective actions."
 )
 
 
-class QcInspection(models.Model):
-    _inherit = "qc.inspection"
+class QualityCheckAi(models.Model):
+    _inherit = "quality.check"
 
     ai_quality_summary = fields.Text(string="AI Quality Summary", copy=False)
     ai_root_cause_hint = fields.Char(string="Root Cause Hypothesis (AI)", copy=False)
     ai_capa_plan = fields.Text(string="CAPA Action Plan (AI)", copy=False)
-    ai_last_analyzed_at = fields.Datetime(
-        string="Last AI Analysis", copy=False, readonly=True
-    )
+    ai_last_analyzed_at = fields.Datetime(string="Last AI Analysis", copy=False, readonly=True)
 
     def _build_ai_quality_prompt(self) -> str:
         self.ensure_one()
         lines = [
-            f"Inspection: {self.name} | State: {self.state} | Overall Pass: {self.success}",
-            f"Product: {self.product_id.display_name or '-'} | Quantity: {self.qty}",
-            f"Test Template: {self.test.name or '-'}",
-            "",
-            "Inspection lines:",
+            (
+                f"Quality Check: {self.name} | Title: {self.title or '-'} "
+                f"| Status: {self.quality_state}"
+            ),
+            f"Product: {self.product_id.display_name or '-'} | Type: {self.test_type or '-'}",
+            f"Control Point: {self.point_id.display_name or '-'}",
         ]
-        for line in self.inspection_lines:
-            status = "PASS" if line.success else "FAIL"
-            if line.question_type == "quantitative":
-                measurement = (
-                    f"{line.quantitative_value} "
-                    f"(allowed: {line.min_value}..{line.max_value})"
-                )
-            else:
-                measurement = line.qualitative_value.name or "-"
-            lines.append(f"- [{status}] {line.name}: {measurement} | notes={line.notes or '-'}")
-        if self.internal_notes:
-            lines.append(f"\nInternal notes: {self.internal_notes}")
+        if self.test_type == "measure":
+            tol = (
+                f"{self.point_id.tolerance_min}..{self.point_id.tolerance_max}"
+                if self.point_id
+                else "-"
+            )
+            lines.append(f"Measurement: {self.measure} {self.norm_unit or ''} (allowed: {tol})")
+        if self.additional_note:
+            lines.append(f"\nInspector notes: {self.additional_note}")
         return "\n".join(lines)
 
     def action_ai_analyze_quality(self):
-        """Analyze inspection results via Complete AI Gateway and draft CAPA actions."""
+        """Analyze quality check results via Complete AI Gateway and draft CAPA actions."""
         gateway = self.env["complete.ai.gateway"]
-        for inspection in self:
+        for check in self:
             result = gateway.olg_chat(
-                prompt=inspection._build_ai_quality_prompt(),
+                prompt=check._build_ai_quality_prompt(),
                 system_prompt=CAPA_SYSTEM_PROMPT,
                 schema=CAPA_SCHEMA,
-                res_model=inspection._name,
-                res_id=inspection.id,
+                res_model=check._name,
+                res_id=check.id,
             )
             data = parse_json_block(result.get("content") or "", "summary")
             summary = str(data.get("summary") or "").strip()
             root_cause = str(data.get("root_cause") or "").strip()
             capa = str(data.get("capa_plan") or "").strip()
-            inspection.write(
+            check.write(
                 {
                     "ai_quality_summary": summary,
                     "ai_root_cause_hint": root_cause,
@@ -92,7 +88,7 @@ class QcInspection(models.Model):
                 escape(root_cause or "-"),
                 escape(summary),
             )
-            inspection.message_post(body=body, subtype_xmlid="mail.mt_note")
+            check.message_post(body=body, subtype_xmlid="mail.mt_note")
         return True
 
     def action_ai_open_assistant(self):

@@ -8,39 +8,51 @@ from odoo.tests import TransactionCase, tagged
 @tagged("post_install", "-at_install")
 class TestCompleteWorksheet(TransactionCase):
     def test_worksheet_template_validation_sign_and_report(self):
-        tmpl = self.env["complete.worksheet.template"].create({
-            "name": "HVAC Site Commissioning",
-            "code": "HVAC-01",
-            "target_domain": "maintenance",
-            "question_ids": [
-                Command.create({
-                    "sequence": 10,
-                    "name": "Compressor pressure (bar)",
-                    "field_type": "number",
-                    "required": True,
-                }),
-                Command.create({
-                    "sequence": 20,
-                    "name": "Safety inspection notes",
-                    "field_type": "text",
-                    "required": True,
-                }),
-                Command.create({
-                    "sequence": 30,
-                    "name": "Leak test passed",
-                    "field_type": "boolean",
-                    "required": False,
-                }),
-            ],
-        })
-        maint = self.env["maintenance.request"].create({
-            "name": "Chiller Annual Inspection",
-            "worksheet_template_id": tmpl.id,
-        })
-        entry = self.env["complete.worksheet.entry"].create({
-            "template_id": tmpl.id,
-            "maintenance_request_id": maint.id,
-        })
+        tmpl = self.env["complete.worksheet.template"].create(
+            {
+                "name": "HVAC Site Commissioning",
+                "code": "HVAC-01",
+                "target_domain": "maintenance",
+                "question_ids": [
+                    Command.create(
+                        {
+                            "sequence": 10,
+                            "name": "Compressor pressure (bar)",
+                            "field_type": "number",
+                            "required": True,
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "sequence": 20,
+                            "name": "Safety inspection notes",
+                            "field_type": "text",
+                            "required": True,
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "sequence": 30,
+                            "name": "Leak test passed",
+                            "field_type": "boolean",
+                            "required": False,
+                        }
+                    ),
+                ],
+            }
+        )
+        maint = self.env["maintenance.request"].create(
+            {
+                "name": "Chiller Annual Inspection",
+                "worksheet_template_id": tmpl.id,
+            }
+        )
+        entry = self.env["complete.worksheet.entry"].create(
+            {
+                "template_id": tmpl.id,
+                "maintenance_request_id": maint.id,
+            }
+        )
         self.assertEqual(len(entry.answer_ids), 3)
         self.assertEqual(maint.worksheet_count, 1)
 

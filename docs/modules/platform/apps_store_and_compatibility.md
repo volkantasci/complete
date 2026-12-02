@@ -44,7 +44,7 @@ Enterprise placeholder cards directly inside the Apps screen and Settings.
 | `hr_appraisal` | Appraisal | `complete_appraisal` |
 | `marketing_automation` | Marketing Automation | `complete_marketing_automation` |
 | `mrp_plm` | Product Lifecycle Management (PLM) | `complete_plm` |
-| `quality_control` | Quality | `quality_control_oca`, `quality_control_stock_oca`, `complete_operations_ai` |
+| `quality_control` | Quality | Standalone clean-room Quality application (`addons/quality` + `addons/quality_control`, optional AI bridge `complete_operations_ai`) |
 | `planning` | Planning | `complete_planning` |
 | `sale_subscription` | Subscriptions | Standalone clean-room Subscriptions application (`addons/sale_subscription`, optional AI bridge `complete_growth_ai`) |
 | `sign` | Sign | `complete_sign` |

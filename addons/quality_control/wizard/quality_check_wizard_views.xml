@@ -1,0 +1,93 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_quality_check_wizard_form">
+        <field name="name">complete.quality.check.wizard.form</field>
+        <field name="model" eval="'quality.check.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Quality Check">
+                <field invisible="True" name="test_type"/>
+                <field invisible="True" name="position_current_check"/>
+                <field invisible="True" name="nb_checks"/>
+                <field invisible="True" name="is_last_check"/>
+                <group>
+                    <group>
+                        <field readonly="1" name="title"/>
+                        <field readonly="1" invisible="not product_id" name="product_id"/>
+                        <field readonly="1" invisible="not lot_name" name="lot_name"/>
+                    </group>
+                    <group invisible="test_type != 'measure'">
+                        <label for="measure" string="Measure"/>
+                        <div class="o_row d-flex gap-2">
+                            <field class="oe_inline" name="measure"/>
+                            <field readonly="1" class="oe_inline text-muted" name="norm_unit"/>
+                        </div>
+                    </group>
+                </group>
+                <div invisible="not note" class="mb-3">
+                    <field readonly="1" name="note"/>
+                </div>
+                <div invisible="test_type != 'picture'" class="mb-3">
+                    <field widget="image" name="picture"/>
+                </div>
+                <group>
+                    <field placeholder="Optional inspector notes..." name="additional_note"/>
+                </group>
+                <footer>
+                    <button
+                        name="do_pass" type="object" string="Validate" class="btn-primary"
+                        invisible="test_type not in ('instructions', 'picture', 'spreadsheet')"
+                    />
+                    <button
+                        name="do_pass" type="object" string="Pass" class="btn-primary"
+                        invisible="test_type != 'passfail'"
+                    />
+                    <button
+                        name="do_fail" type="object" string="Fail" class="btn-danger"
+                        invisible="test_type != 'passfail'"
+                    />
+                    <button
+                        name="do_measure" type="object" string="Validate" class="btn-primary"
+                        invisible="test_type != 'measure'"
+                    />
+                    <button
+                        name="action_generate_previous_window" type="object" string="Previous"
+                        class="btn-secondary" invisible="position_current_check &lt;= 1"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_quality_check_wizard_failure_form">
+        <field name="name">complete.quality.check.wizard.failure.form</field>
+        <field name="model" eval="'quality.check.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Quality Check Failed">
+                <field invisible="True" name="test_type"/>
+                <field invisible="True" name="qty_line"/>
+                <div class="alert alert-danger" role="alert">
+                    <field readonly="1" name="warning_message"/>
+                </div>
+                <div invisible="not failure_message" class="mb-3">
+                    <field readonly="1" name="failure_message"/>
+                </div>
+                <group groups="stock.group_stock_multi_locations">
+                    <field name="failure_location_id" placeholder="Optional quarantine location..."/>
+                    <field invisible="not failure_location_id or qty_line &lt;= 0" name="qty_failed"/>
+                </group>
+                <footer>
+                    <button
+                        name="correct_measure" type="object" string="Correct Measure"
+                        class="btn-primary" invisible="test_type != 'measure'"
+                    />
+                    <button
+                        name="confirm_fail" type="object" string="Confirm Failure"
+                        class="btn-secondary"
+                    />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

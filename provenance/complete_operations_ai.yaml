@@ -4,7 +4,7 @@ module: complete_operations_ai
 track: original
 design_doc: docs/modules/operations/operations.md
 public_sources:
-- 'Complete Phase 2 complete_ai_gateway, OCA quality_control_oca, and Odoo 20 Community maintenance and mrp APIs'
+- 'Complete Phase 2 complete_ai_gateway, standalone quality_control, and Odoo 20 Community maintenance and mrp APIs'
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:

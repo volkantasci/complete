@@ -1,0 +1,220 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Secondary Quality Team (Green Accent) -->
+    <record model="quality.alert.team" id="demo_team_incoming">
+        <field name="name" eval="'Incoming Inspection'"/>
+        <field eval="20" name="sequence"/>
+        <field eval="10" name="color"/>
+        <field name="alias_name" eval="'incoming-qa'"/>
+    </record>
+
+    <!-- Quality Tags -->
+    <record model="quality.tag" id="demo_tag_dimensional">
+        <field name="name" eval="'Dimensional'"/>
+        <field eval="1" name="color"/>
+    </record>
+    <record model="quality.tag" id="demo_tag_supplier">
+        <field name="name" eval="'Supplier'"/>
+        <field eval="9" name="color"/>
+    </record>
+    <record model="quality.tag" id="demo_tag_cosmetic">
+        <field name="name" eval="'Cosmetic'"/>
+        <field eval="2" name="color"/>
+    </record>
+    <record model="quality.tag" id="demo_tag_packaging">
+        <field name="name" eval="'Packaging'"/>
+        <field eval="4" name="color"/>
+    </record>
+
+    <!-- Demo Goods for Quality Checks & Alerts -->
+    <record model="product.product" id="demo_product_lamp">
+        <field name="name" eval="'Steel Desk Lamp'"/>
+        <field name="default_code" eval="'QA-LAMP-01'"/>
+        <field name="type" eval="'consu'"/>
+        <field eval="True" name="is_storable"/>
+    </record>
+    <record model="product.product" id="demo_product_chair">
+        <field name="name" eval="'Task Chair Frame'"/>
+        <field name="default_code" eval="'QA-CHAIR-02'"/>
+        <field name="type" eval="'consu'"/>
+        <field eval="True" name="is_storable"/>
+    </record>
+    <record model="product.product" id="demo_product_cabinet">
+        <field name="name" eval="'Workshop Cabinet'"/>
+        <field name="default_code" eval="'QA-CAB-03'"/>
+        <field name="type" eval="'consu'"/>
+        <field eval="True" name="is_storable"/>
+    </record>
+
+    <!-- Demo Control Points -->
+    <record model="quality.point" id="demo_qcp_visual_main">
+        <field name="title" eval="'Surface Coating Visual Check'"/>
+        <field name="apply_to" eval="'products'"/>
+        <field eval="[(6, 0, [ref('quality_control.demo_product_chair'), ref('quality_control.demo_product_cabinet')])]" name="product_ids"/>
+        <field eval="[(6, 0, [ref('stock.picking_type_in')])]" name="picking_type_ids"/>
+        <field name="measure_on" eval="'product'"/>
+        <field name="measure_frequency_type" eval="'all'"/>
+        <field ref="quality.test_type_passfail" name="test_type_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field name="note" type="html"><p>Inspect powder-coated panels under bright shop lighting for scratches or uneven finish.</p></field>
+    </record>
+
+    <record model="quality.point" id="demo_qcp_wall_thickness">
+        <field name="title" eval="'Frame Wall Thickness Gauge'"/>
+        <field name="apply_to" eval="'products'"/>
+        <field eval="[(6, 0, [ref('quality_control.demo_product_chair'), ref('quality_control.demo_product_lamp')])]" name="product_ids"/>
+        <field eval="[(6, 0, [ref('stock.picking_type_in')])]" name="picking_type_ids"/>
+        <field name="measure_on" eval="'product'"/>
+        <field name="measure_frequency_type" eval="'all'"/>
+        <field ref="quality.test_type_measure" name="test_type_id"/>
+        <field eval="12.50" name="norm"/>
+        <field name="norm_unit" eval="'mm'"/>
+        <field eval="12.00" name="tolerance_min"/>
+        <field eval="13.00" name="tolerance_max"/>
+        <field ref="quality_control.demo_team_incoming" name="team_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field name="note" type="html"><p>Take three digital caliper readings along the main tubular frame and record the average wall thickness.</p></field>
+        <field name="failure_message" type="html"><p>Isolate the non-conforming batch in quarantine and open a Quality Alert for supplier review.</p></field>
+    </record>
+
+    <!-- Demo Quality Checks (mix of To do, Passed, Failed for realistic list & SPC AVG/STD) -->
+    <record model="quality.check" id="demo_qc_1">
+        <field name="title" eval="'Surface Coating Visual Check'"/>
+        <field ref="quality_control.demo_qcp_visual_main" name="point_id"/>
+        <field ref="quality_control.demo_product_chair" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.test_type_passfail" name="test_type_id"/>
+        <field name="quality_state" eval="'none'"/>
+    </record>
+    <record model="quality.check" id="demo_qc_2">
+        <field name="title" eval="'Surface Coating Visual Check'"/>
+        <field ref="quality_control.demo_qcp_visual_main" name="point_id"/>
+        <field ref="quality_control.demo_product_cabinet" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.test_type_passfail" name="test_type_id"/>
+        <field name="quality_state" eval="'none'"/>
+    </record>
+    <record model="quality.check" id="demo_qc_3">
+        <field name="title" eval="'Surface Coating Visual Check'"/>
+        <field ref="quality_control.demo_qcp_visual_main" name="point_id"/>
+        <field ref="quality_control.demo_product_chair" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.test_type_passfail" name="test_type_id"/>
+        <field name="quality_state" eval="'pass'"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')" name="control_date"/>
+    </record>
+    <record model="quality.check" id="demo_qc_4">
+        <field name="title" eval="'Surface Coating Visual Check'"/>
+        <field ref="quality_control.demo_qcp_visual_main" name="point_id"/>
+        <field ref="quality_control.demo_product_cabinet" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.test_type_passfail" name="test_type_id"/>
+        <field name="quality_state" eval="'pass'"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')" name="control_date"/>
+    </record>
+    <record model="quality.check" id="demo_qc_5">
+        <field name="title" eval="'Fastener Torque Verification'"/>
+        <field ref="quality_control.demo_product_lamp" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.test_type_passfail" name="test_type_id"/>
+        <field name="quality_state" eval="'none'"/>
+    </record>
+    <record model="quality.check" id="demo_qc_6">
+        <field name="title" eval="'Packaging Drop Inspection'"/>
+        <field ref="quality_control.demo_product_chair" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.test_type_passfail" name="test_type_id"/>
+        <field name="quality_state" eval="'none'"/>
+    </record>
+    <record model="quality.check" id="demo_qc_7_todo_measure">
+        <field name="title" eval="'Frame Wall Thickness Gauge'"/>
+        <field ref="quality_control.demo_qcp_wall_thickness" name="point_id"/>
+        <field ref="quality_control.demo_product_chair" name="product_id"/>
+        <field ref="quality_control.demo_team_incoming" name="team_id"/>
+        <field ref="quality.test_type_measure" name="test_type_id"/>
+        <field eval="12.45" name="measure"/>
+        <field name="norm_unit" eval="'mm'"/>
+        <field name="quality_state" eval="'none'"/>
+    </record>
+    <record model="quality.check" id="demo_qc_8_fail_measure">
+        <field name="title" eval="'Frame Wall Thickness Gauge'"/>
+        <field ref="quality_control.demo_qcp_wall_thickness" name="point_id"/>
+        <field ref="quality_control.demo_product_lamp" name="product_id"/>
+        <field ref="quality_control.demo_team_incoming" name="team_id"/>
+        <field ref="quality.test_type_measure" name="test_type_id"/>
+        <field eval="11.40" name="measure"/>
+        <field name="measure_success" eval="'fail'"/>
+        <field name="norm_unit" eval="'mm'"/>
+        <field name="quality_state" eval="'fail'"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')" name="control_date"/>
+    </record>
+    <record model="quality.check" id="demo_qc_9_pass_measure">
+        <field name="title" eval="'Frame Wall Thickness Gauge'"/>
+        <field ref="quality_control.demo_qcp_wall_thickness" name="point_id"/>
+        <field ref="quality_control.demo_product_chair" name="product_id"/>
+        <field ref="quality_control.demo_team_incoming" name="team_id"/>
+        <field ref="quality.test_type_measure" name="test_type_id"/>
+        <field eval="12.60" name="measure"/>
+        <field name="measure_success" eval="'pass'"/>
+        <field name="norm_unit" eval="'mm'"/>
+        <field name="quality_state" eval="'pass'"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="DateTime.now().strftime('%Y-%m-%d %H:%M:%S')" name="control_date"/>
+    </record>
+
+    <!-- Demo Quality Alerts across all 4 stages -->
+    <record model="quality.alert" id="demo_qa_1">
+        <field name="title" eval="'Tube wall gauge below minimum tolerance'"/>
+        <field ref="quality_control.demo_product_lamp" name="product_id"/>
+        <field ref="quality_control.demo_team_incoming" name="team_id"/>
+        <field ref="quality.quality_alert_stage_0" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="quality_control.demo_qc_8_fail_measure" name="check_id"/>
+        <field ref="quality.quality_reason_parts" name="reason_id"/>
+        <field eval="[(6, 0, [ref('quality_control.demo_tag_dimensional'), ref('quality_control.demo_tag_supplier')])]" name="tag_ids"/>
+        <field name="priority" eval="'3'"/>
+        <field name="description" type="html"><p>Incoming desk lamp housings measured 11.40 mm compared against the 12.00 to 13.00 mm specification.</p></field>
+    </record>
+    <record model="quality.alert" id="demo_qa_2">
+        <field name="title" eval="'Scuffed surface coating on side rail'"/>
+        <field ref="quality_control.demo_product_chair" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.quality_alert_stage_0" name="stage_id"/>
+        <field ref="base.user_demo" name="user_id"/>
+        <field eval="[(6, 0, [ref('quality_control.demo_tag_cosmetic')])]" name="tag_ids"/>
+        <field name="priority" eval="'2'"/>
+        <field name="description" type="html"><p>Visible abrasion detected along the lower painted rail during receiving inspection.</p></field>
+    </record>
+    <record model="quality.alert" id="demo_qa_3">
+        <field name="title" eval="'Misaligned cabinet door hinge bracket'"/>
+        <field ref="quality_control.demo_product_cabinet" name="product_id"/>
+        <field ref="quality_control.demo_team_incoming" name="team_id"/>
+        <field ref="quality.quality_alert_stage_1" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="[(6, 0, [ref('quality_control.demo_tag_dimensional')])]" name="tag_ids"/>
+        <field name="priority" eval="'2'"/>
+    </record>
+    <record model="quality.alert" id="demo_qa_4">
+        <field name="title" eval="'Crushed corner foam insert in carton'"/>
+        <field ref="quality_control.demo_product_chair" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.quality_alert_stage_2" name="stage_id"/>
+        <field ref="base.user_demo" name="user_id"/>
+        <field eval="[(6, 0, [ref('quality_control.demo_tag_packaging')])]" name="tag_ids"/>
+        <field name="priority" eval="'1'"/>
+    </record>
+    <record model="quality.alert" id="demo_qa_5_solved">
+        <field name="title" eval="'Incorrect barcode label orientation'"/>
+        <field ref="quality_control.demo_product_lamp" name="product_id"/>
+        <field ref="quality.quality_alert_team0" name="team_id"/>
+        <field ref="quality.quality_alert_stage_3" name="stage_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field eval="[(6, 0, [ref('quality_control.demo_tag_packaging')])]" name="tag_ids"/>
+        <field name="priority" eval="'1'"/>
+    </record>
+</odoo>

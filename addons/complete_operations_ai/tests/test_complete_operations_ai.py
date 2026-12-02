@@ -53,34 +53,25 @@ class TestCompleteOperationsAi(TransactionCase):
 
     def test_quality_ai_capa_and_mrp_assistant(self):
         product = self.env["product.product"].create({"name": "Precision Shaft"})
-        qc_test = self.env["qc.test"].create({"name": "Diameter Test"})
-        question = self.env["qc.test.question"].create(
+        point = self.env["quality.point"].create(
             {
-                "name": "Outer Diameter",
-                "test": qc_test.id,
-                "type": "quantitative",
-                "min_value": 9.95,
-                "max_value": 10.05,
-                "uom_id": self.env.ref("uom.product_uom_unit").id,
+                "title": "Outer Diameter",
+                "picking_type_ids": [(6, 0, [self.env.ref("stock.picking_type_in").id])],
+                "test_type_id": self.env.ref("quality.test_type_measure").id,
+                "norm": 10.0,
+                "norm_unit": "mm",
+                "tolerance_min": 9.95,
+                "tolerance_max": 10.05,
             }
         )
-        inspection = self.env["qc.inspection"].create(
-            {"object_id": f"product.product,{product.id}", "test": qc_test.id}
-        )
-        uom_unit = self.env.ref("uom.product_uom_unit")
-        self.env["qc.inspection.line"].create(
+        check = self.env["quality.check"].create(
             {
-                "inspection_id": inspection.id,
-                "name": question.name,
-                "test_line": question.id,
-                "question_type": "quantitative",
-                "min_value": 9.95,
-                "max_value": 10.05,
-                "quantitative_value": 10.18,
-                "uom_id": uom_unit.id,
-                "test_uom_id": uom_unit.id,
+                "point_id": point.id,
+                "product_id": product.id,
+                "measure": 10.18,
             }
         )
+        check.do_measure()
         fake_capa = {
             "content": json.dumps(
                 {
@@ -95,11 +86,11 @@ class TestCompleteOperationsAi(TransactionCase):
             "olg_chat",
             return_value=fake_capa,
         ):
-            inspection.action_ai_analyze_quality()
+            check.action_ai_analyze_quality()
 
-        self.assertEqual(inspection.ai_root_cause_hint, "Lathe insert tool wear offset drift")
-        self.assertIn("Quarantine lot", inspection.ai_capa_plan)
-        self.assertTrue(inspection.ai_last_analyzed_at)
+        self.assertEqual(check.ai_root_cause_hint, "Lathe insert tool wear offset drift")
+        self.assertIn("Quarantine lot", check.ai_capa_plan)
+        self.assertTrue(check.ai_last_analyzed_at)
 
         mo = self.env["mrp.production"].create({"product_id": product.id, "product_qty": 1.0})
         mo_act = mo.action_ai_open_assistant()
