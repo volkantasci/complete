@@ -894,6 +894,14 @@ class TestActionProbesAway(ActionProbeCase):
                           'Toff Role Approver', 'Toff Role Manager', 'Toff Role Officer',
                           'Toff Role Admin'})
 
+    def open(self, scheme, viewport='desktop', action=base.OVERVIEW, login='admin', ready=None,
+             touch=False):
+        if scheme == 'light':
+            user = self.env['res.users'].search([('login', '=', login)], limit=1)
+            self.env['res.users.settings']._find_or_create_for_user(user).color_scheme = 'light'
+        return self.page(action, scheme, viewport, login=login, clock=None, timezone=base.TZ,
+                         touch=touch, ready=ready or '.o_tl_renderer .o_tl_row')
+
     def open_card(self):
         self.loaded()
         if self.js("document.querySelector('.o_tl_range_button').textContent.trim()") != 'Month':

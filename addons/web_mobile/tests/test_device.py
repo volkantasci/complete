@@ -97,8 +97,9 @@ class CwmDeviceCase(CwmHostCase):
     def start_report_download(self):
         """Print the invoice report when a PDF engine exists; else use the same helper."""
         company = self.env.ref('base.user_admin').company_id
-        company_moves = self.env['account.move'].search([('company_id', '=', company.id)])
-        invoice = company_moves.filtered(lambda move: move.move_type == 'out_invoice')[:1]
+        invoice = self.env['account.move'].search(
+            [('company_id', '=', company.id), ('move_type', '=', 'out_invoice')], limit=1
+        )
         self.assertTrue(invoice, 'no customer invoice')
         return self.js(f"""(async () => {{
             const env = {ENV};

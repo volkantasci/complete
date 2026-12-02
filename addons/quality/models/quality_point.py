@@ -90,7 +90,6 @@ class CompleteQualityPoint(models.Model):
         "point_id",
         "picking_type_id",
         string="Operations",
-        required=True,
     )
 
     measure_on = fields.Selection(

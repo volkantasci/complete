@@ -20,65 +20,9 @@ LOT_LABEL_FORMATS = [
 ]
 
 
-class QualityPointTestType(models.Model):
-    _name = "quality.point.test_type"
-    _description = "Shop Floor Instruction Step Type"
-    _order = "id"
-
-    name = fields.Char(required=True, translate=True)
-    technical_name = fields.Char(required=True, index=True)
-    active = fields.Boolean(default=True)
-
-
 class QualityPoint(models.Model):
-    _name = "quality.point"
-    _description = "Operation Instruction Step Template"
-    _order = "sequence, id"
+    _inherit = "quality.point"
 
-    name = fields.Char(
-        string="Reference",
-        default="/",
-        copy=False,
-        required=True,
-        readonly=True,
-    )
-    title = fields.Char(string="Title")
-    sequence = fields.Integer(default=10)
-    active = fields.Boolean(default=True)
-    company_id = fields.Many2one(
-        comodel_name="res.company",
-        string="Company",
-        required=True,
-        default=lambda self: self.env.company,
-    )
-    picking_type_ids = fields.Many2many(
-        comodel_name="stock.picking.type",
-        string="Operation Types",
-        default=lambda self: self.env["stock.picking.type"].search(
-            [("code", "=", "mrp_operation"), ("company_id", "=", self.env.company.id)]
-        ),
-    )
-    product_ids = fields.Many2many(
-        comodel_name="product.product",
-        string="Products",
-    )
-    product_category_ids = fields.Many2many(
-        comodel_name="product.category",
-        string="Product Categories",
-    )
-    test_type_id = fields.Many2one(
-        comodel_name="quality.point.test_type",
-        string="Type",
-        required=True,
-        default=lambda self: self.env.ref(
-            "mrp_workorder.test_type_instructions", raise_if_not_found=False
-        ),
-    )
-    test_type = fields.Char(
-        related="test_type_id.technical_name",
-        readonly=True,
-    )
-    note = fields.Html(string="Instructions")
     worksheet_document = fields.Binary(string="Attachment", attachment=True)
     worksheet_filename = fields.Char(string="Attachment Filename")
     operation_id = fields.Many2one(
@@ -131,11 +75,14 @@ class QualityPoint(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        seq = self.env["ir.sequence"]
         for vals in vals_list:
-            if not vals.get("name") or vals["name"] == "/":
-                vals["name"] = seq.next_by_code("quality.point") or "QCP00001"
-            if not vals.get("title"):
+            if vals.get("operation_id") and not vals.get("picking_type_ids"):
+                mrp_types = self.env["stock.picking.type"].search(
+                    [("code", "=", "mrp_operation"), ("company_id", "=", self.env.company.id)]
+                )
+                if mrp_types:
+                    vals["picking_type_ids"] = [(6, 0, mrp_types.ids)]
+            if vals.get("operation_id") and not vals.get("title"):
                 tt = vals.get("test_type_id")
                 if tt:
                     tt_rec = self.env["quality.point.test_type"].browse(tt)
@@ -174,68 +121,8 @@ class QualityPoint(models.Model):
 
 
 class QualityCheck(models.Model):
-    _name = "quality.check"
-    _description = "Shop Floor Work Order Step"
-    _order = "id"
+    _inherit = "quality.check"
 
-    name = fields.Char(
-        string="Reference",
-        default="/",
-        copy=False,
-        required=True,
-        readonly=True,
-    )
-    title = fields.Char(
-        string="Title",
-        compute="_compute_title",
-        store=True,
-        readonly=False,
-    )
-    point_id = fields.Many2one(
-        comodel_name="quality.point",
-        string="Step Template",
-        ondelete="set null",
-    )
-    test_type_id = fields.Many2one(
-        comodel_name="quality.point.test_type",
-        string="Step Type",
-        required=True,
-        default=lambda self: self.env.ref(
-            "mrp_workorder.test_type_instructions", raise_if_not_found=False
-        ),
-    )
-    test_type = fields.Char(
-        related="test_type_id.technical_name",
-        readonly=True,
-        store=True,
-    )
-    quality_state = fields.Selection(
-        selection=[
-            ("none", "To do"),
-            ("pass", "Passed"),
-            ("fail", "Failed"),
-        ],
-        string="Status",
-        default="none",
-        required=True,
-    )
-    company_id = fields.Many2one(
-        comodel_name="res.company",
-        string="Company",
-        required=True,
-        default=lambda self: self.env.company,
-    )
-    product_id = fields.Many2one(
-        comodel_name="product.product",
-        string="Product",
-    )
-    lot_ids = fields.Many2many(
-        comodel_name="stock.lot",
-        string="Lots/Serial Numbers",
-    )
-    note = fields.Html(string="Instructions")
-    additional_note = fields.Text(string="Operator Notes")
-    picture = fields.Binary(string="Picture", attachment=True)
     worksheet_document = fields.Binary(string="Worksheet Document", attachment=True)
     workorder_id = fields.Many2one(
         comodel_name="mrp.workorder",
@@ -267,12 +154,6 @@ class QualityCheck(models.Model):
         comodel_name="quality.check",
         string="Next Step",
         ondelete="set null",
-    )
-    move_id = fields.Many2one(
-        comodel_name="stock.move",
-        string="Component Move",
-        ondelete="set null",
-        index=True,
     )
     component_id = fields.Many2one(
         comodel_name="product.product",
@@ -311,20 +192,6 @@ class QualityCheck(models.Model):
         default="4x12_lots",
     )
 
-    @api.depends("point_id.title", "component_id.display_name", "test_type_id.name")
-    def _compute_title(self):
-        for chk in self:
-            if chk.title:
-                continue
-            if chk.point_id and chk.point_id.title:
-                chk.title = chk.point_id.title
-            elif chk.component_id:
-                chk.title = chk.component_id.display_name
-            elif chk.test_type_id:
-                chk.title = chk.test_type_id.name
-            else:
-                chk.title = chk.name or "Step"
-
     @api.depends("quality_state", "lot_ids", "test_type")
     def _compute_result(self):
         for chk in self:
@@ -339,10 +206,7 @@ class QualityCheck(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        seq = self.env["ir.sequence"]
         for vals in vals_list:
-            if not vals.get("name") or vals["name"] == "/":
-                vals["name"] = seq.next_by_code("quality.check") or "QC00001"
             if vals.get("point_id"):
                 pt = self.env["quality.point"].browse(vals["point_id"])
                 vals.setdefault("worksheet_document", pt.worksheet_document)
@@ -354,6 +218,13 @@ class QualityCheck(models.Model):
                 vals["production_id"] = wo.production_id.id
                 vals.setdefault("product_id", wo.product_id.id)
                 vals.setdefault("company_id", wo.company_id.id)
+            if vals.get("workorder_id") and not vals.get("title"):
+                if vals.get("component_id"):
+                    comp = self.env["product.product"].browse(vals["component_id"])
+                    vals["title"] = comp.display_name
+                elif vals.get("test_type_id"):
+                    tt = self.env["quality.point.test_type"].browse(vals["test_type_id"])
+                    vals["title"] = tt.name or "Step"
         return super().create(vals_list)
 
     def unlink(self):
