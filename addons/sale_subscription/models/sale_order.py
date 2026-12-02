@@ -744,13 +744,53 @@ class SaleOrder(models.Model):
             context={"default_order_id": self.id},
         )
 
+    def _build_next_cycle_invoice(self):
+        """Create a recurring invoice for the next billing cycle on active subscriptions."""
+        self.ensure_one()
+        rec_lines = self.order_line.filtered(
+            lambda ln: ln.recurring_invoice and ln.product_uom_qty > 0
+        )
+        if not rec_lines:
+            return self.env["account.move"]
+        inv_vals = self._prepare_invoice()
+        line_vals = []
+        for line in rec_lines:
+            lvals = line._prepare_invoice_line()
+            lvals["quantity"] = line.product_uom_qty
+            line_vals.append(Command.create(lvals))
+        inv_vals["invoice_line_ids"] = line_vals
+        return self.env["account.move"].create(inv_vals)
+
+    def action_create_subscription_invoice(self):
+        """Manually generate the next recurring invoice for active subscriptions."""
+        self.ensure_one()
+        if not self.is_subscription or self.state != "sale":
+            raise UserError(_("Invoices can only be generated from confirmed subscriptions."))
+        moves = self._create_recurring_invoice(automatic=False)
+        if not moves:
+            raise UserError(_("There are no invoiceable recurring lines on this subscription."))
+        if len(moves) == 1:
+            return {
+                "type": "ir.actions.act_window",
+                "res_model": "account.move",
+                "res_id": moves.id,
+                "view_mode": "form",
+                "views": [(False, "form")],
+            }
+        return self.action_view_invoice(invoices=moves)
+
     def _create_recurring_invoice(self, automatic=False):
         now_day = fields.Date.context_today(self)
         created = self.env["account.move"]
         for sub in self:
-            if sub.subscription_state != ST_PROGRESS or sub.state != "sale":
+            if sub.subscription_state not in (ST_PROGRESS, ST_PAUSED) or sub.state != "sale":
                 continue
-            moves = sub._create_invoices()
+            if automatic and sub.subscription_state != ST_PROGRESS:
+                continue
+            if sub.invoice_status == "to invoice":
+                moves = sub._create_invoices()
+            else:
+                moves = sub._build_next_cycle_invoice()
             if not moves:
                 continue
             if automatic:

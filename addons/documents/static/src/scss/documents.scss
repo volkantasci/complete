@@ -886,9 +886,10 @@
     }
 
     .o_docs_share_select {
-        min-width: 120px;
+        min-width: 112px;
         border: 0;
-        background: transparent;
+        background-color: transparent;
+        padding-right: 1.85rem;
         font-weight: 500;
         color: $o-main-text-color;
         cursor: pointer;

@@ -159,6 +159,29 @@
         font-size: 0.84rem;
     }
 
+    .o_bank_rec_action_stack {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.3rem;
+
+        > .btn {
+            min-width: 96px;
+            text-align: center;
+            justify-content: center;
+        }
+    }
+
+    .o_bank_rec_action_subrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+
+        > .btn:first-child {
+            min-width: 96px;
+        }
+    }
+
     .o_bank_rec_menu_btn {
         position: relative;
         min-width: 28px;
@@ -391,9 +414,15 @@
     }
     .o_bank_rec_col_actions {
         grid-area: actions;
+        .o_bank_rec_action_stack {
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+        }
         .btn-sm {
             padding: 0.42rem 0.85rem;
             font-size: 0.92rem;
+            min-width: auto;
         }
     }
     .o_bank_rec_col_fold { display: none; }

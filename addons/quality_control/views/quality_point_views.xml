@@ -67,7 +67,7 @@
                         <h1 class="d-flex align-items-baseline gap-1 mb-0 w-100">
                             <field name="name" readonly="1" class="oe_inline flex-shrink-0"/>
                             <span invisible="not title">:</span>
-                            <field name="title" placeholder="Control point title..." class="oe_inline flex-grow-1 w-100"/>
+                            <field name="title" placeholder="Control point title..." class="flex-grow-1 w-100"/>
                         </h1>
                     </div>
                     <group>
