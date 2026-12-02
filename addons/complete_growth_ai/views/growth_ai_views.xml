@@ -54,11 +54,11 @@
         </field>
     </record>
 
-    <!-- Subscription AI Renewal Brief -->
+    <!-- Subscription AI Renewal Brief (on Subscription Sales Orders) -->
     <record id="view_sale_subscription_form_growth_ai" model="ir.ui.view">
         <field name="name">sale.subscription.form.growth.ai</field>
-        <field name="model">sale.subscription</field>
-        <field name="inherit_id" ref="subscription_oca.sale_subscription_form" />
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_subscription.sale_subscription_order_view_form" />
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button
@@ -66,10 +66,11 @@
                     type="object"
                     string="AI Renewal Brief"
                     class="btn-secondary"
+                    invisible="not is_subscription"
                 />
             </xpath>
             <xpath expr="//notebook" position="inside">
-                <page name="ai_renewal" string="AI Renewal Advisor">
+                <page name="ai_renewal" string="AI Renewal Advisor" invisible="not is_subscription">
                     <group>
                         <field name="ai_churn_risk" />
                         <field name="ai_last_briefed_at" readonly="1" />

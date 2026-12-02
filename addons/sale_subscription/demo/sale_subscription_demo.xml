@@ -1,0 +1,261 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Recurring Demo Products -->
+    <record model="product.product" id="product_sub_office_care">
+        <field name="name" eval="'Office Cleaning Service (SUB)'"/>
+        <field name="type" eval="'service'"/>
+        <field eval="True" name="sale_ok"/>
+        <field eval="True" name="recurring_invoice"/>
+        <field eval="50.0" name="list_price"/>
+    </record>
+    <record model="product.product" id="product_sub_fleet_lease">
+        <field name="name" eval="'Car Leasing (SUB)'"/>
+        <field name="type" eval="'service'"/>
+        <field eval="True" name="sale_ok"/>
+        <field eval="True" name="recurring_invoice"/>
+        <field eval="120.0" name="list_price"/>
+    </record>
+    <record model="product.product" id="product_sub_cloud_suite">
+        <field name="name" eval="'Cloud Workspace Suite (SUB)'"/>
+        <field name="type" eval="'service'"/>
+        <field eval="True" name="sale_ok"/>
+        <field eval="True" name="recurring_invoice"/>
+        <field eval="90.0" name="list_price"/>
+    </record>
+
+    <!-- Demo Active Invoiced Subscription (Primary Showcase) -->
+    <record model="sale.order" id="sub_demo_active_enterprise">
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="True" name="is_subscription"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+        <field eval="'sale'" name="state"/>
+        <field eval="DateTime.today().strftime('%Y-%m-%d')" name="first_contract_date"/>
+        <field eval="DateTime.today().strftime('%Y-%m-%d')" name="start_date"/>
+        <field eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-%d')" name="next_invoice_date"/>
+        <field eval="[Command.set([ref('base.user_admin')])]" name="starred_user_ids"/>
+        <field name="order_line" eval="[
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_office_care'),
+                'name': 'Office Cleaning Service (SUB)',
+                'product_uom_qty': 10.0,
+                'price_unit': 50.0,
+                'recurring_invoice': True,
+            }),
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_fleet_lease'),
+                'name': 'Car Leasing (SUB)\nMonthly lease for city or business driving',
+                'product_uom_qty': 2.0,
+                'price_unit': 120.0,
+                'recurring_invoice': True,
+            }),
+        ]"/>
+    </record>
+
+    <!-- Demo Active Monthly Subscription #2 -->
+    <record model="sale.order" id="sub_demo_active_monthly">
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="True" name="is_subscription"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+        <field eval="'sale'" name="state"/>
+        <field eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d')" name="first_contract_date"/>
+        <field eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d')" name="start_date"/>
+        <field eval="DateTime.today().strftime('%Y-%m-%d')" name="next_invoice_date"/>
+        <field name="order_line" eval="[
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_cloud_suite'),
+                'name': 'Cloud Workspace Suite (SUB)',
+                'product_uom_qty': 1.0,
+                'price_unit': 70.0,
+                'recurring_invoice': True,
+            }),
+        ]"/>
+    </record>
+
+    <!-- Demo Active Yearly Subscription -->
+    <record model="sale.order" id="sub_demo_active_yearly">
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_yearly" name="plan_id"/>
+        <field eval="True" name="is_subscription"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+        <field eval="'sale'" name="state"/>
+        <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="first_contract_date"/>
+        <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="start_date"/>
+        <field eval="(DateTime.today() + relativedelta(months=10)).strftime('%Y-%m-%d')" name="next_invoice_date"/>
+        <field name="order_line" eval="[
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_cloud_suite'),
+                'name': 'Cloud Workspace Suite (SUB) — Annual',
+                'product_uom_qty': 2.0,
+                'price_unit': 90.0,
+                'recurring_invoice': True,
+            }),
+        ]"/>
+    </record>
+
+    <!-- Demo Paused Subscription -->
+    <record model="sale.order" id="sub_demo_paused">
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="True" name="is_subscription"/>
+        <field eval="'4_paused'" name="subscription_state"/>
+        <field eval="'sale'" name="state"/>
+        <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="first_contract_date"/>
+        <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="start_date"/>
+        <field eval="DateTime.today().strftime('%Y-%m-%d')" name="next_invoice_date"/>
+        <field eval="[Command.set([ref('base.user_admin')])]" name="starred_user_ids"/>
+        <field name="order_line" eval="[
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_cloud_suite'),
+                'name': 'Cloud Workspace Suite (SUB)',
+                'product_uom_qty': 2.0,
+                'price_unit': 90.0,
+                'recurring_invoice': True,
+            }),
+        ]"/>
+    </record>
+
+    <!-- Demo Churned Subscription -->
+    <record model="sale.order" id="sub_demo_churned">
+        <field ref="base.partner_demo_portal" name="partner_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="True" name="is_subscription"/>
+        <field eval="'6_churn'" name="subscription_state"/>
+        <field eval="'sale'" name="state"/>
+        <field ref="sale_subscription.close_reason_no_longer_needed" name="close_reason_id"/>
+        <field eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')" name="first_contract_date"/>
+        <field eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')" name="start_date"/>
+        <field eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-%d')" name="end_date"/>
+        <field name="order_line" eval="[
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_cloud_suite'),
+                'name': 'Starter Support Retainer',
+                'product_uom_qty': 1.0,
+                'price_unit': 60.0,
+                'recurring_invoice': True,
+            }),
+        ]"/>
+    </record>
+
+    <!-- Demo Draft Subscription Quotation -->
+    <record model="sale.order" id="sub_demo_quotation">
+        <field ref="base.res_partner_2" name="partner_id"/>
+        <field ref="base.user_demo" name="user_id"/>
+        <field ref="sale_subscription.plan_yearly" name="plan_id"/>
+        <field eval="True" name="is_subscription"/>
+        <field eval="'1_draft'" name="subscription_state"/>
+        <field eval="'draft'" name="state"/>
+        <field eval="[Command.set([ref('base.user_admin')])]" name="starred_user_ids"/>
+        <field name="order_line" eval="[
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_cloud_suite'),
+                'name': 'Cloud Workspace Suite (SUB) — Enterprise Annual',
+                'product_uom_qty': 5.0,
+                'price_unit': 90.0,
+                'recurring_invoice': True,
+            }),
+        ]"/>
+    </record>
+
+    <!-- Demo Upsell Quotation linked to Active Enterprise Subscription -->
+    <record model="sale.order" id="sub_demo_upsell_quote">
+        <field ref="base.res_partner_12" name="partner_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field ref="sale_subscription.sub_demo_active_enterprise" name="subscription_id"/>
+        <field ref="sale_subscription.sub_demo_active_enterprise" name="origin_order_id"/>
+        <field eval="False" name="is_subscription"/>
+        <field name="subscription_state">7_upsell</field>
+        <field name="state">draft</field>
+        <field name="order_line" eval="[
+            Command.create({
+                'product_id': ref('sale_subscription.product_sub_office_care'),
+                'name': 'Office Cleaning Service (SUB) — Additional Floor',
+                'product_uom_qty': 2.0,
+                'price_unit': 50.0,
+                'recurring_invoice': True,
+            }),
+        ]"/>
+    </record>
+
+    <!-- Historical MRR Event Logs for MRR Breakdown & Timeline Charts -->
+    <record model="sale.order.log" id="sub_log_demo_1">
+        <field ref="sale_subscription.sub_demo_churned" name="order_id"/>
+        <field ref="sale_subscription.sub_demo_churned" name="origin_order_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="'0_creation'" name="event_type"/>
+        <field eval="(DateTime.today() - relativedelta(months=4)).strftime('%Y-%m-%d')" name="event_date"/>
+        <field eval="60.0" name="recurring_monthly"/>
+        <field eval="60.0" name="amount_signed"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+    </record>
+    <record model="sale.order.log" id="sub_log_demo_2">
+        <field ref="sale_subscription.sub_demo_active_monthly" name="order_id"/>
+        <field ref="sale_subscription.sub_demo_active_monthly" name="origin_order_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="'0_creation'" name="event_type"/>
+        <field eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d')" name="event_date"/>
+        <field eval="70.0" name="recurring_monthly"/>
+        <field eval="70.0" name="amount_signed"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+    </record>
+    <record model="sale.order.log" id="sub_log_demo_3">
+        <field ref="sale_subscription.sub_demo_paused" name="order_id"/>
+        <field ref="sale_subscription.sub_demo_paused" name="origin_order_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="'0_creation'" name="event_type"/>
+        <field eval="(DateTime.today() - relativedelta(months=2)).strftime('%Y-%m-%d')" name="event_date"/>
+        <field eval="180.0" name="recurring_monthly"/>
+        <field eval="180.0" name="amount_signed"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+    </record>
+    <record model="sale.order.log" id="sub_log_demo_4">
+        <field ref="sale_subscription.sub_demo_active_yearly" name="order_id"/>
+        <field ref="sale_subscription.sub_demo_active_yearly" name="origin_order_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_yearly" name="plan_id"/>
+        <field eval="'1_expansion'" name="event_type"/>
+        <field eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-%d')" name="event_date"/>
+        <field eval="95.0" name="recurring_monthly"/>
+        <field eval="95.0" name="amount_signed"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+    </record>
+    <record model="sale.order.log" id="sub_log_demo_5">
+        <field ref="sale_subscription.sub_demo_churned" name="order_id"/>
+        <field ref="sale_subscription.sub_demo_churned" name="origin_order_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="'2_churn'" name="event_type"/>
+        <field eval="(DateTime.today() - relativedelta(months=1)).strftime('%Y-%m-%d')" name="event_date"/>
+        <field eval="0.0" name="recurring_monthly"/>
+        <field eval="-60.0" name="amount_signed"/>
+        <field eval="'6_churn'" name="subscription_state"/>
+    </record>
+    <record model="sale.order.log" id="sub_log_demo_6">
+        <field ref="sale_subscription.sub_demo_active_enterprise" name="order_id"/>
+        <field ref="sale_subscription.sub_demo_active_enterprise" name="origin_order_id"/>
+        <field ref="base.user_admin" name="user_id"/>
+        <field ref="sale_subscription.plan_monthly" name="plan_id"/>
+        <field eval="'0_creation'" name="event_type"/>
+        <field eval="DateTime.today().strftime('%Y-%m-%d')" name="event_date"/>
+        <field eval="740.0" name="recurring_monthly"/>
+        <field eval="740.0" name="amount_signed"/>
+        <field eval="'3_progress'" name="subscription_state"/>
+    </record>
+
+    <!-- Post initial recurring invoice on showcase enterprise subscription -->
+    <function model="sale.order" name="_create_recurring_invoice">
+        <value eval="[ref('sale_subscription.sub_demo_active_enterprise')]"/>
+        <value eval="True"/>
+    </function>
+</odoo>

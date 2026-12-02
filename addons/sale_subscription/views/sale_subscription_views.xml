@@ -1,0 +1,542 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Subscriptions List View (S1) -->
+    <record model="ir.ui.view" id="sale_subscription_view_list">
+        <field name="name">complete.sale.subscription.list</field>
+        <field name="model" eval="'sale.order'"/>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <list
+                string="Subscriptions"
+                class="o_sale_order o_sale_subscription_list"
+                multi_edit="1"
+                default_order="next_invoice_date asc, end_date asc"
+                decoration-warning="subscription_state in ('4_paused',)"
+                decoration-muted="state == 'cancel'"
+                sample="1"
+            >
+                <field column_invisible="True" name="currency_id"/>
+                <field column_invisible="True" name="is_future_start"/>
+                <field column_invisible="True" name="display_late"/>
+                <field column_invisible="True" name="is_closing"/>
+                <field column_invisible="True" name="state"/>
+
+                <field decoration-bf="1" readonly="1" string="Number" name="name"/>
+                <field readonly="1" string="Customer" name="partner_id"/>
+                <field
+                    optional="show"
+                    invisible="subscription_state not in ('3_progress', '4_paused')"
+                    decoration-warning="is_closing and not display_late"
+                    decoration-danger="display_late"
+                    decoration-info="is_future_start"
+                    decoration-bf="1"
+                    string="Next Invoice"
+                    name="next_invoice_date"
+                />
+                <field optional="show" widget="many2one_avatar_user" string="Salesperson" name="user_id"/>
+                <field optional="show" widget="list_activity" string="Activities" name="activity_ids"/>
+                <field optional="show" readonly="1" groups="base.group_multi_company" name="company_id"/>
+                <field
+                    optional="show"
+                    widget="monetary"
+                    string="Recurring"
+                    name="recurring_total"
+                />
+                <field optional="show" string="Recurring Plan" name="plan_id"/>
+                <field
+                    name="subscription_state" string="Subscription Status" widget="badge" optional="show"
+                    decoration-primary="subscription_state == '7_upsell'" decoration-info="subscription_state in ('1_draft', '2_renewal')"
+                    decoration-danger="subscription_state == '6_churn'" decoration-warning="subscription_state == '4_paused'"
+                    decoration-success="subscription_state == '3_progress'"
+                />
+
+                <!-- Optional Hidden Columns -->
+                <field optional="hide" name="client_order_ref"/>
+                <field optional="hide" name="subscription_id"/>
+                <field optional="hide" name="first_contract_date"/>
+                <field optional="hide" name="start_date"/>
+                <field optional="hide" name="end_date"/>
+                <field optional="hide" name="team_id"/>
+                <field optional="hide" options="{'color_field': 'color'}" widget="many2many_tags" name="tag_ids"/>
+                <field optional="hide" sum="Total MRR" widget="monetary" string="MRR" name="recurring_monthly"/>
+                <field optional="hide" widget="monetary" name="non_recurring_total"/>
+                <field optional="hide" name="sale_order_template_id"/>
+                <field optional="hide" widget="monetary" name="amount_total"/>
+                <field optional="hide" widget="badge" string="Order Status" name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Subscriptions Kanban View (S2) -->
+    <record model="ir.ui.view" id="sale_subscription_view_kanban">
+        <field name="name">complete.sale.subscription.kanban</field>
+        <field name="model" eval="'sale.order'"/>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <kanban
+                class="o_kanban_mobile o_sale_subscription_kanban"
+                default_group_by="subscription_state"
+                quick_create="false"
+                sample="1"
+            >
+                <field name="currency_id" invisible="1"/>
+                <field name="subscription_state" invisible="1"/>
+                <field name="recurring_total" invisible="1"/>
+                <field name="plan_id" invisible="1"/>
+                <field name="payment_exception" invisible="1"/>
+                <field name="is_future_start" invisible="1"/>
+                <field name="starred" invisible="1"/>
+                <field name="rating_count" invisible="1"/>
+                <field name="rating_avg" invisible="1"/>
+                <progressbar
+                    field="activity_state"
+                    colors='{"planned": "success", "today": "warning", "overdue": "danger"}'
+                />
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-baseline gap-2 mb-1">
+                            <span class="fw-bold text-truncate">
+                                <field name="partner_id"/>
+                            </span>
+                            <span class="fw-bold text-nowrap">
+                                <field name="recurring_total" widget="monetary"/>
+                            </span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-baseline text-muted small mb-2">
+                            <span><field name="name"/></span>
+                            <span><field name="plan_id"/></span>
+                        </div>
+                        <div
+                            t-if="record.payment_exception.raw_value or record.is_future_start.raw_value"
+                            class="d-flex flex-wrap gap-1 mb-2"
+                        >
+                            <span
+                                t-if="record.payment_exception.raw_value"
+                                class="badge rounded-pill text-bg-danger"
+                            >
+                                Payment Failure
+                            </span>
+                            <span
+                                t-if="record.is_future_start.raw_value"
+                                class="badge rounded-pill text-bg-info"
+                            >
+                                Future
+                            </span>
+                        </div>
+                        <footer class="pt-1 d-flex align-items-center justify-content-between">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="starred" widget="boolean_favorite" nolabel="1"/>
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <t t-if="record.rating_count.raw_value &gt; 0">
+                                    <i
+                                        t-if="record.rating_avg.raw_value &gt;= 3.5"
+                                        class="oi oi-filled text-success"
+                                        data-icon="sentiment_satisfied"
+                                        title="Satisfied"
+                                    />
+                                    <i
+                                        t-elif="record.rating_avg.raw_value &gt;= 2.0"
+                                        class="oi oi-filled text-warning"
+                                        data-icon="sentiment_neutral"
+                                        title="Neutral"
+                                    />
+                                    <i
+                                        t-else=""
+                                        class="oi oi-filled text-danger"
+                                        data-icon="sentiment_dissatisfied"
+                                        title="Dissatisfied"
+                                    />
+                                </t>
+                            </div>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Subscriptions Cohort View -->
+    <record model="ir.ui.view" id="sale_subscription_view_cohort">
+        <field name="name">complete.sale.subscription.cohort</field>
+        <field name="model" eval="'sale.order'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <cohort
+                string="Subscriptions Retention"
+                date_start="first_contract_date"
+                date_stop="end_date"
+                interval="month"
+                mode="retention"
+                measure="recurring_monthly"
+                sample="1"
+            />
+        </field>
+    </record>
+
+    <!-- Subscription Form Extension on sale.view_order_form (S3, S5, S6) -->
+    <record model="ir.ui.view" id="sale_subscription_order_view_form">
+        <field name="name">complete.sale.order.form.subscription</field>
+        <field name="model" eval="'sale.order'"/>
+        <field ref="sale.view_order_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <xpath expr="//header/button[@name='action_cancel']" position="after">
+                <button
+                    invisible="not is_subscription or subscription_state != '4_paused'"
+                    class="btn-primary"
+                    type="object"
+                    string="Resume"
+                    name="resume_subscription"
+                />
+                <button
+                    invisible="not is_subscription or subscription_state not in ('3_progress', '4_paused') or state != 'sale'"
+                    class="btn-secondary"
+                    type="object"
+                    string="Upsell"
+                    name="prepare_upsell_order"
+                />
+                <button
+                    invisible="not is_subscription or subscription_state not in ('3_progress', '4_paused', '6_churn') or state != 'sale'"
+                    class="btn-secondary"
+                    type="object"
+                    string="Renew"
+                    name="prepare_renewal_order"
+                />
+                <button
+                    invisible="not is_subscription or subscription_state != '6_churn'"
+                    class="btn-secondary"
+                    type="object"
+                    string="Reopen"
+                    name="reopen_order"
+                />
+                <button
+                    invisible="not is_subscription or subscription_state not in ('3_progress', '4_paused') or state != 'sale'"
+                    class="btn-secondary"
+                    type="object"
+                    string="Close"
+                    name="action_open_close_wizard"
+                />
+                <button
+                    invisible="subscription_state not in ('2_renewal', '7_upsell') or state not in ('draft', 'sent')"
+                    class="btn-secondary"
+                    type="object"
+                    string="Create Alternative"
+                    name="create_alternative"
+                />
+            </xpath>
+
+            <!-- Alert Banners -->
+            <xpath expr="//sheet" position="before">
+                <div
+                    class="alert alert-warning mb-0"
+                    role="alert"
+                    invisible="not user_pause_start or subscription_state != '4_paused'"
+                >
+                    This subscription was paused by the customer on
+                    <field name="user_pause_start" readonly="1" class="oe_inline fw-bold"/>.
+                </div>
+                <div
+                    class="alert alert-info mb-0"
+                    role="alert"
+                    invisible="not warn_system_closing"
+                >
+                    This subscription has exceeded its recurring plan's overdue limit and is eligible for automatic closure.
+                </div>
+            </xpath>
+
+            <!-- Smart Buttons -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field invisible="True" name="is_subscription"/>
+                <field invisible="True" name="is_closing"/>
+                <field invisible="True" name="payment_exception"/>
+                <field invisible="True" name="warn_system_closing"/>
+                <field invisible="True" name="user_pause_start"/>
+                <field invisible="True" name="renewal_count"/>
+                <field invisible="True" name="upsell_count"/>
+                <field invisible="True" name="history_count"/>
+                <button
+                    name="open_subscription_renewal" type="object" class="oe_stat_button"
+                    icon="autorenew" invisible="renewal_count == 0"
+                >
+                    <field string="Renewal Quote" widget="statinfo" name="renewal_count"/>
+                </button>
+                <button
+                    name="open_subscription_upsell" type="object" class="oe_stat_button"
+                    icon="arrow_circle_up" invisible="upsell_count == 0"
+                >
+                    <field string="Upsell Quote" widget="statinfo" name="upsell_count"/>
+                </button>
+                <button
+                    name="open_subscription_history" type="object" class="oe_stat_button"
+                    icon="history" invisible="history_count == 0"
+                >
+                    <field string="Sales History" widget="statinfo" name="history_count"/>
+                </button>
+                <button
+                    name="action_sale_order_log" type="object" class="oe_stat_button"
+                    icon="show_chart" invisible="not is_subscription or state != 'sale'"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">MRR</span>
+                        <span class="o_stat_value">
+                            <field widget="monetary" name="recurring_monthly"/>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+
+            <!-- Top-Right Subscription Status Pill Badge -->
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div
+                    invisible="not subscription_state"
+                    class="float-end d-flex align-items-center gap-1"
+                >
+                    <span
+                        invisible="not payment_exception"
+                        class="badge rounded-pill text-bg-danger fs-6 border-0"
+                    >
+                        Payment Failure
+                    </span>
+                    <span
+                        invisible="not is_closing"
+                        class="badge rounded-pill text-bg-warning fs-6 border-0"
+                    >
+                        Closing
+                    </span>
+                    <field
+                        name="subscription_state" widget="badge" class="fs-6"
+                        decoration-muted="subscription_state == '5_renewed'" decoration-primary="subscription_state == '7_upsell'"
+                        decoration-info="subscription_state in ('1_draft', '2_renewal')" decoration-danger="subscription_state == '6_churn'"
+                        decoration-warning="subscription_state == '4_paused'" decoration-success="subscription_state == '3_progress'"
+                    />
+                </div>
+            </xpath>
+
+            <!-- Recurring Plan, From/Until Dates, Next Invoice -->
+            <xpath expr="//group[@name='order_details']/field[@name='payment_term_id']" position="before">
+                <label string="Recurring Plan" for="plan_id"/>
+                <div class="o_row o_sub_plan_row d-flex flex-wrap align-items-center gap-2">
+                    <field
+                        class="oe_inline o_sub_plan_field"
+                        options="{'no_create': True}"
+                        placeholder="Select a plan..."
+                        name="plan_id"
+                    />
+                    <span invisible="not is_subscription" class="text-muted small">From</span>
+                    <field
+                        class="oe_inline"
+                        invisible="not is_subscription"
+                        name="start_date"
+                    />
+                    <span invisible="not is_subscription" class="text-muted small">Until</span>
+                    <field
+                        class="oe_inline"
+                        invisible="not is_subscription"
+                        name="end_date"
+                    />
+                </div>
+                <field
+                    name="next_invoice_date"
+                    invisible="not is_subscription or state != 'sale'"
+                    readonly="state == 'cancel'"
+                />
+                <field
+                    name="close_reason_id"
+                    invisible="not close_reason_id"
+                    groups="sales_team.group_sale_manager"
+                />
+            </xpath>
+
+            <!-- Highlight Recurring Order Line Subtotals in Teal/Info -->
+            <xpath expr="//field[@name='order_line']/list/field[@name='display_type']" position="after">
+                <field column_invisible="True" name="recurring_invoice"/>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_subtotal' and not(@widget)]" position="attributes">
+                <attribute name="decoration-info">recurring_invoice</attribute>
+            </xpath>
+            <xpath expr="//field[@name='order_line']/list//field[@name='price_total' and not(@widget)]" position="attributes">
+                <attribute name="decoration-info">recurring_invoice</attribute>
+            </xpath>
+
+            <!-- Other Info Subscription Metadata + Shared Notes Tab -->
+            <xpath expr="//page[@name='other_information']/group" position="inside">
+                <group invisible="not is_subscription and not subscription_id" string="Subscription" name="subscription_info">
+                    <field invisible="not subscription_id" readonly="1" name="subscription_id"/>
+                    <field invisible="not origin_order_id" readonly="1" name="origin_order_id"/>
+                    <field invisible="not first_contract_date" readonly="1" name="first_contract_date"/>
+                    <field invisible="not last_invoice_date" readonly="1" name="last_invoice_date"/>
+                    <field invisible="not is_subscription" name="payment_token_id"/>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page invisible="not is_subscription" name="subscription_notes" string="Notes">
+                    <field placeholder="Shared internal contract notes..." name="internal_note_display"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Subscriptions Search View -->
+    <record model="ir.ui.view" id="sale_subscription_view_search">
+        <field name="name">complete.sale.subscription.search</field>
+        <field name="model" eval="'sale.order'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <search string="Search Subscriptions">
+                <field
+                    name="name"
+                    string="Order"
+                    filter_domain="['|', '|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self), ('partner_id', 'child_of', self)]"
+                />
+                <field
+                    name="partner_id"
+                    filter_domain="['|', ('partner_id', 'child_of', self), ('partner_id.child_ids.email', 'ilike', self)]"
+                />
+                <field name="user_id"/>
+                <field name="team_id"/>
+                <field name="order_line" string="Product" filter_domain="[('order_line.product_id', 'ilike', self)]"/>
+                <field name="sale_order_template_id" groups="sales_team.group_sale_manager"/>
+
+                <filter domain="[('user_id', '=', uid)]" name="my_subscriptions" string="My Subscriptions"/>
+                <filter domain="[('user_id', '=', False)]" name="unassigned" string="Unassigned"/>
+                <separator/>
+                <filter domain="[('subscription_state', 'in', ('1_draft', '2_renewal'))]" name="quotations" string="Quotations"/>
+                <filter domain="[('subscription_state', '=', '3_progress')]" name="in_progress" string="In Progress"/>
+                <filter domain="[('subscription_state', '=', '4_paused')]" name="paused" string="Paused"/>
+                <filter domain="[('subscription_state', '=', '6_churn')]" name="churned" string="Churned"/>
+                <separator/>
+                <filter domain="[('is_renewing', '=', True)]" name="to_renew" string="To Renew"/>
+                <filter domain="[('is_closing', '=', True)]" name="closing" string="Closing"/>
+                <filter domain="[('invoice_status', '=', 'to invoice')]" name="to_invoice" string="To Invoice"/>
+                <separator/>
+                <filter domain="[('payment_token_id', '!=', False)]" name="auto_pay" string="Automatic Payments"/>
+                <filter domain="[('payment_token_id', '=', False)]" name="manual_pay" string="Manual Payment"/>
+                <filter domain="[('payment_exception', '=', True)]" name="in_error" string="In Error"/>
+                <separator/>
+                <filter date="first_contract_date" name="first_contract_date" string="First Contract Date"/>
+                <filter date="next_invoice_date" name="next_invoice_date" string="Next Invoice"/>
+                <filter date="end_date" name="end_date" string="End Date"/>
+
+                <group>
+                    <filter context="{'group_by': 'user_id'}" name="group_salesperson" string="Salesperson"/>
+                    <filter context="{'group_by': 'team_id'}" name="group_team" string="Sales Team"/>
+                    <filter context="{'group_by': 'subscription_state'}" name="group_state" string="Subscription Status"/>
+                    <filter context="{'group_by': 'sale_order_template_id'}" name="group_template" string="Template"/>
+                    <filter context="{'group_by': 'plan_id'}" name="group_plan" string="Recurring Plan"/>
+                    <filter context="{'group_by': 'partner_id'}" name="group_customer" string="Customer"/>
+                    <filter context="{'group_by': 'first_contract_date'}" name="group_first_date" string="First Contract Date"/>
+                    <filter context="{'group_by': 'end_date'}" name="group_end_date" string="End Date"/>
+                    <filter context="{'group_by': 'next_invoice_date'}" name="group_next_inv" string="Next Invoice Date"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Action Gear Items: Pause Subscription & Change Customer -->
+    <record model="ir.actions.server" id="action_sale_subscription_pause">
+        <field name="name" eval="'Pause Subscription'"/>
+        <field ref="sale.model_sale_order" name="model_id"/>
+        <field ref="sale.model_sale_order" name="binding_model_id"/>
+        <field name="binding_view_types" eval="'form'"/>
+        <field name="state">code</field>
+        <field name="code">records.pause_subscription()</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_sale_subscription_change_customer">
+        <field name="name" eval="'Change customer'"/>
+        <field ref="sale.model_sale_order" name="model_id"/>
+        <field ref="sale.model_sale_order" name="binding_model_id"/>
+        <field name="binding_view_types" eval="'form'"/>
+        <field eval="[Command.set([ref('sales_team.group_sale_manager')])]" name="group_ids"/>
+        <field name="state">code</field>
+        <field name="code">action = record.action_open_change_customer_wizard()</field>
+    </record>
+
+    <!-- Primary Actions -->
+    <record model="ir.actions.act_window" id="sale_subscription_action">
+        <field name="name" eval="'Subscriptions'"/>
+        <field name="path" eval="'subscriptions'"/>
+        <field name="res_model" eval="'sale.order'"/>
+        <field name="view_mode" eval="'list,kanban,calendar,graph,pivot,cohort,activity,form'"/>
+        <field name="domain">[('is_subscription', '=', True)]</field>
+        <field ref="sale_subscription.sale_subscription_view_search" name="search_view_id"/>
+        <field name="context">{'default_is_subscription': True, 'search_default_in_progress': 1, 'search_default_paused': 1}</field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="sale_subscription_action_view_list">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode" eval="'list'"/>
+        <field ref="sale_subscription.sale_subscription_view_list" name="view_id"/>
+        <field ref="sale_subscription.sale_subscription_action" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_subscription_action_view_kanban">
+        <field eval="2" name="sequence"/>
+        <field name="view_mode" eval="'kanban'"/>
+        <field ref="sale_subscription.sale_subscription_view_kanban" name="view_id"/>
+        <field ref="sale_subscription.sale_subscription_action" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_subscription_action_view_cohort">
+        <field eval="6" name="sequence"/>
+        <field name="view_mode" eval="'cohort'"/>
+        <field ref="sale_subscription.sale_subscription_view_cohort" name="view_id"/>
+        <field ref="sale_subscription.sale_subscription_action" name="act_window_id"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_subscription_action_quotes">
+        <field name="name" eval="'Quotations'"/>
+        <field name="path" eval="'subscription-quotations'"/>
+        <field name="res_model" eval="'sale.order'"/>
+        <field name="view_mode" eval="'list,kanban,form,activity'"/>
+        <field name="domain">[('is_subscription', '=', True)]</field>
+        <field ref="sale_subscription.sale_subscription_view_search" name="search_view_id"/>
+        <field name="context">{'default_is_subscription': True, 'search_default_my_subscriptions': 1}</field>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_subscription_quotes_view_list">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode" eval="'list'"/>
+        <field ref="sale_subscription.sale_subscription_view_list" name="view_id"/>
+        <field ref="sale_subscription.sale_subscription_action_quotes" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_subscription_quotes_view_kanban">
+        <field eval="2" name="sequence"/>
+        <field name="view_mode" eval="'kanban'"/>
+        <field ref="sale_subscription.sale_subscription_view_kanban" name="view_id"/>
+        <field ref="sale_subscription.sale_subscription_action_quotes" name="act_window_id"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_subscription_action_pending">
+        <field name="name" eval="'To Renew'"/>
+        <field name="path" eval="'subscriptions-to-renew'"/>
+        <field name="res_model" eval="'sale.order'"/>
+        <field name="view_mode" eval="'list,kanban,form,activity'"/>
+        <field name="domain">[('is_subscription', '=', True)]</field>
+        <field ref="sale_subscription.sale_subscription_view_search" name="search_view_id"/>
+        <field name="context">{'default_is_subscription': True, 'search_default_my_subscriptions': 1, 'search_default_to_renew': 1}</field>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_subscription_pending_view_list">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode" eval="'list'"/>
+        <field ref="sale_subscription.sale_subscription_view_list" name="view_id"/>
+        <field ref="sale_subscription.sale_subscription_action_pending" name="act_window_id"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_subscription_action_upsell">
+        <field name="name" eval="'Upsells'"/>
+        <field name="path" eval="'subscription-upsells'"/>
+        <field name="res_model" eval="'sale.order'"/>
+        <field name="view_mode" eval="'list,kanban,form'"/>
+        <field name="domain">[('subscription_state', '=', '7_upsell')]</field>
+        <field ref="sale_subscription.sale_subscription_view_search" name="search_view_id"/>
+        <field name="context">{'create': False}</field>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_subscription_upsell_view_list">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode" eval="'list'"/>
+        <field ref="sale_subscription.sale_subscription_view_list" name="view_id"/>
+        <field ref="sale_subscription.sale_subscription_action_upsell" name="act_window_id"/>
+    </record>
+</odoo>

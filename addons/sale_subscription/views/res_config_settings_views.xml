@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_subscription">
+        <field name="name">complete.res.config.settings.form.subscription</field>
+        <field name="model" eval="'res.config.settings'"/>
+        <field ref="sale.res_config_settings_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Subscriptions" name="subscriptions_settings_block">
+                    <setting
+                        id="subscription_consolidate_setting"
+                        string="Consolidate Recurring Invoices"
+                        help="Combine due recurring contracts for the same customer onto one invoice"
+                    >
+                        <field name="subscription_consolidate_invoices"/>
+                    </setting>
+                    <setting
+                        id="subscription_reminder_delay_setting"
+                        string="Payment Failure Reminder Delay"
+                        help="Number of days before resending failed payment notices"
+                    >
+                        <div class="d-flex align-items-center gap-2">
+                            <field name="subscription_payment_reminder_delay" class="oe_inline o_input_5ch"/>
+                            <span>days</span>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

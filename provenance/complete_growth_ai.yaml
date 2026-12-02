@@ -4,7 +4,7 @@ module: complete_growth_ai
 track: original
 design_doc: docs/modules/growth/growth.md
 public_sources:
-- 'Complete Phase 2 complete_ai_gateway, Odoo 20 Community crm and sale_management APIs, and OCA subscription_oca 20.0 APIs'
+- 'Complete Phase 2 complete_ai_gateway, Odoo 20 Community crm and sale_management APIs, and standalone Complete sale_subscription APIs'
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:

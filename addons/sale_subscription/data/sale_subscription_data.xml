@@ -1,0 +1,126 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Default Recurring Plans -->
+    <record model="sale.subscription.plan" id="plan_monthly">
+        <field name="name" eval="'Monthly'"/>
+        <field eval="10" name="sequence"/>
+        <field eval="1" name="billing_period_value"/>
+        <field name="billing_period_unit" eval="'month'"/>
+        <field eval="15" name="auto_close_limit"/>
+        <field eval="True" name="user_closable"/>
+        <field eval="True" name="pausable_by_user"/>
+        <field eval="True" name="user_extend"/>
+        <field eval="True" name="user_quantity"/>
+    </record>
+
+    <record model="sale.subscription.plan" id="plan_yearly">
+        <field name="name" eval="'Yearly'"/>
+        <field eval="20" name="sequence"/>
+        <field eval="1" name="billing_period_value"/>
+        <field name="billing_period_unit" eval="'year'"/>
+        <field eval="30" name="auto_close_limit"/>
+        <field eval="True" name="user_closable"/>
+        <field eval="False" name="pausable_by_user"/>
+        <field eval="True" name="user_extend"/>
+        <field eval="True" name="user_quantity"/>
+    </record>
+
+    <!-- Default Close Reasons -->
+    <record model="sale.order.close.reason" id="close_reason_too_expensive">
+        <field name="name" eval="'Price too high for budget'"/>
+        <field eval="10" name="sequence"/>
+        <field eval="True" name="visible_in_portal"/>
+        <field type="html" name="retention_message">
+            <p>Would a lighter plan or temporary pause work better for your team right now?</p>
+        </field>
+    </record>
+    <record model="sale.order.close.reason" id="close_reason_switched">
+        <field name="name">Switched to another provider</field>
+        <field name="sequence">20</field>
+        <field eval="True" name="visible_in_portal"/>
+    </record>
+    <record model="sale.order.close.reason" id="close_reason_no_longer_needed">
+        <field name="name">Service no longer needed</field>
+        <field name="sequence">30</field>
+        <field eval="True" name="visible_in_portal"/>
+    </record>
+    <record model="sale.order.close.reason" id="close_reason_auto_close">
+        <field name="name">Automatic closing (overdue or expired)</field>
+        <field name="sequence">90</field>
+        <field eval="False" name="visible_in_portal"/>
+        <field eval="True" name="is_protected"/>
+    </record>
+
+    <!-- Email Templates -->
+    <record model="mail.template" id="mail_template_payment_reminder">
+        <field name="name">Subscriptions: Payment Reminder</field>
+        <field ref="sale.model_sale_order" name="model_id"/>
+        <field name="subject">Action needed: payment reminder for subscription {{ object.name }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field eval="True" name="auto_delete"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or 'Customer'"/>,</p>
+                <p>
+                    We could not process the scheduled payment for subscription
+                    <strong><t t-out="object.name"/></strong>.
+                    Please review your billing details in the customer portal to keep service uninterrupted.
+                </p>
+                <p>Thank you,<br/><t t-out="object.company_id.name"/></p>
+            </div>
+        </field>
+    </record>
+
+    <!-- Scheduled Crons -->
+    <record model="ir.cron" id="ir_cron_recurring_invoice">
+        <field name="name" eval="'Subscriptions: Generate Recurring Invoices'"/>
+        <field ref="sale.model_sale_order" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_recurring_create_invoice()'"/>
+        <field eval="1" name="interval_number"/>
+        <field name="interval_type" eval="'days'"/>
+        <field eval="True" name="active"/>
+    </record>
+
+    <record model="ir.cron" id="ir_cron_subscription_expiration">
+        <field name="name" eval="'Subscriptions: Close Expired and Overdue Contracts'"/>
+        <field ref="sale.model_sale_order" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_subscription_expiration()'"/>
+        <field eval="1" name="interval_number"/>
+        <field name="interval_type" eval="'weeks'"/>
+        <field eval="True" name="active"/>
+    </record>
+
+    <record model="ir.cron" id="ir_cron_payment_reminder">
+        <field name="name" eval="'Subscriptions: Send Payment Failure Reminders'"/>
+        <field ref="sale.model_sale_order" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_recurring_send_payment_reminder()'"/>
+        <field eval="1" name="interval_number"/>
+        <field name="interval_type" eval="'days'"/>
+        <field eval="True" name="active"/>
+    </record>
+
+    <record model="ir.cron" id="ir_cron_update_kpi">
+        <field name="name" eval="'Subscriptions: Refresh Status and KPI Flags'"/>
+        <field ref="sale.model_sale_order" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_update_kpi()'"/>
+        <field eval="1" name="interval_number"/>
+        <field name="interval_type" eval="'weeks'"/>
+        <field eval="True" name="active"/>
+    </record>
+
+    <!-- Customer Portal Home Card -->
+    <record model="portal.entry" id="portal_subscription_entry">
+        <field name="name" eval="'Subscriptions'"/>
+        <field name="description">Review and manage your recurring contracts</field>
+        <field name="url" eval="'/my/subscriptions'"/>
+        <field name="image" type="bytes" file="sale_subscription/static/description/icon.png"/>
+        <field name="placeholder_count" eval="'subscription_count'"/>
+        <field name="category" eval="'client_category'"/>
+        <field eval="35" name="sequence"/>
+    </record>
+</odoo>

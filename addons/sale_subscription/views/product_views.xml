@@ -1,0 +1,43 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="product_template_form_view_subscription">
+        <field name="name">complete.product.template.form.subscription</field>
+        <field name="model" eval="'product.template'"/>
+        <field ref="product.product_template_form_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <xpath expr="//div[@name='options']" position="inside">
+                <span name="recurring_option" class="d-inline-flex">
+                    <field name="recurring_invoice" widget="boolean_checkbox" class="w-auto"/>
+                    <label for="recurring_invoice"/>
+                </span>
+            </xpath>
+            <xpath expr="//page[@name='general_information']" position="after">
+                <page string="Time-based pricing" name="subscription_pricing" invisible="not recurring_invoice">
+                    <group>
+                        <field name="allow_one_time_sale"/>
+                        <field name="allow_prorated_price"/>
+                    </group>
+                    <field name="subscription_rule_ids">
+                        <list editable="bottom">
+                            <field name="plan_id" required="1"/>
+                            <field name="pricelist_id"/>
+                            <field name="min_quantity"/>
+                            <field name="fixed_price" string="Price"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="product_template_subscription_action">
+        <field name="name" eval="'Subscription Products'"/>
+        <field name="path" eval="'subscription-products'"/>
+        <field name="res_model" eval="'product.template'"/>
+        <field name="view_mode" eval="'kanban,list,form'"/>
+        <field name="domain">[('recurring_invoice', '=', True)]</field>
+        <field name="context">{'default_recurring_invoice': True, 'default_type': 'service'}</field>
+    </record>
+</odoo>

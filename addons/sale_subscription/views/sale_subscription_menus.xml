@@ -1,0 +1,71 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_sale_subscription_root" name="Subscriptions" sequence="40"
+              web_icon="sale_subscription,static/description/icon.png"
+              groups="sales_team.group_sale_salesman"/>
+
+    <!-- Subscriptions Menu -->
+    <menuitem id="menu_sale_subscription_contracts" name="Subscriptions"
+              parent="menu_sale_subscription_root" sequence="5"/>
+    <menuitem id="menu_sale_subscription_action" name="Subscriptions"
+              parent="menu_sale_subscription_contracts"
+              action="sale_subscription.sale_subscription_action" sequence="10"/>
+    <menuitem id="menu_sale_subscription_quotations" name="Quotations"
+              parent="menu_sale_subscription_contracts"
+              action="sale_subscription.sale_subscription_action_quotes" sequence="20"/>
+    <menuitem id="menu_sale_subscription_to_renew" name="To Renew"
+              parent="menu_sale_subscription_contracts"
+              action="sale_subscription.sale_subscription_action_pending" sequence="30"/>
+    <menuitem id="menu_sale_subscription_upsells" name="Upsells"
+              parent="menu_sale_subscription_contracts"
+              action="sale_subscription.sale_subscription_action_upsell" sequence="40"/>
+    <menuitem id="menu_sale_subscription_customers" name="Customers"
+              parent="menu_sale_subscription_contracts"
+              action="account.res_partner_action_customer" sequence="50"/>
+
+    <!-- Products Menu -->
+    <menuitem id="menu_sale_subscription_products" name="Products"
+              parent="menu_sale_subscription_root" sequence="30"/>
+    <menuitem id="menu_sale_subscription_product_templates" name="Products"
+              parent="menu_sale_subscription_products"
+              action="sale_subscription.product_template_subscription_action" sequence="10"/>
+    <menuitem id="menu_sale_subscription_pricelists" name="Pricelists"
+              parent="menu_sale_subscription_products"
+              action="product.product_pricelist_action2"
+              groups="product.group_product_pricelist" sequence="20"/>
+
+    <!-- Reporting Menu -->
+    <menuitem id="menu_sale_subscription_reporting" name="Reporting"
+              parent="menu_sale_subscription_root" sequence="40"/>
+    <menuitem id="menu_sale_subscription_report_analysis" name="Subscriptions"
+              parent="menu_sale_subscription_reporting"
+              action="sale_subscription.sale_subscription_report_analysis_action" sequence="10"/>
+    <menuitem id="menu_sale_subscription_report_retention" name="Retention"
+              parent="menu_sale_subscription_reporting"
+              action="sale_subscription.sale_subscription_report_cohort_action" sequence="20"/>
+    <menuitem id="menu_sale_subscription_report_mrr_breakdown" name="MRR Breakdown"
+              parent="menu_sale_subscription_reporting"
+              action="sale_subscription.sale_order_log_growth_action" sequence="30"/>
+    <menuitem id="menu_sale_subscription_report_mrr_timeline" name="MRR Timeline"
+              parent="menu_sale_subscription_reporting"
+              action="sale_subscription.sale_order_log_analysis_action" sequence="40"/>
+
+    <!-- Configuration Menu -->
+    <menuitem id="menu_sale_subscription_config" name="Configuration"
+              parent="menu_sale_subscription_root"
+              groups="sales_team.group_sale_manager" sequence="100"/>
+    <menuitem id="menu_sale_subscription_settings" name="Settings"
+              parent="menu_sale_subscription_config"
+              action="sale.action_sale_config_settings"
+              groups="base.group_system" sequence="5"/>
+    <menuitem id="menu_sale_subscription_plans" name="Recurring Plans"
+              parent="menu_sale_subscription_config"
+              action="sale_subscription.sale_subscription_plan_action" sequence="10"/>
+    <menuitem id="menu_sale_subscription_templates" name="Quotation Templates"
+              parent="menu_sale_subscription_config"
+              action="sale_subscription.sale_order_template_subscription_action" sequence="20"/>
+    <menuitem id="menu_sale_subscription_close_reasons" name="Close Reasons"
+              parent="menu_sale_subscription_config"
+              action="sale_subscription.sale_order_close_reason_action" sequence="30"/>
+</odoo>

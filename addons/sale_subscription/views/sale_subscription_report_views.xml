@@ -1,0 +1,215 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Subscriptions Analysis Views -->
+    <record model="ir.ui.view" id="sale_subscription_report_view_graph">
+        <field name="name">complete.sale.subscription.report.graph</field>
+        <field name="model" eval="'sale.subscription.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <graph string="Subscriptions Analysis" type="bar" sample="1">
+                <field interval="month" name="date"/>
+                <field type="measure" name="recurring_monthly"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_subscription_report_view_pivot">
+        <field name="name">complete.sale.subscription.report.pivot</field>
+        <field name="model" eval="'sale.subscription.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <pivot string="Subscriptions Analysis" sample="1">
+                <field type="row" name="plan_id"/>
+                <field type="col" name="subscription_state"/>
+                <field type="measure" name="recurring_monthly"/>
+                <field type="measure" name="recurring_yearly"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_subscription_report_view_list">
+        <field name="name">complete.sale.subscription.report.list</field>
+        <field name="model" eval="'sale.subscription.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <list string="Subscriptions Analysis" create="0" edit="0" action="action_open_order" type="object">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="recurring_monthly" widget="monetary" sum="Total MRR"/>
+                <field name="recurring_yearly" widget="monetary" sum="Total ARR"/>
+                <field name="subscription_state" widget="badge"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_subscription_report_view_cohort">
+        <field name="name">complete.sale.subscription.report.cohort</field>
+        <field name="model" eval="'sale.subscription.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <cohort
+                string="Retention Analysis"
+                date_start="first_contract_date"
+                date_stop="end_date"
+                interval="month"
+                mode="retention"
+                measure="recurring_monthly"
+                sample="1"
+            />
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_subscription_report_view_search">
+        <field name="name">complete.sale.subscription.report.search</field>
+        <field name="model" eval="'sale.subscription.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <search string="Subscriptions Analysis">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <field name="user_id"/>
+                <filter string="Active Subscriptions" name="active_subs" domain="[('is_subscription', '=', True), ('subscription_state', 'in', ('3_progress', '4_paused'))]"/>
+                <filter string="Churned" name="churned_subs" domain="[('subscription_state', '=', '6_churn')]"/>
+                <group>
+                    <filter context="{'group_by': 'plan_id'}" name="group_plan" string="Recurring Plan"/>
+                    <filter context="{'group_by': 'user_id'}" name="group_user" string="Salesperson"/>
+                    <filter context="{'group_by': 'subscription_state'}" name="group_state" string="Status"/>
+                    <filter context="{'group_by': 'date:month'}" name="group_date" string="Order Date"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- MRR Breakdown & Timeline Views (S4) -->
+    <record model="ir.ui.view" id="sale_order_log_report_view_graph_breakdown">
+        <field name="name">complete.sale.order.log.report.graph.breakdown</field>
+        <field name="model" eval="'sale.order.log.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <graph string="MRR Breakdown" type="bar" stacked="True" sample="1">
+                <field name="event_date" interval="month"/>
+                <field name="event_type"/>
+                <field name="mrr_change_normalized" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_order_log_report_view_graph_timeline">
+        <field name="name">complete.sale.order.log.report.graph.timeline</field>
+        <field name="model" eval="'sale.order.log.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <graph string="MRR Timeline" type="line" cumulated="True" sample="1">
+                <field name="event_date" interval="month"/>
+                <field name="mrr_change_normalized" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_order_log_report_view_pivot">
+        <field name="name">complete.sale.order.log.report.pivot</field>
+        <field name="model" eval="'sale.order.log.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <pivot string="MRR Analysis" sample="1">
+                <field name="event_date" interval="month" type="col"/>
+                <field name="event_type" type="row"/>
+                <field name="mrr_change_normalized" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_order_log_report_view_list">
+        <field name="name">complete.sale.order.log.report.list</field>
+        <field name="model" eval="'sale.order.log.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <list string="MRR Events" create="0" edit="0">
+                <field name="event_date"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <field name="event_type" widget="badge"/>
+                <field name="mrr_change_normalized" widget="monetary" sum="Net MRR Change"/>
+                <field name="recurring_monthly" widget="monetary"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_order_log_report_view_search">
+        <field name="name">complete.sale.order.log.report.search</field>
+        <field name="model" eval="'sale.order.log.report'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions report -->
+            <search string="MRR Log Analysis">
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="plan_id"/>
+                <field name="user_id"/>
+                <filter string="Event Date" name="filter_event_date" date="event_date"/>
+                <group>
+                    <filter context="{'group_by': 'event_date:month'}" name="group_event_month" string="Event Date"/>
+                    <filter context="{'group_by': 'event_type'}" name="group_event_type" string="Event Type"/>
+                    <filter context="{'group_by': 'plan_id'}" name="group_plan" string="Recurring Plan"/>
+                    <filter context="{'group_by': 'user_id'}" name="group_user" string="Salesperson"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Reporting Actions -->
+    <record model="ir.actions.act_window" id="sale_subscription_report_analysis_action">
+        <field name="name" eval="'Subscriptions Analysis'"/>
+        <field name="path" eval="'subscriptions-analysis'"/>
+        <field name="res_model" eval="'sale.subscription.report'"/>
+        <field name="view_mode" eval="'graph,list,pivot'"/>
+        <field name="domain">[('is_subscription', '=', True)]</field>
+        <field ref="sale_subscription.sale_subscription_report_view_search" name="search_view_id"/>
+        <field name="context">{'search_default_active_subs': 1}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_subscription_report_cohort_action">
+        <field name="name" eval="'Retention Analysis'"/>
+        <field name="path" eval="'subscriptions-retention'"/>
+        <field name="res_model" eval="'sale.subscription.report'"/>
+        <field name="view_mode" eval="'cohort,pivot,graph'"/>
+        <field name="domain">[('is_subscription', '=', True), ('first_contract_date', '!=', False)]</field>
+        <field ref="sale_subscription.sale_subscription_report_view_search" name="search_view_id"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_order_log_growth_action">
+        <field name="name" eval="'MRR Breakdown'"/>
+        <field name="path" eval="'mrr-breakdown'"/>
+        <field name="res_model" eval="'sale.order.log.report'"/>
+        <field name="view_mode" eval="'graph,list,pivot'"/>
+        <field ref="sale_subscription.sale_order_log_report_view_search" name="search_view_id"/>
+        <field name="context">{'search_default_group_event_month': 1, 'search_default_group_event_type': 1}</field>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_order_log_growth_view_graph">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode" eval="'graph'"/>
+        <field ref="sale_subscription.sale_order_log_report_view_graph_breakdown" name="view_id"/>
+        <field ref="sale_subscription.sale_order_log_growth_action" name="act_window_id"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_order_log_analysis_action">
+        <field name="name" eval="'MRR Timeline'"/>
+        <field name="path" eval="'mrr-timeline'"/>
+        <field name="res_model" eval="'sale.order.log.report'"/>
+        <field name="view_mode" eval="'graph,list,pivot'"/>
+        <field ref="sale_subscription.sale_order_log_report_view_search" name="search_view_id"/>
+        <field name="context">{'search_default_group_event_month': 1}</field>
+    </record>
+    <record model="ir.actions.act_window.view" id="sale_order_log_timeline_view_graph">
+        <field eval="1" name="sequence"/>
+        <field name="view_mode" eval="'graph'"/>
+        <field ref="sale_subscription.sale_order_log_report_view_graph_timeline" name="view_id"/>
+        <field ref="sale_subscription.sale_order_log_analysis_action" name="act_window_id"/>
+    </record>
+</odoo>

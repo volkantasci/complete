@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sale_order_close_reason_view_list">
+        <field name="name">complete.sale.order.close.reason.list</field>
+        <field name="model" eval="'sale.order.close.reason'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <list string="Close Reasons">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="visible_in_portal"/>
+                <field name="is_protected" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_order_close_reason_view_form">
+        <field name="name">complete.sale.order.close.reason.form</field>
+        <field name="model" eval="'sale.order.close.reason'"/>
+        <field name="arch" type="xml">
+            <!-- Complete Subscriptions view -->
+            <form string="Close Reason">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="visible_in_portal"/>
+                        </group>
+                        <group>
+                            <field name="retention_button_text"/>
+                            <field name="retention_button_link"/>
+                        </group>
+                    </group>
+                    <group string="Portal Retention Message">
+                        <field name="retention_message" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_order_close_reason_action">
+        <field name="name" eval="'Close Reasons'"/>
+        <field name="path" eval="'subscription-close-reasons'"/>
+        <field name="res_model" eval="'sale.order.close.reason'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+</odoo>

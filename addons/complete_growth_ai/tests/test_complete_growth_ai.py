@@ -42,9 +42,7 @@ class TestCompleteGrowthAi(TransactionCase):
         order = self.env["sale.order"].create(
             {
                 "partner_id": partner.id,
-                "order_line": [
-                    Command.create({"product_id": product.id, "product_uom_qty": 2.0})
-                ],
+                "order_line": [Command.create({"product_id": product.id, "product_uom_qty": 2.0})],
             }
         )
         sale_resp = {
@@ -60,21 +58,36 @@ class TestCompleteGrowthAi(TransactionCase):
         self.assertIn("Annual ERP Plan", order.ai_followup_draft)
         self.assertIn("SLA", order.ai_upsell_ideas)
 
-        # 3. Subscription renewal advisor
-        tmpl = self.env["sale.subscription.template"].create(
+        # 3. Subscription renewal advisor (on standalone sale_subscription)
+        plan = self.env["sale.subscription.plan"].create(
             {
                 "name": "Annual Recurring",
-                "recurring_interval": 1,
-                "recurring_rule_type": "years",
+                "billing_period_value": 1,
+                "billing_period_unit": "year",
             }
         )
-        pricelist = self.env["product.pricelist"].create({"name": "Growth AI Pricelist"})
-        sub = self.env["sale.subscription"].create(
+        sub_product = self.env["product.product"].create(
             {
-                "name": "SUB-AI-001",
+                "name": "Annual ERP Subscription",
+                "list_price": 12000.0,
+                "type": "service",
+                "recurring_invoice": True,
+            }
+        )
+        sub = self.env["sale.order"].create(
+            {
                 "partner_id": partner.id,
-                "template_id": tmpl.id,
-                "pricelist_id": pricelist.id,
+                "plan_id": plan.id,
+                "is_subscription": True,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": sub_product.id,
+                            "product_uom_qty": 1.0,
+                            "recurring_invoice": True,
+                        }
+                    )
+                ],
             }
         )
         sub_resp = {
