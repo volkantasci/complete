@@ -184,6 +184,17 @@
         <field ref="sale.view_order_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <!-- Complete Subscriptions view -->
+            <xpath expr="//header/button[@id='create_invoice_percentage']" position="after">
+                <button
+                    id="create_subscription_invoice"
+                    name="action_create_subscription_invoice"
+                    string="Create Invoice"
+                    type="object"
+                    class="btn-secondary"
+                    data-hotkey="q"
+                    invisible="not is_subscription or state != 'sale' or subscription_state not in ('3_progress', '4_paused') or invoice_status in ('to invoice', 'no')"
+                />
+            </xpath>
             <xpath expr="//header/button[@name='action_cancel']" position="after">
                 <button
                     invisible="not is_subscription or subscription_state != '4_paused'"

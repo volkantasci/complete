@@ -223,20 +223,25 @@
 
                                         <!-- Case B: Unreconciled with Partner & Open Items -->
                                         <t t-elif="row.card.partner_id and row.card.open_item_count &gt; 0">
-                                            <button
-                                                type="button"
-                                                class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1"
-                                                t-on-click="() => this.openReconcileDialog(row.card)"
-                                            >
-                                                <span>Reconcile</span>
-                                                <span class="badge rounded-pill bg-dark bg-opacity-50 text-white" t-out="row.card.open_item_count"/>
-                                            </button>
-                                            <button
-                                                type="button"
-                                                class="btn btn-sm btn-secondary"
-                                                t-on-click="() => this.applyPartnerDefaultAccount(row.card)"
-                                                t-out="row.card.amount &gt;= 0 ? 'Receivable' : 'Payable'"
-                                            />
+                                            <div class="o_bank_rec_action_stack">
+                                                <button
+                                                    type="button"
+                                                    class="btn btn-sm btn-primary d-inline-flex align-items-center gap-1"
+                                                    t-on-click="() => this.openReconcileDialog(row.card)"
+                                                >
+                                                    <span>Reconcile</span>
+                                                    <span class="badge rounded-pill bg-dark bg-opacity-50 text-white" t-out="row.card.open_item_count"/>
+                                                </button>
+                                                <div class="o_bank_rec_action_subrow">
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-sm btn-secondary"
+                                                        t-on-click="() => this.applyPartnerDefaultAccount(row.card)"
+                                                        t-out="row.card.amount &gt;= 0 ? 'Receivable' : 'Payable'"
+                                                    />
+                                                    <t t-call="account_accountant.BankRecOverflowMenu"/>
+                                                </div>
+                                            </div>
                                         </t>
 
                                         <!-- Case C: Suggested Reconcile Model -->
@@ -247,63 +252,32 @@
                                                 t-on-click="() => this.triggerReconcileModel(row.card.suggested_model.id, [row.card.id])"
                                                 t-out="row.card.suggested_model.name"
                                             />
+                                            <t t-call="account_accountant.BankRecOverflowMenu"/>
                                         </t>
 
                                         <!-- Case D: Unreconciled Default (Set Partner / Set Account) -->
                                         <t t-else="">
-                                            <button
-                                                t-if="!row.card.partner_id"
-                                                type="button"
-                                                class="btn btn-sm btn-primary"
-                                                t-on-click="() => this.openPartnerPicker([row.card.id])"
-                                            >
-                                                Set Partner
-                                            </button>
-                                            <button
-                                                type="button"
-                                                class="btn btn-sm btn-primary"
-                                                t-on-click="() => this.openAccountPicker([row.card.id])"
-                                            >
-                                                Set Account
-                                            </button>
-                                        </t>
-
-                                        <!-- Overflow Menu Button (unreconciled lines) -->
-                                        <Dropdown t-if="!row.card.is_reconciled">
-                                            <button type="button" class="btn btn-sm btn-secondary o_bank_rec_menu_btn">
-                                                <i class="oi" data-icon="more_vert"/>
-                                                <span t-if="row.card.has_amount_suggestion" class="o_bank_rec_hint_dot"/>
-                                            </button>
-                                            <t t-set-slot="content">
-                                                <DropdownItem onSelected="() => this.openReconcileDialog(row.card)">
-                                                    Reconcile
-                                                </DropdownItem>
-                                                <DropdownItem
+                                            <div class="o_bank_rec_action_stack">
+                                                <button
                                                     t-if="!row.card.partner_id"
-                                                    onSelected="() => this.openPartnerPicker([row.card.id])"
+                                                    type="button"
+                                                    class="btn btn-sm btn-primary"
+                                                    t-on-click="() => this.openPartnerPicker([row.card.id])"
                                                 >
                                                     Set Partner
-                                                </DropdownItem>
-                                                <DropdownItem onSelected="() => this.openAccountPicker([row.card.id])">
-                                                    Set Account
-                                                </DropdownItem>
-                                                <t t-foreach="row.card.manual_models" t-as="mod" t-key="mod.id">
-                                                    <DropdownItem onSelected="() => this.triggerReconcileModel(mod.id, [row.card.id])">
-                                                        <t t-out="mod.name"/>
-                                                    </DropdownItem>
-                                                </t>
-                                                <DropdownItem onSelected="() => this.openManageModels()">
-                                                    Manage Models
-                                                </DropdownItem>
-                                                <DropdownItem
-                                                    t-if="!row.card.is_hashed"
-                                                    class="'text-danger'"
-                                                    onSelected="() => this.confirmDeleteLine(row.card)"
-                                                >
-                                                    Delete Transaction
-                                                </DropdownItem>
-                                            </t>
-                                        </Dropdown>
+                                                </button>
+                                                <div class="o_bank_rec_action_subrow">
+                                                    <button
+                                                        type="button"
+                                                        class="btn btn-sm btn-primary"
+                                                        t-on-click="() => this.openAccountPicker([row.card.id])"
+                                                    >
+                                                        Set Account
+                                                    </button>
+                                                    <t t-call="account_accountant.BankRecOverflowMenu"/>
+                                                </div>
+                                            </div>
+                                        </t>
                                     </div>
 
                                     <!-- Column 4: Signed Amount -->
@@ -404,5 +378,43 @@
                 </div>
             </Layout>
         </div>
+    </t>
+
+    <t t-name="account_accountant.BankRecOverflowMenu">
+        <Dropdown t-if="!row.card.is_reconciled">
+            <button type="button" class="btn btn-sm btn-secondary o_bank_rec_menu_btn">
+                <i class="oi" data-icon="more_vert"/>
+                <span t-if="row.card.has_amount_suggestion" class="o_bank_rec_hint_dot"/>
+            </button>
+            <t t-set-slot="content">
+                <DropdownItem onSelected="() => this.openReconcileDialog(row.card)">
+                    Reconcile
+                </DropdownItem>
+                <DropdownItem
+                    t-if="!row.card.partner_id"
+                    onSelected="() => this.openPartnerPicker([row.card.id])"
+                >
+                    Set Partner
+                </DropdownItem>
+                <DropdownItem onSelected="() => this.openAccountPicker([row.card.id])">
+                    Set Account
+                </DropdownItem>
+                <t t-foreach="row.card.manual_models" t-as="mod" t-key="mod.id">
+                    <DropdownItem onSelected="() => this.triggerReconcileModel(mod.id, [row.card.id])">
+                        <t t-out="mod.name"/>
+                    </DropdownItem>
+                </t>
+                <DropdownItem onSelected="() => this.openManageModels()">
+                    Manage Models
+                </DropdownItem>
+                <DropdownItem
+                    t-if="!row.card.is_hashed"
+                    class="'text-danger'"
+                    onSelected="() => this.confirmDeleteLine(row.card)"
+                >
+                    Delete Transaction
+                </DropdownItem>
+            </t>
+        </Dropdown>
     </t>
 </templates>

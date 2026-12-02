@@ -41,10 +41,13 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
 
             const savedPanel = browser.localStorage.getItem(PREF_PANEL_KEY);
             const panelOpen = savedPanel === null ? true : savedPanel === "1";
+            const savedView = browser.localStorage.getItem(PREF_VIEW_KEY);
+            const initialViewMode =
+                defaultMode === "kanban" && savedView === "list" ? "list" : defaultMode;
 
             this.ws = proxy({
                 loading: true,
-                viewMode: defaultMode,
+                viewMode: initialViewMode,
                 folderKey: "COMPANY",
                 activeFolder: null,
                 breadcrumbs: [],

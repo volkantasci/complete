@@ -28,7 +28,7 @@
                 </t>
 
                 <div class="o_bank_rec_list_shell">
-                    <div class="o_bank_rec_list_main">
+                    <div class="o_bank_rec_list_main" t-on-click="(ev) => this.onListRowClick(ev)">
                         <t
                             t-component="this.props.Renderer"
                             t-if="this.model.isReady()"
@@ -64,6 +64,7 @@
                         </div>
                         <iframe
                             t-if="this.activeAttachment.isPdf"
+                            t-key="this.activeAttachment.id"
                             t-att-src="this.activeAttachment.url"
                             title="Statement PDF Preview"
                         />

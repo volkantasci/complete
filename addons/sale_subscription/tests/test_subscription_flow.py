@@ -177,3 +177,18 @@ class TestSaleSubscriptionFlow(TransactionCase):
         self.assertTrue(
             self.env["sale.subscription.report"].search_count([("is_subscription", "=", True)])
         )
+
+    def test_04_manual_next_period_invoice_button(self):
+        """F1: Create Invoice button generates next recurring invoice after initial billing."""
+        sub = self._create_sub(qty=2.0)
+        sub.action_confirm()
+        first_inv = sub._create_invoices()
+        first_inv.action_post()
+        self.assertEqual(sub.invoice_status, "invoiced")
+        prev_next_date = sub.next_invoice_date
+
+        action = sub.action_create_subscription_invoice()
+        self.assertEqual(action["res_model"], "account.move")
+        next_inv = self.env["account.move"].browse(action["res_id"])
+        self.assertTrue(next_inv.exists())
+        self.assertGreater(sub.next_invoice_date, prev_next_date)

@@ -855,6 +855,37 @@ class CompleteBankStatementLine(models.Model):
                             "res_id": bill_cand.move_id.id,
                         }
                     )
+            # Ensure an exact-amount open customer invoice exists for suggestion dot demo
+            amt_cand = existing_lines.filtered(
+                lambda s: not s.is_reconciled and not s.partner_id and s.amount > 1500.0
+            )[:1]
+            if amt_cand and not amt_cand._find_open_items_for_line(
+                partner=None, exact_amount_only=True
+            ):
+                sugg_partner = self.env["res.partner"].search(
+                    [("name", "ilike", "Wood")], limit=1
+                ) or self.env["res.partner"].search([("is_company", "=", True)], limit=1)
+                if sugg_partner:
+                    sugg_inv = self.env["account.move"].create(
+                        {
+                            "move_type": "out_invoice",
+                            "journal_id": sale_journal.id,
+                            "partner_id": sugg_partner.id,
+                            "invoice_date": amt_cand.date or fields.Date.context_today(self),
+                            "invoice_line_ids": [
+                                Command.create(
+                                    {
+                                        "name": "Invoice #5 Settlement",
+                                        "account_id": income_acc.id,
+                                        "quantity": 1,
+                                        "price_unit": amt_cand.amount,
+                                        "tax_ids": [Command.clear()],
+                                    }
+                                )
+                            ],
+                        }
+                    )
+                    sugg_inv.action_post()
             return True
 
         partner_cust = self.env["res.partner"].create({"name": "Northstar Lighting Co."})

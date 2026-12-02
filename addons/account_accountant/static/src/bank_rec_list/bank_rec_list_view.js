@@ -34,6 +34,49 @@ export class BankRecListController extends ListController {
                 (this.model.root?.records || []).map((r) => r.resId).join(","),
             ]
         );
+
+        useEffect(
+            () => {
+                const editedId = this.model.root?.editedRecord?.resId;
+                if (editedId && editedId !== this.preview.activeLineId) {
+                    this.selectPreviewLine(editedId);
+                }
+            },
+            () => [this.model.root?.editedRecord?.resId]
+        );
+    }
+
+    selectPreviewLine(resId) {
+        if (!resId) {
+            return;
+        }
+        this.preview.activeLineId = resId;
+        if (this.preview.cards[resId]?.main_attachment_id) {
+            this.preview.collapsed = false;
+        }
+    }
+
+    onListRowClick(ev) {
+        const rowEl = ev.target?.closest?.("tr.o_data_row");
+        if (!rowEl) {
+            return;
+        }
+        const dataId = rowEl.dataset.id;
+        const records = this.model.root?.records || [];
+        let target = records.find((r) => r.id === dataId);
+        if (!target) {
+            const tbody = rowEl.parentElement;
+            if (tbody) {
+                const rows = Array.from(tbody.querySelectorAll("tr.o_data_row"));
+                const idx = rows.indexOf(rowEl);
+                if (idx >= 0 && idx < records.length) {
+                    target = records[idx];
+                }
+            }
+        }
+        if (target?.resId) {
+            this.selectPreviewLine(target.resId);
+        }
     }
 
     async loadPreviewData(ids) {
@@ -60,7 +103,7 @@ export class BankRecListController extends ListController {
         const url = isPdf
             ? `/web/static/lib/pdfjs/web/viewer.html?file=${encodeURIComponent(
                   `/web/content/${card.main_attachment_id}`
-              )}`
+              )}#pagemode=none`
             : `/web/content/${card.main_attachment_id}`;
         return {
             id: card.main_attachment_id,

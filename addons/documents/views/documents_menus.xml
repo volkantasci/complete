@@ -13,7 +13,7 @@
         id="dashboard"
         name="Documents"
         parent="menu_root"
-        action="document_action_preference"
+        action="document_action"
         sequence="0"
         groups="base.group_user"
     />
