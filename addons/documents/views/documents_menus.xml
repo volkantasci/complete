@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem
+        id="menu_root"
+        name="Documents"
+        sequence="65"
+        web_icon="documents,static/description/icon.png"
+        groups="base.group_user"
+    />
+
+    <menuitem
+        id="dashboard"
+        name="Documents"
+        parent="menu_root"
+        action="document_action_preference"
+        sequence="0"
+        groups="base.group_user"
+    />
+
+    <menuitem
+        id="Config"
+        name="Configuration"
+        parent="menu_root"
+        sequence="10"
+        groups="documents.group_documents_user"
+    />
+
+    <menuitem
+        id="menu_config_settings"
+        name="Settings"
+        parent="Config"
+        action="settings_action"
+        sequence="0"
+        groups="documents.group_documents_system"
+    />
+
+    <menuitem
+        id="menu_config_tags"
+        name="Tags"
+        parent="Config"
+        action="tag_action"
+        sequence="10"
+        groups="documents.group_documents_user"
+    />
+
+    <menuitem
+        id="menu_config_groups"
+        name="Groups"
+        parent="Config"
+        action="group_functional_action"
+        sequence="20"
+        groups="documents.group_documents_user"
+    />
+
+    <menuitem
+        id="menu_config_activities"
+        name="Activities"
+        parent="Config"
+        sequence="30"
+        groups="documents.group_documents_manager"
+    />
+
+    <menuitem
+        id="menu_config_activity_types"
+        name="Activity Types"
+        parent="menu_config_activities"
+        action="documents_activity_type_action"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_config_activity_plans"
+        name="Activity Plans"
+        parent="menu_config_activities"
+        action="documents_activity_plan_action"
+        sequence="20"
+    />
+</odoo>

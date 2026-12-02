@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_documents">
+        <field name="name" eval="'Documents'"/>
+        <field ref="base.module_category_productivity" name="category_id"/>
+        <field eval="25" name="sequence"/>
+    </record>
+
+    <record model="res.groups" id="group_documents_user">
+        <field name="name" eval="'User'"/>
+        <field eval="10" name="sequence"/>
+        <field ref="res_groups_privilege_documents" name="privilege_id"/>
+        <field eval="[(4, ref('base.group_user'))]" name="implied_ids"/>
+    </record>
+
+    <record model="res.groups" id="group_documents_manager">
+        <field name="name" eval="'Administrator'"/>
+        <field eval="20" name="sequence"/>
+        <field ref="res_groups_privilege_documents" name="privilege_id"/>
+        <field eval="[(4, ref('documents.group_documents_user'))]" name="implied_ids"/>
+        <field eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" name="user_ids"/>
+    </record>
+
+    <record model="res.groups" id="group_documents_system">
+        <field name="name" eval="'System Administrator'"/>
+        <field eval="30" name="sequence"/>
+        <field ref="res_groups_privilege_documents" name="privilege_id"/>
+        <field eval="[(4, ref('documents.group_documents_manager'))]" name="implied_ids"/>
+        <field eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" name="user_ids"/>
+    </record>
+</odoo>

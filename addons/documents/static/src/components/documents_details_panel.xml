@@ -1,0 +1,224 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="documents.DocumentsDetailsPanel">
+        <aside class="o_docs_right_panel">
+            <t t-if="this.props.doc">
+                <div class="o_docs_details_top">
+                    <div class="o_docs_details_header">
+                        <div class="o_docs_details_title_wrap">
+                            <i
+                                t-if="this.props.doc.type === 'folder'"
+                                class="oi text-secondary"
+                                data-icon="folder"
+                            />
+                            <i
+                                t-elif="this.props.doc.type === 'request'"
+                                class="oi text-secondary"
+                                data-icon="upload"
+                            />
+                            <i
+                                t-elif="this.props.doc.type === 'url'"
+                                class="oi text-primary"
+                                data-icon="link"
+                            />
+                            <i
+                                t-else=""
+                                class="oi"
+                                style="color: #c94040;"
+                                data-icon="picture_as_pdf"
+                            />
+                            <input
+                                type="text"
+                                class="o_docs_name_input"
+                                t-att-value="this.displayName"
+                                t-on-input="(ev) => (this.editState.draftName = ev.target.value)"
+                                t-on-blur="(ev) => this.commitName(ev)"
+                                t-on-keydown="(ev) => this.onNameKeydown(ev)"
+                            />
+                            <i
+                                t-if="this.props.doc.lock_uid"
+                                class="oi text-warning"
+                                data-icon="lock"
+                                t-att-title="'Locked by ' + this.props.doc.lock_user_name"
+                            />
+                        </div>
+                        <span
+                            t-if="this.props.doc.size_label"
+                            class="o_docs_size_badge"
+                            t-out="`(${this.props.doc.size_label})`"
+                        />
+                    </div>
+
+                    <div class="o_docs_meta_grid">
+                        <!-- Folder -->
+                        <div class="o_docs_meta_row">
+                            <i class="oi o_docs_meta_icon" data-icon="folder"/>
+                            <select
+                                aria-label="Folder"
+                                t-att-value="this.props.doc.folder_id || ''"
+                                t-on-change="(ev) => this.updateField('folder_id', ev.target.value)"
+                            >
+                                <option value="">No folder</option>
+                                <option
+                                    t-foreach="this.props.folders"
+                                    t-as="f"
+                                    t-key="f.id"
+                                    t-att-value="f.id"
+                                    t-att-selected="f.id === this.props.doc.folder_id"
+                                    t-out="f.name"
+                                />
+                            </select>
+                        </div>
+
+                        <!-- Company -->
+                        <div class="o_docs_meta_row">
+                            <i class="oi o_docs_meta_icon" data-icon="apartment"/>
+                            <select
+                                aria-label="Company"
+                                t-att-value="this.props.doc.company_id || ''"
+                                t-on-change="(ev) => this.updateField('company_id', ev.target.value)"
+                            >
+                                <option value="">All companies</option>
+                                <option
+                                    t-foreach="this.props.companies"
+                                    t-as="comp"
+                                    t-key="comp.id"
+                                    t-att-value="comp.id"
+                                    t-att-selected="comp.id === this.props.doc.company_id"
+                                    t-out="comp.name"
+                                />
+                            </select>
+                        </div>
+
+                        <!-- Owner -->
+                        <div class="o_docs_meta_row">
+                            <i class="oi o_docs_meta_icon" data-icon="account_circle"/>
+                            <select
+                                aria-label="Owner"
+                                t-att-value="this.props.doc.owner_id || ''"
+                                t-on-change="(ev) => this.updateField('owner_id', ev.target.value)"
+                            >
+                                <option value="">No owner</option>
+                                <option
+                                    t-foreach="this.props.users"
+                                    t-as="usr"
+                                    t-key="usr.id"
+                                    t-att-value="usr.id"
+                                    t-att-selected="usr.id === this.props.doc.owner_id"
+                                    t-out="usr.name"
+                                />
+                            </select>
+                        </div>
+
+                        <!-- Contact -->
+                        <div class="o_docs_meta_row">
+                            <i class="oi o_docs_meta_icon" data-icon="person"/>
+                            <select
+                                aria-label="Contact"
+                                t-att-value="this.props.doc.partner_id || ''"
+                                t-on-change="(ev) => this.updateField('partner_id', ev.target.value)"
+                            >
+                                <option value="">No contact</option>
+                                <option
+                                    t-foreach="this.props.partners"
+                                    t-as="p"
+                                    t-key="p.id"
+                                    t-att-value="p.id"
+                                    t-att-selected="p.id === this.props.doc.partner_id"
+                                    t-out="p.name"
+                                />
+                            </select>
+                        </div>
+
+                        <!-- Tags (files & requests) -->
+                        <div class="o_docs_meta_row" t-if="this.props.doc.type !== 'folder'">
+                            <i class="oi o_docs_meta_icon" data-icon="sell"/>
+                            <div class="o_docs_tag_list">
+                                <span
+                                    t-foreach="this.props.doc.tags"
+                                    t-as="tg"
+                                    t-key="tg.id"
+                                    t-attf-class="o_docs_tag_pill o_color_#{tg.color}"
+                                >
+                                    <span t-out="tg.name"/>
+                                    <button
+                                        type="button"
+                                        title="Remove tag"
+                                        t-on-click.stop="() => this.removeTag(tg.id)"
+                                    >
+                                        ×
+                                    </button>
+                                </span>
+                                <Dropdown t-if="this.availableTags.length">
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm p-0 text-muted border-0 bg-transparent"
+                                        title="Add tag"
+                                    >
+                                        <i class="oi" data-icon="add"/>
+                                    </button>
+                                    <t t-set-slot="content">
+                                        <DropdownItem
+                                            t-foreach="this.availableTags"
+                                            t-as="atg"
+                                            t-key="atg.id"
+                                            onSelected="() => this.addTag(atg.id)"
+                                        >
+                                            <t t-out="atg.name"/>
+                                        </DropdownItem>
+                                    </t>
+                                </Dropdown>
+                            </div>
+                        </div>
+
+                        <!-- Linked Record -->
+                        <div class="o_docs_meta_row">
+                            <i class="oi o_docs_meta_icon" data-icon="link"/>
+                            <t t-if="this.props.doc.res_model and this.props.doc.res_id">
+                                <button
+                                    type="button"
+                                    class="btn btn-link btn-sm p-0 text-truncate"
+                                    t-on-click="() => this.props.onOpenRecord(this.props.doc)"
+                                    t-out="this.props.doc.res_name or this.props.doc.res_model_name"
+                                />
+                                <button
+                                    type="button"
+                                    class="btn btn-sm p-0 text-muted border-0 bg-transparent ms-1"
+                                    title="Unlink record"
+                                    t-on-click="() => this.unlinkRecord()"
+                                >
+                                    ×
+                                </button>
+                            </t>
+                            <button
+                                t-else=""
+                                type="button"
+                                class="btn btn-link btn-sm p-0 text-muted text-decoration-none"
+                                t-on-click="() => this.props.onOpenLinkWizard(this.props.doc)"
+                            >
+                                No linked model
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Native Chatter -->
+                <div class="o_docs_chatter_pane">
+                    <Chatter
+                        t-key="this.props.doc.id"
+                        threadModel="'documents.document'"
+                        threadId="this.props.doc.id"
+                        has_activities="true"
+                    />
+                </div>
+            </t>
+
+            <div t-else="" class="o_docs_empty_right">
+                <i class="oi fs-1 opacity-50" data-icon="folder_open"/>
+                <div class="fw-medium">No document selected</div>
+                <div class="small">Select a document or folder to inspect details and chatter.</div>
+            </div>
+        </aside>
+    </t>
+</templates>

@@ -1,0 +1,116 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Tags Configuration -->
+    <record model="ir.ui.view" id="documents_tag_view_list">
+        <field name="name">documents.tag.list</field>
+        <field name="model">documents.tag</field>
+        <field name="arch" type="xml">
+            <list string="Tags" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_tag_view_form">
+        <field name="name">documents.tag.form</field>
+        <field name="model">documents.tag</field>
+        <field name="arch" type="xml">
+            <form string="Document Tag">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="sequence"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="tag_action">
+        <field name="name">Tags</field>
+        <field name="res_model">documents.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Functional Groups Configuration -->
+    <record model="ir.ui.view" id="documents_group_functional_view_list">
+        <field name="name">res.group.functional.list</field>
+        <field name="model">res.group.functional</field>
+        <field name="arch" type="xml">
+            <list string="Groups">
+                <field name="name"/>
+                <field name="user_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_group_functional_view_form">
+        <field name="name">res.group.functional.form</field>
+        <field name="model">res.group.functional</field>
+        <field name="arch" type="xml">
+            <form string="Document Group">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <group string="Members">
+                        <field name="user_ids" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="group_functional_action">
+        <field name="name">Groups</field>
+        <field name="res_model">res.group.functional</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Activity Types Scoped to Documents -->
+    <record model="ir.actions.act_window" id="documents_activity_type_action">
+        <field name="name">Activity Types</field>
+        <field name="res_model">mail.activity.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|', ('res_model', '=', False), ('res_model', '=', 'documents.document')]</field>
+        <field name="context">{'default_res_model': 'documents.document'}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="documents_activity_plan_action">
+        <field name="name">Activity Plans</field>
+        <field name="res_model">mail.activity.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">['|', ('res_model', '=', False), ('res_model', '=', 'documents.document')]</field>
+        <field name="context">{'default_res_model': 'documents.document'}</field>
+    </record>
+
+    <!-- Settings Panel -->
+    <record model="ir.ui.view" id="res_config_settings_view_form_documents">
+        <field name="name">res.config.settings.view.form.documents</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Documents" string="Documents" name="documents" groups="documents.group_documents_system">
+                    <block title="Trash Retention" name="documents_trash_block">
+                        <setting string="Auto-Purge Trash" help="Permanently delete trashed documents after this many days.">
+                            <field name="deletion_delay" class="oe_inline"/> days
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="settings_action">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'documents', 'bin_size': False}</field>
+    </record>
+</odoo>

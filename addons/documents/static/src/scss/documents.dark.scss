@@ -1,0 +1,72 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_docs_workspace {
+    background-color: #1c1d22;
+
+    .o_docs_sidebar,
+    .o_docs_topbar {
+        background-color: #1f2026;
+    }
+
+    .o_docs_file_card {
+        background-color: #262830;
+
+        .o_docs_card_body {
+            background-color: #262830;
+        }
+
+        &.o_selected .o_docs_card_body {
+            background-color: #1a373a;
+        }
+
+        .o_docs_card_preview.o_is_request {
+            background-color: #7e838b;
+            color: #4a4e54;
+        }
+    }
+
+    .o_docs_right_panel,
+    .o_docs_chatter_pane {
+        background-color: #262830;
+    }
+
+    .o_docs_tag_pill {
+        &.o_color_1,
+        &.o_color_9 {
+            background: rgba(214, 76, 120, 0.36);
+            color: #ffd5e3;
+            border-color: rgba(235, 114, 150, 0.55);
+        }
+        &.o_color_2 {
+            background: rgba(214, 134, 68, 0.34);
+            color: #ffe2c4;
+            border-color: rgba(242, 169, 108, 0.55);
+        }
+        &.o_color_3 {
+            background: rgba(204, 168, 62, 0.34);
+            color: #fff2c2;
+            border-color: rgba(234, 198, 92, 0.55);
+        }
+        &.o_color_4 {
+            background: rgba(112, 124, 212, 0.38);
+            color: #e0e4ff;
+            border-color: rgba(140, 152, 232, 0.55);
+        }
+        &.o_color_5,
+        &.o_color_11 {
+            background: rgba(152, 102, 206, 0.34);
+            color: #eeddff;
+        }
+        &.o_color_6,
+        &.o_color_10 {
+            background: rgba(84, 168, 122, 0.34);
+            color: #d0f8e2;
+        }
+        &.o_color_7,
+        &.o_color_8 {
+            background: rgba(78, 164, 182, 0.34);
+            color: #d2f4fa;
+        }
+    }
+}

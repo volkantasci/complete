@@ -1,0 +1,120 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="documents.DocumentsPreviewViewer">
+        <div
+            class="o_docs_preview_overlay"
+            t-att-class="{ o_with_right_panel: this.props.rightPanelOpen }"
+        >
+            <div class="o_docs_preview_bar">
+                <div class="o_docs_preview_fname" t-out="this.props.doc.name"/>
+                <div class="o_docs_preview_actions">
+                    <Dropdown>
+                        <button type="button" class="btn d-inline-flex align-items-center gap-1">
+                            <i class="oi" data-icon="settings"/>
+                            <span>Actions</span>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.props.onQuickAction('rename')">Rename</DropdownItem>
+                            <DropdownItem onSelected="() => this.props.onQuickAction('duplicate')">Duplicate</DropdownItem>
+                            <DropdownItem onSelected="() => this.props.onQuickAction('shortcut')">Create Shortcut</DropdownItem>
+                            <DropdownItem onSelected="() => this.props.onQuickAction('lock')">
+                                <t t-out="this.props.doc.lock_uid ? 'Unlock' : 'Lock'"/>
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.props.onQuickAction('trash')">Move to Trash</DropdownItem>
+                        </t>
+                    </Dropdown>
+                    <button
+                        type="button"
+                        class="btn"
+                        t-on-click="() => this.props.onDownload()"
+                    >
+                        Download
+                    </button>
+                    <button
+                        type="button"
+                        class="btn"
+                        t-on-click="() => this.props.onShare()"
+                    >
+                        Share
+                    </button>
+                    <t t-foreach="this.props.pinnedActions" t-as="act" t-key="act.id">
+                        <button
+                            type="button"
+                            class="btn"
+                            t-on-click="() => this.props.onPinnedAction(act.id)"
+                            t-out="act.name"
+                        />
+                    </t>
+                    <Dropdown>
+                        <button type="button" class="btn d-inline-flex align-items-center gap-1">
+                            <span>More</span>
+                            <i class="oi" data-icon="arrow_drop_down"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.props.onQuickAction('copy_link')">Copy Link</DropdownItem>
+                            <DropdownItem onSelected="() => this.props.onQuickAction('star')">
+                                <t t-out="this.props.doc.is_favorited ? 'Unstar' : 'Star'"/>
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                </div>
+                <button
+                    type="button"
+                    class="o_docs_preview_close"
+                    title="Close preview"
+                    t-on-click="() => this.props.onClose()"
+                >
+                    <i class="oi" data-icon="close"/>
+                </button>
+            </div>
+
+            <div class="o_docs_preview_stage">
+                <button
+                    t-if="this.props.hasPrev"
+                    type="button"
+                    class="o_docs_preview_nav o_prev"
+                    title="Previous document"
+                    t-on-click="() => this.props.onPrev()"
+                >
+                    <i class="oi" data-icon="chevron_left"/>
+                </button>
+
+                <iframe
+                    t-if="this.isPdf"
+                    class="o_docs_preview_frame"
+                    t-att-src="this.pdfViewerUrl"
+                    title="PDF Preview"
+                />
+                <img
+                    t-elif="this.isImage"
+                    t-att-src="this.contentUrl"
+                    class="img-fluid shadow-lg"
+                    style="max-height: 92%; max-width: 92%; object-fit: contain; background: #fff;"
+                    alt="Document Preview"
+                />
+                <div t-else="" class="bg-body p-4 rounded shadow text-center" style="min-width: 340px;">
+                    <i class="oi fs-1 text-muted mb-2 d-block" data-icon="description"/>
+                    <h5 t-out="this.props.doc.name"/>
+                    <button
+                        type="button"
+                        class="btn btn-primary mt-2"
+                        t-on-click="() => this.props.onDownload()"
+                    >
+                        Download File
+                    </button>
+                </div>
+
+                <button
+                    t-if="this.props.hasNext"
+                    type="button"
+                    class="o_docs_preview_nav o_next"
+                    title="Next document"
+                    t-on-click="() => this.props.onNext()"
+                >
+                    <i class="oi" data-icon="chevron_right"/>
+                </button>
+            </div>
+        </div>
+    </t>
+</templates>
