@@ -1,20 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: quality_control
-track: original
-design_doc: docs/modules/platform/apps_store_and_compatibility.md
-public_sources:
-- Odoo 20 Community base/data/ir_module_module.xml app technical name and category
-- OCA quality_control_oca/quality_control_stock_oca and Complete complete_operations_ai
+track: clean_room
+slice: 013-subs-quality-bankrec-docs
+spec_sha256: 6a73e6b9e74ec75bd2f5e7eedf26f0295c62d1bf76872792ade2f1aa5d0ced0f
+ee_build: "20261106"
 implementer_sessions:
-- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 89a180f9-4285-484e-bd33-f2da60808aa7
 overlap:
-  ratio: 0.0
-  longest_run: 0
-  reviewed_matches: []
+  ratio: 0.0421
+  longest_run: 3
+  reviewed_matches:
+    - category: spec-mandated model, field, method, action, and report identifiers (model.md)
+      summary: quality.check.wizard, stock.picking/move quality gating hooks, Quality Overview/Points/Checks/Alerts views and URL paths, and worksheet QWeb report
+    - category: standard Odoo XML views and framework boilerplate
+      summary: standard Odoo 20 kanban/form/list/graph/pivot/activity XML structures and single-line Python framework idioms
+audit_log_sha256: cd9184de00115c8e56312ae9e72776b4ecbc33496421a666dfdb31f60bccb507
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 1f18208d-b438-4717-984e-53bd3a5ae82f; Verifiers R1 5800a302-4ffd-4d2b-8065-d73cc9a0527f, R2 89a180f9-4285-484e-bd33-f2da60808aa7)"
 dates:
-  implemented: '2026-11-30'
-  verified: '2026-11-30'
+  spec_approved: "2026-12-02"
+  implemented: "2026-12-02"
+  verified: "2026-12-02"
 approvals:
-- 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
-- 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'
+  - "owner: Track A-UX Visual & UX Parity protocol and 4-pillar standalone architecture approved (2026-12-02)"
+  - "verifier_r2: PASS — 13/13 acceptance scenarios (A1-A13: 4 backend, 6 ui, 3 visual), F1-F4 & P1-P2 resolved, 0 rework, 29/29 side-by-side screens verified (complete-specs commit b6996d9)"
+  - "odoo_tests: PASS — quality_control + complete_operations_ai + complete_worksheet suites plus combined 105-test coexistence suite and dual fresh-DB installs with zero warnings"
