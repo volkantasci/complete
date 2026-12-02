@@ -92,7 +92,7 @@
                         <group>
                             <field name="fsm_order_id"/>
                             <field name="maintenance_request_id"/>
-                            <field name="qc_inspection_id"/>
+                            <field name="quality_check_id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
                     </group>

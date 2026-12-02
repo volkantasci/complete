@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="product_template_view_form_quality">
+        <field name="name">complete.product.template.form.quality</field>
+        <field name="model" eval="'product.template'"/>
+        <field ref="product.product_template_only_form_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button" icon="rule" groups="quality.group_quality_user"
+                    type="object" name="action_see_quality_control_points"
+                    invisible="quality_control_point_qty == 0"
+                >
+                    <field widget="statinfo" string="Control Points" name="quality_control_point_qty"/>
+                </button>
+                <button
+                    class="oe_stat_button" icon="check" groups="quality.group_quality_user"
+                    type="object" name="action_see_quality_checks"
+                    invisible="quality_pass_qty == 0 and quality_fail_qty == 0"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="quality_pass_qty"/> / <field name="quality_fail_qty"/>
+                        </span>
+                        <span class="o_stat_text">Quality Checks</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -5,7 +5,7 @@ track: original
 design_doc: docs/modules/operations/ee_operations_wave1.md
 public_sources:
 - Odoo 20 Community mail, maintenance, and QWeb report APIs
-- OCA fieldservice and quality_control_oca 20.0 APIs
+- OCA fieldservice and standalone quality_control 20.0 APIs
 implementer_sessions:
 - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:

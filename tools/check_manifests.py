@@ -49,6 +49,9 @@ COMPATIBILITY_NAMES = frozenset({
     "spreadsheet_edition",  # slice 007-spreadsheet
     "spreadsheet_dashboard_edition",  # slice 007-spreadsheet
     "spreadsheet_edition_account",  # slice 007-spreadsheet
+    "quality",  # slice 013-subs-quality-bankrec-docs
+    "account_accountant",  # slice 013-subs-quality-bankrec-docs
+    "documents",  # slice 013-subs-quality-bankrec-docs
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

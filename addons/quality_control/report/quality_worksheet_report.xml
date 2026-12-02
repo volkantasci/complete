@@ -1,0 +1,56 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_quality_check_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2>Quality Inspection Report: <span t-out="doc.name"/></h2>
+                <table class="table table-sm mt-3">
+                    <tr>
+                        <th>Title</th>
+                        <td t-out="doc.title or '-'"/>
+                        <th>Status</th>
+                        <td t-out="dict(doc._fields['quality_state'].selection).get(doc.quality_state)"/>
+                    </tr>
+                    <tr>
+                        <th>Product</th>
+                        <td t-out="doc.product_id.display_name or '-'"/>
+                        <th>Team</th>
+                        <td t-out="doc.team_id.name"/>
+                    </tr>
+                    <tr t-if="doc.test_type == 'measure'">
+                        <th>Measured Value</th>
+                        <td><span t-out="doc.measure"/> <span t-out="doc.norm_unit or ''"/></td>
+                        <th>Checked By</th>
+                        <td t-out="doc.user_id.name or '-'"/>
+                    </tr>
+                </table>
+                <div t-if="doc.note" class="mt-3">
+                    <h4>Instructions</h4>
+                    <div t-out="doc.note"/>
+                </div>
+                <div t-if="doc.additional_note" class="mt-3">
+                    <h4>Inspector Notes</h4>
+                    <p t-out="doc.additional_note"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_quality_check">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="quality_control.report_quality_check_document"/>
+            </t>
+        </t>
+    </template>
+
+    <record model="ir.actions.report" id="action_report_quality_check">
+        <field name="name" eval="'Quality Check Worksheet'"/>
+        <field name="model" eval="'quality.check'"/>
+        <field name="report_type" eval="'qweb-pdf'"/>
+        <field name="report_name" eval="'quality_control.report_quality_check'"/>
+        <field ref="quality.model_quality_check" name="binding_model_id"/>
+        <field name="binding_type" eval="'report'"/>
+    </record>
+</odoo>

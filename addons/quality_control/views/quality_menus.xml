@@ -1,0 +1,58 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_quality_root" name="Quality" sequence="150"
+              web_icon="quality_control,static/description/icon.png"
+              groups="quality.group_quality_user"/>
+
+    <menuitem id="menu_quality_overview" name="Overview"
+              parent="menu_quality_root"
+              action="quality_control.quality_alert_team_action" sequence="5"/>
+
+    <menuitem id="menu_quality_control" name="Quality Control"
+              parent="menu_quality_root" sequence="15"/>
+    <menuitem id="menu_quality_control_points" name="Control Points"
+              parent="menu_quality_control"
+              action="quality_control.quality_point_action" sequence="10"/>
+    <menuitem id="menu_quality_checks" name="Quality Checks"
+              parent="menu_quality_control"
+              action="quality_control.quality_check_action_main" sequence="20"/>
+    <menuitem id="menu_quality_alerts" name="Quality Alerts"
+              parent="menu_quality_control"
+              action="quality_control.quality_alert_action_check" sequence="30"/>
+
+    <menuitem id="menu_quality_products" name="Products"
+              parent="menu_quality_root" sequence="25"/>
+    <menuitem id="menu_quality_product_templates" name="Products"
+              parent="menu_quality_products"
+              action="stock.product_template_action_product" sequence="10"/>
+    <menuitem id="menu_quality_lots" name="Lots/Serial Numbers"
+              parent="menu_quality_products"
+              action="stock.action_production_lot_form"
+              groups="stock.group_production_lot" sequence="20"/>
+
+    <menuitem id="menu_quality_reporting" name="Reporting"
+              parent="menu_quality_root" sequence="35"/>
+    <menuitem id="menu_quality_report_checks" name="Quality Checks"
+              parent="menu_quality_reporting"
+              action="quality_control.quality_check_action_report" sequence="10"/>
+    <menuitem id="menu_quality_report_alerts" name="Quality Alerts"
+              parent="menu_quality_reporting"
+              action="quality_control.quality_alert_action_report" sequence="20"/>
+
+    <menuitem id="menu_quality_config" name="Configuration"
+              parent="menu_quality_root"
+              groups="quality.group_quality_manager" sequence="100"/>
+    <menuitem id="menu_quality_config_teams" name="Quality Teams"
+              parent="menu_quality_config"
+              action="quality_control.quality_alert_team_config_action" sequence="10"/>
+    <menuitem id="menu_quality_config_stages" name="Alert Stages"
+              parent="menu_quality_config"
+              action="quality_control.quality_alert_stage_action" sequence="20"/>
+    <menuitem id="menu_quality_config_tags" name="Quality Tags"
+              parent="menu_quality_config"
+              action="quality_control.quality_tag_action" sequence="30"/>
+    <menuitem id="menu_quality_config_reasons" name="Root Causes"
+              parent="menu_quality_config"
+              action="quality_control.quality_reason_action" sequence="40"/>
+</odoo>

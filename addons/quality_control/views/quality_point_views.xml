@@ -1,0 +1,183 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Control Points List View -->
+    <record model="ir.ui.view" id="quality_point_view_list">
+        <field name="name">complete.quality.point.list</field>
+        <field name="model" eval="'quality.point'"/>
+        <field name="arch" type="xml">
+            <list string="Quality Control Points">
+                <field widget="handle" name="sequence"/>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_ids" widget="many2many_tags"/>
+                <field name="picking_type_ids" widget="many2many_tags"/>
+                <field name="test_type_id"/>
+                <field name="team_id"/>
+                <field optional="show" widget="many2one_avatar_user" name="user_id"/>
+                <field optional="show" groups="base.group_multi_company" name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- S8: Control Point Form View -->
+    <record model="ir.ui.view" id="quality_point_view_form">
+        <field name="name">complete.quality.point.form</field>
+        <field name="model" eval="'quality.point'"/>
+        <field name="arch" type="xml">
+            <form string="Quality Control Point">
+                <sheet>
+                    <field invisible="True" name="active"/>
+                    <field invisible="True" name="test_type"/>
+                    <field invisible="True" name="check_count"/>
+                    <field invisible="True" name="supplier_count"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_see_quality_checks" type="object"
+                            class="oe_stat_button" icon="check"
+                        >
+                            <field name="check_count" widget="statinfo" string="Quality Checks"/>
+                        </button>
+                        <button
+                            name="action_see_spc_control" type="object"
+                            class="oe_stat_button o_quality_spc_stat_btn" icon="show_chart"
+                            invisible="test_type != 'measure' or check_count == 0"
+                        >
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text d-flex align-items-baseline gap-1">
+                                    <span>AVG:</span>
+                                    <field name="average" class="o_stat_value fs-6"/>
+                                </span>
+                                <span class="o_stat_text d-flex align-items-baseline gap-1">
+                                    <span>STD:</span>
+                                    <field name="standard_deviation" class="o_stat_value fs-6"/>
+                                </span>
+                            </div>
+                        </button>
+                        <button
+                            name="action_see_supplier_quality_rate" type="object"
+                            class="oe_stat_button" icon="local_shipping"
+                            invisible="supplier_count == 0"
+                        >
+                            <field name="supplier_count" widget="statinfo" string="Suppliers"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title mw-100 w-100 mb-3">
+                        <h1 class="d-flex align-items-baseline gap-1 mb-0 w-100">
+                            <field name="name" readonly="1" class="oe_inline flex-shrink-0"/>
+                            <span invisible="not title">:</span>
+                            <field name="title" placeholder="Control point title..." class="oe_inline flex-grow-1 w-100"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field widget="radio" options="{'horizontal': True}" name="apply_to"/>
+                            <field
+                                widget="many2many_tags" invisible="apply_to != 'products'"
+                                placeholder="All products..." name="product_ids"
+                            />
+                            <field
+                                widget="many2many_tags" invisible="apply_to != 'categories'"
+                                placeholder="All categories..." name="product_category_ids"
+                            />
+                            <field widget="many2many_tags" name="picking_type_ids"/>
+                            <field groups="base.group_multi_company" name="company_id"/>
+                            <field widget="many2one_avatar_user" name="user_id"/>
+                        </group>
+                        <group>
+                            <field name="measure_on"/>
+                            <label string="Control Frequency" for="measure_frequency_type"/>
+                            <div class="o_row d-flex flex-wrap align-items-center gap-2">
+                                <field class="oe_inline" name="measure_frequency_type"/>
+                                <field
+                                    class="oe_inline o_input_5ch" invisible="measure_frequency_type != 'random'"
+                                    name="measure_frequency_value"
+                                />
+                                <span invisible="measure_frequency_type != 'random'">%</span>
+                                <span invisible="measure_frequency_type != 'periodical'">Every</span>
+                                <field
+                                    class="oe_inline o_input_5ch" invisible="measure_frequency_type != 'periodical'"
+                                    name="measure_frequency_unit_value"
+                                />
+                                <field
+                                    class="oe_inline" invisible="measure_frequency_type != 'periodical'"
+                                    name="measure_frequency_unit"
+                                />
+                            </div>
+                            <field invisible="measure_on != 'move_line'" name="is_lot_tested_fractionally"/>
+                            <field
+                                invisible="measure_on != 'move_line' or not is_lot_tested_fractionally"
+                                name="testing_percentage_within_lot"
+                            />
+                            <field options="{'no_create': True, 'no_open': True}" name="test_type_id"/>
+                            <label string="Norm" invisible="test_type != 'measure'" for="norm"/>
+                            <div class="o_row d-flex align-items-center gap-2" invisible="test_type != 'measure'">
+                                <field class="oe_inline" name="norm"/>
+                                <field class="oe_inline o_input_5ch" placeholder="mm" name="norm_unit"/>
+                            </div>
+                            <label string="Tolerance" invisible="test_type != 'measure'" for="tolerance_min"/>
+                            <div class="o_row d-flex align-items-center gap-2" invisible="test_type != 'measure'">
+                                <span class="text-muted">from</span>
+                                <field class="oe_inline" name="tolerance_min"/>
+                                <span class="text-muted">to</span>
+                                <field class="oe_inline" name="tolerance_max"/>
+                            </div>
+                            <field invisible="test_type != 'spreadsheet'" name="spreadsheet_template_id"/>
+                            <field invisible="test_type != 'spreadsheet'" name="spreadsheet_check_cell"/>
+                            <field name="team_id"/>
+                            <field
+                                widget="many2many_tags" groups="stock.group_stock_multi_locations"
+                                invisible="test_type in ('instructions', 'picture')" name="failure_location_ids"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="instructions" string="Instructions">
+                            <field name="note" placeholder="Describe inspection steps for operators..."/>
+                        </page>
+                        <page
+                            name="message_if_failure" string="Message If Failure"
+                            invisible="test_type in ('instructions', 'picture')"
+                        >
+                            <field name="failure_message" placeholder="Guidance shown when a check fails..."/>
+                        </page>
+                        <page name="notes" string="Notes">
+                            <field name="reason" placeholder="Internal control point rationale..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Control Points Search View -->
+    <record model="ir.ui.view" id="quality_point_view_search">
+        <field name="name">complete.quality.point.search</field>
+        <field name="model" eval="'quality.point'"/>
+        <field name="arch" type="xml">
+            <search string="Search Control Points">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_ids"/>
+                <field name="picking_type_ids"/>
+                <field name="team_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_team" string="Team" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_test_type" string="Type" context="{'group_by': 'test_type_id'}"/>
+                    <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Control Points Action -->
+    <record model="ir.actions.act_window" id="quality_point_action">
+        <field name="name" eval="'Control Points'"/>
+        <field name="path" eval="'control-points'"/>
+        <field name="res_model" eval="'quality.point'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+</odoo>

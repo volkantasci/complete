@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_quality_check_wizard_user,quality.check.wizard user,quality.check.wizard,quality.group_quality_user,crud,
+access_quality_check_on_demand_user,quality.check.on.demand user,quality.check.on.demand,quality.group_quality_user,crud,

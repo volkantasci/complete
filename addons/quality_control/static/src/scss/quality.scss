@@ -1,0 +1,48 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_quality_team_kanban {
+    .o_kanban_renderer.o_kanban_ungrouped {
+        --KanbanRecord-width: 420px;
+        --Kanban-padding: 1rem;
+        align-items: flex-start;
+
+        .o_kanban_record {
+            flex: 0 1 510px;
+            min-width: 420px;
+            min-height: 250px;
+            border-radius: 6px;
+        }
+    }
+
+    .o_quality_checks_link {
+        color: var(--o-action, #017e84);
+        &:hover {
+            text-decoration: underline !important;
+        }
+    }
+}
+
+.o_quality_spc_stat_btn {
+    .o_stat_info {
+        line-height: 1.15;
+    }
+}
+
+.o_quality_alert_kanban {
+    .o_quality_alert_tags {
+        .badge {
+            font-weight: 500;
+            font-size: 0.75rem;
+            border-radius: 999px;
+            padding: 0.2rem 0.55rem;
+        }
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_quality_team_kanban .o_kanban_renderer.o_kanban_ungrouped .o_kanban_record {
+        flex: 1 1 100%;
+        min-height: 160px;
+    }
+}

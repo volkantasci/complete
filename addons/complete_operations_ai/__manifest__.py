@@ -12,7 +12,7 @@
         "complete_ai_gateway",
         "maintenance",
         "mrp",
-        "quality_control_oca",
+        "quality_control",
     ],
     "data": [
         "views/operations_ai_views.xml",

@@ -1,0 +1,98 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Decimal Precision for Measurements -->
+    <record model="decimal.precision" id="decimal_quality_tests">
+        <field name="name" eval="'Quality Tests'"/>
+        <field eval="2" name="digits"/>
+    </record>
+
+    <!-- Document Sequences -->
+    <record model="ir.sequence" id="seq_quality_point">
+        <field name="name" eval="'Quality Control Point'"/>
+        <field name="code" eval="'quality.point'"/>
+        <field name="prefix" eval="'QCP'"/>
+        <field eval="5" name="padding"/>
+        <field eval="False" name="company_id"/>
+    </record>
+
+    <record model="ir.sequence" id="seq_quality_check">
+        <field name="name" eval="'Quality Check'"/>
+        <field name="code" eval="'quality.check'"/>
+        <field name="prefix" eval="'QC'"/>
+        <field eval="5" name="padding"/>
+        <field eval="False" name="company_id"/>
+    </record>
+
+    <record model="ir.sequence" id="seq_quality_alert">
+        <field name="name" eval="'Quality Alert'"/>
+        <field name="code" eval="'quality.alert'"/>
+        <field name="prefix" eval="'QA'"/>
+        <field eval="5" name="padding"/>
+        <field eval="False" name="company_id"/>
+    </record>
+
+    <!-- Standard Test Types -->
+    <record model="quality.point.test_type" id="test_type_instructions">
+        <field name="name" eval="'Instructions'"/>
+        <field name="technical_name" eval="'instructions'"/>
+    </record>
+    <record model="quality.point.test_type" id="test_type_picture">
+        <field name="name" eval="'Take a Picture'"/>
+        <field name="technical_name" eval="'picture'"/>
+    </record>
+    <record model="quality.point.test_type" id="test_type_passfail">
+        <field name="name" eval="'Pass - Fail'"/>
+        <field name="technical_name" eval="'passfail'"/>
+    </record>
+    <record model="quality.point.test_type" id="test_type_measure">
+        <field name="name" eval="'Measure'"/>
+        <field name="technical_name" eval="'measure'"/>
+    </record>
+    <record model="quality.point.test_type" id="test_type_spreadsheet">
+        <field name="name" eval="'Spreadsheet'"/>
+        <field name="technical_name" eval="'spreadsheet'"/>
+    </record>
+
+    <!-- Default Quality Team -->
+    <record model="quality.alert.team" id="quality_alert_team0">
+        <field name="name" eval="'Main Quality Team'"/>
+        <field eval="10" name="sequence"/>
+        <field eval="4" name="color"/>
+        <field name="alias_name" eval="'quality-alerts'"/>
+    </record>
+
+    <!-- Default Alert Stages -->
+    <record model="quality.alert.stage" id="quality_alert_stage_0">
+        <field name="name" eval="'New'"/>
+        <field eval="1" name="sequence"/>
+    </record>
+    <record model="quality.alert.stage" id="quality_alert_stage_1">
+        <field name="name" eval="'Confirmed'"/>
+        <field eval="2" name="sequence"/>
+    </record>
+    <record model="quality.alert.stage" id="quality_alert_stage_2">
+        <field name="name" eval="'Action Proposed'"/>
+        <field eval="3" name="sequence"/>
+    </record>
+    <record model="quality.alert.stage" id="quality_alert_stage_3">
+        <field name="name" eval="'Solved'"/>
+        <field eval="4" name="sequence"/>
+        <field eval="True" name="folded"/>
+        <field eval="True" name="done"/>
+    </record>
+
+    <!-- Default Root Causes -->
+    <record model="quality.reason" id="quality_reason_workcenter">
+        <field name="name" eval="'Workcenter Failure'"/>
+    </record>
+    <record model="quality.reason" id="quality_reason_parts">
+        <field name="name" eval="'Parts Quality'"/>
+    </record>
+    <record model="quality.reason" id="quality_reason_operation">
+        <field name="name" eval="'Work Operation'"/>
+    </record>
+    <record model="quality.reason" id="quality_reason_others">
+        <field name="name" eval="'Others'"/>
+    </record>
+</odoo>

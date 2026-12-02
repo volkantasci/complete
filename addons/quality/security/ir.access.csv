@@ -1,0 +1,27 @@
+id,name,model_id,group_id/id,operation,domain
+access_quality_alert_team_company,quality.alert.team company,quality.alert.team,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_quality_alert_team_user,quality.alert.team user,quality.alert.team,group_quality_user,r,
+access_quality_alert_team_manager,quality.alert.team manager,quality.alert.team,group_quality_manager,crud,
+access_quality_test_type_user,quality.point.test_type user,quality.point.test_type,group_quality_user,r,
+access_quality_test_type_manager,quality.point.test_type manager,quality.point.test_type,group_quality_manager,crud,
+access_quality_point_company,quality.point company,quality.point,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_quality_point_user,quality.point user,quality.point,group_quality_user,r,
+access_quality_point_manager,quality.point manager,quality.point,group_quality_manager,crud,
+access_quality_check_company,quality.check company,quality.check,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_quality_check_user,quality.check user,quality.check,group_quality_user,cru,
+access_quality_check_manager,quality.check manager,quality.check,group_quality_manager,crud,
+access_quality_alert_company,quality.alert company,quality.alert,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_quality_alert_user,quality.alert user,quality.alert,group_quality_user,crud,
+access_quality_alert_manager,quality.alert manager,quality.alert,group_quality_manager,crud,
+access_quality_alert_stage_user,quality.alert.stage user,quality.alert.stage,group_quality_user,r,
+access_quality_alert_stage_manager,quality.alert.stage manager,quality.alert.stage,group_quality_manager,crud,
+access_quality_reason_user,quality.reason user,quality.reason,group_quality_user,cru,
+access_quality_reason_manager,quality.reason manager,quality.reason,group_quality_manager,crud,
+access_quality_tag_user,quality.tag user,quality.tag,group_quality_user,cru,
+access_quality_tag_manager,quality.tag manager,quality.tag,group_quality_manager,crud,
+access_quality_ss_tpl_company,quality.spreadsheet.template company,quality.spreadsheet.template,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_quality_ss_tpl_user,quality.spreadsheet.template user,quality.spreadsheet.template,group_quality_user,r,
+access_quality_ss_tpl_manager,quality.spreadsheet.template manager,quality.spreadsheet.template,group_quality_manager,crud,
+access_quality_check_ss_company,quality.check.spreadsheet company,quality.check.spreadsheet,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_quality_check_ss_user,quality.check.spreadsheet user,quality.check.spreadsheet,group_quality_user,cru,
+access_quality_check_ss_manager,quality.check.spreadsheet manager,quality.check.spreadsheet,group_quality_manager,crud,

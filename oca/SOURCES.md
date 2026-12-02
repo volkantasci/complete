@@ -61,8 +61,6 @@ kept under its upstream name with its copyright and licence notices, its authors
 | maintenance_equipment_ref | OCA/maintenance | 20.0 | d3b64f6986a22ee502d234e83f607dd9f5c4394c | 2026-11-29 | Nothing: already on 20.0 upstream. |
 | maintenance_partner | OCA/maintenance | 20.0 | d3b64f6986a22ee502d234e83f607dd9f5c4394c | 2026-11-29 | Nothing: already on 20.0 upstream. |
 | maintenance_purchase | OCA/maintenance | 20.0 | d3b64f6986a22ee502d234e83f607dd9f5c4394c | 2026-11-29 | Nothing: already on 20.0 upstream. |
-| quality_control_oca | OCA/manufacture | 19.0 | d59454fa89c2b8e78422092123e21490eff248a3 | 2026-11-29 | Access CSV and multi-company record rules merged into ir.access.csv; version bumped to 20.0; QWeb `t-esc` to `t-out`; `_test_user_groups = None` in BaseCommon test. |
-| quality_control_stock_oca | OCA/manufacture | 19.0 | d59454fa89c2b8e78422092123e21490eff248a3 | 2026-11-29 | Version bumped to 20.0; `product_id.tracking != "none"` updated to `bool(product_id.tracking)` for Odoo 20 tracking selection. |
 | mrp_multi_level_estimate | OCA/manufacture | 19.0 | d59454fa89c2b8e78422092123e21490eff248a3 | 2026-11-29 | Version bumped to 20.0; replaced dropped `uom.uom.rounding` with `decimal.precision` `Product Unit` digits. |
 | mrp_bom_hierarchy | OCA/manufacture | 19.0 | d59454fa89c2b8e78422092123e21490eff248a3 | 2026-11-29 | Version bumped to 20.0. |
 | mrp_bom_tracking | OCA/manufacture | 19.0 | d59454fa89c2b8e78422092123e21490eff248a3 | 2026-11-29 | Version bumped to 20.0; dropped removed `mrp.bom.consumption` tracking; `mrp.bom.line.product_uom_id` to `uom_id`; replaced dropped `uom.uom.rounding` with `decimal.precision`; QWeb `t-esc` to `t-out`. |

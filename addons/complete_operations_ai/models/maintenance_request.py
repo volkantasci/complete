@@ -51,9 +51,7 @@ class MaintenanceRequest(models.Model):
     ai_probable_cause = fields.Char(string="Probable Cause (AI)", copy=False)
     ai_recommended_steps = fields.Text(string="Troubleshooting Steps (AI)", copy=False)
     ai_spare_parts_hint = fields.Char(string="Suggested Spare Parts (AI)", copy=False)
-    ai_last_diagnosed_at = fields.Datetime(
-        string="Last AI Diagnosis", copy=False, readonly=True
-    )
+    ai_last_diagnosed_at = fields.Datetime(string="Last AI Diagnosis", copy=False, readonly=True)
 
     def _build_ai_diagnosis_prompt(self) -> str:
         self.ensure_one()

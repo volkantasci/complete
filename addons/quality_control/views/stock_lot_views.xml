@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="stock_lot_view_form_quality">
+        <field name="name">complete.stock.lot.form.quality</field>
+        <field name="model" eval="'stock.lot'"/>
+        <field ref="stock.view_production_lot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button" icon="check" groups="quality.group_quality_user"
+                    type="object" name="action_lot_open_quality_checks"
+                    invisible="quality_check_qty == 0"
+                >
+                    <field widget="statinfo" string="Quality Checks" name="quality_check_qty"/>
+                </button>
+                <button
+                    class="oe_stat_button" icon="warning" groups="quality.group_quality_user"
+                    type="object" name="action_lot_open_quality_alerts"
+                    invisible="quality_alert_qty == 0"
+                >
+                    <field widget="statinfo" string="Quality Alerts" name="quality_alert_qty"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

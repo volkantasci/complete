@@ -1,0 +1,292 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- S11 & S13: Quality Alerts Kanban View (NO progressbar per spec) -->
+    <record model="ir.ui.view" id="quality_alert_view_kanban">
+        <field name="name">complete.quality.alert.kanban</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <kanban
+                class="o_kanban_small_column o_quality_alert_kanban"
+                default_group_by="stage_id"
+                quick_create="true"
+                sample="1"
+            >
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+                <field name="stage_id"/>
+                <field name="priority"/>
+                <field name="tag_ids"/>
+                <field name="user_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div t-if="record.tag_ids.raw_value.length" class="o_quality_alert_tags mb-1">
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </div>
+                        <div t-if="record.product_id.raw_value" class="fw-bold text-truncate">
+                            <field name="product_id"/>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <field name="name"/><t t-if="record.title.raw_value"> - <field name="title"/></t>
+                        </div>
+                        <footer class="pt-1 d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="priority" widget="priority"/>
+                                <field name="activity_ids" widget="kanban_activity"/>
+                            </div>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Quality Alerts List View -->
+    <record model="ir.ui.view" id="quality_alert_view_list">
+        <field name="name">complete.quality.alert.list</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <list string="Quality Alerts" sample="1">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+                <field name="team_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="reason_id"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="priority" widget="priority"/>
+                <field name="stage_id"/>
+                <field optional="show" groups="base.group_multi_company" name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- S12: Quality Alert Form View -->
+    <record model="ir.ui.view" id="quality_alert_view_form">
+        <field name="name">complete.quality.alert.form</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <form string="Quality Alert">
+                <header>
+                    <field
+                        name="stage_id" widget="statusbar"
+                        options="{'clickable': '1', 'fold_field': 'folded'}"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_see_check" type="object"
+                            class="oe_stat_button" icon="check_box"
+                            invisible="not check_id"
+                        >
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Quality Check</span>
+                                <span class="o_stat_value">
+                                    <field name="check_id" readonly="1" options="{'no_open': True}"/>
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
+                        <div class="oe_title flex-grow-1 mb-0">
+                            <label for="title" string="Quality Alert"/>
+                            <h1>
+                                <field name="title" placeholder="Describe the quality issue..."/>
+                            </h1>
+                        </div>
+                        <div class="pt-4">
+                            <field name="priority" widget="priority"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="lot_ids" widget="many2many_tags" invisible="not lot_ids"/>
+                            <field name="picking_id"/>
+                        </group>
+                        <group>
+                            <field name="team_id"/>
+                            <field name="user_id"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="reason_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="description" string="Description">
+                            <field name="description" placeholder="Detailed issue description..."/>
+                        </page>
+                        <page name="corrective_actions" string="Corrective Actions">
+                            <field name="action_corrective" placeholder="Immediate containment and corrective steps..."/>
+                        </page>
+                        <page name="preventive_actions" string="Preventive Actions">
+                            <field name="action_preventive" placeholder="Long-term preventive measures..."/>
+                        </page>
+                        <page name="miscellaneous" string="Miscellaneous">
+                            <group>
+                                <group>
+                                    <field name="name" readonly="1"/>
+                                    <field name="partner_id"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                                <group>
+                                    <field name="date_assign"/>
+                                    <field name="date_close"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Quality Alerts Pivot, Graph, Calendar, Search -->
+    <record model="ir.ui.view" id="quality_alert_view_pivot">
+        <field name="name">complete.quality.alert.pivot</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <pivot string="Quality Alerts Analysis" sample="1">
+                <field type="row" name="team_id"/>
+                <field type="col" name="stage_id"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_alert_view_graph">
+        <field name="name">complete.quality.alert.graph</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <graph string="Quality Alerts Analysis" type="bar" sample="1">
+                <field name="stage_id"/>
+                <field name="reason_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_alert_view_calendar">
+        <field name="name">complete.quality.alert.calendar</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <calendar string="Quality Alerts" date_start="date_assign" color="team_id">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_alert_view_search">
+        <field name="name">complete.quality.alert.search</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <search string="Search Quality Alerts">
+                <field name="name"/>
+                <field name="title"/>
+                <field name="product_id"/>
+                <field name="team_id"/>
+                <field name="reason_id"/>
+                <field name="tag_ids"/>
+                <filter name="my_alerts" string="My Alerts" domain="[('user_id', '=', uid)]"/>
+                <filter name="unassigned" string="Unassigned" domain="[('user_id', '=', False)]"/>
+                <separator/>
+                <filter name="open_alerts" string="Open" domain="[('stage_id.done', '=', False)]"/>
+                <filter name="solved_alerts" string="Solved" domain="[('stage_id.done', '=', True)]"/>
+                <group>
+                    <filter name="group_stage" string="Stage" context="{'group_by': 'stage_id'}"/>
+                    <filter name="group_team" string="Team" context="{'group_by': 'team_id'}"/>
+                    <filter name="group_product" string="Product" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_reason" string="Root Cause" context="{'group_by': 'reason_id'}"/>
+                    <filter name="group_user" string="Responsible" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_alert_view_activity">
+        <field name="name">complete.quality.alert.activity</field>
+        <field name="model" eval="'quality.alert'"/>
+        <field name="arch" type="xml">
+            <activity string="Quality Alerts">
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="name" display="full"/>
+                        <field name="title" muted="1" display="full"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- Configuration: Alert Stages, Tags, Root Causes -->
+    <record model="ir.ui.view" id="quality_alert_stage_view_list">
+        <field name="name">complete.quality.alert.stage.list</field>
+        <field name="model" eval="'quality.alert.stage'"/>
+        <field name="arch" type="xml">
+            <list string="Alert Stages" editable="bottom">
+                <field widget="handle" name="sequence"/>
+                <field name="name"/>
+                <field name="folded"/>
+                <field name="done"/>
+                <field name="team_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_tag_view_list">
+        <field name="name">complete.quality.tag.list</field>
+        <field name="model" eval="'quality.tag'"/>
+        <field name="arch" type="xml">
+            <list string="Quality Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_reason_view_list">
+        <field name="name">complete.quality.reason.list</field>
+        <field name="model" eval="'quality.reason'"/>
+        <field name="arch" type="xml">
+            <list string="Root Causes" editable="bottom">
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record model="ir.actions.act_window" id="quality_alert_action_check">
+        <field name="name" eval="'Quality Alerts'"/>
+        <field name="path" eval="'quality-alerts'"/>
+        <field name="res_model" eval="'quality.alert'"/>
+        <field name="view_mode" eval="'kanban,list,pivot,graph,calendar,activity,form'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_alert_action_report">
+        <field name="name" eval="'Quality Alerts Analysis'"/>
+        <field name="path" eval="'quality-alerts-analysis'"/>
+        <field name="res_model" eval="'quality.alert'"/>
+        <field name="view_mode" eval="'graph,pivot,list,form'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_alert_stage_action">
+        <field name="name" eval="'Alert Stages'"/>
+        <field name="res_model" eval="'quality.alert.stage'"/>
+        <field name="view_mode" eval="'list'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_tag_action">
+        <field name="name" eval="'Quality Tags'"/>
+        <field name="res_model" eval="'quality.tag'"/>
+        <field name="view_mode" eval="'list'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_reason_action">
+        <field name="name" eval="'Root Causes'"/>
+        <field name="res_model" eval="'quality.reason'"/>
+        <field name="view_mode" eval="'list'"/>
+    </record>
+</odoo>
