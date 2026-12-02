@@ -899,7 +899,7 @@ class TestActionProbesAway(ActionProbeCase):
         if scheme == 'light':
             user = self.env['res.users'].search([('login', '=', login)], limit=1)
             self.env['res.users.settings']._find_or_create_for_user(user).color_scheme = 'light'
-        return self.page(action, scheme, viewport, login=login, clock=None, timezone=base.TZ,
+        return self.page(action, scheme, viewport, login=login, clock="", timezone=base.TZ,
                          touch=touch, ready=ready or '.o_tl_renderer .o_tl_row')
 
     def open_card(self):
