@@ -1,0 +1,51 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- S18: Edit Counterpart Line Modal Form -->
+    <record model="ir.ui.view" id="view_bank_rec_edit_line">
+        <field name="name">complete.account.move.line.bankrec.edit.form</field>
+        <field name="model" eval="'account.move.line'"/>
+        <field name="priority">500</field>
+        <field name="arch" type="xml">
+            <form string="Edit Line" class="o_bank_rec_edit_line_form">
+                <field invisible="True" name="company_id"/>
+                <field invisible="True" name="company_currency_id"/>
+                <field invisible="True" name="currency_id"/>
+                <group>
+                    <group>
+                        <field name="edit_balance" string="Balance" default_focus="1"/>
+                    </group>
+                    <group>
+                        <field readonly="1" name="date"/>
+                    </group>
+                </group>
+                <div class="mb-3" invisible="not full_amount_switch_html">
+                    <field name="full_amount_switch_html" widget="apply_amount_html" nolabel="1"/>
+                </div>
+                <group>
+                    <field name="account_id" options="{'no_create': True}"/>
+                    <field name="partner_id"/>
+                    <field string="Description" name="name"/>
+                    <field widget="many2many_tags" name="tax_ids" invisible="not tax_ids"/>
+                    <field
+                        widget="analytic_distribution" name="analytic_distribution"
+                        groups="analytic.group_analytic_accounting"
+                        invisible="not analytic_distribution"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_save_bank_rec_edit_line" type="object"
+                        string="Save" class="btn-primary"
+                    />
+                    <button
+                        name="action_mark_line_to_review" type="object"
+                        string="To Review" class="btn-secondary"
+                        groups="account.group_account_user"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,111 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_bank_rec_auto_reconcile_wizard">
+        <field name="name">complete.bank.rec.auto.reconcile.wizard.form</field>
+        <field name="model" eval="'bank.rec.auto.reconcile.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Run Auto Reconciliation">
+                <group>
+                    <field name="journal_id"/>
+                    <field name="from_date"/>
+                    <field name="to_date"/>
+                    <field readonly="1" name="line_count"/>
+                </group>
+                <footer>
+                    <button name="action_run_auto_reconcile" type="object" string="Reconcile" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_reconcile_wizard">
+        <field name="name">complete.account.reconcile.wizard.form</field>
+        <field name="model" eval="'account.reconcile.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Reconcile Journal Items">
+                <group>
+                    <field name="allow_partials"/>
+                    <field name="writeoff_account_id"/>
+                    <field name="writeoff_label"/>
+                </group>
+                <footer>
+                    <button name="reconcile" type="object" string="Reconcile" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_auto_reconcile_wizard">
+        <field name="name">complete.account.auto.reconcile.wizard.form</field>
+        <field name="model" eval="'account.auto.reconcile.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Auto-Reconcile Accounts">
+                <group>
+                    <field name="from_date"/>
+                    <field name="to_date"/>
+                    <field widget="many2many_tags" name="account_ids"/>
+                    <field widget="many2many_tags" name="partner_ids"/>
+                </group>
+                <footer>
+                    <button name="auto_reconcile" type="object" string="Auto-Reconcile" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_split_journal_item_wizard">
+        <field name="name">complete.account.split.journal.item.wizard.form</field>
+        <field name="model" eval="'account.split.journal.item.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Split Journal Item">
+                <group>
+                    <field readonly="1" name="move_line_id"/>
+                    <field name="split_amount"/>
+                    <field name="label"/>
+                </group>
+                <footer>
+                    <button name="action_split" type="object" string="Split" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_change_lock_date">
+        <field name="name">complete.account.change.lock.date.form</field>
+        <field name="model" eval="'account.change.lock.date'"/>
+        <field name="arch" type="xml">
+            <form string="Lock Dates">
+                <group>
+                    <field name="fiscalyear_lock_date"/>
+                    <field name="tax_lock_date"/>
+                    <field name="sale_lock_date"/>
+                    <field name="purchase_lock_date"/>
+                    <field name="hard_lock_date"/>
+                </group>
+                <footer>
+                    <button name="change_lock_date" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_account_auto_reconcile_wizard">
+        <field name="name" eval="'Auto-Reconcile'"/>
+        <field name="res_model" eval="'account.auto.reconcile.wizard'"/>
+        <field name="view_mode" eval="'form'"/>
+        <field name="target" eval="'new'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_account_change_lock_date">
+        <field name="name" eval="'Lock Dates…'"/>
+        <field name="res_model" eval="'account.change.lock.date'"/>
+        <field name="view_mode" eval="'form'"/>
+        <field name="target" eval="'new'"/>
+    </record>
+</odoo>

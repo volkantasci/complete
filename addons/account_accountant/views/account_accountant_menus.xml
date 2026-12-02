@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem
+        id="menu_action_account_auto_reconcile"
+        name="Reconcile"
+        parent="account.account_closing_menu"
+        action="account_accountant.action_account_auto_reconcile_wizard"
+        groups="account.group_account_user"
+        sequence="10"
+    />
+    <menuitem
+        id="menu_action_change_lock_date"
+        name="Lock Dates…"
+        parent="account.account_closing_menu"
+        action="account_accountant.action_account_change_lock_date"
+        groups="account.group_account_manager"
+        sequence="20"
+    />
+</odoo>

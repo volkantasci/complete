@@ -1,0 +1,131 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_accountant.ReconcileMatchDialog">
+        <Dialog title="this.title" size="'xl'" contentClass="'o_bank_rec_match_dialog'">
+            <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+                <div class="flex-grow-1 d-flex justify-content-center">
+                    <div class="form-control d-flex align-items-center gap-2 rounded-pill px-3" style="max-width: 520px;">
+                        <i class="oi text-muted flex-shrink-0" data-icon="search"/>
+                        <span
+                            t-if="this.state.partnerFilterActive and this.state.line.partner_name"
+                            class="badge rounded-pill text-bg-secondary d-inline-flex align-items-center gap-1 flex-shrink-0"
+                        >
+                            <span>Partner</span>
+                            <strong t-out="this.state.line.partner_name"/>
+                            <button
+                                type="button"
+                                class="btn-close btn-close-white ms-1"
+                                style="font-size: 0.55rem;"
+                                t-on-click="() => this.removePartnerFilter()"
+                            />
+                        </span>
+                        <input
+                            type="text"
+                            class="border-0 bg-transparent flex-grow-1 outline-none"
+                            style="min-width: 80px;"
+                            placeholder="Search..."
+                            t-att-value="this.state.searchText"
+                            t-on-input="(ev) => this.onSearchInput(ev)"
+                            t-on-keydown="(ev) => this.onSearchKeydown(ev)"
+                        />
+                    </div>
+                </div>
+                <div class="text-muted small text-nowrap">
+                    <t t-out="this.state.items.length ? `1-${this.state.items.length} / ${this.state.items.length}` : '0 / 0'"/>
+                </div>
+            </div>
+
+            <div class="o_bank_rec_match_subheader">
+                <div>
+                    <span t-out="this.state.line.date"/>
+                    <t t-if="this.state.line.payment_ref">
+                        <span class="mx-1">-</span>
+                        <span t-out="this.state.line.payment_ref"/>
+                    </t>
+                </div>
+                <div>
+                    <span class="text-muted me-1">Balance:</span>
+                    <strong t-out="this.liveBalanceFmt"/>
+                </div>
+            </div>
+
+            <div class="table-responsive" style="min-height: 360px; max-height: 55vh;">
+                <table class="table table-hover table-sm o_bank_rec_match_table">
+                    <thead>
+                        <tr>
+                            <th style="width: 36px;">
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    t-att-checked="this.state.items.length and this.state.selectedIds.length === this.state.items.length"
+                                    t-on-change="(ev) => this.toggleAll(ev)"
+                                />
+                            </th>
+                            <th>Date</th>
+                            <th>Journal Entry</th>
+                            <th>Partner</th>
+                            <th>Description</th>
+                            <th class="text-end">Amount Due</th>
+                            <th style="width: 60px;"/>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-if="this.state.loading">
+                            <td colspan="7" class="text-center text-muted py-4">Loading open items...</td>
+                        </tr>
+                        <tr t-elif="!this.state.items.length">
+                            <td colspan="7" class="text-center text-muted py-4">No matching open journal items found.</td>
+                        </tr>
+                        <tr
+                            t-else=""
+                            t-foreach="this.state.items"
+                            t-as="item"
+                            t-key="item.id"
+                            t-att-class="{ 'table-active': this.isSelected(item.id) }"
+                            style="cursor: pointer;"
+                            t-on-click="() => this.toggleRow(item.id)"
+                        >
+                            <td>
+                                <input
+                                    type="checkbox"
+                                    class="form-check-input"
+                                    t-att-checked="this.isSelected(item.id)"
+                                    t-on-click.stop="() => this.toggleRow(item.id)"
+                                />
+                            </td>
+                            <td t-out="item.date"/>
+                            <td t-out="item.move_name"/>
+                            <td t-out="item.partner_name"/>
+                            <td t-out="item.name"/>
+                            <td class="text-end" t-out="item.amount_residual_fmt"/>
+                            <td class="text-end">
+                                <a
+                                    href="#"
+                                    class="text-info text-decoration-none fw-medium"
+                                    t-on-click.prevent.stop="() => this.openMove(item.move_id)"
+                                >
+                                    View
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="!this.state.selectedIds.length"
+                    t-on-click="() => this.confirmSelect()"
+                >
+                    Select
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">
+                    Close
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

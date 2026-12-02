@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.menu" id="account.menu_finance">
+        <field name="name" eval="'Accounting'"/>
+        <field name="web_icon" eval="'account_accountant,static/description/icon.png'"/>
+        <field eval="60" name="sequence"/>
+    </record>
+
+    <!-- Activate full accounting & bank matching groups for Accounting Administrators -->
+    <function model="res.groups" name="write">
+        <value eval="[ref('account.group_account_manager')]"/>
+        <value eval="{'implied_ids': [Command.link(ref('account.group_account_user'))]}"/>
+    </function>
+
+    <record model="ir.cron" id="ir_cron_auto_reconcile_bank_lines">
+        <field name="name" eval="'Bank Matching: Automatic Statement Line Reconciliation'"/>
+        <field ref="account.model_account_bank_statement_line" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_try_auto_reconcile_statement_lines()'"/>
+        <field eval="1" name="interval_number"/>
+        <field name="interval_type" eval="'days'"/>
+        <field eval="True" name="active"/>
+    </record>
+</odoo>

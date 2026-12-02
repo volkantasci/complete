@@ -8,9 +8,7 @@ class TestAccountantApp(TransactionCase):
     """Verify accountant replaces the CE upsell stub with Complete's AGPL-3 app."""
 
     def test_module_metadata_is_agpl_and_installable(self):
-        module = self.env["ir.module.module"].search(
-            [("name", "=", "accountant")], limit=1
-        )
+        module = self.env["ir.module.module"].search([("name", "=", "accountant")], limit=1)
         self.assertTrue(module, "Module record accountant must exist")
         self.assertEqual(module.state, "installed")
         self.assertFalse(module.to_buy, "Enterprise upsell flag to_buy must be cleared")
@@ -23,7 +21,7 @@ class TestAccountantApp(TransactionCase):
             "account",
             "account_usability",
             "account_financial_report",
-            "account_reconcile_oca",
+            "account_accountant",
             "account_asset_management",
             "account_fiscal_year",
             "account_fiscal_year_closing",

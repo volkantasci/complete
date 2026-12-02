@@ -1,0 +1,129 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- S16: Bank Matching Kanban View -->
+    <record model="ir.ui.view" id="view_bank_statement_line_kanban_bankrec">
+        <field name="name">complete.account.bank.statement.line.kanban</field>
+        <field name="model" eval="'account.bank.statement.line'"/>
+        <field name="arch" type="xml">
+            <kanban
+                class="o_bank_rec_kanban"
+                js_class="bank_rec_widget_kanban"
+                default_order="internal_index desc"
+                sample="0"
+            >
+                <field name="id"/>
+                <field name="move_id"/>
+                <field name="journal_id"/>
+                <field name="date"/>
+                <field name="payment_ref"/>
+                <field name="partner_id"/>
+                <field name="partner_name"/>
+                <field name="amount"/>
+                <field name="currency_id"/>
+                <field name="is_reconciled"/>
+                <field name="statement_id"/>
+                <field name="statement_name"/>
+                <field name="has_attachments"/>
+                <field name="reconciled_lines_name"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_bank_rec_card_placeholder">
+                            <field name="payment_ref"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- S19: Bank Matching Editable List View (paired with PDF Previewer) -->
+    <record model="ir.ui.view" id="view_bank_statement_line_list_bankrec">
+        <field name="name">complete.account.bank.statement.line.list</field>
+        <field name="model" eval="'account.bank.statement.line'"/>
+        <field name="arch" type="xml">
+            <list
+                string="Bank Matching"
+                js_class="bank_rec_list"
+                editable="top"
+                default_order="internal_index desc"
+                multi_edit="1"
+            >
+                <field column_invisible="True" name="currency_id"/>
+                <field column_invisible="True" name="journal_id"/>
+                <field column_invisible="True" name="is_reconciled"/>
+                <field column_invisible="True" name="move_id"/>
+                <field name="date"/>
+                <field string="Label" name="payment_ref"/>
+                <field string="Partner" name="partner_id"/>
+                <field string="Amount" name="amount"/>
+                <field readonly="1" string="Running Balance" name="running_balance"/>
+                <field string="Statement" name="statement_id"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Bank Matching Search View -->
+    <record model="ir.ui.view" id="view_bank_statement_line_search_bankrec">
+        <field name="name">complete.account.bank.statement.line.search</field>
+        <field name="model" eval="'account.bank.statement.line'"/>
+        <field name="arch" type="xml">
+            <search string="Search Bank Transactions">
+                <field
+                    name="payment_ref" string="Transaction"
+                    filter_domain="['|', '|', '|', ('payment_ref', 'ilike', self), ('partner_id', 'ilike', self), ('partner_name', 'ilike', self), ('account_number', 'ilike', self)]"
+                />
+                <field name="date"/>
+                <field name="statement_id"/>
+                <field name="partner_id"/>
+                <field name="journal_id"/>
+                <field name="narration"/>
+                <field name="transaction_type"/>
+                <field name="amount"/>
+                <field name="move_id"/>
+
+                <filter name="cash_in" string="Cash In" domain="[('amount', '&gt;', 0.0)]"/>
+                <filter name="cash_out" string="Cash Out" domain="[('amount', '&lt;', 0.0)]"/>
+                <separator/>
+                <filter name="to_review" string="To Review" domain="[('move_id.review_state', 'in', ('todo', 'anomaly'))]"/>
+                <separator/>
+                <filter name="no_statement" string="No statement" domain="[('statement_id', '=', False)]"/>
+                <filter name="invalid_statement" string="Invalid statements" domain="['|', ('statement_valid', '=', False), ('statement_complete', '=', False)]"/>
+                <separator/>
+                <filter name="matched" string="Matched" domain="[('is_reconciled', '=', True)]"/>
+                <filter name="not_matched" string="Not Matched" domain="[('is_reconciled', '=', False)]"/>
+                <filter name="with_activities" string="With Activities" domain="[('move_id.activity_ids', '!=', False)]"/>
+                <separator/>
+                <filter name="filter_date" string="Date" date="date"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Kanban-First Bank Matching Action (path="reconciliation") -->
+    <record model="ir.actions.act_window" id="action_bank_statement_line_transactions_kanban">
+        <field name="name" eval="'Bank Matching'"/>
+        <field name="path" eval="'reconciliation'"/>
+        <field name="res_model" eval="'account.bank.statement.line'"/>
+        <field name="view_mode" eval="'kanban,list'"/>
+        <field ref="view_bank_statement_line_search_bankrec" name="search_view_id"/>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'sequence': 1, 'view_mode': 'kanban', 'view_id': ref('account_accountant.view_bank_statement_line_kanban_bankrec')}),
+            Command.create({'sequence': 2, 'view_mode': 'list', 'view_id': ref('account_accountant.view_bank_statement_line_list_bankrec')}),
+        ]"/>
+    </record>
+
+    <!-- List-First Bank Matching Action (path="reconciliation_list") -->
+    <record model="ir.actions.act_window" id="action_bank_statement_line_transactions">
+        <field name="name" eval="'Bank Matching'"/>
+        <field name="path" eval="'reconciliation_list'"/>
+        <field name="res_model" eval="'account.bank.statement.line'"/>
+        <field name="view_mode" eval="'list,kanban'"/>
+        <field ref="view_bank_statement_line_search_bankrec" name="search_view_id"/>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'sequence': 1, 'view_mode': 'list', 'view_id': ref('account_accountant.view_bank_statement_line_list_bankrec')}),
+            Command.create({'sequence': 2, 'view_mode': 'kanban', 'view_id': ref('account_accountant.view_bank_statement_line_kanban_bankrec')}),
+        ]"/>
+    </record>
+</odoo>

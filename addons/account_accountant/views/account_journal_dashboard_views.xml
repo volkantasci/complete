@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- S15: Enhance Bank Journal Dashboard Card -->
+    <record model="ir.ui.view" id="account_journal_dashboard_kanban_view_bankrec">
+        <field name="name">complete.account.journal.dashboard.kanban.bankrec</field>
+        <field name="model" eval="'account.journal'"/>
+        <field ref="account.account_journal_dashboard_kanban_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='action_card_statements']" position="before">
+                <div id="action_card_bank_transactions">
+                    <a role="menuitem" type="object" name="action_open_bank_transactions">Transactions</a>
+                </div>
+            </xpath>
+            <xpath expr="//button[@id='all_transactions_btn']" position="after">
+                <button
+                    t-if="dashboard.number_to_reconcile &gt; 0"
+                    type="object"
+                    name="action_open_reconcile"
+                    class="btn btn-secondary"
+                    groups="account.group_account_basic"
+                >
+                    <t t-out="dashboard.number_to_reconcile"/> to reconcile
+                </button>
+            </xpath>
+            <xpath expr="//div[@id='dashboard_bank_cash_balance']/span" position="replace">
+                <a type="object" name="action_open_bank_balance_in_gl">Balance</a>
+            </xpath>
+            <xpath expr="//div[@id='dashboard_bank_cash_right']/t[@t-call='JournalChecks']" position="before">
+                <div
+                    class="row"
+                    t-if="dashboard.number_to_check &gt; 0"
+                    groups="account.group_account_user"
+                >
+                    <div class="col overflow-hidden text-start">
+                        <a type="object" name="action_open_to_check">
+                            <t t-out="dashboard.number_to_check"/> To Review
+                        </a>
+                    </div>
+                    <div class="col-auto text-end">
+                        <span dir="ltr"><t t-out="dashboard.to_check_balance"/></span>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

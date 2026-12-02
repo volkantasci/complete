@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_bank_rec_auto_wizard_basic,bank.rec.auto.reconcile.wizard basic,bank.rec.auto.reconcile.wizard,account.group_account_basic,crud,
+access_account_reconcile_wizard_user,account.reconcile.wizard user,account.reconcile.wizard,account.group_account_user,crud,
+access_account_auto_reconcile_wizard_user,account.auto.reconcile.wizard user,account.auto.reconcile.wizard,account.group_account_user,crud,
+access_account_split_item_wizard_user,account.split.journal.item.wizard user,account.split.journal.item.wizard,account.group_account_user,crud,
+access_account_change_lock_date_manager,account.change.lock.date manager,account.change.lock.date,account.group_account_manager,crud,

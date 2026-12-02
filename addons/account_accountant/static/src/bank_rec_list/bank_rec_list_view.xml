@@ -1,0 +1,82 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_accountant.BankRecListView">
+        <div t-att-class="this.className" t-ref="this.rootRef">
+            <Layout className="this.model.useSampleModel ? 'o_view_sample_data' : ''" display="this.display">
+                <t t-set-slot="control-panel-buttons">
+                    <t t-call="{{ this.props.buttonTemplate }}"/>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.onClickUpload()">
+                        Upload
+                    </button>
+                </t>
+
+                <t t-set-slot="control-panel-actions">
+                    <SearchBar toggler="this.searchBarToggler" autofocus="this.firstLoad"/>
+                </t>
+                <t t-set-slot="control-panel-navigation-additional">
+                    <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
+                </t>
+                <t t-set-slot="control-panel-additional-actions">
+                    <CogMenu t-if="!this.hasSelectedRecords"/>
+                </t>
+                <t t-set-slot="control-panel-selection-actions">
+                    <div t-if="this.hasSelectedRecords" class="o_selection_container m-1 m-md-0 d-flex gap-1">
+                        <SelectionBox root="this.model.root"/>
+                        <ActionMenus t-if="!this.uiService.isSmall and this.props.info.actionMenus" t-props="this.actionMenuProps"/>
+                    </div>
+                </t>
+
+                <div class="o_bank_rec_list_shell">
+                    <div class="o_bank_rec_list_main">
+                        <t
+                            t-component="this.props.Renderer"
+                            t-if="this.model.isReady()"
+                            list="this.model.root"
+                            activeActions="this.activeActions"
+                            archInfo="this.archInfo"
+                            allowSelectors="this.props.allowSelectors"
+                            editable="this.editable"
+                            onOpenFormView="this.onOpenFormView"
+                            hasOpenFormViewButton="this.hasOpenFormViewButton"
+                            openRecord.bind="this.openRecord"
+                            noContentHelp="this.props.info.noContentHelp"
+                            onAdd.bind="this.createRecord"
+                            optionalActiveFields="this.optionalActiveFields"
+                            readonly="this.props.readonly"
+                        />
+                    </div>
+
+                    <aside
+                        t-if="this.activeAttachment and !this.preview.collapsed"
+                        class="o_bank_rec_pdf_aside"
+                    >
+                        <div class="o_bank_rec_pdf_toolbar">
+                            <span class="fw-medium text-truncate" t-out="this.activeAttachment.name"/>
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-light"
+                                title="Hide PDF Preview"
+                                t-on-click="() => this.togglePreview()"
+                            >
+                                <i class="oi" data-icon="keyboard_double_arrow_right"/>
+                            </button>
+                        </div>
+                        <iframe
+                            t-if="this.activeAttachment.isPdf"
+                            t-att-src="this.activeAttachment.url"
+                            title="Statement PDF Preview"
+                        />
+                        <div t-else="" class="p-3 text-center overflow-auto">
+                            <img
+                                t-att-src="this.activeAttachment.url"
+                                class="img-fluid rounded shadow-sm"
+                                alt="Attachment Preview"
+                            />
+                        </div>
+                    </aside>
+                </div>
+            </Layout>
+        </div>
+    </t>
+</templates>
