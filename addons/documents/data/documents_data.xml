@@ -1,0 +1,109 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Default Company Folders -->
+    <record model="documents.document" id="document_inbox_folder">
+        <field name="name" eval="'Inbox'"/>
+        <field name="type" eval="'folder'"/>
+        <field name="access_internal" eval="'edit'"/>
+        <field name="access_via_link" eval="'none'"/>
+        <field eval="10" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+    <record model="documents.document" id="document_products_folder">
+        <field name="name" eval="'Products'"/>
+        <field name="type" eval="'folder'"/>
+        <field name="access_internal" eval="'edit'"/>
+        <field name="access_via_link" eval="'none'"/>
+        <field eval="20" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+    <record model="documents.document" id="document_finance_folder">
+        <field name="name" eval="'Finance'"/>
+        <field name="type" eval="'folder'"/>
+        <field name="access_internal" eval="'edit'"/>
+        <field name="access_via_link" eval="'none'"/>
+        <field eval="30" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+    <record model="documents.document" id="document_legal_folder">
+        <field name="name" eval="'Legal'"/>
+        <field name="type" eval="'folder'"/>
+        <field name="access_internal" eval="'edit'"/>
+        <field name="access_via_link" eval="'none'"/>
+        <field eval="40" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+    <record model="documents.document" id="document_marketing_folder">
+        <field name="name" eval="'Marketing'"/>
+        <field name="type" eval="'folder'"/>
+        <field name="access_internal" eval="'edit'"/>
+        <field name="access_via_link" eval="'none'"/>
+        <field eval="50" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+    <record model="documents.document" id="document_admin_folder">
+        <field name="name" eval="'Admin'"/>
+        <field name="type" eval="'folder'"/>
+        <field name="access_internal" eval="'view'"/>
+        <field name="access_via_link" eval="'none'"/>
+        <field eval="60" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+
+    <!-- Upload Document Activity Type -->
+    <record model="mail.activity.type" id="mail_documents_data_md">
+        <field name="name" eval="'Upload Document'"/>
+        <field name="category" eval="'upload_file'"/>
+        <field name="icon" eval="'upload_file'"/>
+        <field eval="5" name="delay_count"/>
+        <field name="delay_unit" eval="'days'"/>
+        <field name="res_model" eval="'documents.document'"/>
+        <field ref="documents.document_inbox_folder" name="folder_id"/>
+    </record>
+
+    <!-- Pinned Folder Server Action: Send to Finance -->
+    <record model="ir.actions.server" id="ir_actions_server_send_to_finance">
+        <field name="name" eval="'Send to Finance'"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field name="usage" eval="'documents_embedded'"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'records.action_move_folder(env.ref(&quot;documents.document_finance_folder&quot;).id, force=True)'"/>
+    </record>
+
+    <record model="documents.document" id="document_inbox_folder">
+        <field eval="[(4, ref('documents.ir_actions_server_send_to_finance'))]" name="pinned_action_ids"/>
+    </record>
+
+    <!-- Scheduled Jobs -->
+    <record model="ir.cron" id="ir_cron_documents_access_tracking">
+        <field name="name" eval="'Documents: Flush Access Tracking Chatter Logs'"/>
+        <field ref="documents.model_documents_access_tracking" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_flush_access_logs()'"/>
+        <field eval="1" name="interval_number"/>
+        <field name="interval_type" eval="'hours'"/>
+        <field eval="True" name="active"/>
+    </record>
+
+    <record model="ir.cron" id="ir_cron_documents_gc_bin">
+        <field name="name" eval="'Documents: Purge Expired Trash Items'"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._gc_clear_bin()'"/>
+        <field eval="1" name="interval_number"/>
+        <field name="interval_type" eval="'days'"/>
+        <field eval="True" name="active"/>
+    </record>
+
+    <!-- Portal Home Entry -->
+    <record model="portal.entry" id="portal_documents_entry">
+        <field name="name" eval="'Documents'"/>
+        <field name="description">Access files and folders shared with you</field>
+        <field name="url" eval="'/my/documents'"/>
+        <field name="image" type="bytes" file="documents/static/description/icon.png"/>
+        <field name="placeholder_count" eval="'document_count'"/>
+        <field name="category" eval="'client_category'"/>
+        <field eval="45" name="sequence"/>
+    </record>
+</odoo>

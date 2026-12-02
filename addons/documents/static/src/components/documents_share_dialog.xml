@@ -1,0 +1,233 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="documents.DocumentsShareDialog">
+        <Dialog title="this.modalTitle" size="'md'" contentClass="'o_docs_share_modal'">
+            <div class="d-flex align-items-center gap-4 mb-3">
+                <label class="form-check d-inline-flex align-items-center gap-2 mb-0 cursor-pointer">
+                    <input
+                        type="radio"
+                        name="docs_invite_target"
+                        class="form-check-input mt-0"
+                        t-att-checked="this.state.inviteTarget === 'people'"
+                        t-on-change="() => this.setInviteTarget('people')"
+                    />
+                    <span>Add People</span>
+                </label>
+                <label class="form-check d-inline-flex align-items-center gap-2 mb-0 cursor-pointer">
+                    <input
+                        type="radio"
+                        name="docs_invite_target"
+                        class="form-check-input mt-0"
+                        t-att-checked="this.state.inviteTarget === 'groups'"
+                        t-on-change="() => this.setInviteTarget('groups')"
+                    />
+                    <span>Add Groups</span>
+                </label>
+            </div>
+
+            <div class="position-relative mb-3">
+                <div class="d-flex flex-wrap align-items-center gap-2 py-2 border-bottom">
+                    <i class="oi text-muted" data-icon="person_add"/>
+                    <t t-foreach="this.state.selectedInviteIds" t-as="invId" t-key="invId">
+                        <span class="badge text-bg-secondary d-inline-flex align-items-center gap-1">
+                            <t t-out="this.getInviteLabel(invId)"/>
+                            <button
+                                type="button"
+                                class="btn-close btn-close-white"
+                                style="font-size: 0.55rem;"
+                                t-on-click="() => this.removeInviteChip(invId)"
+                            />
+                        </span>
+                    </t>
+                    <input
+                        type="text"
+                        class="border-0 bg-transparent flex-grow-1 outline-none"
+                        t-att-placeholder="this.state.inviteTarget === 'people' ? 'Add people or email addresses' : 'Add functional groups'"
+                        t-att-value="this.state.inviteQuery"
+                        t-on-input="(ev) => (this.state.inviteQuery = ev.target.value)"
+                    />
+                </div>
+                <div
+                    t-if="this.inviteCandidates.length"
+                    class="list-group position-absolute w-100 shadow-sm"
+                    style="z-index: 40; top: 100%;"
+                >
+                    <button
+                        t-foreach="this.inviteCandidates"
+                        t-as="cand"
+                        t-key="cand.id"
+                        type="button"
+                        class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+                        t-on-click="() => this.pickCandidate(cand)"
+                    >
+                        <span t-out="cand.name"/>
+                        <small class="text-muted" t-if="cand.email" t-out="cand.email"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Invite Mode -->
+            <t t-if="this.state.mode === 'invite'">
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Role</label>
+                    <select
+                        class="form-select form-select-sm"
+                        t-att-value="this.state.inviteRole"
+                        t-on-change="(ev) => (this.state.inviteRole = ev.target.value)"
+                    >
+                        <option value="view">Viewer</option>
+                        <option value="edit">Editor</option>
+                    </select>
+                </div>
+                <div class="form-check mb-3">
+                    <input
+                        id="docsInviteNotify"
+                        type="checkbox"
+                        class="form-check-input"
+                        t-att-checked="this.state.inviteNotify"
+                        t-on-change="(ev) => (this.state.inviteNotify = ev.target.checked)"
+                    />
+                    <label class="form-check-label" for="docsInviteNotify">Notify people</label>
+                </div>
+                <div class="mb-2">
+                    <textarea
+                        class="form-control"
+                        rows="3"
+                        placeholder="Optional message..."
+                        t-att-value="this.state.inviteMessage"
+                        t-on-input="(ev) => (this.state.inviteMessage = ev.target.value)"
+                    />
+                </div>
+            </t>
+
+            <!-- Manage Access Mode -->
+            <t t-else="">
+                <div t-if="this.state.grants.some((g) => !g.removed)" class="mb-3">
+                    <div class="fw-semibold small text-muted mb-2">People with access</div>
+                    <div style="max-height: 160px; overflow-y: auto;">
+                        <t t-foreach="this.state.grants" t-as="grant" t-key="grant.id">
+                            <div t-if="!grant.removed" class="o_docs_share_access_row border-bottom">
+                                <div class="text-truncate">
+                                    <div class="fw-medium" t-out="grant.partner_name or grant.group_name"/>
+                                    <div class="small text-muted" t-if="grant.partner_email" t-out="grant.partner_email"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <select
+                                        class="o_docs_share_select form-select form-select-sm"
+                                        t-att-value="grant.role"
+                                        t-on-change="(ev) => this.onGrantRoleChange(grant, ev)"
+                                    >
+                                        <option value="view">Viewer</option>
+                                        <option value="edit">Editor</option>
+                                    </select>
+                                    <button
+                                        type="button"
+                                        class="btn btn-sm btn-link text-muted p-1"
+                                        title="Remove access"
+                                        t-on-click="() => this.removeGrant(grant)"
+                                    >
+                                        <i class="oi" data-icon="close"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <div class="fw-semibold mb-2">General Access</div>
+
+                <div class="o_docs_share_access_row">
+                    <div>
+                        <div class="fw-medium">Internal users</div>
+                        <div class="small text-muted" t-out="this.internalHint"/>
+                    </div>
+                    <select
+                        class="o_docs_share_select form-select form-select-sm w-auto"
+                        t-att-value="this.state.accessInternal"
+                        t-on-change="(ev) => this.onAccessInternalChange(ev)"
+                    >
+                        <option value="edit">Editor</option>
+                        <option value="view">Viewer</option>
+                        <option value="none">None</option>
+                    </select>
+                </div>
+
+                <div class="o_docs_share_access_row">
+                    <div>
+                        <div class="fw-medium">Access through link</div>
+                        <div class="small text-muted" t-out="this.linkHint"/>
+                    </div>
+                    <select
+                        class="o_docs_share_select form-select form-select-sm w-auto"
+                        t-att-value="this.state.accessViaLink"
+                        t-on-change="(ev) => this.onAccessLinkChange(ev)"
+                    >
+                        <option value="none">None</option>
+                        <option value="view">Viewer</option>
+                        <option value="edit">Editor</option>
+                    </select>
+                </div>
+
+                <div t-if="this.state.accessViaLink !== 'none'" class="form-check mt-2">
+                    <input
+                        id="docsHiddenLink"
+                        type="checkbox"
+                        class="form-check-input"
+                        t-att-checked="this.state.isHidden"
+                        t-on-change="(ev) => this.onHiddenToggle(ev)"
+                    />
+                    <label class="form-check-label small text-muted" for="docsHiddenLink">
+                        Discoverable only with exact link
+                    </label>
+                </div>
+            </t>
+
+            <t t-set-slot="footer">
+                <t t-if="this.state.mode === 'invite'">
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        t-att-disabled="this.state.saving"
+                        t-on-click="() => this.submitInvites()"
+                    >
+                        Share
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary"
+                        t-on-click="() => this.cancelInviteMode()"
+                    >
+                        Cancel
+                    </button>
+                </t>
+                <t t-elif="this.state.dirty">
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        t-att-disabled="this.state.saving"
+                        t-on-click="() => this.saveChanges()"
+                    >
+                        Save
+                    </button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">
+                        Discard
+                    </button>
+                </t>
+                <t t-else="">
+                    <button type="button" class="btn btn-primary" t-on-click="() => this.props.close()">
+                        Done
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary d-inline-flex align-items-center gap-1"
+                        t-on-click="() => this.copyShareLink()"
+                    >
+                        <i class="oi" data-icon="content_copy"/>
+                        <span>Copy Link</span>
+                    </button>
+                </t>
+            </t>
+        </Dialog>
+    </t>
+</templates>

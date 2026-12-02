@@ -1,0 +1,64 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+/** @odoo-module */
+
+import { Component, onMounted, onWillUnmount, t, useProps } from "@odoo/owl";
+import { Dropdown } from "@web/core/dropdown/dropdown";
+import { DropdownItem } from "@web/core/dropdown/dropdown_item";
+
+export class DocumentsPreviewViewer extends Component {
+    static template = "documents.DocumentsPreviewViewer";
+    static components = { Dropdown, DropdownItem };
+
+    props = useProps({
+        doc: t.object(),
+        rightPanelOpen: t.boolean(),
+        pinnedActions: t.array(),
+        hasPrev: t.boolean(),
+        hasNext: t.boolean(),
+        onClose: t.function(),
+        onPrev: t.function(),
+        onNext: t.function(),
+        onDownload: t.function(),
+        onShare: t.function(),
+        onPinnedAction: t.function(),
+        onQuickAction: t.function(),
+    });
+
+    setup() {
+        this._onKeyDown = (ev) => {
+            if (ev.key === "Escape") {
+                this.props.onClose();
+            } else if (ev.key === "ArrowLeft" && this.props.hasPrev) {
+                this.props.onPrev();
+            } else if (ev.key === "ArrowRight" && this.props.hasNext) {
+                this.props.onNext();
+            }
+        };
+        onMounted(() => window.addEventListener("keydown", this._onKeyDown));
+        onWillUnmount(() => window.removeEventListener("keydown", this._onKeyDown));
+    }
+
+    get isPdf() {
+        const doc = this.props.doc;
+        return (
+            (doc.mimetype || "").includes("pdf") ||
+            (doc.file_extension || "").toLowerCase() === "pdf"
+        );
+    }
+
+    get isImage() {
+        return (this.props.doc.mimetype || "").startsWith("image/");
+    }
+
+    get pdfViewerUrl() {
+        const rawUrl = encodeURIComponent(
+            `/documents/content/${this.props.doc.access_token}`
+        );
+        return `/web/static/lib/pdfjs/web/viewer.html?file=${rawUrl}`;
+    }
+
+    get contentUrl() {
+        return `/documents/content/${this.props.doc.access_token}`;
+    }
+}

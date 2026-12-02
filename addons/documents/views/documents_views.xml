@@ -1,0 +1,180 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Documents Search View -->
+    <record model="ir.ui.view" id="documents_document_view_search">
+        <field name="name">documents.document.search</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+            <search string="Documents">
+                <field name="name"/>
+                <field name="tag_ids"/>
+                <field name="partner_id"/>
+                <field name="owner_id"/>
+                <filter string="My Documents" name="my_documents" domain="[('owner_id', '=', uid)]"/>
+                <filter string="Starred" name="favorites" domain="[('favorited_ids', 'in', [uid])]"/>
+                <filter string="Requested" name="requested" domain="[('type', '=', 'request')]"/>
+                <filter string="PDF / Documents" name="pdf_files" domain="[('mimetype', '=', 'application/pdf')]"/>
+                <separator/>
+                <filter string="Locked" name="locked" domain="[('lock_uid', '!=', False)]"/>
+                <filter string="Trash" name="inactive" domain="[('active', '=', False)]"/>
+                <searchpanel>
+                    <field name="folder_id" string="Folders" enable_counters="0"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <!-- Documents 3-Pane Kanban View -->
+    <record model="ir.ui.view" id="documents_document_view_kanban">
+        <field name="name">documents.document.kanban</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+            <kanban js_class="documents_kanban" class="o_documents_kanban_view">
+                <field name="name"/>
+                <field name="type"/>
+                <field name="folder_id"/>
+                <field name="owner_id"/>
+                <field name="partner_id"/>
+                <field name="tag_ids"/>
+                <field name="is_favorited"/>
+                <field name="lock_uid"/>
+                <field name="file_size"/>
+                <field name="access_token"/>
+                <templates>
+                    <t t-name="card">
+                        <field name="name"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Documents 3-Pane List View -->
+    <record model="ir.ui.view" id="documents_document_view_list">
+        <field name="name">documents.document.list</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+            <list js_class="documents_list" string="Documents" multi_edit="1">
+                <field name="is_favorited" widget="boolean_favorite" nolabel="1"/>
+                <field name="name"/>
+                <field name="folder_id"/>
+                <field name="owner_id" widget="many2one_avatar_user"/>
+                <field name="partner_id"/>
+                <field name="write_date" string="Last Updated on"/>
+                <field name="file_size" string="Size" optional="show"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="url" optional="hide"/>
+                <field name="lock_uid" optional="hide"/>
+                <field name="company_id" optional="hide"/>
+                <field name="create_date" optional="hide"/>
+                <field name="file_extension" optional="hide"/>
+                <field name="res_name" string="Link to" optional="hide"/>
+                <field name="alias_email" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Documents Activity View -->
+    <record model="ir.ui.view" id="documents_document_view_activity">
+        <field name="name">documents.document.activity</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+            <activity js_class="documents_activity" string="Documents">
+                <field name="name"/>
+                <field name="folder_id"/>
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="name" display="full"/>
+                        <field name="folder_id" muted="1"/>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- Folder / URL Quick Creation Form Views -->
+    <record model="ir.ui.view" id="documents_folder_view_form">
+        <field name="name">documents.document.folder.form</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+            <form string="New Folder">
+                <group>
+                    <field name="name" placeholder="Folder Name"/>
+                    <field name="folder_id" string="Parent Folder"/>
+                    <field name="access_internal"/>
+                    <field name="access_via_link"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="type" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Create Folder" special="save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_url_view_form">
+        <field name="name">documents.document.url.form</field>
+        <field name="model">documents.document</field>
+        <field name="arch" type="xml">
+            <form string="Add a Link">
+                <group>
+                    <field name="url" widget="url" placeholder="https://..." required="1"/>
+                    <field name="name" placeholder="Link Name"/>
+                    <field name="folder_id"/>
+                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    <field name="type" invisible="1"/>
+                </group>
+                <footer>
+                    <button string="Add" special="save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Primary Documents Window Actions -->
+    <record model="ir.actions.act_window" id="document_action">
+        <field name="name">Documents</field>
+        <field name="res_model">documents.document</field>
+        <field name="view_mode">kanban,list,activity</field>
+        <field name="path">documents</field>
+        <field name="search_view_id" ref="documents_document_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Upload or drop files here</p>
+            <p>Organize folders, request files, share with internal teams or external partners, and collaborate in real time.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="document_action_portal">
+        <field name="name">Shared Documents</field>
+        <field name="res_model">documents.document</field>
+        <field name="view_mode">kanban,list</field>
+        <field name="path">documents_portal</field>
+    </record>
+
+    <record model="ir.actions.client" id="document_action_preference">
+        <field name="name">Documents</field>
+        <field name="tag">document_action_preference</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_folder_form">
+        <field name="name">New Folder</field>
+        <field name="res_model">documents.document</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="documents_folder_view_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_type': 'folder'}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_url_form">
+        <field name="name">Add a Link</field>
+        <field name="res_model">documents.document</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="documents_url_view_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_type': 'url'}</field>
+    </record>
+</odoo>

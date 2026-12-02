@@ -1,0 +1,695 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="documents.DocumentsPreferencePlaceholder">
+        <div class="o_docs_workspace d-flex align-items-center justify-content-center">
+            <span class="text-muted">Loading Documents...</span>
+        </div>
+    </t>
+
+    <t t-name="documents.DocumentsWorkspaceView">
+        <div class="o_docs_workspace">
+            <!-- Top Control Panel -->
+            <header class="o_docs_topbar">
+                <div class="o_docs_topbar_left">
+                    <Dropdown>
+                        <button type="button" class="btn btn-primary o_docs_new_btn d-inline-flex align-items-center gap-1">
+                            <span>New</span>
+                            <i class="oi" data-icon="arrow_drop_down"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.triggerUpload()">
+                                <i class="oi me-2" data-icon="upload"/>Upload
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.openRequestModal()">
+                                <i class="oi me-2" data-icon="move_to_inbox"/>Request
+                            </DropdownItem>
+                            <DropdownItem onSelected="() => this.openNewLinkModal()">
+                                <i class="oi me-2" data-icon="link"/>Link
+                            </DropdownItem>
+                            <div class="dropdown-divider"/>
+                            <DropdownItem onSelected="() => this.openNewFolderModal()">
+                                <i class="oi me-2" data-icon="create_new_folder"/>Folder
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+
+                    <!-- Mobile Folder Picker Button -->
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary btn-sm d-md-none d-inline-flex align-items-center gap-1"
+                        t-on-click="() => (this.ws.mobileSidebarOpen = !this.ws.mobileSidebarOpen)"
+                    >
+                        <i class="oi" data-icon="folder"/>
+                        <span t-out="this.ws.breadcrumbs.length ? this.ws.breadcrumbs[this.ws.breadcrumbs.length - 1].name : 'Folders'"/>
+                    </button>
+
+                    <!-- Clickable DocumentsBreadcrumbs + Folder Cog -->
+                    <div class="o_docs_breadcrumbs" t-if="this.ws.breadcrumbs.length">
+                        <div class="o_docs_bc_trail" t-if="this.ws.breadcrumbs.length > 1">
+                            <t t-foreach="this.ws.breadcrumbs.slice(0, -1)" t-as="bc" t-key="bc.key">
+                                <button type="button" t-on-click="() => this.selectFolder(bc.key)" t-out="bc.name"/>
+                                <span t-if="!bc_last">/</span>
+                            </t>
+                        </div>
+                        <div class="o_docs_bc_current">
+                            <span t-out="this.ws.breadcrumbs[this.ws.breadcrumbs.length - 1].name"/>
+                            <Dropdown t-if="this.ws.activeFolder">
+                                <button
+                                    type="button"
+                                    class="btn btn-sm p-0 border-0 bg-transparent text-muted"
+                                    title="Folder actions"
+                                >
+                                    <i class="oi" data-icon="more_vert"/>
+                                </button>
+                                <t t-set-slot="content">
+                                    <DropdownItem onSelected="() => this.openShareDialog(this.ws.activeFolder)">Share Folder</DropdownItem>
+                                    <DropdownItem onSelected="() => this.openNewFolderModal()">New Subfolder</DropdownItem>
+                                    <div class="dropdown-divider" t-if="this.ws.allEmbeddedActions.length"/>
+                                    <div class="dropdown-header small" t-if="this.ws.allEmbeddedActions.length">Pin Actions</div>
+                                    <DropdownItem
+                                        t-foreach="this.ws.allEmbeddedActions"
+                                        t-as="emb"
+                                        t-key="emb.id"
+                                        onSelected="() => this.togglePinActionOnActiveFolder(emb.id)"
+                                    >
+                                        <i
+                                            t-if="this.activePinnedActions.some((a) => a.id === emb.id)"
+                                            class="oi me-1 text-success"
+                                            data-icon="check"
+                                        />
+                                        <span t-out="emb.name"/>
+                                    </DropdownItem>
+                                </t>
+                            </Dropdown>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center: SearchBar OR Selection Action Bar (S23) -->
+                <div class="o_docs_topbar_center">
+                    <div t-if="this.ws.selectedIds.length" class="o_docs_selection_bar">
+                        <span class="o_docs_selected_pill">
+                            <span>
+                                <strong t-out="this.ws.selectedIds.length"/> selected
+                            </span>
+                            <button type="button" title="Clear selection" t-on-click="() => this.clearSelection()">
+                                <i class="oi" data-icon="close"/>
+                            </button>
+                        </span>
+
+                        <div class="o_docs_action_strip">
+                            <Dropdown>
+                                <button type="button" class="btn d-inline-flex align-items-center gap-1">
+                                    <i class="oi" data-icon="settings"/>
+                                    <span>Actions</span>
+                                </button>
+                                <t t-set-slot="content">
+                                    <DropdownItem onSelected="() => this.runQuickAction('rename')">Rename</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('move')">Move</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('duplicate')">Duplicate</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('star')">Star / Unstar</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('shortcut')">Create Shortcut</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('copy_link')">Copy Links</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('replace')">Replace / New Version</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('lock')">Lock / Unlock</DropdownItem>
+                                    <div class="dropdown-divider"/>
+                                    <t t-if="this.ws.folderKey === 'TRASH'">
+                                        <DropdownItem onSelected="() => this.runQuickAction('restore')">Restore</DropdownItem>
+                                        <DropdownItem onSelected="() => this.runQuickAction('purge')">Delete Permanently</DropdownItem>
+                                    </t>
+                                    <DropdownItem t-else="" onSelected="() => this.runQuickAction('trash')">Move to Trash</DropdownItem>
+                                </t>
+                            </Dropdown>
+
+                            <button type="button" class="btn" t-on-click="() => this.downloadSelected()">
+                                Download
+                            </button>
+                            <button type="button" class="btn" t-on-click="() => this.openShareDialog()">
+                                Share
+                            </button>
+                            <t t-foreach="this.activePinnedActions" t-as="pact" t-key="pact.id">
+                                <button
+                                    type="button"
+                                    class="btn"
+                                    t-on-click="() => this.runPinnedAction(pact.id)"
+                                    t-out="pact.name"
+                                />
+                            </t>
+                            <Dropdown>
+                                <button type="button" class="btn d-inline-flex align-items-center gap-1">
+                                    <span>More</span>
+                                    <i class="oi" data-icon="arrow_drop_down"/>
+                                </button>
+                                <t t-set-slot="content">
+                                    <DropdownItem onSelected="() => this.runQuickAction('copy_link')">Copy Links</DropdownItem>
+                                    <DropdownItem onSelected="() => this.runQuickAction('lock')">Toggle Lock</DropdownItem>
+                                </t>
+                            </Dropdown>
+                        </div>
+                    </div>
+
+                    <div t-else="" class="o_docs_search_box">
+                        <i class="oi text-muted" data-icon="search"/>
+                        <input
+                            type="text"
+                            placeholder="Search documents..."
+                            t-att-value="this.ws.searchQuery"
+                            t-on-input="(ev) => this.onSearchInput(ev)"
+                        />
+                    </div>
+                </div>
+
+                <!-- Right: Mobile Overflow + Pager + 3-Way View Switcher + Info & tags Toggle -->
+                <div class="o_docs_topbar_right">
+                    <!-- Mobile Overflow Menu -->
+                    <div class="d-md-none">
+                        <Dropdown>
+                            <button type="button" class="btn btn-outline-secondary btn-sm">
+                                <i class="oi" data-icon="more_vert"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <DropdownItem onSelected="() => this.downloadSelected()">Download</DropdownItem>
+                                <DropdownItem onSelected="() => this.openShareDialog()">Share</DropdownItem>
+                                <DropdownItem
+                                    t-foreach="this.activePinnedActions"
+                                    t-as="mact"
+                                    t-key="mact.id"
+                                    onSelected="() => this.runPinnedAction(mact.id)"
+                                >
+                                    <t t-out="mact.name"/>
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
+                    </div>
+
+                    <span class="o_docs_pager_count d-none d-md-inline">
+                        <t t-out="this.ws.totalCount ? `1-${this.ws.totalCount} / ${this.ws.totalCount}` : '0 / 0'"/>
+                    </span>
+
+                    <div class="btn-group btn-group-sm">
+                        <button type="button" class="btn btn-outline-secondary" disabled="disabled" title="Previous">
+                            <i class="oi" data-icon="chevron_left"/>
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary" disabled="disabled" title="Next">
+                            <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                    </div>
+
+                    <div class="btn-group btn-group-sm" role="group" aria-label="View switcher">
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary o_switch_view o_kanban"
+                            t-att-class="{ active: this.ws.viewMode === 'kanban' }"
+                            title="Kanban"
+                            t-on-click="() => this.switchViewMode('kanban')"
+                        >
+                            <i class="oi" data-icon="view_kanban"/>
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary o_switch_view o_list d-none d-md-inline-flex"
+                            t-att-class="{ active: this.ws.viewMode === 'list' }"
+                            title="List"
+                            t-on-click="() => this.switchViewMode('list')"
+                        >
+                            <i class="oi" data-icon="view_list"/>
+                        </button>
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary o_switch_view o_activity d-none d-md-inline-flex"
+                            t-att-class="{ active: this.ws.viewMode === 'activity' }"
+                            title="Activity"
+                            t-on-click="() => this.switchViewMode('activity')"
+                        >
+                            <i class="oi" data-icon="schedule"/>
+                        </button>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="o_docs_info_toggle"
+                        t-att-class="{ o_active: this.ws.rightPanelOpen }"
+                        title="Info &amp; tags"
+                        t-on-click="() => this.toggleRightPanel()"
+                    >
+                        <i class="oi" t-att-data-icon="this.ws.rightPanelOpen ? 'close' : 'info'"/>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 3-Pane Workspace Body -->
+            <div class="o_docs_body">
+                <!-- Pane 1: Left Folder Tree SearchPanel (Folders ONLY) -->
+                <nav class="o_docs_sidebar" t-att-class="{ o_mobile_open: this.ws.mobileSidebarOpen }">
+                    <div
+                        class="o_docs_folder_item"
+                        t-att-class="{ o_active: this.ws.folderKey === 'ALL' }"
+                        t-on-click="() => this.selectFolder('ALL')"
+                    >
+                        <span class="o_docs_folder_caret"/>
+                        <i class="oi o_docs_folder_icon" data-icon="folder_open"/>
+                        <span class="o_docs_folder_label">All</span>
+                    </div>
+
+                    <div
+                        class="o_docs_folder_item mt-1"
+                        t-att-class="{ o_active: this.ws.folderKey === 'COMPANY' }"
+                        t-on-click="() => this.selectFolder('COMPANY')"
+                    >
+                        <span
+                            class="o_docs_folder_caret"
+                            t-on-click.stop="() => (this.ws.companyExpanded = !this.ws.companyExpanded)"
+                        >
+                            <i class="oi" t-att-data-icon="this.ws.companyExpanded ? 'arrow_drop_down' : 'arrow_right'"/>
+                        </span>
+                        <i class="oi o_docs_folder_icon" data-icon="apartment"/>
+                        <span class="o_docs_folder_label">Company</span>
+                    </div>
+
+                    <t t-if="this.ws.companyExpanded">
+                        <t t-foreach="this.companyFolders" t-as="cf" t-key="cf.id">
+                            <div
+                                class="o_docs_folder_item o_child"
+                                t-att-class="{ o_active: this.ws.folderKey === cf.id }"
+                                t-on-click="() => this.selectFolder(cf.id)"
+                                t-on-dragover.prevent=""
+                                t-on-drop="(ev) => this.onDropOnFolder(cf.id, ev)"
+                            >
+                                <span class="o_docs_folder_caret">
+                                    <i t-if="cf.has_children" class="oi" data-icon="arrow_right"/>
+                                </span>
+                                <span class="o_docs_folder_label" t-out="cf.name"/>
+                            </div>
+                            <t t-foreach="this.getChildFolders(cf.id)" t-as="subf" t-key="subf.id">
+                                <div
+                                    class="o_docs_folder_item o_subchild"
+                                    t-att-class="{ o_active: this.ws.folderKey === subf.id }"
+                                    t-on-click="() => this.selectFolder(subf.id)"
+                                    t-on-dragover.prevent=""
+                                    t-on-drop="(ev) => this.onDropOnFolder(subf.id, ev)"
+                                >
+                                    <span class="o_docs_folder_label" t-out="subf.name"/>
+                                </div>
+                            </t>
+                        </t>
+                    </t>
+
+                    <div
+                        class="o_docs_folder_item mt-1"
+                        t-att-class="{ o_active: this.ws.folderKey === 'MY' }"
+                        t-on-click="() => this.selectFolder('MY')"
+                    >
+                        <span class="o_docs_folder_caret"/>
+                        <i class="oi o_docs_folder_icon" data-icon="dns"/>
+                        <span class="o_docs_folder_label">My Drive</span>
+                    </div>
+
+                    <t t-if="this.ws.myDriveExpanded">
+                        <div
+                            t-foreach="this.myDriveFolders"
+                            t-as="mf"
+                            t-key="mf.id"
+                            class="o_docs_folder_item o_child"
+                            t-att-class="{ o_active: this.ws.folderKey === mf.id }"
+                            t-on-click="() => this.selectFolder(mf.id)"
+                            t-on-dragover.prevent=""
+                            t-on-drop="(ev) => this.onDropOnFolder(mf.id, ev)"
+                        >
+                            <span class="o_docs_folder_label" t-out="mf.name"/>
+                        </div>
+                    </t>
+
+                    <div class="o_docs_sidebar_sep"/>
+
+                    <div
+                        class="o_docs_folder_item"
+                        t-att-class="{ o_active: this.ws.folderKey === 'SHARED' }"
+                        t-on-click="() => this.selectFolder('SHARED')"
+                    >
+                        <span class="o_docs_folder_caret"/>
+                        <i class="oi o_docs_folder_icon" data-icon="group"/>
+                        <span class="o_docs_folder_label">Shared with me</span>
+                    </div>
+
+                    <div
+                        class="o_docs_folder_item"
+                        t-att-class="{ o_active: this.ws.folderKey === 'RECENT' }"
+                        t-on-click="() => this.selectFolder('RECENT')"
+                    >
+                        <span class="o_docs_folder_caret"/>
+                        <i class="oi o_docs_folder_icon" data-icon="schedule"/>
+                        <span class="o_docs_folder_label">Recent</span>
+                    </div>
+
+                    <div class="o_docs_sidebar_sep"/>
+
+                    <div
+                        class="o_docs_folder_item"
+                        t-att-class="{ o_active: this.ws.folderKey === 'TRASH' }"
+                        t-on-click="() => this.selectFolder('TRASH')"
+                    >
+                        <span class="o_docs_folder_caret"/>
+                        <i class="oi o_docs_folder_icon" data-icon="delete"/>
+                        <span class="o_docs_folder_label">Trash</span>
+                    </div>
+                </nav>
+
+                <!-- Pane 2: Center Workspace -->
+                <main
+                    class="o_docs_center"
+                    t-att-class="{
+                        o_drop_active: this.ws.dropState === 'active',
+                        o_drop_forbidden: this.ws.dropState === 'forbidden',
+                    }"
+                    t-on-dragover="(ev) => this.onDragOverCenter(ev)"
+                    t-on-dragleave="(ev) => this.onDragLeaveCenter(ev)"
+                    t-on-drop="(ev) => this.onDropCenter(ev)"
+                >
+                    <!-- Kanban View (S22 / S23 / S28 / S29) -->
+                    <t t-if="this.ws.viewMode === 'kanban'">
+                        <t t-if="this.ws.subfolders.length">
+                            <h6 class="o_docs_section_title">Folders</h6>
+                            <div class="o_docs_folder_grid">
+                                <div
+                                    t-foreach="this.ws.subfolders"
+                                    t-as="fld"
+                                    t-key="fld.id"
+                                    class="o_docs_folder_tile"
+                                    t-att-class="{ o_selected: this.isSelected(fld.id) }"
+                                    t-on-click="(ev) => this.onCardBodyClick(fld, ev)"
+                                    t-on-dblclick="() => this.selectFolder(fld.id)"
+                                >
+                                    <i class="oi text-secondary" data-icon="folder"/>
+                                    <span class="fw-medium text-truncate" t-out="fld.name"/>
+                                </div>
+                            </div>
+                        </t>
+
+                        <t t-if="this.ws.files.length">
+                            <h6 t-if="this.ws.subfolders.length" class="o_docs_section_title">Files</h6>
+                            <div class="o_docs_file_grid">
+                                <article
+                                    t-foreach="this.ws.files"
+                                    t-as="doc"
+                                    t-key="doc.id"
+                                    class="o_docs_file_card"
+                                    t-att-class="{
+                                        o_selected: this.isSelected(doc.id),
+                                        o_multipage: doc.is_multipage,
+                                    }"
+                                    draggable="true"
+                                    t-on-dragstart="(ev) => this.onDragStartDoc(doc, ev)"
+                                >
+                                    <div
+                                        class="o_docs_card_preview"
+                                        t-att-class="{
+                                            o_is_request: doc.type === 'request',
+                                            o_is_paper: doc.type !== 'request',
+                                        }"
+                                        t-on-click="(ev) => this.onPreviewClick(doc, ev)"
+                                    >
+                                        <t t-if="doc.type === 'request'">
+                                            <i class="oi o_docs_req_upload_icon" data-icon="upload"/>
+                                        </t>
+                                        <t t-elif="doc.has_thumbnail">
+                                            <img
+                                                class="o_docs_thumb_img"
+                                                t-attf-src="/documents/thumbnail/#{doc.access_token}"
+                                                t-att-alt="doc.name"
+                                            />
+                                        </t>
+                                        <t t-else="">
+                                            <i class="oi fs-1 text-secondary opacity-50" data-icon="description"/>
+                                        </t>
+
+                                        <button
+                                            t-if="doc.type !== 'request'"
+                                            type="button"
+                                            class="o_docs_star_btn"
+                                            t-att-class="{ o_starred: doc.is_favorited }"
+                                            title="Star document"
+                                            t-on-click.stop="(ev) => this.toggleStar(doc, ev)"
+                                        >
+                                            <i class="oi" t-att-data-icon="doc.is_favorited ? 'star' : 'star_border'"/>
+                                        </button>
+                                    </div>
+
+                                    <div
+                                        class="o_docs_card_body"
+                                        t-on-click="(ev) => this.onCardBodyClick(doc, ev)"
+                                    >
+                                        <div class="o_docs_card_title_row">
+                                            <div class="o_docs_card_title_col">
+                                                <div class="o_docs_card_name" t-out="doc.name"/>
+                                                <div t-if="doc.type === 'request'" class="o_docs_card_subtitle">
+                                                    Requested Document
+                                                </div>
+                                            </div>
+                                            <div class="o_docs_card_icons">
+                                                <i
+                                                    t-if="doc.lock_uid"
+                                                    class="oi text-warning"
+                                                    data-icon="lock"
+                                                    t-att-title="'Locked by ' + doc.lock_user_name"
+                                                />
+                                                <i
+                                                    t-if="doc.shortcut_document_id"
+                                                    class="oi text-muted"
+                                                    data-icon="shortcut"
+                                                    title="Shortcut"
+                                                />
+                                                <img
+                                                    t-if="doc.owner_id"
+                                                    class="o_docs_avatar_xs"
+                                                    t-attf-src="/web/image/res.users/#{doc.owner_id}/avatar_128"
+                                                    t-att-alt="doc.owner_name"
+                                                    t-att-title="doc.owner_name"
+                                                />
+                                                <i
+                                                    t-if="doc.has_upload_activity"
+                                                    class="oi o_docs_upload_ok"
+                                                    data-icon="upload"
+                                                    title="Upload activity pending"
+                                                />
+                                                <i
+                                                    t-else=""
+                                                    class="oi o_docs_clock_icon"
+                                                    data-icon="schedule"
+                                                    title="Activities"
+                                                />
+                                            </div>
+                                        </div>
+
+                                        <div t-if="doc.tags.length" class="o_docs_tag_list">
+                                            <span
+                                                t-foreach="doc.tags"
+                                                t-as="tg"
+                                                t-key="tg.id"
+                                                t-attf-class="o_docs_tag_pill o_color_#{tg.color}"
+                                                t-out="tg.name"
+                                            />
+                                        </div>
+                                    </div>
+                                </article>
+                            </div>
+                        </t>
+
+                        <div
+                            t-if="!this.ws.loading and !this.allItems.length"
+                            class="text-center text-muted py-5"
+                        >
+                            <i class="oi fs-1 opacity-50 mb-2 d-block" data-icon="cloud_upload"/>
+                            <div class="fw-semibold">No documents in this folder</div>
+                            <div class="small">Drop files here or use the New button to upload or request a file.</div>
+                        </div>
+                    </t>
+
+                    <!-- List View (S24) -->
+                    <t t-elif="this.ws.viewMode === 'list'">
+                        <div class="o_docs_list_wrap">
+                            <table class="o_docs_list_table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 32px;">
+                                            <input
+                                                type="checkbox"
+                                                class="form-check-input"
+                                                t-att-checked="this.allItems.length and this.ws.selectedIds.length === this.allItems.length"
+                                                t-on-change="(ev) => this.toggleSelectAll(ev)"
+                                            />
+                                        </th>
+                                        <th style="width: 26px;"/>
+                                        <th style="width: 28px;"/>
+                                        <th style="width: 24%;">Name</th>
+                                        <th style="width: 11%;">Folder</th>
+                                        <th style="width: 17%;">Owner</th>
+                                        <th style="width: 20%;">Contact</th>
+                                        <th style="width: 22%;">Last Updated on</th>
+                                        <th t-if="this.ws.showExtraCols" style="width: 68px;">Size</th>
+                                        <th class="text-end" style="width: 30px;">
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm p-0 border-0 bg-transparent text-muted"
+                                                title="Toggle optional columns"
+                                                t-on-click="() => (this.ws.showExtraCols = !this.ws.showExtraCols)"
+                                            >
+                                                <i class="oi" data-icon="tune"/>
+                                            </button>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        t-foreach="this.allItems"
+                                        t-as="item"
+                                        t-key="item.id"
+                                        t-att-class="{
+                                            o_selected: this.isSelected(item.id),
+                                            o_focused: this.focusedDoc and this.focusedDoc.id === item.id,
+                                        }"
+                                        t-on-click="(ev) => this.onCardBodyClick(item, ev)"
+                                    >
+                                        <td>
+                                            <input
+                                                type="checkbox"
+                                                class="form-check-input"
+                                                t-att-checked="this.isSelected(item.id)"
+                                                t-on-click.stop="(ev) => this.toggleRowCheckbox(item, ev)"
+                                            />
+                                        </td>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm p-0 border-0 bg-transparent"
+                                                t-att-class="item.is_favorited ? 'text-warning' : 'text-muted'"
+                                                t-on-click.stop="(ev) => this.toggleStar(item, ev)"
+                                            >
+                                                <i class="oi" t-att-data-icon="item.is_favorited ? 'star' : 'star_border'"/>
+                                            </button>
+                                        </td>
+                                        <td>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm p-0 border-0 bg-transparent"
+                                                t-on-click.stop="(ev) => this.onPreviewClick(item, ev)"
+                                            >
+                                                <i
+                                                    t-if="item.type === 'folder'"
+                                                    class="oi text-secondary"
+                                                    data-icon="folder"
+                                                />
+                                                <i
+                                                    t-elif="item.type === 'request'"
+                                                    class="oi text-secondary"
+                                                    data-icon="upload"
+                                                />
+                                                <i
+                                                    t-else=""
+                                                    class="oi o_docs_pdf_badge"
+                                                    data-icon="picture_as_pdf"
+                                                />
+                                            </button>
+                                        </td>
+                                        <td class="fw-medium" t-out="item.name"/>
+                                        <td t-out="item.folder_name"/>
+                                        <td>
+                                            <div t-if="item.owner_id" class="d-inline-flex align-items-center gap-2">
+                                                <img
+                                                    t-attf-src="/web/image/res.users/#{item.owner_id}/avatar_128"
+                                                    style="width: 20px; height: 20px; border-radius: 4px; object-fit: cover;"
+                                                    t-att-alt="item.owner_name"
+                                                />
+                                                <span t-out="item.owner_name"/>
+                                            </div>
+                                        </td>
+                                        <td t-out="item.partner_name"/>
+                                        <td t-out="item.write_date_label"/>
+                                        <td t-if="this.ws.showExtraCols" t-out="item.size_label"/>
+                                        <td class="text-end">
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm p-0 border-0 bg-transparent text-muted"
+                                                title="Share"
+                                                t-on-click.stop="() => this.openShareDialog(item)"
+                                            >
+                                                <i class="oi" data-icon="share"/>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+
+                    <!-- Activity View -->
+                    <t t-else="">
+                        <div class="o_docs_list_wrap">
+                            <table class="o_docs_list_table">
+                                <thead>
+                                    <tr>
+                                        <th>Document</th>
+                                        <th>Folder</th>
+                                        <th>Upload Document</th>
+                                        <th>Contact</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        t-foreach="this.allItems"
+                                        t-as="aitem"
+                                        t-key="aitem.id"
+                                        t-on-click="(ev) => this.onCardBodyClick(aitem, ev)"
+                                    >
+                                        <td class="fw-medium" t-out="aitem.name"/>
+                                        <td t-out="aitem.folder_name"/>
+                                        <td>
+                                            <span
+                                                t-if="aitem.has_upload_activity"
+                                                class="badge text-bg-success"
+                                                t-out="aitem.activity_summary or 'Upload requested'"
+                                            />
+                                            <span t-else="" class="text-muted small">—</span>
+                                        </td>
+                                        <td t-out="aitem.partner_name"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </main>
+
+                <!-- Pane 3: Right-Hand Details + Chatter Panel -->
+                <DocumentsDetailsPanel
+                    t-if="this.ws.rightPanelOpen"
+                    doc="this.focusedDoc"
+                    folders="this.ws.folderTree"
+                    tags="this.ws.tags"
+                    partners="this.ws.partners"
+                    users="this.ws.users"
+                    companies="this.ws.companies"
+                    onUpdated="() => this.loadWorkspace()"
+                    onOpenRecord="(d) => this.openLinkedRecord(d)"
+                    onOpenLinkWizard="(d) => this.openLinkWizard(d)"
+                />
+            </div>
+
+            <!-- Side-by-Side Non-Modal Preview Viewer (S25) -->
+            <DocumentsPreviewViewer
+                t-if="this.previewDoc"
+                doc="this.previewDoc"
+                rightPanelOpen="this.ws.rightPanelOpen"
+                pinnedActions="this.activePinnedActions"
+                hasPrev="this.previewIndex > 0"
+                hasNext="this.previewIndex >= 0 and this.previewIndex &lt; this.ws.files.length - 1"
+                onClose="() => this.closePreview()"
+                onPrev="() => this.prevPreview()"
+                onNext="() => this.nextPreview()"
+                onDownload="() => this.downloadSelected(this.previewDoc)"
+                onShare="() => this.openShareDialog(this.previewDoc)"
+                onPinnedAction="(aid) => this.runPinnedAction(aid)"
+                onQuickAction="(act) => this.runQuickAction(act, this.previewDoc)"
+            />
+        </div>
+    </t>
+</templates>

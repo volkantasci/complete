@@ -1,0 +1,19 @@
+id,name,model_id,group_id/id,operation,domain
+access_documents_document_company,documents.document company,documents.document,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_documents_document_internal,documents.document internal,documents.document,base.group_user,crud,
+access_documents_document_manager,documents.document manager,documents.document,group_documents_manager,crud,
+access_documents_document_portal,documents.document portal,documents.document,base.group_portal,r,"[('access_ids.partner_id', '=', user.partner_id.id)]"
+access_documents_tag_internal,documents.tag internal,documents.tag,base.group_user,r,
+access_documents_tag_user,documents.tag user,documents.tag,group_documents_user,cru,
+access_documents_tag_manager,documents.tag manager,documents.tag,group_documents_manager,crud,
+access_documents_access_internal,documents.access internal,documents.access,base.group_user,crud,
+access_documents_access_portal,documents.access portal,documents.access,base.group_portal,r,"[('partner_id', '=', user.partner_id.id)]"
+access_documents_access_tracking_internal,documents.access.tracking internal,documents.access.tracking,base.group_user,cru,
+access_documents_access_tracking_manager,documents.access.tracking manager,documents.access.tracking,group_documents_manager,crud,
+access_res_group_functional_internal,res.group.functional internal,res.group.functional,base.group_user,r,
+access_res_group_functional_manager,res.group.functional manager,res.group.functional,group_documents_manager,crud,
+access_documents_sharing_internal,documents.sharing internal,documents.sharing,base.group_user,crud,
+access_documents_sharing_access_internal,documents.sharing.access internal,documents.sharing.access,base.group_user,crud,
+access_documents_request_wizard_internal,documents.request_wizard internal,documents.request_wizard,base.group_user,crud,
+access_documents_operation_internal,documents.operation internal,documents.operation,base.group_user,crud,
+access_documents_link_wizard_internal,documents.link_to_record_wizard internal,documents.link_to_record_wizard,base.group_user,crud,

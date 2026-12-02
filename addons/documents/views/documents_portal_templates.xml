@@ -1,0 +1,77 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="portal_documents_page" name="My Documents">
+        <t t-call="portal.portal_layout">
+            <div class="container py-4">
+                <h3 class="mb-3">Shared Documents</h3>
+                <t t-if="not documents">
+                    <div class="alert alert-info">No documents have been shared with you yet.</div>
+                </t>
+                <t t-else="">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Updated</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="documents" t-as="doc">
+                                    <td><t t-esc="doc.name"/></td>
+                                    <td class="text-capitalize"><t t-esc="doc.type"/></td>
+                                    <td><t t-esc="doc.write_date"/></td>
+                                    <td class="text-end">
+                                        <a t-attf-href="/documents/#{doc.access_token}" class="btn btn-sm btn-outline-primary">Open</a>
+                                        <a t-if="doc.type == 'binary'" t-attf-href="/documents/content/#{doc.access_token}?download=1" class="btn btn-sm btn-primary ms-1">Download</a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+
+    <template id="public_share_page" name="Shared Document">
+        <t t-call="web.frontend_layout">
+            <div class="container py-5" style="max-width: 780px;">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h3 class="mb-0"><t t-esc="document.name"/></h3>
+                            <a t-if="document.type == 'binary'" t-attf-href="/documents/content/#{token}?download=1" class="btn btn-primary">Download</a>
+                        </div>
+                        <t t-if="document.type == 'request'">
+                            <p class="text-muted">Upload the requested file directly below.</p>
+                            <form t-attf-action="/documents/upload/#{token}" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+                                <input type="file" name="ufile" class="form-control" required="required"/>
+                                <button type="submit" class="btn btn-primary">Upload</button>
+                            </form>
+                        </t>
+                        <t t-elif="document.type == 'folder'">
+                            <ul class="list-group">
+                                <li t-foreach="children" t-as="child" class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span t-esc="child.name"/>
+                                    <a t-if="child.type == 'binary'" t-attf-href="/documents/content/#{child.access_token}?download=1" class="btn btn-sm btn-outline-primary">Download</a>
+                                </li>
+                            </ul>
+                        </t>
+                        <t t-elif="document.type == 'url'">
+                            <a t-att-href="document.url" target="_blank" rel="noopener" class="btn btn-outline-primary">
+                                Open External Link: <t t-esc="document.url"/>
+                            </a>
+                        </t>
+                        <t t-else="">
+                            <p class="text-muted mb-0">Ready for preview or download.</p>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
