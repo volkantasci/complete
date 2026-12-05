@@ -548,10 +548,12 @@ class TestPlanningUI(HttpCase):
         return target ? target.querySelector(".o_planning_row_avatar") : null;
     }, "UI Employee row avatar");
     avatar.click();
-    const card = await waitFor(
-        () => document.querySelector(".o_avatar_card"),
-        "Resource AvatarCard popover"
-    );
+    const card = await waitFor(() => {
+        const el = document.querySelector(".o_avatar_card");
+        return el && (el.textContent.includes("Roles") || el.textContent.includes("Developer"))
+            ? el
+            : null;
+    }, "Resource AvatarCard popover with planning roles");
     assertNoFaIcons();
     if (!card.textContent.includes("Roles") && !card.textContent.includes("Developer")) {
         throw new Error("AvatarCard missing planning roles: " + card.textContent);
