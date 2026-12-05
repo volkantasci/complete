@@ -24,6 +24,17 @@
         </xpath>
     </t>
 
+    <!-- Green WhatsApp Overlay Badge on Discuss Avatars (Sidebar, Desktop & Mobile Headers) -->
+    <t t-inherit="mail.ThreadIcon" t-inherit-mode="extension">
+        <xpath expr="//t[@name='extra']" position="inside">
+            <div t-if="this.channel?.channel_type === 'whatsapp'"
+                 class="o_whatsapp_avatar_badge d-flex align-items-center justify-content-center rounded-circle bg-view"
+                 title="WhatsApp">
+                <i class="oi text-success" data-icon="oi_whatsapp" role="img" aria-label="WhatsApp"/>
+            </div>
+        </xpath>
+    </t>
+
     <!-- Color-Coded WhatsApp Delivery Status Icon on Messages (Chatter & Discuss) -->
     <t t-inherit="mail.Message.notification" t-inherit-mode="extension">
         <xpath expr="//div[1]" position="before">

@@ -549,6 +549,7 @@ class WhatsAppTemplate(models.Model):
             "res_id": preview.id,
             "view_mode": "form",
             "target": "new",
+            "context": {"dialog_size": "medium"},
         }
 
     def get_template_demo_values(self):

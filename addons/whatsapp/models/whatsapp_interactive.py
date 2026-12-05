@@ -238,6 +238,7 @@ class WhatsAppInteractive(models.Model):
             "res_id": preview.id,
             "view_mode": "form",
             "target": "new",
+            "context": {"dialog_size": "medium"},
         }
 
 

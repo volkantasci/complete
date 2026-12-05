@@ -12,7 +12,7 @@ public_sources:
 implementer_sessions:
   - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
 overlap:
-  ratio: 0.0475
+  ratio: 0.0470
   longest_run: 3
   reviewed_matches:
     - category: spec-mandated model, field, method, route, and action identifiers (model.md)

@@ -31,7 +31,7 @@
                         Location Pin
                     </div>
                     <div t-elif="header_type == 'text' and header_text" class="o_whatsapp_bubble_header fw-bold mb-2">
-                        <t t-out="header_text"/>
+                        <strong t-out="header_text"/>
                     </div>
 
                     <!-- Formatted Body -->

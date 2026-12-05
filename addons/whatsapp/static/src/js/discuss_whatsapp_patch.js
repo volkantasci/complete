@@ -5,6 +5,7 @@ import { Composer } from "@mail/core/common/composer";
 import { registerComposerAction } from "@mail/core/common/composer_actions";
 import { Message } from "@mail/core/common/message_model";
 import { ThreadIcon } from "@mail/core/common/thread_icon";
+import { Thread } from "@mail/core/common/thread_model";
 import {
     MENU_TABS,
     MessagingMenu,
@@ -70,7 +71,15 @@ patch(MessagingMenu.prototype, {
     },
 });
 
-// 2. DiscussChannel WhatsApp Fields & Leave Support
+function excludeWhatsAppContactMember(channel, members) {
+    if (!isWhatsAppChannelRecord(channel) || !channel.whatsapp_partner_id) {
+        return members;
+    }
+    const contactPartnerId = channel.whatsapp_partner_id.id;
+    return members.filter((m) => !m.partner_id || m.partner_id.id !== contactPartnerId);
+}
+
+// 2. DiscussChannel WhatsApp Fields, Member List, Avatar & Badge Support
 patch(DiscussChannel.prototype, {
     setup() {
         super.setup(...arguments);
@@ -86,11 +95,32 @@ patch(DiscussChannel.prototype, {
     get allowedToLeaveChannelTypes() {
         return super.allowedToLeaveChannelTypes.concat(["whatsapp"]);
     },
+    get chatChannelTypes() {
+        return super.chatChannelTypes.concat(["whatsapp"]);
+    },
+    get memberListTypes() {
+        return super.memberListTypes.concat(["whatsapp"]);
+    },
+    showThreadIcon(opts) {
+        if (isWhatsAppChannelRecord(this)) {
+            return true;
+        }
+        return super.showThreadIcon(opts);
+    },
     get avatarUrl() {
         if (isWhatsAppChannelRecord(this) && this.whatsapp_partner_id) {
             return this.whatsapp_partner_id.avatarUrl;
         }
         return super.avatarUrl;
+    },
+});
+
+// 2b. Thread Preview Message: Include whatsapp_message so sidebar rows show excerpt & time
+patch(Thread.prototype, {
+    get newestPersistentCommentOfAllMessages() {
+        return this.newestPersistentAllMessages.find(
+            (msg) => msg.message_type === "comment" || msg.message_type === "whatsapp_message"
+        );
     },
 });
 
@@ -153,12 +183,17 @@ patch(ThreadIcon.prototype, {
     },
 });
 
-// 5. Right-hand MEMBERS Panel: Separate "WHATSAPP USER" Section
+// 5. Right-hand MEMBERS Panel: Separate "WHATSAPP USER" Section without duplicating contact
+for (const cat of MEMBER_CATEGORIES) {
+    const baseGetMembers = cat.getMembers;
+    cat.getMembers = (channel) => excludeWhatsAppContactMember(channel, baseGetMembers(channel));
+}
 MEMBER_CATEGORIES.push({
-    sequence: 10,
+    sequence: 40,
+    showCount: false,
     label: _t("WhatsApp User"),
     getMembers: (channel) => {
-        if (channel.channel_type !== "whatsapp" || !channel.whatsapp_partner_id) {
+        if (!isWhatsAppChannelRecord(channel) || !channel.whatsapp_partner_id) {
             return [];
         }
         return channel.channel_member_ids.filter(

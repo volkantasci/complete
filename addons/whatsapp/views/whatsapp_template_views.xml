@@ -149,22 +149,22 @@
 
                     <group>
                         <group>
-                            <field name="wa_account_id"/>
-                            <field name="model_id"/>
-                            <field name="use_default_recipient" string="Default Recipient"/>
-                            <field name="phone_field" invisible="use_default_recipient"/>
-                            <field name="template_type" string="Category"/>
+                            <field name="wa_account_id" readonly="status != 'draft'"/>
+                            <field name="model_id" readonly="status != 'draft'"/>
+                            <field name="use_default_recipient" string="Default Recipient" readonly="status != 'draft'"/>
+                            <field name="phone_field" invisible="use_default_recipient" readonly="status != 'draft'"/>
+                            <field name="template_type" string="Category" readonly="status != 'draft'"/>
                             <field name="allowed_user_ids" placeholder="Accessible to all Users" widget="many2many_tags"/>
-                            <field name="variable_type"/>
+                            <field name="variable_type" readonly="status != 'draft'"/>
                         </group>
                         <group>
-                            <field name="template_name"/>
-                            <field name="lang_code"/>
-                            <field name="header_type"/>
-                            <field name="header_text" invisible="header_type != 'text'"/>
+                            <field name="template_name" readonly="status != 'draft'"/>
+                            <field name="lang_code" readonly="status != 'draft'"/>
+                            <field name="header_type" readonly="status != 'draft'"/>
+                            <field name="header_text" invisible="header_type != 'text'" readonly="status != 'draft'"/>
                             <field name="header_attachment_id" invisible="header_type in ('none', 'text', 'location')"/>
                             <field name="report_id" invisible="header_type != 'document'"/>
-                            <field name="footer_text"/>
+                            <field name="footer_text" readonly="status != 'draft'"/>
                             <field name="quality_score" string="Quality" widget="priority" readonly="1"/>
                         </group>
                     </group>
@@ -172,6 +172,7 @@
                     <notebook>
                         <page string="Body" name="body">
                             <field name="body"
+                                   readonly="status != 'draft'"
                                    placeholder="Write your message using {{1}}, {{2}} or {{name}} placeholders and *bold*, _italic_, ~strike~ formatting..."/>
                         </page>
                         <page string="Buttons" name="buttons">
