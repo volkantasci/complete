@@ -7,7 +7,6 @@ import { Dialog } from "@web/core/dialog/dialog";
 import { _t } from "@web/core/l10n/translation";
 import { useService } from "@web/core/utils/hooks";
 import { session } from "@web/session";
-import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog";
 
 export class AddStreamDialog extends Component {
     static template = "social.AddStreamDialog";
@@ -16,7 +15,7 @@ export class AddStreamDialog extends Component {
     props = useProps({
         close: t.function(),
         isSocialManager: t.boolean().optional(false),
-        onStreamAdded: t.function().optional(),
+        onSelectExistingAccount: t.function().optional(),
         onAccountsChanged: t.function().optional(),
     });
 
@@ -24,7 +23,6 @@ export class AddStreamDialog extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.dialog = useService("dialog");
-        this.notification = useService("notification");
 
         const userCompanies = session.user_companies || {};
         this.state = proxy({
@@ -93,37 +91,10 @@ export class AddStreamDialog extends Component {
     }
 
     onSelectAccount(account) {
-        const mediaId = Array.isArray(account.media_id) ? account.media_id[0] : account.media_id;
         this.props.close();
-        this.dialog.add(FormViewDialog, {
-            resModel: "social.stream",
-            title: _t("Add a Stream"),
-            context: {
-                default_account_id: account.id,
-                default_media_id: mediaId,
-            },
-            onRecordSaved: async (record) => {
-                const streamId = record.resId;
-                let hasPosts = true;
-                if (streamId) {
-                    const rows = await this.orm.read("social.stream", [streamId], [
-                        "stream_post_ids",
-                    ]);
-                    hasPosts = Boolean(rows[0]?.stream_post_ids?.length);
-                }
-                if (!hasPosts) {
-                    this.notification.add(
-                        _t(
-                            "Stream created! It will appear in your Feed automatically as soon as posts arrive."
-                        ),
-                        { type: "success" }
-                    );
-                }
-                if (this.props.onStreamAdded) {
-                    await this.props.onStreamAdded(hasPosts);
-                }
-            },
-        });
+        if (this.props.onSelectExistingAccount) {
+            this.props.onSelectExistingAccount(account);
+        }
     }
 
     onDeleteAccount(ev, account) {

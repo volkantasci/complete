@@ -107,15 +107,15 @@
         gap: 16px;
         overflow-x: auto;
         flex: 1 1 auto;
-    }
 
-    .o_kanban_group {
-        width: 310px;
-        min-width: 310px;
-        max-width: 310px;
-        flex: 0 0 310px;
-        background-color: var(--Social__surface-canvas);
-        padding: 0 4px;
+        .o_kanban_group {
+            width: 310px;
+            min-width: 310px;
+            max-width: 310px;
+            flex: 0 0 310px;
+            background-color: var(--Social__surface-canvas);
+            padding: 0 4px;
+        }
     }
 
     .o_kanban_header_title {
@@ -603,7 +603,7 @@
         flex: 0 0 248px;
     }
 
-    .o_social_stream_post_kanban .o_kanban_group {
+    .o_social_stream_post_kanban .o_kanban_renderer.o_kanban_grouped .o_kanban_group {
         width: 84vw;
         min-width: 84vw;
         max-width: 320px;
