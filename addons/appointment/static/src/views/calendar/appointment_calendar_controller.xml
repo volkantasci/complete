@@ -1,0 +1,107 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="appointment.AttendeeCalendarController"
+       t-inherit="calendar.AttendeeCalendarController"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_calendar_container')]" position="attributes">
+            <attribute name="t-att-class">this.appointmentState.slotEditMode ? 'o_appointment_slot_picking_mode' : ''</attribute>
+        </xpath>
+
+        <xpath expr="//button[hasclass('o-calendar-button-new')]" position="after">
+            <button t-if="this.showAddClosingDayButton"
+                    type="button"
+                    class="btn btn-secondary o_appointment_add_closing_day ms-1"
+                    t-on-click="this.onAddClosingDayCalendar">
+                Add Closing Day
+            </button>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_calendar_sidebar_controller')]" position="inside">
+            <t t-if="!this.appointmentState.slotEditMode">
+                <Dropdown menuClass="'o_appointment_share_menu'">
+                    <button type="button" class="btn btn-outline-primary o_appointment_share_dropdown_btn d-inline-flex align-items-center gap-1">
+                        <span>Share</span>
+                        <i class="oi" data-icon="arrow_drop_down"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <DropdownItem onSelected="() => this.onShareMyAvailabilities()">
+                            My availabilities
+                        </DropdownItem>
+                        <DropdownItem onSelected="() => this.onShareOneTimeLink()">
+                            One-time link
+                        </DropdownItem>
+                        <DropdownItem onSelected="() => this.onShareNewAppointment()">
+                            New Appointment
+                        </DropdownItem>
+                    </t>
+                </Dropdown>
+            </t>
+        </xpath>
+    </t>
+
+    <t t-name="appointment.AttendeeCalendarSidePanel"
+       t-inherit="calendar.AttendeeCalendarSidePanel"
+       t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_calendar_sidepanel_content')]" position="inside">
+            <!-- Interactive Time Slots Panel (Slot-Picking Mode) -->
+            <div t-if="this.appointmentState and this.appointmentState.slotEditMode"
+                 class="o_appointment_time_slots_panel mt-3 pt-3 border-top">
+                <div class="fw-semibold mb-1">Time Slots</div>
+                <div class="small text-body mb-2 text-truncate"
+                     t-out="this.appointmentState.editAppointment?.name || 'My Availabilities'"/>
+                <div t-if="this.appointmentState.editAppointment?.tz_mismatch"
+                     class="alert alert-warning py-1 px-2 small mb-2">
+                    Appointment timezone (<t t-out="this.appointmentState.editAppointment.appointment_tz"/>) differs from your timezone.
+                </div>
+                <div class="d-flex flex-nowrap gap-1">
+                    <button type="button"
+                            class="btn btn-sm btn-secondary px-2 text-nowrap o_appointment_save_copy_url_btn d-inline-flex align-items-center gap-1"
+                            t-on-click="this.appointmentCallbacks.onSaveAndCopySlotUrl">
+                        <i class="oi" data-icon="check"/>
+                        <span>Save &amp; copy URL</span>
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-secondary px-2 text-nowrap o_appointment_slot_options_btn d-inline-flex align-items-center gap-1"
+                            t-on-click="this.appointmentCallbacks.onOpenSlotOptions">
+                        <i class="oi" data-icon="edit"/>
+                        <span>Options</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Booking Pages Section (Default Calendar Mode) -->
+            <div t-elif="this.appointmentState and this.appointmentState.bookingPages.length"
+                 class="o_appointment_booking_pages_section mt-3 pt-3 border-top">
+                <div class="d-flex align-items-center justify-content-between mb-2 o_appointment_bp_header"
+                     t-on-click="this.toggleBookingPages">
+                    <span class="fw-semibold">Booking Pages</span>
+                    <i class="oi" t-att-data-icon="this.appointmentState.bookingPagesOpen ? 'arrow_drop_down' : 'arrow_right'"/>
+                </div>
+                <div t-if="this.appointmentState.bookingPagesOpen" class="d-flex flex-column gap-1">
+                    <t t-foreach="this.appointmentState.bookingPages" t-as="bp" t-key="bp.id">
+                        <div class="o_appointment_bp_item d-flex align-items-center justify-content-between py-1 px-1 rounded"
+                             t-att-class="{ 'o_bp_active': this.appointmentState.activeOverlayTypeId === bp.id }">
+                            <button type="button"
+                                    class="btn btn-link btn-sm text-start text-body text-decoration-none p-0 text-truncate flex-grow-1"
+                                    t-on-click="() => this.appointmentCallbacks.onToggleBookingPageOverlay(bp.id)"
+                                    t-out="bp.name"/>
+                            <div class="o_appointment_bp_actions d-flex align-items-center gap-1 flex-shrink-0">
+                                <button type="button" class="btn btn-link btn-sm p-0 text-muted"
+                                        title="Copy link" aria-label="Copy link"
+                                        t-on-click="() => this.appointmentCallbacks.onCopyBookingPageLink(bp.id)">
+                                    <i class="oi" data-icon="content_copy"/>
+                                </button>
+                                <button type="button" class="btn btn-link btn-sm p-0 text-muted"
+                                        title="Edit Appointment" aria-label="Edit Appointment"
+                                        t-on-click="() => this.appointmentCallbacks.onEditBookingPageSlots(bp.id)">
+                                    <i class="oi" data-icon="edit"/>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,100 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="appointment_resource_view_tree">
+        <field eval="'appointment.resource.view.list'" name="name"/>
+        <field eval="'appointment.resource'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <list string="Resources" multi_edit="1" sample="1">
+                <field widget="handle" name="sequence"/>
+                <field string="Name" name="name"/>
+                <field widget="many2many_tags" string="Available in" name="appointment_type_ids"/>
+                <field widget="many2many_tags" string="Linked Resource" name="linked_resource_ids"/>
+                <field string="Shareable" name="shareable"/>
+                <field name="resource_calendar_id" string="Opening Hours" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="capacity" string="Capacity" sum="Total Capacity"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_resource_view_form">
+        <field eval="'appointment.resource.view.form'" name="name"/>
+        <field eval="'appointment.resource'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <form string="Resource">
+                <sheet>
+                    <field invisible="1" name="active"/>
+                    <widget title="Archived" bg_color="text-bg-danger" name="web_ribbon" invisible="active"/>
+                    <field invisible="1" name="avatar_128"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'avatar_128'}"/>
+                    <div class="oe_title">
+                        <label for="name" string="Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Table 1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="capacity"/>
+                            <field name="shareable" invisible="capacity &lt;= 1"/>
+                            <field name="linked_resource_ids" widget="many2many_tags"
+                                   options="{'no_create': True}"
+                                   domain="[('id', '!=', id)]"/>
+                            <field name="appointment_type_ids" widget="many2many_tags" optional="hide" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="resource_calendar_id" groups="base.group_no_one"/>
+                            <field name="tz"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Add details visible to visitors when choosing this resource..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_resource_view_search">
+        <field eval="'appointment.resource.view.search'" name="name"/>
+        <field eval="'appointment.resource'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <search string="Search Resources">
+                <field name="name"/>
+                <field
+                    name="appointment_type_ids"/>
+                <field name="capacity"/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_appointment_type" string="Available In"
+                            context="{'group_by': 'appointment_type_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="appointment_resource_action">
+        <field eval="'Resources'" name="name"/>
+        <field eval="'appointment.resource'" name="res_model"/>
+        <field eval="'list,form'" name="view_mode"/>
+        <field ref="appointment_resource_view_search" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first bookable resource
+            </p>
+            <p>
+                Configure tables, meeting rooms, courts, or equipment with individual capacities and combinable links.
+            </p>
+        </field>
+    </record>
+</odoo>

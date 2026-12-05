@@ -1,0 +1,326 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Sample Location Partners -->
+        <record model="res.partner" id="demo_partner_dental_office">
+            <field name="name">Doctor's Office</field>
+            <field eval="'64 Doctor Street'" name="street"/>
+            <field eval="'Springfield'" name="city"/>
+            <field eval="'97477'" name="zip"/>
+            <field ref="base.us" name="country_id"/>
+        </record>
+
+        <record model="res.partner" id="demo_partner_tennis_club">
+            <field eval="'Tennis Club'" name="name"/>
+            <field eval="'18 Baseline Avenue'" name="street"/>
+            <field eval="'Springfield'" name="city"/>
+            <field eval="'97477'" name="zip"/>
+            <field ref="base.us" name="country_id"/>
+        </record>
+
+        <!-- Sample Bookable Resources: Tennis Courts -->
+        <record model="appointment.resource" id="demo_resource_court_1">
+            <field eval="'Court 1'" name="name"/>
+            <field eval="1" name="sequence"/>
+            <field eval="1" name="capacity"/>
+        </record>
+        <record model="appointment.resource" id="demo_resource_court_2">
+            <field eval="'Court 2'" name="name"/>
+            <field eval="2" name="sequence"/>
+            <field eval="1" name="capacity"/>
+        </record>
+        <record model="appointment.resource" id="demo_resource_court_3">
+            <field eval="'Court 3'" name="name"/>
+            <field eval="3" name="sequence"/>
+            <field eval="1" name="capacity"/>
+        </record>
+        <record model="appointment.resource" id="demo_resource_court_4">
+            <field eval="'Court 4'" name="name"/>
+            <field eval="4" name="sequence"/>
+            <field eval="1" name="capacity"/>
+        </record>
+
+        <!-- Sample Bookable Resources: Restaurant Tables -->
+        <record model="appointment.resource" id="demo_resource_table_1">
+            <field eval="'Table 1'" name="name"/>
+            <field eval="5" name="sequence"/>
+            <field eval="2" name="capacity"/>
+        </record>
+        <record model="appointment.resource" id="demo_resource_table_2">
+            <field eval="'Table 2'" name="name"/>
+            <field eval="6" name="sequence"/>
+            <field eval="2" name="capacity"/>
+            <field eval="[(4, ref('demo_resource_table_1'))]" name="linked_resource_ids"/>
+        </record>
+        <record model="appointment.resource" id="demo_resource_table_3">
+            <field eval="'Table 3'" name="name"/>
+            <field eval="7" name="sequence"/>
+            <field eval="4" name="capacity"/>
+        </record>
+        <record model="appointment.resource" id="demo_resource_table_4">
+            <field eval="'Table 4'" name="name"/>
+            <field eval="8" name="sequence"/>
+            <field eval="6" name="capacity"/>
+            <field eval="True" name="shareable"/>
+        </record>
+
+        <!-- Sample Questions -->
+        <record model="appointment.question" id="demo_question_symptoms">
+            <field eval="'Symptoms'" name="name"/>
+            <field eval="'char'" name="question_type"/>
+            <field eval="'Briefly describe any symptoms or requests'" name="placeholder"/>
+            <field eval="False" name="question_required"/>
+            <field eval="10" name="sequence"/>
+        </record>
+
+        <record model="appointment.question" id="demo_question_visit_reason">
+            <field eval="'Visit Reason'" name="name"/>
+            <field eval="'select'" name="question_type"/>
+            <field eval="True" name="question_required"/>
+            <field eval="20" name="sequence"/>
+            <field eval="[
+                (0, 0, {'name': 'Routine Checkup', 'sequence': 1}),
+                (0, 0, {'name': 'Consultation', 'sequence': 2}),
+                (0, 0, {'name': 'Urgent Care', 'sequence': 3}),
+            ]" name="answer_ids"/>
+        </record>
+
+        <record model="appointment.question" id="demo_question_preferred_contact">
+            <field eval="'Preferred Contact'" name="name"/>
+            <field eval="'checkbox'" name="question_type"/>
+            <field eval="False" name="question_required"/>
+            <field eval="30" name="sequence"/>
+            <field eval="[
+                (0, 0, {'name': 'Email', 'sequence': 1}),
+                (0, 0, {'name': 'Phone', 'sequence': 2}),
+            ]" name="answer_ids"/>
+        </record>
+
+        <!-- Demo Appointment Type 1: Dental Care (Users) -->
+        <record model="appointment.type" id="demo_appointment_type_dental">
+            <field eval="'Dental Care'" name="name"/>
+            <field eval="1" name="sequence"/>
+            <field eval="0.5" name="appointment_duration"/>
+            <field eval="0.5" name="slot_creation_interval"/>
+            <field eval="'Europe/Brussels'" name="appointment_tz"/>
+            <field eval="'users'" name="schedule_based_on"/>
+            <field eval="[(6, 0, [ref('base.user_demo'), ref('base.user_admin')])]" name="staff_user_ids"/>
+            <field eval="False" name="is_auto_assign"/>
+            <field eval="False" name="is_date_first"/>
+            <field eval="False" name="auto_confirm"/>
+            <field eval="True" name="allow_guests"/>
+            <field eval="True" name="show_avatars"/>
+            <field eval="False" name="hide_timezone"/>
+            <field ref="demo_partner_dental_office" name="location_id"/>
+            <field eval="'discuss'" name="event_videocall_source"/>
+            <field eval="True" name="is_published"/>
+            <field type="bytes" file="appointment/static/src/img/demo_dental_care.png" name="image_1920"/>
+            <field name="message_intro" type="html"><p>Book your preventive checkup or consultation with our dental team online.</p></field>
+            <field eval="[(6, 0, [
+                ref('appointment.appointment_question_phone'),
+                ref('demo_question_symptoms'),
+                ref('demo_question_visit_reason'),
+                ref('demo_question_preferred_contact'),
+            ])]" name="question_ids"/>
+        </record>
+
+        <!-- Demo Appointment Type 2: Tennis Court (Resources, non-capacity) -->
+        <record model="appointment.type" id="demo_appointment_type_tennis">
+            <field eval="'Tennis Court'" name="name"/>
+            <field eval="2" name="sequence"/>
+            <field eval="1.0" name="appointment_duration"/>
+            <field eval="1.0" name="slot_creation_interval"/>
+            <field eval="'Europe/Brussels'" name="appointment_tz"/>
+            <field eval="'resources'" name="schedule_based_on"/>
+            <field eval="[(6, 0, [
+                ref('demo_resource_court_1'),
+                ref('demo_resource_court_2'),
+                ref('demo_resource_court_3'),
+                ref('demo_resource_court_4'),
+            ])]" name="resource_ids"/>
+            <field eval="True" name="is_auto_assign"/>
+            <field eval="True" name="auto_confirm"/>
+            <field eval="1.0" name="manual_confirmation_percentage"/>
+            <field eval="False" name="manage_capacity"/>
+            <field ref="demo_partner_tennis_club" name="location_id"/>
+            <field eval="False" name="event_videocall_source"/>
+            <field eval="True" name="is_published"/>
+            <field type="bytes" file="appointment/static/src/img/demo_tennis_court.png" name="image_1920"/>
+            <field name="message_intro" type="html"><p>Reserve an outdoor clay court for your next singles or doubles match.</p></field>
+        </record>
+
+        <!-- Demo Appointment Type 3: Table (Resources, capacity-managed) -->
+        <record model="appointment.type" id="demo_appointment_type_table">
+            <field eval="'Table'" name="name"/>
+            <field eval="3" name="sequence"/>
+            <field eval="2.0" name="appointment_duration"/>
+            <field eval="0.5" name="slot_creation_interval"/>
+            <field eval="45" name="max_schedule_days"/>
+            <field eval="'Europe/Brussels'" name="appointment_tz"/>
+            <field eval="'resources'" name="schedule_based_on"/>
+            <field eval="[(6, 0, [
+                ref('demo_resource_table_1'),
+                ref('demo_resource_table_2'),
+                ref('demo_resource_table_3'),
+                ref('demo_resource_table_4'),
+            ])]" name="resource_ids"/>
+            <field eval="True" name="is_auto_assign"/>
+            <field eval="True" name="manage_capacity"/>
+            <field eval="True" name="allow_guests"/>
+            <field eval="True" name="auto_confirm"/>
+            <field eval="0.8" name="manual_confirmation_percentage"/>
+            <field eval="12" name="slot_interval_capacity"/>
+            <field eval="True" name="show_avatars"/>
+            <field eval="True" name="hide_duration"/>
+            <field eval="True" name="hide_timezone"/>
+            <field ref="base.main_partner" name="location_id"/>
+            <field eval="False" name="event_videocall_source"/>
+            <field eval="True" name="is_published"/>
+            <field eval="[
+                (5, 0, 0),
+                (0, 0, {'weekday': '2', 'start_hour': 12.0, 'end_hour': 14.5}),
+                (0, 0, {'weekday': '2', 'start_hour': 19.0, 'end_hour': 0.0}),
+                (0, 0, {'weekday': '3', 'start_hour': 12.0, 'end_hour': 14.5}),
+                (0, 0, {'weekday': '3', 'start_hour': 19.0, 'end_hour': 0.0}),
+                (0, 0, {'weekday': '4', 'start_hour': 12.0, 'end_hour': 14.5}),
+                (0, 0, {'weekday': '4', 'start_hour': 19.0, 'end_hour': 0.0}),
+                (0, 0, {'weekday': '5', 'start_hour': 12.0, 'end_hour': 14.5}),
+                (0, 0, {'weekday': '5', 'start_hour': 19.0, 'end_hour': 0.0}),
+                (0, 0, {'weekday': '6', 'start_hour': 12.0, 'end_hour': 14.5}),
+                (0, 0, {'weekday': '6', 'start_hour': 19.0, 'end_hour': 0.0}),
+            ]" name="slot_ids"/>
+        </record>
+
+        <!-- Sample Share Link -->
+        <record model="appointment.invite" id="demo_appointment_invite_dental">
+            <field eval="'dental-care-admin'" name="short_code"/>
+            <field eval="[(6, 0, [ref('demo_appointment_type_dental')])]" name="appointment_type_ids"/>
+            <field eval="[(6, 0, [ref('base.user_admin')])]" name="staff_user_ids"/>
+            <field eval="'current_user'" name="resources_choice"/>
+        </record>
+
+        <!-- Sample Bookings (Today + Upcoming across Booked, Checked-In, Request) -->
+        <record model="calendar.event" id="demo_booking_dental_booked">
+            <field eval="'Brandon Freeman - Dental Care'" name="name"/>
+            <field ref="demo_appointment_type_dental" name="appointment_type_id"/>
+            <field eval="'booked'" name="appointment_status"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="base.res_partner_address_15" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.partner_admin'), ref('base.res_partner_address_15')])]" name="partner_ids"/>
+            <field eval="DateTime.now().replace(hour=10, minute=0, second=0, microsecond=0)" name="start"/>
+            <field eval="DateTime.now().replace(hour=10, minute=30, second=0, microsecond=0)" name="stop"/>
+            <field eval="0.5" name="duration"/>
+            <field eval="'64 Doctor Street, Springfield 97477, United States'" name="location"/>
+            <field eval="[(0, 0, {'capacity_reserved': 1})]" name="booking_line_ids"/>
+        </record>
+
+        <record model="calendar.event" id="demo_booking_dental_checked_in">
+            <field eval="'Colleen Diaz - Dental Care'" name="name"/>
+            <field ref="demo_appointment_type_dental" name="appointment_type_id"/>
+            <field eval="'attended'" name="appointment_status"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="base.res_partner_address_16" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.partner_admin'), ref('base.res_partner_address_16')])]" name="partner_ids"/>
+            <field eval="DateTime.now().replace(hour=8, minute=30, second=0, microsecond=0)" name="start"/>
+            <field eval="DateTime.now().replace(hour=9, minute=0, second=0, microsecond=0)" name="stop"/>
+            <field eval="0.5" name="duration"/>
+            <field eval="[(0, 0, {'capacity_reserved': 1})]" name="booking_line_ids"/>
+        </record>
+
+        <record model="calendar.event" id="demo_booking_dental_request_1">
+            <field eval="'Addison Olson - Dental Care'" name="name"/>
+            <field ref="demo_appointment_type_dental" name="appointment_type_id"/>
+            <field eval="'request'" name="appointment_status"/>
+            <field ref="base.user_demo" name="user_id"/>
+            <field ref="base.res_partner_address_17" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.partner_demo'), ref('base.res_partner_address_17')])]" name="partner_ids"/>
+            <field eval="(DateTime.now() + relativedelta(days=3)).replace(hour=12, minute=0, second=0, microsecond=0)" name="start"/>
+            <field eval="(DateTime.now() + relativedelta(days=3)).replace(hour=12, minute=30, second=0, microsecond=0)" name="stop"/>
+            <field eval="0.5" name="duration"/>
+            <field eval="[(0, 0, {'capacity_reserved': 1})]" name="booking_line_ids"/>
+        </record>
+
+        <record model="calendar.event" id="demo_booking_dental_request_2">
+            <field eval="'Joel Willis - Dental Care'" name="name"/>
+            <field ref="demo_appointment_type_dental" name="appointment_type_id"/>
+            <field eval="'request'" name="appointment_status"/>
+            <field ref="base.user_demo" name="user_id"/>
+            <field ref="base.res_partner_address_18" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.partner_demo'), ref('base.res_partner_address_18')])]" name="partner_ids"/>
+            <field eval="(DateTime.now() + relativedelta(days=3)).replace(hour=8, minute=30, second=0, microsecond=0)" name="start"/>
+            <field eval="(DateTime.now() + relativedelta(days=3)).replace(hour=9, minute=0, second=0, microsecond=0)" name="stop"/>
+            <field eval="0.5" name="duration"/>
+            <field eval="[(0, 0, {'capacity_reserved': 1})]" name="booking_line_ids"/>
+        </record>
+
+        <record model="calendar.event" id="demo_booking_court_booked">
+            <field eval="'Nicole Ford - Tennis Court'" name="name"/>
+            <field ref="demo_appointment_type_tennis" name="appointment_type_id"/>
+            <field eval="'booked'" name="appointment_status"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="base.res_partner_address_15" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.res_partner_address_15')])]" name="partner_ids"/>
+            <field eval="DateTime.now().replace(hour=14, minute=0, second=0, microsecond=0)" name="start"/>
+            <field eval="DateTime.now().replace(hour=15, minute=0, second=0, microsecond=0)" name="stop"/>
+            <field eval="1.0" name="duration"/>
+            <field eval="[(0, 0, {'appointment_resource_id': ref('demo_resource_court_1'), 'capacity_reserved': 1})]" name="booking_line_ids"/>
+        </record>
+
+        <record model="calendar.event" id="demo_booking_table_checked_in">
+            <field eval="'Gemini Lunch - Table'" name="name"/>
+            <field ref="demo_appointment_type_table" name="appointment_type_id"/>
+            <field eval="'attended'" name="appointment_status"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="base.res_partner_address_16" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.res_partner_address_16')])]" name="partner_ids"/>
+            <field eval="DateTime.now().replace(hour=11, minute=30, second=0, microsecond=0)" name="start"/>
+            <field eval="DateTime.now().replace(hour=13, minute=30, second=0, microsecond=0)" name="stop"/>
+            <field eval="2.0" name="duration"/>
+            <field eval="[(0, 0, {'appointment_resource_id': ref('demo_resource_table_1'), 'capacity_reserved': 2})]" name="booking_line_ids"/>
+        </record>
+
+        <record model="calendar.event" id="demo_booking_table_booked">
+            <field eval="'Azure Party - Table'" name="name"/>
+            <field ref="demo_appointment_type_table" name="appointment_type_id"/>
+            <field eval="'booked'" name="appointment_status"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="base.res_partner_address_17" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.res_partner_address_17')])]" name="partner_ids"/>
+            <field eval="DateTime.now().replace(hour=11, minute=0, second=0, microsecond=0)" name="start"/>
+            <field eval="DateTime.now().replace(hour=13, minute=0, second=0, microsecond=0)" name="stop"/>
+            <field eval="2.0" name="duration"/>
+            <field eval="[(0, 0, {'appointment_resource_id': ref('demo_resource_table_3'), 'capacity_reserved': 4})]" name="booking_line_ids"/>
+        </record>
+
+        <record model="calendar.event" id="demo_booking_table_request">
+            <field eval="'Deco Dinner - Table'" name="name"/>
+            <field ref="demo_appointment_type_table" name="appointment_type_id"/>
+            <field eval="'request'" name="appointment_status"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="base.res_partner_address_18" name="appointment_booker_id"/>
+            <field eval="[(6, 0, [ref('base.res_partner_address_18')])]" name="partner_ids"/>
+            <field eval="DateTime.now().replace(hour=18, minute=0, second=0, microsecond=0)" name="start"/>
+            <field eval="DateTime.now().replace(hour=20, minute=0, second=0, microsecond=0)" name="stop"/>
+            <field eval="2.0" name="duration"/>
+            <field eval="[(0, 0, {'appointment_resource_id': ref('demo_resource_table_4'), 'capacity_reserved': 4})]" name="booking_line_ids"/>
+        </record>
+
+        <!-- Sample Answer Inputs for Brandon Freeman's Dental Care Booking -->
+        <record model="appointment.answer.input" id="demo_answer_input_phone">
+            <field ref="appointment.appointment_question_phone" name="question_id"/>
+            <field eval="'+1 555-0142'" name="value_text_box"/>
+            <field ref="demo_appointment_type_dental" name="appointment_type_id"/>
+            <field ref="demo_booking_dental_booked" name="calendar_event_id"/>
+            <field ref="base.res_partner_address_15" name="partner_id"/>
+        </record>
+
+        <record model="appointment.answer.input" id="demo_answer_input_symptoms">
+            <field ref="demo_question_symptoms" name="question_id"/>
+            <field eval="'Mild sensitivity on lower left molar'" name="value_text_box"/>
+            <field ref="demo_appointment_type_dental" name="appointment_type_id"/>
+            <field ref="demo_booking_dental_booked" name="calendar_event_id"/>
+            <field ref="base.res_partner_address_15" name="partner_id"/>
+        </record>
+    </data>
+</odoo>

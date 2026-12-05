@@ -1,0 +1,292 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// -----------------------------------------------------------------------------
+// Appointments Overview Kanban (Horizontal List-Style Cards)
+// -----------------------------------------------------------------------------
+.o_appointment_type_kanban {
+    .o_kanban_renderer.o_kanban_ungrouped {
+        padding: 16px;
+        background-color: $o-view-background-color;
+
+        @include media-breakpoint-down(md) {
+            padding: 0;
+        }
+
+        .o_kanban_ghost {
+            display: none !important;
+        }
+
+        .o_kanban_record:not(.o_kanban_ghost) {
+            background-color: $o-view-background-color;
+            border: 1px solid $border-color;
+            padding: 0 !important;
+            min-height: 82px;
+
+            &:first-of-type {
+                border-top-left-radius: 8px;
+                border-top-right-radius: 8px;
+            }
+
+            &:nth-last-of-type(1),
+            &:last-child {
+                border-bottom-left-radius: 8px;
+                border-bottom-right-radius: 8px;
+            }
+
+            &:hover {
+                background-color: $o-gray-100;
+            }
+
+            @include media-breakpoint-down(md) {
+                border-radius: 0 !important;
+                border-left: 0;
+                border-right: 0;
+            }
+        }
+    }
+
+    .o_appointment_kanban_row {
+        min-height: 80px;
+    }
+
+    .o_appointment_kanban_title {
+        width: 16%;
+        min-width: 140px;
+
+        @include media-breakpoint-down(md) {
+            width: 100%;
+        }
+    }
+
+    .o_appointment_kanban_entities {
+        width: 24%;
+        min-width: 180px;
+
+        @include media-breakpoint-down(md) {
+            width: 100%;
+        }
+    }
+
+    .o_appointment_kanban_duration {
+        width: 14%;
+        min-width: 100px;
+        font-size: 0.9rem;
+    }
+
+    .o_appointment_kanban_kpi {
+        width: 14%;
+        min-width: 110px;
+    }
+
+    .o_appointment_kpi_link {
+        color: $o-action;
+
+        &:hover {
+            opacity: 0.85;
+        }
+    }
+
+    .o_appointment_kpi_num {
+        font-size: 1.75rem;
+        line-height: 1;
+
+        @include media-breakpoint-down(md) {
+            font-size: 1.05rem;
+        }
+    }
+
+    .o_appointment_kpi_label {
+        font-size: 0.82rem;
+    }
+
+    .o_appointment_resource_initial {
+        width: 28px;
+        height: 28px;
+        font-size: 0.85rem;
+        background-color: #6c79c7;
+
+        &[data-color="1"], &[data-color="6"] { background-color: #f4c553; color: #2b2f36 !important; }
+        &[data-color="2"], &[data-color="7"] { background-color: #6e7bd9; }
+        &[data-color="3"], &[data-color="8"] { background-color: #3da89c; }
+        &[data-color="4"], &[data-color="9"] { background-color: #e07b54; }
+        &[data-color="5"], &[data-color="10"] { background-color: #8c6bb1; }
+    }
+
+    .o_appointment_resource_overflow {
+        background-color: $o-gray-200;
+        color: $o-main-text-color;
+        border: 1px solid $border-color;
+        font-weight: 500;
+        padding: 3px 6px;
+    }
+
+    .o_appointment_mobile_btn {
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Template Picker Dialog & Empty Onboarding Grid
+// -----------------------------------------------------------------------------
+.o_appointment_template_card {
+    background-color: $o-view-background-color;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+        border-color: $o-brand-primary !important;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .o_appointment_template_icon {
+        width: 44px;
+        height: 44px;
+        background-color: $o-gray-100;
+        color: $o-action;
+
+        .oi {
+            font-size: 1.4rem;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Appointment Type Form
+// -----------------------------------------------------------------------------
+.o_appointment_type_form {
+    .o_appointment_cover_avatar {
+        img {
+            max-width: 96px;
+            max-height: 96px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+    }
+
+    .o_appointment_html_box {
+        .odoo-editor-editable,
+        .o_field_html {
+            min-height: 110px;
+            border: 1px solid $border-color;
+            border-radius: 6px;
+            padding: 8px 12px;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Share Invite Modal
+// -----------------------------------------------------------------------------
+.o_appointment_invite_form {
+    .o_appointment_short_code_input input {
+        border: none;
+        border-bottom: 1px solid $o-action;
+        border-radius: 0;
+        padding-left: 2px;
+        min-width: 140px;
+
+        &:focus {
+            box-shadow: none;
+            border-bottom-width: 2px;
+        }
+    }
+}
+
+// -----------------------------------------------------------------------------
+// Booking Gantt View (Status Pills & Popover)
+// -----------------------------------------------------------------------------
+.o_appointment_booking_gantt {
+    .o_tl_pill.o_appointment_pill_booked {
+        background-color: #9dc5f8 !important;
+        border-color: #79aef2 !important;
+        color: #162438 !important;
+    }
+
+    .o_tl_pill.o_appointment_pill_attended {
+        background-color: #8ce0a8 !important;
+        border-color: #5bc981 !important;
+        color: #122d1b !important;
+    }
+
+    .o_tl_pill.o_appointment_pill_request {
+        background-color: #93b4f5 !important;
+        background-image: repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.35),
+            rgba(255, 255, 255, 0.35) 6px,
+            transparent 6px,
+            transparent 12px
+        ) !important;
+        border-color: #6b93e6 !important;
+        color: #162438 !important;
+    }
+
+    .o_tl_pill.o_appointment_pill_no_show,
+    .o_tl_pill.o_appointment_pill_cancelled {
+        background-color: #f6b3b3 !important;
+        border-color: #e48484 !important;
+        color: #3d1212 !important;
+    }
+}
+
+.o_appointment_gantt_popover {
+    min-width: 310px;
+    max-width: 380px;
+}
+
+// -----------------------------------------------------------------------------
+// Calendar Integration (Share Dropdown, Booking Pages & Pick-Slots Mode)
+// -----------------------------------------------------------------------------
+.o_appointment_booking_pages_section {
+    .o_appointment_bp_header {
+        cursor: pointer;
+    }
+
+    .o_appointment_bp_item {
+        .o_appointment_bp_actions {
+            opacity: 0;
+            transition: opacity 0.12s ease;
+        }
+
+        &:hover,
+        &.o_bp_active {
+            background-color: $o-gray-100;
+
+            .o_appointment_bp_actions {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+.o_appointment_slot_picking_mode {
+    .o_appointment_dimmed_event {
+        opacity: 0.42 !important;
+    }
+
+    .o_appointment_past_bg {
+        background-color: rgba(148, 163, 184, 0.22) !important;
+    }
+
+    .o_appointment_picked_slot_event {
+        background-color: #77d49c !important;
+        border: 1px solid #289e5a !important;
+        color: #123320 !important;
+        font-weight: 600;
+        cursor: pointer;
+
+        .fc-event-title,
+        .fc-event-time {
+            color: #123320 !important;
+        }
+    }
+}
+
+.o_appointment_overlay_slot_bg {
+    background-color: rgba(1, 126, 132, 0.14) !important;
+}

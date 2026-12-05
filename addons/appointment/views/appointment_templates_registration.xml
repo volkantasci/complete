@@ -1,0 +1,496 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Public Booking Step 1: Date, Time & Entity Picker -->
+    <template id="appointment_info" name="Public Booking Step 1">
+        <t t-call="portal.frontend_layout">
+            <t t-set="additional_title" t-value="appointment_type.name"/>
+            <div id="wrap" class="o_appointment_public_wrap py-4"
+                 data-appointment-step="1"
+                 t-att-data-appointment-type-id="appointment_type.id"
+                 t-att-data-schedule-based-on="appointment_type.schedule_based_on"
+                 t-att-data-is-auto-assign="'1' if appointment_type.is_auto_assign else '0'"
+                 t-att-data-is-date-first="'1' if appointment_type.is_date_first else '0'"
+                 t-att-data-manage-capacity="'1' if appointment_type.manage_capacity else '0'"
+                 t-att-data-duration="appointment_type.appointment_duration"
+                 t-att-data-timezone="timezone"
+                 t-att-data-invite-token="invite_token"
+                 t-att-data-filter-staff="filter_staff_user_ids"
+                 t-att-data-filter-resources="filter_resource_ids"
+                 t-att-data-reschedule-token="reschedule_token"
+                 t-att-data-first-date="first_available_date"
+                 t-att-data-initial-months="initial_months_json">
+
+                <div class="container">
+                    <!-- Dynamic Upcoming Appointment Reminder Banner -->
+                    <div id="o_appointment_upcoming_banner" class="d-none mb-3"></div>
+
+                    <!-- Alerts for Race Conditions or Reschedule Notice -->
+                    <div t-if="state in ('failed-staff-user', 'failed-resource')"
+                         class="alert alert-danger alert-dismissible fade show mb-3" role="alert">
+                        That time slot was just reserved by someone else. Please pick another available time below.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"/>
+                    </div>
+                    <div t-if="reschedule_event" class="alert alert-info mb-3" role="status">
+                        Choose a new date and time to reschedule <strong><t t-out="reschedule_event.name"/></strong>.
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Left 8 Columns: Interactive Picker -->
+                        <div class="col-12 col-lg-8">
+                            <h1 class="o_appointment_page_title h2 fw-normal mb-3" t-out="appointment_type.name"/>
+
+                            <!-- Admin misconfiguration banner -->
+                            <div t-if="is_appointment_manager and ((appointment_type.schedule_based_on == 'users' and not users) or (appointment_type.schedule_based_on == 'resources' and not resources) or not appointment_type.slot_ids)"
+                                 class="alert alert-warning d-flex align-items-center justify-content-between gap-3 mb-3" role="alert">
+                                <span>This appointment type needs assigned staff/resources and opening hours before visitors can book.</span>
+                                <a t-attf-href="/odoo/appointment.type/{{ appointment_type.id }}" class="btn btn-sm btn-primary text-nowrap">
+                                    Configure
+                                </a>
+                            </div>
+
+                            <!-- Top Selectors Row (With / Date / Party size) -->
+                            <div class="row g-2 mb-3">
+                                <!-- Manual Entity Selector (entity-first) -->
+                                <t t-set="show_entity_first"
+                                   t-value="not appointment_type.is_auto_assign and not appointment_type.is_date_first and ((appointment_type.schedule_based_on == 'users' and len(users) &gt; 1) or (appointment_type.schedule_based_on == 'resources' and len(resources) &gt; 1))"/>
+                                <div t-if="show_entity_first" class="col-6">
+                                    <label class="form-label small fw-medium mb-1">
+                                        <t t-if="appointment_type.schedule_based_on == 'users'">With</t>
+                                        <t t-else="">Resource</t>
+                                    </label>
+                                    <div class="o_appointment_entity_select_wrap position-relative">
+                                        <select id="o_appointment_entity_select" class="form-select o_appointment_select_box">
+                                            <option value="">No Preference</option>
+                                            <t t-if="appointment_type.schedule_based_on == 'users'">
+                                                <t t-foreach="users" t-as="u">
+                                                    <option t-att-value="u.id" t-out="u.name"/>
+                                                </t>
+                                            </t>
+                                            <t t-else="">
+                                                <t t-foreach="resources" t-as="r">
+                                                    <option t-att-value="r.id" t-out="r.display_name"/>
+                                                </t>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Date Selector Toggle -->
+                                <div t-att-class="'col-6' if (show_entity_first or appointment_type.manage_capacity) else 'col-12 col-sm-6'">
+                                    <label class="form-label small fw-medium mb-1">Date</label>
+                                    <button type="button" id="o_appointment_date_toggle"
+                                            class="o_appointment_date_toggle form-select text-start active">
+                                        <span id="o_appointment_date_label">Today</span>
+                                    </button>
+                                </div>
+
+                                <!-- Party Size Selector (capacity-managed) -->
+                                <div t-if="appointment_type.manage_capacity" class="col-6">
+                                    <label for="o_appointment_capacity_select" class="form-label small fw-medium mb-1">
+                                        Party size
+                                    </label>
+                                    <select id="o_appointment_capacity_select" class="form-select o_appointment_select_box">
+                                        <t t-foreach="range(1, max_capacity + 1)" t-as="cap_n">
+                                            <option t-att-value="cap_n"
+                                                    t-att-selected="'selected' if cap_n == asked_capacity else None"
+                                                    t-out="cap_n"/>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Month Calendar -->
+                            <div id="o_appointment_calendar_panel" class="o_appointment_calendar_box border rounded-3 mb-4 overflow-hidden">
+                                <div class="o_appointment_cal_header d-flex align-items-center justify-content-between px-3 py-3 border-bottom">
+                                    <button type="button" id="o_appointment_prev_month"
+                                            class="btn btn-sm btn-link text-body p-1 invisible"
+                                            aria-label="Previous month">
+                                        <i class="oi" data-icon="chevron_left"/>
+                                    </button>
+                                    <div id="o_appointment_month_title" class="fs-5 fw-normal">
+                                        <t t-out="months[0]['month'] if months else ''"/>
+                                    </div>
+                                    <button type="button" id="o_appointment_next_month"
+                                            class="btn btn-sm btn-link text-body p-1"
+                                            aria-label="Next month">
+                                        <i class="oi" data-icon="chevron_right"/>
+                                    </button>
+                                </div>
+                                <div class="o_appointment_cal_grid_wrap">
+                                    <table class="table table-borderless text-center mb-0 o_appointment_cal_table">
+                                        <thead>
+                                            <tr class="border-bottom">
+                                                <th>Sun</th>
+                                                <th>Mon</th>
+                                                <th>Tue</th>
+                                                <th>Wed</th>
+                                                <th>Thu</th>
+                                                <th>Fri</th>
+                                                <th>Sat</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="o_appointment_cal_body">
+                                            <!-- Populated immediately by SSR + hydrated by JS -->
+                                            <t t-if="months">
+                                                <t t-foreach="months[0]['weeks']" t-as="week">
+                                                    <tr>
+                                                        <t t-foreach="week" t-as="cell">
+                                                            <td t-attf-class="{{ 'o_weekend_col' if cell['is_weekend'] else '' }}">
+                                                                <t t-if="cell['in_month']">
+                                                                    <button t-if="cell['slots']" type="button"
+                                                                            t-att-data-day="cell['day_str']"
+                                                                            t-attf-class="o_appointment_day_btn btn {{ 'o_day_selected' if cell['day_str'] == first_available_date else '' }} {{ 'o_day_today' if cell['is_today'] else '' }}">
+                                                                        <span t-out="cell['day_num']"/>
+                                                                    </button>
+                                                                    <span t-else="" class="o_appointment_day_muted text-muted" t-out="cell['day_num']"/>
+                                                                </t>
+                                                            </td>
+                                                        </t>
+                                                    </tr>
+                                                </t>
+                                            </t>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- No Availability Message -->
+                            <div id="o_appointment_no_slots"
+                                 t-attf-class="alert alert-light border mb-3 {{ '' if not months else 'd-none' }}"
+                                 role="status">
+                                <t t-if="appointment_type.manage_capacity and asked_capacity &gt; 1">
+                                    No open time slots can accommodate this party size. Try selecting a smaller group size above.
+                                </t>
+                                <t t-else="">
+                                    No time slots are currently available for booking. Please check back later.
+                                </t>
+                            </div>
+
+                            <!-- Time Slots Section -->
+                            <div id="o_appointment_slots_section" t-attf-class="{{ '' if months else 'd-none' }}">
+                                <div class="small fw-medium mb-2">Pick a Time</div>
+                                <div id="o_appointment_slots_grid" class="o_appointment_slots_grid mb-3"></div>
+                            </div>
+
+                            <!-- Manual Date-First Entity Picker (revealed after picking a slot) -->
+                            <div id="o_appointment_date_first_entity_wrap" class="mb-3 d-none">
+                                <label for="o_appointment_date_first_entity" class="form-label small fw-medium mb-1">
+                                    <t t-if="appointment_type.schedule_based_on == 'users'">Choose Staff</t>
+                                    <t t-else="">Choose Resource</t>
+                                </label>
+                                <select id="o_appointment_date_first_entity" class="form-select o_appointment_select_box"></select>
+                            </div>
+
+                            <!-- Optional Timezone Selector -->
+                            <div t-if="not appointment_type.hide_timezone"
+                                 class="d-flex align-items-center gap-2 mb-3 flex-wrap">
+                                <label for="o_appointment_tz_select" class="small text-muted mb-0">Timezone:</label>
+                                <select id="o_appointment_tz_select" class="form-select form-select-sm w-auto o_appointment_tz_select">
+                                    <t t-foreach="all_timezones" t-as="tz_opt">
+                                        <option t-att-value="tz_opt"
+                                                t-att-selected="'selected' if tz_opt == timezone else None"
+                                                t-out="tz_opt"/>
+                                    </t>
+                                </select>
+                            </div>
+
+                            <!-- Continue / Reschedule CTA -->
+                            <form t-if="reschedule_event"
+                                  id="o_appointment_reschedule_form"
+                                  t-attf-action="/appointment/{{ appointment_type.id }}/submit_reschedule"
+                                  method="post">
+                                <input name="csrf_token" type="hidden" t-att-value="request.csrf_token()"/>
+                                <input name="reschedule_token" type="hidden" t-att-value="reschedule_token"/>
+                                <input type="hidden" name="datetime_str" id="o_reschedule_datetime" value=""/>
+                                <input type="hidden" name="duration_str" id="o_reschedule_duration" t-att-value="appointment_type.appointment_duration"/>
+                                <input type="hidden" name="staff_user_id" id="o_reschedule_staff" value=""/>
+                                <input type="hidden" name="resource_selected_id" id="o_reschedule_resource" value=""/>
+                                <input type="hidden" name="timezone" id="o_reschedule_tz" t-att-value="timezone"/>
+                                <button type="submit" id="o_appointment_continue_btn"
+                                        class="btn btn-primary o_appointment_cta_btn px-4">
+                                    Reschedule
+                                </button>
+                            </form>
+                            <div t-else="">
+                                <button type="button" id="o_appointment_continue_btn"
+                                        t-attf-class="btn btn-primary o_appointment_cta_btn px-4 {{ '' if months else 'd-none' }}">
+                                    Continue
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Right 4 Columns: Summary Sidebar -->
+                        <div class="col-12 col-lg-4">
+                            <div class="o_appointment_summary_sidebar ps-lg-3 pt-lg-2 d-flex flex-column gap-3">
+                                <div t-if="appointment_type.location_id or appointment_type.location"
+                                     class="d-flex align-items-start gap-3">
+                                    <i class="oi text-muted mt-1" data-icon="location_on"/>
+                                    <div>
+                                        <div class="fw-semibold" t-out="appointment_type.location_id.name or appointment_type.location"/>
+                                        <div t-if="appointment_type.location_id" class="small text-muted">
+                                            <div t-if="appointment_type.location_id.street" t-out="appointment_type.location_id.street"/>
+                                            <div t-if="appointment_type.location_id.city or appointment_type.location_id.zip">
+                                                <t t-out="appointment_type.location_id.city or ''"/>
+                                                <t t-if="appointment_type.location_id.state_id"> <t t-out="appointment_type.location_id.state_id.code"/></t>
+                                                <t t-if="appointment_type.location_id.zip"> <t t-out="appointment_type.location_id.zip"/></t>
+                                            </div>
+                                            <div t-if="appointment_type.location_id.country_id" t-out="appointment_type.location_id.country_id.name"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div t-else="" class="d-flex align-items-center gap-3">
+                                    <i class="oi text-muted" data-icon="videocam"/>
+                                    <span class="fw-medium">Online Meeting</span>
+                                </div>
+
+                                <div t-if="not appointment_type.hide_duration and appointment_type.category != 'custom'"
+                                     class="d-flex align-items-center gap-3">
+                                    <i class="oi text-muted" data-icon="schedule"/>
+                                    <span t-out="appointment_type.appointment_duration_formatted"/>
+                                </div>
+
+                                <div t-if="appointment_type.message_intro" class="d-flex align-items-start gap-3">
+                                    <i class="oi text-muted mt-1" data-icon="info"/>
+                                    <div class="small" t-out="appointment_type.message_intro"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Public Booking Step 2: Attendee Details & Custom Questions -->
+    <template id="appointment_form" name="Public Booking Step 2">
+        <t t-call="portal.frontend_layout">
+            <t t-set="additional_title" t-value="'Your details - ' + appointment_type.name"/>
+            <div id="wrap" class="o_appointment_public_wrap py-4" data-appointment-step="2">
+                <div class="container">
+                    <div class="row g-4">
+                        <!-- Left 8 Columns: Details & Questions Form -->
+                        <div class="col-12 col-lg-8">
+                            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+                                <h1 class="h2 fw-normal mb-0">Your details</h1>
+                                <div t-if="is_public_user" class="d-flex align-items-center gap-2 small">
+                                    <span>Already have an account?</span>
+                                    <a t-attf-href="/web/login?redirect={{ request.httprequest.full_path }}"
+                                       class="btn btn-primary btn-sm">Sign in</a>
+                                </div>
+                            </div>
+
+                            <div t-if="error_message" class="alert alert-danger mb-3" role="alert" t-out="error_message"/>
+
+                            <form t-attf-action="/appointment/{{ appointment_type.id }}/submit"
+                                  method="post"
+                                  class="o_appointment_details_form">
+                                <input name="csrf_token" type="hidden" t-att-value="request.csrf_token()"/>
+                                <input name="datetime_str" type="hidden" t-att-value="datetime_str"/>
+                                <input name="duration_str" type="hidden" t-att-value="duration"/>
+                                <input name="timezone" type="hidden" t-att-value="timezone"/>
+                                <input name="asked_capacity" type="hidden" t-att-value="asked_capacity"/>
+                                <input name="staff_user_id" type="hidden" t-att-value="staff_user_id"/>
+                                <input name="resource_selected_id" type="hidden" t-att-value="resource_selected_id"/>
+                                <input name="invite_token" type="hidden" t-att-value="invite_token"/>
+                                <input name="filter_staff_user_ids" type="hidden" t-att-value="filter_staff_user_ids"/>
+                                <input name="filter_resource_ids" type="hidden" t-att-value="filter_resource_ids"/>
+
+                                <div class="mb-3">
+                                    <label for="o_appt_name" class="form-label small fw-medium">Full name*</label>
+                                    <input type="text" id="o_appt_name" name="name" class="form-control"
+                                           required="required" t-att-value="partner_data['name']"/>
+                                </div>
+
+                                <div class="row g-3 mb-3">
+                                    <div t-att-class="'col-12 col-md-6' if phone_question else 'col-12'">
+                                        <label for="o_appt_email" class="form-label small fw-medium">Email*</label>
+                                        <input type="email" id="o_appt_email" name="email" class="form-control"
+                                               required="required" t-att-value="partner_data['email']"/>
+                                    </div>
+                                    <div t-if="phone_question" class="col-12 col-md-6">
+                                        <label t-attf-for="question_{{ phone_question.id }}" class="form-label small fw-medium">
+                                            <t t-out="phone_question.name"/>
+                                            <span t-if="phone_question.question_required"> *</span>
+                                        </label>
+                                        <input type="tel"
+                                               t-attf-id="question_{{ phone_question.id }}"
+                                               t-attf-name="question_{{ phone_question.id }}"
+                                               class="form-control"
+                                               t-att-placeholder="phone_question.placeholder or '+1 555-0100'"
+                                               t-att-required="'required' if phone_question.question_required else None"
+                                               t-att-value="partner_data['phone']"/>
+                                    </div>
+                                </div>
+
+                                <!-- Custom Questions -->
+                                <t t-foreach="other_questions" t-as="q">
+                                    <div class="mb-3">
+                                        <label t-attf-for="question_{{ q.id }}" class="form-label small fw-medium">
+                                            <t t-out="q.name"/>
+                                            <span t-if="q.question_required"> *</span>
+                                        </label>
+
+                                        <t t-if="q.question_type == 'char'">
+                                            <input type="text" t-attf-id="question_{{ q.id }}"
+                                                   t-attf-name="question_{{ q.id }}"
+                                                   class="form-control"
+                                                   t-att-placeholder="q.placeholder or ''"
+                                                   t-att-required="'required' if q.question_required else None"/>
+                                        </t>
+                                        <t t-elif="q.question_type == 'phone'">
+                                            <input type="tel" t-attf-id="question_{{ q.id }}"
+                                                   t-attf-name="question_{{ q.id }}"
+                                                   class="form-control"
+                                                   t-att-placeholder="q.placeholder or ''"
+                                                   t-att-required="'required' if q.question_required else None"/>
+                                        </t>
+                                        <t t-elif="q.question_type == 'text'">
+                                            <textarea t-attf-id="question_{{ q.id }}"
+                                                      t-attf-name="question_{{ q.id }}"
+                                                      rows="3" class="form-control"
+                                                      t-att-placeholder="q.placeholder or ''"
+                                                      t-att-required="'required' if q.question_required else None"/>
+                                        </t>
+                                        <t t-elif="q.question_type == 'select'">
+                                            <select t-attf-id="question_{{ q.id }}"
+                                                    t-attf-name="question_{{ q.id }}"
+                                                    class="form-select"
+                                                    t-att-required="'required' if q.question_required else None">
+                                                <option value="">Select an option...</option>
+                                                <t t-foreach="q.answer_ids" t-as="ans">
+                                                    <option t-att-value="ans.id" t-out="ans.name"/>
+                                                </t>
+                                            </select>
+                                        </t>
+                                        <t t-elif="q.question_type == 'radio'">
+                                            <div class="d-flex flex-wrap gap-3">
+                                                <t t-foreach="q.answer_ids" t-as="ans">
+                                                    <div class="form-check">
+                                                        <input type="radio" class="form-check-input"
+                                                               t-attf-id="q_{{ q.id }}_a_{{ ans.id }}"
+                                                               t-attf-name="question_{{ q.id }}"
+                                                               t-att-value="ans.id"
+                                                               t-att-required="'required' if q.question_required else None"/>
+                                                        <label class="form-check-label"
+                                                               t-attf-for="q_{{ q.id }}_a_{{ ans.id }}"
+                                                               t-out="ans.name"/>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </t>
+                                        <t t-elif="q.question_type == 'checkbox'">
+                                            <div class="row g-2">
+                                                <t t-foreach="q.answer_ids" t-as="ans">
+                                                    <div class="col-6 col-md-4">
+                                                        <div class="form-check">
+                                                            <input type="checkbox" class="form-check-input"
+                                                                   t-attf-id="q_{{ q.id }}_a_{{ ans.id }}"
+                                                                   t-attf-name="question_{{ q.id }}"
+                                                                   t-att-value="ans.id"/>
+                                                            <label class="form-check-label"
+                                                                   t-attf-for="q_{{ q.id }}_a_{{ ans.id }}"
+                                                                   t-out="ans.name"/>
+                                                        </div>
+                                                    </div>
+                                                </t>
+                                            </div>
+                                        </t>
+
+                                        <div t-if="q.extra_comment" class="form-text" t-out="q.extra_comment"/>
+                                    </div>
+                                </t>
+
+                                <!-- Optional Guests Section -->
+                                <div t-if="appointment_type.allow_guests" class="mb-3">
+                                    <div class="d-flex align-items-center justify-content-between mb-1">
+                                        <label for="o_appt_guests" class="form-label small fw-medium mb-0">Guests</label>
+                                        <button type="button" id="o_appt_toggle_guests"
+                                                class="btn btn-sm btn-link p-0 text-decoration-none">
+                                            + Add
+                                        </button>
+                                    </div>
+                                    <div id="o_appt_guests_box">
+                                        <textarea id="o_appt_guests" name="email_lst" rows="3"
+                                                  class="form-control"
+                                                  placeholder="Enter guest email addresses separated by lines or commas (up to 10)"/>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4">
+                                    <button type="submit" class="btn btn-primary px-4">
+                                        Confirm Appointment
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Right 4 Columns: Selected Slot Summary -->
+                        <div class="col-12 col-lg-4">
+                            <div class="o_appointment_summary_sidebar ps-lg-3 pt-lg-2 d-flex flex-column gap-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="oi text-muted mt-1" data-icon="calendar_today"/>
+                                    <div>
+                                        <div class="fw-medium" t-out="formatted_slot"/>
+                                        <div class="small text-muted" t-out="timezone"/>
+                                    </div>
+                                </div>
+
+                                <div t-if="appointment_type.manage_capacity" class="d-flex align-items-center gap-3">
+                                    <i class="oi text-muted" data-icon="groups"/>
+                                    <span>Party size: <strong t-out="asked_capacity"/></span>
+                                </div>
+
+                                <div t-if="appointment_type.location_id or appointment_type.location"
+                                     class="d-flex align-items-start gap-3">
+                                    <i class="oi text-muted mt-1" data-icon="location_on"/>
+                                    <div>
+                                        <div class="fw-semibold" t-out="appointment_type.location_id.name or appointment_type.location"/>
+                                        <div t-if="appointment_type.location_id" class="small text-muted">
+                                            <div t-if="appointment_type.location_id.street" t-out="appointment_type.location_id.street"/>
+                                            <div t-if="appointment_type.location_id.city or appointment_type.location_id.zip">
+                                                <t t-out="appointment_type.location_id.city or ''"/>
+                                                <t t-if="appointment_type.location_id.state_id"> <t t-out="appointment_type.location_id.state_id.code"/></t>
+                                                <t t-if="appointment_type.location_id.zip"> <t t-out="appointment_type.location_id.zip"/></t>
+                                            </div>
+                                            <div t-if="appointment_type.location_id.country_id" t-out="appointment_type.location_id.country_id.name"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div t-if="not appointment_type.hide_duration" class="d-flex align-items-center gap-3">
+                                    <i class="oi text-muted" data-icon="schedule"/>
+                                    <span t-out="appointment_type.appointment_duration_formatted"/>
+                                </div>
+
+                                <div t-if="staff_user" class="d-flex align-items-start gap-3">
+                                    <img t-if="appointment_type.show_avatars"
+                                         t-attf-src="/appointment/{{ appointment_type.id }}/avatar?user_id={{ staff_user.id }}&amp;avatar_size=128"
+                                         t-att-alt="staff_user.name"
+                                         class="rounded o_appointment_staff_thumb"/>
+                                    <i t-else="" class="oi text-muted mt-1" data-icon="person"/>
+                                    <div class="small">
+                                        <div class="fw-semibold" t-out="staff_user.name"/>
+                                        <div t-if="staff_user.email" class="text-muted">
+                                            <i class="oi me-1" data-icon="mail"/>
+                                            <t t-out="staff_user.email"/>
+                                        </div>
+                                        <div t-if="staff_user.phone" class="text-muted">
+                                            <i class="oi me-1" data-icon="call"/>
+                                            <t t-out="staff_user.phone"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div t-if="appointment_type.message_intro" class="d-flex align-items-start gap-3">
+                                    <i class="oi text-muted mt-1" data-icon="info"/>
+                                    <div class="small" t-out="appointment_type.message_intro"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

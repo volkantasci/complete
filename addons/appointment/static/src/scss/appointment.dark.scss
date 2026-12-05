@@ -1,0 +1,70 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_appointment_type_kanban {
+    .o_kanban_renderer.o_kanban_ungrouped {
+        background-color: $o-gray-100;
+
+        .o_kanban_record {
+            background-color: $o-view-background-color;
+            border-color: $border-color;
+
+            &:hover {
+                background-color: $o-gray-200;
+            }
+        }
+    }
+
+    .o_appointment_kpi_link {
+        color: #1abc9c;
+    }
+
+    .o_appointment_resource_overflow {
+        background-color: $o-gray-200;
+        color: $o-main-text-color;
+        border-color: $border-color;
+    }
+}
+
+.o_appointment_template_card {
+    background-color: $o-view-background-color;
+
+    .o_appointment_template_icon {
+        background-color: $o-gray-200;
+        color: #1abc9c;
+    }
+}
+
+.o_appointment_booking_gantt {
+    .o_tl_pill.o_appointment_pill_booked {
+        background-color: #7eb6f7 !important;
+        border-color: #5c9ef0 !important;
+        color: #101d30 !important;
+    }
+
+    .o_tl_pill.o_appointment_pill_attended {
+        background-color: #6ee097 !important;
+        border-color: #46c976 !important;
+        color: #0d2616 !important;
+    }
+
+    .o_tl_pill.o_appointment_pill_request {
+        background-color: #829ef5 !important;
+        color: #101b33 !important;
+    }
+
+    .o_tl_pill.o_appointment_pill_no_show,
+    .o_tl_pill.o_appointment_pill_cancelled {
+        background-color: #f08e8e !important;
+        color: #2d0d0d !important;
+    }
+}
+
+.o_appointment_booking_pages_section {
+    .o_appointment_bp_item {
+        &:hover,
+        &.o_bp_active {
+            background-color: $o-gray-200;
+        }
+    }
+}

@@ -1,0 +1,213 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="appointment_question_view_tree">
+        <field eval="'appointment.question.view.list'" name="name"/>
+        <field eval="'appointment.question'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <list string="Questions" sample="1">
+                <field widget="handle" name="sequence"/>
+                <field string="Question" name="name"/>
+                <field string="Answer Type" name="question_type"/>
+                <field widget="many2many_tags" string="Answers" name="answer_ids"/>
+                <field string="Mandatory" name="question_required"/>
+                <field name="appointment_type_ids" string="Appointment Types" widget="many2many_tags" optional="hide"/>
+                <button type="object" name="action_view_question_answer_inputs"
+                        icon="bar_chart" title="Answer Breakdown" aria-label="Answer Breakdown"
+                        class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_question_view_form">
+        <field eval="'appointment.question.view.form'" name="name"/>
+        <field eval="'appointment.question'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <form string="Question">
+                <sheet>
+                    <field invisible="1" name="active"/>
+                    <field invisible="1" name="appointment_count"/>
+                    <div class="alert alert-info mb-3" role="status" invisible="appointment_count &lt;= 1">
+                        This question is shared across <field name="appointment_count" class="oe_inline fw-bold"/> appointment types. Changes apply to all of them.
+                    </div>
+                    <widget title="Archived" bg_color="text-bg-danger" name="web_ribbon" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name" string="Question"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Visit Reason"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field widget="badges_selection" name="question_type"/>
+                            <field name="placeholder" invisible="question_type not in ('char', 'text', 'phone')"
+                                   placeholder="e.g. Describe any relevant notes..."/>
+                            <field
+                                name="question_required"/>
+                        </group>
+                        <group>
+                            <field name="is_reusable"/>
+                            <field name="is_default" invisible="not is_reusable"/>
+                            <field widget="many2many_tags" name="appointment_type_ids"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Answers" name="answers" invisible="question_type not in ('select', 'radio', 'checkbox')">
+                            <field name="answer_ids">
+                                <list editable="bottom">
+                                    <field widget="handle" name="sequence"/>
+                                    <field string="Answer" name="name"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Extra Comment" name="extra">
+                            <field name="extra_comment" placeholder="Optional guidance shown below this question on the booking form..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_question_view_search">
+        <field eval="'appointment.question.view.search'" name="name"/>
+        <field eval="'appointment.question'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <search string="Search Questions">
+                <field name="name"/>
+                <field name="question_type"/>
+                <field
+                    name="appointment_type_ids"/>
+                <filter name="reusable" string="Reusable" domain="[('is_reusable', '=', True)]"/>
+                <filter name="not_reusable" string="Not Reusable" domain="[('is_reusable', '=', False)]"/>
+                <filter name="default_questions" string="Default Questions" domain="[('is_default', '=', True)]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_appointment" string="Appointment"
+                            context="{'group_by': 'appointment_type_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="appointment_question_action">
+        <field eval="'Questions'" name="name"/>
+        <field eval="'appointment.question'" name="res_model"/>
+        <field eval="'list,form'" name="view_mode"/>
+        <field ref="appointment_question_view_search" name="search_view_id"/>
+    </record>
+
+    <!-- Answer Breakdown Views -->
+    <record model="ir.ui.view" id="appointment_answer_input_view_tree">
+        <field eval="'appointment.answer.input.view.list'" name="name"/>
+        <field eval="'appointment.answer.input'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <list string="Answer Breakdown" create="false" sample="1">
+                <field name="question_id"/>
+                <field name="question_type"/>
+                <field name="value_answer_id"/>
+                <field name="value_text_box"/>
+                <field name="partner_id"/>
+                <field
+                    name="appointment_type_id"/>
+                <field name="calendar_event_id" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_answer_input_view_form">
+        <field eval="'appointment.answer.input.view.form'" name="name"/>
+        <field eval="'appointment.answer.input'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <form string="Submitted Answer" create="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="question_id"/>
+                            <field name="question_type"/>
+                            <field name="value_answer_id" invisible="not value_answer_id"/>
+                            <field name="value_text_box" invisible="not value_text_box"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field
+                                name="appointment_type_id"/>
+                            <field
+                                name="calendar_event_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_answer_input_view_graph">
+        <field eval="'appointment.answer.input.view.graph'" name="name"/>
+        <field eval="'appointment.answer.input'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <graph string="Answer Breakdown" sample="1">
+                <field name="question_id"/>
+                <field name="value_answer_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_answer_input_view_pivot">
+        <field eval="'appointment.answer.input.view.pivot'" name="name"/>
+        <field eval="'appointment.answer.input'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <pivot string="Answer Breakdown" sample="1">
+                <field type="row" name="question_id"/>
+                <field type="col" name="value_answer_id"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_answer_input_view_search">
+        <field eval="'appointment.answer.input.view.search'" name="name"/>
+        <field eval="'appointment.answer.input'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <search string="Search Answers">
+                <field
+                    name="appointment_type_id"/>
+                <field name="value_text_box"/>
+                <field name="value_answer_id"/>
+                <field name="question_id"/>
+                <filter name="text_questions" string="Text Questions"
+                        domain="[('question_type', 'in', ('char', 'text', 'phone'))]"/>
+                <filter name="selection_questions" string="Selection Questions"
+                        domain="[('question_type', 'in', ('select', 'radio', 'checkbox'))]"/>
+                <group>
+                    <filter name="group_by_question" string="Question" context="{'group_by': 'question_id'}"/>
+                    <filter name="group_by_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_by_type" string="Appointment Type" context="{'group_by': 'appointment_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="appointment_answer_input_action">
+        <field eval="'Answer Breakdown'" name="name"/>
+        <field eval="'appointment.answer.input'" name="res_model"/>
+        <field eval="'list,graph,pivot,form'" name="view_mode"/>
+        <field ref="appointment_answer_input_view_search" name="search_view_id"/>
+        <field name="context">{'search_default_group_by_question': 1}</field>
+    </record>
+</odoo>

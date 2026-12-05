@@ -1,0 +1,27 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: appointment
+track: original
+slice: 014-appointment
+design_doc: slices/014-appointment/spec.md
+public_sources:
+  - "Odoo 20 Community calendar, digest, phone_validation, portal, resource, rating"
+  - "Complete slices 001a-web-shell, 001b-web-theme, 002a-gantt-display"
+spec_sha256: dda97a8f290c28cc25bff48739ee56be6e7c32208fe9b0fae6d1b447b34243ba
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0465
+  longest_run: 3
+  reviewed_matches:
+    - category: spec-mandated model, field, method, route, and action identifiers (model.md)
+      summary: appointment.type, appointment.slot, appointment.resource, appointment.booking.line, appointment.question/answer/answer.input, appointment.invite, appointment.leave, calendar.event booking extensions, and /appointment /book /calendar /my/appointments routes
+    - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
+      summary: standard Owl 3 view/dialog components, Chatter mounting, and single-line Python/JS/SCSS framework idioms
+dates:
+  spec_approved: "2026-12-04"
+  implemented: "2026-12-05"
+  verified: "pending-verifier"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity Wave B Slice 1 (014-appointment) authorized"

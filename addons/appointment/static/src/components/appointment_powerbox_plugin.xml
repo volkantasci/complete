@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="appointment.InsertAppointmentLinkDialog">
+        <Dialog title="this.title" size="'md'">
+            <div class="p-2">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Appointment</label>
+                    <select class="form-select" t-att-value="this.selectedId()" t-on-change="this.onTypeChange">
+                        <t t-foreach="this.appointmentTypes()" t-as="item" t-key="item.id">
+                            <option t-att-value="item.id" t-out="item.name"/>
+                        </t>
+                    </select>
+                </div>
+                <div class="mb-2">
+                    <label class="form-label fw-semibold">Link Text</label>
+                    <input type="text" class="form-control" t-att-value="this.label()" t-on-input="this.onLabelInput"/>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-on-click="this.onConfirm">
+                    Insert Link
+                </button>
+                <button type="button" class="btn btn-secondary" t-on-click="this.props.close">
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

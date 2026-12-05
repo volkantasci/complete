@@ -1,0 +1,74 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Appointments Root Application Menu -->
+    <menuitem id="main_menu_appointments" name="Appointments" sequence="10"
+              action="appointment_type_action" groups="base.group_user_regular"
+              web_icon="appointment,static/description/icon.png"/>
+
+    <menuitem id="menu_appointment_types" name="Appointments" sequence="10"
+              parent="main_menu_appointments" action="appointment_type_action"
+              groups="base.group_user"/>
+
+    <!-- Schedule Submenu (Appointment User+) -->
+    <menuitem id="menu_appointment_schedule" name="Schedule" sequence="11"
+              parent="main_menu_appointments" groups="appointment.group_appointment_user"/>
+
+    <menuitem id="menu_appointment_schedule_resources" name="Resources" sequence="10"
+              parent="menu_appointment_schedule" action="calendar_event_action_view_bookings_resources"
+              groups="appointment.group_appointment_user"/>
+
+    <menuitem id="menu_appointment_schedule_staff" name="Staff" sequence="20"
+              parent="menu_appointment_schedule" action="calendar_event_action_view_bookings_users"
+              groups="appointment.group_appointment_user"/>
+
+    <!-- Shared Links (Developer mode only) -->
+    <menuitem id="menu_appointment_shared_links" name="Shared Links" sequence="12"
+              parent="main_menu_appointments" action="appointment_invite_action"
+              groups="base.group_no_one"/>
+
+    <!-- Reporting Submenu -->
+    <menuitem id="menu_appointment_reporting" name="Reporting" sequence="15"
+              parent="main_menu_appointments" groups="appointment.group_appointment_user"/>
+
+    <menuitem id="menu_appointment_reporting_bookings" name="Bookings" sequence="10"
+              parent="menu_appointment_reporting" action="calendar_event_action_view_bookings_reporting"
+              groups="appointment.group_appointment_user"/>
+
+    <menuitem id="menu_appointment_reporting_answers" name="Answers" sequence="20"
+              parent="menu_appointment_reporting" action="appointment_answer_input_action"
+              groups="appointment.group_appointment_user"/>
+
+    <menuitem id="menu_appointment_reporting_ratings" name="Ratings" sequence="30"
+              parent="menu_appointment_reporting" action="rating_rating_action_appointment"
+              groups="appointment.group_appointment_user"/>
+
+    <!-- Configuration Submenu -->
+    <menuitem id="menu_appointment_configuration" name="Configuration" sequence="20"
+              parent="main_menu_appointments" groups="appointment.group_appointment_user"/>
+
+    <menuitem id="menu_appointment_config_questions" name="Questions" sequence="10"
+              parent="menu_appointment_configuration" action="appointment_question_action"
+              groups="appointment.group_appointment_user"/>
+
+    <menuitem id="menu_appointment_config_reminders" name="Reminders" sequence="20"
+              parent="menu_appointment_configuration" action="calendar.action_calendar_alarm"
+              groups="appointment.group_appointment_manager"/>
+
+    <menuitem id="menu_appointment_config_resources" name="Resources" sequence="30"
+              parent="menu_appointment_configuration" action="appointment_resource_action"
+              groups="appointment.group_appointment_manager"/>
+
+    <menuitem id="menu_appointment_config_leaves" name="Closing Days" sequence="40"
+              parent="menu_appointment_configuration" action="appointment_leave_action"
+              groups="appointment.group_appointment_manager"/>
+
+    <!-- Calendar App Menu Integrations -->
+    <menuitem id="calendar_menu_appointments" name="Appointments" sequence="10"
+              parent="calendar.mail_menu_calendar" action="appointment_type_action"
+              groups="base.group_user"/>
+
+    <menuitem id="calendar_menu_reporting" name="Reporting" sequence="20"
+              parent="calendar.mail_menu_calendar" action="calendar_event_action_all_appointments_reporting"
+              groups="base.group_user"/>
+</odoo>

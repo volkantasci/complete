@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_appointment">
+        <field name="name" eval="'Appointment'"/>
+        <field ref="base.module_category_services" name="category_id"/>
+        <field name="sequence">20</field>
+    </record>
+
+    <record model="res.groups" id="group_appointment_user">
+        <field name="name" eval="'User'"/>
+        <field name="sequence">10</field>
+        <field ref="res_groups_privilege_appointment" name="privilege_id"/>
+        <field eval="[(4, ref('base.group_user'))]" name="implied_ids"/>
+    </record>
+
+    <record model="res.groups" id="group_appointment_manager">
+        <field name="name" eval="'Administrator'"/>
+        <field name="sequence">20</field>
+        <field ref="res_groups_privilege_appointment" name="privilege_id"/>
+        <field eval="[(4, ref('appointment.group_appointment_user'))]" name="implied_ids"/>
+        <field eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" name="user_ids"/>
+    </record>
+</odoo>

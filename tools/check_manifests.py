@@ -52,6 +52,7 @@ COMPATIBILITY_NAMES = frozenset({
     "quality",  # slice 013-subs-quality-bankrec-docs
     "account_accountant",  # slice 013-subs-quality-bankrec-docs
     "documents",  # slice 013-subs-quality-bankrec-docs
+    "appointment",  # slice 014-appointment
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

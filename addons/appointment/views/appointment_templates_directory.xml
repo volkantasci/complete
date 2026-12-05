@@ -1,0 +1,69 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="appointments_list_layout" name="Public Appointments Directory">
+        <t t-call="portal.frontend_layout">
+            <t t-set="additional_title">Choose your appointment</t>
+            <div id="wrap" class="o_appointment_public_wrap py-4 py-md-5">
+                <div class="container">
+                    <h1 class="o_appointment_page_title h2 mb-4 fw-normal">Choose your appointment</h1>
+
+                    <t t-if="not appointment_types">
+                        <div class="alert alert-info" role="status">
+                            <p class="mb-0">No appointments are currently available for online booking.</p>
+                        </div>
+                    </t>
+
+                    <div t-else="" class="d-flex flex-column gap-3">
+                        <t t-foreach="appointment_types" t-as="app_type">
+                            <a t-attf-href="/appointment/{{ app_type.id }}{{ query_suffix }}"
+                               t-attf-class="o_appointment_directory_card card border rounded-3 position-relative overflow-hidden text-decoration-none text-reset d-block {{ 'o_has_cover' if app_type.image_1920 else '' }}">
+                                <div class="row g-0 align-items-center">
+                                    <div class="col-12 col-md-6 p-3 p-md-4">
+                                        <h2 class="h5 fw-semibold mb-1" t-out="app_type.name"/>
+                                        <div t-if="app_type.message_intro"
+                                             class="o_appointment_intro_clamp text-muted small mb-0"
+                                             t-out="app_type.message_intro"/>
+                                    </div>
+                                    <div class="col-12 col-md-2 px-3 pb-3 py-md-3 d-flex flex-column gap-1 small">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <i class="oi text-muted" data-icon="location_on"/>
+                                            <span class="fw-medium" t-out="app_type.location_id.name or app_type.location or 'Online'"/>
+                                        </div>
+                                        <div t-if="not app_type.hide_duration and app_type.category != 'custom'"
+                                             class="d-flex align-items-center gap-2">
+                                            <i class="oi text-muted" data-icon="schedule"/>
+                                            <span t-out="app_type.appointment_duration_formatted"/>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-4 d-flex align-items-center justify-content-start position-relative o_appointment_card_visual px-3 py-2 py-md-0">
+                                        <div t-if="app_type.schedule_based_on == 'users' and app_type.show_avatars and app_type.staff_user_ids"
+                                             class="o_appointment_dir_avatars d-flex align-items-center position-relative z-1 ms-md-2">
+                                            <t t-foreach="app_type.staff_user_ids[:4]" t-as="staff">
+                                                <img t-attf-src="/appointment/{{ app_type.id }}/avatar?user_id={{ staff.id }}&amp;avatar_size=128"
+                                                     t-att-alt="staff.name"
+                                                     class="o_appointment_dir_avatar rounded-circle border border-white"/>
+                                            </t>
+                                            <span t-if="len(app_type.staff_user_ids) &gt; 4"
+                                                  class="o_appointment_dir_avatar_more rounded-circle bg-light border small fw-semibold d-inline-flex align-items-center justify-content-center"
+                                                  t-out="'+' + str(len(app_type.staff_user_ids) - 4)"/>
+                                        </div>
+                                        <div t-if="app_type.image_1920" class="o_appointment_card_cover d-none d-md-block">
+                                            <img t-attf-src="/appointment/{{ app_type.id }}/cover{{ ('?invite_token=' + invite.access_token) if invite else '' }}"
+                                                 t-att-alt="app_type.name"
+                                                 class="w-100 h-100 object-fit-cover"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </t>
+                    </div>
+
+                    <div t-if="pager and pager.get('page_count', 0) &gt; 1" class="d-flex justify-content-center mt-4">
+                        <t t-call="portal.pager"/>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

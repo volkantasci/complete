@@ -1,0 +1,228 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Default 24/7 Resource Calendar for Appointment Resources -->
+        <record model="resource.calendar" id="appointment_default_resource_calendar">
+            <field eval="'Appointment 24/7 Schedule'" name="name"/>
+            <field eval="False" name="company_id"/>
+            <field eval="24.0" name="hours_per_day"/>
+            <field eval="[
+                (5, 0, 0),
+                (0, 0, {'dayofweek': '0', 'hour_from': 0.0, 'hour_to': 24.0, 'day_period': 'morning'}),
+                (0, 0, {'dayofweek': '1', 'hour_from': 0.0, 'hour_to': 24.0, 'day_period': 'morning'}),
+                (0, 0, {'dayofweek': '2', 'hour_from': 0.0, 'hour_to': 24.0, 'day_period': 'morning'}),
+                (0, 0, {'dayofweek': '3', 'hour_from': 0.0, 'hour_to': 24.0, 'day_period': 'morning'}),
+                (0, 0, {'dayofweek': '4', 'hour_from': 0.0, 'hour_to': 24.0, 'day_period': 'morning'}),
+                (0, 0, {'dayofweek': '5', 'hour_from': 0.0, 'hour_to': 24.0, 'day_period': 'morning'}),
+                (0, 0, {'dayofweek': '6', 'hour_from': 0.0, 'hour_to': 24.0, 'day_period': 'morning'}),
+            ]" name="attendance_ids"/>
+        </record>
+
+        <!-- Default Phone Question -->
+        <record model="appointment.question" id="appointment_question_phone">
+            <field eval="'Phone number'" name="name"/>
+            <field eval="'phone'" name="question_type"/>
+            <field eval="True" name="question_required"/>
+            <field eval="True" name="is_default"/>
+            <field eval="True" name="is_reusable"/>
+            <field eval="1" name="sequence"/>
+        </record>
+
+        <!-- Customer Portal Entry -->
+        <record model="portal.entry" id="portal_appointment_entry">
+            <field eval="'Appointments'" name="name"/>
+            <field name="description">View and manage your scheduled appointments</field>
+            <field eval="'/my/appointments'" name="url"/>
+            <field type="bytes" file="appointment/static/src/img/portal-appointments.svg" name="image"/>
+            <field eval="'appointment_count'" name="placeholder_count"/>
+            <field eval="40" name="sequence"/>
+        </record>
+
+        <!-- Daily Feedback Request Cron -->
+        <record model="ir.cron" id="ir_cron_appointment_send_feedback_emails">
+            <field eval="'Appointment: Send Feedback Emails'" name="name"/>
+            <field ref="calendar.model_calendar_event" name="model_id"/>
+            <field eval="'code'" name="state"/>
+            <field eval="'model._cron_send_feedback_emails()'" name="code"/>
+            <field eval="1" name="interval_number"/>
+            <field eval="'days'" name="interval_type"/>
+            <field eval="True" name="active"/>
+        </record>
+
+        <!-- Mail Message Subtypes for Calendar Event -->
+        <record model="mail.message.subtype" id="mt_calendar_event_booked">
+            <field eval="'Appointment Booked'" name="name"/>
+            <field eval="'calendar.event'" name="res_model"/>
+            <field eval="True" name="default"/>
+            <field name="description">An appointment has been confirmed.</field>
+        </record>
+
+        <record model="mail.message.subtype" id="mt_calendar_event_requested">
+            <field eval="'Appointment Requested'" name="name"/>
+            <field eval="'calendar.event'" name="res_model"/>
+            <field eval="True" name="default"/>
+            <field name="description">A new appointment request awaits confirmation.</field>
+        </record>
+
+        <record model="mail.message.subtype" id="mt_calendar_event_canceled">
+            <field eval="'Appointment Canceled'" name="name"/>
+            <field eval="'calendar.event'" name="res_model"/>
+            <field eval="True" name="default"/>
+            <field name="description">An appointment has been cancelled.</field>
+        </record>
+
+        <!-- Mail Message Subtypes for Appointment Type -->
+        <record model="mail.message.subtype" id="mt_appointment_type_booked">
+            <field eval="'Appointment Booked'" name="name"/>
+            <field eval="'appointment.type'" name="res_model"/>
+            <field ref="mt_calendar_event_booked" name="parent_id"/>
+            <field eval="'appointment_type_id'" name="relation_field"/>
+            <field eval="False" name="default"/>
+        </record>
+
+        <record model="mail.message.subtype" id="mt_appointment_type_requested">
+            <field eval="'Appointment Requested'" name="name"/>
+            <field eval="'appointment.type'" name="res_model"/>
+            <field ref="mt_calendar_event_requested" name="parent_id"/>
+            <field eval="'appointment_type_id'" name="relation_field"/>
+            <field eval="False" name="default"/>
+        </record>
+
+        <record model="mail.message.subtype" id="mt_appointment_type_canceled">
+            <field eval="'Appointment Canceled'" name="name"/>
+            <field eval="'appointment.type'" name="res_model"/>
+            <field ref="mt_calendar_event_canceled" name="parent_id"/>
+            <field eval="'appointment_type_id'" name="relation_field"/>
+            <field eval="False" name="default"/>
+        </record>
+
+        <!-- Mail Template 1: Attendee Invitation (Booking Email) -->
+        <record model="mail.template" id="attendee_invitation_mail_template">
+            <field eval="'Appointment: Attendee Invitation'" name="name"/>
+            <field ref="calendar.model_calendar_attendee" name="model_id"/>
+            <field name="subject">{{ object.event_id.name }} - {{ object.event_id.appointment_type_id.name or 'Appointment' }}</field>
+            <field name="email_from">{{ (object.event_id.user_id.email_formatted or user.email_formatted or '') }}</field>
+            <field eval="True" name="use_default_to"/>
+            <field eval="'{{ object.partner_id.lang }}'" name="lang"/>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;">
+    <p>Hello <t t-out="object.common_name or ''"/>,</p>
+    <p>Your appointment <strong><t t-out="object.event_id.name"/></strong> is scheduled.</p>
+    <table style="border-collapse: collapse; margin: 12px 0;">
+        <tr>
+            <td style="padding: 4px 12px 4px 0; color: #6c757d;">Date &amp; Time</td>
+            <td style="padding: 4px 0;"><strong><t t-out="format_datetime(object.event_id.start, tz=object.mail_tz, dt_format='full')"/></strong></td>
+        </tr>
+        <tr t-if="object.event_id.location">
+            <td style="padding: 4px 12px 4px 0; color: #6c757d;">Location</td>
+            <td style="padding: 4px 0;"><t t-out="object.event_id.location"/></td>
+        </tr>
+        <tr t-if="object.event_id.videocall_redirection">
+            <td style="padding: 4px 12px 4px 0; color: #6c757d;">Online Link</td>
+            <td style="padding: 4px 0;"><a t-att-href="object.event_id.videocall_redirection">Join online meeting</a></td>
+        </tr>
+    </table>
+    <p t-if="object.event_id.access_token" style="margin: 16px 0;">
+        <a t-attf-href="{{ object.event_id.get_base_url() }}/calendar/view/{{ object.event_id.access_token }}"
+           style="background-color: #714b67; color: #ffffff; padding: 8px 16px; border-radius: 4px; text-decoration: none; display: inline-block;">
+            Manage Appointment
+        </a>
+    </p>
+</div>
+            </field>
+        </record>
+
+        <!-- Mail Template 2: Internal / Chatter Booking Notification -->
+        <record model="mail.template" id="appointment_booking_mail_template">
+            <field eval="'Appointment: Appointment Booking'" name="name"/>
+            <field ref="calendar.model_calendar_event" name="model_id"/>
+            <field name="subject">{{ 'Appointment Booked' if object.appointment_status == 'booked' else 'Appointment Requested' }}: {{ object.appointment_type_id.name or object.name }}</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted or '') }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 13px; color: #2b2f36;">
+    <div style="font-size: 16px; font-weight: 700; margin-bottom: 6px;">
+        <t t-if="object.appointment_status == 'booked'">Booking confirmed</t>
+        <t t-else="">Booking request received</t>
+    </div>
+    <p style="margin: 0 0 12px 0;">
+        <t t-out="object.appointment_booker_id.name or object.partner_id.name or 'A visitor'"/> scheduled
+        <strong><t t-out="object.appointment_type_id.name or object.name"/></strong>
+        <t t-if="object.user_id"> with <t t-out="object.user_id.name"/></t>.
+    </p>
+    <div style="margin: 12px 0;">
+        <a t-if="object.videocall_redirection" t-att-href="object.videocall_redirection"
+           style="background-color: #714b67; color: #ffffff; padding: 6px 14px; border-radius: 4px; text-decoration: none; margin-right: 8px; display: inline-block;">
+            Join
+        </a>
+        <a t-if="object.access_token" t-attf-href="{{ object.get_base_url() }}/calendar/view/{{ object.access_token }}"
+           style="background-color: #e9ecef; color: #2b2f36; padding: 6px 14px; border-radius: 4px; text-decoration: none; display: inline-block;">
+            View
+        </a>
+    </div>
+    <table style="border-collapse: collapse; margin: 10px 0; width: 100%;">
+        <tr>
+            <td style="padding: 3px 12px 3px 0; color: #6c757d; width: 110px;">Date &amp; Time</td>
+            <td style="padding: 3px 0;"><strong><t t-out="format_datetime(object.start, tz=object.appointment_type_id.appointment_tz or 'UTC', dt_format='full')"/></strong></td>
+        </tr>
+        <tr>
+            <td style="padding: 3px 12px 3px 0; color: #6c757d;">Duration</td>
+            <td style="padding: 3px 0;"><t t-out="object.appointment_type_id.appointment_duration_formatted or ''"/></td>
+        </tr>
+        <tr t-if="object.location">
+            <td style="padding: 3px 12px 3px 0; color: #6c757d;">Location</td>
+            <td style="padding: 3px 0;"><t t-out="object.location"/></td>
+        </tr>
+    </table>
+</div>
+            </field>
+        </record>
+
+        <!-- Mail Template 3: Cancellation Notification -->
+        <record model="mail.template" id="appointment_canceled_mail_template">
+            <field eval="'Appointment: Appointment Canceled'" name="name"/>
+            <field ref="calendar.model_calendar_event" name="model_id"/>
+            <field eval="'Cancelled: {{ object.name }}'" name="subject"/>
+            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted or '') }}</field>
+            <field name="partner_to">{{ ','.join(map(str, object.partner_ids.ids)) }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;">
+    <p>Hello,</p>
+    <p>The appointment <strong><t t-out="object.name"/></strong> scheduled for
+       <strong><t t-out="format_datetime(object.start, tz=object.appointment_type_id.appointment_tz or 'UTC', dt_format='full')"/></strong>
+       has been cancelled.</p>
+    <p t-if="object.appointment_type_id">You may schedule another time whenever convenient.</p>
+</div>
+            </field>
+        </record>
+
+        <!-- Mail Template 4: Post-Attendance Feedback Request -->
+        <record model="mail.template" id="appointment_feedback_mail_template">
+            <field eval="'Appointment: Feedback Request'" name="name"/>
+            <field ref="calendar.model_calendar_event" name="model_id"/>
+            <field name="subject">Share your feedback on {{ object.appointment_type_id.name or object.name }}</field>
+            <field name="email_from">{{ (object.user_id.email_formatted or user.email_formatted or '') }}</field>
+            <field name="partner_to">{{ object.appointment_booker_id.id or object.partner_id.id }}</field>
+            <field name="lang">{{ object.appointment_booker_id.lang or object.partner_id.lang }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #2b2f36;">
+    <p>Hello <t t-out="object.appointment_booker_id.name or ''"/>,</p>
+    <p>Thank you for attending <strong><t t-out="object.appointment_type_id.name or object.name"/></strong>. We would appreciate a quick rating of your experience:</p>
+    <t t-set="access_token" t-value="object._rating_get_access_token()"/>
+    <table style="margin: 14px 0; border-spacing: 12px 0;">
+        <tr>
+            <td><a t-attf-href="/rate/{{ access_token }}/5" style="text-decoration: none; color: #198754; font-weight: 700;">Satisfied</a></td>
+            <td><a t-attf-href="/rate/{{ access_token }}/3" style="text-decoration: none; color: #d97706; font-weight: 700;">Neutral</a></td>
+            <td><a t-attf-href="/rate/{{ access_token }}/1" style="text-decoration: none; color: #dc3545; font-weight: 700;">Dissatisfied</a></td>
+        </tr>
+    </table>
+</div>
+            </field>
+        </record>
+
+        <!-- Enable Booked Appointments KPI in Default Digest -->
+        <record model="digest.digest" id="digest.digest_digest_default">
+            <field eval="True" name="kpi_nbr_of_online_appointment"/>
+        </record>
+    </data>
+</odoo>
