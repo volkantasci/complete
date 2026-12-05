@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="voip.VoipSystrayItem">
+        <div t-if="this.isVisible" class="o_voip_systray_item d-flex align-items-center">
+            <button type="button"
+                    class="o_voip_systray_btn btn d-flex align-items-center gap-1 position-relative"
+                    t-att-class="{
+                        'o_voip_systray_active': this.voip.state.isOpen,
+                        'o_voip_systray_has_pill': !!this.statusPill,
+                    }"
+                    t-att-title="this.statusPill ? this.statusPill.label : 'Toggle Softphone (Shift+S)'"
+                    aria-label="Toggle Softphone"
+                    t-on-click="() => this.onClickToggle()">
+                <t t-if="this.statusPill">
+                    <span class="o_voip_systray_pill d-inline-flex align-items-center gap-1"
+                          t-att-class="this.statusPill.cls">
+                        <i class="oi oi-filled"
+                           t-att-data-icon="this.statusPill.icon"
+                           t-att-title="this.statusPill.label"/>
+                        <span class="o_voip_systray_pill_text" t-out="this.statusPill.label"/>
+                    </span>
+                </t>
+                <t t-else="">
+                    <i class="oi oi-filled o_voip_systray_icon"
+                       t-att-data-icon="this.isDnd ? 'phone_disabled' : 'phone'"
+                       t-att-title="this.isDnd ? 'Phone (Do Not Disturb)' : 'Phone'"/>
+                    <span t-if="this.missedCalls > 0"
+                          class="o_voip_systray_badge badge rounded-pill"
+                          t-out="this.missedCalls"/>
+                </t>
+            </button>
+        </div>
+    </t>
+</templates>

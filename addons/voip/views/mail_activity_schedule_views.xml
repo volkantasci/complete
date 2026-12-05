@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Log Activity in Chatter Wizard View for VoIP Calls -->
+    <record model="ir.ui.view" id="voip_activity_schedule_form_view">
+        <field eval="'mail.activity.schedule.view.form.voip'" name="name"/>
+        <field eval="'mail.activity.schedule'" name="model"/>
+        <field eval="50" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Log Activity in Chatter">
+                <sheet>
+                    <field invisible="1" name="call_id"/>
+                    <field invisible="1" name="is_in_call"/>
+                    <field invisible="1" name="contact_id_domain"/>
+                    <field invisible="1" name="activity_type_id_domain"/>
+                    <group>
+                        <field name="res_model_selection" string="Link to" required="1"/>
+                        <field name="contact_id"
+                               string="Contact"
+                               domain="contact_id_domain"
+                               invisible="res_model_selection != 'res.partner'"
+                               required="res_model_selection == 'res.partner'"/>
+                        <field name="activity_type_id"
+                               domain="activity_type_id_domain"
+                               required="1"/>
+                        <field name="summary" placeholder="Short call summary..."/>
+                        <field name="note" placeholder="Write call notes..."/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button type="object"
+                            name="action_log_voip_call"
+                            string="Log Activity"
+                            class="btn btn-primary"
+                            invisible="is_in_call"/>
+                    <button type="object"
+                            name="action_log_voip_call"
+                            string="Save &amp; Link to Call"
+                            class="btn btn-primary"
+                            invisible="not is_in_call"/>
+                    <button string="Cancel" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

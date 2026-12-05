@@ -1,0 +1,269 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Phone Calls List View -->
+    <record model="ir.ui.view" id="voip_call_view_list">
+        <field eval="'voip.call.view.list'" name="name"/>
+        <field eval="'voip.call'" name="model"/>
+        <field type="xml" name="arch">
+            <list string="Calls" create="false" sample="1" class="o_voip_calls_list">
+                <field name="direction" column_invisible="1"/>
+                <field name="country_flag_url" column_invisible="1"/>
+                <field name="activity_res_model" column_invisible="1"/>
+                <field name="phone_number_formatted" column_invisible="1"/>
+                <field name="effective_start_date" string="Date" widget="voip_simple_datetime" optional="show"/>
+                <field name="partner_id" string="Contact" optional="show"/>
+                <field name="phone_number" string="Phone Number" widget="voip_flag_phone" optional="show"/>
+                <field name="country_id" string="Country" optional="hide"/>
+                <field name="duration" string="Duration" widget="voip_duration" sum="Total Duration" optional="show"/>
+                <field name="user_id" string="User" widget="many2one_avatar_user" optional="show"/>
+                <field name="has_recording" string=" " widget="voip_call_indicators" optional="show"/>
+                <field name="activity_res_id" string="Logged On" widget="many2one_reference_icon" optional="show"/>
+                <field name="state" string="Status" widget="voip_call_status_badge" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Phone Calls Mobile Kanban View -->
+    <record model="ir.ui.view" id="voip_call_view_kanban">
+        <field eval="'voip.call.view.kanban'" name="name"/>
+        <field eval="'voip.call'" name="model"/>
+        <field name="arch" type="xml">
+            <kanban create="false" sample="1" class="o_voip_call_kanban">
+                <field name="partner_id" readonly="1"/>
+                <field name="avatar_128" readonly="1"/>
+                <field name="phone_number" readonly="1"/>
+                <field name="phone_number_formatted" readonly="1"/>
+                <field name="country_flag_url" readonly="1"/>
+                <field name="effective_start_date" readonly="1"/>
+                <field name="direction" readonly="1"/>
+                <field name="state" readonly="1"/>
+                <field name="duration" readonly="1"/>
+                <field name="duration_human_readable" readonly="1"/>
+                <field name="has_recording" readonly="1"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-start gap-3 py-1">
+                            <div class="o_voip_kanban_avatar flex-shrink-0">
+                                <img t-if="record.partner_id.raw_value"
+                                     t-attf-src="/web/image/res.partner/{{ record.partner_id.raw_value }}/avatar_128"
+                                     t-att-alt="record.partner_id.value"
+                                     class="o_voip_kanban_avatar_img rounded"/>
+                                <div t-else="" class="o_voip_kanban_avatar_placeholder rounded d-flex align-items-center justify-content-center border">
+                                    <i class="oi text-muted" data-icon="person" title="Unknown contact"/>
+                                </div>
+                            </div>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex justify-content-between align-items-baseline gap-2">
+                                    <span t-if="record.partner_id.raw_value"
+                                          class="fw-semibold text-truncate"
+                                          t-out="record.partner_id.value"/>
+                                    <span t-else="" class="text-muted">Unknown number</span>
+                                    <span class="small text-muted text-nowrap flex-shrink-0">
+                                        <field name="effective_start_date" widget="voip_simple_datetime"/>
+                                    </span>
+                                </div>
+                                <div class="small mt-1 d-flex align-items-center gap-1">
+                                    <field name="phone_number" widget="voip_flag_phone"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 mt-2 flex-wrap">
+                                    <field name="state" widget="voip_call_status_badge"/>
+                                    <span class="small text-muted" t-out="record.duration_human_readable.value"/>
+                                    <i t-if="record.has_recording.raw_value"
+                                       class="oi text-muted small"
+                                       data-icon="graphic_eq"
+                                       title="Has Recording"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Phone Calls Calendar View -->
+    <record model="ir.ui.view" id="voip_call_view_calendar">
+        <field eval="'voip.call.view.calendar'" name="name"/>
+        <field eval="'voip.call'" name="model"/>
+        <field type="xml" name="arch">
+            <calendar string="Calls"
+                      date_start="effective_start_date"
+                      date_stop="end_date"
+                      color="user_id"
+                      mode="week"
+                      create="false"
+                      event_open_popup="false"
+                      js_class="voip_call_calendar">
+                <field name="partner_id"/>
+                <field name="phone_number"/>
+                <field name="duration_human_readable" string="Duration"/>
+                <field name="user_id" filters="1" avatar_field="avatar_128"/>
+                <field name="state" filters="1"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Phone Calls Graph View -->
+    <record model="ir.ui.view" id="voip_call_view_graph">
+        <field eval="'voip.call.view.graph'" name="name"/>
+        <field eval="'voip.call'" name="model"/>
+        <field type="xml" name="arch">
+            <graph string="Calls Analysis" type="bar" sample="1">
+                <field name="effective_start_date" interval="week"/>
+                <field name="state"/>
+                <field name="duration" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Phone Calls Pivot View -->
+    <record model="ir.ui.view" id="voip_call_view_pivot">
+        <field eval="'voip.call.view.pivot'" name="name"/>
+        <field eval="'voip.call'" name="model"/>
+        <field type="xml" name="arch">
+            <pivot string="Calls Analysis" sample="1">
+                <field name="user_id" type="row"/>
+                <field name="effective_start_date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Phone Call Detail Form View -->
+    <record model="ir.ui.view" id="voip_call_view_form">
+        <field eval="'voip.call.view.form'" name="name"/>
+        <field eval="'voip.call'" name="model"/>
+        <field type="xml" name="arch">
+            <form string="Phone Call" create="false" class="o_voip_call_form">
+                <header>
+                    <button type="object"
+                            name="action_log_call"
+                            string="Log Call"
+                            class="btn btn-secondary"
+                            invisible="activity_id"/>
+                </header>
+                <sheet>
+                    <field invisible="1" name="direction"/>
+                    <field invisible="1" name="activity_id"/>
+                    <field invisible="1" name="activity_res_model"/>
+                    <field invisible="1" name="country_flag_url"/>
+                    <field invisible="1" name="phone_number_formatted"/>
+                    <field invisible="1" name="start_date"/>
+                    <field invisible="1" name="end_date"/>
+                    <field invisible="1" name="has_recording"/>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object"
+                                name="action_open_calls"
+                                class="oe_stat_button"
+                                icon="phone">
+                            <field name="call_count" widget="statinfo" string="Calls"/>
+                        </button>
+                    </div>
+
+                    <div class="d-flex flex-column flex-md-row align-items-start gap-3 mb-4">
+                        <div class="o_voip_call_form_avatar flex-shrink-0">
+                            <field name="image_1920" widget="image" readonly="1"
+                                   options="{'preview_image': 'avatar_128', 'size': [100, 100]}"/>
+                        </div>
+                        <div class="flex-grow-1 w-100">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                                <h1 class="mb-1 flex-grow-1">
+                                    <field name="partner_id" placeholder="Unknown Contact"/>
+                                </h1>
+                                <field name="state" widget="voip_call_status_badge" class="mt-1"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt-2">
+                                <i class="oi oi-filled text-muted" data-icon="phone" title="Phone"/>
+                                <field name="phone_number" widget="phone" readonly="1" class="w-auto"/>
+                                <field name="country_flag_url" widget="country_flag_url" invisible="not country_flag_url"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <group>
+                        <group>
+                            <label for="effective_start_date" string="Date"/>
+                            <div class="o_voip_date_dur_row">
+                                <field name="effective_start_date" nolabel="1" widget="voip_simple_datetime" readonly="1"/>
+                                <span class="text-muted text-nowrap d-inline-flex align-items-center" invisible="duration == 0">
+                                    (<field name="duration_human_readable" nolabel="1" readonly="1"/>)
+                                </span>
+                            </div>
+                            <field name="user_id" widget="many2one_avatar_user" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="activity_res_id" string="Logged On" widget="many2one_reference_icon" readonly="1"/>
+                            <field name="country_id" readonly="1" invisible="not country_id"/>
+                        </group>
+                    </group>
+
+                    <div class="o_voip_debrief_section mt-3" invisible="not artifact_ids">
+                        <field name="artifact_ids"
+                               widget="call_debrief"
+                               nolabel="1"
+                               options="{'callStartDateField': 'start_date', 'callEndDateField': 'end_date'}"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Phone Calls Search View -->
+    <record model="ir.ui.view" id="voip_call_view_search">
+        <field eval="'voip.call.view.search'" name="name"/>
+        <field eval="'voip.call'" name="model"/>
+        <field type="xml" name="arch">
+            <search string="Search Calls">
+                <field name="partner_id" string="Contact" filter_domain="['|', ('partner_id', 'ilike', self), ('phone_number', 'ilike', self)]"/>
+                <field name="phone_number" string="Phone Number"/>
+                <field name="user_id" string="Owner"/>
+                <filter name="my_calls" string="My Calls" domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="production_calls" string="Production Calls" domain="[('is_production', '=', True)]"/>
+                <separator/>
+                <filter name="internal_calls" string="Internal" domain="[('is_within_same_company', '=', True)]"/>
+                <filter name="external_calls" string="External" domain="[('is_within_same_company', '=', False)]"/>
+                <separator/>
+                <filter name="incoming_calls" string="Incoming" domain="[('direction', '=', 'incoming')]"/>
+                <filter name="outgoing_calls" string="Outgoing" domain="[('direction', '=', 'outgoing')]"/>
+                <separator/>
+                <filter name="handled_calls" string="Handled" domain="[('state', '=', 'terminated')]"/>
+                <filter name="has_recording" string="Has Recording" domain="[('has_recording', '=', True)]"/>
+                <separator/>
+                <filter name="today" string="Today"
+                        domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="yesterday" string="Yesterday"
+                        domain="[('create_date', '&gt;=', (context_today() - relativedelta(days=1)).strftime('%Y-%m-%d 00:00:00')), ('create_date', '&lt;', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter name="last_7_days" string="Last 7 Days"
+                        domain="[('create_date', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <group>
+                    <filter name="group_by_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_by_partner" string="Contact" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_by_status" string="Status" context="{'group_by': 'state'}"/>
+                    <separator/>
+                    <filter name="group_by_date" string="Date" context="{'group_by': 'effective_start_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Primary Calls Window Action -->
+    <record model="ir.actions.act_window" id="voip_call_action">
+        <field eval="'Calls'" name="name"/>
+        <field eval="'phone'" name="path"/>
+        <field eval="'voip.call'" name="res_model"/>
+        <field eval="'list,kanban,calendar,graph,pivot,form'" name="view_mode"/>
+        <field ref="voip_call_view_search" name="search_view_id"/>
+        <field eval="{'search_default_my_calls': 1}" name="context"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No phone calls recorded yet
+            </p>
+            <p>
+                Open the softphone from the top bar or click any phone number to place your first call.
+            </p>
+        </field>
+    </record>
+</odoo>

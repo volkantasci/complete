@@ -1,0 +1,50 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="voip.VoipCallStatusBadgeField">
+        <span class="o_voip_status_badge d-inline-flex align-items-center gap-1"
+              t-att-class="this.meta.badgeClass">
+            <i class="oi o_voip_badge_arrow"
+               t-att-data-icon="this.meta.arrowIcon"
+               t-att-title="this.meta.label"/>
+            <span t-out="this.meta.label"/>
+        </span>
+    </t>
+
+    <t t-name="voip.VoipDurationField">
+        <span class="o_voip_duration_val text-nowrap" t-out="this.formatted"/>
+    </t>
+
+    <t t-name="voip.VoipFlagPhoneField">
+        <span class="o_voip_flag_phone d-inline-flex align-items-center gap-2">
+            <img t-if="this.flagUrl" t-att-src="this.flagUrl" alt="" class="o_voip_flag_img"/>
+            <span class="text-nowrap" t-out="this.displayPhone"/>
+        </span>
+    </t>
+
+    <t t-name="voip.VoipSimpleDatetimeField">
+        <span class="text-nowrap" t-out="this.formatted"/>
+    </t>
+
+    <t t-name="voip.VoipCallIndicatorsField">
+        <span t-if="this.hasRecording"
+              class="o_voip_recording_indicator d-inline-flex align-items-center text-muted"
+              title="Call Recording Available">
+            <i class="oi" data-icon="graphic_eq" title="Has Recording"/>
+        </span>
+    </t>
+
+    <t t-name="voip.Many2OneReferenceIconField">
+        <a t-if="this.targetInfo and this.resModel"
+           href="#"
+           class="o_voip_logged_on_link d-inline-flex align-items-center gap-1 text-decoration-none"
+           t-on-click="(ev) => this.onOpenTarget(ev)">
+            <i class="oi" t-att-data-icon="this.modelIcon" t-att-title="this.targetInfo.displayName"/>
+            <span class="text-truncate" t-out="this.targetInfo.displayName"/>
+        </a>
+    </t>
+
+    <t t-name="voip.CountryFlagUrlField">
+        <img t-if="this.flagUrl" t-att-src="this.flagUrl" alt="" class="o_voip_flag_img"/>
+    </t>
+</templates>

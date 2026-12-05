@@ -1,0 +1,1172 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="voip.Softphone">
+        <div class="o_voip_softphone d-flex flex-column shadow-lg"
+             t-att-class="{ 'o_voip_obsidian': this.isObsidianMode }">
+
+            <!-- ========================================================== -->
+            <!-- ACTIVE CALL / OBSIDIAN SURFACE (#090C13)                   -->
+            <!-- ========================================================== -->
+            <t t-if="this.isObsidianMode">
+                <!-- Background Call Banners (multi-session) -->
+                <div t-if="this.backgroundSessions.length" class="o_voip_call_banners">
+                    <div t-foreach="this.backgroundSessions" t-as="bg" t-key="bg.id"
+                         class="o_voip_call_banner d-flex align-items-center justify-content-between px-3 py-2"
+                         t-on-click="() => this.voip.switchFrontSession(bg.id)">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <span class="o_voip_banner_dot"/>
+                            <span class="fw-semibold text-truncate" t-out="bg.partner ? bg.partner.name : bg.phoneNumber"/>
+                            <span class="o_voip_banner_status badge" t-out="bg.isHeld ? 'On hold' : this.formatClock(bg.elapsedSeconds)"/>
+                        </div>
+                        <button type="button"
+                                class="btn btn-sm o_voip_banner_hangup"
+                                title="End background call"
+                                t-on-click.stop="() => this.voip.hangupSession(bg.id)">
+                            <i data-icon="phone" class="oi oi-filled o_voip_hangup_icon" title="Hang up"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Obsidian Header Bar -->
+                <div class="o_voip_obsidian_header d-flex align-items-center justify-content-between px-3 py-2">
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <span t-if="this.frontSession and this.frontSession.isRecording"
+                              class="o_voip_rec_dot"
+                              title="Recording in progress"/>
+                        <span t-if="this.frontSession"
+                              class="o_voip_obsidian_status fw-medium text-truncate"
+                              t-att-class="{ 'o_voip_status_hold': this.frontSession.isHeld }"
+                              t-out="this.activeCallStatusHeader"/>
+                        <span t-elif="this.voip.state.configError" class="fw-medium text-warning">
+                            Configuration Required
+                        </span>
+                    </div>
+                    <button type="button"
+                            class="o_voip_header_icon_btn o_voip_header_icon_btn_dark btn btn-sm"
+                            title="Hide softphone"
+                            aria-label="Hide softphone"
+                            t-on-click="() => this.voip.hideSoftphone()">
+                        <i class="oi" data-icon="remove" title="Hide"/>
+                    </button>
+                </div>
+
+                <!-- Blocking Configuration Error Overlay -->
+                <t t-if="this.voip.state.configError and !this.frontSession">
+                    <div class="o_voip_obsidian_body flex-grow-1 d-flex flex-column align-items-center justify-content-center text-center px-4 gap-3">
+                        <div class="o_voip_error_icon_wrap">
+                            <i class="oi text-warning" data-icon="warning" title="Configuration warning"/>
+                        </div>
+                        <h5 class="o_voip_obs_title mb-0" t-out="this.voip.state.configError.title"/>
+                        <p class="o_voip_obs_muted small mb-0" t-out="this.voip.state.configError.message"/>
+                        <button type="button"
+                                class="btn btn-light btn-sm px-3 mt-1"
+                                t-on-click="() => { this.voip.state.configError = null; }">
+                            Dismiss
+                        </button>
+                    </div>
+                </t>
+
+                <!-- Incoming Call Subview -->
+                <t t-elif="this.frontSession and this.frontSession.status === 'incoming'">
+                    <div class="o_voip_obsidian_body flex-grow-1 d-flex flex-column align-items-center justify-content-between py-4 px-3 text-center">
+                        <div class="d-flex flex-column align-items-center gap-2 mt-3">
+                            <div class="o_voip_call_avatar_box">
+                                <img t-if="this.frontSession.partner"
+                                     t-att-src="this.frontSession.partner.avatar_url"
+                                     t-att-alt="this.frontSession.partner.name"
+                                     class="o_voip_call_avatar_img"/>
+                                <i t-else="" class="oi text-secondary" data-icon="person" title="Caller"/>
+                            </div>
+                            <div class="o_voip_caller_name o_voip_obs_title fw-semibold mt-2"
+                                 t-out="this.frontSession.partner ? this.frontSession.partner.name : this.frontSession.phoneNumber"/>
+                            <div t-if="this.frontSession.partner" class="small o_voip_obs_muted" t-out="this.frontSession.phoneNumber"/>
+                            <div class="small text-success fw-medium mt-2">Incoming call…</div>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-center gap-4 w-100 mb-3">
+                            <button type="button"
+                                    class="o_voip_ctrl_btn o_voip_btn_hangup flex-fill"
+                                    title="Reject call"
+                                    t-on-click="() => this.voip.rejectIncomingCall(this.frontSession.id)">
+                                <i data-icon="phone" class="oi oi-filled o_voip_hangup_icon" title="Reject"/>
+                                <span class="ms-1">Reject</span>
+                            </button>
+                            <button type="button"
+                                    class="o_voip_ctrl_btn o_voip_btn_accept flex-fill"
+                                    title="Accept call"
+                                    t-on-click="() => this.voip.acceptIncomingCall(this.frontSession.id)">
+                                <i class="oi oi-filled" data-icon="phone" title="Accept"/>
+                                <span class="ms-1">Accept</span>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Transfer Picker or Add Call Subview -->
+                <t t-elif="this.frontSession and (this.voip.state.inCallSubView === 'transfer_pick' or this.voip.state.inCallSubView === 'add_call')">
+                    <div class="o_voip_obsidian_subview flex-grow-1 d-flex flex-column min-h-0">
+                        <div class="d-flex align-items-center gap-2 px-3 py-2 border-bottom border-secondary border-opacity-25">
+                            <button type="button"
+                                    class="o_voip_header_icon_btn o_voip_header_icon_btn_dark btn btn-sm"
+                                    title="Back"
+                                    t-on-click="() => this.backToMainInCall()">
+                                <i class="oi" data-icon="arrow_back" title="Back"/>
+                            </button>
+                            <span class="o_voip_obs_title fw-semibold"
+                                  t-out="this.voip.state.inCallSubView === 'add_call' ? 'Add call' : 'Transfer call'"/>
+                        </div>
+
+                        <t t-if="this.voip.state.transferTab === 'contacts'">
+                            <div class="px-3 pt-2 pb-2">
+                                <div class="o_voip_dark_search d-flex align-items-center gap-2 px-2">
+                                    <i class="oi o_voip_obs_muted" data-icon="search" title="Search"/>
+                                    <input type="text"
+                                           class="o_voip_dark_search_input flex-grow-1"
+                                           placeholder="Search contacts…"
+                                           t-att-value="this.voip.state.transferSearch"
+                                           t-on-input="(ev) => this.onTransferSearchInput(ev)"/>
+                                </div>
+                            </div>
+                            <div class="o_voip_scroll_area flex-grow-1 px-2 pb-2">
+                                <div t-foreach="this.voip.state.transferContacts" t-as="tc" t-key="tc.id"
+                                     class="o_voip_dark_contact_row d-flex align-items-center gap-2 px-2 py-2 rounded"
+                                     t-on-click="() => this.onPickTransferContact(tc)">
+                                    <img t-att-src="tc.avatar_url" t-att-alt="tc.name" class="o_voip_avatar_sm rounded"/>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="o_voip_obs_title fw-medium text-truncate" t-out="tc.name"/>
+                                        <div class="small o_voip_obs_muted text-truncate" t-out="tc.phone"/>
+                                    </div>
+                                    <i class="oi o_voip_obs_muted"
+                                       t-att-data-icon="this.voip.state.inCallSubView === 'add_call' ? 'phone' : 'phone_forwarded'"
+                                       title="Select"/>
+                                </div>
+                                <div t-if="!this.voip.state.transferContacts.length"
+                                     class="text-center o_voip_obs_muted small py-4">
+                                    No matching contacts found.
+                                </div>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <div class="flex-grow-1 d-flex flex-column justify-content-between px-3 py-2">
+                                <div class="d-flex align-items-center gap-2 border-bottom border-secondary border-opacity-50 pb-2">
+                                    <input type="text"
+                                           class="o_voip_dark_dial_input flex-grow-1 text-center"
+                                           placeholder="Enter number…"
+                                           t-att-value="this.voip.state.transferDialInput"
+                                           t-on-input="(ev) => { this.voip.state.transferDialInput = ev.target.value; }"/>
+                                    <button t-if="this.voip.state.transferDialInput"
+                                            type="button"
+                                            class="o_voip_header_icon_btn o_voip_header_icon_btn_dark btn btn-sm"
+                                            title="Delete"
+                                            t-on-click="() => { this.voip.state.transferDialInput = this.voip.state.transferDialInput.slice(0, -1); }">
+                                        <i class="oi" data-icon="backspace" title="Backspace"/>
+                                    </button>
+                                </div>
+                                <div class="o_voip_dark_keypad_grid my-2">
+                                    <button t-foreach="this.keypadKeys" t-as="k" t-key="k.digit"
+                                            type="button"
+                                            class="o_voip_dark_key_btn"
+                                            t-on-click="() => this.onTransferKeyClick(k.digit)">
+                                        <span class="o_voip_key_digit" t-out="k.digit"/>
+                                        <span t-if="k.letters" class="o_voip_key_letters" t-out="k.letters"/>
+                                    </button>
+                                </div>
+                                <button type="button"
+                                        class="o_voip_btn_transfer_now w-100 py-2"
+                                        t-att-disabled="!this.voip.state.transferDialInput.trim()"
+                                        t-on-click="() => this.onSubmitTransferDial()">
+                                    <span t-out="this.voip.state.inCallSubView === 'add_call' ? 'Call' : 'Continue'"/>
+                                </button>
+                            </div>
+                        </t>
+
+                        <div class="o_voip_dark_tabs d-flex gap-2 p-2 border-top border-secondary border-opacity-25">
+                            <button type="button"
+                                    class="o_voip_dark_tab_btn flex-fill"
+                                    t-att-class="{ 'active': this.voip.state.transferTab === 'contacts' }"
+                                    t-on-click="() => { this.voip.state.transferTab = 'contacts'; }">
+                                <i class="oi" data-icon="group" title="Contacts"/>
+                                <span>Contacts</span>
+                            </button>
+                            <button type="button"
+                                    class="o_voip_dark_tab_btn flex-fill"
+                                    t-att-class="{ 'active': this.voip.state.transferTab === 'keypad' }"
+                                    t-on-click="() => { this.voip.state.transferTab = 'keypad'; }">
+                                <i class="oi" data-icon="dialpad" title="Keypad"/>
+                                <span>Keypad</span>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Transfer Confirmation Subview (screen 09) -->
+                <t t-elif="this.frontSession and this.voip.state.inCallSubView === 'transfer_confirm' and this.voip.state.transferTarget">
+                    <div class="o_voip_obsidian_subview flex-grow-1 d-flex flex-column justify-content-between px-3 pb-3">
+                        <div class="d-flex align-items-center gap-2 py-2">
+                            <button type="button"
+                                    class="o_voip_header_icon_btn o_voip_header_icon_btn_dark btn btn-sm"
+                                    title="Back"
+                                    t-on-click="() => this.backToMainInCall()">
+                                <i class="oi" data-icon="arrow_back" title="Back"/>
+                            </button>
+                            <span class="o_voip_obs_title fw-semibold">Transfer call</span>
+                        </div>
+
+                        <div class="d-flex flex-column align-items-center gap-2 my-auto py-2">
+                            <div class="o_voip_transfer_party_card d-flex align-items-center gap-3 w-100 px-3 py-2">
+                                <div class="o_voip_transfer_avatar">
+                                    <img t-if="this.frontSession.partner"
+                                         t-att-src="this.frontSession.partner.avatar_url"
+                                         t-att-alt="this.frontSession.partner.name"/>
+                                    <i t-else="" class="oi text-secondary" data-icon="person" title="Current party"/>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="o_voip_obs_title fw-semibold text-truncate"
+                                         t-out="this.frontSession.partner ? this.frontSession.partner.name : this.frontSession.phoneNumber"/>
+                                    <div class="small o_voip_obs_muted text-truncate" t-out="this.frontSession.phoneNumber"/>
+                                </div>
+                            </div>
+
+                            <div class="o_voip_transfer_arrow my-1">
+                                <i class="oi o_voip_obs_muted" data-icon="arrow_downward" title="Transfer to"/>
+                            </div>
+
+                            <div class="o_voip_transfer_party_card d-flex align-items-center gap-3 w-100 px-3 py-2">
+                                <div class="o_voip_transfer_avatar">
+                                    <img t-if="this.voip.state.transferTarget.avatar_url"
+                                         t-att-src="this.voip.state.transferTarget.avatar_url"
+                                         t-att-alt="this.voip.state.transferTarget.name"/>
+                                    <i t-else="" class="oi text-secondary" data-icon="person" title="Target party"/>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="o_voip_obs_title fw-semibold text-truncate"
+                                         t-out="this.voip.state.transferTarget.name"/>
+                                    <div class="small o_voip_obs_muted text-truncate"
+                                         t-out="this.voip.state.transferTarget.phone"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex flex-column gap-2 mt-3">
+                            <button type="button"
+                                    class="o_voip_btn_transfer_now w-100"
+                                    t-on-click="() => this.voip.executeBlindTransfer()">
+                                <i class="oi oi-filled" data-icon="phone_forwarded" title="Transfer Now"/>
+                                <span>Transfer Now</span>
+                            </button>
+                            <button type="button"
+                                    class="o_voip_btn_ask_first w-100"
+                                    t-on-click="() => this.voip.executeAttendedConsult()">
+                                <i class="oi" data-icon="phone" title="Ask First"/>
+                                <span>Ask First</span>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+
+                <!-- Active Call Main or In-Call DTMF Keypad (screens 07, 08, 19) -->
+                <t t-elif="this.frontSession">
+                    <div class="o_voip_obsidian_body flex-grow-1 d-flex flex-column justify-content-between px-3 pb-3">
+                        <t t-if="this.voip.state.inCallSubView === 'keypad'">
+                            <!-- In-Call DTMF Keypad (screen 08) -->
+                            <div class="d-flex flex-column align-items-center mt-2">
+                                <div class="small o_voip_obs_muted"
+                                     t-out="this.frontSession.partner ? this.frontSession.partner.name : this.frontSession.phoneNumber"/>
+                                <div class="o_voip_dtmf_display o_voip_obs_title fw-semibold my-2"
+                                     t-out="this.voip.state.inCallDtmfInput || '\u00A0'"/>
+                            </div>
+                            <div class="o_voip_dark_keypad_grid my-auto py-2">
+                                <button t-foreach="this.keypadKeys" t-as="k" t-key="k.digit"
+                                        type="button"
+                                        class="o_voip_dark_key_btn"
+                                        t-on-click="() => this.voip.sendInCallDtmf(k.digit)">
+                                    <span class="o_voip_key_digit" t-out="k.digit"/>
+                                    <span t-if="k.letters" class="o_voip_key_letters" t-out="k.letters"/>
+                                </button>
+                            </div>
+                        </t>
+                        <t t-else="">
+                            <!-- Main Active Call Dashboard (screens 07, 19) -->
+                            <div class="d-flex flex-column align-items-center text-center mt-2">
+                                <div class="o_voip_call_avatar_box">
+                                    <img t-if="this.frontSession.partner"
+                                         t-att-src="this.frontSession.partner.avatar_url"
+                                         t-att-alt="this.frontSession.partner.name"
+                                         class="o_voip_call_avatar_img"/>
+                                    <i t-else="" class="oi text-secondary" data-icon="person" title="Contact"/>
+                                </div>
+                                <div class="o_voip_caller_name o_voip_obs_title fw-semibold mt-2 text-truncate w-100"
+                                     t-out="this.frontSession.partner ? this.frontSession.partner.name : this.frontSession.phoneNumber"/>
+                                <div t-if="this.frontSession.partner"
+                                     class="small o_voip_obs_muted text-truncate w-100"
+                                     t-out="this.frontSession.phoneNumber"/>
+
+                                <!-- Go to & Log circular mini-buttons -->
+                                <div class="d-flex align-items-center justify-content-center gap-2 mt-2">
+                                    <button type="button"
+                                            class="o_voip_dark_pill_btn"
+                                            title="Go to contact or call"
+                                            t-on-click="() => this.frontSession.partner ? this.voip.openPartnerForm(this.frontSession.partner.id) : this.voip.openCallForm(this.frontSession.callId)">
+                                        <i class="oi" data-icon="open_in_new" title="Go to"/>
+                                        <span>Go to</span>
+                                    </button>
+                                    <button type="button"
+                                            class="o_voip_dark_pill_btn"
+                                            title="Log activity in Chatter"
+                                            t-on-click="() => this.voip.openLogCallWizard(this.frontSession.callId)">
+                                        <i class="oi" data-icon="edit_note" title="Log"/>
+                                        <span>Log</span>
+                                    </button>
+                                </div>
+
+                                <div class="o_voip_call_timer o_voip_obs_title mt-3"
+                                     t-out="this.formatClock(this.frontSession.elapsedSeconds)"/>
+                            </div>
+
+                            <!-- 2x2 Dark-Slate Action Tiles -->
+                            <div class="o_voip_action_tiles_grid my-3">
+                                <button type="button"
+                                        class="o_voip_tile_btn"
+                                        t-att-class="{ 'o_voip_tile_confirm': !!this.frontSession.consultForSessionId }"
+                                        t-att-disabled="this.frontSession.status !== 'ongoing'"
+                                        t-on-click="() => this.voip.openTransferPicker()">
+                                    <i class="oi" data-icon="phone_forwarded" title="Transfer"/>
+                                    <span t-out="this.frontSession.consultForSessionId ? 'Confirm Transfer' : 'Transfer'"/>
+                                </button>
+                                <button type="button"
+                                        class="o_voip_tile_btn"
+                                        t-att-disabled="this.frontSession.status !== 'ongoing'"
+                                        t-on-click="() => this.voip.openAddCallPicker()">
+                                    <i class="oi" data-icon="add_call" title="Add Call"/>
+                                    <span>Add Call</span>
+                                </button>
+                                <button type="button"
+                                        class="o_voip_tile_btn"
+                                        t-att-class="{ 'o_voip_tile_hold_active': this.frontSession.isHeld }"
+                                        t-att-disabled="this.frontSession.status !== 'ongoing'"
+                                        t-on-click="() => this.voip.toggleHold(this.frontSession.id)">
+                                    <i class="oi" t-att-data-icon="this.frontSession.isHeld ? 'play_arrow' : 'pause'" title="Hold"/>
+                                    <span t-out="this.frontSession.isHeld ? 'Resume' : 'Hold'"/>
+                                </button>
+                                <button type="button"
+                                        class="o_voip_tile_btn"
+                                        t-att-class="{ 'o_voip_tile_rec_active': this.frontSession.isRecording }"
+                                        t-att-disabled="!this.canRecordCurrentCall"
+                                        t-att-title="this.recordButtonTitle"
+                                        t-on-click="() => this.voip.toggleRecording(this.frontSession.id)">
+                                    <i class="oi" data-icon="radio_button_checked" title="Record"/>
+                                    <span t-out="this.frontSession.isRecording ? 'Stop' : 'Record'"/>
+                                </button>
+                            </div>
+                        </t>
+
+                        <!-- Bottom 3-Column Call Control Bar (Mute | Hang up | Keypad) -->
+                        <div class="o_voip_bottom_call_bar d-flex align-items-center justify-content-between gap-2 pt-1">
+                            <button type="button"
+                                    class="o_voip_ctrl_btn o_voip_ctrl_dark"
+                                    t-att-class="{ 'o_voip_ctrl_active_white': this.frontSession.isMuted }"
+                                    t-att-title="this.frontSession.isMuted ? 'Unmute' : 'Mute'"
+                                    t-on-click="() => this.voip.toggleMute(this.frontSession.id)">
+                                <i class="oi oi-filled"
+                                   t-att-data-icon="this.frontSession.isMuted ? 'mic_off' : 'mic'"
+                                   title="Mute"/>
+                            </button>
+                            <button type="button"
+                                    class="o_voip_ctrl_btn o_voip_btn_hangup flex-grow-1"
+                                    title="Hang up"
+                                    t-on-click="() => this.voip.hangupSession(this.frontSession.id)">
+                                <i data-icon="phone" class="oi oi-filled o_voip_hangup_icon" title="Hang up"/>
+                            </button>
+                            <button type="button"
+                                    class="o_voip_ctrl_btn o_voip_ctrl_dark"
+                                    t-att-class="{ 'o_voip_ctrl_active_white': this.voip.state.inCallSubView === 'keypad' }"
+                                    title="Keypad"
+                                    t-on-click="() => this.toggleInCallKeypad()">
+                                <i class="oi" data-icon="dialpad" title="Keypad"/>
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </t>
+
+            <!-- ========================================================== -->
+            <!-- IDLE / STANDARD SOFTPHONE SURFACE                          -->
+            <!-- ========================================================== -->
+            <t t-else="">
+                <!-- Top Header Bar -->
+                <div class="o_voip_header d-flex align-items-center justify-content-between px-3 py-2 position-relative">
+                    <!-- Left: Status Menu Trigger (or Back button when drilling down) -->
+                    <div class="d-flex align-items-center gap-2 min-w-0">
+                        <t t-if="this.voip.state.activeTab === 'recent' and this.voip.state.historyPartner">
+                            <button type="button"
+                                    class="o_voip_header_icon_btn btn btn-sm"
+                                    title="Back to Recent"
+                                    t-on-click="() => this.voip.closeContactHistory()">
+                                <i class="oi" data-icon="arrow_back" title="Back"/>
+                            </button>
+                            <span class="fw-semibold text-truncate small">
+                                Calls with <t t-out="this.voip.state.historyPartner.name"/>
+                            </span>
+                        </t>
+                        <t t-elif="this.voip.state.activeTab === 'keypad' and this.voip.state.showAllT9Matches">
+                            <button type="button"
+                                    class="o_voip_header_icon_btn btn btn-sm"
+                                    title="Back to Keypad"
+                                    t-on-click="() => { this.voip.state.showAllT9Matches = false; }">
+                                <i class="oi" data-icon="arrow_back" title="Back"/>
+                            </button>
+                            <span class="fw-semibold small">Matching contacts</span>
+                        </t>
+                        <t t-else="">
+                            <button type="button"
+                                    class="o_voip_status_trigger btn btn-sm d-inline-flex align-items-center gap-1"
+                                    t-att-class="{ 'o_voip_dnd_on': this.isDndActive }"
+                                    title="Softphone status and audio settings"
+                                    t-on-click="() => this.toggleStatusMenu()">
+                                <span class="o_voip_status_dot"
+                                      t-att-class="this.isDndActive ? 'o_voip_dot_dnd' : 'o_voip_dot_ready'"/>
+                                <span class="small fw-medium"
+                                      t-out="this.isDndActive ? 'Do Not Disturb' : (this.voip.state.config.mode === 'demo' ? 'Demo Mode' : 'Available')"/>
+                                <i class="oi" data-icon="expand_more" title="Status menu"/>
+                            </button>
+                        </t>
+                    </div>
+
+                    <!-- Right: Hide Softphone Button -->
+                    <button type="button"
+                            class="o_voip_header_icon_btn btn btn-sm"
+                            title="Hide softphone"
+                            aria-label="Hide softphone"
+                            t-on-click="() => this.voip.hideSoftphone()">
+                        <i class="oi" data-icon="remove" title="Hide"/>
+                    </button>
+
+                    <!-- Status Dropdown Popover (DND & Audio Settings) -->
+                    <div t-if="this.local.statusMenuOpen"
+                         class="o_voip_status_popover shadow-lg rounded-3 border p-2">
+                        <t t-if="!this.local.statusSubmenu">
+                            <button type="button"
+                                    class="o_voip_menu_row d-flex align-items-center justify-content-between w-100"
+                                    t-on-click="() => this.openStatusSubmenu('dnd')">
+                                <span class="d-flex align-items-center gap-2">
+                                    <i class="oi text-danger" data-icon="phone_disabled" title="Do Not Disturb"/>
+                                    <span>Do Not Disturb</span>
+                                </span>
+                                <i class="oi text-muted" data-icon="chevron_right" title="Open"/>
+                            </button>
+                            <button type="button"
+                                    class="o_voip_menu_row d-flex align-items-center justify-content-between w-100"
+                                    t-on-click="() => this.openStatusSubmenu('audio')">
+                                <span class="d-flex align-items-center gap-2">
+                                    <i class="oi" data-icon="volume_up" title="Audio settings"/>
+                                    <span>Audio settings</span>
+                                </span>
+                                <i class="oi text-muted" data-icon="chevron_right" title="Open"/>
+                            </button>
+                            <div class="dropdown-divider my-1"/>
+                            <div class="px-2 py-1 small text-muted d-flex align-items-center justify-content-between">
+                                <span>Provider</span>
+                                <span class="fw-medium text-truncate ms-2"
+                                      t-out="this.voip.state.config.providerName || 'Not configured'"/>
+                            </div>
+                        </t>
+
+                        <t t-elif="this.local.statusSubmenu === 'dnd'">
+                            <button type="button"
+                                    class="o_voip_menu_back d-flex align-items-center gap-1 mb-1 w-100"
+                                    t-on-click="() => { this.local.statusSubmenu = null; }">
+                                <i class="oi" data-icon="arrow_back" title="Back"/>
+                                <span class="fw-semibold small">Do Not Disturb</span>
+                            </button>
+                            <button t-if="this.isDndActive"
+                                    type="button"
+                                    class="o_voip_menu_row text-success fw-medium w-100 text-start"
+                                    t-on-click="() => this.onSelectDnd(0)">
+                                Turn off Do Not Disturb
+                            </button>
+                            <button type="button" class="o_voip_menu_row w-100 text-start" t-on-click="() => this.onSelectDnd(15)">
+                                15 minutes
+                            </button>
+                            <button type="button" class="o_voip_menu_row w-100 text-start" t-on-click="() => this.onSelectDnd(60)">
+                                1 hour
+                            </button>
+                            <button type="button" class="o_voip_menu_row w-100 text-start" t-on-click="() => this.onSelectDnd(180)">
+                                3 hours
+                            </button>
+                            <button type="button" class="o_voip_menu_row w-100 text-start" t-on-click="() => this.onSelectDnd(480)">
+                                8 hours
+                            </button>
+                            <button type="button" class="o_voip_menu_row w-100 text-start" t-on-click="() => this.onSelectDnd('forever')">
+                                Until I turn it off
+                            </button>
+                        </t>
+
+                        <t t-elif="this.local.statusSubmenu === 'audio'">
+                            <button type="button"
+                                    class="o_voip_menu_back d-flex align-items-center gap-1 mb-2 w-100"
+                                    t-on-click="() => { this.local.statusSubmenu = null; }">
+                                <i class="oi" data-icon="arrow_back" title="Back"/>
+                                <span class="fw-semibold small">Audio settings</span>
+                            </button>
+                            <div class="d-flex flex-column gap-2 px-1 pb-1">
+                                <div t-if="this.voip.state.micStatus !== 'granted'"
+                                     class="alert alert-warning py-1 px-2 mb-0 small d-flex align-items-center justify-content-between gap-2">
+                                    <span>Microphone permission needed</span>
+                                    <button type="button" class="btn btn-sm btn-primary py-0 px-2" t-on-click="() => this.onRequestMic()">
+                                        Allow
+                                    </button>
+                                </div>
+                                <label class="small text-muted mb-0">
+                                    Microphone
+                                    <select class="form-select form-select-sm mt-1"
+                                            t-on-change="(ev) => this.onSelectAudioDevice('selectedMicId', ev)">
+                                        <option value="">System Default</option>
+                                        <option t-foreach="this.audioInputs" t-as="dev" t-key="dev.deviceId"
+                                                t-att-value="dev.deviceId"
+                                                t-att-selected="this.voip.state.selectedMicId === dev.deviceId"
+                                                t-out="dev.label"/>
+                                    </select>
+                                </label>
+                                <label class="small text-muted mb-0">
+                                    Call speakers
+                                    <select class="form-select form-select-sm mt-1"
+                                            t-on-change="(ev) => this.onSelectAudioDevice('selectedSpeakerId', ev)">
+                                        <option value="">System Default</option>
+                                        <option t-foreach="this.audioOutputs" t-as="dev" t-key="dev.deviceId"
+                                                t-att-value="dev.deviceId"
+                                                t-att-selected="this.voip.state.selectedSpeakerId === dev.deviceId"
+                                                t-out="dev.label"/>
+                                    </select>
+                                </label>
+                                <label class="small text-muted mb-0">
+                                    Ringtone speakers
+                                    <select class="form-select form-select-sm mt-1"
+                                            t-on-change="(ev) => this.onSelectAudioDevice('selectedRingtoneId', ev)">
+                                        <option value="">System Default</option>
+                                        <option t-foreach="this.audioOutputs" t-as="dev" t-key="dev.deviceId"
+                                                t-att-value="dev.deviceId"
+                                                t-att-selected="this.voip.state.selectedRingtoneId === dev.deviceId"
+                                                t-out="dev.label"/>
+                                    </select>
+                                </label>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- Post-Call Summary Banner (3s auto-dismiss with progress bar) -->
+                <div t-if="this.voip.state.summaryCard" class="o_voip_summary_card mx-3 mb-2 rounded-3 border overflow-hidden">
+                    <div class="o_voip_summary_progress"/>
+                    <div class="d-flex align-items-center justify-content-between gap-2 p-2">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <img t-if="this.voip.state.summaryCard.partner"
+                                 t-att-src="this.voip.state.summaryCard.partner.avatar_url"
+                                 t-att-alt="this.voip.state.summaryCard.partner.name"
+                                 class="o_voip_avatar_sm rounded"/>
+                            <div class="min-w-0">
+                                <div class="fw-semibold small text-truncate"
+                                     t-out="this.voip.state.summaryCard.partner ? this.voip.state.summaryCard.partner.name : this.voip.state.summaryCard.phone"/>
+                                <div class="small text-muted" t-out="this.voip.state.summaryCard.heading"/>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                            <button type="button"
+                                    class="btn btn-sm btn-outline-secondary"
+                                    title="Log call"
+                                    t-on-click="() => this.voip.openLogCallWizard(this.voip.state.summaryCard.callId)">
+                                Log
+                            </button>
+                            <button type="button"
+                                    class="o_voip_call_circle_sm btn"
+                                    title="Call again"
+                                    t-on-click="() => this.voip.placeCall({ phoneNumber: this.voip.state.summaryCard.rawPhone, partner: this.voip.state.summaryCard.partner })">
+                                <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                            </button>
+                            <button type="button"
+                                    class="btn btn-sm btn-link text-muted p-1"
+                                    title="Dismiss"
+                                    t-on-click="() => this.voip.dismissCallSummary()">
+                                <i class="oi" data-icon="close" title="Close"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====================================================== -->
+                <!-- TAB 1: RECENT / CONTACTS SEARCH / HISTORY DRILLDOWN    -->
+                <!-- ====================================================== -->
+                <div t-if="this.voip.state.activeTab === 'recent'"
+                     class="o_voip_tab_body flex-grow-1 d-flex flex-column min-h-0">
+                    <!-- Search Bar + Open Full History Button -->
+                    <div t-if="!this.voip.state.historyPartner" class="px-3 pb-2 d-flex align-items-center gap-2">
+                        <div class="o_voip_search_box flex-grow-1 d-flex align-items-center gap-2 px-2">
+                            <i class="oi text-muted" data-icon="search" title="Search"/>
+                            <input type="text"
+                                   class="o_voip_search_input flex-grow-1"
+                                   placeholder="Search contacts…"
+                                   t-att-value="this.voip.state.recentSearch"
+                                   t-on-input="(ev) => this.onRecentSearchInput(ev)"/>
+                            <button t-if="this.voip.state.recentSearch"
+                                    type="button"
+                                    class="btn btn-sm p-0 border-0 text-muted"
+                                    title="Clear search"
+                                    t-on-click="() => this.clearRecentSearch()">
+                                <i class="oi" data-icon="close" title="Clear"/>
+                            </button>
+                        </div>
+                        <button type="button"
+                                class="o_voip_history_ext_btn btn btn-sm"
+                                title="Open full history"
+                                aria-label="Open full history"
+                                t-on-click="() => this.voip.openFullHistory()">
+                            <i class="oi" data-icon="open_in_new" title="Open full history"/>
+                        </button>
+                    </div>
+
+                    <!-- Mode A: Seamless Contacts Search Directory (screens 03, 22) -->
+                    <div t-if="this.voip.state.recentSearch.trim() and !this.voip.state.historyPartner"
+                         class="o_voip_scroll_area flex-grow-1 px-2 pb-2">
+                        <div t-foreach="this.voip.state.contacts" t-as="contact" t-key="contact.id"
+                             class="o_voip_row_card rounded-3 mb-1"
+                             t-att-class="{ 'o_voip_row_expanded': this.voip.state.expandedContactId === contact.id }">
+                            <div class="o_voip_row_main d-flex align-items-center gap-2 px-2 py-2"
+                                 t-on-click="() => this.toggleExpandContact(contact.id)">
+                                <div class="o_voip_avatar_wrap position-relative flex-shrink-0">
+                                    <img t-att-src="contact.avatar_url"
+                                         t-att-alt="contact.name"
+                                         class="o_voip_avatar rounded"/>
+                                    <span t-if="this.getImDotClass(contact)"
+                                          class="o_voip_im_dot"
+                                          t-att-class="this.getImDotClass(contact)"/>
+                                </div>
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="fw-semibold text-truncate o_voip_row_title">
+                                        <t t-foreach="this.highlight(contact.name, this.voip.state.recentSearch)" t-as="seg" t-key="seg_index">
+                                            <span t-if="seg.match" class="o_voip_hl" t-out="seg.text"/>
+                                            <t t-else="" t-out="seg.text"/>
+                                        </t>
+                                    </div>
+                                    <div class="small text-muted text-truncate">
+                                        <t t-if="contact.parent_name">
+                                            <t t-foreach="this.highlight(contact.parent_name, this.voip.state.recentSearch)" t-as="seg" t-key="seg_index">
+                                                <span t-if="seg.match" class="o_voip_hl" t-out="seg.text"/>
+                                                <t t-else="" t-out="seg.text"/>
+                                            </t>
+                                            <span> · </span>
+                                        </t>
+                                        <t t-foreach="this.highlight(contact.phone, this.voip.state.recentSearch)" t-as="seg" t-key="seg_index">
+                                            <span t-if="seg.match" class="o_voip_hl" t-out="seg.text"/>
+                                            <t t-else="" t-out="seg.text"/>
+                                        </t>
+                                    </div>
+                                </div>
+                                <button t-if="this.voip.state.expandedContactId !== contact.id"
+                                        type="button"
+                                        class="o_voip_call_outline_btn btn flex-shrink-0"
+                                        title="Call contact"
+                                        t-on-click="(ev) => this.onCallFromContact(contact, ev)">
+                                    <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                                </button>
+                            </div>
+
+                            <!-- Expanded Contact Details -->
+                            <div t-if="this.voip.state.expandedContactId === contact.id"
+                                 class="o_voip_row_details px-2 pb-2 pt-1">
+                                <div class="small text-muted d-flex flex-column gap-1 mb-2 ps-1">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <img t-if="contact.country_flag_url"
+                                             t-att-src="contact.country_flag_url"
+                                             alt=""
+                                             class="o_voip_flag_img"/>
+                                        <span class="fw-medium text-body" t-out="contact.phone"/>
+                                    </div>
+                                    <div t-if="contact.email" class="text-truncate" t-out="contact.email"/>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between gap-2">
+                                    <div class="d-flex align-items-center gap-1 flex-wrap">
+                                        <Dropdown>
+                                            <button type="button" class="o_voip_chip_btn btn btn-sm">
+                                                <span>Go to</span>
+                                                <i class="oi" data-icon="expand_more" title="Go to"/>
+                                            </button>
+                                            <t t-set-slot="content">
+                                                <DropdownItem onSelected="() => this.voip.openPartnerForm(contact.id)">
+                                                    Contact
+                                                </DropdownItem>
+                                                <DropdownItem t-if="contact.email"
+                                                              onSelected="() => this.voip.openSendEmail(contact.id)">
+                                                    Send Email
+                                                </DropdownItem>
+                                            </t>
+                                        </Dropdown>
+                                        <button type="button"
+                                                class="o_voip_chip_btn btn btn-sm"
+                                                t-on-click="() => this.voip.openContactHistory(contact)">
+                                            History
+                                        </button>
+                                    </div>
+                                    <button type="button"
+                                            class="o_voip_call_solid_btn btn flex-shrink-0"
+                                            title="Call"
+                                            t-on-click="(ev) => this.onCallFromContact(contact, ev)">
+                                        <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div t-if="!this.voip.state.contacts.length" class="text-center py-5 px-3">
+                            <p class="text-muted small mb-2">No contacts match your search.</p>
+                            <button type="button"
+                                    class="btn btn-link btn-sm text-decoration-none fw-semibold"
+                                    t-on-click="() => this.voip.openPartnerForm(false, this.voip.state.recentSearch.trim())">
+                                Create a new contact
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mode B: Grouped Recent Calls (or Contact History Drill-Down) -->
+                    <div t-else="" class="o_voip_scroll_area flex-grow-1 px-2 pb-2">
+                        <t t-foreach="this.groupedRecentCalls" t-as="group" t-key="group.label">
+                            <div class="o_voip_date_header px-2 py-1 small fw-semibold text-muted"
+                                 t-out="group.label"/>
+                            <div t-foreach="group.calls" t-as="call" t-key="call.id"
+                                 class="o_voip_row_card rounded-3 mb-1"
+                                 t-att-class="{ 'o_voip_row_expanded': this.voip.state.expandedCallId === call.id }">
+                                <t t-set="meta" t-value="this.getCallMeta(call)"/>
+                                <div class="o_voip_row_main d-flex align-items-center gap-2 px-2 py-2"
+                                     t-on-click="() => this.toggleExpandCall(call.id)">
+                                    <div class="o_voip_avatar_wrap position-relative flex-shrink-0">
+                                        <img t-if="call.partner"
+                                             t-att-src="call.partner.avatar_url"
+                                             t-att-alt="call.partner.name"
+                                             class="o_voip_avatar rounded"/>
+                                        <div t-else="" class="o_voip_avatar o_voip_avatar_unknown rounded d-flex align-items-center justify-content-center">
+                                            <i class="oi text-muted" data-icon="person" title="Unknown contact"/>
+                                        </div>
+                                        <span t-if="this.getImDotClass(call.partner)"
+                                              class="o_voip_im_dot"
+                                              t-att-class="this.getImDotClass(call.partner)"/>
+                                    </div>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="d-flex align-items-baseline justify-content-between gap-2">
+                                            <span class="fw-semibold text-truncate o_voip_row_title"
+                                                  t-out="call.partner ? call.partner.name : call.phone_number_formatted"/>
+                                            <span class="o_voip_row_time small text-muted text-nowrap flex-shrink-0"
+                                                  t-out="this.formatTime(call)"/>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-1 small mt-1">
+                                            <i class="oi o_voip_dir_icon"
+                                               t-att-class="meta.textClass"
+                                               t-att-data-icon="meta.arrowIcon"
+                                               t-att-title="meta.label"/>
+                                            <span t-att-class="call.state === 'missed' or call.state === 'rejected' ? 'text-danger fw-medium' : 'text-muted'"
+                                                  t-out="this.getCallSubline(call)"/>
+                                            <i t-if="call.has_recording"
+                                               class="oi text-muted ms-1 o_voip_rec_wave_icon"
+                                               data-icon="graphic_eq"
+                                               title="Call Recording Available"/>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Inline Correspondence Accordion (screen 02) -->
+                                <div t-if="this.voip.state.expandedCallId === call.id"
+                                     class="o_voip_row_details px-2 pb-2 pt-1">
+                                    <div class="small text-muted d-flex flex-column gap-1 mb-2 ps-1">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <img t-if="call.country_flag_url"
+                                                 t-att-src="call.country_flag_url"
+                                                 alt=""
+                                                 class="o_voip_flag_img"/>
+                                            <span class="fw-medium text-body" t-out="call.phone_number_formatted"/>
+                                        </div>
+                                        <div t-if="call.partner and call.partner.parent_name"
+                                             class="text-truncate"
+                                             t-out="call.partner.parent_name"/>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-1 flex-wrap">
+                                            <Dropdown t-if="call.partner">
+                                                <button type="button" class="o_voip_chip_btn btn btn-sm">
+                                                    <span>Go to</span>
+                                                    <i class="oi" data-icon="expand_more" title="Go to"/>
+                                                </button>
+                                                <t t-set-slot="content">
+                                                    <DropdownItem onSelected="() => this.voip.openCallForm(call.id)">
+                                                        Call details
+                                                    </DropdownItem>
+                                                    <DropdownItem onSelected="() => this.voip.openPartnerForm(call.partner.id)">
+                                                        Contact
+                                                    </DropdownItem>
+                                                    <DropdownItem t-if="call.partner.email"
+                                                                  onSelected="() => this.voip.openSendEmail(call.partner.id)">
+                                                        Send Email
+                                                    </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                            <button t-else=""
+                                                    type="button"
+                                                    class="o_voip_chip_btn btn btn-sm"
+                                                    t-on-click="() => this.voip.openPartnerForm(false, call.phone_number)">
+                                                <i class="oi" data-icon="person_add" title="Create"/>
+                                                <span>Create</span>
+                                            </button>
+
+                                            <button t-if="call.partner and !this.voip.state.historyPartner"
+                                                    type="button"
+                                                    class="o_voip_chip_btn btn btn-sm"
+                                                    t-on-click="() => this.voip.openContactHistory(call.partner)">
+                                                History
+                                            </button>
+
+                                            <button type="button"
+                                                    class="o_voip_chip_btn btn btn-sm"
+                                                    t-on-click="() => this.voip.openLogCallWizard(call.id)">
+                                                Log
+                                            </button>
+                                        </div>
+
+                                        <button type="button"
+                                                class="o_voip_call_solid_btn btn flex-shrink-0"
+                                                title="Call"
+                                                t-on-click="(ev) => this.onCallFromRecent(call, ev)">
+                                            <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div t-if="!this.groupedRecentCalls.length" class="text-center text-muted small py-5">
+                            No recent calls yet.
+                        </div>
+
+                        <div t-if="this.voip.state.recentHasMore and !this.voip.state.historyPartner and this.voip.state.recentCalls.length >= 13"
+                             class="text-center py-2">
+                            <button type="button"
+                                    class="btn btn-sm btn-link text-decoration-none"
+                                    t-on-click="() => this.voip.loadRecentCalls({ append: true })">
+                                Load more
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====================================================== -->
+                <!-- TAB 2: KEYPAD & T9 DIALER (screens 04, 05)             -->
+                <!-- ====================================================== -->
+                <div t-elif="this.voip.state.activeTab === 'keypad'"
+                     class="o_voip_tab_body flex-grow-1 d-flex flex-column min-h-0 px-3 pb-2">
+                    <!-- Expanded T9 Matches Full List -->
+                    <t t-if="this.voip.state.showAllT9Matches">
+                        <div class="o_voip_scroll_area flex-grow-1">
+                            <div t-foreach="this.voip.state.t9Matches" t-as="m" t-key="m.id"
+                                 class="o_voip_row_card rounded-3 mb-1">
+                                <div class="o_voip_row_main d-flex align-items-center gap-2 px-2 py-2"
+                                     t-on-click="(ev) => this.onCallFromContact(m, ev)">
+                                    <img t-att-src="m.avatar_url" t-att-alt="m.name" class="o_voip_avatar rounded"/>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="fw-semibold text-truncate">
+                                            <t t-foreach="this.highlight(m.name, this.voip.state.dialInput)" t-as="seg" t-key="seg_index">
+                                                <span t-if="seg.match" class="o_voip_hl" t-out="seg.text"/>
+                                                <t t-else="" t-out="seg.text"/>
+                                            </t>
+                                        </div>
+                                        <div class="small text-muted text-truncate" t-out="m.phone"/>
+                                    </div>
+                                    <button type="button" class="o_voip_call_outline_btn btn flex-shrink-0" title="Call">
+                                        <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <!-- Standard Keypad View -->
+                    <t t-else="">
+                        <!-- Country Flag + Dial Input + Backspace -->
+                        <div class="o_voip_dial_bar d-flex align-items-center gap-2 mt-1 position-relative">
+                            <button type="button"
+                                    class="o_voip_country_btn btn btn-sm d-inline-flex align-items-center gap-1 flex-shrink-0"
+                                    title="Select country"
+                                    t-on-click="() => this.toggleCountryMenu()">
+                                <img t-if="this.voip.state.dialCountry and this.voip.state.dialCountry.image_url"
+                                     t-att-src="this.voip.state.dialCountry.image_url"
+                                     t-att-alt="this.voip.state.dialCountry.code"
+                                     class="o_voip_flag_img"/>
+                                <i t-else="" class="oi text-muted" data-icon="public" title="Country"/>
+                                <i class="oi text-muted small" data-icon="expand_more" title="Change country"/>
+                            </button>
+
+                            <input type="text"
+                                   class="o_voip_dial_input flex-grow-1 text-center"
+                                   placeholder="Enter name or number"
+                                   t-att-value="this.voip.state.dialInput"
+                                   t-on-input="(ev) => this.onDialInput(ev)"
+                                   t-on-keydown="(ev) => this.onDialKeyDown(ev)"/>
+
+                            <button type="button"
+                                    class="o_voip_backspace_btn btn btn-sm flex-shrink-0"
+                                    t-att-class="{ 'invisible': !this.voip.state.dialInput }"
+                                    title="Delete (hold to clear)"
+                                    t-on-pointerdown="() => this.onBackspaceDown()"
+                                    t-on-pointerup="() => this.onBackspaceUp()"
+                                    t-on-pointerleave="() => this.onKeypadPointerLeave()">
+                                <i class="oi" data-icon="backspace" title="Backspace"/>
+                            </button>
+
+                            <!-- Searchable Country Picker Popover -->
+                            <div t-if="this.local.countryMenuOpen"
+                                 class="o_voip_country_popover shadow-lg rounded-3 border p-2">
+                                <input type="text"
+                                       class="form-control form-control-sm mb-2"
+                                       placeholder="Search country…"
+                                       t-att-value="this.local.countrySearch"
+                                       t-on-input="(ev) => { this.local.countrySearch = ev.target.value; }"/>
+                                <div class="o_voip_country_list">
+                                    <button t-foreach="this.filteredCountries" t-as="c" t-key="c.id"
+                                            type="button"
+                                            class="o_voip_menu_row d-flex align-items-center justify-content-between gap-2 w-100"
+                                            t-on-click="() => this.onPickCountry(c)">
+                                        <span class="d-flex align-items-center gap-2 min-w-0">
+                                            <img t-if="c.image_url" t-att-src="c.image_url" alt="" class="o_voip_flag_img"/>
+                                            <span class="text-truncate" t-out="c.name"/>
+                                        </span>
+                                        <span class="small text-muted flex-shrink-0">+<t t-out="c.phone_code"/></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live T9 / Name Suggestion Slot (screen 05) -->
+                        <div class="o_voip_t9_slot my-2">
+                            <t t-if="this.voip.state.t9Matches.length">
+                                <t t-set="topMatch" t-value="this.voip.state.t9Matches[0]"/>
+                                <div class="o_voip_t9_card d-flex align-items-center justify-content-between gap-2 px-2 py-1 rounded-3 border">
+                                    <div class="d-flex align-items-center gap-2 min-w-0 flex-grow-1 cursor-pointer"
+                                         t-on-click="(ev) => this.onCallFromContact(topMatch, ev)">
+                                        <img t-att-src="topMatch.avatar_url"
+                                             t-att-alt="topMatch.name"
+                                             class="o_voip_avatar_sm rounded"/>
+                                        <div class="min-w-0">
+                                            <div class="fw-semibold small text-truncate">
+                                                <t t-foreach="this.highlight(topMatch.name, this.voip.state.dialInput)" t-as="seg" t-key="seg_index">
+                                                    <span t-if="seg.match" class="o_voip_hl" t-out="seg.text"/>
+                                                    <t t-else="" t-out="seg.text"/>
+                                                </t>
+                                            </div>
+                                            <div class="o_voip_t9_phone small text-muted text-truncate">
+                                                <t t-foreach="this.highlight(topMatch.phone, this.voip.state.dialInput)" t-as="seg" t-key="seg_index">
+                                                    <span t-if="seg.match" class="o_voip_hl" t-out="seg.text"/>
+                                                    <t t-else="" t-out="seg.text"/>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button t-if="this.voip.state.t9Total > 1"
+                                            type="button"
+                                            class="btn btn-sm btn-link text-decoration-none text-nowrap p-1 o_voip_others_btn"
+                                            t-on-click="() => { this.voip.state.showAllT9Matches = true; }">
+                                        <t t-out="this.voip.state.t9Total - 1"/> others…
+                                    </button>
+                                </div>
+                            </t>
+                        </div>
+
+                        <!-- 3x4 Rounded Pill Keypad Grid (screens 04, 05) -->
+                        <div class="o_voip_keypad_grid my-auto">
+                            <button t-foreach="this.keypadKeys" t-as="k" t-key="k.digit"
+                                    type="button"
+                                    class="o_voip_key_btn"
+                                    t-on-pointerdown="() => this.onKeypadPointerDown(k)"
+                                    t-on-pointerup="() => this.onKeypadPointerUp(k)"
+                                    t-on-pointerleave="() => this.onKeypadPointerLeave()">
+                                <span class="o_voip_key_digit" t-out="k.digit"/>
+                                <span t-if="k.isVoicemail" class="o_voip_key_letters">
+                                    <i class="oi" data-icon="voicemail" title="Voicemail"/>
+                                </span>
+                                <span t-elif="k.letters" class="o_voip_key_letters" t-out="k.letters"/>
+                            </button>
+                        </div>
+
+                        <!-- Centered Solid Green Pill Call Button -->
+                        <div class="d-flex justify-content-center mt-3 mb-1">
+                            <button type="button"
+                                    class="o_voip_keypad_call_btn btn"
+                                    t-att-disabled="!this.voip.state.dialInput.trim()"
+                                    title="Call"
+                                    t-on-click="() => this.onDialCall()">
+                                <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- ====================================================== -->
+                <!-- TAB 3: ACTIVITIES QUEUE (screens 06, 23)               -->
+                <!-- ====================================================== -->
+                <div t-elif="this.voip.state.activeTab === 'activities'"
+                     class="o_voip_tab_body flex-grow-1 d-flex flex-column min-h-0">
+                    <div class="px-3 pb-2">
+                        <div class="o_voip_search_box d-flex align-items-center gap-2 px-2">
+                            <i class="oi text-muted" data-icon="search" title="Search"/>
+                            <input type="text"
+                                   class="o_voip_search_input flex-grow-1"
+                                   placeholder="Search…"
+                                   t-att-value="this.voip.state.activitiesSearch"
+                                   t-on-input="(ev) => this.onActivitiesSearchInput(ev)"/>
+                            <button t-if="this.voip.state.activitiesSearch"
+                                    type="button"
+                                    class="btn btn-sm p-0 border-0 text-muted"
+                                    title="Clear search"
+                                    t-on-click="() => this.clearActivitiesSearch()">
+                                <i class="oi" data-icon="close" title="Clear"/>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="o_voip_scroll_area flex-grow-1 px-2 pb-2">
+                        <t t-foreach="this.groupedActivities" t-as="grp" t-key="grp.key">
+                            <div class="o_voip_act_group_header px-2 py-1 small fw-semibold"
+                                 t-att-class="grp.isOverdue ? 'text-danger' : 'o_voip_text_amber'"
+                                 t-out="grp.label"/>
+                            <div t-foreach="grp.items" t-as="act" t-key="act.id"
+                                 class="o_voip_row_card o_voip_act_card rounded-3 mb-2"
+                                 t-att-class="{
+                                     'o_voip_act_overdue': act.is_overdue,
+                                     'o_voip_act_today': !act.is_overdue,
+                                     'o_voip_row_expanded': this.voip.state.expandedActivityId === act.id,
+                                 }">
+                                <div class="o_voip_row_main d-flex align-items-start gap-2 px-2 py-2"
+                                     t-on-click="() => this.toggleExpandActivity(act.id)">
+                                    <div class="o_voip_avatar_wrap flex-shrink-0">
+                                        <img t-if="act.partner"
+                                             t-att-src="act.partner.avatar_url"
+                                             t-att-alt="act.partner.name"
+                                             class="o_voip_avatar rounded"/>
+                                        <div t-else="" class="o_voip_avatar o_voip_avatar_unknown rounded d-flex align-items-center justify-content-center">
+                                            <i class="oi text-muted" data-icon="person" title="Contact"/>
+                                        </div>
+                                    </div>
+                                    <div class="flex-grow-1 min-w-0">
+                                        <div class="fw-semibold text-truncate o_voip_row_title"
+                                             t-out="act.res_name or (act.partner ? act.partner.name : act.phone)"/>
+                                        <div class="small text-muted text-truncate" t-out="act.phone"/>
+                                        <div class="d-flex align-items-start gap-1 small mt-1 text-body">
+                                            <i class="oi text-muted o_voip_quote_icon" data-icon="format_quote" title="Summary"/>
+                                            <span class="text-truncate" t-out="act.summary"/>
+                                        </div>
+                                    </div>
+                                    <button t-if="this.voip.state.expandedActivityId !== act.id"
+                                            type="button"
+                                            class="o_voip_call_outline_btn btn flex-shrink-0 align-self-center"
+                                            title="Call"
+                                            t-on-click="(ev) => this.onCallFromActivity(act, ev)">
+                                        <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                                    </button>
+                                </div>
+
+                                <!-- Expanded Activity Controls -->
+                                <div t-if="this.voip.state.expandedActivityId === act.id"
+                                     class="o_voip_row_details px-2 pb-2 pt-1">
+                                    <div class="d-flex align-items-center justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-1 flex-wrap">
+                                            <Dropdown>
+                                                <button type="button" class="o_voip_chip_btn btn btn-sm">
+                                                    <span>Go to</span>
+                                                    <i class="oi" data-icon="expand_more" title="Go to"/>
+                                                </button>
+                                                <t t-set-slot="content">
+                                                    <DropdownItem onSelected="() => this.voip.openActivityDocument(act)">
+                                                        Activity details
+                                                    </DropdownItem>
+                                                    <DropdownItem t-if="act.partner"
+                                                                  onSelected="() => this.voip.openPartnerForm(act.partner.id)">
+                                                        Contact
+                                                    </DropdownItem>
+                                                    <DropdownItem t-if="act.partner and act.partner.email"
+                                                                  onSelected="() => this.voip.openSendEmail(act.partner.id)">
+                                                        Send Email
+                                                    </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+
+                                            <Dropdown>
+                                                <button type="button" class="o_voip_chip_btn btn btn-sm">
+                                                    <span>Activity</span>
+                                                    <i class="oi" data-icon="expand_more" title="Activity"/>
+                                                </button>
+                                                <t t-set-slot="content">
+                                                    <DropdownItem onSelected="() => this.voip.markActivityDone(act.id)">
+                                                        Done
+                                                    </DropdownItem>
+                                                    <DropdownItem onSelected="() => this.voip.editActivity(act.id)">
+                                                        Edit
+                                                    </DropdownItem>
+                                                    <DropdownItem class="'text-danger'"
+                                                                  onSelected="() => this.onConfirmCancelActivity(act)">
+                                                        Cancel
+                                                    </DropdownItem>
+                                                </t>
+                                            </Dropdown>
+                                        </div>
+
+                                        <button type="button"
+                                                class="o_voip_call_solid_btn btn flex-shrink-0"
+                                                title="Call"
+                                                t-on-click="(ev) => this.onCallFromActivity(act, ev)">
+                                            <i class="oi oi-filled" data-icon="phone" title="Call"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+
+                        <div t-if="!this.groupedActivities.length" class="text-center text-muted small py-4">
+                            No scheduled calls due today.
+                        </div>
+
+                        <div class="text-center py-2">
+                            <button type="button"
+                                    class="btn btn-link btn-sm text-decoration-none o_voip_other_acts_link"
+                                    t-on-click="() => this.onOpenAllActivities()">
+                                See all other activities
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====================================================== -->
+                <!-- BOTTOM 3-TAB BAR (Recent | Keypad | Activities)        -->
+                <!-- ====================================================== -->
+                <div class="o_voip_bottom_tabs d-flex align-items-center justify-content-around gap-1 px-2 py-2 border-top">
+                    <button type="button"
+                            class="o_voip_tab_btn flex-fill d-flex flex-column align-items-center justify-content-center"
+                            t-att-class="{ 'active': this.voip.state.activeTab === 'recent' }"
+                            t-on-click="() => this.voip.setActiveTab('recent')">
+                        <i class="oi" data-icon="history" title="Recent"/>
+                        <span>Recent</span>
+                    </button>
+                    <button type="button"
+                            class="o_voip_tab_btn flex-fill d-flex flex-column align-items-center justify-content-center"
+                            t-att-class="{ 'active': this.voip.state.activeTab === 'keypad' }"
+                            t-on-click="() => this.voip.setActiveTab('keypad')">
+                        <i class="oi" data-icon="dialpad" title="Keypad"/>
+                        <span>Keypad</span>
+                    </button>
+                    <button type="button"
+                            class="o_voip_tab_btn flex-fill d-flex flex-column align-items-center justify-content-center position-relative"
+                            t-att-class="{ 'active': this.voip.state.activeTab === 'activities' }"
+                            t-on-click="() => this.voip.setActiveTab('activities')">
+                        <i class="oi" data-icon="calendar_clock" title="Activities"/>
+                        <span>Activities</span>
+                        <span t-if="this.voip.state.activities.length"
+                              class="o_voip_tab_count"
+                              t-out="this.voip.state.activities.length"/>
+                    </button>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

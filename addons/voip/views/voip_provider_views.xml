@@ -1,0 +1,76 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- VoIP Providers List View (Bottom-Editable) -->
+    <record model="ir.ui.view" id="voip_provider_view_list">
+        <field eval="'voip.provider.view.list'" name="name"/>
+        <field eval="'voip.provider'" name="model"/>
+        <field type="xml" name="arch">
+            <list string="VoIP Providers" editable="bottom" duplicate="false">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="ws_server" groups="base.group_system" required="mode == 'prod'"/>
+                <field name="pbx_ip" groups="base.group_system" required="mode == 'prod'"/>
+                <field name="mode"/>
+                <field name="recording_policy"/>
+                <field name="company_id" placeholder="Visible to all" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- VoIP Provider Form View -->
+    <record model="ir.ui.view" id="voip_provider_view_form">
+        <field eval="'voip.provider.view.form'" name="name"/>
+        <field eval="'voip.provider'" name="model"/>
+        <field type="xml" name="arch">
+            <form string="VoIP Provider" duplicate="false" class="o_voip_provider_form">
+                <sheet>
+                    <field invisible="1" name="cloud_storage_provider"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="mode"/>
+                            <field name="company_id" placeholder="Visible to all" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="ws_server" groups="base.group_system" required="mode == 'prod'" placeholder="wss://pbx.example.com:8089/ws"/>
+                            <field name="pbx_ip" groups="base.group_system" required="mode == 'prod'" placeholder="pbx.example.com"/>
+                            <field name="voicemail_code" placeholder="e.g., *98"/>
+                        </group>
+                    </group>
+
+                    <div class="o_voip_recording_block mt-3">
+                        <div class="d-flex align-items-start gap-2">
+                            <field name="recording_enabled" nolabel="1" class="mt-1"/>
+                            <div class="flex-grow-1">
+                                <label for="recording_enabled" string="Call Recording" class="fw-semibold"/>
+                                <div class="text-muted small">
+                                    Capture voice recordings during active calls. A recording dot is displayed while active.
+                                </div>
+                                <div class="text-danger small mt-2 d-flex align-items-center gap-1"
+                                     invisible="cloud_storage_provider or not recording_enabled">
+                                    <i class="oi" data-icon="warning" title="Warning"/>
+                                    <span>Cloud storage is not configured. Production call recording requires cloud storage.</span>
+                                </div>
+                                <div class="mt-2">
+                                    <field name="recording_policy_option"
+                                           widget="radio"
+                                           nolabel="1"
+                                           readonly="not recording_enabled"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- VoIP Providers Window Action -->
+    <record model="ir.actions.act_window" id="action_voip_provider_view">
+        <field eval="'VoIP Providers'" name="name"/>
+        <field eval="'voip-providers'" name="path"/>
+        <field eval="'voip.provider'" name="res_model"/>
+        <field eval="'list,form'" name="view_mode"/>
+    </record>
+</odoo>

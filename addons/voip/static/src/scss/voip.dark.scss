@@ -1,0 +1,184 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// ---------------------------------------------------------------------------
+// Dark Mode Overrides (screens 18, 19, 20)
+// ---------------------------------------------------------------------------
+
+.o_voip_systray_btn {
+    &:hover,
+    &.o_voip_systray_active {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+}
+
+.o_voip_systray_pill_live {
+    background-color: rgba(16, 185, 129, 0.24);
+    color: #6ee7b7;
+}
+
+.o_voip_systray_pill_hold {
+    background-color: rgba(245, 158, 11, 0.24);
+    color: #fcd34d;
+}
+
+.o_voip_softphone.o_voip_obsidian {
+    border-color: rgba(255, 255, 255, 0.18);
+}
+
+.o_voip_softphone:not(.o_voip_obsidian) {
+    background-color: #1e2028;
+    color: #e5e7eb;
+    border-color: rgba(255, 255, 255, 0.12);
+
+    .o_voip_avatar:not(.o_voip_avatar_unknown),
+    .o_voip_avatar_sm {
+        background-color: #ffffff;
+    }
+
+    .o_voip_header_icon_btn {
+        color: #9ca3af;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+    }
+
+    .o_voip_status_trigger:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .o_voip_status_popover,
+    .o_voip_country_popover {
+        background-color: #262934;
+        border-color: rgba(255, 255, 255, 0.14) !important;
+        color: #f3f4f6;
+    }
+
+    .o_voip_menu_row:hover,
+    .o_voip_menu_back:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .o_voip_search_box,
+    .o_voip_history_ext_btn {
+        background-color: #2b2f3b;
+        color: #e5e7eb;
+    }
+
+    .o_voip_search_box:focus-within {
+        background-color: #232631;
+        border-color: #2bb3b9;
+    }
+
+    .o_voip_date_header {
+        background-color: rgba(30, 32, 40, 0.94);
+    }
+
+    .o_voip_row_card:hover,
+    .o_voip_row_card.o_voip_row_expanded,
+    .o_voip_t9_card,
+    .o_voip_summary_card {
+        background-color: #272b36;
+        border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .o_voip_act_card {
+        background-color: #242833;
+        border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .o_voip_avatar_unknown {
+        background-color: #2f3442;
+        border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .o_voip_im_dot {
+        border-color: #1e2028;
+    }
+
+    .o_voip_chip_btn {
+        background-color: #323746;
+        border-color: rgba(255, 255, 255, 0.14);
+        color: #e5e7eb;
+
+        &:hover {
+            background-color: #3f4659;
+            color: #ffffff;
+        }
+    }
+
+    .o_voip_key_btn {
+        background-color: #2b2f3b;
+        color: #f9fafb;
+
+        .o_voip_key_letters {
+            color: #9ca3af;
+        }
+
+        &:hover {
+            background-color: #383d4d;
+        }
+    }
+
+    .o_voip_hl {
+        color: #d8a2c8;
+        background-color: rgba(185, 114, 166, 0.24);
+    }
+
+    .o_voip_bottom_tabs {
+        background-color: #1a1c24;
+        border-color: rgba(255, 255, 255, 0.1) !important;
+    }
+
+    .o_voip_tab_btn {
+        color: #9ca3af;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.06);
+            color: #f3f4f6;
+        }
+
+        &.active {
+            background-color: rgba(1, 126, 132, 0.26);
+            color: #4dd0d6;
+        }
+    }
+}
+
+.o_voip_badge_completed {
+    background-color: rgba(34, 197, 94, 0.18);
+    color: #86efac;
+}
+
+.o_voip_badge_danger {
+    background-color: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+}
+
+.o_voip_badge_warning {
+    background-color: rgba(245, 158, 11, 0.2);
+    color: #fcd34d;
+}
+
+.o_voip_badge_muted {
+    background-color: rgba(156, 163, 175, 0.18);
+    color: #d1d5db;
+}
+
+.o_voip_logged_on_link {
+    color: #4dd0d6;
+
+    &:hover {
+        color: #7ee3e8;
+    }
+}
+
+.o_voip_kanban_avatar_placeholder {
+    background-color: #2b2f3b;
+}
+
+.o_voip_debrief_section {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}

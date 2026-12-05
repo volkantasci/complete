@@ -1,0 +1,31 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="voip.MobileCallMethodDialog">
+        <Dialog title="'Select a call method'" size="'sm'" footer="false">
+            <div class="d-flex flex-column gap-3 py-1">
+                <p class="mb-0 text-muted">
+                    Choose how you want to call <strong t-out="this.props.phoneNumber"/>:
+                </p>
+                <div class="d-flex flex-column gap-2">
+                    <button type="button"
+                            class="btn btn-primary d-flex align-items-center justify-content-center gap-2 py-2"
+                            t-on-click="() => this.choose('voip')">
+                        <i class="oi oi-filled" data-icon="phone" title="VoIP Softphone"/>
+                        <span>Call with VoIP Softphone</span>
+                    </button>
+                    <button type="button"
+                            class="btn btn-secondary d-flex align-items-center justify-content-center gap-2 py-2"
+                            t-on-click="() => this.choose('phone')">
+                        <i class="oi" data-icon="smartphone" title="Device Phone"/>
+                        <span>Call with Device Phone</span>
+                    </button>
+                </div>
+                <label class="form-check d-flex align-items-center gap-2 mb-0 small text-muted">
+                    <input type="checkbox" class="form-check-input m-0" t-model="this.state.remember"/>
+                    <span>Remember my choice</span>
+                </label>
+            </div>
+        </Dialog>
+    </t>
+</templates>

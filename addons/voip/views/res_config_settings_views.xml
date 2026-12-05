@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_voip">
+        <field eval="'res.config.settings.view.form.inherit.voip'" name="name"/>
+        <field eval="'res.config.settings'" name="model"/>
+        <field ref="base_setup.res_config_settings_view_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//block[@name='integration']" position="inside">
+                <setting id="voip_setting"
+                         string="Phone"
+                         help="Place and log voice calls directly from your workspace">
+                    <field name="module_voip"/>
+                    <div class="content-group mt-2" invisible="not module_voip">
+                        <button type="action"
+                                name="%(voip.action_voip_provider_view)d"
+                                string="Manage Providers"
+                                icon="east"
+                                class="btn btn-link p-0"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

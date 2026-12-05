@@ -1,0 +1,235 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Sample Call Records (spanning Today, Yesterday & past 10 days across all statuses) -->
+        <record model="voip.call" id="demo_call_11_recorded_chester">
+            <field ref="base.res_partner_main1" name="partner_id"/>
+            <field eval="'+1 650 555 0181'" name="phone_number"/>
+            <field eval="'incoming'" name="direction"/>
+            <field eval="'terminated'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=10)).replace(hour=8, minute=35, second=0, microsecond=0)" name="start_date"/>
+            <field eval="60" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="mail.call.artifact" id="demo_artifact_chester">
+            <field ref="demo_call_11_recorded_chester" name="voip_call_id"/>
+            <field ref="base.user_admin" name="recording_started_by_id"/>
+            <field eval="0" name="start_ms"/>
+            <field eval="60000" name="end_ms"/>
+            <field eval="False" name="recording_upload_pending"/>
+        </record>
+
+        <record model="ir.attachment" id="demo_attachment_chester">
+            <field eval="'call_chester_reed.wav'" name="name"/>
+            <field eval="'mail.call.artifact'" name="res_model"/>
+            <field ref="demo_artifact_chester" name="res_id"/>
+            <field eval="'audio/wav'" name="mimetype"/>
+            <field type="bytes" file="voip/static/src/audio/demo_sample.wav" name="raw"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_10_recorded_willie">
+            <field ref="base.res_partner_address_1" name="partner_id"/>
+            <field eval="'+1 209 555 0102'" name="phone_number"/>
+            <field eval="'outgoing'" name="direction"/>
+            <field eval="'terminated'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=9)).replace(hour=17, minute=26, second=0, microsecond=0)" name="start_date"/>
+            <field eval="20" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="mail.call.artifact" id="demo_artifact_willie">
+            <field ref="demo_call_10_recorded_willie" name="voip_call_id"/>
+            <field ref="base.user_admin" name="recording_started_by_id"/>
+            <field eval="0" name="start_ms"/>
+            <field eval="20000" name="end_ms"/>
+            <field eval="False" name="recording_upload_pending"/>
+        </record>
+
+        <record model="ir.attachment" id="demo_attachment_willie">
+            <field eval="'call_willie_burke.wav'" name="name"/>
+            <field eval="'mail.call.artifact'" name="res_model"/>
+            <field ref="demo_artifact_willie" name="res_id"/>
+            <field eval="'audio/wav'" name="mimetype"/>
+            <field type="bytes" file="voip/static/src/audio/demo_sample.wav" name="raw"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_09_recorded_gemini">
+            <field ref="base.res_partner_3" name="partner_id"/>
+            <field eval="'+378 0549 885555'" name="phone_number"/>
+            <field eval="'outgoing'" name="direction"/>
+            <field eval="'terminated'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=8)).replace(hour=14, minute=53, second=0, microsecond=0)" name="start_date"/>
+            <field eval="15" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="mail.call.artifact" id="demo_artifact_gemini">
+            <field ref="demo_call_09_recorded_gemini" name="voip_call_id"/>
+            <field ref="base.user_admin" name="recording_started_by_id"/>
+            <field eval="0" name="start_ms"/>
+            <field eval="15000" name="end_ms"/>
+            <field eval="False" name="recording_upload_pending"/>
+        </record>
+
+        <record model="ir.attachment" id="demo_attachment_gemini">
+            <field eval="'call_gemini_furniture.wav'" name="name"/>
+            <field eval="'mail.call.artifact'" name="res_model"/>
+            <field ref="demo_artifact_gemini" name="res_id"/>
+            <field eval="'audio/wav'" name="mimetype"/>
+            <field type="bytes" file="voip/static/src/audio/demo_sample.wav" name="raw"/>
+        </record>
+
+        <record model="mail.activity" id="demo_done_activity_addison">
+            <field ref="mail.mail_activity_data_call" name="activity_type_id"/>
+            <field ref="base.model_res_partner" name="res_model_id"/>
+            <field ref="base.res_partner_address_31" name="res_id"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="'Quarterly account review'" name="summary"/>
+            <field eval="'+971 200 123 4571'" name="phone"/>
+            <field eval="DateTime.now().date() - relativedelta(days=7)" name="date_deadline"/>
+            <field eval="DateTime.now().date() - relativedelta(days=7)" name="date_done"/>
+            <field eval="False" name="active"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_08_logged_addison">
+            <field ref="base.res_partner_address_31" name="partner_id"/>
+            <field eval="'+971 200 123 4571'" name="phone_number"/>
+            <field eval="'outgoing'" name="direction"/>
+            <field eval="'terminated'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="demo_done_activity_addison" name="activity_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=7)).replace(hour=9, minute=13, second=0, microsecond=0)" name="start_date"/>
+            <field eval="60" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="mail.call.artifact" id="demo_artifact_addison">
+            <field ref="demo_call_08_logged_addison" name="voip_call_id"/>
+            <field ref="base.user_admin" name="recording_started_by_id"/>
+            <field eval="0" name="start_ms"/>
+            <field eval="60000" name="end_ms"/>
+            <field eval="False" name="recording_upload_pending"/>
+        </record>
+
+        <record model="ir.attachment" id="demo_attachment_addison">
+            <field eval="'call_addison_olson.wav'" name="name"/>
+            <field eval="'mail.call.artifact'" name="res_model"/>
+            <field ref="demo_artifact_addison" name="res_id"/>
+            <field eval="'audio/wav'" name="mimetype"/>
+            <field type="bytes" file="voip/static/src/audio/demo_sample.wav" name="raw"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_07_wood_corner">
+            <field ref="base.res_partner_1" name="partner_id"/>
+            <field eval="'(623)-853-7197'" name="phone_number"/>
+            <field eval="'outgoing'" name="direction"/>
+            <field eval="'terminated'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=6)).replace(hour=16, minute=48, second=0, microsecond=0)" name="start_date"/>
+            <field eval="55" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_06_jesse_unexpected">
+            <field ref="base.res_partner_address_10" name="partner_id"/>
+            <field eval="'+32 18 123 458'" name="phone_number"/>
+            <field eval="'outgoing'" name="direction"/>
+            <field eval="'ended_unexpectedly'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=5)).replace(hour=15, minute=22, second=0, microsecond=0)" name="start_date"/>
+            <field eval="341" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_05_lorraine_aborted">
+            <field ref="base.res_partner_address_30" name="partner_id"/>
+            <field eval="'+86 000 1234 6790'" name="phone_number"/>
+            <field eval="'outgoing'" name="direction"/>
+            <field eval="'aborted'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=4)).replace(hour=7, minute=42, second=0, microsecond=0)" name="start_date"/>
+            <field eval="0" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_04_brandon_rejected">
+            <field ref="base.res_partner_address_15" name="partner_id"/>
+            <field eval="'+91 0000 123 781'" name="phone_number"/>
+            <field eval="'incoming'" name="direction"/>
+            <field eval="'rejected'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=3)).replace(hour=18, minute=57, second=0, microsecond=0)" name="start_date"/>
+            <field eval="0" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_03_unknown_missed">
+            <field eval="False" name="partner_id"/>
+            <field eval="'+1 202-555-0104'" name="phone_number"/>
+            <field eval="'incoming'" name="direction"/>
+            <field eval="'missed'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=2)).replace(hour=10, minute=36, second=0, microsecond=0)" name="start_date"/>
+            <field eval="0" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_02_edwin_yesterday">
+            <field ref="base.res_partner_address_5" name="partner_id"/>
+            <field eval="'+32 18 123 457'" name="phone_number"/>
+            <field eval="'incoming'" name="direction"/>
+            <field eval="'ended_unexpectedly'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=1)).replace(hour=8, minute=17, second=0, microsecond=0)" name="start_date"/>
+            <field eval="3977" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <record model="voip.call" id="demo_call_01_colleen_today">
+            <field ref="base.res_partner_address_28" name="partner_id"/>
+            <field eval="'+91 0000 123 783'" name="phone_number"/>
+            <field eval="'incoming'" name="direction"/>
+            <field eval="'ended_unexpectedly'" name="state"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="DateTime.now().replace(hour=8, minute=58, second=0, microsecond=0)" name="start_date"/>
+            <field eval="0" name="duration"/>
+            <field eval="False" name="is_production"/>
+        </record>
+
+        <!-- Scheduled Phone Call Activities (Yesterday overdue + Today due) -->
+        <record model="mail.activity" id="demo_activity_call_brandon_overdue">
+            <field ref="mail.mail_activity_data_call" name="activity_type_id"/>
+            <field ref="base.model_res_partner" name="res_model_id"/>
+            <field ref="base.res_partner_address_15" name="res_id"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="'Review quarterly renewal quote'" name="summary"/>
+            <field eval="'+91 0000 123 781'" name="phone"/>
+            <field eval="DateTime.now().date() - relativedelta(days=1)" name="date_deadline"/>
+        </record>
+
+        <record model="mail.activity" id="demo_activity_call_nicole_today">
+            <field ref="mail.mail_activity_data_call" name="activity_type_id"/>
+            <field ref="base.model_res_partner" name="res_model_id"/>
+            <field ref="base.res_partner_address_16" name="res_id"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="'Confirm delivery schedule'" name="summary"/>
+            <field eval="'+91 0000 123 782'" name="phone"/>
+            <field eval="DateTime.now().date()" name="date_deadline"/>
+        </record>
+
+        <record model="mail.activity" id="demo_activity_call_edwin_today">
+            <field ref="mail.mail_activity_data_call" name="activity_type_id"/>
+            <field ref="base.model_res_partner" name="res_model_id"/>
+            <field ref="base.res_partner_address_5" name="res_id"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="'Follow up on hardware installation'" name="summary"/>
+            <field eval="'+32 18 123 457'" name="phone"/>
+            <field eval="DateTime.now().date()" name="date_deadline"/>
+        </record>
+    </data>
+</odoo>

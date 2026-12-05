@@ -1,0 +1,28 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: voip
+track: original
+slice: 015-voip
+design_doc: slices/015-voip/spec.md
+public_sources:
+  - "Odoo 20 Community base, base_setup, bus, mail, phone_validation, resource, web"
+  - "Complete slices 001a-web-shell, 001b-web-theme"
+  - "ITU-T E.161 keypad mapping, RFC 3261 / RFC 7118 SIP over WebSocket, W3C WebRTC & MediaRecorder"
+spec_sha256: 23ffe7d4f559ff4ae1b1b9966145393f573f657ae3e6539ce0f7ed16353362fc
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0463
+  longest_run: 4
+  reviewed_matches:
+    - category: spec-mandated model, field, method, route, and action identifiers (model.md)
+      summary: voip.provider, voip.call, voip.phone.country.mixin, voip.activity.mixin, res.users/settings/partner/country/mail.activity/mail.call.artifact/mail.activity.schedule extensions, /voip/* routes, and security group XML IDs
+    - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
+      summary: standard Owl 3 component/service patterns, Odoo 20 ir.ui.view tags, Material Symbols icons, and single-line Python/JS/SCSS framework idioms
+dates:
+  spec_approved: "2026-12-05"
+  implemented: "2026-12-05"
+  verified: "pending-verifier"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity Wave B Slice 2 (015-voip) authorized"
