@@ -1,0 +1,256 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_frontdesk_station_search" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Station Search</field>
+        <field name="model" eval="'frontdesk.frontdesk'"/>
+        <field name="arch" type="xml">
+            <search string="Stations">
+                <field name="name" string="Reception Station"/>
+                <field name="responsible_ids" string="Station Responsibles"/>
+                <filter string="My Station" name="filter_my_station" domain="[('responsible_ids', 'in', [uid])]"/>
+                <filter string="Favorite" name="filter_favorite" domain="[('is_favorite', '=', True)]"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_responsible" string="By Responsible" context="{'group_by': 'responsible_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_station_kanban" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Station Kanban</field>
+        <field name="model" eval="'frontdesk.frontdesk'"/>
+        <field name="arch" type="xml">
+            <kanban class="o_frontdesk_station_kanban" default_order="is_favorite desc, id">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="is_favorite"/>
+                <field name="guest_on_site"/>
+                <field name="latest_check_in"/>
+                <field name="responsible_ids"/>
+                <field name="company_id"/>
+                <templates>
+                    <t t-name="menu">
+                        <a role="menuitem" type="object" name="install_kiosk" class="dropdown-item">Install</a>
+                        <a role="menuitem" type="object" name="action_open_visitors" class="dropdown-item">Visitors</a>
+                        <a role="menuitem" type="open" class="dropdown-item">Configuration</a>
+                    </t>
+                    <t t-name="card" class="o_frontdesk_station_card p-3">
+                        <div class="d-flex align-items-center gap-2 mb-3">
+                            <field name="is_favorite" widget="boolean_favorite" nolabel="1"/>
+                            <field name="name" class="fw-semibold fs-6 text-truncate"/>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+                            <button type="object" name="action_open_kiosk" class="btn btn-primary btn-sm px-3">
+                                Open Desk
+                            </button>
+                            <a t-if="record.guest_on_site.raw_value &gt; 0"
+                               type="object"
+                               name="action_open_visitors"
+                               class="o_frontdesk_onsite_link fw-semibold text-decoration-none me-auto ms-4">
+                                <t t-out="record.guest_on_site.raw_value"/> On Site
+                            </a>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mt-auto pt-1">
+                            <span class="small text-muted">
+                                <t t-if="record.latest_check_in.raw_value">
+                                    Last Check-In: <t t-out="record.latest_check_in.raw_value"/>
+                                </t>
+                                <t t-else="">No recent check-ins</t>
+                            </span>
+                            <field name="responsible_ids" widget="many2many_avatar_user" readonly="1"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_station_list" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Station List</field>
+        <field name="model" eval="'frontdesk.frontdesk'"/>
+        <field name="arch" type="xml">
+            <list string="Stations">
+                <field name="is_favorite" widget="boolean_favorite" nolabel="1"/>
+                <field name="name"/>
+                <field name="responsible_ids" widget="many2many_avatar_user" string="Responsibles"/>
+                <field name="guest_on_site" string="On Site"/>
+                <field name="latest_check_in"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <button name="action_open_kiosk" type="object" string="Open Desk" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_station_form" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Station Form</field>
+        <field name="model" eval="'frontdesk.frontdesk'"/>
+        <field name="arch" type="xml">
+            <form string="Station">
+                <header>
+                    <button name="install_kiosk" type="object" string="Open Kiosk" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="image" widget="image" class="oe_avatar" options="{'size': [90, 90]}"/>
+                    <div class="oe_title mb-3">
+                        <label for="name" string="Frontdesk Name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Main Reception"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="responsible_ids" widget="many2many_avatar_user" help="Users notified via Discuss when visitors check in at this station."/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="access_token" groups="base.group_no_one"/>
+                            <field name="kiosk_url" widget="CopyClipboardChar" readonly="1" invisible="not id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Settings" name="settings">
+                            <div class="o_settings_container row mt-2">
+                                <!-- Left Column -->
+                                <div class="col-12 col-lg-6">
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_left_pane">
+                                            <field name="host_selection" nolabel="1"/>
+                                        </div>
+                                        <div class="o_setting_right_pane">
+                                            <label for="host_selection" class="fw-semibold"/>
+                                            <div class="o_frontdesk_setting_hint text-muted small">
+                                                Let arriving guests choose who they are visiting from a directory.
+                                            </div>
+                                            <div class="mt-2" invisible="not host_selection">
+                                                <field name="host_ids" placeholder="Select Hosts" widget="many2many_avatar_employee"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_left_pane">
+                                            <field name="authenticate_guest" nolabel="1"/>
+                                        </div>
+                                        <div class="o_setting_right_pane">
+                                            <label for="authenticate_guest" class="fw-semibold"/>
+                                            <div class="o_frontdesk_setting_hint text-muted small">
+                                                Collect contact details from guests when they register.
+                                            </div>
+                                            <div class="mt-2 ps-1 d-flex flex-column gap-2" invisible="not authenticate_guest">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <field name="ask_email" nolabel="1"/>
+                                                    <label for="ask_email" string="Email" class="mb-0"/>
+                                                </div>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <field name="ask_phone" nolabel="1"/>
+                                                    <label for="ask_phone" string="Phone" class="mb-0"/>
+                                                </div>
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <field name="ask_company" nolabel="1"/>
+                                                    <label for="ask_company" string="Organization" class="mb-0"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_right_pane">
+                                            <label for="auto_checkout_hours" class="fw-semibold"/>
+                                            <div class="text-muted small mb-2">
+                                                Automatically mark active visits as checked out after this duration. Set 0 to turn off.
+                                            </div>
+                                            <field name="auto_checkout_hours" widget="float_time" class="oe_inline"/>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_right_pane">
+                                            <label for="privacy_notice_details" class="fw-semibold"/>
+                                            <div class="mt-1">
+                                                <field name="privacy_notice_details" placeholder="Enter extended privacy notice details shown when a guest clicks Read more..."/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column -->
+                                <div class="col-12 col-lg-6">
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_left_pane">
+                                            <field name="self_check_in" nolabel="1"/>
+                                        </div>
+                                        <div class="o_setting_right_pane">
+                                            <label for="self_check_in" class="fw-semibold"/>
+                                            <div class="o_frontdesk_setting_hint text-muted small">
+                                                Display a rotating QR code on desktop kiosks for mobile registration.
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_right_pane">
+                                            <div class="fw-semibold">Host Notifications</div>
+                                            <div class="o_frontdesk_setting_hint text-muted small mb-2">
+                                                Configure how hosts receive guest arrival alerts.
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                                <field name="notify_email" nolabel="1"/>
+                                                <label for="notify_email" string="Notify by email" class="mb-0"/>
+                                                <field name="mail_template_id" nolabel="1" class="ms-2 flex-grow-1" invisible="not notify_email" required="notify_email"/>
+                                            </div>
+                                            <div class="d-flex align-items-center gap-2 mt-2" groups="base.group_no_one">
+                                                <field name="notify_discuss" nolabel="1"/>
+                                                <label for="notify_discuss" string="Notify by Discuss" class="mb-0"/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_right_pane">
+                                            <label for="privacy_notice" class="fw-semibold"/>
+                                            <div class="mt-1">
+                                                <field name="privacy_notice" placeholder="Short notice shown at the bottom of the kiosk screen..."/>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="o_setting_box mb-4">
+                                        <div class="o_setting_right_pane">
+                                            <label for="theme" string="Kiosk Theme" class="fw-semibold"/>
+                                            <div class="text-muted small mb-1">
+                                                Choose light or dark presentation for this station's public kiosk.
+                                            </div>
+                                            <field name="theme" widget="radio" options="{'horizontal': true}"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Side Message" name="side_message">
+                            <field name="description" placeholder="Add helpful instructions shown after check-in (e.g. guest Wi-Fi, waiting lounge directions)..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_frontdesk_station">
+        <field name="name" eval="'Stations'"/>
+        <field name="path" eval="'frontdesk'"/>
+        <field name="res_model" eval="'frontdesk.frontdesk'"/>
+        <field name="view_mode" eval="'kanban,form,list'"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a reception station
+            </p>
+            <p>
+                Set up visitor check-in kiosks, host notifications, and privacy notices for each lobby.
+            </p>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,167 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Sandbox WhatsApp Business Account -->
+        <record id="demo_wa_account_studio" model="whatsapp.account">
+            <field name="name">Studio Business WhatsApp</field>
+            <field name="app_uid">9810023456</field>
+            <field name="app_secret">sandbox_demo_secret_2026</field>
+            <field name="account_uid">9810023456</field>
+            <field name="phone_uid">9810045512</field>
+            <field name="token">sandbox_demo_token_2026</field>
+            <field name="phone_number">+1 555 234 5678</field>
+            <field name="is_sandbox" eval="True"/>
+            <field name="notify_user_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+        </record>
+
+        <!-- 1. Approved Utility Template with Text Header, 3 Body Variables, and 3 Buttons -->
+        <record id="demo_wa_tpl_delivery_update" model="whatsapp.template">
+            <field name="name">Order Delivery Update</field>
+            <field name="template_name">order_delivery_update</field>
+            <field name="sequence">10</field>
+            <field name="wa_account_id" ref="demo_wa_account_studio"/>
+            <field name="wa_template_uid">wa_tpl_sandbox_delivery</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="template_type" eval="'utility'"/>
+            <field name="lang_code" eval="'en'"/>
+            <field name="status" eval="'approved'"/>
+            <field name="quality" eval="'green'"/>
+            <field name="header_type" eval="'text'"/>
+            <field name="header_text">Delivery update for {{1}}</field>
+            <field name="footer_text">Reply STOP to opt out of alerts</field>
+            <field name="body">Hello {{1}},
+
+Your shipment *{{2}}* is scheduled to arrive on _{{3}}_.
+Reply below if you need to reschedule.</field>
+        </record>
+
+        <record id="demo_wa_btn_confirm" model="whatsapp.template.button">
+            <field name="wa_template_id" ref="demo_wa_tpl_delivery_update"/>
+            <field name="sequence">1</field>
+            <field name="button_type">quick_reply</field>
+            <field name="name">Confirm Delivery</field>
+        </record>
+
+        <record id="demo_wa_btn_track" model="whatsapp.template.button">
+            <field name="wa_template_id" ref="demo_wa_tpl_delivery_update"/>
+            <field name="sequence">2</field>
+            <field name="button_type" eval="'url'"/>
+            <field name="url_type" eval="'dynamic'"/>
+            <field name="name">Track Shipment</field>
+            <field name="website_url">https://studio-shipping.example/track/{{1}}</field>
+        </record>
+
+        <record id="demo_wa_btn_call" model="whatsapp.template.button">
+            <field name="wa_template_id" ref="demo_wa_tpl_delivery_update"/>
+            <field name="sequence">3</field>
+            <field name="button_type">phone_number</field>
+            <field name="name">Call Support</field>
+            <field name="call_number">+1 555 234 5678</field>
+        </record>
+
+        <!-- 2. Approved Marketing Template -->
+        <record id="demo_wa_tpl_showroom_invite" model="whatsapp.template">
+            <field name="name">Showroom Invitation</field>
+            <field name="template_name">showroom_invitation</field>
+            <field name="sequence">20</field>
+            <field name="wa_account_id" ref="demo_wa_account_studio"/>
+            <field name="wa_template_uid">wa_tpl_sandbox_showroom</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="template_type" eval="'marketing'"/>
+            <field name="lang_code" eval="'en'"/>
+            <field name="status" eval="'approved'"/>
+            <field name="quality" eval="'green'"/>
+            <field name="body">Hi {{1}}, join us at our showroom preview this Friday for new studio lighting and furniture pieces!</field>
+        </record>
+
+        <!-- 3. Draft Template with Location Header -->
+        <record id="demo_wa_tpl_pickup_location" model="whatsapp.template">
+            <field name="name">Pickup Location Details</field>
+            <field name="template_name">pickup_location_details</field>
+            <field name="sequence">30</field>
+            <field name="wa_account_id" ref="demo_wa_account_studio"/>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="template_type" eval="'utility'"/>
+            <field name="lang_code" eval="'en'"/>
+            <field name="status" eval="'draft'"/>
+            <field name="quality" eval="'none'"/>
+            <field name="header_type" eval="'location'"/>
+            <field name="body">Your studio order {{1}} is ready for collection at our workshop counter.</field>
+        </record>
+
+        <!-- 4. Pending Authentication Template -->
+        <record id="demo_wa_tpl_verification" model="whatsapp.template">
+            <field name="name">Account Verification Code</field>
+            <field name="template_name">account_verification_code</field>
+            <field name="sequence">40</field>
+            <field name="wa_account_id" ref="demo_wa_account_studio"/>
+            <field name="wa_template_uid">wa_tpl_sandbox_verify</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="template_type" eval="'authentication'"/>
+            <field name="lang_code" eval="'en'"/>
+            <field name="status" eval="'pending'"/>
+            <field name="quality" eval="'none'"/>
+            <field name="body">Your one-time verification code is ```{{1}}```. It expires in 10 minutes.</field>
+        </record>
+
+        <!-- 5. Rejected Marketing Template -->
+        <record id="demo_wa_tpl_flash_sale" model="whatsapp.template">
+            <field name="name">Flash Sale Broadcast</field>
+            <field name="template_name">flash_sale_broadcast</field>
+            <field name="sequence">50</field>
+            <field name="wa_account_id" ref="demo_wa_account_studio"/>
+            <field name="wa_template_uid">wa_tpl_sandbox_flash</field>
+            <field name="model_id" ref="base.model_res_partner"/>
+            <field name="template_type" eval="'marketing'"/>
+            <field name="lang_code" eval="'en'"/>
+            <field name="status" eval="'rejected'"/>
+            <field name="quality" eval="'red'"/>
+            <field name="error_msg">Promotional language requires opt-out footer wording.</field>
+            <field name="body">Limited-time flash savings on seasonal pieces today only!</field>
+        </record>
+
+        <!-- Interactive Template: Sectioned List of Detailed Options -->
+        <record id="demo_wa_inter_support_menu" model="whatsapp.interactive">
+            <field name="name">Support Menu Options</field>
+            <field name="sequence">10</field>
+            <field name="interactive_type" eval="'list'"/>
+            <field name="header_type" eval="'text'"/>
+            <field name="header_text">How can we help today?</field>
+            <field name="footer_text">Studio Support Desk</field>
+            <field name="list_button_label">Show options</field>
+            <field name="body">Select a topic from the menu below and our team will assist right away.</field>
+            <field name="button_ids" eval="[
+                (0, 0, {'sequence': 1, 'button_type': 'section', 'name': 'Orders &amp; Shipping'}),
+                (0, 0, {'sequence': 2, 'button_type': 'question', 'name': 'Track my order', 'description': 'Check live courier status'}),
+                (0, 0, {'sequence': 3, 'button_type': 'question', 'name': 'Schedule return', 'description': 'Start a 30-day return request'}),
+                (0, 0, {'sequence': 4, 'button_type': 'section', 'name': 'Account &amp; Billing'}),
+                (0, 0, {'sequence': 5, 'button_type': 'question', 'name': 'Invoice copy', 'description': 'Receive a PDF invoice'})
+            ]"/>
+        </record>
+
+        <!-- Interactive Template: Quick Replies -->
+        <record id="demo_wa_inter_quick_confirm" model="whatsapp.interactive">
+            <field name="name">Delivery Slot Confirmation</field>
+            <field name="sequence">20</field>
+            <field name="interactive_type" eval="'button'"/>
+            <field name="header_type" eval="'text'"/>
+            <field name="header_text">Confirm courier window</field>
+            <field name="footer_text">Studio Logistics</field>
+            <field name="body">Would you like us to confirm the 15:30–16:00 delivery slot?</field>
+            <field name="button_ids" eval="[
+                (0, 0, {'sequence': 1, 'button_type': 'quick_reply', 'name': 'Yes, confirm'}),
+                (0, 0, {'sequence': 2, 'button_type': 'quick_reply', 'name': 'Reschedule'})
+            ]"/>
+        </record>
+
+        <!-- Demo Blocklist Entry -->
+        <record id="demo_wa_blocklist_1" model="whatsapp.blocklist" context="{'wa_skip_block_sync': True}">
+            <field name="number">+15559990001</field>
+            <field name="wa_account_id" ref="demo_wa_account_studio"/>
+        </record>
+
+        <!-- Seed active & expired Discuss threads, messages, and Partner Chatter entries -->
+        <function model="whatsapp.account" name="_seed_demo_conversations"/>
+    </data>
+</odoo>

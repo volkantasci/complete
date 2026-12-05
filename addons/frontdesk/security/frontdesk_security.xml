@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="0">
+        <record model="res.groups.privilege" id="res_groups_privilege_frontdesk">
+            <field name="name" eval="'Frontdesk'"/>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="sequence" eval="25"/>
+        </record>
+
+        <record model="res.groups" id="frontdesk_group_user">
+            <field name="name">User</field>
+            <field name="sequence" eval="10"/>
+            <field name="privilege_id" eval="ref('res_groups_privilege_frontdesk')"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">Can view and update assigned reception stations and their visitors.</field>
+        </record>
+
+        <record model="res.groups" id="frontdesk_group_administrator">
+            <field name="name">Administrator</field>
+            <field name="sequence" eval="20"/>
+            <field name="privilege_id" eval="ref('res_groups_privilege_frontdesk')"/>
+            <field name="implied_ids" eval="[(4, ref('frontdesk_group_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Full management access over all reception stations, kiosk configuration, and visitor logs.</field>
+        </record>
+    </data>
+</odoo>

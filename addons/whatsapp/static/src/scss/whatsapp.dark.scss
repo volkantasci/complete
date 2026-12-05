@@ -1,0 +1,52 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_whatsapp_preview {
+    background-color: #0b141a;
+    background-image: url("/whatsapp/static/src/img/wa_doodle_bg_dark.svg");
+}
+
+.o_whatsapp_bubble {
+    background-color: #19222a;
+    color: #e9edef;
+
+    &::before {
+        border-color: transparent #19222a transparent transparent;
+    }
+
+    .o_whatsapp_bubble_header {
+        color: #ffffff;
+    }
+
+    .o_whatsapp_bubble_body code {
+        background-color: rgba(255, 255, 255, 0.12);
+        color: #f8f9fa;
+    }
+
+    .o_whatsapp_header_media {
+        background-color: #202c33;
+    }
+
+    .o_whatsapp_footer_text,
+    .o_whatsapp_time_text {
+        color: #8696a0;
+    }
+
+    .o_whatsapp_bubble_buttons {
+        border-color: #2a3942 !important;
+    }
+
+    .o_whatsapp_preview_btn {
+        color: #53bdeb;
+        border-bottom-color: #2a3942;
+    }
+}
+
+.o_whatsapp_preview[dir="rtl"] .o_whatsapp_bubble::before {
+    border-color: #19222a transparent transparent transparent;
+}
+
+.o_whatsapp_expired_banner {
+    background-color: #4a3714;
+    color: #ffe3a8;
+}

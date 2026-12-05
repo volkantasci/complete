@@ -1,0 +1,175 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_whatsapp_composer_form" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Composer Form</field>
+        <field name="model" eval="'whatsapp.composer'"/>
+        <field name="arch" type="xml">
+            <form string="Send WhatsApp Message" js_class="whatsapp_composer_form">
+                <field name="res_model" invisible="1"/>
+                <field name="res_ids" invisible="1"/>
+                <field name="batch_mode" invisible="1"/>
+                <field name="is_header_free_text" invisible="1"/>
+                <field name="number_of_free_text" invisible="1"/>
+                <field name="is_button_dynamic" invisible="1"/>
+                <field name="number_of_free_text_button" invisible="1"/>
+                <field name="blocklisted_phone_number_count" invisible="1"/>
+                <field name="invalid_phone_number_count" invisible="1"/>
+                <field name="header_text_1_placeholder" invisible="1"/>
+                <field name="free_text_1_placeholder" invisible="1"/>
+                <field name="free_text_2_placeholder" invisible="1"/>
+                <field name="free_text_3_placeholder" invisible="1"/>
+                <field name="free_text_4_placeholder" invisible="1"/>
+                <field name="free_text_5_placeholder" invisible="1"/>
+                <field name="free_text_6_placeholder" invisible="1"/>
+                <field name="free_text_7_placeholder" invisible="1"/>
+                <field name="free_text_8_placeholder" invisible="1"/>
+                <field name="free_text_9_placeholder" invisible="1"/>
+                <field name="free_text_10_placeholder" invisible="1"/>
+                <field name="button_dynamic_url_1_placeholder" invisible="1"/>
+                <field name="button_dynamic_url_2_placeholder" invisible="1"/>
+
+                <!-- Alerts -->
+                <div class="alert alert-danger py-2 px-3 mb-2 small"
+                     role="alert"
+                     invisible="batch_mode or blocklisted_phone_number_count == 0">
+                    This phone number is blacklisted or blocked and cannot receive WhatsApp messages.
+                </div>
+                <div class="alert alert-danger py-2 px-3 mb-2 small"
+                     role="alert"
+                     invisible="batch_mode or invalid_phone_number_count == 0">
+                    Enter a valid phone number including country code before sending.
+                </div>
+                <div class="alert alert-info py-2 px-3 mb-2 small"
+                     role="status"
+                     invisible="not batch_mode or (blocklisted_phone_number_count == 0 and invalid_phone_number_count == 0)">
+                    <span invisible="blocklisted_phone_number_count == 0">
+                        <field name="blocklisted_phone_number_count" readonly="1" class="oe_inline fw-bold"/> blocked recipient(s) will be skipped.
+                    </span>
+                    <span invisible="invalid_phone_number_count == 0">
+                        <field name="invalid_phone_number_count" readonly="1" class="oe_inline fw-bold"/> invalid phone number(s) will be skipped.
+                    </span>
+                </div>
+                <div class="alert alert-info py-2 px-3 mb-3 text-center small"
+                     role="status"
+                     invisible="not is_header_free_text and number_of_free_text == 0 and not is_button_dynamic">
+                    <strong>Note:</strong> If you leave a free text field blank, the sample value from the template will be used.
+                </div>
+
+                <div class="row g-4 align-items-start o_whatsapp_composer_grid">
+                    <div class="col-12 col-md-7">
+                        <group>
+                            <field name="wa_template_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="phone" invisible="batch_mode"/>
+                            <field name="header_text_1"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'header_text_1_placeholder'}"
+                                   invisible="not is_header_free_text"/>
+                            <field name="free_text_1"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_1_placeholder'}"
+                                   invisible="number_of_free_text &lt; 1"/>
+                            <field name="free_text_2"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_2_placeholder'}"
+                                   invisible="number_of_free_text &lt; 2"/>
+                            <field name="free_text_3"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_3_placeholder'}"
+                                   invisible="number_of_free_text &lt; 3"/>
+                            <field name="free_text_4"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_4_placeholder'}"
+                                   invisible="number_of_free_text &lt; 4"/>
+                            <field name="free_text_5"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_5_placeholder'}"
+                                   invisible="number_of_free_text &lt; 5"/>
+                            <field name="free_text_6"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_6_placeholder'}"
+                                   invisible="number_of_free_text &lt; 6"/>
+                            <field name="free_text_7"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_7_placeholder'}"
+                                   invisible="number_of_free_text &lt; 7"/>
+                            <field name="free_text_8"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_8_placeholder'}"
+                                   invisible="number_of_free_text &lt; 8"/>
+                            <field name="free_text_9"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_9_placeholder'}"
+                                   invisible="number_of_free_text &lt; 9"/>
+                            <field name="free_text_10"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'free_text_10_placeholder'}"
+                                   invisible="number_of_free_text &lt; 10"/>
+                            <field name="button_dynamic_url_1"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'button_dynamic_url_1_placeholder'}"
+                                   invisible="number_of_free_text_button &lt; 1"/>
+                            <field name="button_dynamic_url_2"
+                                   widget="whatsapp_placeholder_char"
+                                   options="{'placeholder_field': 'button_dynamic_url_2_placeholder'}"
+                                   invisible="number_of_free_text_button &lt; 2"/>
+                        </group>
+                    </div>
+                    <div class="col-12 col-md-5 d-flex justify-content-center">
+                        <field name="preview_whatsapp" readonly="1" nolabel="1" class="w-100 o_whatsapp_preview_host"/>
+                    </div>
+                </div>
+
+                <footer>
+                    <button name="action_send_whatsapp_template"
+                            type="object"
+                            string="Send Message"
+                            class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_interactive_composer_form" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Interactive Composer Form</field>
+        <field name="model" eval="'whatsapp.interactive.composer'"/>
+        <field name="arch" type="xml">
+            <form string="Send Interactive Message">
+                <field name="discuss_channel_id" invisible="1"/>
+                <div class="row g-4 align-items-start">
+                    <div class="col-12 col-md-6">
+                        <group>
+                            <field name="wa_interactive_id" options="{'no_create': True}"/>
+                        </group>
+                    </div>
+                    <div class="col-12 col-md-6 d-flex justify-content-center">
+                        <field name="preview_whatsapp" readonly="1" nolabel="1" class="w-100 o_whatsapp_preview_host"/>
+                    </div>
+                </div>
+                <footer>
+                    <button name="action_send_whatsapp_interactive"
+                            type="object"
+                            string="Send Interactive"
+                            class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_preview_form" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Preview Form</field>
+        <field name="model" eval="'whatsapp.preview'"/>
+        <field name="arch" type="xml">
+            <form string="Template Preview">
+                <div class="d-flex justify-content-center py-1">
+                    <field name="preview_whatsapp" readonly="1" nolabel="1" class="o_whatsapp_preview_host"/>
+                </div>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

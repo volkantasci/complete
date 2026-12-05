@@ -1,0 +1,48 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="kiosk_page" name="Frontdesk Kiosk">
+        <t t-set="head">
+            <title><t t-out="station.name"/> — Frontdesk</title>
+            <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+            <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <t t-call-assets="frontdesk.assets_frontdesk" t-js="false"/>
+            <t t-call-assets="frontdesk.assets_frontdesk" t-css="false"/>
+        </t>
+        <t t-call="web.layout"
+           html_data="{'lang': page_lang}"
+           head="head">
+            <body t-attf-class="o_frontdesk_kiosk_body #{body_class}">
+                <div id="frontdesk_kiosk_root" class="o_frontdesk_kiosk_root"/>
+                <script id="frontdesk_kiosk_data" type="application/json"><t t-out="json.dumps(kiosk_data)"/></script>
+            </body>
+        </t>
+    </template>
+
+    <template id="qr_expired" name="Frontdesk QR Expired">
+        <t t-set="head">
+            <title>QR Code Expired — Frontdesk</title>
+            <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+            <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"/>
+            <t t-call-assets="frontdesk.assets_frontdesk" t-js="false"/>
+        </t>
+        <t t-call="web.layout" head="head">
+            <body t-attf-class="o_frontdesk_kiosk_body #{body_class}">
+                <div class="d-flex flex-column align-items-center justify-content-center min-vh-100 p-4 text-center o_frontdesk_qr_expired">
+                    <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5" style="max-width: 440px;">
+                        <div class="mb-3 text-warning">
+                            <i class="oi" data-icon="qr_code" style="font-size: 56px;"/>
+                        </div>
+                        <h2 class="h4 fw-bold mb-2">Check-In QR Code Expired</h2>
+                        <p class="text-muted mb-0">
+                            This mobile registration link is only valid for one hour. Please return to the reception kiosk and scan the updated QR code to check in.
+                        </p>
+                    </div>
+                </div>
+            </body>
+        </t>
+    </template>
+</odoo>

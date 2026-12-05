@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="0">
+        <record model="res.groups.privilege" id="res_groups_privilege_whatsapp">
+            <field name="name" eval="'WhatsApp'"/>
+            <field name="category_id" ref="base.module_category_productivity"/>
+            <field name="sequence" eval="30"/>
+        </record>
+
+        <record model="res.groups" id="group_whatsapp_admin">
+            <field name="name" eval="'Administrator'"/>
+            <field name="sequence" eval="10"/>
+            <field name="privilege_id" eval="ref('res_groups_privilege_whatsapp')"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Full management of WhatsApp Business accounts, templates, messages, and blocklists.</field>
+        </record>
+    </data>
+</odoo>

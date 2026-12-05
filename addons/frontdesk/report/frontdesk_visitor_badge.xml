@@ -1,0 +1,59 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.report" id="frontdesk_visitor_print_badge">
+        <field name="name" eval="'Print Visitor Badge'"/>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name" eval="'frontdesk.print_visitor_badge'"/>
+        <field name="print_report_name">'Visitor Badge - %s' % (object.name or 'Guest')</field>
+        <field name="paperformat_id" ref="hr.paperformat_hr_employee_badge"/>
+        <field name="binding_model_id" eval="ref('model_frontdesk_visitor')"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template name="Frontdesk Visitor Badge PDF" id="print_visitor_badge">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <t t-as="visitor" t-foreach="docs">
+                    <div style="width: 243pt; height: 345pt; border: 1px solid #dee2e6; border-radius: 8pt; padding: 18pt 14pt; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; text-align: center; page-break-after: always; font-family: sans-serif;">
+                        <div>
+                            <div style="background-color: #714B67; color: #ffffff; font-size: 13pt; font-weight: 700; letter-spacing: 1pt; text-transform: uppercase; padding: 6pt 0; border-radius: 4pt;">
+                                Visitor
+                            </div>
+                            <div style="color: #6c757d; font-size: 9pt; margin-top: 10pt;">
+                                <span t-field="visitor.check_in" t-options='{"widget": "datetime"}'/>
+                            </div>
+                        </div>
+
+                        <div style="margin: 16pt 0;">
+                            <div style="font-size: 18pt; font-weight: 700; color: #212529; line-height: 1.2;">
+                                <t t-out="visitor.name"/>
+                            </div>
+                            <div t-if="visitor.company" style="font-size: 11pt; color: #495057; margin-top: 6pt;">
+                                <t t-out="visitor.company"/>
+                            </div>
+                            <div t-if="visitor.host_id" style="font-size: 10pt; color: #212529; margin-top: 14pt; padding-top: 10pt; border-top: 1px solid #e9ecef;">
+                                <span style="color: #6c757d;">Visiting: </span>
+                                <strong t-out="visitor.host_id.name"/>
+                            </div>
+                            <div style="font-size: 9pt; color: #6c757d; margin-top: 6pt;">
+                                <t t-out="visitor.station_id.name"/>
+                            </div>
+                        </div>
+
+                        <div style="padding-top: 10pt; border-top: 1px solid #e9ecef;">
+                            <img t-if="visitor.company_id.logo"
+                                 t-att-src="image_data_uri(visitor.company_id.logo)"
+                                 style="max-height: 36pt; max-width: 140pt;"
+                                 alt="Company Logo"/>
+                            <div t-else="" style="font-size: 10pt; font-weight: 600; color: #495057;">
+                                <t t-out="visitor.company_id.name"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,167 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_whatsapp_account_search" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Account Search</field>
+        <field name="model" eval="'whatsapp.account'"/>
+        <field name="arch" type="xml">
+            <search string="WhatsApp Business Accounts">
+                <field name="name"/>
+                <field name="phone_uid"/>
+                <field name="account_uid"/>
+                <field name="app_uid"/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_account_list" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Account List</field>
+        <field name="model" eval="'whatsapp.account'"/>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Business Accounts">
+                <field name="name"/>
+                <field name="phone_number"/>
+                <field name="phone_uid"/>
+                <field name="account_uid"/>
+                <field name="is_sandbox" optional="show"/>
+                <field name="templates_count" string="Templates"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_account_form" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Account Form</field>
+        <field name="model" eval="'whatsapp.account'"/>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Business Account">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_templates" type="object" class="oe_stat_button" icon="oi_whatsapp">
+                            <field name="templates_count" widget="statinfo" string="Templates"/>
+                        </button>
+                        <button name="action_open_blocklist" type="object" class="oe_stat_button" icon="block">
+                            <field name="blocklist_count" widget="statinfo" string="Blocked Recipients"/>
+                        </button>
+                        <button name="action_debug"
+                                type="object"
+                                class="oe_stat_button text-danger"
+                                icon="code"
+                                string="No debug"
+                                invisible="debug_logging"
+                                groups="base.group_system"/>
+                        <button name="action_stop_debug"
+                                type="object"
+                                class="oe_stat_button text-success"
+                                icon="code"
+                                string="Debug requests"
+                                invisible="not debug_logging"
+                                groups="base.group_system"/>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="debug_logging" invisible="1"/>
+
+                    <div class="oe_title mb-3">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Studio Business WhatsApp"/>
+                        </h1>
+                    </div>
+
+                    <div class="o_whatsapp_account_section mb-4">
+                        <div class="o_horizontal_separator text-uppercase fw-bold small text-muted border-bottom pb-1 mb-3">
+                            Sending Messages
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-6">
+                                <div class="mb-3">
+                                    <label for="app_uid" class="form-label fw-semibold small text-muted"/>
+                                    <field name="app_uid" class="d-block"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone_uid" class="form-label fw-semibold small text-muted"/>
+                                    <field name="phone_uid" class="d-block"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="token" class="form-label fw-semibold small text-muted"/>
+                                    <field name="token" password="True" class="d-block"/>
+                                </div>
+                                <div class="d-flex flex-column align-items-start gap-2 mt-2">
+                                    <button name="button_test_connection"
+                                            type="object"
+                                            class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1"
+                                            icon="key"
+                                            string="Test Credentials"/>
+                                    <button name="button_sync_whatsapp_account_templates"
+                                            type="object"
+                                            class="btn btn-link p-0 text-decoration-none d-inline-flex align-items-center gap-1"
+                                            icon="refresh"
+                                            string="Synchronize Templates"/>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="mb-3">
+                                    <label for="app_secret" class="form-label fw-semibold small text-muted"/>
+                                    <field name="app_secret" password="True" class="d-block"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="account_uid" class="form-label fw-semibold small text-muted"/>
+                                    <field name="account_uid" class="d-block"/>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phone_number" class="form-label fw-semibold small text-muted"/>
+                                    <field name="phone_number" class="d-block"/>
+                                </div>
+                                <div class="mb-3 d-flex align-items-center gap-2">
+                                    <field name="is_sandbox" nolabel="1"/>
+                                    <label for="is_sandbox" class="mb-0 small text-muted"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="o_whatsapp_account_section mb-4">
+                        <div class="o_horizontal_separator text-uppercase fw-bold small text-muted border-bottom pb-1 mb-3">
+                            Receiving Messages
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-6">
+                                <label for="callback_url" class="form-label fw-semibold small text-muted"/>
+                                <field name="callback_url" widget="CopyClipboardChar" readonly="1" class="d-block"/>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <label for="webhook_verify_token" class="form-label fw-semibold small text-muted"/>
+                                <field name="webhook_verify_token" widget="CopyClipboardChar" class="d-block"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="o_whatsapp_account_section">
+                        <div class="o_horizontal_separator text-uppercase fw-bold small text-muted border-bottom pb-1 mb-3">
+                            Notifications
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-6">
+                                <label for="notify_user_ids" class="form-label fw-semibold small text-muted"/>
+                                <field name="notify_user_ids" widget="many2many_tags" class="d-block"/>
+                            </div>
+                            <div class="col-12 col-lg-6" groups="base.group_multi_company">
+                                <label for="allowed_company_ids" class="form-label fw-semibold small text-muted"/>
+                                <field name="allowed_company_ids" widget="many2many_tags" class="d-block"/>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_whatsapp_account">
+        <field name="name" eval="'WhatsApp Business Accounts'"/>
+        <field name="path" eval="'whatsapp-accounts'"/>
+        <field name="res_model" eval="'whatsapp.account'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+</odoo>

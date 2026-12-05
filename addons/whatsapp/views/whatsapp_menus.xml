@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="whatsapp_menu_root"
+              name="WhatsApp"
+              sequence="260"
+              web_icon="whatsapp,static/description/icon.png"
+              groups="whatsapp.group_whatsapp_admin"/>
+
+    <menuitem id="whatsapp_menu_templates"
+              name="Templates"
+              parent="whatsapp_menu_root"
+              sequence="0"/>
+
+    <menuitem id="whatsapp_menu_message_templates"
+              name="Message Templates"
+              parent="whatsapp_menu_templates"
+              action="action_whatsapp_template"
+              sequence="1"/>
+
+    <menuitem id="whatsapp_menu_interactive_templates"
+              name="Interactive Templates"
+              parent="whatsapp_menu_templates"
+              action="action_whatsapp_interactive"
+              sequence="2"/>
+
+    <menuitem id="whatsapp_menu_messages"
+              name="Messages"
+              parent="whatsapp_menu_root"
+              action="action_whatsapp_message"
+              sequence="1"/>
+
+    <menuitem id="whatsapp_menu_configuration"
+              name="Configuration"
+              parent="whatsapp_menu_root"
+              sequence="2"/>
+
+    <menuitem id="whatsapp_menu_accounts"
+              name="WhatsApp Business Accounts"
+              parent="whatsapp_menu_configuration"
+              action="action_whatsapp_account"
+              sequence="1"/>
+
+    <menuitem id="whatsapp_menu_blocklist"
+              name="WhatsApp Blocklist"
+              parent="whatsapp_menu_configuration"
+              action="action_whatsapp_blocklist"
+              sequence="2"/>
+</odoo>

@@ -55,6 +55,8 @@ COMPATIBILITY_NAMES = frozenset({
     "appointment",  # slice 014-appointment
     "voip",  # slice 015-voip
     "social",  # slice 016-social
+    "frontdesk",  # slice 017-frontdesk-whatsapp
+    "whatsapp",  # slice 017-frontdesk-whatsapp
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

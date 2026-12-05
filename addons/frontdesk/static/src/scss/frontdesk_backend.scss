@@ -1,0 +1,26 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_frontdesk_station_kanban {
+    .o_kanban_record {
+        border-radius: 0.5rem;
+    }
+
+    .o_frontdesk_station_card {
+        min-height: 128px;
+    }
+
+    .o_frontdesk_onsite_link {
+        color: #017e84;
+
+        &:hover {
+            text-decoration: underline !important;
+        }
+    }
+}
+
+.o_frontdesk_visitor_kanban {
+    .o_frontdesk_visitor_card {
+        min-height: 108px;
+    }
+}

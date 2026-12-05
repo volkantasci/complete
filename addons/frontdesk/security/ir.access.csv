@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_frontdesk_station_user,frontdesk.frontdesk user ru,frontdesk.frontdesk,frontdesk.frontdesk_group_user,ru,"[('responsible_ids', 'in', [user.id]), '|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_frontdesk_station_admin,frontdesk.frontdesk admin crud,frontdesk.frontdesk,frontdesk.frontdesk_group_administrator,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_frontdesk_visitor_user,frontdesk.visitor user ru,frontdesk.visitor,frontdesk.frontdesk_group_user,ru,"['|', ('station_id.responsible_ids', 'in', [user.id]), ('host_id.user_id', '=', user.id), '|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_frontdesk_visitor_admin,frontdesk.visitor admin crud,frontdesk.visitor,frontdesk.frontdesk_group_administrator,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

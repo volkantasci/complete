@@ -1,0 +1,409 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="frontdesk.KioskApp">
+        <div class="o_frontdesk_kiosk_shell min-vh-100 d-flex flex-column position-relative"
+             t-att-class="{ 'o_frontdesk_dark': this.isDarkTheme, 'o_frontdesk_light': !this.isDarkTheme }">
+            <MainComponentsContainer/>
+            <t t-if="this.state.screen === 'done'">
+                <EndPage kiosk="this"/>
+            </t>
+            <t t-else="">
+                <WelcomePage kiosk="this"/>
+            </t>
+
+            <!-- Host Selection Full-Viewport Overlay -->
+            <div t-if="this.state.showHostOverlay"
+                 class="o_frontdesk_host_overlay position-fixed top-0 start-0 w-100 h-100 d-flex flex-column">
+                <div class="o_frontdesk_host_topbar bg-white border-bottom px-3 px-md-4 py-3 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+                    <button type="button"
+                            class="btn btn-outline-secondary rounded-pill px-3 d-inline-flex align-items-center gap-2 o_frontdesk_host_back_btn"
+                            t-on-click="() => this.closeHostOverlay()">
+                        <i class="oi" data-icon="arrow_back"/>
+                        <span>Back</span>
+                    </button>
+
+                    <div class="o_frontdesk_host_search_wrap flex-grow-1 position-relative">
+                        <i class="oi o_frontdesk_search_icon text-muted" data-icon="search"/>
+                        <input type="search"
+                               class="form-control rounded-pill ps-5 o_frontdesk_host_search_input"
+                               placeholder="Search..."
+                               t-att-value="this.state.hostSearch"
+                               t-on-input="(ev) => this.onHostSearchInput(ev)"/>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                        <span class="small text-muted fw-semibold me-1" t-out="this.hostPageRangeLabel"/>
+                        <div class="btn-group">
+                            <button type="button"
+                                    class="btn btn-outline-secondary rounded-start-pill px-3"
+                                    t-att-disabled="!this.canPrevHosts"
+                                    t-on-click="() => this.onPrevHosts()"
+                                    aria-label="Previous hosts">
+                                <i class="oi" data-icon="chevron_left"/>
+                            </button>
+                            <button type="button"
+                                    class="btn btn-outline-secondary rounded-end-pill px-3"
+                                    t-att-disabled="!this.canNextHosts"
+                                    t-on-click="() => this.onNextHosts()"
+                                    aria-label="Next hosts">
+                                <i class="oi" data-icon="chevron_right"/>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_frontdesk_host_body flex-grow-1 overflow-auto p-3 p-md-4">
+                    <div class="d-flex flex-column flex-md-row gap-4 h-100">
+                        <!-- Mobile Department Selector -->
+                        <div class="d-md-none">
+                            <select class="form-select rounded-3"
+                                    t-on-change="(ev) => this.onSelectDepartmentChange(ev)">
+                                <option value="" t-att-selected="!this.state.selectedDepartmentId">
+                                    All (<t t-out="this.state.totalHostsAll"/>)
+                                </option>
+                                <t t-foreach="this.state.departments" t-as="dept" t-key="dept.id">
+                                    <option t-att-value="dept.id"
+                                            t-att-selected="this.state.selectedDepartmentId === dept.id">
+                                        <t t-out="dept.name"/> (<t t-out="dept.count"/>)
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+
+                        <!-- Desktop Department Sidebar -->
+                        <div class="d-none d-md-block o_frontdesk_dept_rail flex-shrink-0">
+                            <div class="list-group rounded-3 shadow-sm overflow-hidden">
+                                <button type="button"
+                                        class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 o_frontdesk_dept_item"
+                                        t-att-class="{ 'active': !this.state.selectedDepartmentId }"
+                                        t-on-click="() => this.onSelectDepartment(null)">
+                                    <span class="fw-medium">All</span>
+                                </button>
+                                <t t-foreach="this.state.departments" t-as="dept" t-key="dept.id">
+                                    <button type="button"
+                                            class="list-group-item list-group-item-action d-flex align-items-center justify-content-between py-3 px-3 o_frontdesk_dept_item"
+                                            t-att-class="{ 'active': this.state.selectedDepartmentId === dept.id }"
+                                            t-on-click="() => this.onSelectDepartment(dept.id)">
+                                        <span class="text-truncate me-2" t-out="dept.name"/>
+                                        <span class="badge rounded-pill o_frontdesk_dept_badge" t-out="dept.count"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Host Cards Grid -->
+                        <div class="flex-grow-1">
+                            <div t-if="this.state.hostsLoading" class="text-center py-5 text-muted">
+                                Loading hosts…
+                            </div>
+                            <div t-elif="!this.state.hosts.length" class="text-center py-5 text-muted">
+                                No matching hosts found.
+                            </div>
+                            <div t-else="" class="o_frontdesk_hosts_grid">
+                                <t t-foreach="this.state.hosts" t-as="host" t-key="host.id">
+                                    <button type="button"
+                                            class="o_frontdesk_host_card card border-0 shadow-sm rounded-3 p-4 text-center d-flex flex-column align-items-center justify-content-center"
+                                            t-on-click="() => this.onChooseHost(host)">
+                                        <img t-if="host.avatar_url"
+                                             t-att-src="host.avatar_url"
+                                             t-att-alt="host.name"
+                                             class="o_frontdesk_host_avatar rounded-circle object-fit-cover mb-3"/>
+                                        <div t-else=""
+                                             class="o_frontdesk_host_avatar o_frontdesk_host_monogram rounded-circle d-flex align-items-center justify-content-center text-white fw-semibold mb-3"
+                                             t-attf-style="background-color: {{ this.getHostMonogramColor(host.name) }};">
+                                            <t t-out="this.getHostInitial(host.name)"/>
+                                        </div>
+                                        <div class="fw-semibold fs-6 text-dark mb-1" t-out="host.name"/>
+                                        <div t-if="host.job_title" class="small text-muted" t-out="host.job_title"/>
+                                    </button>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Privacy Notice Details Overlay Modal -->
+            <div t-if="this.state.showPrivacyModal"
+                 class="o_frontdesk_modal_backdrop position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-4"
+                 t-on-click="() => (this.state.showPrivacyModal = false)">
+                <div class="card border-0 shadow-lg rounded-4 p-4 p-md-5 o_frontdesk_privacy_modal"
+                     t-on-click.stop="">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <h3 class="h5 fw-bold mb-0 text-dark">Privacy Notice</h3>
+                        <button type="button"
+                                class="btn-close"
+                                aria-label="Close"
+                                t-on-click="() => (this.state.showPrivacyModal = false)"/>
+                    </div>
+                    <p class="text-secondary mb-4 o_frontdesk_prewrap"
+                       t-out="this.props.station.privacy_notice_details || this.props.station.privacy_notice"/>
+                    <div class="text-end">
+                        <button type="button"
+                                class="btn btn-primary px-4"
+                                t-on-click="() => (this.state.showPrivacyModal = false)">
+                            Close
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enlarged QR Modal -->
+            <div t-if="this.state.showQrModal"
+                 class="o_frontdesk_modal_backdrop position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-4"
+                 t-on-click="() => (this.state.showQrModal = false)">
+                <div class="card border-0 shadow-lg rounded-4 p-4 text-center"
+                     style="max-width: 340px;"
+                     t-on-click.stop="">
+                    <h4 class="h6 fw-bold mb-2 text-dark">Check in from your mobile</h4>
+                    <p class="small text-muted mb-3">Scan this QR code with your phone camera.</p>
+                    <img t-if="this.state.qrImageUrl"
+                         t-att-src="this.state.qrImageUrl"
+                         alt="Mobile Self Check-In QR Code"
+                         class="img-fluid rounded border p-2 bg-white mx-auto mb-3"
+                         style="width: 240px; height: 240px;"/>
+                    <button type="button"
+                            class="btn btn-secondary w-100"
+                            t-on-click="() => (this.state.showQrModal = false)">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="frontdesk.WelcomePage">
+        <t t-set="k" t-value="this.props.kiosk"/>
+        <t t-set="st" t-value="k.props.station"/>
+        <div class="o_frontdesk_welcome_wrap flex-grow-1 d-flex flex-column justify-content-between p-3 p-md-4 p-lg-5"
+             t-att-style="k.backgroundStyle">
+            <!-- Top Utility Row: Clock | Welcome Title | QR Box -->
+            <div class="o_frontdesk_header_row d-flex align-items-start justify-content-between position-relative">
+                <div class="o_frontdesk_clock fw-normal" t-out="k.state.clockText"/>
+
+                <div class="o_frontdesk_station_heading text-center flex-grow-1 px-2 pt-3 pt-md-0">
+                    <div class="o_frontdesk_welcome_sub">Welcome to</div>
+                    <h1 class="o_frontdesk_station_title fw-bold mb-0" t-out="st.name"/>
+                </div>
+
+                <div class="o_frontdesk_qr_slot d-none d-md-flex justify-content-end">
+                    <button t-if="st.self_check_in and !k.props.is_mobile_kiosk and k.state.qrImageUrl"
+                            type="button"
+                            class="o_frontdesk_qr_card btn p-1 bg-white rounded-3 shadow-sm border"
+                            title="Scan to check in on mobile"
+                            t-on-click="() => (k.state.showQrModal = true)">
+                        <img t-att-src="k.state.qrImageUrl"
+                             alt="Self Check-In QR Code"
+                             width="82" height="82"
+                             class="d-block"/>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Centered Elevated Registration Card -->
+            <div class="d-flex justify-content-center my-4 my-md-auto">
+                <form class="o_frontdesk_kiosk_form o_frontdesk_center_card bg-white rounded-3 shadow-lg w-100 p-4 p-md-5"
+                      t-on-submit="(ev) => k.onSubmitCheckIn(ev)">
+                    <div t-if="k.state.validationError"
+                         class="alert alert-danger py-2 px-3 mb-3 small"
+                         role="alert"
+                         t-out="k.state.validationError"/>
+
+                    <div class="row g-4 align-items-start">
+                        <!-- Step 1: Visitor Information -->
+                        <div t-att-class="st.host_selection ? 'col-12 col-md-7 o_frontdesk_pane_divider pe-md-4' : 'col-12'">
+                            <h2 class="h5 fw-normal mb-4 text-dark">
+                                <span class="text-muted me-2">1.</span>Your Information
+                            </h2>
+
+                            <div class="o_frontdesk_input_row row align-items-center mb-3">
+                                <label class="col-12 col-md-3 col-form-label small text-dark" for="fd_name">
+                                    Name <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-12 col-md-9">
+                                    <input id="fd_name"
+                                           type="text"
+                                           required="required"
+                                           autofocus="autofocus"
+                                           class="form-control o_frontdesk_input"
+                                           placeholder="e.g. Alex Rivera"
+                                           t-att-value="k.state.visitorName"
+                                           t-on-input="(ev) => k.onFieldInput('visitorName', ev)"/>
+                                </div>
+                            </div>
+
+                            <div t-if="st.authenticate_guest and st.ask_email"
+                                 class="o_frontdesk_input_row row align-items-center mb-3">
+                                <label class="col-12 col-md-3 col-form-label small text-dark" for="fd_email">
+                                    Email <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-12 col-md-9">
+                                    <input id="fd_email"
+                                           type="email"
+                                           required="required"
+                                           class="form-control o_frontdesk_input"
+                                           placeholder="e.g. alex@company.example"
+                                           t-att-value="k.state.visitorEmail"
+                                           t-on-input="(ev) => k.onFieldInput('visitorEmail', ev)"/>
+                                </div>
+                            </div>
+
+                            <div t-if="st.authenticate_guest and st.ask_phone"
+                                 class="o_frontdesk_input_row row align-items-center mb-3">
+                                <label class="col-12 col-md-3 col-form-label small text-dark" for="fd_phone">
+                                    Phone <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-12 col-md-9">
+                                    <input id="fd_phone"
+                                           type="tel"
+                                           required="required"
+                                           class="form-control o_frontdesk_input"
+                                           placeholder="e.g. +1 555 010 2345"
+                                           t-att-value="k.state.visitorPhone"
+                                           t-on-input="(ev) => k.onFieldInput('visitorPhone', ev)"/>
+                                </div>
+                            </div>
+
+                            <div t-if="st.authenticate_guest and st.ask_company"
+                                 class="o_frontdesk_input_row row align-items-center mb-2">
+                                <label class="col-12 col-md-3 col-form-label small text-dark" for="fd_company">
+                                    Company <span class="text-danger">*</span>
+                                </label>
+                                <div class="col-12 col-md-9">
+                                    <input id="fd_company"
+                                           type="text"
+                                           required="required"
+                                           class="form-control o_frontdesk_input"
+                                           placeholder="e.g. Northwind Studio"
+                                           t-att-value="k.state.visitorCompany"
+                                           t-on-input="(ev) => k.onFieldInput('visitorCompany', ev)"/>
+                                </div>
+                            </div>
+
+                            <div t-if="!st.host_selection" class="mt-4">
+                                <button type="submit"
+                                        class="btn btn-primary btn-lg w-100 o_frontdesk_primary_btn"
+                                        t-att-disabled="k.state.submitting">
+                                    Check In
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Select Host -->
+                        <div t-if="st.host_selection" class="col-12 col-md-5 ps-md-4">
+                            <h2 class="h5 fw-normal mb-1 text-dark">
+                                <span class="text-muted me-2">2.</span>Select Host
+                            </h2>
+                            <p class="small text-muted mb-4">Choose who you would like to visit</p>
+
+                            <t t-if="!k.state.selectedHost">
+                                <button type="button"
+                                        class="btn btn-primary btn-lg w-100 py-3 d-inline-flex align-items-center justify-content-center gap-2 o_frontdesk_primary_btn o_frontdesk_browse_hosts_btn"
+                                        t-on-click="() => k.openHostOverlay()">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                                        <polyline points="2 12 12 17 22 12"/>
+                                        <polyline points="2 17 12 22 22 17"/>
+                                    </svg>
+                                    <span>Browse All Hosts</span>
+                                </button>
+                            </t>
+                            <t t-else="">
+                                <button type="button"
+                                        class="btn btn-outline-secondary w-100 mb-3 d-inline-flex align-items-center justify-content-center gap-1 o_frontdesk_change_host_btn"
+                                        t-on-click="() => k.openHostOverlay()">
+                                    <i class="oi" data-icon="chevron_left"/>
+                                    <span>Change Host</span>
+                                </button>
+                                <div class="card border-0 shadow rounded-3 p-3 o_frontdesk_selected_host_card">
+                                    <div class="d-flex align-items-center gap-3 mb-3">
+                                        <img t-if="k.state.selectedHost.avatar_url"
+                                             t-att-src="k.state.selectedHost.avatar_url"
+                                             t-att-alt="k.state.selectedHost.name"
+                                             class="rounded-circle object-fit-cover flex-shrink-0"
+                                             width="42" height="42"/>
+                                        <div t-else=""
+                                             class="rounded-circle d-flex align-items-center justify-content-center text-white fw-semibold flex-shrink-0"
+                                             style="width: 42px; height: 42px;"
+                                             t-attf-style="width: 42px; height: 42px; background-color: {{ k.getHostMonogramColor(k.state.selectedHost.name) }};">
+                                            <t t-out="k.getHostInitial(k.state.selectedHost.name)"/>
+                                        </div>
+                                        <span class="fw-bold text-dark text-truncate" t-out="k.state.selectedHost.name"/>
+                                    </div>
+                                    <button type="submit"
+                                            class="btn btn-primary w-100 py-2 d-inline-flex align-items-center justify-content-center gap-1 o_frontdesk_primary_btn o_frontdesk_continue_btn"
+                                            t-att-disabled="k.state.submitting">
+                                        <span>Continue</span>
+                                        <i class="oi" data-icon="chevron_right"/>
+                                    </button>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer: Privacy Notice & Optional Language Switcher -->
+            <div class="o_frontdesk_footer text-center pt-2">
+                <div t-if="st.privacy_notice" class="o_frontdesk_privacy_bar small mx-auto">
+                    <span t-out="st.privacy_notice"/>
+                    <button t-if="st.privacy_notice_details"
+                            type="button"
+                            class="btn btn-link btn-sm p-0 ms-2 align-baseline o_frontdesk_readmore_btn"
+                            t-on-click="() => (k.state.showPrivacyModal = true)">
+                        Read more
+                    </button>
+                </div>
+                <div t-if="k.props.langs and k.props.langs.length &gt; 1" class="mt-2">
+                    <select class="form-select form-select-sm d-inline-block w-auto"
+                            aria-label="Select Language"
+                            t-on-change="(ev) => k.onLangChange(ev)">
+                        <t t-foreach="k.props.langs" t-as="lang" t-key="lang.code">
+                            <option t-att-value="lang.code" t-att-selected="lang.code === k.props.current_lang">
+                                <t t-out="lang.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="frontdesk.RegisterPage">
+        <WelcomePage kiosk="this.props.kiosk"/>
+    </t>
+
+    <t t-name="frontdesk.EndPage">
+        <t t-set="k" t-value="this.props.kiosk"/>
+        <div class="o_frontdesk_end_wrap flex-grow-1 row g-0 min-vh-100">
+            <div t-att-class="k.showSideMessage ? 'col-12 col-lg-8' : 'col-12'"
+                 class="d-flex flex-column align-items-center justify-content-center p-4 p-md-5 text-center o_frontdesk_end_main">
+                <div class="o_frontdesk_check_icon mb-3">
+                    <i class="oi oi-filled text-success" data-icon="check_circle"/>
+                </div>
+                <h1 class="display-5 fw-normal mb-2 o_frontdesk_end_title">
+                    You have been registered!
+                </h1>
+                <p t-if="k.state.selectedHost and k.state.selectedHost.name"
+                   class="fs-5 text-muted mb-4">
+                    <t t-out="k.state.selectedHost.name"/> has been notified of your arrival.
+                </p>
+                <p t-else="" class="fs-5 text-muted mb-4">
+                    Reception has been notified of your arrival.
+                </p>
+                <button t-if="!k.props.is_mobile_kiosk"
+                        type="button"
+                        class="btn btn-light border px-5 py-3 fs-5 rounded-3 o_frontdesk_close_btn"
+                        t-on-click="() => k.onResetKiosk()">
+                    Close
+                </button>
+            </div>
+
+            <div t-if="k.showSideMessage"
+                 class="col-12 col-lg-4 d-flex flex-column justify-content-center p-4 p-md-5 border-start o_frontdesk_side_panel">
+                <div class="o_frontdesk_side_content" t-out="k.sideMessageMarkup"/>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,78 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Partner WhatsApp Smart Button -->
+    <record id="complete_res_partner_form_whatsapp" model="ir.ui.view">
+        <field name="name">Complete Res Partner Form WhatsApp</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_partner_wa_channels"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="oi_whatsapp"
+                        invisible="wa_channel_count == 0">
+                    <field name="wa_channel_count" widget="statinfo" string="WhatsApp"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Dedicated WhatsApp Chats List View on discuss.channel -->
+    <record id="complete_whatsapp_discuss_channel_list" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Chats List</field>
+        <field name="model">discuss.channel</field>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Chats" create="0" js_class="whatsapp_discuss_channel_list">
+                <field name="name" string="Conversation"/>
+                <field name="whatsapp_number" string="Phone Number"/>
+                <field name="wa_account_id" string="Account"/>
+                <field name="whatsapp_channel_active" string="Window Open"/>
+                <field name="whatsapp_channel_valid_until" string="Valid Until"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Server Action: Send WhatsApp Template selector -->
+    <record id="complete_ir_actions_server_whatsapp" model="ir.ui.view">
+        <field name="name">Complete Server Action WhatsApp</field>
+        <field name="model">ir.actions.server</field>
+        <field name="inherit_id" ref="base.view_server_action_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="wa_template_id"
+                       invisible="state != 'whatsapp'"
+                       required="state == 'whatsapp'"
+                       groups="whatsapp.group_whatsapp_admin"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- General Settings: WhatsApp Business Accounts shortcut -->
+    <record id="complete_res_config_settings_whatsapp" model="ir.ui.view">
+        <field name="name">Complete General Settings WhatsApp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="WhatsApp"
+                     string="WhatsApp"
+                     name="whatsapp"
+                     logo="/whatsapp/static/description/icon.png"
+                     groups="whatsapp.group_whatsapp_admin">
+                    <block title="WhatsApp Business" name="whatsapp_accounts_block">
+                        <setting id="whatsapp_accounts_setting"
+                                 help="Connect Meta Cloud API accounts or configure local Sandbox accounts for templates and Discuss chats.">
+                            <button name="action_open_whatsapp_accounts"
+                                    type="object"
+                                    string="Configure WhatsApp Business Accounts"
+                                    class="btn-link"
+                                    icon="arrow_forward"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
