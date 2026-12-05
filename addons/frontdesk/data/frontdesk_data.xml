@@ -1,0 +1,52 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="ir.cron" id="cron_auto_checkout_visitors">
+            <field name="name">Frontdesk: Scheduled Auto-Checkout</field>
+            <field name="model_id" ref="model_frontdesk_visitor"/>
+            <field name="state" eval="'code'"/>
+            <field name="code" eval="'model._cron_auto_checkout()'"/>
+            <field name="interval_number" eval="24"/>
+            <field name="interval_type">hours</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record model="mail.template" id="frontdesk_visitor_mail_template">
+            <field name="name" eval="'Frontdesk Email Template'"/>
+            <field name="model_id" ref="model_frontdesk_visitor"/>
+            <field name="subject">Visitor arrival at {{ object.station_id.name }}: {{ object.name }}</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.host_id.work_email or '' }}</field>
+            <field name="description">Sent to the selected employee host when a guest registers at a reception station.</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p style="margin: 0px 0px 12px 0px; font-size: 13px;">
+        Hello <t t-out="object.host_id.name or 'Host'"/>,
+    </p>
+    <p style="margin: 0px 0px 12px 0px; font-size: 13px;">
+        Your guest <strong t-out="object.name"/>
+        <t t-if="object.company"> (<t t-out="object.company"/>)</t>
+        has just checked in at <strong t-out="object.station_id.name"/>.
+    </p>
+    <t t-if="object.email or object.phone">
+        <p style="margin: 0px 0px 8px 0px; font-size: 13px;">
+            <t t-if="object.email">Email: <t t-out="object.email"/><br/></t>
+            <t t-if="object.phone">Phone: <t t-out="object.phone"/></t>
+        </p>
+    </t>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+
+    <record model="ir.actions.server" id="action_mass_checkout">
+        <field name="name" eval="'Check out'"/>
+        <field name="model_id" ref="model_frontdesk_visitor"/>
+        <field name="binding_model_id" eval="ref('model_frontdesk_visitor')"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'records.action_check_out()'"/>
+    </record>
+</odoo>

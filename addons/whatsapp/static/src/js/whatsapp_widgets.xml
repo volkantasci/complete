@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="whatsapp.PlaceholderCharField">
+        <t t-if="this.props.readonly">
+            <span t-out="this.formattedValue"/>
+        </t>
+        <t t-else="">
+            <input class="o_input"
+                   t-att-id="this.props.id"
+                   t-att-type="this.props.isPassword ? 'password' : 'text'"
+                   t-att-autocomplete="this.props.autocomplete"
+                   t-att-maxlength="this.maxLength > 0 and this.maxLength"
+                   t-att-placeholder="this.dynamicPlaceholder"
+                   t-ref="this.input"
+                   t-on-input="(ev) => this.props.record.update({ [this.props.name]: ev.target.value })"/>
+        </t>
+    </t>
+</templates>

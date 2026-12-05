@@ -1,0 +1,112 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_whatsapp_message_search" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Message Search</field>
+        <field name="model" eval="'whatsapp.message'"/>
+        <field name="arch" type="xml">
+            <search string="WhatsApp Messages">
+                <field name="create_date" string="Create Date"/>
+                <field name="mobile_number" string="Sent To"/>
+                <field name="body" string="Message Body"/>
+                <field name="state" string="State"/>
+                <filter string="Sent Messages" name="filter_sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Delivered Messages" name="filter_delivered" domain="[('state', '=', 'delivered')]"/>
+                <filter string="Read Messages" name="filter_read" domain="[('state', '=', 'read')]"/>
+                <filter string="Failed Messages" name="filter_failed" domain="[('state', 'in', ('error', 'bounced'))]"/>
+                <separator/>
+                <filter string="Last Week" name="filter_last_week" domain="[('create_date', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last Month" name="filter_last_month" domain="[('create_date', '&gt;=', (context_today() - relativedelta(months=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last Year" name="filter_last_year" domain="[('create_date', '&gt;=', (context_today() - relativedelta(years=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Create Date" name="filter_create_date" date="create_date"/>
+                <group>
+                    <filter string="Sent To" name="group_by_mobile" context="{'group_by': 'mobile_number'}"/>
+                    <filter string="State" name="group_by_state" context="{'group_by': 'state'}"/>
+                    <filter string="Template" name="group_by_template" context="{'group_by': 'wa_template_id'}"/>
+                    <filter string="Interactive" name="group_by_interactive" context="{'group_by': 'wa_interactive_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_message_list" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Message List</field>
+        <field name="model" eval="'whatsapp.message'"/>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Messages" create="0">
+                <field name="create_date" string="Created on"/>
+                <field name="create_uid" string="Created by" widget="many2one_avatar_user"/>
+                <field name="mobile_number" string="Sent to" readonly="1"/>
+                <field name="state" string="State" widget="badge" decoration-info="state == 'sent'" decoration-success="state in ('delivered', 'read', 'replied')" decoration-danger="state in ('error', 'bounced', 'cancel')"/>
+                <field name="failure_type" column_invisible="1"/>
+                <button name="button_resend"
+                        type="object"
+                        string="Retry"
+                        icon="refresh"
+                        class="btn-link"
+                        invisible="state not in ('error', 'cancel') or failure_type == 'whatsapp_unrecoverable'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_message_form" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Message Form</field>
+        <field name="model" eval="'whatsapp.message'"/>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Message" create="0" edit="0">
+                <header>
+                    <button name="button_cancel_send"
+                            type="object"
+                            string="Cancel"
+                            class="btn-secondary"
+                            invisible="state != 'outgoing'"/>
+                    <button name="button_resend"
+                            type="object"
+                            string="Retry"
+                            class="btn-primary"
+                            invisible="state not in ('error', 'cancel') or failure_type == 'whatsapp_unrecoverable'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="outgoing,sent,delivered,read"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="mobile_number"/>
+                            <field name="mobile_number_formatted"/>
+                            <field name="message_type"/>
+                            <field name="wa_account_id"/>
+                        </group>
+                        <group>
+                            <field name="wa_template_id" readonly="1"/>
+                            <field name="wa_interactive_id"/>
+                            <field name="msg_uid"/>
+                            <field name="failure_type" invisible="not failure_type"/>
+                            <field name="failure_reason" invisible="not failure_reason"/>
+                        </group>
+                    </group>
+                    <group string="Message Content">
+                        <field name="body" nolabel="1" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_message_graph" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Message Graph</field>
+        <field name="model" eval="'whatsapp.message'"/>
+        <field name="arch" type="xml">
+            <graph string="WhatsApp Messages" type="line">
+                <field name="create_date" interval="day"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_whatsapp_message">
+        <field name="name" eval="'WhatsApp Messages'"/>
+        <field name="path" eval="'whatsapp-messages'"/>
+        <field name="res_model" eval="'whatsapp.message'"/>
+        <field name="view_mode" eval="'list,graph,form'"/>
+        <field name="context">{'search_default_filter_last_week': 1}</field>
+    </record>
+</odoo>

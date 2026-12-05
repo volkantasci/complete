@@ -1,0 +1,194 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_frontdesk_visitor_search" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor Search</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <search string="Visitors">
+                <field name="name" string="Visitor Name"/>
+                <field name="host_id" string="Visiting Host"/>
+                <field name="station_id" string="Reception Station"/>
+                <filter string="Checked-In" name="filter_checked_in" domain="[('state', '=', 'checked_in')]"/>
+                <filter string="Checked-out" name="filter_checked_out" domain="[('state', '=', 'checked_out')]"/>
+                <separator/>
+                <filter string="Date" name="filter_date" date="check_in" default_period="today"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_station" string="Station" context="{'group_by': 'station_id'}"/>
+                    <filter name="group_by_date" string="Check-In Day" context="{'group_by': 'check_in:day'}"/>
+                    <filter name="group_by_host" string="Host" context="{'group_by': 'host_id'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_visitor_list" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor List</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <list string="Visitors" decoration-muted="state == 'checked_out'">
+                <field name="name"/>
+                <field name="company" string="Visitor Company"/>
+                <field name="phone"/>
+                <field name="host_id" string="Host" widget="many2one_avatar_employee"/>
+                <field name="check_in" string="CheckIn" readonly="0"/>
+                <field name="check_out" optional="hide" string="Checkout"/>
+                <field name="duration" widget="float_time"/>
+                <field name="station_id" string="Station"/>
+                <field name="state"
+                       string="Status"
+                       widget="badge"
+                       decoration-success="state == 'checked_in'"
+                       decoration-info="state == 'checked_out'"/>
+                <button name="action_check_out" type="object" string="Check out" class="btn btn-outline-secondary btn-sm" invisible="state == 'checked_out'"/>
+                <button name="%(frontdesk.frontdesk_visitor_print_badge)d" type="action" string="Print Badge" class="btn-link" invisible="state == 'checked_out'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_visitor_kanban" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor Kanban</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <kanban class="o_frontdesk_visitor_kanban">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="station_id"/>
+                <field name="check_in"/>
+                <field name="host_id"/>
+                <templates>
+                    <t t-name="card" class="o_frontdesk_visitor_card p-3">
+                        <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <field name="name" class="fw-semibold fs-6 text-truncate"/>
+                            <field name="state"
+                                   widget="label_selection"
+                                   options="{'classes': {'checked_in': 'success', 'checked_out': 'info'}}"/>
+                        </div>
+                        <div class="text-muted small mb-2">
+                            <field name="station_id"/>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mt-auto pt-1">
+                            <span class="small text-muted">
+                                <field name="check_in"/>
+                            </span>
+                            <field name="host_id" widget="many2one_avatar_employee"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_visitor_form" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor Form</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <form string="Visitor">
+                <header>
+                    <button name="action_check_out" type="object" string="Check out" class="btn-secondary" invisible="state == 'checked_out'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="checked_in,checked_out"/>
+                </header>
+                <sheet>
+                    <field name="station_host_ids" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="company" string="Visitor Company"/>
+                        </group>
+                        <group>
+                            <field name="station_id"/>
+                            <field name="host_id"
+                                   widget="many2one_avatar_employee"
+                                   domain="station_host_ids and [('id', 'in', station_host_ids)] or [('company_id', '=', company_id)]"/>
+                            <field name="check_in"/>
+                            <field name="check_out" invisible="state != 'checked_out'"/>
+                            <field name="duration" widget="float_time"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_visitor_graph" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor Graph</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <graph string="Visitors" type="bar">
+                <field name="station_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_visitor_pivot" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor Pivot</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <pivot string="Visitors">
+                <field name="station_id" type="col" string="Station"/>
+                <field name="check_in" interval="day" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_visitor_calendar" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor Calendar</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <calendar string="Visitors" date_start="check_in" date_stop="check_out" color="state" mode="week">
+                <field name="name"/>
+                <field name="station_id"/>
+                <field name="host_id"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="complete_frontdesk_visitor_gantt" model="ir.ui.view">
+        <field name="name">Complete Frontdesk Visitor Gantt</field>
+        <field name="model" eval="'frontdesk.visitor'"/>
+        <field name="arch" type="xml">
+            <gantt date_start="check_in"
+                   date_stop="check_out"
+                   default_scale="week"
+                   default_group_by="state"
+                   string="Visitors"
+                   disable_drag_drop="1"
+                   plan="0">
+                <field name="name"/>
+                <field name="station_id"/>
+                <field name="host_id"/>
+                <field name="state"/>
+                <popover>
+                    <field name="name"/>
+                    <field name="station_id"/>
+                    <field name="host_id"/>
+                    <field name="state"/>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_frontdesk_visitor">
+        <field name="name" eval="'Visitors'"/>
+        <field name="path">frontdesk-visitors</field>
+        <field name="res_model" eval="'frontdesk.visitor'"/>
+        <field name="view_mode" eval="'list,form,kanban,graph,pivot,calendar,gantt'"/>
+        <field name="context">{'search_default_filter_checked_in': 1, 'search_default_filter_date': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No visitors registered yet
+            </p>
+            <p>
+                Visitors checking in through reception kiosks or added manually appear here.
+            </p>
+        </field>
+    </record>
+</odoo>

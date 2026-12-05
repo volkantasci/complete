@@ -1,0 +1,39 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- 24-Hour Expiration & Blocked Contact Amber Banner in Discuss -->
+    <t t-inherit="mail.DiscussContent" t-inherit-mode="extension">
+        <xpath expr="//t[@name='thread']" position="before">
+            <div t-if="this.thread.channel?.channel_type === 'whatsapp' and this.thread.channel.whatsapp_channel_blocked"
+                 class="o_whatsapp_expired_banner alert alert-warning rounded-2 border-0 py-2 px-3 mx-1 mb-2 fw-semibold small"
+                 role="status">
+                This contact is blocked on WhatsApp. Unblock the number before sending new messages.
+            </div>
+            <div t-elif="this.thread.channel?.channel_type === 'whatsapp' and !this.thread.channel.whatsapp_channel_active"
+                 class="o_whatsapp_expired_banner alert alert-warning rounded-2 border-0 py-2 px-3 mx-1 mb-2 fw-semibold small"
+                 role="status">
+                This conversation has been closed as more than 24 hours have passed since the last message received.
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Disable Textarea Input Visually & Functionally when WhatsApp Channel is Locked -->
+    <t t-inherit="mail.Composer" t-inherit-mode="extension">
+        <xpath expr="//textarea[hasclass('o-mail-Composer-input')]" position="attributes">
+            <attribute name="t-att-disabled">this.props.disabled or this.props.composer.restoredFromFullComposer or this.isWhatsAppComposerLocked</attribute>
+        </xpath>
+    </t>
+
+    <!-- Color-Coded WhatsApp Delivery Status Icon on Messages (Chatter & Discuss) -->
+    <t t-inherit="mail.Message.notification" t-inherit-mode="extension">
+        <xpath expr="//div[1]" position="before">
+            <div t-if="this.message.message_type === 'whatsapp_message'" class="mx-1 d-inline-flex align-items-center">
+                <span class="o_whatsapp_msg_status_icon d-inline-flex align-items-center"
+                      t-att-class="this.message.whatsappStatusClass or 'text-success'"
+                      t-att-title="this.message.whatsappStatusTitle">
+                    <i class="oi" data-icon="oi_whatsapp" role="img" t-att-aria-label="this.message.whatsappStatusTitle"/>
+                </span>
+            </div>
+        </xpath>
+    </t>
+</templates>

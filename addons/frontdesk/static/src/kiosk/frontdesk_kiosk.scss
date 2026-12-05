@@ -1,0 +1,282 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_frontdesk_kiosk_body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+    &.o_dark {
+        background-color: #212529;
+        color: #f8f9fa;
+    }
+
+    &.o_light {
+        background-color: #f8f9fa;
+        color: #212529;
+    }
+}
+
+.o_frontdesk_kiosk_shell {
+    .o_frontdesk_clock {
+        font-size: 1.5rem;
+        min-width: 110px;
+    }
+
+    .o_frontdesk_qr_slot {
+        min-width: 110px;
+    }
+
+    .o_frontdesk_welcome_sub {
+        font-size: 2rem;
+        font-weight: 300;
+        line-height: 1.2;
+    }
+
+    .o_frontdesk_station_title {
+        font-size: 3.1rem;
+        line-height: 1.15;
+    }
+
+    .o_frontdesk_center_card {
+        max-width: 960px;
+        border: 1px solid rgba(0, 0, 0, 0.04);
+    }
+
+    .o_frontdesk_pane_divider {
+        @media (min-width: 768px) {
+            border-right: 1px solid #eef0f2;
+        }
+    }
+
+    .o_frontdesk_input {
+        height: 48px;
+        font-size: 1rem;
+        border-radius: 0.45rem;
+        border: 1px solid #ced4da;
+
+        &:focus {
+            border-color: #714b67;
+            box-shadow: 0 0 0 0.2rem rgba(113, 75, 103, 0.22);
+        }
+    }
+
+    .o_frontdesk_primary_btn {
+        background-color: #714b67;
+        border-color: #714b67;
+        color: #ffffff;
+        font-weight: 500;
+        border-radius: 0.45rem;
+
+        &:hover,
+        &:focus {
+            background-color: #5e3d55;
+            border-color: #5e3d55;
+            color: #ffffff;
+        }
+    }
+
+    .o_frontdesk_privacy_bar {
+        max-width: 560px;
+    }
+
+    .o_frontdesk_readmore_btn {
+        color: #714b67;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    &.o_frontdesk_dark {
+        .o_frontdesk_clock,
+        .o_frontdesk_welcome_sub,
+        .o_frontdesk_station_title,
+        .o_frontdesk_privacy_bar {
+            color: #f8f9fa;
+        }
+
+        .o_frontdesk_readmore_btn {
+            color: #c9a7bf;
+        }
+
+        .o_frontdesk_input {
+            background-color: #495057;
+            border-color: #495057;
+            color: #ffffff;
+
+            &::placeholder {
+                color: #ced4da;
+            }
+        }
+
+        .o_frontdesk_end_main {
+            background-color: #212529;
+            color: #f8f9fa;
+        }
+
+        .o_frontdesk_side_panel {
+            background-color: #2b3035;
+            color: #f8f9fa;
+            border-color: #3a4047 !important;
+        }
+    }
+
+    &.o_frontdesk_light {
+        .o_frontdesk_end_main {
+            background-color: #ffffff;
+        }
+
+        .o_frontdesk_side_panel {
+            background-color: #f8f9fa;
+        }
+    }
+}
+
+/* Host Selection Overlay */
+.o_frontdesk_host_overlay {
+    z-index: 1050;
+    background-color: #e6e7ec;
+}
+
+.o_frontdesk_host_search_wrap {
+    max-width: 820px;
+
+    .o_frontdesk_search_icon {
+        position: absolute;
+        left: 16px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 1.15rem;
+    }
+
+    .o_frontdesk_host_search_input {
+        height: 44px;
+    }
+}
+
+.o_frontdesk_dept_rail {
+    width: 260px;
+
+    .o_frontdesk_dept_item {
+        border-color: #eceef1;
+        color: #714b67;
+
+        &.active {
+            background-color: #714b67;
+            border-color: #714b67;
+            color: #ffffff;
+        }
+    }
+
+    .o_frontdesk_dept_badge {
+        background-color: #f3d2a2;
+        color: #7b4c14;
+        font-weight: 600;
+        min-width: 24px;
+    }
+}
+
+.o_frontdesk_hosts_grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+
+    @media (max-width: 1199.98px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @media (max-width: 767.98px) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 479.98px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.o_frontdesk_host_card {
+    min-height: 174px;
+    background-color: #ffffff;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .o_frontdesk_host_avatar {
+        width: 72px;
+        height: 72px;
+        font-size: 2rem;
+    }
+}
+
+/* Confirmation Screen */
+.o_frontdesk_check_icon .oi {
+    font-size: 64px;
+}
+
+.o_frontdesk_close_btn {
+    min-width: 320px;
+    background-color: #eaedf0;
+    border-color: #e0e4e8;
+
+    &:hover {
+        background-color: #dde2e6;
+    }
+}
+
+.o_frontdesk_modal_backdrop {
+    z-index: 1060;
+    background-color: rgba(15, 23, 42, 0.55);
+}
+
+.o_frontdesk_privacy_modal {
+    max-width: 560px;
+    width: 100%;
+}
+
+.o_frontdesk_prewrap {
+    white-space: pre-wrap;
+}
+
+/* Mobile Touch Refinements (< 768px) */
+@media (max-width: 767.98px) {
+    .o_frontdesk_kiosk_shell {
+        .o_frontdesk_clock {
+            font-size: 1.15rem;
+            min-width: auto;
+        }
+
+        .o_frontdesk_welcome_sub {
+            font-size: 1.35rem;
+        }
+
+        .o_frontdesk_station_title {
+            font-size: 1.9rem;
+        }
+
+        .o_frontdesk_header_row {
+            flex-direction: column;
+            align-items: stretch !important;
+        }
+
+        .o_frontdesk_center_card {
+            padding: 1.25rem !important;
+        }
+
+        .o_frontdesk_input {
+            height: 42px;
+        }
+
+        .o_frontdesk_input_row {
+            margin-bottom: 0.65rem !important;
+        }
+
+        .o_frontdesk_close_btn {
+            min-width: 220px;
+        }
+    }
+}

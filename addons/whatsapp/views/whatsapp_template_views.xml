@@ -1,0 +1,212 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_whatsapp_template_search" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Template Search</field>
+        <field name="model" eval="'whatsapp.template'"/>
+        <field name="arch" type="xml">
+            <search string="WhatsApp Templates">
+                <field name="name"/>
+                <field name="body"/>
+                <field name="model_id" string="Applies to"/>
+                <filter string="My Templates" name="filter_my_templates" domain="[('create_uid', '=', uid)]"/>
+                <separator/>
+                <filter string="Draft" name="filter_draft" domain="[('status', '=', 'draft')]"/>
+                <filter string="Pending" name="filter_pending" domain="[('status', '=', 'pending')]"/>
+                <filter string="Approved" name="filter_approved" domain="[('status', '=', 'approved')]"/>
+                <separator/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Model" name="group_by_model" context="{'group_by': 'model_id'}"/>
+                    <filter string="Status" name="group_by_status" context="{'group_by': 'status'}"/>
+                    <filter string="Account" name="group_by_account" context="{'group_by': 'wa_account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_template_list" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Template List</field>
+        <field name="model" eval="'whatsapp.template'"/>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Template">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="model_id" string="Applies to"/>
+                <field name="create_uid" string="Created by" widget="many2one_avatar_user"/>
+                <field name="status"
+                       widget="badge"
+                       decoration-success="status == 'approved'"
+                       decoration-danger="status in ('rejected', 'disabled', 'deleted')"
+                       decoration-warning="status in ('paused', 'in_appeal')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_template_kanban" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Template Kanban</field>
+        <field name="model" eval="'whatsapp.template'"/>
+        <field name="arch" type="xml">
+            <kanban class="o_whatsapp_template_kanban">
+                <field name="name"/>
+                <field name="model_id"/>
+                <field name="status"/>
+                <field name="quality_score"/>
+                <field name="create_date"/>
+                <field name="messages_count"/>
+                <field name="allowed_user_ids"/>
+                <templates>
+                    <t t-name="card" class="o_whatsapp_template_card p-3">
+                        <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
+                            <div class="min-w-0">
+                                <div class="fw-semibold text-truncate"><field name="name"/></div>
+                                <div class="small text-muted text-truncate"><field name="model_id"/></div>
+                            </div>
+                            <field name="status"
+                                   widget="label_selection"
+                                   options="{'classes': {'approved': 'success', 'rejected': 'danger', 'pending': 'secondary', 'draft': 'secondary'}}"/>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between mt-auto pt-3 small text-muted">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="quality_score" widget="priority" readonly="1"/>
+                                <field name="create_date"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <span class="d-inline-flex align-items-center gap-1">
+                                    <i class="oi text-success" data-icon="oi_whatsapp"/>
+                                    <t t-out="record.messages_count.raw_value"/>
+                                </span>
+                                <field name="allowed_user_ids" widget="many2many_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_template_form" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Template Form</field>
+        <field name="model" eval="'whatsapp.template'"/>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Template" duplicate="1">
+                <header>
+                    <button name="button_submit_template"
+                            type="object"
+                            string="Submit for Approval"
+                            class="btn-primary"
+                            invisible="status != 'draft' or not wa_account_id"/>
+                    <button name="button_reset_to_draft"
+                            type="object"
+                            string="Reset to draft"
+                            class="btn-secondary"
+                            invisible="status not in ('approved', 'rejected')"/>
+                    <button name="button_create_action"
+                            type="object"
+                            string="Allow Multi"
+                            class="btn-primary"
+                            invisible="status != 'approved' or has_action"/>
+                    <button name="button_delete_action"
+                            type="object"
+                            string="Disallow Multi"
+                            class="btn-secondary"
+                            confirm="Remove the contextual multi-send action for this template?"
+                            invisible="status != 'approved' or not has_action"/>
+                    <button name="button_sync_template"
+                            type="object"
+                            string="Sync Template"
+                            class="btn-secondary"
+                            invisible="not wa_template_uid"/>
+                    <button name="action_open_preview"
+                            type="object"
+                            string="Preview"
+                            class="btn-secondary"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,pending,approved"/>
+                </header>
+                <div class="alert alert-warning mb-0 rounded-0 border-0 border-bottom py-2 px-3"
+                     role="status"
+                     invisible="not warning_message">
+                    <field name="warning_message" readonly="1" nolabel="1"/>
+                </div>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_messages" type="object" class="oe_stat_button" icon="oi_whatsapp">
+                            <field name="messages_count" widget="statinfo" string="Messages"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <field name="has_action" invisible="1"/>
+                    <field name="wa_template_uid" invisible="1"/>
+                    <field name="model" invisible="1"/>
+
+                    <div class="oe_title mb-3">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Order Delivery Update"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="wa_account_id"/>
+                            <field name="model_id"/>
+                            <field name="use_default_recipient" string="Default Recipient"/>
+                            <field name="phone_field" invisible="use_default_recipient"/>
+                            <field name="template_type" string="Category"/>
+                            <field name="allowed_user_ids" placeholder="Accessible to all Users" widget="many2many_tags"/>
+                            <field name="variable_type"/>
+                        </group>
+                        <group>
+                            <field name="template_name"/>
+                            <field name="lang_code"/>
+                            <field name="header_type"/>
+                            <field name="header_text" invisible="header_type != 'text'"/>
+                            <field name="header_attachment_id" invisible="header_type in ('none', 'text', 'location')"/>
+                            <field name="report_id" invisible="header_type != 'document'"/>
+                            <field name="footer_text"/>
+                            <field name="quality_score" string="Quality" widget="priority" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Body" name="body">
+                            <field name="body"
+                                   placeholder="Write your message using {{1}}, {{2}} or {{name}} placeholders and *bold*, _italic_, ~strike~ formatting..."/>
+                        </page>
+                        <page string="Buttons" name="buttons">
+                            <field name="button_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="button_type"/>
+                                    <field name="name"/>
+                                    <field name="url_type" invisible="button_type != 'url'"/>
+                                    <field name="website_url" invisible="button_type != 'url'"/>
+                                    <field name="call_number" invisible="button_type != 'phone_number'"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Variables" name="variables">
+                            <field name="variable_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="display_label" string="Name" readonly="1"/>
+                                    <field name="demo_value"/>
+                                    <field name="field_type"/>
+                                    <field name="field_name" readonly="field_type != 'field'"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_whatsapp_template">
+        <field name="name" eval="'WhatsApp Template'"/>
+        <field name="path" eval="'whatsapp'"/>
+        <field name="res_model" eval="'whatsapp.template'"/>
+        <field name="view_mode" eval="'list,kanban,form'"/>
+    </record>
+</odoo>

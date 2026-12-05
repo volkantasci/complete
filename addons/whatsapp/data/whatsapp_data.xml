@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="utm.source" id="utm_source_whatsapp">
+            <field name="name" eval="'WhatsApp'"/>
+        </record>
+
+        <record model="ir.cron" id="ir_cron_send_whatsapp_queue">
+            <field name="name">WhatsApp: Scheduled Outbound Queue Dispatch</field>
+            <field name="model_id" ref="model_whatsapp_message"/>
+            <field name="state" eval="'code'"/>
+            <field name="code" eval="'model._send_cron()'"/>
+            <field name="interval_number" eval="1"/>
+            <field name="interval_type" eval="'hours'"/>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record model="whatsapp.template" id="whatsapp_template_conversation_reviver" context="{'wa_skip_var_sync': False}">
+            <field name="name" eval="'Conversation Reviver'"/>
+            <field name="template_name" eval="'conversation_reviver'"/>
+            <field name="model_id" eval="ref('mail.model_discuss_channel')"/>
+            <field name="template_type" eval="'utility'"/>
+            <field name="lang_code" eval="'en'"/>
+            <field name="status" eval="'approved'"/>
+            <field name="quality" eval="'green'"/>
+            <field name="body">Hello! We are following up on your earlier inquiry. Reply to this message whenever you are ready to continue our conversation.</field>
+        </record>
+    </data>
+</odoo>

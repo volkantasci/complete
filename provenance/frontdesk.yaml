@@ -1,0 +1,27 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: frontdesk
+track: original
+slice: 017-frontdesk-whatsapp
+spec_sha256: 855598ce6189d64a83bec89a97858f170602ea1ead29998fe84e89416a41e270
+ee_build: "20261106"
+design_doc: "complete-specs/slices/017-frontdesk-whatsapp/spec.md (pending isolated Track A-UX verifier pass)"
+public_sources:
+  - "Odoo 20.0 Community (LGPL-3.0) framework, web, hr, mail, resource"
+  - "Clean-room specification package complete-specs/slices/017-frontdesk-whatsapp/ (sha256: 855598ce6189d64a83bec89a97858f170602ea1ead29998fe84e89416a41e270)"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0382
+  longest_run: 2
+  reviewed_matches:
+    - category: spec-mandated model, field, method, route, and action identifiers (model.md)
+      summary: frontdesk.frontdesk, frontdesk.visitor, /kiosk/* and /frontdesk/* routes, frontdesk.assets_frontdesk, and security group XML IDs
+    - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
+      summary: standard Owl 3 component patterns, Odoo 20 ir.ui.view tags, Material Symbols icons, and single-line Python/JS/SCSS idioms
+dates:
+  spec_approved: "2026-12-05"
+  implemented: "2026-12-05"
+  verified: "2026-12-05"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave B Slice 4 (017-frontdesk-whatsapp) authorized"

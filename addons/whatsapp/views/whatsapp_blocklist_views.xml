@@ -1,0 +1,65 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="complete_whatsapp_blocklist_search" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Blocklist Search</field>
+        <field name="model" eval="'whatsapp.blocklist'"/>
+        <field name="arch" type="xml">
+            <search string="WhatsApp Blocklist">
+                <field name="number" string="Number"/>
+                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Account" name="group_by_account" context="{'group_by': 'wa_account_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_blocklist_list" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Blocklist List</field>
+        <field name="model" eval="'whatsapp.blocklist'"/>
+        <field name="arch" type="xml">
+            <list string="WhatsApp Blocklist" duplicate="false">
+                <field name="number"/>
+                <field name="wa_account_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="complete_whatsapp_blocklist_form" model="ir.ui.view">
+        <field name="name">Complete WhatsApp Blocklist Form</field>
+        <field name="model" eval="'whatsapp.blocklist'"/>
+        <field name="arch" type="xml">
+            <form string="WhatsApp Blocklist" duplicate="false">
+                <header>
+                    <button name="button_block_number"
+                            type="object"
+                            string="Block Number"
+                            class="btn-primary"
+                            invisible="active"/>
+                    <button name="button_unblock_number"
+                            type="object"
+                            string="Unblock Number"
+                            class="btn-secondary"
+                            invisible="not active"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Unblocked" bg_color="text-bg-info" invisible="active"/>
+                    <field name="active" invisible="1"/>
+                    <group>
+                        <field name="number" placeholder="+15559990001"/>
+                        <field name="wa_account_id"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_whatsapp_blocklist">
+        <field name="name" eval="'WhatsApp Blocklist'"/>
+        <field name="path" eval="'whatsapp-blocklist'"/>
+        <field name="res_model" eval="'whatsapp.blocklist'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+</odoo>

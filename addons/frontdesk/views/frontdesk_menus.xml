@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="frontdesk_menu_root"
+              name="Frontdesk"
+              sequence="231"
+              web_icon="frontdesk,static/description/icon.png"
+              groups="frontdesk.frontdesk_group_user"/>
+
+    <menuitem id="frontdesk_menu_stations"
+              name="Stations"
+              parent="frontdesk_menu_root"
+              action="action_frontdesk_station"
+              sequence="1"/>
+
+    <menuitem id="frontdesk_menu_visitors"
+              name="Visitors"
+              parent="frontdesk_menu_root"
+              action="action_frontdesk_visitor"
+              sequence="2"/>
+</odoo>

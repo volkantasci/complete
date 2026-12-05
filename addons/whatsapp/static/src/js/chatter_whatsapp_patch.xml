@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="mail.Chatter" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o-mail-Chatter-logNote')]" position="after">
+            <button t-if="this.state.thread.canSendWhatsapp and this.thread().id"
+                    type="button"
+                    class="o-mail-Chatter-whatsapp btn btn-secondary text-nowrap"
+                    t-att-disabled="!this.state.thread.canPostMessage and this.thread().id"
+                    t-on-click="() => this.onClickSendWhatsApp()">
+                WhatsApp
+            </button>
+        </xpath>
+    </t>
+</templates>

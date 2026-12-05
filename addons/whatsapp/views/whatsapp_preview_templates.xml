@@ -1,0 +1,73 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="template_message_preview" name="WhatsApp Template Message Preview">
+        <div class="o_whatsapp_preview mx-auto rounded-2 p-3 position-relative"
+             t-att-dir="is_rtl and 'rtl' or 'ltr'">
+            <div class="o_whatsapp_bubble shadow-sm position-relative">
+                <div class="o_whatsapp_bubble_content p-3 pb-2">
+                    <!-- Media / Location / Text Header -->
+                    <div t-if="header_type == 'image'" class="o_whatsapp_header_media rounded mb-2 d-flex align-items-center justify-content-center">
+                        <img t-if="header_attachment_id"
+                             t-attf-src="/web/image/ir.attachment/{{ header_attachment_id.id }}/raw"
+                             alt="Header Image"
+                             class="w-100 rounded object-fit-cover"
+                             style="max-height: 150px;"/>
+                        <div t-else="" class="py-4 text-muted text-center small">
+                            <i class="oi fs-2 d-block mb-1" data-icon="image"/>
+                            Image Header
+                        </div>
+                    </div>
+                    <div t-elif="header_type == 'video'" class="o_whatsapp_header_media rounded mb-2 py-4 text-muted text-center small">
+                        <i class="oi fs-2 d-block mb-1" data-icon="movie"/>
+                        Video Header
+                    </div>
+                    <div t-elif="header_type == 'document'" class="o_whatsapp_header_media rounded mb-2 py-3 px-2 text-muted small d-flex align-items-center gap-2">
+                        <i class="oi fs-3 text-danger" data-icon="description"/>
+                        <span class="text-truncate" t-out="header_attachment_id and header_attachment_id.name or 'Document.pdf'"/>
+                    </div>
+                    <div t-elif="header_type == 'location'" class="o_whatsapp_header_media rounded mb-2 py-4 text-muted text-center small">
+                        <i class="oi fs-2 d-block mb-1 text-success" data-icon="location_on"/>
+                        Location Pin
+                    </div>
+                    <div t-elif="header_type == 'text' and header_text" class="o_whatsapp_bubble_header fw-bold mb-2">
+                        <t t-out="header_text"/>
+                    </div>
+
+                    <!-- Formatted Body -->
+                    <div class="o_whatsapp_bubble_body mb-2" t-out="body_html"/>
+
+                    <!-- Footer & Mock Timestamp -->
+                    <div class="o_whatsapp_bubble_footer d-flex align-items-end justify-content-between gap-2 pt-1">
+                        <span class="o_whatsapp_footer_text small" t-out="footer_text"/>
+                        <span class="o_whatsapp_time_text flex-shrink-0">06:00</span>
+                    </div>
+                </div>
+
+                <!-- Interactive List Trigger Button -->
+                <div t-if="is_interactive_list" class="o_whatsapp_bubble_buttons border-top">
+                    <div class="o_whatsapp_preview_btn d-flex align-items-center justify-content-center gap-2 py-2">
+                        <i class="oi" data-icon="format_list_bulleted"/>
+                        <span t-out="list_button_label"/>
+                    </div>
+                </div>
+
+                <!-- Interactive / Template Action Buttons -->
+                <div t-elif="buttons" class="o_whatsapp_bubble_buttons border-top">
+                    <t t-foreach="buttons" t-as="btn">
+                        <div class="o_whatsapp_preview_btn d-flex align-items-center justify-content-center gap-1 py-2">
+                            <i t-if="btn['button_type'] == 'url'" class="oi" data-icon="open_in_new"/>
+                            <i t-elif="btn['button_type'] == 'phone_number'" class="oi" data-icon="phone"/>
+                            <i t-else="" class="oi" data-icon="reply"/>
+                            <span t-out="btn['name']"/>
+                        </div>
+                    </t>
+                    <div t-if="has_more_buttons" class="o_whatsapp_preview_btn d-flex align-items-center justify-content-center gap-1 py-2">
+                        <i class="oi" data-icon="format_list_bulleted"/>
+                        <span>See all options</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

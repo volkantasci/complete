@@ -1,0 +1,123 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+/* WhatsApp Live Chat Bubble Preview (320px Doodle Container) */
+.o_whatsapp_preview_host {
+    max-width: 340px;
+}
+
+.o_whatsapp_preview {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    background-color: #efeae2;
+    background-image: url("/whatsapp/static/src/img/wa_doodle_bg.svg");
+    background-size: 160px 160px;
+    border-radius: 0.5rem;
+}
+
+.o_whatsapp_bubble {
+    background-color: #ffffff;
+    color: #111b21;
+    border-radius: 0 0.5rem 0.5rem 0.5rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -8px;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0 8px 10px 0;
+        border-color: transparent #ffffff transparent transparent;
+    }
+
+    .o_whatsapp_bubble_header {
+        font-size: 0.92rem;
+        color: #111b21;
+    }
+
+    .o_whatsapp_bubble_body {
+        word-break: break-word;
+
+        code {
+            background-color: rgba(0, 0, 0, 0.06);
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-size: 0.82rem;
+        }
+    }
+
+    .o_whatsapp_header_media {
+        background-color: #f0f2f5;
+        overflow: hidden;
+    }
+
+    .o_whatsapp_footer_text {
+        color: #8696a0;
+        font-size: 0.78rem;
+    }
+
+    .o_whatsapp_time_text {
+        color: #8696a0;
+        font-size: 0.7rem;
+    }
+
+    .o_whatsapp_bubble_buttons {
+        border-color: #e9edef !important;
+    }
+
+    .o_whatsapp_preview_btn {
+        color: #027eb5;
+        font-weight: 500;
+        font-size: 0.84rem;
+        border-bottom: 1px solid #f0f2f5;
+
+        &:last-child {
+            border-bottom: none;
+        }
+
+        .oi {
+            font-size: 1rem;
+        }
+    }
+}
+
+.o_whatsapp_preview[dir="rtl"] .o_whatsapp_bubble {
+    border-radius: 0.5rem 0 0.5rem 0.5rem;
+
+    &::before {
+        left: auto;
+        right: -8px;
+        border-width: 10px 8px 0 0;
+        border-color: #ffffff transparent transparent transparent;
+    }
+}
+
+/* Discuss WhatsApp Banners & Status Icons */
+.o_whatsapp_expired_banner {
+    background-color: #fae6c3;
+    color: #5c3d0c;
+}
+
+.o_whatsapp_msg_status_icon .oi {
+    font-size: 0.95rem;
+}
+
+.o_whatsapp_template_kanban .o_whatsapp_template_card {
+    min-height: 112px;
+}
+
+/* Mobile Touch Refinements (< 768px) */
+@media (max-width: 767.98px) {
+    .o_whatsapp_preview_host {
+        max-width: 100%;
+    }
+
+    .o_whatsapp_preview {
+        max-width: 100%;
+    }
+}

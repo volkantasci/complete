@@ -1,0 +1,118 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="demo_station_main_reception" model="frontdesk.frontdesk">
+            <field name="name">Main Reception</field>
+            <field name="is_favorite" eval="True"/>
+            <field name="theme">light</field>
+            <field name="responsible_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+            <field name="host_selection" eval="True"/>
+            <field name="self_check_in" eval="True"/>
+            <field name="authenticate_guest" eval="True"/>
+            <field name="ask_email" eval="True"/>
+            <field name="ask_phone" eval="True"/>
+            <field name="ask_company" eval="True"/>
+            <field name="notify_email" eval="True"/>
+            <field name="notify_discuss" eval="True"/>
+            <field name="mail_template_id" ref="frontdesk.frontdesk_visitor_mail_template"/>
+            <field name="auto_checkout_hours">8.0</field>
+            <field name="privacy_notice">Visitor details are collected solely for building security and host notification.</field>
+            <field name="privacy_notice_details">Your name, contact details, and visit timestamps are stored securely for reception logs and emergency muster records, and are retained only as required by company policy.</field>
+            <field name="description" type="html">
+                <div>
+                    <h4 class="fw-semibold mb-3">Guest Wi-Fi Access</h4>
+                    <p class="mb-1">Network: <strong>Studio-Guest</strong></p>
+                    <p class="mb-3">Passcode: <strong>Welcome2026</strong></p>
+                    <p class="text-muted mb-0">Coffee and water are available in the north lounge while you wait for your host.</p>
+                </div>
+            </field>
+        </record>
+
+        <record id="demo_station_executive_lobby" model="frontdesk.frontdesk">
+            <field name="name">Executive Lobby</field>
+            <field name="is_favorite" eval="False"/>
+            <field name="theme">dark</field>
+            <field name="responsible_ids" eval="[(6, 0, [ref('base.user_admin')])]"/>
+            <field name="host_selection" eval="True"/>
+            <field name="self_check_in" eval="True"/>
+            <field name="authenticate_guest" eval="True"/>
+            <field name="ask_email" eval="False"/>
+            <field name="ask_phone" eval="True"/>
+            <field name="ask_company" eval="True"/>
+            <field name="notify_email" eval="False"/>
+            <field name="notify_discuss" eval="True"/>
+            <field name="auto_checkout_hours">8.0</field>
+            <field name="privacy_notice">Your arrival is logged for host notification and building access.</field>
+            <field name="privacy_notice_details">Reception records are used exclusively to announce guests to their hosts and maintain an accurate on-site attendance register.</field>
+        </record>
+
+        <record id="demo_visitor_1" model="frontdesk.visitor" context="{'frontdesk_skip_notify': True}">
+            <field name="name">Sofia Moretti</field>
+            <field name="company">Atelier Moretti</field>
+            <field name="phone">+39 340 555 0184</field>
+            <field name="email">sofia@atelier-moretti.example</field>
+            <field name="station_id" ref="demo_station_executive_lobby"/>
+            <field name="host_id" ref="hr.employee_al"/>
+            <field name="state">checked_out</field>
+            <field name="check_in" eval="(DateTime.now() - timedelta(days=1, hours=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="check_out" eval="(DateTime.now() - timedelta(days=1, hours=1, minutes=15)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_visitor_2" model="frontdesk.visitor" context="{'frontdesk_skip_notify': True}">
+            <field name="name">Henrik Solberg</field>
+            <field name="company">FjordTech AS</field>
+            <field name="phone">+47 912 55 810</field>
+            <field name="email">henrik@fjordtech.example</field>
+            <field name="station_id" ref="demo_station_main_reception"/>
+            <field name="host_id" ref="hr.employee_qdp"/>
+            <field name="state">checked_out</field>
+            <field name="check_in" eval="(DateTime.now() - timedelta(hours=4, minutes=15)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="check_out" eval="(DateTime.now() - timedelta(hours=2, minutes=30)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_visitor_3" model="frontdesk.visitor" context="{'frontdesk_skip_notify': True}">
+            <field name="name">Priya Nair</field>
+            <field name="company">Meridian Ventures</field>
+            <field name="phone">+44 7700 900412</field>
+            <field name="email">priya@meridian-ventures.example</field>
+            <field name="station_id" ref="demo_station_executive_lobby"/>
+            <field name="host_id" ref="hr.employee_ngh"/>
+            <field name="state">checked_in</field>
+            <field name="check_in" eval="(DateTime.now() - timedelta(minutes=55)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_visitor_4" model="frontdesk.visitor" context="{'frontdesk_skip_notify': True}">
+            <field name="name">Clara Lindqvist</field>
+            <field name="company">Nordic Design Lab</field>
+            <field name="phone">+46 70 555 0142</field>
+            <field name="email">clara@nordicdesignlab.example</field>
+            <field name="station_id" ref="demo_station_main_reception"/>
+            <field name="host_id" ref="hr.employee_qdp"/>
+            <field name="state">checked_in</field>
+            <field name="check_in" eval="(DateTime.now() - timedelta(minutes=40)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_visitor_5" model="frontdesk.visitor" context="{'frontdesk_skip_notify': True}">
+            <field name="name">Mateo Alvarez</field>
+            <field name="company">Solaris Architecture</field>
+            <field name="phone">+34 612 555 019</field>
+            <field name="email">mateo@solaris-arch.example</field>
+            <field name="station_id" ref="demo_station_main_reception"/>
+            <field name="host_id" ref="hr.employee_al"/>
+            <field name="state">checked_in</field>
+            <field name="check_in" eval="(DateTime.now() - timedelta(minutes=24)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+
+        <record id="demo_visitor_6" model="frontdesk.visitor" context="{'frontdesk_skip_notify': True}">
+            <field name="name">Lucas Vermeer</field>
+            <field name="company">Vermeer Consulting</field>
+            <field name="phone">+32 2 555 0144</field>
+            <field name="email">lucas@vermeer-consulting.example</field>
+            <field name="station_id" ref="demo_station_main_reception"/>
+            <field name="host_id" ref="hr.employee_admin"/>
+            <field name="state">checked_in</field>
+            <field name="check_in" eval="(DateTime.now() - timedelta(minutes=6)).strftime('%Y-%m-%d %H:%M:%S')"/>
+        </record>
+    </data>
+</odoo>
