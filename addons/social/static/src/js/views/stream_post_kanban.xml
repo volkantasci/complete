@@ -1,0 +1,205 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="social.StreamPostKanbanView.Buttons">
+        <t t-if="this.hasAccounts">
+            <t t-if="this.uiService.isSmall">
+                <div class="btn-group">
+                    <button type="button"
+                            class="btn btn-primary o_social_new_post_btn"
+                            t-on-click="() => this.onNewPost()">
+                        New Post
+                    </button>
+                    <Dropdown>
+                        <button type="button"
+                                class="btn btn-primary px-2 d-inline-flex align-items-center"
+                                aria-label="More actions">
+                            <i class="oi" style="color: #ffffff;" data-icon="expand_more" title="More actions"/>
+                        </button>
+                        <t t-set-slot="content">
+                            <DropdownItem onSelected="() => this.onRefreshStreams()">
+                                <i t-attf-class="oi me-2 {{ this.socialState.isRefreshing ? 'o_social_spin' : '' }}"
+                                   data-icon="refresh"
+                                   title="Refresh"/>
+                                Refresh
+                            </DropdownItem>
+                        </t>
+                    </Dropdown>
+                </div>
+            </t>
+            <t t-else="">
+                <button type="button"
+                        class="btn btn-primary o_social_new_post_btn"
+                        t-on-click="() => this.onNewPost()">
+                    New Post
+                </button>
+                <button type="button"
+                        class="btn btn-secondary o_social_refresh_btn d-inline-flex align-items-center gap-1"
+                        t-att-disabled="this.socialState.isRefreshing"
+                        t-on-click="() => this.onRefreshStreams()">
+                    <i t-attf-class="oi {{ this.socialState.isRefreshing ? 'o_social_spin' : '' }}"
+                       data-icon="refresh"
+                       title="Refresh"/>
+                    <span>Refresh</span>
+                </button>
+            </t>
+        </t>
+    </t>
+
+    <t t-name="social.CompleteNewContentBanner">
+        <div role="button"
+             tabindex="0"
+             class="o_social_new_content_banner alert alert-info rounded-0 border-start-0 border-end-0 mb-0 py-2 text-center fw-semibold"
+             t-on-click="() => this.props.onClickRefresh()">
+            <i class="oi me-2" data-icon="refresh" title="Refresh feed"/>
+            New content available — Click to refresh
+        </div>
+    </t>
+
+    <t t-name="social.CompleteFeedDashboard">
+        <div class="o_social_kpi_strip d-flex align-items-stretch border-bottom overflow-x-auto flex-shrink-0">
+            <t t-foreach="this.props.accounts" t-as="account" t-key="account.id">
+                <div class="o_social_kpi_card d-flex flex-column justify-content-between px-3 py-2 border-end flex-shrink-0">
+                    <!-- Top row: Icon + Account Name + Insights / Disconnected trigger -->
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <img t-attf-src="/web/image/social.media/{{ account.media_id }}/image"
+                                 t-att-alt="account.media_name"
+                                 class="rounded flex-shrink-0"
+                                 width="20" height="20"/>
+                            <span class="fw-bold text-truncate o_social_kpi_account_name"
+                                  t-att-title="account.display_name">
+                                <t t-out="account.name"/>
+                            </span>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            <button t-if="account.is_media_disconnected"
+                                    type="button"
+                                    class="btn btn-link btn-sm text-danger p-0"
+                                    title="Connection problem — click to reconnect"
+                                    t-on-click="() => this.props.onReconnectAccount(account)">
+                                <i class="oi" data-icon="link_off" title="Connection problem"/>
+                            </button>
+                            <button t-if="account.has_account_stats"
+                                    type="button"
+                                    class="btn btn-link btn-sm p-0 text-decoration-none o_social_insights_link fw-semibold"
+                                    t-on-click="() => this.props.onOpenInsights(account)">
+                                Insights
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Metric Row -->
+                    <div t-if="account.has_account_stats"
+                         class="d-flex align-items-center gap-3 small">
+                        <div class="o_social_kpi_metric d-flex flex-column" title="Audience">
+                            <div class="d-flex align-items-center gap-1">
+                                <i class="oi text-muted" data-icon="group" title="Audience"/>
+                                <span class="fw-bold"><t t-out="this.formatCount(account.audience)"/></span>
+                            </div>
+                            <div t-if="account.has_trends" class="o_social_kpi_trend">
+                                <span t-if="account.audience_trend > 0" class="text-success fw-semibold">
+                                    <t t-out="account.audience_trend"/>% &#9650;
+                                </span>
+                                <span t-elif="account.audience_trend &lt; 0" class="text-danger fw-semibold">
+                                    <t t-out="account.audience_trend"/>% &#9660;
+                                </span>
+                                <span t-else="" class="text-muted">0%</span>
+                            </div>
+                        </div>
+
+                        <div class="o_social_kpi_metric d-flex flex-column" title="Engagement">
+                            <div class="d-flex align-items-center gap-1">
+                                <i class="oi text-muted" data-icon="show_chart" title="Engagement"/>
+                                <span class="fw-bold"><t t-out="this.formatCount(account.engagement)"/></span>
+                            </div>
+                            <div t-if="account.has_trends" class="o_social_kpi_trend">
+                                <span t-if="account.engagement_trend > 0" class="text-success fw-semibold">
+                                    <t t-out="account.engagement_trend"/>% &#9650;
+                                </span>
+                                <span t-elif="account.engagement_trend &lt; 0" class="text-danger fw-semibold">
+                                    <t t-out="account.engagement_trend"/>% &#9660;
+                                </span>
+                                <span t-else="" class="text-muted">0%</span>
+                            </div>
+                        </div>
+
+                        <div t-if="account.stories >= 0"
+                             class="o_social_kpi_metric d-flex flex-column"
+                             title="Stories">
+                            <div class="d-flex align-items-center gap-1">
+                                <i class="oi text-muted" data-icon="edit" title="Stories"/>
+                                <span class="fw-bold"><t t-out="this.formatCount(account.stories)"/></span>
+                            </div>
+                            <div t-if="account.has_trends" class="o_social_kpi_trend">
+                                <span t-if="account.stories_trend > 0" class="text-success fw-semibold">
+                                    <t t-out="account.stories_trend"/>% &#9650;
+                                </span>
+                                <span t-elif="account.stories_trend &lt; 0" class="text-danger fw-semibold">
+                                    <t t-out="account.stories_trend"/>% &#9660;
+                                </span>
+                                <span t-else="" class="text-muted">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- Compact "+ Add" Cell -->
+            <button type="button"
+                    class="o_social_add_stream_cell btn btn-link text-decoration-none d-flex align-items-center justify-content-center gap-1 fw-semibold flex-shrink-0"
+                    t-on-click="() => this.props.onAddStream()">
+                <i class="oi" data-icon="add" title="Add Stream"/>
+                <span>Add</span>
+            </button>
+        </div>
+    </t>
+
+    <t t-name="social.StreamPostKanbanView" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="before">
+            <NewContentRefreshBanner
+                t-if="this.socialState.hasNewContent"
+                onClickRefresh.bind="this.onBannerRefresh"/>
+            <StreamPostDashboard
+                t-if="this.hasAccounts"
+                accounts="this.socialState.accounts"
+                isSocialManager="this.socialState.isSocialManager"
+                onAddStream.bind="this.onAddStream"
+                onReconnectAccount.bind="this.onReconnectAccount"
+                onOpenInsights.bind="this.onOpenInsights"/>
+        </xpath>
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="replace">
+            <div t-if="this.showEmptyOnboarding"
+                 class="o_social_empty_state d-flex flex-column align-items-center justify-content-center text-center flex-grow-1 p-4">
+                <img src="/social/static/src/img/empty_feed_megaphone.svg"
+                     alt="Social Marketing"
+                     class="mb-3"
+                     width="120" height="120"/>
+                <h2 class="fw-bold mb-2">Welcome to Social Marketing</h2>
+                <p class="text-muted o_social_empty_subtitle mb-4">
+                    Monitor your live channels side by side, schedule multi-network posts,
+                    and track clicks and engagement from one workspace.
+                </p>
+                <button type="button"
+                        class="btn btn-primary o_social_connect_account_cta"
+                        t-on-click="() => this.onAddStream()">
+                    Connect an Account
+                </button>
+            </div>
+            <t t-elif="this.model.isReady()"
+               t-component="this.props.Renderer"
+               list="this.model.root"
+               archInfo="this.props.archInfo"
+               Compiler="this.props.Compiler"
+               readonly="this.props.readonly"
+               forceGlobalClick="this.props.forceGlobalClick"
+               deleteRecord.bind="this.deleteRecord"
+               openRecord.bind="this.openRecord"
+               noContentHelp="this.props.info.noContentHelp"
+               scrollTop.bind="this.scrollTop"
+               canQuickCreate="this.canQuickCreate"
+               quickCreateState="this.quickCreateState"
+               progressBarState="this.progressBarState"/>
+        </xpath>
+    </t>
+</templates>

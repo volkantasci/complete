@@ -1,0 +1,119 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="complete_livechat_channel_search_social">
+        <field name="name">Complete Livechat Channel Search Social</field>
+        <field name="model">im_livechat.channel</field>
+        <field ref="im_livechat.im_livechat_channel_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <filter string="Connected to Social"
+                        name="filter_connected_to_social"
+                        domain="[('social_account_ids', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_livechat_channel_kanban_social">
+        <field name="name">Complete Livechat Channel Kanban Social</field>
+        <field name="model">im_livechat.channel</field>
+        <field ref="im_livechat.im_livechat_channel_view_kanban" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/field[@name='rating_count']" position="after">
+                <field readonly="1" name="social_discuss_channel_need_action_count"/>
+            </xpath>
+            <xpath expr="//p[hasclass('text-muted')]" position="after">
+                <p t-if="record.social_discuss_channel_need_action_count.raw_value > 0" class="mb-1">
+                    <a name="action_view_social_need_action"
+                       type="object"
+                       class="o_social_awaiting_chats_link text-warning fw-semibold text-decoration-none">
+                        <i class="oi me-1" data-icon="forum" title="Awaiting Social Chats"/>
+                        <t t-out="record.social_discuss_channel_need_action_count.raw_value"/> Awaiting Social Chats
+                    </a>
+                </p>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_livechat_channel_form_social">
+        <field name="name">Complete Livechat Channel Form Social</field>
+        <field name="model">im_livechat.channel</field>
+        <field ref="im_livechat.im_livechat_channel_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page groups="im_livechat.im_livechat_group_manager" string="Social" name="social">
+                    <field invisible="1" name="has_active_accounts"/>
+                    <field invisible="1" name="social_discuss_channel_need_action_count"/>
+                    <div class="alert alert-warning d-flex align-items-center justify-content-between mb-3"
+                         invisible="not social_discuss_channel_need_action_count"
+                         role="alert">
+                        <span>
+                            There are <field name="social_discuss_channel_need_action_count" class="fw-bold"/>
+                            unassigned social conversation(s) waiting for an agent.
+                        </span>
+                        <button type="object"
+                                name="action_view_social_need_action"
+                                string="View Conversations"
+                                class="btn btn-sm btn-warning"/>
+                    </div>
+                    <group>
+                        <field name="social_away_message"
+                               placeholder="Automatic message sent to social visitors when no operator is online…"/>
+                    </group>
+                    <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                        Connected Social Accounts
+                    </div>
+                    <field name="social_account_ids"
+                           mode="kanban"
+                           domain="[('has_livechat', '=', True)]">
+                        <kanban create="0">
+                            <field name="id"/>
+                            <field name="name"/>
+                            <field name="media_id"/>
+                            <field readonly="1" name="is_livechat_webhook_registered"/>
+                            <templates>
+                                <t t-name="card" class="p-3">
+                                    <div class="d-flex align-items-center justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-2 min-w-0">
+                                            <img t-attf-src="/web/image/social.media/{{ record.media_id.raw_value }}/image"
+                                                 alt="Social Network"
+                                                 class="rounded flex-shrink-0"
+                                                 width="20" height="20"/>
+                                            <field name="name" class="fw-bold text-truncate"/>
+                                        </div>
+                                        <span t-if="record.is_livechat_webhook_registered.raw_value"
+                                              class="badge rounded-pill text-bg-success">
+                                            Connected
+                                        </span>
+                                        <button t-else=""
+                                                name="action_register_webhook"
+                                                type="object"
+                                                class="btn btn-sm btn-outline-primary">
+                                            Test &amp; Confirm
+                                        </button>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_social_livechat_channel" model="ir.actions.act_window">
+        <field name="name">Social Channels</field>
+        <field name="res_model">im_livechat.channel</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="search_view_id" ref="im_livechat.im_livechat_channel_view_search"/>
+        <field name="context">{'search_default_filter_connected_to_social': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Live Chat channels connected to Social Marketing yet
+            </p>
+            <p>
+                Link a livechat-enabled social account to a Live Chat channel to answer direct messages in Discuss.
+            </p>
+        </field>
+    </record>
+</odoo>

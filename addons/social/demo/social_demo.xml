@@ -1,0 +1,466 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Studio Attachments & Post Images -->
+        <record id="demo_attachment_desk" model="ir.attachment">
+            <field name="name">studio-desk-01.png</field>
+            <field name="raw" type="bytes" file="social/static/src/img/demo_studio_desk.png"/>
+            <field name="res_model">social.post.image</field>
+            <field name="public" eval="True"/>
+        </record>
+
+        <record id="demo_attachment_lamp" model="ir.attachment">
+            <field name="name">workspace-lamp-02.png</field>
+            <field name="raw" type="bytes" file="social/static/src/img/demo_workspace_lamp.png"/>
+            <field name="res_model">social.post.image</field>
+            <field name="public" eval="True"/>
+        </record>
+
+        <record id="demo_attachment_cup" model="ir.attachment">
+            <field name="name">ceramic-cup-03.png</field>
+            <field name="raw" type="bytes" file="social/static/src/img/demo_ceramic_cup.png"/>
+            <field name="res_model">social.post.image</field>
+            <field name="public" eval="True"/>
+        </record>
+
+        <record id="demo_post_image_desk" model="social.post.image">
+            <field name="attachment_id" ref="demo_attachment_desk"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="demo_post_image_lamp" model="social.post.image">
+            <field name="attachment_id" ref="demo_attachment_lamp"/>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="demo_post_image_cup" model="social.post.image">
+            <field name="attachment_id" ref="demo_attachment_cup"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <!-- Four Connected Sandbox Social Accounts with KPI Metrics & Trends -->
+        <record id="demo_account_community" model="social.account">
+            <field name="name">Nordic Craft Studio</field>
+            <field name="social_account_handle">@nordiccraftstudio</field>
+            <field name="media_id" ref="social_media_sandbox_community"/>
+            <field name="image" type="bytes" file="social/static/src/img/demo_avatar_studio.png"/>
+            <field name="audience">12480</field>
+            <field name="audience_trend">14</field>
+            <field name="engagement">1840</field>
+            <field name="engagement_trend">18</field>
+            <field name="stories">96</field>
+            <field name="stories_trend">9</field>
+            <field name="has_trends" eval="True"/>
+            <field name="has_account_stats" eval="True"/>
+            <field name="is_livechat_webhook_registered" eval="True"/>
+        </record>
+
+        <record id="demo_account_microblog" model="social.account">
+            <field name="name">Nordic Craft</field>
+            <field name="social_account_handle">@nordiccraft</field>
+            <field name="media_id" ref="social_media_sandbox_microblog"/>
+            <field name="image" type="bytes" file="social/static/src/img/demo_avatar_studio.png"/>
+            <field name="audience">6240</field>
+            <field name="audience_trend">11</field>
+            <field name="engagement">740</field>
+            <field name="engagement_trend">22</field>
+            <field name="stories">158</field>
+            <field name="stories_trend">27</field>
+            <field name="has_trends" eval="True"/>
+            <field name="has_account_stats" eval="True"/>
+        </record>
+
+        <record id="demo_account_network" model="social.account">
+            <field name="name">Nordic Craft Studio</field>
+            <field name="social_account_handle">nordic-craft-studio</field>
+            <field name="media_id" ref="social_media_sandbox_network"/>
+            <field name="image" type="bytes" file="social/static/src/img/demo_avatar_studio.png"/>
+            <field name="audience">4910</field>
+            <field name="audience_trend">8</field>
+            <field name="engagement">520</field>
+            <field name="engagement_trend">12</field>
+            <field name="stories">42</field>
+            <field name="stories_trend">6</field>
+            <field name="has_trends" eval="True"/>
+            <field name="has_account_stats" eval="True"/>
+        </record>
+
+        <record id="demo_account_gallery" model="social.account">
+            <field name="name">nordiccraft.studio</field>
+            <field name="social_account_handle">@nordiccraft.studio</field>
+            <field name="media_id" ref="social_media_sandbox_gallery"/>
+            <field name="image" type="bytes" file="social/static/src/img/demo_avatar_studio.png"/>
+            <field name="audience">18600</field>
+            <field name="audience_trend">16</field>
+            <field name="engagement">3120</field>
+            <field name="engagement_trend">24</field>
+            <field name="stories">-1</field>
+            <field name="stories_trend">0</field>
+            <field name="has_trends" eval="True"/>
+            <field name="has_account_stats" eval="True"/>
+        </record>
+
+        <!-- Four Feed Streams -->
+        <record id="demo_stream_community" model="social.stream" context="{'social_skip_initial_fetch': True}">
+            <field name="name">Page Posts: Nordic Craft Studio</field>
+            <field name="media_id" ref="social_media_sandbox_community"/>
+            <field name="account_id" ref="demo_account_community"/>
+            <field name="stream_type_id" ref="stream_type_sandbox_community_posts"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="demo_stream_microblog" model="social.stream" context="{'social_skip_initial_fetch': True}">
+            <field name="name">Keyword: #nordiccraft</field>
+            <field name="media_id" ref="social_media_sandbox_microblog"/>
+            <field name="account_id" ref="demo_account_microblog"/>
+            <field name="stream_type_id" ref="stream_type_sandbox_microblog_keyword"/>
+            <field name="search_keyword">#nordiccraft</field>
+            <field name="sequence">20</field>
+        </record>
+
+        <record id="demo_stream_network" model="social.stream" context="{'social_skip_initial_fetch': True}">
+            <field name="name">Posts: Nordic Craft Studio</field>
+            <field name="media_id" ref="social_media_sandbox_network"/>
+            <field name="account_id" ref="demo_account_network"/>
+            <field name="stream_type_id" ref="stream_type_sandbox_network_posts"/>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="demo_stream_gallery" model="social.stream" context="{'social_skip_initial_fetch': True}">
+            <field name="name">Gallery Posts: nordiccraft.studio</field>
+            <field name="media_id" ref="social_media_sandbox_gallery"/>
+            <field name="account_id" ref="demo_account_gallery"/>
+            <field name="stream_type_id" ref="stream_type_sandbox_gallery_posts"/>
+            <field name="sequence">40</field>
+        </record>
+
+        <!-- 9 Rich Stream Posts Across the 4 Columns -->
+        <record id="demo_stream_post_1" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_community"/>
+            <field name="author_name">Nordic Craft Studio</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_studio.png</field>
+            <field name="message">Our Autumn Studio Collection is live! Explore hand-finished oak desks, brass task lamps, and stoneware crafted for calm creative spaces: https://nordiccraft.example/autumn #nordiccraft #studiodesign</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(hours=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="link_title">Autumn Studio Collection — Calm Workspaces</field>
+            <field name="link_description">Discover limited-run solid oak desks, warm brass lighting, and hand-glazed stoneware vessels.</field>
+            <field name="link_image_url">/social/static/src/img/demo_studio_desk.png</field>
+            <field name="link_url">https://nordiccraft.example/autumn</field>
+            <field name="likes_count">124</field>
+            <field name="comments_count">4</field>
+            <field name="shares_count">31</field>
+            <field name="views_count">4820</field>
+            <field name="user_likes" eval="True"/>
+            <field name="sandbox_comments_json">[{"id": "c1", "author_name": "Elena Lindqvist", "author_avatar_url": "/social/static/src/img/demo_avatar_user1.png", "message": "The solid oak grain looks gorgeous! Do you ship the 160cm desk to Copenhagen?", "created_label": "1 hour ago", "likes_count": 6, "user_likes": true, "is_editable": false, "attachment_url": "", "replies": [{"id": "r1", "author_name": "Nordic Craft Studio", "author_avatar_url": "/social/static/src/img/demo_avatar_studio.png", "message": "Yes, Elena! Express Nordic courier delivery takes 3-5 business days to Copenhagen.", "created_label": "42 minutes ago", "likes_count": 3, "user_likes": false, "is_editable": true, "attachment_url": ""}, {"id": "r2", "author_name": "Elena Lindqvist", "author_avatar_url": "/social/static/src/img/demo_avatar_user1.png", "message": "Wonderful, placing my order this afternoon!", "created_label": "18 minutes ago", "likes_count": 1, "user_likes": false, "is_editable": false, "attachment_url": ""}]}, {"id": "c2", "author_name": "Mikkel Korsgaard", "author_avatar_url": "/social/static/src/img/demo_avatar_user2.png", "message": "Pairing the brass lamp with the matte stoneware mug is pure studio goals.", "created_label": "55 minutes ago", "likes_count": 4, "user_likes": false, "is_editable": false, "attachment_url": "", "replies": []}]</field>
+        </record>
+
+        <record id="demo_stream_post_2" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_community"/>
+            <field name="author_name">Nordic Craft Studio</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_studio.png</field>
+            <field name="message">Behind the scenes in our workshop: three signature pieces photographed in morning daylight before the weekend open studio. #craftsmanship #woodwork</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="likes_count">89</field>
+            <field name="comments_count">2</field>
+            <field name="shares_count">19</field>
+            <field name="views_count">3190</field>
+            <field name="user_likes" eval="False"/>
+            <field name="sandbox_comments_json">[{"id": "c3", "author_name": "Mikkel Korsgaard", "author_avatar_url": "/social/static/src/img/demo_avatar_user2.png", "message": "Love seeing the full material palette together!", "created_label": "Yesterday", "likes_count": 2, "user_likes": false, "is_editable": false, "attachment_url": "", "replies": []}, {"id": "c4", "author_name": "Nordic Craft Studio", "author_avatar_url": "/social/static/src/img/demo_avatar_studio.png", "message": "Thank you! Feel free to drop by Saturday between 10:00 and 16:00.", "created_label": "Yesterday", "likes_count": 1, "user_likes": false, "is_editable": true, "attachment_url": "", "replies": []}]</field>
+        </record>
+
+        <!-- 3 Attachments on Stream Post 2 -> shows 2 side-by-side + "+1" overlay -->
+        <record id="demo_stream_post_2_att_1" model="social.stream.post.attachment">
+            <field name="stream_post_id" ref="demo_stream_post_2"/>
+            <field name="attachment_content_type">image</field>
+            <field name="content_url">/social/static/src/img/demo_studio_desk.png</field>
+            <field name="thumbnail_url">/social/static/src/img/demo_studio_desk.png</field>
+        </record>
+        <record id="demo_stream_post_2_att_2" model="social.stream.post.attachment">
+            <field name="stream_post_id" ref="demo_stream_post_2"/>
+            <field name="attachment_content_type">image</field>
+            <field name="content_url">/social/static/src/img/demo_workspace_lamp.png</field>
+            <field name="thumbnail_url">/social/static/src/img/demo_workspace_lamp.png</field>
+        </record>
+        <record id="demo_stream_post_2_att_3" model="social.stream.post.attachment">
+            <field name="stream_post_id" ref="demo_stream_post_2"/>
+            <field name="attachment_content_type">image</field>
+            <field name="content_url">/social/static/src/img/demo_ceramic_cup.png</field>
+            <field name="thumbnail_url">/social/static/src/img/demo_ceramic_cup.png</field>
+        </record>
+
+        <!-- Microblog Stream (3 posts) -->
+        <record id="demo_stream_post_3" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_microblog"/>
+            <field name="author_name">Nordic Craft</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_studio.png</field>
+            <field name="message">Early-bird passes for the Annual Makers Summit close Friday! Join @nordicmakers for live joinery demos &amp; studio lighting talks. #nordiccraft #makerssummit</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(hours=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="likes_count">64</field>
+            <field name="comments_count">1</field>
+            <field name="shares_count">22</field>
+            <field name="views_count">2140</field>
+            <field name="user_likes" eval="True"/>
+            <field name="sandbox_comments_json">[{"id": "c5", "author_name": "Elena Lindqvist", "author_avatar_url": "/social/static/src/img/demo_avatar_user1.png", "message": "Reserved two workshop seats — cannot wait!", "created_label": "2 hours ago", "likes_count": 3, "user_likes": true, "is_editable": false, "attachment_url": "", "replies": []}]</field>
+        </record>
+
+        <record id="demo_stream_post_4" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_microblog"/>
+            <field name="author_name">Elena Lindqvist</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_user1.png</field>
+            <field name="message">Just unboxed our brass desk lamp from @nordiccraft — the warm directional glow transformed my reading corner! #nordiccraft #lighting</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(hours=5)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="likes_count">41</field>
+            <field name="comments_count">1</field>
+            <field name="shares_count">8</field>
+            <field name="views_count">1380</field>
+            <field name="user_likes" eval="False"/>
+            <field name="sandbox_comments_json">[{"id": "c6", "author_name": "Nordic Craft", "author_avatar_url": "/social/static/src/img/demo_avatar_studio.png", "message": "So glad it found a bright spot in your studio!", "created_label": "4 hours ago", "likes_count": 2, "user_likes": false, "is_editable": true, "attachment_url": "", "replies": []}]</field>
+        </record>
+
+        <record id="demo_stream_post_5" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_microblog"/>
+            <field name="author_name">Mikkel Korsgaard</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_user2.png</field>
+            <field name="message">New ceramic firing notes are up on our studio journal. Warm iron glazes paired with raw linen textures. #nordiccraft #ceramics</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="likes_count">29</field>
+            <field name="comments_count">0</field>
+            <field name="shares_count">6</field>
+            <field name="views_count">980</field>
+            <field name="user_likes" eval="False"/>
+        </record>
+
+        <!-- Pro Network Stream (2 posts) -->
+        <record id="demo_stream_post_6" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_network"/>
+            <field name="author_name">Nordic Craft Studio</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_studio.png</field>
+            <field name="message">How modular timber joinery lowers refurbishment waste in modern design offices. Read our sustainability brief: https://nordiccraft.example/circular-timber #sustainability #workplacedesign</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(hours=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="link_title">Circular Timber in Creative Offices</field>
+            <field name="link_description">Repairable mortise-and-tenon furniture systems designed for 25-year studio lifecycles.</field>
+            <field name="link_image_url">/social/static/src/img/demo_workspace_lamp.png</field>
+            <field name="link_url">https://nordiccraft.example/circular-timber</field>
+            <field name="likes_count">78</field>
+            <field name="comments_count">1</field>
+            <field name="shares_count">24</field>
+            <field name="views_count">3640</field>
+            <field name="user_likes" eval="True"/>
+            <field name="sandbox_comments_json">[{"id": "c7", "author_name": "Elena Lindqvist", "author_avatar_url": "/social/static/src/img/demo_avatar_user1.png", "message": "Really appreciated the lifecycle numbers in section 3 — sharing with our architecture team.", "created_label": "3 hours ago", "likes_count": 5, "user_likes": false, "is_editable": false, "attachment_url": "", "replies": []}]</field>
+        </record>
+
+        <record id="demo_stream_post_7" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_network"/>
+            <field name="author_name">Nordic Craft Studio</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_studio.png</field>
+            <field name="message">We are welcoming two apprentice cabinetmakers to our Aarhus workshop this spring. Portfolio applications are open through the end of the month. #hiring #craft</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(days=4)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="likes_count">52</field>
+            <field name="comments_count">0</field>
+            <field name="shares_count">15</field>
+            <field name="views_count">2290</field>
+            <field name="user_likes" eval="False"/>
+        </record>
+
+        <!-- Photo Gallery Stream (2 posts with full-width photography) -->
+        <record id="demo_stream_post_8" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_gallery"/>
+            <field name="author_name">nordiccraft.studio</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_studio.png</field>
+            <field name="message">Warm afternoon shadows across freshly kiln-fired stoneware vessels and unbleached linen. #stoneware #nordiccraft</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(hours=3)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="likes_count">216</field>
+            <field name="comments_count">1</field>
+            <field name="shares_count">0</field>
+            <field name="views_count">5410</field>
+            <field name="user_likes" eval="True"/>
+            <field name="sandbox_comments_json">[{"id": "c8", "author_name": "Mikkel Korsgaard", "author_avatar_url": "/social/static/src/img/demo_avatar_user2.png", "message": "That terracotta glaze tone is spot on!", "created_label": "2 hours ago", "likes_count": 4, "user_likes": true, "is_editable": false, "attachment_url": "", "replies": []}]</field>
+        </record>
+        <record id="demo_stream_post_8_att_1" model="social.stream.post.attachment">
+            <field name="stream_post_id" ref="demo_stream_post_8"/>
+            <field name="attachment_content_type">image</field>
+            <field name="content_url">/social/static/src/img/demo_ceramic_cup.png</field>
+            <field name="thumbnail_url">/social/static/src/img/demo_ceramic_cup.png</field>
+        </record>
+
+        <record id="demo_stream_post_9" model="social.stream.post">
+            <field name="stream_id" ref="demo_stream_gallery"/>
+            <field name="author_name">nordiccraft.studio</field>
+            <field name="author_avatar_url">/social/static/src/img/demo_avatar_studio.png</field>
+            <field name="message">Morning light on our oak studio desk prototype — balanced proportions for quiet deep work. #oakfurniture #interior</field>
+            <field name="published_date" eval="(DateTime.now() - timedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')"/>
+            <field name="likes_count">184</field>
+            <field name="comments_count">0</field>
+            <field name="shares_count">0</field>
+            <field name="views_count">4260</field>
+            <field name="user_likes" eval="False"/>
+        </record>
+        <record id="demo_stream_post_9_att_1" model="social.stream.post.attachment">
+            <field name="stream_post_id" ref="demo_stream_post_9"/>
+            <field name="attachment_content_type">image</field>
+            <field name="content_url">/social/static/src/img/demo_studio_desk.png</field>
+            <field name="thumbnail_url">/social/static/src/img/demo_studio_desk.png</field>
+        </record>
+
+        <!-- UTM Campaigns (using built-in utm.campaign_stage_1 'Schedule' and utm.campaign_stage_2 'Design') -->
+        <record id="demo_campaign_autumn" model="utm.campaign">
+            <field name="name">Autumn Studio Collection</field>
+            <field name="title">Autumn Studio Collection</field>
+            <field name="stage_id" ref="utm.campaign_stage_2"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="color">2</field>
+        </record>
+
+        <record id="demo_campaign_summit" model="utm.campaign">
+            <field name="name">Annual Makers Summit</field>
+            <field name="title">Annual Makers Summit</field>
+            <field name="stage_id" ref="utm.campaign_stage_1"/>
+            <field name="user_id" ref="base.user_admin"/>
+            <field name="color">4</field>
+        </record>
+
+        <!-- 5 Social Posts Across Draft, Scheduled, Posted & Partial Failure -->
+        <!-- 1. Draft Post (Unified Mode with Live Preview & Split-Per-Network showcase) -->
+        <record id="demo_post_draft" model="social.post">
+            <field name="state">draft</field>
+            <field name="utm_campaign_id" ref="demo_campaign_autumn"/>
+            <field name="scheduled_date" eval="(DateTime.now() + timedelta(days=10)).strftime('%Y-%m-%d 10:35:00')"/>
+            <field name="account_ids" eval="[(6, 0, [ref('demo_account_community'), ref('demo_account_microblog'), ref('demo_account_network')])]"/>
+            <field name="message">Preview our new studio desk &amp; brass lamp pairing ahead of the Autumn Studio Collection release! Browse lookbook notes at https://nordiccraft.example/lookbook #nordiccraft #studiodesign</field>
+            <field name="image_ids" eval="[(6, 0, [ref('demo_post_image_desk'), ref('demo_post_image_lamp')])]"/>
+            <field name="first_comment">Let us know which oak finish you prefer — natural matte oil or smoked walnut!</field>
+            <field name="is_split_per_media" eval="False"/>
+        </record>
+
+        <!-- 2. Posted Post (Full Success with Engagement Smart Buttons & Live Post Grid) -->
+        <record id="demo_post_posted" model="social.post">
+            <field name="state">posted</field>
+            <field name="utm_campaign_id" ref="demo_campaign_autumn"/>
+            <field name="published_date" eval="(DateTime.now() - timedelta(days=1)).strftime('%Y-%m-%d 07:35:00')"/>
+            <field name="account_ids" eval="[(6, 0, [ref('demo_account_community'), ref('demo_account_microblog'), ref('demo_account_network')])]"/>
+            <field name="message">Our Autumn Studio Collection is officially open! Hand-built desks, warm brass lighting, and ceramics ready to ship: https://nordiccraft.example/autumn #nordiccraft</field>
+            <field name="image_ids" eval="[(6, 0, [ref('demo_post_image_desk'), ref('demo_post_image_lamp'), ref('demo_post_image_cup')])]"/>
+            <field name="is_split_per_media" eval="False"/>
+        </record>
+
+        <record id="demo_live_post_1" model="social.live.post">
+            <field name="post_id" ref="demo_post_posted"/>
+            <field name="account_id" ref="demo_account_community"/>
+            <field name="state">posted</field>
+            <field name="likes_count">124</field>
+            <field name="comments_count">18</field>
+            <field name="shares_count">31</field>
+        </record>
+        <record id="demo_live_post_2" model="social.live.post">
+            <field name="post_id" ref="demo_post_posted"/>
+            <field name="account_id" ref="demo_account_microblog"/>
+            <field name="state">posted</field>
+            <field name="likes_count">64</field>
+            <field name="comments_count">9</field>
+            <field name="shares_count">22</field>
+        </record>
+        <record id="demo_live_post_3" model="social.live.post">
+            <field name="post_id" ref="demo_post_posted"/>
+            <field name="account_id" ref="demo_account_network"/>
+            <field name="state">posted</field>
+            <field name="likes_count">78</field>
+            <field name="comments_count">11</field>
+            <field name="shares_count">24</field>
+        </record>
+
+        <!-- Link demo_stream_post_1 to demo_live_post_1 so Feed Posts smart button works -->
+        <record id="demo_stream_post_1" model="social.stream.post">
+            <field name="live_post_id" ref="demo_live_post_1"/>
+        </record>
+
+        <!-- Link Tracker + Sample Clicks on demo_post_posted -->
+        <record id="demo_link_tracker_autumn" model="link.tracker">
+            <field name="url">https://nordiccraft.example/autumn</field>
+            <field name="title">Autumn Studio Collection</field>
+            <field name="campaign_id" ref="demo_campaign_autumn"/>
+            <field name="medium_id" ref="utm_medium_social_media"/>
+            <field name="utm_reference" eval="'social.post,%s' % ref('demo_post_posted')"/>
+        </record>
+        <record id="demo_link_click_1" model="link.tracker.click">
+            <field name="link_id" ref="demo_link_tracker_autumn"/>
+            <field name="campaign_id" ref="demo_campaign_autumn"/>
+            <field name="ip">198.51.100.11</field>
+        </record>
+        <record id="demo_link_click_2" model="link.tracker.click">
+            <field name="link_id" ref="demo_link_tracker_autumn"/>
+            <field name="campaign_id" ref="demo_campaign_autumn"/>
+            <field name="ip">198.51.100.22</field>
+        </record>
+        <record id="demo_link_click_3" model="link.tracker.click">
+            <field name="link_id" ref="demo_link_tracker_autumn"/>
+            <field name="campaign_id" ref="demo_campaign_autumn"/>
+            <field name="ip">198.51.100.33</field>
+        </record>
+
+        <!-- 3. Partially Failed Posted Post (Screen 09) -->
+        <record id="demo_post_failed" model="social.post">
+            <field name="state">posted</field>
+            <field name="utm_campaign_id" ref="demo_campaign_autumn"/>
+            <field name="published_date" eval="(DateTime.now() - timedelta(days=3)).strftime('%Y-%m-%d 14:15:00')"/>
+            <field name="account_ids" eval="[(6, 0, [ref('demo_account_community'), ref('demo_account_microblog')])]"/>
+            <field name="message">Weekend open studio doors open at 10:00 AM! Stop by for freshly brewed coffee and material samples. #openstudio #nordiccraft</field>
+            <field name="image_ids" eval="[(6, 0, [ref('demo_post_image_cup')])]"/>
+            <field name="is_split_per_media" eval="False"/>
+        </record>
+
+        <record id="demo_live_post_failed_ok" model="social.live.post">
+            <field name="post_id" ref="demo_post_failed"/>
+            <field name="account_id" ref="demo_account_community"/>
+            <field name="state">posted</field>
+            <field name="likes_count">58</field>
+            <field name="comments_count">6</field>
+            <field name="shares_count">9</field>
+        </record>
+        <record id="demo_live_post_failed_err" model="social.live.post">
+            <field name="post_id" ref="demo_post_failed"/>
+            <field name="account_id" ref="demo_account_microblog"/>
+            <field name="state">failed</field>
+            <field name="failure_reason">Temporary rate limit reached while publishing to [Microblog] Nordic Craft. Please retry publishing in a few minutes.</field>
+        </record>
+
+        <!-- 4. Scheduled Post 1 -->
+        <record id="demo_post_scheduled_1" model="social.post">
+            <field name="state">scheduled</field>
+            <field name="utm_campaign_id" ref="demo_campaign_autumn"/>
+            <field name="scheduled_date" eval="(DateTime.now() + timedelta(days=3)).strftime('%Y-%m-%d 09:00:00')"/>
+            <field name="account_ids" eval="[(6, 0, [ref('demo_account_community'), ref('demo_account_gallery')])]"/>
+            <field name="message">Stoneware glazing journal: see how raw iron clay transforms through our two-stage firing process. #ceramics #nordiccraft</field>
+            <field name="image_ids" eval="[(6, 0, [ref('demo_post_image_cup')])]"/>
+            <field name="is_split_per_media" eval="False"/>
+        </record>
+
+        <!-- 5. Scheduled Post 2 (Annual Makers Summit campaign) -->
+        <record id="demo_post_scheduled_2" model="social.post">
+            <field name="state">scheduled</field>
+            <field name="utm_campaign_id" ref="demo_campaign_summit"/>
+            <field name="scheduled_date" eval="(DateTime.now() + timedelta(days=7)).strftime('%Y-%m-%d 11:30:00')"/>
+            <field name="account_ids" eval="[(6, 0, [ref('demo_account_microblog'), ref('demo_account_network')])]"/>
+            <field name="message">Speaker lineup announced for the Annual Makers Summit! Join workshops on circular timber &amp; studio lighting: https://nordiccraft.example/summit #makerssummit</field>
+            <field name="image_ids" eval="[(6, 0, [ref('demo_post_image_lamp')])]"/>
+            <field name="is_split_per_media" eval="False"/>
+        </record>
+
+        <!-- Demo Live Chat Channel connected to Community Page account -->
+        <record id="demo_livechat_channel_social" model="im_livechat.channel">
+            <field name="name">Support</field>
+            <field name="user_ids" eval="[(4, ref('base.user_admin'))]"/>
+            <field name="social_away_message">Thanks for reaching out to Nordic Craft Studio! Our team is currently offline and will reply as soon as we return.</field>
+        </record>
+        <record id="demo_account_community" model="social.account">
+            <field name="livechat_channel_id" ref="demo_livechat_channel_social"/>
+        </record>
+
+        <!-- Assign demo streams & posts ownership to Admin and seed demo Chatter entries -->
+        <function model="social.stream" name="_assign_demo_owner">
+            <value eval="[ref('demo_stream_community'), ref('demo_stream_microblog'), ref('demo_stream_network'), ref('demo_stream_gallery')]"/>
+            <value eval="[ref('demo_post_draft'), ref('demo_post_posted'), ref('demo_post_failed'), ref('demo_post_scheduled_1'), ref('demo_post_scheduled_2')]"/>
+            <value eval="ref('demo_post_posted')"/>
+            <value eval="ref('demo_post_failed')"/>
+        </function>
+    </data>
+</odoo>

@@ -1,0 +1,108 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Scheduled Job: Hourly publishing of due social posts -->
+        <record id="ir_cron_post_scheduled" model="ir.cron">
+            <field name="name">Social: Publish Scheduled Posts</field>
+            <field name="model_id" ref="model_social_post"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_publish_scheduled()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <!-- Enable Social Media Clicks KPI on default Digest -->
+        <record id="digest.digest_digest_default" model="digest.digest">
+            <field name="kpi_nbr_of_clicks" eval="True"/>
+        </record>
+
+        <!-- UTM Medium for Social Marketing -->
+        <record id="utm_medium_social_media" model="utm.medium">
+            <field name="name">Social Media</field>
+        </record>
+
+        <!-- Built-in Clean-Room Sandbox Social Media Channels -->
+        <record id="social_media_sandbox_community" model="social.media">
+            <field name="name">Community Page</field>
+            <field name="media_description">Publish stories, photo albums, and live updates to your community page.</field>
+            <field name="media_type">sandbox_community</field>
+            <field name="image" type="bytes" file="social/static/src/img/channel_community.png"/>
+            <field name="max_post_length">63206</field>
+            <field name="has_streams" eval="True"/>
+            <field name="can_link_accounts" eval="True"/>
+            <field name="has_livechat" eval="True"/>
+        </record>
+
+        <record id="social_media_sandbox_microblog" model="social.media">
+            <field name="name">Microblog</field>
+            <field name="media_description">Share concise announcements, track keywords, and join fast threads.</field>
+            <field name="media_type">sandbox_microblog</field>
+            <field name="image" type="bytes" file="social/static/src/img/channel_microblog.png"/>
+            <field name="max_post_length">280</field>
+            <field name="has_streams" eval="True"/>
+            <field name="can_link_accounts" eval="True"/>
+            <field name="has_livechat" eval="False"/>
+        </record>
+
+        <record id="social_media_sandbox_network" model="social.media">
+            <field name="name">Pro Network</field>
+            <field name="media_description">Reach professional audiences with company news and editorial highlights.</field>
+            <field name="media_type">sandbox_network</field>
+            <field name="image" type="bytes" file="social/static/src/img/channel_network.png"/>
+            <field name="max_post_length">3000</field>
+            <field name="has_streams" eval="True"/>
+            <field name="can_link_accounts" eval="True"/>
+            <field name="has_livechat" eval="False"/>
+        </record>
+
+        <record id="social_media_sandbox_gallery" model="social.media">
+            <field name="name">Photo Gallery</field>
+            <field name="media_description">Showcase visual portfolios, studio photography, and lookbooks.</field>
+            <field name="media_type">sandbox_gallery</field>
+            <field name="image" type="bytes" file="social/static/src/img/channel_gallery.png"/>
+            <field name="max_post_length">2200</field>
+            <field name="has_streams" eval="True"/>
+            <field name="can_link_accounts" eval="True"/>
+            <field name="has_livechat" eval="False"/>
+        </record>
+
+        <!-- Stream Types for Built-in Sandbox Channels -->
+        <record id="stream_type_sandbox_community_posts" model="social.stream.type">
+            <field name="name">Page Posts</field>
+            <field name="stream_type">sandbox_community_posts</field>
+            <field name="media_id" ref="social_media_sandbox_community"/>
+        </record>
+
+        <record id="stream_type_sandbox_community_mentions" model="social.stream.type">
+            <field name="name">Mentions</field>
+            <field name="stream_type">sandbox_community_mentions</field>
+            <field name="media_id" ref="social_media_sandbox_community"/>
+        </record>
+
+        <record id="stream_type_sandbox_microblog_posts" model="social.stream.type">
+            <field name="name">Account Posts</field>
+            <field name="stream_type">sandbox_microblog_posts</field>
+            <field name="media_id" ref="social_media_sandbox_microblog"/>
+        </record>
+
+        <record id="stream_type_sandbox_microblog_keyword" model="social.stream.type">
+            <field name="name">Keyword</field>
+            <field name="stream_type">sandbox_microblog_keyword</field>
+            <field name="media_id" ref="social_media_sandbox_microblog"/>
+        </record>
+
+        <record id="stream_type_sandbox_network_posts" model="social.stream.type">
+            <field name="name">Posts</field>
+            <field name="stream_type">sandbox_network_posts</field>
+            <field name="media_id" ref="social_media_sandbox_network"/>
+        </record>
+
+        <record id="stream_type_sandbox_gallery_posts" model="social.stream.type">
+            <field name="name">Gallery Posts</field>
+            <field name="stream_type">sandbox_gallery_posts</field>
+            <field name="media_id" ref="social_media_sandbox_gallery"/>
+        </record>
+    </data>
+</odoo>

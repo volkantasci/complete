@@ -1,0 +1,617 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+:root {
+    --Social__surface-canvas: #f9fafb;
+    --Social__surface-card: #ffffff;
+    --Social__surface-inset: #f3f4f6;
+    --Social__surface-preview: #eef1f5;
+    --Social__border-subtle: #dee2e6;
+    --Social__accent-link: #017e84;
+    --Social__accent-plum: #714b67;
+    --Social__likes-background-color: transparent;
+    --Social__likes-color: #495057;
+    --Social__likes-border-color: #ced4da;
+    --Social__likes-background-color--active: rgba(113, 75, 103, 0.12);
+    --Social__likes-color--active: #714b67;
+    --Social__likes-border-color--active: #714b67;
+}
+
+/* ==========================================================================
+   Feed Dashboard Workspace, Sticky KPI Strip & Multi-Column Streams
+   ========================================================================== */
+
+.o_social_feed_workspace {
+    height: 100%;
+    background-color: var(--Social__surface-canvas);
+}
+
+.o_social_new_content_banner {
+    cursor: pointer;
+    z-index: 5;
+}
+
+.o_social_spin {
+    display: inline-block;
+    animation: o_social_rotate 0.85s linear infinite;
+}
+
+@keyframes o_social_rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.o_social_kpi_strip {
+    background-color: var(--Social__surface-card);
+    border-top: 1px solid var(--Social__border-subtle);
+    border-bottom: 1px solid var(--Social__border-subtle);
+    position: sticky;
+    top: 0;
+    z-index: 4;
+    scrollbar-width: thin;
+}
+
+.o_social_kpi_card {
+    min-width: 268px;
+    max-width: 340px;
+    flex: 1 0 268px;
+    background-color: var(--Social__surface-card);
+}
+
+.o_social_kpi_account_name {
+    max-width: 175px;
+}
+
+.o_social_insights_link,
+.o_social_add_stream_cell,
+.o_social_stream_post_author,
+.o_social_formatted_link,
+.o_social_formatted_hashtag,
+.o_social_formatted_mention,
+.o_social_split_options_btn,
+.o_social_campaign_posts_link,
+.o_social_comment_author,
+.o_social_comment_actions .btn-link {
+    color: var(--Social__accent-link);
+}
+
+.o_social_add_stream_cell {
+    min-width: 88px;
+    background-color: var(--Social__surface-card);
+    border-radius: 0;
+
+    &:hover {
+        background-color: var(--Social__surface-inset);
+    }
+}
+
+.o_social_kpi_metric {
+    min-width: 68px;
+}
+
+.o_social_kpi_trend {
+    font-size: 0.75rem;
+    line-height: 1.1;
+    margin-top: 2px;
+}
+
+/* Stream Columns (310px horizontal columns on desktop) */
+.o_social_stream_post_kanban {
+    .o_kanban_renderer.o_kanban_grouped {
+        background-color: var(--Social__surface-canvas);
+        padding: 12px 16px;
+        gap: 16px;
+        overflow-x: auto;
+        flex: 1 1 auto;
+    }
+
+    .o_kanban_group {
+        width: 310px;
+        min-width: 310px;
+        max-width: 310px;
+        flex: 0 0 310px;
+        background-color: var(--Social__surface-canvas);
+        padding: 0 4px;
+    }
+
+    .o_kanban_header_title {
+        display: flex;
+        align-items: center;
+    }
+
+    .o_kanban_record {
+        width: 100%;
+        margin: 0 0 12px 0;
+        border-radius: var(--border-radius-lg, 0.5rem);
+        background-color: var(--Social__surface-card);
+        border: 1px solid var(--Social__border-subtle);
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        cursor: pointer;
+        transition: box-shadow 0.15s ease;
+
+        &:hover {
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+    }
+}
+
+/* Empty State Onboarding */
+.o_social_empty_state {
+    background-color: var(--Social__surface-card);
+    min-height: calc(100vh - 110px);
+
+    .o_social_empty_subtitle {
+        max-width: 460px;
+    }
+}
+
+/* Clamp helpers */
+.o_social_clamp_3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.o_social_clamp_4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.o_social_clamp_6 {
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Link Preview Box */
+.o_social_link_preview {
+    background-color: var(--Social__surface-inset);
+    border: 1px solid var(--Social__border-subtle);
+    color: inherit;
+
+    &:hover {
+        filter: brightness(0.98);
+    }
+}
+
+/* Media Strip & +N Overflow Lightbox Badge */
+.o_social_media_strip_single .o_social_media_strip_tile {
+    height: 185px;
+    overflow: hidden;
+}
+
+.o_social_media_strip_double .o_social_media_strip_tile {
+    height: 138px;
+    overflow: hidden;
+}
+
+.o_social_media_more_overlay,
+.o_social_preview_more_badge {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 20, 30, 0.58);
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Like Reaction Pill */
+.o_social_like_pill {
+    background-color: var(--Social__likes-background-color);
+    color: var(--Social__likes-color);
+    border: 1px solid var(--Social__likes-border-color);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.78rem;
+    line-height: 1.3;
+
+    &.o_social_liked {
+        background-color: var(--Social__likes-background-color--active);
+        color: var(--Social__likes-color--active);
+        border-color: var(--Social__likes-border-color--active);
+        font-weight: 600;
+    }
+}
+
+/* ==========================================================================
+   Dialogs: Add Stream, Comments & Media Carousel
+   ========================================================================== */
+
+.o_social_media_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.o_social_media_tile_btn {
+    height: 112px;
+    background-color: var(--Social__surface-card);
+    border-color: var(--Social__border-subtle);
+    color: inherit;
+    padding: 12px 8px;
+    transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+
+    &:hover {
+        border-color: var(--Social__accent-plum);
+        box-shadow: 0 3px 10px rgba(113, 75, 103, 0.14);
+        transform: translateY(-1px);
+    }
+}
+
+.o_social_account_row {
+    .o_social_account_remove_btn {
+        opacity: 0;
+        transition: opacity 0.15s ease;
+    }
+
+    &:hover .o_social_account_remove_btn,
+    &:focus-within .o_social_account_remove_btn {
+        opacity: 1;
+    }
+}
+
+.o_social_comments_dialog .modal-body {
+    padding: 0;
+}
+
+.o_social_comments_post_section,
+.o_social_comments_composer_section {
+    background-color: var(--Social__surface-card);
+}
+
+.o_social_comments_original_message {
+    max-height: 160px;
+    overflow-y: auto;
+}
+
+.o_social_comments_list_section {
+    background-color: var(--Social__surface-inset);
+    max-height: 46vh;
+    overflow-y: auto;
+}
+
+.o_social_comment_input_box:focus-within {
+    border-color: var(--Social__accent-link) !important;
+    box-shadow: 0 0 0 2px rgba(1, 126, 132, 0.14);
+}
+
+.o_social_remove_preview_btn {
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(30%, -30%);
+}
+
+.o_social_comment_like_badge {
+    background-color: var(--Social__surface-card);
+    color: var(--Social__likes-color);
+    border: 1px solid var(--Social__border-subtle);
+    font-size: 0.72rem;
+
+    &.o_social_liked {
+        background-color: var(--Social__likes-background-color--active);
+        color: var(--Social__likes-color--active);
+        border-color: var(--Social__likes-border-color--active);
+    }
+}
+
+/* Media Carousel Lightbox (85vh) */
+.o_social_media_carousel_dialog {
+    min-height: 80vh;
+
+    .modal-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 76vh;
+        background-color: var(--Social__surface-canvas);
+    }
+}
+
+.o_social_carousel_media {
+    max-height: 68vh;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.o_social_carousel_nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: rgba(20, 24, 34, 0.68);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:hover {
+        background: rgba(20, 24, 34, 0.9);
+        color: #ffffff;
+    }
+}
+
+.o_social_carousel_prev {
+    left: 12px;
+}
+
+.o_social_carousel_next {
+    right: 12px;
+}
+
+.o_social_carousel_indicator {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    border: 0;
+    background-color: #adb5bd;
+    padding: 0;
+
+    &.active {
+        background-color: var(--Social__accent-plum);
+    }
+}
+
+/* ==========================================================================
+   Post Composer, Preview Panel & Live Posts Grid
+   ========================================================================== */
+
+.o_social_section_heading {
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--Social__border-subtle);
+    padding-bottom: 4px;
+}
+
+.o_social_message_box {
+    background-color: var(--Social__surface-card);
+    overflow: hidden;
+
+    &:focus-within {
+        border-color: var(--Social__accent-plum) !important;
+    }
+}
+
+.o_social_message_textarea_host {
+    width: 100%;
+}
+
+.o_social_message_textarea {
+    resize: vertical;
+    min-height: 104px;
+    background-color: transparent;
+}
+
+.o_social_message_toolbar {
+    background-color: var(--Social__surface-inset);
+}
+
+/* Compact horizontal media tiles inside Post Composer */
+.o_social_media_viewer_field {
+    .o_kanban_renderer.o_kanban_ungrouped {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 10px !important;
+        padding: 4px 0 !important;
+    }
+
+    .o_kanban_record.o_social_media_tile,
+    .o_kanban_record.o-kanban-button-new {
+        flex: 0 0 132px !important;
+        width: 132px !important;
+        max-width: 132px !important;
+        min-height: 136px !important;
+        margin: 0 !important;
+        border-radius: 6px;
+    }
+
+    .o_social_media_tile {
+        .o_field_x2_many_image,
+        .o_field_x2_many_image > div {
+            width: 100%;
+            display: block !important;
+        }
+
+        img {
+            width: 100% !important;
+            height: 106px !important;
+            object-fit: cover !important;
+        }
+    }
+
+    .o_kanban_ghost {
+        display: none !important;
+    }
+}
+
+.o_social_preview_panel {
+    background-color: var(--Social__surface-preview);
+    min-height: 420px;
+    min-width: 0;
+    overflow: hidden;
+
+    .o_field_widget,
+    .o_field_social_post_preview,
+    .o_readonly {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        display: block;
+    }
+}
+
+.o_social_preview_card {
+    background-color: var(--Social__surface-card);
+    border-color: var(--Social__border-subtle);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.o_social_preview_media_grid > div {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.o_social_empty_preview {
+    min-height: 300px;
+
+    .o_social_empty_preview_icon {
+        font-size: 2.25rem;
+        opacity: 0.45;
+    }
+}
+
+/* Status Badges */
+.o_social_badge_draft {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+.o_social_badge_scheduled {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.o_social_badge_posted {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.o_social_badge_failed {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+/* Posts Kanban Cards */
+.o_social_post_kanban {
+    .o_kanban_record {
+        border-radius: var(--border-radius-lg, 0.5rem);
+        background-color: var(--Social__surface-card);
+        border: 1px solid var(--Social__border-subtle);
+    }
+
+    .o_social_post_card_metrics {
+        background-color: var(--Social__surface-inset);
+    }
+
+    .o_social_metric_row + .o_social_metric_row {
+        border-top: 1px solid var(--Social__border-subtle);
+    }
+}
+
+/* Live Posts 2-Column Grid inside Posted Form */
+.o_social_live_post_kanban {
+    .o_kanban_renderer.o_kanban_ungrouped {
+        display: grid !important;
+        grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+        gap: 14px;
+        padding: 0;
+    }
+
+    .o_kanban_record {
+        width: 100% !important;
+        margin: 0 !important;
+        border-radius: var(--border-radius-lg, 0.5rem);
+        background-color: var(--Social__surface-card);
+        border: 1px solid var(--Social__border-subtle);
+    }
+
+    .o_kanban_ghost {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   Posts Calendar Pills
+   ========================================================================== */
+
+.o_social_cal_event {
+    border: none !important;
+    border-radius: 4px !important;
+    padding: 1px 4px !important;
+
+    .fc-bg,
+    .fc-daygrid-event-dot {
+        display: none !important;
+    }
+
+    &.o_event_dot::before {
+        display: none !important;
+    }
+}
+
+.o_social_cal_posted {
+    background-color: #28a745 !important;
+    color: #ffffff !important;
+
+    .o_event_title {
+        color: #ffffff !important;
+    }
+}
+
+.o_social_cal_scheduled {
+    background-color: #17a2b8 !important;
+    color: #ffffff !important;
+
+    .o_event_title {
+        color: #ffffff !important;
+    }
+}
+
+.o_social_cal_draft {
+    background-color: #dee2e6 !important;
+    color: #212529 !important;
+
+    .o_event_title {
+        color: #212529 !important;
+    }
+}
+
+.o_social_cal_failed {
+    background-color: #dc3545 !important;
+    color: #ffffff !important;
+
+    .o_event_title {
+        color: #ffffff !important;
+    }
+}
+
+/* ==========================================================================
+   Responsive Mobile Touch Refinements (< 768px)
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+    .o_social_kpi_card {
+        min-width: 248px;
+        flex: 0 0 248px;
+    }
+
+    .o_social_stream_post_kanban .o_kanban_group {
+        width: 84vw;
+        min-width: 84vw;
+        max-width: 320px;
+        flex: 0 0 84vw;
+    }
+
+    .o_social_preview_panel {
+        margin-top: 16px;
+        border-radius: var(--border-radius-lg, 0.5rem);
+    }
+}

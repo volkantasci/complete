@@ -1,0 +1,75 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="complete_social_stream_search">
+        <field name="name">Complete Social Stream Search</field>
+        <field name="model">social.stream</field>
+        <field name="arch" type="xml">
+            <search string="Social Streams">
+                <field name="name"/>
+                <field name="media_id"/>
+                <field name="account_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <group>
+                    <filter string="Social Media" name="group_by_media" context="{'group_by': 'media_id'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_stream_list">
+        <field name="name">Complete Social Stream List</field>
+        <field name="model">social.stream</field>
+        <field name="arch" type="xml">
+            <list create="0" string="Social Streams">
+                <field widget="handle" name="sequence"/>
+                <field name="media_id"/>
+                <field name="name"/>
+                <field name="stream_type_id" string="Type"/>
+                <field name="create_uid" string="Created by" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_stream_form">
+        <field name="name">Complete Social Stream Form</field>
+        <field name="model">social.stream</field>
+        <field name="arch" type="xml">
+            <form string="Social Stream">
+                <sheet>
+                    <group>
+                        <field invisible="1" name="media_id"/>
+                        <field invisible="1" name="stream_type_type"/>
+                        <field name="account_id"
+                               readonly="context.get('default_account_id')"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="stream_type_id"
+                               options="{'no_create': True, 'no_open': True}"
+                               domain="[('media_id', '=', media_id)]"/>
+                        <field name="search_keyword"
+                               placeholder="e.g. #nordiccraft"
+                               invisible="stream_type_type != 'sandbox_microblog_keyword'"/>
+                        <field name="name" placeholder="Optional custom stream title"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_social_stream">
+        <field name="name">Social Streams</field>
+        <field name="view_mode">list,form</field>
+        <field name="res_model">social.stream</field>
+        <field name="search_view_id" ref="complete_social_stream_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No streams configured yet
+            </p>
+            <p>
+                Add streams from the Feed dashboard using the + Add button.
+            </p>
+        </field>
+    </record>
+</odoo>

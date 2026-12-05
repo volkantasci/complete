@@ -1,0 +1,80 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+:root {
+    --Social__surface-canvas: #1b1d26;
+    --Social__surface-card: #262a36;
+    --Social__surface-inset: #1f222d;
+    --Social__surface-preview: #181a22;
+    --Social__border-subtle: #383d4d;
+    --Social__accent-link: #38c2c8;
+    --Social__accent-plum: #9c6b90;
+    --Social__likes-background-color: transparent;
+    --Social__likes-color: #d6dae4;
+    --Social__likes-border-color: #4b5266;
+    --Social__likes-background-color--active: #714b67;
+    --Social__likes-color--active: #ffffff;
+    --Social__likes-border-color--active: #9c6b90;
+}
+
+.o_social_preview_card {
+    background-color: #111319;
+    color: #eef1f6;
+}
+
+.o_social_badge_draft {
+    background-color: #363b4b;
+    color: #dce0ea;
+}
+
+.o_social_badge_scheduled {
+    background-color: #164857;
+    color: #bcecf5;
+}
+
+.o_social_badge_posted {
+    background-color: #194d32;
+    color: #baf0cf;
+}
+
+.o_social_badge_failed {
+    background-color: #5e1d26;
+    color: #ffc5cc;
+}
+
+/* Dark Mode Calendar Pills: high-contrast dark text on bright pills */
+.o_social_cal_posted {
+    background-color: #46c96c !important;
+    color: #0e1410 !important;
+
+    .o_event_title {
+        color: #0e1410 !important;
+    }
+}
+
+.o_social_cal_scheduled {
+    background-color: #3dc5dc !important;
+    color: #0a171a !important;
+
+    .o_event_title {
+        color: #0a171a !important;
+    }
+}
+
+.o_social_cal_draft {
+    background-color: #454b5e !important;
+    color: #f1f3f8 !important;
+
+    .o_event_title {
+        color: #f1f3f8 !important;
+    }
+}
+
+.o_social_cal_failed {
+    background-color: #f06a78 !important;
+    color: #1a0b0d !important;
+
+    .o_event_title {
+        color: #1a0b0d !important;
+    }
+}
