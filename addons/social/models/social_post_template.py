@@ -448,7 +448,7 @@ class CompleteSocialPostTemplate(models.Model):
             Markup(
                 '<div class="o_social_preview_footer border-top mt-2 pt-2 d-flex '
                 'justify-content-between align-items-center text-muted small">'
-                "<span>1 Comment</span>"
+                '<span class="text-nowrap flex-shrink-0">1 Comment</span>'
                 '<span class="text-truncate ms-2">%s</span>'
                 "</div>"
             )

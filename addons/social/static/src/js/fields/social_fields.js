@@ -382,7 +382,21 @@ export class SocialMany2ManyImagesField extends Component {
     get imageUrls() {
         const list = this.props.record.data[this.props.name];
         const ids = list?.currentIds || [];
-        return ids.map((id) => `/web/image/social.post.image/${id}/raw`);
+        if (ids.length) {
+            return ids.map((id) => `/web/image/social.post.image/${id}/raw`);
+        }
+        const rawJson = this.props.record.data.image_urls;
+        if (rawJson && rawJson !== "[]") {
+            try {
+                const parsed = JSON.parse(rawJson);
+                if (Array.isArray(parsed)) {
+                    return parsed;
+                }
+            } catch {
+                // ignore malformed JSON
+            }
+        }
+        return [];
     }
 
     get visibleUrls() {

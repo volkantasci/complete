@@ -69,6 +69,8 @@
                             <field name="has_post_errors" readonly="1"/>
                             <field name="display_message"/>
                             <field name="media_ids"/>
+                            <field name="image_ids"/>
+                            <field name="image_urls"/>
                             <field name="click_count"/>
                             <field name="likes_count"/>
                             <field name="comments_count" readonly="1"/>
@@ -96,6 +98,7 @@
                                         <div class="o_social_clamp_4">
                                             <field widget="social_post_formatter" name="display_message"/>
                                         </div>
+                                        <field name="image_ids" widget="social_many2many_images"/>
                                     </div>
                                     <div class="o_social_post_card_metrics border-top small">
                                         <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
@@ -113,6 +116,23 @@
                                         <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
                                             <span class="text-muted">Shares</span>
                                             <span class="fw-semibold"><t t-out="record.shares_count.raw_value"/></span>
+                                        </div>
+                                        <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                            <t t-if="record.state.raw_value == 'posted'">
+                                                <span class="text-muted">Posted</span>
+                                                <span class="fw-semibold">
+                                                    <field name="published_date" options="{'show_time': False}"/>
+                                                </span>
+                                            </t>
+                                            <t t-else="">
+                                                <span class="text-muted">Scheduled</span>
+                                                <span class="fw-semibold">
+                                                    <t t-if="record.scheduled_date.raw_value">
+                                                        <field name="scheduled_date" options="{'show_time': False}"/>
+                                                    </t>
+                                                    <t t-else="">-</t>
+                                                </span>
+                                            </t>
                                         </div>
                                     </div>
                                     </div>

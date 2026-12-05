@@ -14,6 +14,7 @@ import { KanbanController } from "@web/views/kanban/kanban_controller";
 import { KanbanRecord } from "@web/views/kanban/kanban_record";
 import { KanbanRenderer } from "@web/views/kanban/kanban_renderer";
 import { kanbanView } from "@web/views/kanban/kanban_view";
+import { FormViewDialog } from "@web/views/view_dialogs/form_view_dialog";
 
 import { AddStreamDialog } from "../dialogs/add_stream_dialog";
 import { MediaCarouselDialog } from "../dialogs/media_carousel_dialog";
@@ -220,6 +221,7 @@ export class CompleteFeedKanbanRenderer extends KanbanRenderer {
         super.setup();
         this.orm = useService("orm");
         this.streamMediaMap = {};
+        this._refreshingStreamMap = false;
 
         onWillStart(async () => {
             await this._loadStreamMediaMap();
@@ -250,10 +252,14 @@ export class CompleteFeedKanbanRenderer extends KanbanRenderer {
             return;
         }
         const groups = this.props.list.groups || [];
+        let missingStreamMeta = false;
         for (const group of groups) {
             const streamId = group.value;
             const mediaId = this.streamMediaMap[streamId];
             if (!mediaId) {
+                if (streamId) {
+                    missingStreamMeta = true;
+                }
                 continue;
             }
             const colEl = root.querySelector(`.o_kanban_group[data-id="${group.id}"]`);
@@ -271,6 +277,14 @@ export class CompleteFeedKanbanRenderer extends KanbanRenderer {
             img.height = 20;
             img.className = "o_social_stream_header_icon rounded me-2 flex-shrink-0";
             titleEl.prepend(img);
+        }
+        if (missingStreamMeta && !this._refreshingStreamMap) {
+            this._refreshingStreamMap = true;
+            this._loadStreamMediaMap()
+                .then(() => this._decorateStreamHeaders())
+                .finally(() => {
+                    this._refreshingStreamMap = false;
+                });
         }
     }
 }
@@ -386,15 +400,48 @@ export class CompleteFeedKanbanController extends KanbanController {
         }
         this.dialog.add(AddStreamDialog, {
             isSocialManager: this.socialState.isSocialManager,
-            onStreamAdded: async (hasPosts) => {
-                const updatedAccounts = await this.orm.call("social.account", "fetch_statistics", []);
-                this.socialState.accounts = updatedAccounts || [];
-                if (hasPosts) {
-                    await this.model.load();
-                }
+            onSelectExistingAccount: (account) => {
+                this.openAddStreamForm(account);
             },
             onAccountsChanged: async () => {
                 const updatedAccounts = await this.orm.call("social.account", "fetch_statistics", []);
+                this.socialState.accounts = updatedAccounts || [];
+                await this.model.load();
+            },
+        });
+    }
+
+    openAddStreamForm(account) {
+        const mediaId = Array.isArray(account.media_id) ? account.media_id[0] : account.media_id;
+        this.dialog.add(FormViewDialog, {
+            resModel: "social.stream",
+            title: _t("Add a Stream"),
+            context: {
+                default_account_id: account.id,
+                default_media_id: mediaId,
+            },
+            onRecordSaved: async (record) => {
+                const streamId = record.resId;
+                let hasPosts = false;
+                if (streamId) {
+                    const rows = await this.orm.read("social.stream", [streamId], [
+                        "stream_post_ids",
+                    ]);
+                    hasPosts = Boolean(rows[0]?.stream_post_ids?.length);
+                }
+                if (!hasPosts) {
+                    this.notification.add(
+                        _t(
+                            "Stream created! It will appear in your Feed automatically as soon as posts arrive."
+                        ),
+                        { type: "success" }
+                    );
+                }
+                const updatedAccounts = await this.orm.call(
+                    "social.account",
+                    "fetch_statistics",
+                    []
+                );
                 this.socialState.accounts = updatedAccounts || [];
                 await this.model.load();
             },
