@@ -1,0 +1,66 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem sequence="105"
+              id="menu_social_global"
+              name="Social Marketing"
+              web_icon="social,static/description/icon.png"
+              groups="social.group_social_user"/>
+
+    <menuitem sequence="10"
+              id="menu_social_feed"
+              name="Feed"
+              parent="menu_social_global"
+              action="action_social_stream_post"/>
+
+    <menuitem sequence="20"
+              id="menu_social_post"
+              name="Posts"
+              parent="menu_social_global"
+              action="action_social_post"/>
+
+    <menuitem sequence="22"
+              id="menu_social_channels"
+              name="Channels"
+              parent="menu_social_global"
+              action="action_social_livechat_channel"
+              groups="im_livechat.im_livechat_group_user"/>
+
+    <menuitem sequence="25"
+              id="menu_social_campaigns"
+              name="Campaigns"
+              parent="menu_social_global"
+              action="action_social_campaign"
+              groups="social.group_social_user"/>
+
+    <menuitem sequence="30"
+              id="menu_social_configuration"
+              name="Configuration"
+              parent="menu_social_global"
+              groups="social.group_social_manager"/>
+
+    <menuitem sequence="33"
+              id="menu_social_settings"
+              name="Settings"
+              parent="menu_social_configuration"
+              action="action_social_config_settings"
+              groups="base.group_no_one"/>
+
+    <menuitem sequence="36"
+              id="menu_social_media"
+              name="Social Media"
+              parent="menu_social_configuration"
+              action="action_social_media"/>
+
+    <menuitem sequence="39"
+              id="menu_social_account"
+              name="Social Accounts"
+              parent="menu_social_configuration"
+              action="action_social_account"/>
+
+    <menuitem sequence="42"
+              id="menu_social_stream"
+              name="Social Streams"
+              parent="menu_social_configuration"
+              action="action_social_stream"/>
+</odoo>

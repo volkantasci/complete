@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="social.SocialPostCalendarEvent">
+        <div class="o_social_cal_event_inner d-flex align-items-center gap-1 text-truncate w-100">
+            <t t-foreach="rawRecord?.media_ids || []" t-as="mediaId" t-key="mediaId">
+                <img t-attf-src="/web/image/social.media/{{ mediaId }}/image"
+                     alt="Network"
+                     class="o_social_cal_media_icon rounded flex-shrink-0"
+                     width="15" height="15"/>
+            </t>
+            <span class="o_event_title text-truncate">
+                <t t-out="title"/>
+            </span>
+        </div>
+    </t>
+</templates>

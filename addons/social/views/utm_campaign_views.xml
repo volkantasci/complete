@@ -1,0 +1,143 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Extend UTM Campaign Kanban: add clickable teal "N Posts" link -->
+    <record model="ir.ui.view" id="complete_utm_campaign_kanban_social">
+        <field name="name">Complete UTM Campaign Kanban Social</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/field[@name='active']" position="after">
+                <field name="social_posts_count" groups="social.group_social_user"/>
+            </xpath>
+            <xpath expr="//ul[@id='o_utm_actions']" position="inside">
+                <li t-if="record.social_posts_count and record.social_posts_count.raw_value > 0"
+                    class="list-group-item border-0 p-0 pe-3 bg-transparent"
+                    groups="social.group_social_user">
+                    <a name="action_redirect_to_social_media_posts"
+                       type="object"
+                       class="o_social_campaign_posts_link fw-semibold text-decoration-none">
+                        <t t-out="record.social_posts_count.raw_value"/> Posts
+                    </a>
+                </li>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Extend UTM Campaign Form: New Post CTA, Posts & Engagement smart buttons, Social Media tab -->
+    <record model="ir.ui.view" id="complete_utm_campaign_form_social">
+        <field name="name">Complete UTM Campaign Form Social</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button type="object"
+                        name="action_create_new_post"
+                        string="New Post"
+                        class="btn-primary"
+                        groups="social.group_social_user" />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object"
+                        name="action_redirect_to_social_media_posts"
+                        class="oe_stat_button"
+                        icon="public"
+                        invisible="social_posts_count == 0"
+                        groups="social.group_social_user">
+                    <field widget="statinfo" name="social_posts_count" string="Posts"/>
+                </button>
+                <button type="object"
+                        name="action_redirect_to_social_media_posts"
+                        class="oe_stat_button pe-none"
+                        icon="thumb_up"
+                        invisible="social_engagement == 0"
+                        groups="social.group_social_user">
+                    <field widget="statinfo" name="social_engagement" string="Engagement"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Social Media"
+                      name="social_media"
+                      invisible="social_posts_count == 0"
+                      groups="social.group_social_user">
+                    <field name="social_post_ids"
+                           mode="kanban"
+                           context="{'default_utm_campaign_id': id}">
+                        <kanban class="o_social_post_kanban">
+                            <field name="id"/>
+                            <field name="state"/>
+                            <field name="has_post_errors" readonly="1"/>
+                            <field name="display_message"/>
+                            <field name="media_ids"/>
+                            <field name="click_count"/>
+                            <field name="likes_count"/>
+                            <field name="comments_count" readonly="1"/>
+                            <field name="shares_count"/>
+                            <field name="scheduled_date"/>
+                            <field name="published_date"/>
+                            <templates>
+                                <t t-name="card" class="o_social_post_card p-0 overflow-hidden d-flex flex-column">
+                                    <div t-attf-class="d-flex flex-column flex-grow-1 {{ record.has_post_errors.raw_value ? 'o_social_post_card_error border border-danger rounded' : '' }}">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 px-3 pt-3 pb-2">
+                                        <div class="d-flex align-items-center gap-1">
+                                            <t t-foreach="record.media_ids.raw_value" t-as="media_id" t-key="media_id">
+                                                <img t-attf-src="/web/image/social.media/{{ media_id }}/image"
+                                                     alt="Social Network"
+                                                     class="rounded"
+                                                     width="18" height="18"/>
+                                            </t>
+                                        </div>
+                                        <span t-if="record.has_post_errors.raw_value" class="badge rounded-pill o_social_badge_failed">Failed</span>
+                                        <span t-elif="record.state.raw_value === 'posted'" class="badge rounded-pill o_social_badge_posted">Posted</span>
+                                        <span t-elif="record.state.raw_value === 'scheduled'" class="badge rounded-pill o_social_badge_scheduled">Scheduled</span>
+                                        <span t-else="" class="badge rounded-pill o_social_badge_draft">Draft</span>
+                                    </div>
+                                    <div class="px-3 pb-2 flex-grow-1">
+                                        <div class="o_social_clamp_4">
+                                            <field widget="social_post_formatter" name="display_message"/>
+                                        </div>
+                                    </div>
+                                    <div class="o_social_post_card_metrics border-top small">
+                                        <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                            <span class="text-muted">Clicks</span>
+                                            <span class="fw-semibold"><t t-out="record.click_count.raw_value"/></span>
+                                        </div>
+                                        <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                            <span class="text-muted">Likes</span>
+                                            <span class="fw-semibold"><t t-out="record.likes_count.raw_value"/></span>
+                                        </div>
+                                        <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                            <span class="text-muted">Comments</span>
+                                            <span class="fw-semibold"><t t-out="record.comments_count.raw_value"/></span>
+                                        </div>
+                                        <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                            <span class="text-muted">Shares</span>
+                                            <span class="fw-semibold"><t t-out="record.shares_count.raw_value"/></span>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </t>
+                            </templates>
+                        </kanban>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_social_campaign" model="ir.actions.act_window">
+        <field name="name">Campaigns</field>
+        <field name="path">social-campaigns</field>
+        <field name="res_model">utm.campaign</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('is_auto_campaign', '=', False)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a campaign
+            </p>
+            <p>
+                Organize social posts under campaigns to measure clicks and engagement together.
+            </p>
+        </field>
+    </record>
+</odoo>

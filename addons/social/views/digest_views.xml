@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="digest_digest_view_form_social" model="ir.ui.view">
+        <field name="name">digest.digest.view.form.inherit.social</field>
+        <field name="model">digest.digest</field>
+        <field name="inherit_id" ref="digest.digest_digest_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='kpi_general']" position="after">
+                <group name="kpi_social" string="Social Marketing" groups="social.group_social_manager">
+                    <field name="kpi_nbr_of_clicks"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

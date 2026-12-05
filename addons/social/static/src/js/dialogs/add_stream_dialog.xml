@@ -1,0 +1,91 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="social.AddStreamDialog">
+        <Dialog title="this.dialogTitle"
+                size="'sm'"
+                footer="false"
+                contentClass="'o_social_add_stream_dialog'">
+            <div t-if="this.state.loading" class="text-center py-4 text-muted">
+                Loading channels…
+            </div>
+            <div t-else="" class="o_social_add_stream_body">
+                <!-- Social Manager: Connect New Network Grid -->
+                <t t-if="this.props.isSocialManager">
+                    <div t-if="this.hasMultiCompany" class="mb-3">
+                        <label class="form-label small fw-semibold text-muted" for="social_company_select">
+                            Company
+                        </label>
+                        <select id="social_company_select"
+                                class="form-select form-select-sm"
+                                t-on-change="(ev) => this.onCompanyChange(ev)">
+                            <option value="0" t-att-selected="this.state.selectedCompanyId === 0">
+                                All Companies
+                            </option>
+                            <t t-foreach="this.state.companies" t-as="company" t-key="company.id">
+                                <option t-att-value="company.id"
+                                        t-att-selected="this.state.selectedCompanyId === company.id">
+                                    <t t-out="company.name"/>
+                                </option>
+                            </t>
+                        </select>
+                    </div>
+
+                    <div class="o_social_media_grid">
+                        <t t-foreach="this.state.medias" t-as="media" t-key="media.id">
+                            <button type="button"
+                                    class="o_social_media_tile_btn d-flex flex-column align-items-center justify-content-center gap-2 rounded border"
+                                    t-on-click="() => this.onSelectMedia(media)">
+                                <img t-attf-src="/web/image/social.media/{{ media.id }}/image"
+                                     t-att-alt="media.name"
+                                     class="rounded"
+                                     width="48" height="48"/>
+                                <span class="small fw-semibold text-center px-1 lh-sm">
+                                    <t t-out="media.name"/>
+                                </span>
+                            </button>
+                        </t>
+                    </div>
+                </t>
+
+                <!-- Existing Connected Accounts List -->
+                <t t-if="this.state.accounts.length > 0">
+                    <div t-if="this.props.isSocialManager"
+                         class="fw-semibold text-muted small text-uppercase mt-4 mb-2">
+                        Or add a stream from an existing account
+                    </div>
+                    <div class="list-group o_social_accounts_list">
+                        <t t-foreach="this.state.accounts" t-as="account" t-key="account.id">
+                            <div role="button"
+                                 tabindex="0"
+                                 class="list-group-item list-group-item-action o_social_account_row d-flex align-items-center justify-content-between gap-2"
+                                 t-on-click="() => this.onSelectAccount(account)">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img t-attf-src="/web/image/social.media/{{ this.getMediaId(account) }}/image"
+                                         alt="Network"
+                                         class="rounded flex-shrink-0"
+                                         width="24" height="24"/>
+                                    <img t-if="account.image"
+                                         t-attf-src="/web/image/social.account/{{ account.id }}/image"
+                                         t-att-alt="account.name"
+                                         class="rounded-circle flex-shrink-0 object-fit-cover"
+                                         width="32" height="32"/>
+                                    <span class="fw-bold text-truncate">
+                                        <t t-out="account.name"/>
+                                    </span>
+                                </div>
+                                <button t-if="this.props.isSocialManager"
+                                        type="button"
+                                        class="btn btn-link btn-sm text-danger p-1 o_social_account_remove_btn"
+                                        title="Remove Account"
+                                        t-on-click="(ev) => this.onDeleteAccount(ev, account)">
+                                    <i class="oi" data-icon="close" title="Remove Account"/>
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </div>
+        </Dialog>
+    </t>
+</templates>

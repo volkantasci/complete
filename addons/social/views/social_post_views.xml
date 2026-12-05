@@ -1,0 +1,888 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="complete_social_post_search">
+        <field name="name">Complete Social Post Search</field>
+        <field name="model">social.post</field>
+        <field name="arch" type="xml">
+            <search string="Social Posts">
+                <field string="Post Message" name="display_message"/>
+                <field string="Published By" name="create_uid"/>
+                <field string="Campaign" name="utm_campaign_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="My Posts" name="filter_my_posts" domain="[('create_uid', '=', uid)]"/>
+                <group>
+                    <filter string="Campaign" name="group_by_campaign" context="{'group_by': 'utm_campaign_id'}"/>
+                    <filter string="Calendar Date" name="group_by_calendar_date" context="{'group_by': 'min_calendar_date'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+                <searchpanel>
+                    <field name="state" string="Status" enable_counters="1"/>
+                    <field name="account_ids" string="Social Accounts" select="multi" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_post_kanban">
+        <field name="name">Complete Social Post Kanban</field>
+        <field name="model">social.post</field>
+        <field name="arch" type="xml">
+            <kanban class="o_social_post_kanban" js_class="social_post_kanban_view">
+                <field name="id"/>
+                <field name="state"/>
+                <field name="has_post_errors" readonly="1"/>
+                <field name="display_message"/>
+                <field name="media_ids"/>
+                <field name="image_urls"/>
+                <field name="click_count"/>
+                <field name="likes_count"/>
+                <field name="comments_count" readonly="1"/>
+                <field name="shares_count"/>
+                <field name="scheduled_date"/>
+                <field name="published_date"/>
+                <field name="min_calendar_date"/>
+                <field name="utm_campaign_id"/>
+                <templates>
+                    <t t-name="card" class="o_social_post_card p-0 overflow-hidden d-flex flex-column">
+                        <div t-attf-class="d-flex flex-column flex-grow-1 {{ record.has_post_errors.raw_value ? 'o_social_post_card_error border border-danger rounded' : '' }}">
+                        <!-- Card Header: Media Icons + Status Badge -->
+                        <div class="o_social_post_card_header d-flex align-items-center justify-content-between gap-2 px-3 pt-3 pb-2">
+                            <div class="d-flex align-items-center gap-1 flex-wrap">
+                                <t t-foreach="record.media_ids.raw_value" t-as="media_id" t-key="media_id">
+                                    <img t-attf-src="/web/image/social.media/{{ media_id }}/image"
+                                         alt="Social Network"
+                                         class="o_social_post_media_icon rounded"
+                                         width="20" height="20"/>
+                                </t>
+                            </div>
+                            <span t-if="record.has_post_errors.raw_value"
+                                  class="badge rounded-pill o_social_badge_failed">
+                                Failed
+                            </span>
+                            <span t-elif="record.state.raw_value === 'posted'"
+                                  class="badge rounded-pill o_social_badge_posted">
+                                Posted
+                            </span>
+                            <span t-elif="record.state.raw_value === 'scheduled'"
+                                  class="badge rounded-pill o_social_badge_scheduled">
+                                Scheduled
+                            </span>
+                            <span t-elif="record.state.raw_value === 'posting'"
+                                  class="badge rounded-pill o_social_badge_scheduled">
+                                Posting
+                            </span>
+                            <span t-else=""
+                                  class="badge rounded-pill o_social_badge_draft">
+                                Draft
+                            </span>
+                        </div>
+
+                        <!-- Card Message Body -->
+                        <div class="o_social_post_card_body px-3 pb-2 flex-grow-1">
+                            <div t-attf-class="o_social_post_excerpt {{ (record.image_urls.raw_value and record.image_urls.raw_value !== '[]') ? 'o_social_clamp_3' : 'o_social_clamp_6' }}">
+                                <field widget="social_post_formatter" name="display_message"/>
+                            </div>
+                        </div>
+
+                        <!-- Edge-to-Edge Image Strip -->
+                        <div t-if="record.image_urls.raw_value and record.image_urls.raw_value !== '[]'"
+                             class="o_social_post_kanban_images"
+                             t-att-data-image-urls="record.image_urls.raw_value"/>
+
+                        <!-- Shaded Metrics Footer -->
+                        <div class="o_social_post_card_metrics border-top small">
+                            <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                <span class="text-muted">Clicks</span>
+                                <span class="fw-semibold"><t t-out="record.click_count.raw_value"/></span>
+                            </div>
+                            <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                <span class="text-muted">Likes</span>
+                                <span class="fw-semibold"><t t-out="record.likes_count.raw_value"/></span>
+                            </div>
+                            <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                <span class="text-muted">Comments</span>
+                                <span class="fw-semibold"><t t-out="record.comments_count.raw_value"/></span>
+                            </div>
+                            <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                <span class="text-muted">Shares</span>
+                                <span class="fw-semibold"><t t-out="record.shares_count.raw_value"/></span>
+                            </div>
+                            <div class="o_social_metric_row d-flex justify-content-between px-3 py-1">
+                                <t t-if="record.state.raw_value == 'posted'">
+                                    <span class="text-muted">Posted</span>
+                                    <span class="fw-semibold">
+                                        <field name="published_date" options="{'show_time': False}"/>
+                                    </span>
+                                </t>
+                                <t t-else="">
+                                    <span class="text-muted">Scheduled</span>
+                                    <span class="fw-semibold">
+                                        <t t-if="record.scheduled_date.raw_value">
+                                            <field name="scheduled_date" options="{'show_time': False}"/>
+                                        </t>
+                                        <t t-else="">-</t>
+                                    </span>
+                                </t>
+                            </div>
+                        </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_post_calendar">
+        <field name="name">Complete Social Post Calendar</field>
+        <field name="model">social.post</field>
+        <field name="arch" type="xml">
+            <calendar mode="month"
+                      date_start="min_calendar_date"
+                      date_stop="max_calendar_date"
+                      color="state"
+                      js_class="social_post_calendar"
+                      quick_create="0"
+                      event_open_popup="0"
+                      string="Social Posts">
+                <field name="display_name"/>
+                <field name="state" filters="1"/>
+                <field name="utm_campaign_id" filters="1"/>
+                <field name="media_ids"/>
+                <field name="is_hatched" invisible="1"/>
+                <field name="has_post_errors" invisible="1"/>
+                <field name="display_message"/>
+                <field name="image_urls" invisible="1"/>
+                <field name="click_count"/>
+                <field name="likes_count"/>
+                <field name="comments_count" readonly="1"/>
+                <field name="shares_count"/>
+                <field name="scheduled_date"/>
+                <field name="published_date"/>
+                <popover>
+                    <field name="state"/>
+                    <field name="has_post_errors" readonly="1"/>
+                    <field name="media_ids"/>
+                    <field name="display_message"/>
+                    <field name="click_count"/>
+                    <field name="likes_count"/>
+                    <field name="comments_count" readonly="1"/>
+                    <field name="shares_count"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_social_calendar_popover_card">
+                                <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                    <div class="d-flex align-items-center gap-1">
+                                        <t t-foreach="record.media_ids.raw_value || []" t-as="media_id" t-key="media_id">
+                                            <img t-attf-src="/web/image/social.media/{{ media_id }}/image"
+                                                 alt="Social Network"
+                                                 class="rounded"
+                                                 width="18" height="18"/>
+                                        </t>
+                                    </div>
+                                    <span t-if="record.has_post_errors.raw_value"
+                                          class="badge rounded-pill o_social_badge_failed">Failed</span>
+                                    <span t-elif="record.state.raw_value == 'posted'"
+                                          class="badge rounded-pill o_social_badge_posted">Posted</span>
+                                    <span t-elif="record.state.raw_value == 'scheduled'"
+                                          class="badge rounded-pill o_social_badge_scheduled">Scheduled</span>
+                                    <span t-else=""
+                                          class="badge rounded-pill o_social_badge_draft">Draft</span>
+                                </div>
+                                <div class="mb-2 o_social_clamp_4">
+                                    <field widget="social_post_formatter" name="display_message"/>
+                                </div>
+                                <div class="border-top pt-2 small">
+                                    <div class="d-flex justify-content-between py-1">
+                                        <span class="text-muted">Clicks</span>
+                                        <span class="fw-semibold"><field name="click_count"/></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-1">
+                                        <span class="text-muted">Likes</span>
+                                        <span class="fw-semibold"><field name="likes_count"/></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-1">
+                                        <span class="text-muted">Comments</span>
+                                        <span class="fw-semibold"><field name="comments_count"/></span>
+                                    </div>
+                                    <div class="d-flex justify-content-between py-1">
+                                        <span class="text-muted">Shares</span>
+                                        <span class="fw-semibold"><field name="shares_count"/></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </calendar>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_post_list">
+        <field name="name">Complete Social Post List</field>
+        <field name="model">social.post</field>
+        <field name="arch" type="xml">
+            <list string="Social Posts">
+                <field name="account_ids" string="Social Accounts" widget="many2many_tags"/>
+                <field name="display_message" string="Message"/>
+                <field name="utm_campaign_id" string="Campaign" optional="hide"/>
+                <field name="scheduled_date" string="Post On" optional="hide"/>
+                <field name="state"
+                       string="Status"
+                       widget="badge"
+                       decoration-muted="state == 'draft'"
+                       decoration-info="state in ('scheduled', 'posting')"
+                       decoration-success="state == 'posted'" />
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_post_pivot">
+        <field name="name">Complete Social Post Pivot</field>
+        <field name="model">social.post</field>
+        <field name="arch" type="xml">
+            <pivot string="Social Posts Analysis">
+                <field name="create_date" type="row"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_post_form">
+        <field name="name">Complete Social Post Form</field>
+        <field name="model">social.post</field>
+        <field name="arch" type="xml">
+            <form string="Social Post" class="o_social_post_form">
+                <header>
+                    <button type="object"
+                            name="action_post_now"
+                            string="Post Now"
+                            class="btn-primary"
+                            invisible="state != 'draft' or has_scheduled_date"/>
+                    <button type="object"
+                            name="action_add_to_queue"
+                            string="Schedule"
+                            class="btn-primary"
+                            invisible="state != 'draft' or not has_scheduled_date"/>
+                    <button type="object"
+                            name="action_post_now"
+                            string="Post Now"
+                            class="btn-primary"
+                            confirm="Are you sure you want to publish all scheduled posts immediately?"
+                            invisible="state != 'scheduled'"/>
+                    <button name="action_set_draft"
+                            type="object"
+                            string="Reset to Draft"
+                            class="btn-secondary"
+                            invisible="state != 'scheduled'"/>
+                    <button name="action_duplicate"
+                            type="object"
+                            string="Duplicate"
+                            class="btn-secondary"
+                            invisible="state != 'posted'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,scheduled,posted"
+                           invisible="state == 'posting'"/>
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,scheduled,posting,posted"
+                           invisible="state != 'posting'"/>
+                </header>
+                <sheet class="o_social_post_sheet">
+                    <!-- Hidden helper fields -->
+                    <field invisible="1" name="has_active_accounts"/>
+                    <field invisible="1" name="has_scheduled_date"/>
+                    <field invisible="1" name="has_post_errors"/>
+                    <field invisible="1" name="has_posting_without_schedule"/>
+                    <field invisible="1" name="is_split_per_media"/>
+                    <field invisible="1" name="account_allowed_ids"/>
+                    <field invisible="1" name="media_ids"/>
+                    <field invisible="1" name="max_post_length_per_media"/>
+                    <field invisible="1" name="social_post_mentions"/>
+                    <field invisible="1" name="display_sandbox_community_preview"/>
+                    <field invisible="1" name="display_sandbox_microblog_preview"/>
+                    <field invisible="1" name="display_sandbox_network_preview"/>
+                    <field invisible="1" name="display_sandbox_gallery_preview"/>
+                    <field invisible="1" name="display_empty_preview"/>
+
+                    <!-- Engagement Smart Buttons (Posting / Posted) -->
+                    <div class="oe_button_box" name="button_box" invisible="state not in ('posting', 'posted')">
+                        <button name="action_redirect_to_clicks"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="arrow_selector_tool">
+                            <field name="click_count" widget="statinfo" string="Clicks"/>
+                        </button>
+                        <button type="object"
+                                name="action_reload"
+                                class="oe_stat_button"
+                                icon="thumb_up"
+                                invisible="likes_count == 0">
+                            <field name="likes_count" widget="statinfo" string="Likes"/>
+                        </button>
+                        <button type="object"
+                                name="action_reload"
+                                class="oe_stat_button"
+                                icon="chat_bubble"
+                                invisible="comments_count == 0">
+                            <field name="comments_count" widget="statinfo" string="Comments"/>
+                        </button>
+                        <button type="object"
+                                name="action_reload"
+                                class="oe_stat_button"
+                                icon="share"
+                                invisible="shares_count == 0">
+                            <field name="shares_count" widget="statinfo" string="Shares"/>
+                        </button>
+                        <button name="social_stream_post_action_my"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="public"
+                                invisible="stream_posts_count == 0">
+                            <field name="stream_posts_count" widget="statinfo" string="Feed Posts"/>
+                        </button>
+                    </div>
+
+                    <!-- Posting Status Alert -->
+                    <div class="alert alert-info d-flex align-items-center justify-content-between mb-3"
+                         role="alert"
+                         invisible="not has_posting_without_schedule">
+                        <span>Your post is being published to the selected social accounts.</span>
+                        <button name="action_reload"
+                                type="object"
+                                string="Refresh"
+                                class="btn btn-link p-0 fw-semibold"/>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- COMPOSER LAYOUT: DRAFT & SCHEDULED                    -->
+                    <!-- ===================================================== -->
+                    <div class="o_social_composer_layout row g-0" invisible="state not in ('draft', 'scheduled')">
+                        <!-- Unified Multi-Account Composer -->
+                        <div class="col-12 col-lg-7 pe-lg-4 o_social_composer_left" invisible="is_split_per_media">
+                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2">
+                                Post Info
+                            </div>
+                            <group class="mb-2">
+                                <field name="scheduled_date"
+                                       string="Post On"
+                                       placeholder="Immediately"
+                                       readonly="state != 'draft'"/>
+                                <field name="company_id"
+                                       groups="base.group_multi_company"
+                                       placeholder="Visible to all"
+                                       readonly="state != 'draft'"/>
+                                <field name="utm_campaign_id"
+                                       string="Campaign"
+                                       context="{'form_view_ref': 'utm.utm_campaign_view_form_quick_create'}"
+                                       readonly="state != 'draft'"/>
+                            </group>
+
+                            <div class="mb-3">
+                                <div class="d-flex align-items-baseline justify-content-between mb-1">
+                                    <label for="account_ids" string="Accounts" class="o_form_label fw-semibold"/>
+                                </div>
+                                <div invisible="has_active_accounts" role="status" class="alert alert-info py-2 px-3 small mb-2">
+                                    No social accounts are connected yet. Link an account from
+                                    <strong>Configuration &gt; Social Media</strong> or the Feed dashboard.
+                                </div>
+                                <div invisible="not has_active_accounts">
+                                    <field name="account_ids"
+                                           widget="social_account_many2many_field"
+                                           domain="[('id', 'in', account_allowed_ids)]"
+                                           readonly="state != 'draft'"/>
+                                    <div class="mt-2" invisible="state != 'draft'">
+                                        <field name="is_split_per_media" widget="social_post_split_per_media"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                Message
+                            </div>
+                            <div class="mb-3">
+                                <field name="message"
+                                       widget="social_post_message_field"
+                                       placeholder="What do you want to say?"
+                                       readonly="state != 'draft'"
+                                       nolabel="1"/>
+                            </div>
+
+                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                Media
+                            </div>
+                            <div class="mb-3 o_social_media_viewer_field">
+                                <field name="image_ids"
+                                       widget="x2_many_media_viewer"
+                                       nolabel="1"
+                                       readonly="state != 'draft'"
+                                       options="{'set_attachment_id': True, 'only_image': True, 'force_create': True}">
+                                    <kanban>
+                                        <field name="id"/>
+                                        <field name="name"/>
+                                        <field name="attachment_id"/>
+                                        <templates>
+                                            <t t-name="card" class="o_social_media_tile p-0 overflow-hidden">
+                                                <field name="raw"
+                                                       widget="x2_many_image"
+                                                       options="{'set_attachment_id': True, 'only_image': True}"/>
+                                                <div class="px-2 py-1 small text-truncate border-top bg-view">
+                                                    <field name="name"/>
+                                                </div>
+                                            </t>
+                                        </templates>
+                                    </kanban>
+                                </field>
+                            </div>
+
+                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                Scheduled First Comment
+                            </div>
+                            <div class="mb-3">
+                                <field name="first_comment"
+                                       placeholder="Write a comment to publish automatically right after your post…"
+                                       readonly="state != 'draft'"
+                                       nolabel="1"/>
+                            </div>
+                        </div>
+
+                        <!-- Unified Right Live Preview Column -->
+                        <div class="col-12 col-lg-5 o_social_preview_panel p-3 rounded-end"
+                             invisible="is_split_per_media">
+                            <div class="fw-bold mb-3 d-flex align-items-center justify-content-between">
+                                <span>Posts Preview</span>
+                            </div>
+
+                            <div invisible="not display_empty_preview"
+                                 class="o_social_empty_preview d-none d-lg-flex flex-column align-items-center justify-content-center text-center text-muted p-4">
+                                <i class="oi o_social_empty_preview_icon mb-2" data-icon="visibility" title="Preview"/>
+                                <div class="fw-semibold mb-1">Live Post Preview</div>
+                                <p class="small mb-0">
+                                    Select accounts and write your message to preview how it will appear.
+                                    Links in your post are automatically shortened for click tracking upon publishing.
+                                </p>
+                            </div>
+
+                            <div invisible="not display_sandbox_community_preview">
+                                <field name="sandbox_community_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                            </div>
+                            <div invisible="not display_sandbox_microblog_preview">
+                                <field name="sandbox_microblog_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                            </div>
+                            <div invisible="not display_sandbox_network_preview">
+                                <field name="sandbox_network_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                            </div>
+                            <div invisible="not display_sandbox_gallery_preview">
+                                <field name="sandbox_gallery_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                            </div>
+                        </div>
+
+                        <!-- Split-Per-Network Composer Mode -->
+                        <div class="col-12" invisible="not is_split_per_media">
+                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2">
+                                Post Info
+                            </div>
+                            <group class="mb-2">
+                                <field name="company_id"
+                                       groups="base.group_multi_company"
+                                       placeholder="Visible to all"
+                                       readonly="state != 'draft'"/>
+                                <field name="utm_campaign_id"
+                                       string="Campaign"
+                                       context="{'form_view_ref': 'utm.utm_campaign_view_form_quick_create'}"
+                                       readonly="state != 'draft'"/>
+                            </group>
+                            <div class="mb-3">
+                                <label for="account_ids" string="Accounts" class="o_form_label fw-semibold d-block mb-1"/>
+                                <field name="account_ids"
+                                       widget="social_account_many2many_field"
+                                       domain="[('id', 'in', account_allowed_ids)]"
+                                       readonly="state != 'draft'"/>
+                            </div>
+
+                            <notebook class="o_social_split_notebook mt-3">
+                                <!-- Community Page Tab -->
+                                <page name="sandbox_community"
+                                      string="Community Page"
+                                      invisible="not display_sandbox_community_preview">
+                                    <div class="row g-3 pt-2">
+                                        <div class="col-12 col-lg-7">
+                                            <group>
+                                                <field name="sandbox_community_scheduled_date"
+                                                       string="Post On"
+                                                       placeholder="Immediately"
+                                                       readonly="state != 'draft'"/>
+                                            </group>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2">
+                                                Message
+                                            </div>
+                                            <field name="sandbox_community_message"
+                                                   widget="social_post_message_field"
+                                                   options="{'media_type': 'sandbox_community'}"
+                                                   placeholder="What do you want to share on Community Page?"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Media
+                                            </div>
+                                            <div class="o_social_media_viewer_field">
+                                            <field name="sandbox_community_image_ids"
+                                                   widget="x2_many_media_viewer"
+                                                   nolabel="1"
+                                                   readonly="state != 'draft'"
+                                                   options="{'set_attachment_id': True, 'only_image': True, 'force_create': True}">
+                                                <kanban>
+                                                    <field name="id"/>
+                                                    <field name="name"/>
+                                                    <field name="attachment_id"/>
+                                                    <templates>
+                                                        <t t-name="card" class="o_social_media_tile p-0 overflow-hidden">
+                                                            <field name="raw" widget="x2_many_image" options="{'set_attachment_id': True, 'only_image': True}"/>
+                                                            <div class="px-2 py-1 small text-truncate border-top bg-view"><field name="name"/></div>
+                                                        </t>
+                                                    </templates>
+                                                </kanban>
+                                            </field>
+                                            </div>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Scheduled First Comment
+                                            </div>
+                                            <field name="sandbox_community_first_comment"
+                                                   placeholder="Optional first comment…"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                        </div>
+                                        <div class="col-12 col-lg-5 o_social_preview_panel p-3 rounded">
+                                            <div class="fw-bold mb-2">Preview</div>
+                                            <field name="sandbox_community_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- Microblog Tab -->
+                                <page name="sandbox_microblog"
+                                      string="Microblog"
+                                      invisible="not display_sandbox_microblog_preview">
+                                    <div class="row g-3 pt-2">
+                                        <div class="col-12 col-lg-7">
+                                            <group>
+                                                <field name="sandbox_microblog_scheduled_date"
+                                                       string="Post On"
+                                                       placeholder="Immediately"
+                                                       readonly="state != 'draft'"/>
+                                            </group>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2">
+                                                Message
+                                            </div>
+                                            <field name="sandbox_microblog_message"
+                                                   widget="social_post_message_field"
+                                                   options="{'media_type': 'sandbox_microblog'}"
+                                                   placeholder="Write a concise update (up to 280 characters)…"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Media
+                                            </div>
+                                            <div class="o_social_media_viewer_field">
+                                            <field name="sandbox_microblog_image_ids"
+                                                   widget="x2_many_media_viewer"
+                                                   nolabel="1"
+                                                   readonly="state != 'draft'"
+                                                   options="{'set_attachment_id': True, 'only_image': True, 'force_create': True}">
+                                                <kanban>
+                                                    <field name="id"/>
+                                                    <field name="name"/>
+                                                    <field name="attachment_id"/>
+                                                    <templates>
+                                                        <t t-name="card" class="o_social_media_tile p-0 overflow-hidden">
+                                                            <field name="raw" widget="x2_many_image" options="{'set_attachment_id': True, 'only_image': True}"/>
+                                                            <div class="px-2 py-1 small text-truncate border-top bg-view"><field name="name"/></div>
+                                                        </t>
+                                                    </templates>
+                                                </kanban>
+                                            </field>
+                                            </div>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Scheduled First Comment
+                                            </div>
+                                            <field name="sandbox_microblog_first_comment"
+                                                   placeholder="Optional first reply…"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                        </div>
+                                        <div class="col-12 col-lg-5 o_social_preview_panel p-3 rounded">
+                                            <div class="fw-bold mb-2">Preview</div>
+                                            <field name="sandbox_microblog_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- Pro Network Tab -->
+                                <page name="sandbox_network"
+                                      string="Pro Network"
+                                      invisible="not display_sandbox_network_preview">
+                                    <div class="row g-3 pt-2">
+                                        <div class="col-12 col-lg-7">
+                                            <group>
+                                                <field name="sandbox_network_scheduled_date"
+                                                       string="Post On"
+                                                       placeholder="Immediately"
+                                                       readonly="state != 'draft'"/>
+                                            </group>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2">
+                                                Message
+                                            </div>
+                                            <field name="sandbox_network_message"
+                                                   widget="social_post_message_field"
+                                                   options="{'media_type': 'sandbox_network'}"
+                                                   placeholder="Share a professional update…"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Media
+                                            </div>
+                                            <div class="o_social_media_viewer_field">
+                                            <field name="sandbox_network_image_ids"
+                                                   widget="x2_many_media_viewer"
+                                                   nolabel="1"
+                                                   readonly="state != 'draft'"
+                                                   options="{'set_attachment_id': True, 'only_image': True, 'force_create': True}">
+                                                <kanban>
+                                                    <field name="id"/>
+                                                    <field name="name"/>
+                                                    <field name="attachment_id"/>
+                                                    <templates>
+                                                        <t t-name="card" class="o_social_media_tile p-0 overflow-hidden">
+                                                            <field name="raw" widget="x2_many_image" options="{'set_attachment_id': True, 'only_image': True}"/>
+                                                            <div class="px-2 py-1 small text-truncate border-top bg-view"><field name="name"/></div>
+                                                        </t>
+                                                    </templates>
+                                                </kanban>
+                                            </field>
+                                            </div>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Scheduled First Comment
+                                            </div>
+                                            <field name="sandbox_network_first_comment"
+                                                   placeholder="Optional first comment…"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                        </div>
+                                        <div class="col-12 col-lg-5 o_social_preview_panel p-3 rounded">
+                                            <div class="fw-bold mb-2">Preview</div>
+                                            <field name="sandbox_network_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                                        </div>
+                                    </div>
+                                </page>
+
+                                <!-- Photo Gallery Tab -->
+                                <page name="sandbox_gallery"
+                                      string="Photo Gallery"
+                                      invisible="not display_sandbox_gallery_preview">
+                                    <div class="row g-3 pt-2">
+                                        <div class="col-12 col-lg-7">
+                                            <group>
+                                                <field name="sandbox_gallery_scheduled_date"
+                                                       string="Post On"
+                                                       placeholder="Immediately"
+                                                       readonly="state != 'draft'"/>
+                                            </group>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2">
+                                                Message
+                                            </div>
+                                            <field name="sandbox_gallery_message"
+                                                   widget="social_post_message_field"
+                                                   options="{'media_type': 'sandbox_gallery'}"
+                                                   placeholder="Add a photo caption and #hashtags…"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Media
+                                            </div>
+                                            <div class="o_social_media_viewer_field">
+                                            <field name="sandbox_gallery_image_ids"
+                                                   widget="x2_many_media_viewer"
+                                                   nolabel="1"
+                                                   readonly="state != 'draft'"
+                                                   options="{'set_attachment_id': True, 'only_image': True, 'force_create': True}">
+                                                <kanban>
+                                                    <field name="id"/>
+                                                    <field name="name"/>
+                                                    <field name="attachment_id"/>
+                                                    <templates>
+                                                        <t t-name="card" class="o_social_media_tile p-0 overflow-hidden">
+                                                            <field name="raw" widget="x2_many_image" options="{'set_attachment_id': True, 'only_image': True}"/>
+                                                            <div class="px-2 py-1 small text-truncate border-top bg-view"><field name="name"/></div>
+                                                        </t>
+                                                    </templates>
+                                                </kanban>
+                                            </field>
+                                            </div>
+                                            <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2 mt-3">
+                                                Scheduled First Comment
+                                            </div>
+                                            <field name="sandbox_gallery_first_comment"
+                                                   placeholder="Optional first comment…"
+                                                   readonly="state != 'draft'"
+                                                   nolabel="1"/>
+                                        </div>
+                                        <div class="col-12 col-lg-5 o_social_preview_panel p-3 rounded">
+                                            <div class="fw-bold mb-2">Preview</div>
+                                            <field name="sandbox_gallery_preview" widget="social_post_preview" readonly="1" nolabel="1"/>
+                                        </div>
+                                    </div>
+                                </page>
+                            </notebook>
+                        </div>
+                    </div>
+
+                    <!-- ===================================================== -->
+                    <!-- POSTED / POSTING LAYOUT: LIVE POSTS GRID              -->
+                    <!-- ===================================================== -->
+                    <div invisible="state not in ('posting', 'posted')">
+                        <group class="mb-3">
+                            <group>
+                                <field name="utm_campaign_id" string="Campaign" readonly="1"/>
+                                <field name="published_date" string="Published On" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <div class="o_social_section_heading text-uppercase fw-bold small text-muted mb-2">
+                            Posts
+                        </div>
+                        <field name="live_post_ids" nolabel="1" mode="kanban" readonly="1">
+                            <kanban create="0" delete="0" can_open="0" class="o_social_live_post_kanban">
+                                <field name="id"/>
+                                <field name="media_id"/>
+                                <field name="account_id"/>
+                                <field name="account_link"/>
+                                <field name="state"/>
+                                <field name="message"/>
+                                <field name="image_ids"/>
+                                <field name="failure_reason"/>
+                                <field name="formatted_published_date" readonly="1"/>
+                                <field name="scheduled_date"/>
+                                <field name="likes_count"/>
+                                <field name="comments_count" readonly="1"/>
+                                <field name="shares_count"/>
+                                <field name="has_likes"/>
+                                <field name="has_comments"/>
+                                <field name="has_shares"/>
+                                <templates>
+                                    <t t-name="card" class="o_social_live_post_card p-0 overflow-hidden d-flex flex-column">
+                                        <div t-attf-class="d-flex flex-column flex-grow-1 {{ record.state.raw_value === 'failed' ? 'border border-danger rounded' : '' }}">
+                                        <!-- Live Post Header -->
+                                        <div class="d-flex align-items-center justify-content-between gap-2 px-3 pt-3 pb-2 border-bottom">
+                                            <div class="d-flex align-items-center gap-2 min-w-0">
+                                                <img t-attf-src="/web/image/social.media/{{ record.media_id.raw_value }}/image"
+                                                     alt="Social Media"
+                                                     class="rounded flex-shrink-0"
+                                                     width="14" height="14"/>
+                                                <span class="o_social_live_post_account fw-semibold text-truncate">
+                                                    <field name="account_id"/>
+                                                </span>
+                                            </div>
+                                            <span t-if="record.state.raw_value === 'failed'"
+                                                  class="badge rounded-pill o_social_badge_failed flex-shrink-0">
+                                                Failed
+                                            </span>
+                                            <span t-elif="record.state.raw_value === 'cancel'"
+                                                  class="badge rounded-pill o_social_badge_draft flex-shrink-0">
+                                                Cancelled
+                                            </span>
+                                            <span t-elif="record.state.raw_value === 'posting' and record.scheduled_date.raw_value"
+                                                  class="badge rounded-pill o_social_badge_scheduled d-inline-flex align-items-center gap-1 flex-shrink-0">
+                                                <i class="oi" data-icon="schedule" title="Scheduled"/>
+                                                <t t-out="record.formatted_published_date.value"/>
+                                            </span>
+                                            <span t-else="" class="text-muted small flex-shrink-0">
+                                                <t t-out="record.formatted_published_date.value"/>
+                                            </span>
+                                        </div>
+
+                                        <!-- Live Post Message & Images -->
+                                        <div class="px-3 py-2 flex-grow-1">
+                                            <div class="o_social_live_post_message mb-2">
+                                                <field widget="social_post_formatter" name="message"/>
+                                            </div>
+                                            <field name="image_ids" widget="social_many2many_images"/>
+                                        </div>
+
+                                        <!-- Live Post Footer: Engagement OR Retry / See Error Details / Cancel -->
+                                        <div class="px-3 py-2 border-top d-flex align-items-center justify-content-between gap-2 small">
+                                            <t t-if="record.state.raw_value === 'failed'">
+                                                <button type="object"
+                                                        name="action_retry_post"
+                                                        class="btn btn-primary btn-sm">
+                                                    Retry
+                                                </button>
+                                                <a type="open"
+                                                   role="button"
+                                                   class="btn btn-outline-secondary btn-sm">
+                                                    See Error Details
+                                                </a>
+                                            </t>
+                                            <t t-elif="record.state.raw_value === 'posting'">
+                                                <span class="text-muted">Pending dispatch…</span>
+                                                <button type="object"
+                                                        name="action_cancel"
+                                                        class="btn btn-outline-secondary btn-sm">
+                                                    Cancel
+                                                </button>
+                                            </t>
+                                            <t t-else="">
+                                                <div class="d-flex align-items-center gap-3 text-muted">
+                                                    <span t-if="record.has_likes.raw_value" class="d-inline-flex align-items-center gap-1">
+                                                        <i class="oi" data-icon="thumb_up" title="Likes"/>
+                                                        <t t-out="record.likes_count.raw_value"/>
+                                                    </span>
+                                                    <span t-if="record.has_comments.raw_value" class="d-inline-flex align-items-center gap-1">
+                                                        <i class="oi" data-icon="chat_bubble" title="Comments"/>
+                                                        <t t-out="record.comments_count.raw_value"/> Comments
+                                                    </span>
+                                                    <span t-if="record.has_shares.raw_value" class="d-inline-flex align-items-center gap-1">
+                                                        <i class="oi" data-icon="share" title="Shares"/>
+                                                        <t t-out="record.shares_count.raw_value"/>
+                                                    </span>
+                                                </div>
+                                            </t>
+                                        </div>
+                                        </div>
+                                    </t>
+                                </templates>
+                            </kanban>
+                        </field>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_social_post">
+        <field name="name">Social Posts</field>
+        <field name="search_view_id" ref="complete_social_post_search"/>
+        <field name="res_model">social.post</field>
+        <field name="context">{'search_default_filter_my_posts': 1}</field>
+        <field name="path">social-posts</field>
+        <field name="view_mode">kanban,calendar,list,form,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create your first social post
+            </p>
+            <p>
+                Compose, preview, schedule, and publish messages across all your connected accounts.
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_social_post_pivot">
+        <field name="name">Social Posts Analysis</field>
+        <field name="view_mode">pivot,kanban,list,form</field>
+        <field name="res_model">social.post</field>
+        <field name="search_view_id" ref="complete_social_post_search"/>
+    </record>
+</odoo>

@@ -1,0 +1,51 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="social.MediaCarouselDialog">
+        <Dialog title="this.dialogTitle"
+                size="'xl'"
+                footer="false"
+                contentClass="'o_social_media_carousel_dialog'">
+            <div class="o_social_carousel_stage position-relative d-flex flex-column align-items-center justify-content-center">
+                <t t-if="this.currentItem">
+                    <div class="o_social_carousel_viewport d-flex align-items-center justify-content-center w-100">
+                        <video t-if="this.currentItem.contentType === 'video'"
+                               t-att-src="this.currentItem.contentUrl"
+                               t-att-poster="this.currentItem.thumbnailUrl"
+                               controls="controls"
+                               class="o_social_carousel_media rounded"/>
+                        <img t-else=""
+                             t-att-src="this.currentItem.contentUrl"
+                             alt="Post media"
+                             class="o_social_carousel_media rounded"/>
+                    </div>
+                </t>
+
+                <button t-if="this.hasMultiple"
+                        type="button"
+                        class="o_social_carousel_nav o_social_carousel_prev btn"
+                        aria-label="Previous slide"
+                        t-on-click="() => this.onPrev()">
+                    <i class="oi" data-icon="arrow_back" title="Previous"/>
+                </button>
+                <button t-if="this.hasMultiple"
+                        type="button"
+                        class="o_social_carousel_nav o_social_carousel_next btn"
+                        aria-label="Next slide"
+                        t-on-click="() => this.onNext()">
+                    <i class="oi" data-icon="arrow_forward" title="Next"/>
+                </button>
+
+                <div t-if="this.hasMultiple"
+                     class="o_social_carousel_indicators d-flex align-items-center justify-content-center gap-2 mt-3">
+                    <t t-foreach="this.props.items" t-as="item" t-key="item_index">
+                        <button type="button"
+                                t-attf-class="o_social_carousel_indicator {{ item_index === this.state.activeIndex ? 'active' : '' }}"
+                                t-att-aria-label="'Slide ' + (item_index + 1)"
+                                t-on-click="() => this.onSelectSlide(item_index)"/>
+                    </t>
+                </div>
+            </div>
+        </Dialog>
+    </t>
+</templates>

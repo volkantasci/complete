@@ -1,0 +1,158 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="complete_social_stream_post_search">
+        <field name="name">Complete Social Stream Post Search</field>
+        <field name="model">social.stream.post</field>
+        <field name="arch" type="xml">
+            <search string="Stream Posts">
+                <field string="Post Message" name="message"/>
+                <filter string="My Streams"
+                        name="filter_my_streams"
+                        domain="[('stream_id.create_uid', '=', uid)]"/>
+                <group>
+                    <filter string="By Stream"
+                            name="group_by_stream"
+                            context="{'group_by': 'stream_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_stream_post_kanban">
+        <field name="name">Complete Social Stream Post Kanban</field>
+        <field name="model">social.stream.post</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="stream_id"
+                    js_class="social_stream_post_kanban_view"
+                    records_draggable="false"
+                    create="false"
+                    can_open="false"
+                    class="o_social_stream_post_kanban">
+                <field name="id"/>
+                <field name="stream_id"/>
+                <field name="media_id"/>
+                <field name="media_type"/>
+                <field name="account_id"/>
+                <field name="author_name"/>
+                <field name="author_avatar_url"/>
+                <field name="author_link"/>
+                <field name="post_link"/>
+                <field name="message"/>
+                <field name="formatted_published_date" readonly="1"/>
+                <field name="stream_post_content_json" readonly="1"/>
+                <field name="link_title"/>
+                <field name="link_description" readonly="1"/>
+                <field name="link_image_url" readonly="1"/>
+                <field name="link_url"/>
+                <field name="likes_count"/>
+                <field name="comments_count" readonly="1"/>
+                <field name="shares_count"/>
+                <field name="views_count"/>
+                <field name="user_likes"/>
+                <templates>
+                    <t t-name="card" class="o_social_stream_post_card p-0 overflow-hidden">
+                        <div class="o_social_stream_post_card_body p-3">
+                            <!-- Card Header: Avatar + Author Name + Relative Timestamp -->
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-2 min-w-0">
+                                    <img t-if="record.author_avatar_url.raw_value"
+                                         t-att-src="record.author_avatar_url.raw_value"
+                                         t-att-alt="record.author_name.value"
+                                         class="o_social_stream_post_avatar rounded-circle flex-shrink-0"
+                                         width="24" height="24"/>
+                                    <a t-att-href="record.author_link.raw_value || '#'"
+                                       class="o_social_stream_post_author fw-semibold text-truncate text-decoration-none">
+                                        <t t-out="record.author_name.value"/>
+                                    </a>
+                                </div>
+                                <a t-att-href="record.post_link.raw_value || '#'"
+                                   class="o_social_stream_post_date text-muted small flex-shrink-0 text-decoration-none">
+                                    <t t-out="record.formatted_published_date.value"/>
+                                </a>
+                            </div>
+
+                            <!-- Formatted Post Message -->
+                            <div t-if="record.message.raw_value"
+                                 t-attf-class="o_social_stream_post_message mb-2 {{ (record.link_url.raw_value or (record.stream_post_content_json.raw_value and record.stream_post_content_json.raw_value !== '[]')) ? 'o_social_clamp_3' : 'o_social_clamp_6' }}">
+                                <field widget="social_post_formatter" name="message"/>
+                            </div>
+
+                            <!-- Optional Shaded Link Preview Inset -->
+                            <a t-if="record.link_url.raw_value and record.link_title.raw_value"
+                               t-att-href="record.link_url.raw_value"
+                               target="_blank"
+                               rel="noreferrer noopener"
+                               class="o_social_link_preview d-flex align-items-center gap-2 p-2 rounded text-decoration-none mb-2">
+                                <img t-if="record.link_image_url.raw_value"
+                                     t-att-src="record.link_image_url.raw_value"
+                                     alt="Link preview"
+                                     class="o_social_link_preview_thumb rounded flex-shrink-0 object-fit-cover"
+                                     width="42" height="42"/>
+                                <div class="min-w-0 flex-grow-1">
+                                    <div class="o_social_link_preview_title fw-semibold small text-truncate">
+                                        <t t-out="record.link_title.value"/>
+                                    </div>
+                                    <div t-if="record.link_description.raw_value"
+                                         class="o_social_link_preview_desc text-muted small text-truncate">
+                                        <t t-out="record.link_description.value"/>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+
+                        <!-- Edge-to-Edge Media Strip (rendered & bound by StreamPostKanbanRecord) -->
+                        <div t-if="record.stream_post_content_json.raw_value and record.stream_post_content_json.raw_value !== '[]'"
+                             class="o_social_stream_post_images_slot"
+                             t-att-data-media-json="record.stream_post_content_json.raw_value"/>
+
+                        <!-- Engagement Footer -->
+                        <div class="o_social_stream_post_footer d-flex align-items-center justify-content-between gap-2 px-3 py-2 border-top small">
+                            <div class="d-flex align-items-center gap-2">
+                                <button type="button"
+                                        t-attf-class="btn btn-sm o_social_like_pill d-inline-flex align-items-center gap-1 {{ record.user_likes.raw_value ? 'o_social_liked' : '' }}"
+                                        data-social-action="toggle-like">
+                                    <i class="oi" data-icon="thumb_up" title="Like"/>
+                                    <span class="o_social_like_count"><t t-out="record.likes_count.raw_value"/></span>
+                                </button>
+                                <button type="button"
+                                        class="btn btn-link btn-sm p-0 text-decoration-none o_social_comments_trigger text-muted"
+                                        data-social-action="open-comments">
+                                    <i class="oi me-1" data-icon="chat_bubble" title="Comments"/>
+                                    <span>
+                                        <t t-out="record.comments_count.raw_value"/>
+                                        <t t-if="record.comments_count.raw_value === 1"> Comment</t>
+                                        <t t-else=""> Comments</t>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 text-muted">
+                                <span t-if="record.shares_count.raw_value > 0"
+                                      class="d-inline-flex align-items-center gap-1"
+                                      title="Shares">
+                                    <i class="oi" data-icon="share" title="Shares"/>
+                                    <t t-out="record.shares_count.raw_value"/>
+                                </span>
+                                <span t-if="record.views_count.raw_value > 0"
+                                      class="d-inline-flex align-items-center gap-1"
+                                      title="Views">
+                                    <i class="oi" data-icon="visibility" title="Views"/>
+                                    <t t-out="record.views_count.raw_value"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_social_stream_post">
+        <field name="name">Feed</field>
+        <field name="view_mode">kanban</field>
+        <field name="res_model">social.stream.post</field>
+        <field name="path">social</field>
+        <field name="search_view_id" ref="complete_social_stream_post_search"/>
+        <field name="context">{'search_default_filter_my_streams': 1, 'search_default_group_by_stream': 1}</field>
+    </record>
+</odoo>

@@ -1,0 +1,121 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="complete_social_account_search">
+        <field name="name">Complete Social Account Search</field>
+        <field name="model">social.account</field>
+        <field name="arch" type="xml">
+            <search string="Social Accounts">
+                <field name="name"/>
+                <field name="social_account_handle"/>
+                <field name="media_id"/>
+                <field groups="base.group_multi_company" name="company_id"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Social Media" name="group_by_media" context="{'group_by': 'media_id'}"/>
+                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_account_list">
+        <field name="name">Complete Social Account List</field>
+        <field name="model">social.account</field>
+        <field name="arch" type="xml">
+            <list create="0" string="Social Accounts">
+                <field name="name"/>
+                <field name="social_account_handle" string="Handle / Short Name"/>
+                <field name="media_id"/>
+                <field name="create_uid" string="Connected By" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="complete_social_account_form">
+        <field name="name">Complete Social Account Form</field>
+        <field name="model">social.account</field>
+        <field name="arch" type="xml">
+            <form create="0" string="Social Account">
+                <header>
+                    <button type="object"
+                            name="action_register_webhook"
+                            string="Register Webhook"
+                            class="btn-primary"
+                            groups="social.group_social_manager"
+                            invisible="not has_livechat or is_livechat_webhook_registered"/>
+                    <button type="object"
+                            name="action_delete_webhook"
+                            string="Delete Livechat Webhook"
+                            class="btn-secondary"
+                            groups="social.group_social_manager"
+                            invisible="not has_livechat or not is_livechat_webhook_registered"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object"
+                                name="action_view_social_need_action"
+                                class="oe_stat_button"
+                                icon="forum"
+                                invisible="not has_livechat or livechat_awaiting_discuss_channel_count == 0">
+                            <field widget="statinfo"
+                                   name="livechat_awaiting_discuss_channel_count"
+                                   string="Awaiting Chats"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image" widget="image" class="oe_avatar" options="{'preview_image': 'image'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field invisible="1" name="active"/>
+                            <field invisible="1" name="has_livechat"/>
+                            <field invisible="1" name="is_livechat_webhook_registered"/>
+                            <field name="social_account_handle" string="Handle / Short Name"/>
+                            <field name="media_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" placeholder="Shared across all companies"/>
+                        </group>
+                        <group>
+                            <field name="create_uid" string="Connected By" widget="many2one_avatar_user" readonly="1"/>
+                            <field name="livechat_channel_id" invisible="not has_livechat"/>
+                            <field name="is_media_disconnected" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Account Statistics" invisible="not has_account_stats">
+                        <group>
+                            <field name="audience" readonly="1"/>
+                            <field name="engagement" readonly="1"/>
+                            <field name="stories" readonly="1" invisible="stories &lt; 0"/>
+                        </group>
+                        <group invisible="not has_trends">
+                            <field name="audience_trend" readonly="1"/>
+                            <field name="engagement_trend" readonly="1"/>
+                            <field name="stories_trend" readonly="1" invisible="stories &lt; 0"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_social_account">
+        <field name="name">Social Accounts</field>
+        <field name="view_mode">list,form</field>
+        <field name="res_model">social.account</field>
+        <field name="search_view_id" ref="complete_social_account_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No social accounts connected yet
+            </p>
+            <p>
+                Connect accounts from Feed or Configuration &gt; Social Media.
+            </p>
+        </field>
+    </record>
+</odoo>

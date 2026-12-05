@@ -1,0 +1,384 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="social.StreamPostCommentsDialog">
+        <Dialog title="this.dialogTitle"
+                size="'md'"
+                footer="false"
+                contentClass="'o_social_comments_dialog'">
+            <div t-if="this.state.loading" class="text-center py-5 text-muted">
+                Loading post details…
+            </div>
+            <div t-elif="this.state.post" class="o_social_comments_modal_body">
+                <!-- Original Post White Header Section -->
+                <div class="o_social_comments_post_section p-3 border-bottom">
+                    <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                        <div class="d-flex align-items-center gap-2 min-w-0">
+                            <img t-att-src="this.state.post.author_avatar_url"
+                                 t-att-alt="this.state.post.author_name"
+                                 class="rounded-circle object-fit-cover flex-shrink-0"
+                                 width="42" height="42"/>
+                            <div class="min-w-0">
+                                <div class="fw-bold text-truncate">
+                                    <t t-out="this.state.post.author_name"/>
+                                </div>
+                                <div class="small text-muted">
+                                    <t t-out="this.state.post.formatted_published_date"/>
+                                    <span t-if="this.state.post.media_name">
+                                        &#183; <t t-out="this.state.post.media_name"/>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div t-if="this.state.post.is_author" class="position-relative">
+                            <button type="button"
+                                    class="btn btn-link btn-sm text-muted p-1"
+                                    title="Post options"
+                                    t-on-click="() => this.onToggleMenu('post')">
+                                <i class="oi" data-icon="more_vert" title="Post options"/>
+                            </button>
+                            <div t-if="this.state.openMenuId === 'post'"
+                                 class="dropdown-menu show end-0"
+                                 style="left: auto;">
+                                <button type="button"
+                                        class="dropdown-item"
+                                        t-on-click="() => this.onStartEditPost()">
+                                    <i class="oi me-2" data-icon="edit" title="Edit"/>Edit
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post Message or Inline Editor -->
+                    <div t-if="this.state.editingPost" class="mb-2">
+                        <textarea class="form-control mb-2"
+                                  rows="3"
+                                  t-att-value="this.state.editingPostText"
+                                  t-on-input="(ev) => { this.state.editingPostText = ev.target.value; }"/>
+                        <div class="d-flex justify-content-end gap-2">
+                            <button type="button"
+                                    class="btn btn-secondary btn-sm"
+                                    t-on-click="() => { this.state.editingPost = false; }">
+                                Cancel
+                            </button>
+                            <button type="button"
+                                    class="btn btn-primary btn-sm"
+                                    t-on-click="() => this.onSavePostEdit()">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                    <div t-elif="this.state.post.message"
+                         class="o_social_comments_original_message mb-2">
+                        <t t-out="this.formatText(this.state.post.message)"/>
+                    </div>
+
+                    <!-- Post Media Attachments -->
+                    <div t-if="this.state.post.attachments.length > 0"
+                         class="o_social_comments_attachments d-flex gap-2 mb-2">
+                        <t t-foreach="this.state.post.attachments" t-as="att" t-key="att_index">
+                            <div t-if="att_index &lt; 2"
+                                 class="o_social_comments_att_item position-relative flex-fill"
+                                 role="button"
+                                 t-on-click="() => this.onOpenCarousel(att_index)">
+                                <img t-att-src="att.thumbnailUrl || att.contentUrl"
+                                     alt="Attachment"
+                                     class="w-100 rounded object-fit-cover"
+                                     style="max-height: 220px;"/>
+                                <span t-if="att_index === 1 and this.state.post.attachments.length > 2"
+                                      class="o_social_media_more_overlay">
+                                    +<t t-out="this.state.post.attachments.length - 2"/>
+                                </span>
+                            </div>
+                        </t>
+                    </div>
+
+                    <!-- Expanded Link Preview Box -->
+                    <a t-if="this.state.post.link_url and this.state.post.link_title"
+                       t-att-href="this.state.post.link_url"
+                       target="_blank"
+                       rel="noreferrer noopener"
+                       class="o_social_link_preview o_social_link_preview_lg d-flex align-items-center gap-3 p-2 rounded text-decoration-none mb-2">
+                        <img t-if="this.state.post.link_image_url"
+                             t-att-src="this.state.post.link_image_url"
+                             alt="Link preview"
+                             class="rounded object-fit-cover flex-shrink-0"
+                             width="64" height="64"/>
+                        <div class="min-w-0 flex-grow-1">
+                            <div class="fw-bold text-truncate">
+                                <t t-out="this.state.post.link_title"/>
+                            </div>
+                            <div t-if="this.state.post.link_description"
+                                 class="text-muted small">
+                                <t t-out="this.state.post.link_description"/>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Post Reaction / Share / Views Bar -->
+                    <div class="d-flex align-items-center justify-content-between pt-2 border-top small">
+                        <div class="d-flex align-items-center gap-3">
+                            <button type="button"
+                                    t-attf-class="btn btn-sm o_social_like_pill d-inline-flex align-items-center gap-1 {{ this.state.post.user_likes ? 'o_social_liked' : '' }}"
+                                    t-on-click="() => this.onTogglePostLike()">
+                                <i class="oi" data-icon="thumb_up" title="Like"/>
+                                <span><t t-out="this.state.post.likes_count"/></span>
+                            </button>
+                            <span class="text-muted d-inline-flex align-items-center gap-1">
+                                <i class="oi" data-icon="chat_bubble" title="Comments"/>
+                                <t t-out="this.state.post.comments_count"/> Comments
+                            </span>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 text-muted">
+                            <span t-if="this.state.post.shares_count > 0"
+                                  class="d-inline-flex align-items-center gap-1">
+                                <i class="oi" data-icon="share" title="Shares"/>
+                                <t t-out="this.state.post.shares_count"/>
+                            </span>
+                            <span t-if="this.state.post.views_count > 0"
+                                  class="d-inline-flex align-items-center gap-1">
+                                <i class="oi" data-icon="visibility" title="Views"/>
+                                <t t-out="this.state.post.views_count"/>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle White Reply Composer Section -->
+                <div class="o_social_comments_composer_section p-3 border-bottom">
+                    <div t-if="this.state.post.comments_disabled"
+                         class="text-center text-muted small py-2">
+                        Comments are disabled for this post.
+                    </div>
+                    <t t-else="">
+                        <div class="d-flex align-items-start gap-2">
+                            <img t-att-src="this.state.post.account_avatar_url"
+                                 t-att-alt="this.state.post.account_name"
+                                 class="rounded-circle object-fit-cover flex-shrink-0 mt-1"
+                                 width="32" height="32"/>
+                            <div class="flex-grow-1">
+                                <div class="o_social_comment_input_box d-flex align-items-end gap-1 rounded border p-1">
+                                    <textarea t-ref="this.composerRef"
+                                              class="form-control border-0 shadow-none o_social_comment_textarea"
+                                              rows="2"
+                                              placeholder="Write a comment…"
+                                              t-att-disabled="this.state.submitting"
+                                              t-att-value="this.state.newCommentText"
+                                              t-on-input="(ev) => { this.state.newCommentText = ev.target.value; }"
+                                              t-on-keydown="(ev) => this.onComposerKeydown(ev)"/>
+                                    <div class="d-flex flex-column gap-1 flex-shrink-0">
+                                        <input t-ref="this.fileInputRef"
+                                               type="file"
+                                               accept="image/*"
+                                               class="d-none"
+                                               t-on-change="(ev) => this.onFileSelected(ev)"/>
+                                        <button type="button"
+                                                class="btn btn-link btn-sm text-muted p-1"
+                                                title="Attach image"
+                                                t-on-click="() => this.onTriggerFileUpload()">
+                                            <i class="oi" data-icon="image" title="Attach image"/>
+                                        </button>
+                                        <button t-ref="this.emojiButtonRef"
+                                                type="button"
+                                                class="btn btn-link btn-sm text-muted p-1"
+                                                title="Add emoji">
+                                            <i class="oi" data-icon="sentiment_satisfied" title="Add emoji"/>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div t-if="this.state.newCommentAttachment"
+                                     class="position-relative d-inline-block mt-2">
+                                    <img t-att-src="this.state.newCommentAttachment"
+                                         alt="Upload preview"
+                                         class="rounded border"
+                                         style="max-width: 150px; max-height: 150px;"/>
+                                    <button type="button"
+                                            class="btn btn-sm btn-danger rounded-circle position-absolute top-0 end-0 p-0 o_social_remove_preview_btn"
+                                            title="Remove attachment"
+                                            t-on-click="() => this.onClearAttachment()">
+                                        <i class="oi" data-icon="close" title="Remove"/>
+                                    </button>
+                                </div>
+                                <div class="small text-muted mt-1">
+                                    Press Enter to post, Shift+Enter for a new line.
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Bottom Tinted Comments Thread -->
+                <div class="o_social_comments_list_section p-3">
+                    <div t-if="this.state.comments.length === 0"
+                         class="text-center text-muted small py-3">
+                        No comments yet. Start the conversation above.
+                    </div>
+                    <t t-foreach="this.state.comments" t-as="comment" t-key="comment.id">
+                        <div class="o_social_comment_item d-flex gap-2 mb-3">
+                            <img t-att-src="comment.author_avatar_url || '/social/static/src/img/demo_avatar_user1.png'"
+                                 t-att-alt="comment.author_name"
+                                 class="rounded-circle object-fit-cover flex-shrink-0"
+                                 width="32" height="32"/>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex align-items-center justify-content-between gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <span class="o_social_comment_author fw-bold small">
+                                            <t t-out="comment.author_name"/>
+                                        </span>
+                                        <span class="text-muted small">
+                                            &#183; <t t-out="comment.created_label"/>
+                                        </span>
+                                        <span t-if="comment.likes_count > 0"
+                                              t-attf-class="badge rounded-pill o_social_comment_like_badge {{ comment.user_likes ? 'o_social_liked' : '' }}">
+                                            <i class="oi me-1" data-icon="thumb_up" title="Likes"/>
+                                            <t t-out="comment.likes_count"/>
+                                        </span>
+                                    </div>
+                                    <div t-if="comment.is_editable" class="position-relative">
+                                        <button type="button"
+                                                class="btn btn-link btn-sm text-muted p-0"
+                                                title="Comment options"
+                                                t-on-click="() => this.onToggleMenu(comment.id)">
+                                            <i class="oi" data-icon="more_vert" title="Comment options"/>
+                                        </button>
+                                        <div t-if="this.state.openMenuId === comment.id"
+                                             class="dropdown-menu show end-0"
+                                             style="left: auto;">
+                                            <button type="button"
+                                                    class="dropdown-item"
+                                                    t-on-click="() => this.onStartEditComment(comment)">
+                                                <i class="oi me-2" data-icon="edit" title="Edit"/>Edit
+                                            </button>
+                                            <button type="button"
+                                                    class="dropdown-item text-danger"
+                                                    t-on-click="() => this.onDeleteComment(comment.id)">
+                                                <i class="oi me-2" data-icon="delete" title="Delete"/>Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Comment Text or Inline Edit -->
+                                <div t-if="this.state.editingCommentId === comment.id" class="mt-1">
+                                    <textarea class="form-control form-control-sm mb-1"
+                                              rows="2"
+                                              t-att-value="this.state.editingCommentText"
+                                              t-on-input="(ev) => { this.state.editingCommentText = ev.target.value; }"/>
+                                    <div class="d-flex gap-1">
+                                        <button type="button"
+                                                class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.onSaveCommentEdit(comment)">
+                                            Save
+                                        </button>
+                                        <button type="button"
+                                                class="btn btn-secondary btn-sm"
+                                                t-on-click="() => { this.state.editingCommentId = null; }">
+                                            Cancel
+                                        </button>
+                                    </div>
+                                </div>
+                                <div t-else="" class="o_social_comment_text small mt-1">
+                                    <t t-out="this.formatText(comment.message)"/>
+                                </div>
+
+                                <img t-if="comment.attachment_url"
+                                     t-att-src="comment.attachment_url"
+                                     alt="Comment attachment"
+                                     class="rounded border mt-1"
+                                     style="max-width: 180px; max-height: 180px;"/>
+
+                                <!-- Inline Actions: Like · Reply · View N replies -->
+                                <div class="d-flex align-items-center gap-2 small mt-1 o_social_comment_actions">
+                                    <button type="button"
+                                            t-attf-class="btn btn-link btn-sm p-0 text-decoration-none {{ comment.user_likes ? 'fw-bold' : '' }}"
+                                            t-on-click="() => this.onToggleCommentLike(comment)">
+                                        <t t-if="comment.user_likes">Unlike</t>
+                                        <t t-else="">Like</t>
+                                    </button>
+                                    <span class="text-muted">&#183;</span>
+                                    <button type="button"
+                                            class="btn btn-link btn-sm p-0 text-decoration-none"
+                                            t-on-click="() => this.onStartReply(comment.id)">
+                                        Reply
+                                    </button>
+                                    <t t-if="comment.replies and comment.replies.length > 0">
+                                        <span class="text-muted">&#183;</span>
+                                        <button type="button"
+                                                class="btn btn-link btn-sm p-0 text-decoration-none"
+                                                t-on-click="() => this.onToggleReplies(comment.id)">
+                                            <t t-if="this.isRepliesExpanded(comment.id)">
+                                                Hide replies
+                                            </t>
+                                            <t t-else="">
+                                                View <t t-out="comment.replies.length"/>
+                                                <t t-if="comment.replies.length === 1"> reply…</t>
+                                                <t t-else=""> replies…</t>
+                                            </t>
+                                        </button>
+                                    </t>
+                                </div>
+
+                                <!-- Nested Replies -->
+                                <div t-if="this.isRepliesExpanded(comment.id) and comment.replies and comment.replies.length > 0"
+                                     class="o_social_comment_replies mt-2 ps-3 border-start">
+                                    <t t-foreach="comment.replies" t-as="reply" t-key="reply.id">
+                                        <div class="d-flex gap-2 mb-2">
+                                            <img t-att-src="reply.author_avatar_url || '/social/static/src/img/demo_avatar_studio.png'"
+                                                 t-att-alt="reply.author_name"
+                                                 class="rounded-circle object-fit-cover flex-shrink-0"
+                                                 width="24" height="24"/>
+                                            <div class="min-w-0 flex-grow-1">
+                                                <div class="d-flex align-items-center gap-2">
+                                                    <span class="o_social_comment_author fw-bold small">
+                                                        <t t-out="reply.author_name"/>
+                                                    </span>
+                                                    <span class="text-muted small">
+                                                        &#183; <t t-out="reply.created_label"/>
+                                                    </span>
+                                                </div>
+                                                <div class="small mt-1">
+                                                    <t t-out="this.formatText(reply.message)"/>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </t>
+                                </div>
+
+                                <!-- Inline Reply Composer -->
+                                <div t-if="this.state.replyingToId === comment.id"
+                                     class="mt-2 ps-3 border-start">
+                                    <textarea class="form-control form-control-sm"
+                                              rows="2"
+                                              placeholder="Write a reply…"
+                                              t-att-value="this.state.replyText"
+                                              t-on-input="(ev) => { this.state.replyText = ev.target.value; }"
+                                              t-on-keydown="(ev) => this.onReplyKeydown(ev, comment.id)"/>
+                                    <div class="d-flex justify-content-end gap-2 mt-1">
+                                        <button type="button"
+                                                class="btn btn-secondary btn-sm"
+                                                t-on-click="() => { this.state.replyingToId = null; }">
+                                            Cancel
+                                        </button>
+                                        <button type="button"
+                                                class="btn btn-primary btn-sm"
+                                                t-on-click="() => this.onSubmitReply(comment.id)">
+                                            Reply
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+
+                    <div t-if="this.state.hasMore" class="text-center mt-2">
+                        <button type="button"
+                                class="btn btn-link btn-sm text-decoration-none"
+                                t-on-click="() => this.onLoadMore()">
+                            Load more comments…
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </Dialog>
+    </t>
+</templates>
