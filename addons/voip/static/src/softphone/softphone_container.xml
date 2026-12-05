@@ -1,0 +1,11 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="voip.SoftphoneContainer">
+        <div t-if="this.voip.state.isOpen"
+             class="o_voip_softphone_host"
+             t-att-class="{ 'o_voip_mobile_fullscreen': this.ui.isSmall }">
+            <Softphone/>
+        </div>
+    </t>
+</templates>

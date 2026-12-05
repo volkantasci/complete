@@ -1,0 +1,67 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Full User Form: Phone Tab -->
+    <record model="ir.ui.view" id="res_users_view_form_voip">
+        <field eval="'res.users.form.inherit.voip'" name="name"/>
+        <field eval="'res.users'" name="model"/>
+        <field ref="base.view_users_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//notebook/page[@name='calendar']" position="after">
+                <page name="voip" string="Phone" invisible="share">
+                    <group>
+                        <group string="CREDENTIALS">
+                            <field name="voip_provider_id"/>
+                            <div colspan="2" class="mb-2" groups="voip.group_voip_admin">
+                                <button type="action"
+                                        name="%(voip.action_voip_provider_view)d"
+                                        string="Manage Providers"
+                                        icon="east"
+                                        class="btn btn-link p-0"/>
+                            </div>
+                            <field name="voip_username" invisible="not voip_provider_id"/>
+                            <field name="voip_secret" password="True" invisible="not voip_provider_id"/>
+                        </group>
+                        <group string="PREFERENCES">
+                            <field name="external_device_number" string="Call via desk/mobile" placeholder="1234 or +14155550123"/>
+                            <field name="how_to_call_on_mobile" widget="radio"/>
+                            <field name="voip_ring_concurrent_calls"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Change My Preferences Modal: Phone Tab -->
+    <record model="ir.ui.view" id="res_users_view_form_preferences_voip">
+        <field eval="'res.users.preferences.form.inherit.voip'" name="name"/>
+        <field eval="'res.users'" name="model"/>
+        <field ref="base.view_users_form_simple_modif" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//notebook/page[@name='calendar']" position="after">
+                <page name="voip" string="Phone" invisible="role == 'light_user'">
+                    <group>
+                        <group string="CREDENTIALS">
+                            <field name="voip_provider_id" readonly="0"/>
+                            <div colspan="2" class="mb-2" groups="voip.group_voip_admin">
+                                <button type="action"
+                                        name="%(voip.action_voip_provider_view)d"
+                                        string="Manage Providers"
+                                        icon="east"
+                                        class="btn btn-link p-0"/>
+                            </div>
+                            <field name="voip_username" readonly="0" invisible="not voip_provider_id"/>
+                            <field name="voip_secret" password="True" readonly="0" invisible="not voip_provider_id"/>
+                        </group>
+                        <group string="PREFERENCES">
+                            <field name="external_device_number" string="Call via desk/mobile" readonly="0" placeholder="1234 or +14155550123"/>
+                            <field name="how_to_call_on_mobile" widget="radio" readonly="0"/>
+                            <field name="voip_ring_concurrent_calls" readonly="0"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

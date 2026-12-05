@@ -1,0 +1,43 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Default Demo VoIP Provider -->
+        <record model="voip.provider" id="default_voip_provider">
+            <field eval="'Demo'" name="name"/>
+            <field eval="10" name="sequence"/>
+            <field eval="'demo'" name="mode"/>
+            <field eval="True" name="recording_enabled"/>
+            <field eval="'user'" name="recording_policy_option"/>
+            <field eval="'*98'" name="voicemail_code"/>
+            <field eval="False" name="company_id"/>
+        </record>
+
+        <!-- Assign Demo provider to Admin user for immediate out-of-the-box evaluation -->
+        <function model="res.users" name="write">
+            <value eval="[ref('base.user_admin')]"/>
+            <value eval="{'voip_provider_id': ref('voip.default_voip_provider')}"/>
+        </function>
+
+        <!-- Monthly Cron: Cleanup Stuck Calls (R11) -->
+        <record model="ir.cron" id="ir_cron_voip_cleanup_stuck_calls">
+            <field eval="'VoIP: Cleanup stuck calls'" name="name"/>
+            <field ref="model_voip_call" name="model_id"/>
+            <field eval="'code'" name="state"/>
+            <field name="code">model._cleanup_stuck_calls()</field>
+            <field eval="1" name="interval_number"/>
+            <field eval="'months'" name="interval_type"/>
+            <field eval="True" name="active"/>
+        </record>
+    </data>
+
+    <!-- Bound Contacts Bulk Action: Add to activity queue (R8 / A4) -->
+    <record model="ir.actions.server" id="action_add_to_activity_queue">
+        <field eval="'Add to activity queue'" name="name"/>
+        <field ref="base.model_res_partner" name="model_id"/>
+        <field ref="base.model_res_partner" name="binding_model_id"/>
+        <field eval="'list,kanban'" name="binding_view_types"/>
+        <field eval="'code'" name="state"/>
+        <field name="code">records.create_call_activity()</field>
+    </record>
+</odoo>

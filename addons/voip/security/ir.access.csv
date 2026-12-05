@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_voip_provider_user,voip.provider user read,voip.provider,base.group_user,r,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_voip_provider_admin,voip.provider admin crud,voip.provider,voip.group_voip_admin,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_voip_call_user,voip.call user own read,voip.call,base.group_user,r,"[('user_id', '=', user.id)]"
+access_voip_call_officer,voip.call officer company crud,voip.call,voip.group_voip_officer,crud,"['|', ('user_id.company_id', '=', False), ('user_id.company_id', 'in', company_ids)]"
+access_mail_call_artifact_voip_user,mail.call.artifact voip user read,mail.call.artifact,base.group_user,r,"[('voip_call_id', 'access', 'read')]"
+access_mail_call_artifact_voip_officer,mail.call.artifact voip officer crud,mail.call.artifact,voip.group_voip_officer,crud,"[('voip_call_id', '!=', False), ('voip_call_id', 'access', 'read')]"

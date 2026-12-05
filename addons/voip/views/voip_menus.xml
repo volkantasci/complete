@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Top-Level Phone Application Menu -->
+    <menuitem id="voip_menu_root"
+              name="Phone"
+              sequence="261"
+              web_icon="voip,static/description/icon.png"
+              groups="voip.group_voip_officer"/>
+
+    <menuitem id="voip_menu_calls"
+              name="Calls"
+              parent="voip_menu_root"
+              action="voip_call_action"
+              sequence="10"
+              groups="voip.group_voip_officer"/>
+
+    <menuitem id="voip_menu_configuration"
+              name="Configuration"
+              parent="voip_menu_root"
+              sequence="20"
+              groups="voip.group_voip_admin"/>
+
+    <menuitem id="voip_menu_providers"
+              name="Providers"
+              parent="voip_menu_configuration"
+              action="action_voip_provider_view"
+              sequence="10"
+              groups="voip.group_voip_admin"/>
+
+    <!-- Settings -> Technical -> Phone / SMS -> VoIP Providers -->
+    <menuitem id="voip_menu_technical_providers"
+              name="VoIP Providers"
+              parent="phone_validation.phone_menu_main"
+              action="action_voip_provider_view"
+              sequence="10"
+              groups="voip.group_voip_admin"/>
+</odoo>

@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_voip">
+        <field name="name" eval="'Phone'"/>
+        <field ref="base.module_category_productivity" name="category_id"/>
+        <field name="sequence">30</field>
+    </record>
+
+    <record model="res.groups" id="group_voip_officer">
+        <field name="name" eval="'Officer'"/>
+        <field name="sequence">10</field>
+        <field ref="res_groups_privilege_voip" name="privilege_id"/>
+        <field eval="[(4, ref('base.group_user'))]" name="implied_ids"/>
+    </record>
+
+    <record model="res.groups" id="group_voip_admin">
+        <field name="name" eval="'Administrator'"/>
+        <field name="sequence">20</field>
+        <field ref="res_groups_privilege_voip" name="privilege_id"/>
+        <field eval="[(4, ref('voip.group_voip_officer'))]" name="implied_ids"/>
+        <field eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]" name="user_ids"/>
+    </record>
+
+    <record model="res.groups" id="base.group_system">
+        <field eval="[(4, ref('voip.group_voip_admin'))]" name="implied_ids"/>
+    </record>
+</odoo>
