@@ -199,8 +199,8 @@ class MailActivitySchedule(models.TransientModel):
         "_selection_res_model", string="Record Type", default="res.partner"
     )
     contact_id = fields.Many2one("res.partner", string="Contact")
-    contact_id_domain = fields.Binary("Contact Domain", compute="_compute_voip_schedule_domains")
-    activity_type_id_domain = fields.Binary(
+    contact_id_domain = fields.Json("Contact Domain", compute="_compute_voip_schedule_domains")
+    activity_type_id_domain = fields.Json(
         "Activity Type Domain", compute="_compute_voip_schedule_domains"
     )
 

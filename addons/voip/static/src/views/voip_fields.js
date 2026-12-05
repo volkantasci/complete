@@ -48,9 +48,10 @@ export class VoipDurationField extends Component {
 
     get formatted() {
         const seconds = this.props.record.data[this.props.name];
-        return seconds === false || seconds === null || seconds === undefined
-            ? "0s"
-            : formatVoipDuration(seconds);
+        if (!seconds || Number(seconds) <= 0) {
+            return "";
+        }
+        return formatVoipDuration(seconds);
     }
 }
 
