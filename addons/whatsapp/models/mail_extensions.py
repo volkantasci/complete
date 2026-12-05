@@ -238,15 +238,21 @@ class DiscussChannelWhatsApp(models.Model):
             dict.fromkeys([partner.id] + responsibles.mapped("partner_id").ids)
         )
         channel_name = f"{partner.name} ({formatted})"
-        channel = self.sudo().create(
-            {
-                "name": channel_name,
-                "channel_type": "whatsapp",
-                "whatsapp_number": formatted,
-                "whatsapp_partner_id": partner.id,
-                "wa_account_id": wa_account_id.id,
-                "channel_member_ids": [(0, 0, {"partner_id": pid}) for pid in member_partner_ids],
-            }
+        channel = (
+            self.sudo()
+            .with_context(install_mode=True)
+            .create(
+                {
+                    "name": channel_name,
+                    "channel_type": "whatsapp",
+                    "whatsapp_number": formatted,
+                    "whatsapp_partner_id": partner.id,
+                    "wa_account_id": wa_account_id.id,
+                    "channel_member_ids": [
+                        (0, 0, {"partner_id": pid}) for pid in member_partner_ids
+                    ],
+                }
+            )
         )
         if origin_record:
             note_to_ch = Markup("<p>%s</p>") % escape(

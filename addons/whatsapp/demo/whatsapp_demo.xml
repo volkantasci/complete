@@ -49,7 +49,7 @@ Reply below if you need to reschedule.</field>
             <field name="button_type" eval="'url'"/>
             <field name="url_type" eval="'dynamic'"/>
             <field name="name">Track Shipment</field>
-            <field name="website_url">https://studio-shipping.example/track/{{1}}</field>
+            <field name="website_url">/track/{{1}}</field>
         </record>
 
         <record id="demo_wa_btn_call" model="whatsapp.template.button">
@@ -57,7 +57,7 @@ Reply below if you need to reschedule.</field>
             <field name="sequence">3</field>
             <field name="button_type">phone_number</field>
             <field name="name">Call Support</field>
-            <field name="call_number">+1 555 234 5678</field>
+            <field name="call_number">+1 650 253 0000</field>
         </record>
 
         <!-- 2. Approved Marketing Template -->

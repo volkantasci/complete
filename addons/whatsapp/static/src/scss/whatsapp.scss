@@ -36,8 +36,13 @@
     }
 
     .o_whatsapp_bubble_header {
-        font-size: 0.92rem;
+        font-size: 0.94rem;
+        font-weight: 700 !important;
         color: #111b21;
+
+        strong {
+            font-weight: 700 !important;
+        }
     }
 
     .o_whatsapp_bubble_body {
@@ -97,7 +102,18 @@
     }
 }
 
-/* Discuss WhatsApp Banners & Status Icons */
+/* Discuss WhatsApp Banners, Avatar Badge & Status Icons */
+.o_whatsapp_avatar_badge {
+    width: 15px;
+    height: 15px;
+    line-height: 1;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+
+    .oi {
+        font-size: 11px;
+    }
+}
+
 .o_whatsapp_expired_banner {
     background-color: #fae6c3;
     color: #5c3d0c;

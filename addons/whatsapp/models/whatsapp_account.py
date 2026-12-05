@@ -380,12 +380,26 @@ class WhatsAppAccount(models.Model):
             brandon.sudo().write({"phone": "+1 650 253 0000"})
 
         anita = self.env["res.partner"].sudo().search([("name", "=", "Anita Oliver")], limit=1)
-        if not anita:
-            anita = (
-                self.env["res.partner"]
-                .sudo()
-                .create({"name": "Anita Oliver", "phone": "+1 555 882 9410"})
+        anita_img = False
+        if "hr.employee" in self.env:
+            emp_anita = (
+                self.env["hr.employee"].sudo().search([("name", "=", "Anita Oliver")], limit=1)
             )
+            if emp_anita:
+                if emp_anita.work_contact_id and not anita:
+                    anita = emp_anita.work_contact_id
+                anita_img = emp_anita.image_1920
+        if not anita_img:
+            fallback_partner = self.env.ref("base.res_partner_address_16", raise_if_not_found=False)
+            if fallback_partner and fallback_partner.image_1920:
+                anita_img = fallback_partner.image_1920
+        if not anita:
+            anita_vals = {"name": "Anita Oliver", "phone": "+1 555 882 9410"}
+            if anita_img:
+                anita_vals["image_1920"] = anita_img
+            anita = self.env["res.partner"].sudo().create(anita_vals)
+        elif anita_img and not anita.image_1920:
+            anita.sudo().write({"image_1920": anita_img})
 
         tpl_delivery = self.env.ref(
             "whatsapp.demo_wa_tpl_delivery_update", raise_if_not_found=False
@@ -425,7 +439,7 @@ class WhatsAppAccount(models.Model):
                 elif var.line_type == "button":
                     var.write({"field_type": "free_text", "demo_value": "SO-2026-0418"})
 
-        Channel = self.env["discuss.channel"].sudo()
+        Channel = self.env["discuss.channel"].sudo().with_context(install_mode=True)
         Msg = self.env["whatsapp.message"].sudo()
         admin_pid = admin.partner_id.id if admin else self.env.user.partner_id.id
 
@@ -525,6 +539,13 @@ class WhatsAppAccount(models.Model):
             }
         )
         active_ch.write({"last_wa_mail_message_id": m3.id})
+        admin_active_member = active_ch.channel_member_ids.filtered(
+            lambda m: m.partner_id.id == admin_pid
+        )[:1]
+        if admin_active_member:
+            admin_active_member.sudo().write(
+                {"seen_message_id": m3.id, "new_message_separator": m3.id + 1}
+            )
 
         # 2. Expired (>24h) Discuss WhatsApp Channel for Anita Oliver
         expired_ch = Channel.create(
@@ -552,6 +573,13 @@ class WhatsAppAccount(models.Model):
         )
         me1.invalidate_recordset(["create_date", "date"])
         expired_ch.write({"last_wa_mail_message_id": me1.id})
+        admin_expired_member = expired_ch.channel_member_ids.filtered(
+            lambda m: m.partner_id.id == admin_pid
+        )[:1]
+        if admin_expired_member:
+            admin_expired_member.sudo().write(
+                {"seen_message_id": me1.id, "new_message_separator": me1.id + 1}
+            )
         Msg.create(
             {
                 "mobile_number": "+1 555 882 9410",
