@@ -1,0 +1,513 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Appointments Overview Kanban (Horizontal List-Style Cards) -->
+    <record model="ir.ui.view" id="appointment_type_view_kanban">
+        <field eval="'appointment.type.view.kanban'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <kanban class="o_kanban_list o_appointment_type_kanban"
+                    js_class="appointment_type_kanban"
+                    records_draggable="1"
+                    action="action_calendar_event_view_today"
+                    type="object"
+                    sample="1">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="active"/>
+                <field
+                    name="schedule_based_on"/>
+                <field name="staff_user_ids"/>
+                <field name="resource_ids"/>
+                <field
+                    name="first_resource_label"/>
+                <field
+                    name="first_resource_initial"/>
+                <field
+                    name="first_resource_color"/>
+                <field
+                    name="extra_resource_count"/>
+                <field
+                    name="appointment_duration_formatted"/>
+                <field
+                    name="is_always_confirm"/>
+                <field
+                    name="appointment_count_request"/>
+                <field
+                    name="appointment_count_upcoming"/>
+                <field name="category"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_appointment_kanban_row d-flex flex-column flex-md-row align-items-stretch align-items-md-center w-100 py-2 px-3 gap-2 gap-md-3 position-relative">
+                            <widget title="Archived" bg_color="text-bg-danger" name="web_ribbon" invisible="active"/>
+
+                            <!-- Column 1: Title -->
+                            <div class="o_appointment_kanban_title flex-md-shrink-0">
+                                <span class="fw-semibold fs-6 text-truncate d-block" t-out="record.name.value"/>
+                            </div>
+
+                            <!-- Column 2: Staff Avatars OR Resource Tag + Overflow -->
+                            <div class="o_appointment_kanban_entities d-flex align-items-center gap-2">
+                                <t t-if="record.schedule_based_on.raw_value === 'users'">
+                                    <field name="staff_user_ids" widget="many2many_avatar_user" readonly="1" class="o_appointment_staff_avatars"/>
+                                </t>
+                                <t t-else="">
+                                    <div t-if="record.first_resource_label.raw_value" class="d-flex align-items-center gap-2">
+                                        <span class="o_appointment_resource_initial rounded d-inline-flex align-items-center justify-content-center fw-bold text-white"
+                                              t-attf-data-color="{{ record.first_resource_color.raw_value }}"
+                                              t-out="record.first_resource_initial.raw_value"/>
+                                        <span class="o_appointment_resource_name text-truncate" t-out="record.first_resource_label.raw_value"/>
+                                        <span t-if="record.extra_resource_count.raw_value &gt; 0"
+                                              class="badge o_appointment_resource_overflow"
+                                              t-out="'+' + record.extra_resource_count.raw_value"/>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- Column 3: Duration (Desktop only) -->
+                            <div class="o_appointment_kanban_duration d-none d-md-flex align-items-center gap-1 text-muted">
+                                <t t-if="record.category.raw_value !== 'custom'">
+                                    <i class="oi o_appointment_duration_icon" data-icon="schedule" title="Duration"/>
+                                    <span t-out="record.appointment_duration_formatted.value"/>
+                                </t>
+                            </div>
+
+                            <!-- Column 4: To Confirm KPI (Desktop only, hidden when always auto-confirmed) -->
+                            <div class="o_appointment_kanban_kpi d-none d-md-flex align-items-center">
+                                <t t-if="!record.is_always_confirm.raw_value">
+                                    <a t-if="record.appointment_count_request.raw_value &gt; 0"
+                                       type="object" name="action_calendar_event_view_request"
+                                       class="o_appointment_kpi_link d-inline-flex align-items-center gap-2 text-decoration-none">
+                                        <span class="o_appointment_kpi_num fw-bold" t-out="record.appointment_count_request.raw_value"/>
+                                        <span class="o_appointment_kpi_label lh-sm">to<br/>confirm</span>
+                                    </a>
+                                    <span t-else="" class="o_appointment_kpi_muted d-inline-flex align-items-center gap-2 text-muted opacity-50">
+                                        <span class="o_appointment_kpi_num fw-bold">0</span>
+                                        <span class="o_appointment_kpi_label lh-sm">to<br/>confirm</span>
+                                    </span>
+                                </t>
+                            </div>
+
+                            <!-- Column 5: Upcoming Meetings / Bookings KPI + Mobile Actions Row -->
+                            <div class="o_appointment_kanban_upcoming d-flex align-items-center justify-content-between justify-content-md-start flex-grow-1 gap-2">
+                                <a type="object" name="action_calendar_event_view_today"
+                                   class="o_appointment_kpi_link d-inline-flex align-items-center gap-2 text-decoration-none">
+                                    <i class="oi d-md-none o_appointment_mobile_cal_icon" data-icon="calendar_today" title="Upcoming"/>
+                                    <span class="o_appointment_kpi_num fw-bold" t-out="record.appointment_count_upcoming.raw_value"/>
+                                    <span class="o_appointment_kpi_label lh-sm d-none d-md-inline">
+                                        upcoming<br/>
+                                        <t t-if="record.schedule_based_on.raw_value === 'users'">meetings</t>
+                                        <t t-else="">bookings</t>
+                                    </span>
+                                    <span class="o_appointment_kpi_label d-md-none">
+                                        upcoming
+                                        <t t-if="record.schedule_based_on.raw_value === 'users'">meetings</t>
+                                        <t t-else="">bookings</t>
+                                    </span>
+                                </a>
+
+                                <!-- Mobile icon-only action buttons -->
+                                <div class="d-flex d-md-none align-items-center gap-2 ms-auto">
+                                    <button type="object" name="action_customer_preview"
+                                            class="btn btn-primary o_appointment_mobile_btn"
+                                            title="Preview" aria-label="Preview">
+                                        <i class="oi" data-icon="public"/>
+                                    </button>
+                                    <button type="object" name="action_open_form"
+                                            class="btn btn-secondary o_appointment_mobile_btn"
+                                            title="Configure" aria-label="Configure">
+                                        <i class="oi oi-filled" data-icon="settings"/>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Column 6: Desktop Action Buttons -->
+                            <div class="o_appointment_kanban_actions d-none d-md-flex align-items-center gap-2 ms-auto">
+                                <button type="object" name="action_customer_preview" class="btn btn-primary">
+                                    Preview
+                                </button>
+                                <button type="object" name="action_open_form" class="btn btn-secondary">
+                                    Configure
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Appointment Types List View -->
+    <record model="ir.ui.view" id="appointment_type_view_tree">
+        <field eval="'appointment.type.view.list'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <list string="Appointments" multi_edit="1" sample="1">
+                <header>
+                    <button type="object" name="action_share_invite" string="Share" class="btn-secondary"/>
+                </header>
+                <field name="sequence" widget="handle" groups="appointment.group_appointment_manager"/>
+                <field string="Appointment Title" name="name"/>
+                <field string="Location" name="location"/>
+                <field string="Timezone" name="appointment_tz"/>
+                <field name="staff_user_ids" string="Users" widget="many2many_avatar_user" optional="hide"/>
+                <field name="resource_ids" string="Resources" widget="many2many_tags" optional="hide"/>
+                <field name="country_ids" string="Allowed Countries" widget="many2many_tags" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Appointment Type Main Form View -->
+    <record model="ir.ui.view" id="appointment_type_view_form">
+        <field eval="'appointment.type.view.form'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <form string="Appointment Type" class="o_appointment_type_form">
+                <header>
+                    <button type="object" name="action_share_invite" string="Share"
+                            class="btn btn-primary" invisible="not active"/>
+                    <button type="object" name="action_customer_preview" string="Preview"
+                            class="btn btn-secondary" invisible="not active"/>
+                </header>
+                <sheet>
+                    <field invisible="1" name="active"/>
+                    <field invisible="1" name="category"/>
+                    <field invisible="1" name="staff_user_count"/>
+                    <field invisible="1" name="resource_count"/>
+                    <field invisible="1" name="is_auto_assign"/>
+                    <field invisible="1" name="is_date_first"/>
+                    <field invisible="1" name="user_can_manage_slots"/>
+                    <field invisible="1" name="rating_count"/>
+                    <field invisible="1" name="appointment_invite_count"/>
+                    <field invisible="1" name="appointment_leave_count"/>
+                    <field invisible="1" name="slot_count"/>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_shared_links"
+                                class="oe_stat_button" icon="link"
+                                invisible="appointment_invite_count == 0">
+                            <field name="appointment_invite_count" widget="statinfo" string="Shared Links"/>
+                        </button>
+                        <button type="object" name="action_view_resources"
+                                class="oe_stat_button" icon="inventory_2"
+                                invisible="schedule_based_on != 'resources'">
+                            <field name="resource_count" widget="statinfo" string="Resources"/>
+                        </button>
+                        <button type="object" name="action_calendar_meetings"
+                                class="oe_stat_button" icon="calendar_today">
+                            <field name="appointment_count" widget="statinfo" string="Bookings"/>
+                        </button>
+                        <button type="object" name="action_edit_custom_slots"
+                                class="oe_stat_button" icon="schedule"
+                                invisible="category != 'custom'">
+                            <field name="slot_count" widget="statinfo" string="Time Slots"/>
+                        </button>
+                        <button type="object" name="action_open_ratings"
+                                class="oe_stat_button" icon="sentiment_satisfied"
+                                invisible="rating_count == 0">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="rating_avg" digits="[12, 1]"/> / 5
+                                </span>
+                                <span class="o_stat_text">Rating</span>
+                            </div>
+                        </button>
+                        <button type="object" name="action_appointment_leaves"
+                                class="oe_stat_button" icon="event_busy"
+                                groups="appointment.group_appointment_manager"
+                                invisible="appointment_leave_count == 0">
+                            <field name="appointment_leave_count" widget="statinfo" string="Closing Days"/>
+                        </button>
+                    </div>
+
+                    <widget title="Archived" bg_color="text-bg-danger" name="web_ribbon" invisible="active"/>
+
+                    <field name="image_1920" widget="image" class="oe_avatar o_appointment_cover_avatar"
+                           options="{'preview_image': 'image_1920'}"/>
+
+                    <div class="oe_title">
+                        <label for="name" string="Appointment Title" class="d-md-none"/>
+                        <h1>
+                            <field name="name" placeholder="e.g. Dental Care"/>
+                        </h1>
+                    </div>
+
+                    <group class="o_appointment_main_settings">
+                        <group name="left_details">
+                            <label for="category_slot_scheduling" string="Schedule"/>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <field name="category_slot_scheduling" nolabel="1" class="oe_inline"/>
+                                <button type="object" name="action_edit_custom_slots"
+                                        string="Create Slots" class="btn btn-link p-0"
+                                        invisible="category != 'custom' or not id"/>
+                            </div>
+                            <field name="appointment_duration" widget="float_time"
+                                   invisible="category == 'custom'"/>
+                            <label for="location_id" string="Location"/>
+                            <div>
+                                <field name="location_id" nolabel="1" placeholder="Online Meeting"
+                                       context="{'show_address': 1}"
+                                       options="{'always_reload': True}"/>
+                                <button type="object" name="action_add_video_call"
+                                        class="btn btn-link p-0 mt-1 d-block"
+                                        invisible="not location_id or event_videocall_source">
+                                    <i class="oi me-1" data-icon="add"/>Add Video
+                                </button>
+                            </div>
+                            <field name="event_videocall_source"
+                                   invisible="location_id and not event_videocall_source"/>
+                        </group>
+                        <group name="right_details">
+                            <field name="schedule_based_on" widget="radio" options="{'horizontal': true}"/>
+                            <field name="staff_user_ids" widget="many2many_avatar_user"
+                                   invisible="schedule_based_on != 'users'"
+                                   required="schedule_based_on == 'users'"/>
+                            <field name="resource_ids" widget="many2many_tags"
+                                   invisible="schedule_based_on != 'resources'"
+                                   required="schedule_based_on == 'resources'"/>
+                            <field name="assignment_method" widget="radio" options="{'horizontal': true}"
+                                   invisible="(schedule_based_on == 'users' and staff_user_count &lt;= 1) or (schedule_based_on == 'resources' and resource_count &lt;= 1)"/>
+                            <field name="select_first" widget="radio" options="{'horizontal': true}"
+                                   invisible="assignment_method != 'manual' or (schedule_based_on == 'users' and staff_user_count &lt;= 1) or (schedule_based_on == 'resources' and resource_count &lt;= 1)"/>
+                            <label for="manage_capacity" string="Group Bookings"/>
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <field name="manage_capacity" nolabel="1" class="oe_inline"/>
+                                <span invisible="not manage_capacity or schedule_based_on != 'resources'" class="text-nowrap">
+                                    Total: <field name="resource_total_capacity" class="oe_inline fw-semibold"/> attendee(s) per slot
+                                </span>
+                                <span invisible="not manage_capacity or schedule_based_on != 'users'" class="d-inline-flex align-items-center gap-1">
+                                    <field name="user_capacity" class="oe_inline o_input_5ch"/>
+                                    <span>attendee(s) per slot</span>
+                                </span>
+                            </div>
+                            <label for="max_bookings" string="Up to" invisible="manage_capacity"/>
+                            <div class="d-flex align-items-center flex-nowrap gap-2 text-nowrap" invisible="manage_capacity">
+                                <field name="max_bookings" nolabel="1" class="oe_inline o_input_5ch"/>
+                                <span invisible="schedule_based_on != 'users'">simultaneous appointment(s) per user</span>
+                                <span invisible="schedule_based_on != 'resources'">simultaneous appointment(s) per resource</span>
+                            </div>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Availabilities" name="slots">
+                            <field name="slot_ids" context="{'default_appointment_type_id': id}">
+                                <list editable="bottom">
+                                    <field column_invisible="1" name="slot_type"/>
+                                    <field column_invisible="1" name="schedule_based_on"/>
+                                    <field name="weekday" string="Every" column_invisible="parent.category == 'custom'"/>
+                                    <field name="start_hour" string="From" widget="float_time" column_invisible="parent.category == 'custom'"/>
+                                    <field name="end_hour" string="To" widget="float_time" column_invisible="parent.category == 'custom'"/>
+                                    <field name="start_datetime" string="Start" column_invisible="parent.category != 'custom'"/>
+                                    <field name="end_datetime" string="End" column_invisible="parent.category != 'custom'"/>
+                                    <field name="allday" column_invisible="parent.category != 'custom'" groups="base.group_no_one"/>
+                                    <field name="restrict_to_user_ids" string="Restrict to Users"
+                                           widget="many2many_avatar_user"
+                                           domain="[('id', 'in', parent.staff_user_ids)]"
+                                           column_invisible="parent.schedule_based_on != 'users'"
+                                           optional="hide"/>
+                                    <field name="restrict_to_resource_ids" string="Restrict to Resources"
+                                           widget="many2many_tags"
+                                           domain="[('id', 'in', parent.resource_ids)]"
+                                           column_invisible="parent.schedule_based_on != 'resources'"
+                                           optional="hide"/>
+                                    <button type="object" name="action_clone_last_slot"
+                                            string="Repeat Slot" class="btn-link"
+                                            column_invisible="parent.category != 'custom'"/>
+                                    <button type="object" name="action_clone_last_day_slots"
+                                            string="Add Weekday" class="btn-link"
+                                            column_invisible="parent.category != 'custom'"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Questions" name="questions">
+                            <field name="question_ids">
+                                <list>
+                                    <field widget="handle" name="sequence"/>
+                                    <field string="Question" name="name"/>
+                                    <field string="Answer Type" name="question_type"/>
+                                    <field widget="many2many_tags" string="Answers" name="answer_ids"/>
+                                    <field string="Mandatory" name="question_required"/>
+                                    <button type="object" name="action_view_question_answer_inputs"
+                                            icon="bar_chart" title="Answer Breakdown" aria-label="Answer Breakdown"
+                                            class="btn-link"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <page string="Communication" name="messages">
+                            <group>
+                                <group name="communication_messages">
+                                    <separator colspan="2" string="INTRODUCTION PAGE"/>
+                                    <field name="message_intro" nolabel="1" colspan="2"
+                                           class="o_appointment_html_box"
+                                           placeholder="Add an introduction message shown to visitors before booking..."/>
+                                    <separator colspan="2" string="CONFIRMATION PAGE"/>
+                                    <field name="message_confirmation" nolabel="1" colspan="2"
+                                           class="o_appointment_html_box"
+                                           placeholder="e.g. Thank you for scheduling with us, we look forward to seeing you!"/>
+                                </group>
+                                <group name="communication_emails">
+                                    <separator colspan="2" string="EMAILS"/>
+                                    <field widget="many2many_tags" name="reminder_ids"/>
+                                    <field
+                                        name="booked_mail_template_id"/>
+                                    <field
+                                        name="canceled_mail_template_id"/>
+                                    <field name="feedback_mail_template_id" placeholder="Leave empty to skip post-visit feedback emails"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Options" name="options">
+                            <group>
+                                <group name="options_left">
+                                    <field name="responsible_id" groups="base.group_no_one"/>
+                                    <label for="allow_guests" string="Allow guests"/>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <field name="allow_guests" nolabel="1" class="oe_inline"/>
+                                        <span>by visitor</span>
+                                    </div>
+                                    <label for="auto_confirm" string="Auto Confirm"/>
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <field name="auto_confirm" nolabel="1" class="oe_inline"/>
+                                        <span invisible="not auto_confirm" class="d-inline-flex align-items-center gap-2">
+                                            <span>up to</span>
+                                            <field name="manual_confirmation_percentage" widget="percentage" class="oe_inline o_input_6ch"/>
+                                            <span class="ms-1">of total capacity</span>
+                                        </span>
+                                    </div>
+                                    <field string="Display pictures" name="show_avatars"/>
+                                    <field name="is_published" string="Published" groups="base.group_no_one"/>
+                                    <field name="hide_duration" groups="base.group_no_one"/>
+                                    <field name="hide_timezone" groups="base.group_no_one"/>
+                                </group>
+                                <group name="options_right">
+                                    <label for="category_time_display" string="Allow Bookings" invisible="category == 'custom'"/>
+                                    <div invisible="category == 'custom'">
+                                        <div class="d-flex align-items-center gap-2 flex-wrap">
+                                            <field name="category_time_display" nolabel="1" class="oe_inline"/>
+                                            <span invisible="category == 'punctual'" class="d-inline-flex align-items-center gap-1">
+                                                <field name="max_schedule_days" class="oe_inline o_input_5ch"/>
+                                                <span>days,</span>
+                                            </span>
+                                            <span invisible="category != 'punctual'">
+                                                <field name="start_datetime" widget="daterange" options="{'end_date_field': 'end_datetime'}" class="oe_inline"/>
+                                                <field invisible="1" name="end_datetime"/>
+                                            </span>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 mt-1">
+                                            <span>at least</span>
+                                            <field name="min_schedule_hours" widget="float_time" class="oe_inline o_input_6ch"/>
+                                            <span>before start time</span>
+                                        </div>
+                                    </div>
+                                    <field name="slot_creation_interval" widget="float_time"
+                                           invisible="category == 'custom'"/>
+                                    <label for="slot_interval_capacity" string="Max slot capacity"
+                                           invisible="schedule_based_on != 'resources' or not manage_capacity or category == 'custom'"/>
+                                    <div class="d-flex align-items-center gap-2"
+                                         invisible="schedule_based_on != 'resources' or not manage_capacity or category == 'custom'">
+                                        <span>Allow up to</span>
+                                        <field name="slot_interval_capacity" nolabel="1" class="oe_inline o_input_5ch"/>
+                                        <span>guests per slot</span>
+                                    </div>
+                                    <label for="min_cancellation_hours" string="Cancellation"/>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span>up to</span>
+                                        <field name="min_cancellation_hours" nolabel="1" widget="float_time" class="oe_inline o_input_6ch"/>
+                                        <span>before the booking</span>
+                                    </div>
+                                    <field name="appointment_tz"/>
+                                    <field name="country_ids" widget="many2many_tags" groups="base.group_no_one"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Compact Configure Appointment Modal (from Calendar Share -> New Appointment / Options) -->
+    <record model="ir.ui.view" id="appointment_type_view_form_insert_in_calendar">
+        <field eval="'appointment.type.view.form.calendar.modal'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field eval="50" name="priority"/>
+        <field
+            type="xml"
+            name="arch">
+            <form string="Configure Appointment">
+                <field invisible="1" name="category"/>
+                <field invisible="1" name="active"/>
+                <group>
+                    <field name="name" placeholder="e.g. Quick Sync"/>
+                    <field widget="many2many_avatar_user" name="staff_user_ids"/>
+                    <field name="category_slot_scheduling" widget="radio" options="{'horizontal': true}"/>
+                    <field name="slot_creation_mode" widget="radio" options="{'horizontal': true}"
+                           invisible="category != 'custom'"/>
+                    <field widget="float_time" name="appointment_duration"/>
+                    <field name="location_id" placeholder="Online Meeting"/>
+                    <field
+                        name="event_videocall_source"/>
+                </group>
+                <footer>
+                    <button string="Save" class="btn btn-primary" special="save"/>
+                    <button type="object" name="action_open_form" string="More Options"
+                            class="btn btn-secondary" invisible="not id"/>
+                    <button string="Discard" class="btn btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Appointment Types Search View -->
+    <record model="ir.ui.view" id="appointment_type_view_search">
+        <field eval="'appointment.type.view.search'" name="name"/>
+        <field eval="'appointment.type'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <search string="Search Appointments">
+                <field name="name"/>
+                <field name="location"/>
+                <field name="staff_user_ids"/>
+                <field name="resource_ids"/>
+                <field name="category"/>
+                <filter name="my_appointments" string="My Appointments"
+                        domain="['|', '|', ('create_uid', '=', uid), ('responsible_id', '=', uid), ('staff_user_ids', 'in', [uid])]"/>
+                <filter name="my_calendar_link" string="My Calendar Link"
+                        domain="[('category', '=', 'anytime'), ('staff_user_ids', 'in', [uid])]"/>
+                <separator/>
+                <filter name="filter_recurring" string="Weekly Schedule" domain="[('category', '=', 'recurring')]"/>
+                <filter name="filter_custom" string="Flexible Schedule" domain="[('category', '=', 'custom')]"/>
+                <filter name="filter_punctual" string="Date-limited" domain="[('category', '=', 'punctual')]"/>
+                <filter name="filter_anytime" string="Calendar Links" domain="[('category', '=', 'anytime')]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_by_tz" string="Timezone" context="{'group_by': 'appointment_tz'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Primary Appointments Action -->
+    <record model="ir.actions.act_window" id="appointment_type_action">
+        <field eval="'Appointments'" name="name"/>
+        <field eval="'appointments'" name="path"/>
+        <field eval="'appointment.type'" name="res_model"/>
+        <field eval="'kanban,list,form'" name="view_mode"/>
+        <field ref="appointment_type_view_search" name="search_view_id"/>
+        <field name="domain">[('category', '!=', 'anytime')]</field>
+    </record>
+</odoo>

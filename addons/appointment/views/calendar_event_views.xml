@@ -1,0 +1,479 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Calendar Event Form Inheritance (Status Buttons, Ribbons, Questions & Resources Tabs) -->
+    <record model="ir.ui.view" id="calendar_event_view_form_appointment">
+        <field eval="'calendar.event.view.form.inherit.appointment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field ref="calendar.view_calendar_event_form" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="inside" expr="//header">
+                <field invisible="1" name="appointment_type_id"/>
+                <field invisible="1" name="appointment_status"/>
+                <field invisible="1" name="appointment_fields_can_edit"/>
+                <field invisible="1" name="appointment_type_schedule_based_on"/>
+                <field invisible="1" name="appointment_type_manage_capacity"/>
+                <field invisible="1" name="total_capacity_unassigned"/>
+                <button type="object" name="action_set_appointment_booked" string="Confirm"
+                        class="btn btn-primary"
+                        invisible="not appointment_type_id or appointment_status not in ('request', 'cancelled') or not appointment_fields_can_edit"/>
+                <button type="object" name="action_set_appointment_attended" string="Check in"
+                        class="btn btn-secondary"
+                        invisible="not appointment_type_id or appointment_status not in ('request', 'booked') or not appointment_fields_can_edit"/>
+                <button type="object" name="action_set_appointment_no_show" string="No show"
+                        class="btn btn-secondary"
+                        invisible="not appointment_type_id or appointment_status not in ('request', 'booked') or not appointment_fields_can_edit"/>
+                <button type="object" name="action_set_appointment_cancelled" string="Cancel"
+                        class="btn btn-secondary"
+                        invisible="not appointment_type_id or appointment_status == 'cancelled' or not appointment_fields_can_edit"/>
+            </xpath>
+
+            <xpath position="after" expr="//sheet/widget[@name='web_ribbon'][1]">
+                <widget title="REQUEST" bg_color="text-bg-info" name="web_ribbon"
+                        invisible="not appointment_type_id or appointment_status != 'request'"/>
+                <widget title="BOOKED" bg_color="text-bg-success" name="web_ribbon"
+                        invisible="not appointment_type_id or appointment_status != 'booked'"/>
+                <widget title="CHECKED IN" bg_color="text-bg-success" name="web_ribbon"
+                        invisible="not appointment_type_id or appointment_status != 'attended'"/>
+                <widget title="NO SHOW" bg_color="text-bg-warning" name="web_ribbon"
+                        invisible="not appointment_type_id or appointment_status != 'no_show'"/>
+                <widget title="CANCELLED" bg_color="text-bg-danger" name="web_ribbon"
+                        invisible="not appointment_type_id or appointment_status != 'cancelled'"/>
+            </xpath>
+
+            <xpath position="before" expr="//sheet/div[hasclass('oe_title')]">
+                <div class="alert alert-warning mb-3" role="alert"
+                     invisible="not appointment_type_id or total_capacity_unassigned &lt;= 0">
+                    <strong>Missing Seats:</strong>
+                    <field name="total_capacity_unassigned" class="oe_inline fw-bold mx-1"/>
+                    seat(s) are currently unassigned to a resource.
+                </div>
+            </xpath>
+
+            <xpath position="after" expr="//field[@name='res_record']">
+                <field name="appointment_type_id" readonly="not appointment_fields_can_edit"/>
+                <field name="appointment_status" invisible="not appointment_type_id"
+                       readonly="not appointment_fields_can_edit"/>
+                <field name="resource_ids" widget="many2many_tags"
+                       invisible="not appointment_type_id or appointment_type_schedule_based_on != 'resources'"
+                       readonly="not appointment_fields_can_edit"/>
+                <field name="total_capacity_reserved" string="Booked Capacity"
+                       invisible="not appointment_type_id or not appointment_type_manage_capacity"
+                       readonly="not appointment_fields_can_edit"/>
+            </xpath>
+
+            <xpath position="after" expr="//notebook/page[@name='notes']">
+                <page string="Questions" name="questions" invisible="not appointment_type_id">
+                    <field name="appointment_answer_input_ids" readonly="not appointment_fields_can_edit">
+                        <list editable="bottom">
+                            <field string="Question" name="question_id"/>
+                            <field string="Type" name="question_type"/>
+                            <field string="Selected Answer" name="value_answer_id"/>
+                            <field string="Text Answer" name="value_text_box"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Resources" name="resources"
+                      invisible="not appointment_type_id or appointment_type_schedule_based_on != 'resources' or not appointment_type_manage_capacity">
+                    <field name="booking_line_ids" readonly="not appointment_fields_can_edit">
+                        <list editable="bottom">
+                            <field string="Resource" name="appointment_resource_id"/>
+                            <field string="Capacity Reserved" name="capacity_reserved"/>
+                            <field string="Capacity Used" name="capacity_used"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Booking Gantt View (Schedule -> Resources / Staff) -->
+    <record model="ir.ui.view" id="calendar_event_view_gantt_booking">
+        <field eval="'calendar.event.view.gantt.appointment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <gantt string="Resources"
+                   js_class="appointment_booking_gantt"
+                   date_start="start"
+                   date_stop="stop"
+                   default_scale="day"
+                   scales="day,week,month"
+                   color="appointment_gantt_color"
+                   display_unavailability="1"
+                   pill_label="True"
+                   sample="1">
+                <field name="name"/>
+                <field
+                    name="appointment_type_id"/>
+                <field
+                    name="appointment_status"/>
+                <field
+                    name="appointment_booker_id"/>
+                <field name="location"/>
+                <field
+                    name="videocall_redirection"/>
+                <field name="description"/>
+                <field
+                    name="total_capacity_reserved"/>
+                <field
+                    name="total_capacity_unassigned"/>
+                <field
+                    name="appointment_type_manage_capacity"/>
+                <field
+                    name="appointment_fields_can_edit"/>
+                <field name="partner_ids"/>
+                <field name="user_id"/>
+                <field name="resource_ids"/>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- Booking List View -->
+    <record model="ir.ui.view" id="calendar_event_view_tree_appointment">
+        <field eval="'calendar.event.view.list.appointment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <list string="Bookings" multi_edit="1" sample="1"
+                  decoration-danger="appointment_status == 'cancelled' or not active">
+                <field column_invisible="1" name="active"/>
+                <field string="Subject" name="name"/>
+                <field string="Appointment" name="appointment_type_id"/>
+                <field widget="many2many_tags" string="Booked by" name="partner_ids"/>
+                <field widget="many2many_tags" string="Appointment Resources" name="appointment_resource_ids"/>
+                <field name="appointment_booker_id" string="Attendees" optional="show"/>
+                <field string="Start" name="start"/>
+                <field string="Stop" name="stop"/>
+                <field name="total_capacity_reserved" string="Total Capacity Reserved" sum="Total Reserved"/>
+                <field name="total_capacity_used" string="Total Capacity Used" sum="Total Used"/>
+                <field string="Organizer" name="user_id"/>
+                <field string="Status" name="appointment_status"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Booking Kanban View (Grouped by Status) -->
+    <record model="ir.ui.view" id="calendar_event_view_kanban_appointment">
+        <field eval="'calendar.event.view.kanban.appointment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <kanban default_group_by="appointment_status" sample="1">
+                <field name="name"/>
+                <field name="start"/>
+                <field
+                    name="total_capacity_reserved"/>
+                <field
+                    name="appointment_type_manage_capacity"/>
+                <field
+                    name="appointment_resource_ids"/>
+                <field name="description"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <field name="name" class="fw-bold"/>
+                            <span t-if="record.appointment_type_manage_capacity.raw_value"
+                                  class="badge text-bg-secondary rounded-pill"
+                                  t-out="record.total_capacity_reserved.raw_value + 'p'"/>
+                        </div>
+                        <div class="text-muted small mt-1">
+                            <i class="oi me-1" data-icon="schedule" title="Start time"/>
+                            <field name="start"/>
+                        </div>
+                        <field name="appointment_resource_ids" widget="many2many_tags" class="mt-1"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Bookings Reporting Pivot & Graph -->
+    <record model="ir.ui.view" id="calendar_event_view_pivot_appointment">
+        <field eval="'calendar.event.view.pivot.appointment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <pivot string="Appointments" sample="1">
+                <field name="start" interval="month" type="row"/>
+                <field type="row" name="appointment_type_id"/>
+                <field type="col" name="appointment_status"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="calendar_event_view_graph_appointment">
+        <field eval="'calendar.event.view.graph.appointment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <graph string="Appointments" sample="1">
+                <field name="start" interval="month"/>
+                <field
+                    name="appointment_type_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Bookings Schedule Search View -->
+    <record model="ir.ui.view" id="calendar_event_view_search_appointment">
+        <field eval="'calendar.event.view.search.appointment'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <search string="Search Bookings">
+                <field name="name"/>
+                <field
+                    name="appointment_type_id"/>
+                <field
+                    name="appointment_booker_id"/>
+                <field name="partner_ids"/>
+                <field
+                    name="appointment_resource_ids"/>
+                <field name="user_id"/>
+                <filter name="appointments_only" string="Appointments" domain="[('appointment_type_id', '!=', False)]"/>
+                <separator/>
+                <filter name="status_request" string="Requests" domain="[('appointment_status', '=', 'request')]"/>
+                <filter name="status_booked" string="Booked" domain="[('appointment_status', '=', 'booked')]"/>
+                <filter name="status_attended" string="Checked-in" domain="[('appointment_status', '=', 'attended')]"/>
+                <filter name="status_no_show" string="No Show" domain="[('appointment_status', '=', 'no_show')]"/>
+                <filter name="status_cancelled" string="Cancelled" domain="[('appointment_status', '=', 'cancelled'), ('active', '=', False)]"/>
+                <separator/>
+                <filter name="filter_start_date" string="Date" date="start"/>
+                <group>
+                    <filter name="group_by_resources" string="Resources" context="{'group_by': 'appointment_resource_ids'}"/>
+                    <filter name="group_by_staff" string="Staff" context="{'group_by': 'partner_ids'}"/>
+                    <filter name="group_by_status" string="Status" context="{'group_by': 'appointment_status'}"/>
+                    <filter name="group_by_appointment_type" string="Appointment Type" context="{'group_by': 'appointment_type_id'}"/>
+                    <filter name="group_by_organizer" string="Organizer" context="{'group_by': 'user_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Schedule -> Resources Action -->
+    <record model="ir.actions.act_window" id="calendar_event_action_view_bookings_resources">
+        <field eval="'Resource Bookings'" name="name"/>
+        <field eval="'resource-bookings'" name="path"/>
+        <field eval="'calendar.event'" name="res_model"/>
+        <field eval="'gantt,calendar,list,kanban,pivot,graph,activity,form'" name="view_mode"/>
+        <field ref="calendar_event_view_search_appointment" name="search_view_id"/>
+        <field name="domain">[('appointment_type_id.schedule_based_on', '=', 'resources')]</field>
+        <field name="context">{'search_default_group_by_resources': 1}</field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_bookings_resources_view_gantt">
+        <field ref="calendar_event_action_view_bookings_resources" name="act_window_id"/>
+        <field eval="1" name="sequence"/>
+        <field eval="'gantt'" name="view_mode"/>
+        <field ref="calendar_event_view_gantt_booking" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_resources_view_list">
+        <field ref="calendar_event_action_view_bookings_resources" name="act_window_id"/>
+        <field eval="3" name="sequence"/>
+        <field eval="'list'" name="view_mode"/>
+        <field ref="calendar_event_view_tree_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_resources_view_kanban">
+        <field ref="calendar_event_action_view_bookings_resources" name="act_window_id"/>
+        <field eval="4" name="sequence"/>
+        <field eval="'kanban'" name="view_mode"/>
+        <field ref="calendar_event_view_kanban_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_resources_view_pivot">
+        <field ref="calendar_event_action_view_bookings_resources" name="act_window_id"/>
+        <field eval="5" name="sequence"/>
+        <field eval="'pivot'" name="view_mode"/>
+        <field ref="calendar_event_view_pivot_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_resources_view_graph">
+        <field ref="calendar_event_action_view_bookings_resources" name="act_window_id"/>
+        <field eval="6" name="sequence"/>
+        <field eval="'graph'" name="view_mode"/>
+        <field ref="calendar_event_view_graph_appointment" name="view_id"/>
+    </record>
+
+    <!-- Schedule -> Staff Action -->
+    <record model="ir.ui.view" id="calendar_event_view_gantt_booking_users">
+        <field eval="'calendar.event.view.gantt.appointment.users'" name="name"/>
+        <field eval="'calendar.event'" name="model"/>
+        <field ref="calendar_event_view_gantt_booking" name="inherit_id"/>
+        <field eval="'primary'" name="mode"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="attributes" expr="//gantt">
+                <attribute name="string">Staff</attribute>
+                <attribute name="default_group_by">partner_ids</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="calendar_event_action_view_bookings_users">
+        <field eval="'Staff Bookings'" name="name"/>
+        <field eval="'staff-bookings'" name="path"/>
+        <field eval="'calendar.event'" name="res_model"/>
+        <field eval="'gantt,calendar,list,kanban,pivot,graph,activity,form'" name="view_mode"/>
+        <field ref="calendar_event_view_search_appointment" name="search_view_id"/>
+        <field name="domain">[('appointment_type_id.schedule_based_on', '=', 'users')]</field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_bookings_users_view_gantt">
+        <field ref="calendar_event_action_view_bookings_users" name="act_window_id"/>
+        <field eval="1" name="sequence"/>
+        <field eval="'gantt'" name="view_mode"/>
+        <field ref="calendar_event_view_gantt_booking_users" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_users_view_list">
+        <field ref="calendar_event_action_view_bookings_users" name="act_window_id"/>
+        <field eval="3" name="sequence"/>
+        <field eval="'list'" name="view_mode"/>
+        <field ref="calendar_event_view_tree_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_users_view_kanban">
+        <field ref="calendar_event_action_view_bookings_users" name="act_window_id"/>
+        <field eval="4" name="sequence"/>
+        <field eval="'kanban'" name="view_mode"/>
+        <field ref="calendar_event_view_kanban_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_users_view_pivot">
+        <field ref="calendar_event_action_view_bookings_users" name="act_window_id"/>
+        <field eval="5" name="sequence"/>
+        <field eval="'pivot'" name="view_mode"/>
+        <field ref="calendar_event_view_pivot_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_bookings_users_view_graph">
+        <field ref="calendar_event_action_view_bookings_users" name="act_window_id"/>
+        <field eval="6" name="sequence"/>
+        <field eval="'graph'" name="view_mode"/>
+        <field ref="calendar_event_view_graph_appointment" name="view_id"/>
+    </record>
+
+    <!-- Reporting -> Bookings Action -->
+    <record model="ir.actions.act_window" id="calendar_event_action_view_bookings_reporting">
+        <field eval="'Appointments'" name="name"/>
+        <field eval="'calendar.event'" name="res_model"/>
+        <field eval="'pivot,graph,calendar,list,form'" name="view_mode"/>
+        <field ref="calendar_event_view_search_appointment" name="search_view_id"/>
+        <field name="context">{'search_default_appointments_only': 1}</field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="action_reporting_view_pivot">
+        <field ref="calendar_event_action_view_bookings_reporting" name="act_window_id"/>
+        <field eval="1" name="sequence"/>
+        <field eval="'pivot'" name="view_mode"/>
+        <field ref="calendar_event_view_pivot_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_reporting_view_graph">
+        <field ref="calendar_event_action_view_bookings_reporting" name="act_window_id"/>
+        <field eval="2" name="sequence"/>
+        <field eval="'graph'" name="view_mode"/>
+        <field ref="calendar_event_view_graph_appointment" name="view_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="action_reporting_view_list">
+        <field ref="calendar_event_action_view_bookings_reporting" name="act_window_id"/>
+        <field eval="4" name="sequence"/>
+        <field eval="'list'" name="view_mode"/>
+        <field ref="calendar_event_view_tree_appointment" name="view_id"/>
+    </record>
+
+    <!-- Calendar -> Reporting Action (All Appointments / Meetings) -->
+    <record model="ir.actions.act_window" id="calendar_event_action_all_appointments_reporting">
+        <field eval="'All Appointments'" name="name"/>
+        <field eval="'calendar.event'" name="res_model"/>
+        <field eval="'pivot,graph,calendar,list,form'" name="view_mode"/>
+        <field ref="calendar_event_view_search_appointment" name="search_view_id"/>
+    </record>
+
+    <!-- Calendar Alarm Inheritance (Add Appointments linkage) -->
+    <record model="ir.ui.view" id="calendar_alarm_view_form_appointment">
+        <field eval="'calendar.alarm.view.form.inherit.appointment'" name="name"/>
+        <field eval="'calendar.alarm'" name="model"/>
+        <field ref="calendar.calendar_alarm_view_form" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="after" expr="//field[@name='mail_template_id']">
+                <field widget="many2many_tags" name="appointment_type_ids"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="calendar_alarm_view_tree_appointment">
+        <field eval="'calendar.alarm.view.list.inherit.appointment'" name="name"/>
+        <field eval="'calendar.alarm'" name="model"/>
+        <field ref="calendar.view_calendar_alarm_tree" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="after" expr="//field[@name='interval']">
+                <field name="appointment_type_ids" widget="many2many_tags" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Appointment Ratings Kanban & Action -->
+    <record model="ir.ui.view" id="rating_rating_view_kanban_appointment">
+        <field eval="'rating.rating.view.kanban.appointment'" name="name"/>
+        <field eval="'rating.rating'" name="model"/>
+        <field ref="rating.rating_rating_view_kanban" name="inherit_id"/>
+        <field eval="'primary'" name="mode"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="before" expr="//field[@name='rated_partner_name']">
+                <field invisible="1" name="appointment_schedule_based_on"/>
+                <field name="appointment_resource_ids" widget="many2many_tags"
+                       invisible="appointment_schedule_based_on != 'resources'"/>
+            </xpath>
+            <xpath position="attributes" expr="//field[@name='rated_partner_name']">
+                <attribute name="invisible">appointment_schedule_based_on == 'resources'</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="rating_rating_action_appointment">
+        <field eval="'Ratings'" name="name"/>
+        <field eval="'appointment-ratings'" name="path"/>
+        <field eval="'rating.rating'" name="res_model"/>
+        <field eval="'kanban,list,pivot,graph,form'" name="view_mode"/>
+        <field name="domain">[('parent_res_model', '=', 'appointment.type'), ('consumed', '=', True)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No appointment ratings yet
+            </p>
+            <p>
+                Configure a Feedback Email template on your appointment types to collect satisfaction ratings after checked-in bookings.
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="rating_rating_action_appointment_kanban">
+        <field ref="rating_rating_action_appointment" name="act_window_id"/>
+        <field eval="1" name="sequence"/>
+        <field eval="'kanban'" name="view_mode"/>
+        <field ref="rating_rating_view_kanban_appointment" name="view_id"/>
+    </record>
+
+    <!-- Digest KPI View Inheritance -->
+    <record model="ir.ui.view" id="digest_digest_view_form_appointment">
+        <field eval="'digest.digest.view.form.inherit.appointment'" name="name"/>
+        <field eval="'digest.digest'" name="model"/>
+        <field ref="digest.digest_digest_view_form" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="inside" expr="//group[@name='kpi_general']">
+                <field name="kpi_nbr_of_online_appointment" groups="appointment.group_appointment_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

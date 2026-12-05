@@ -1,0 +1,66 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="portal_my_home_menu_appointment" name="Portal Breadcrumb Appointments"
+              inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath position="inside" expr="//ol[hasclass('o_portal_submenu')]">
+            <li t-if="page_name == 'appointment'" class="breadcrumb-item active">
+                Appointments
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_appointments" name="My Appointments">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Appointments</t>
+            </t>
+
+            <t t-if="not appointments">
+                <div class="alert alert-warning mt-3" role="status">
+                    You do not have any appointments matching the selected filters.
+                </div>
+            </t>
+
+            <t t-if="appointments" t-call="portal.portal_table">
+                <thead>
+                    <tr class="active">
+                        <th>Appointment</th>
+                        <th>Date</th>
+                        <th class="text-end">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="grouped_appointments" t-as="group">
+                        <tr t-if="group[0]" class="table-light">
+                            <th colspan="3" t-out="group[0]"/>
+                        </tr>
+                        <t t-foreach="group[1]" t-as="appt">
+                            <tr>
+                                <td>
+                                    <a t-attf-href="/calendar/view/{{ appt.access_token }}"
+                                       class="fw-semibold text-decoration-none"
+                                       t-out="appt.name"/>
+                                    <div t-if="appt.user_id" class="small text-muted">
+                                        with <t t-out="appt.user_id.name"/>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span t-field="appt.start" t-options="{'widget': 'datetime'}"/>
+                                </td>
+                                <td class="text-end">
+                                    <span t-if="appt.appointment_status == 'booked'" class="badge rounded-pill text-bg-primary">Booked</span>
+                                    <span t-elif="appt.appointment_status == 'attended'" class="badge rounded-pill text-bg-success">Attended</span>
+                                    <span t-elif="appt.appointment_status == 'no_show'" class="badge rounded-pill text-bg-warning">No Show</span>
+                                    <span t-elif="appt.appointment_status == 'cancelled' or not appt.active" class="badge rounded-pill text-bg-danger">Cancelled</span>
+                                    <span t-else="" class="badge rounded-pill text-bg-info">Request</span>
+                                </td>
+                            </tr>
+                        </t>
+                    </t>
+                </tbody>
+            </t>
+        </t>
+    </template>
+</odoo>

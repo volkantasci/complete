@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="appointment.AppointmentCopyLinkCloseButton">
+        <button type="button"
+                class="btn btn-primary o_appointment_copy_link_close_btn"
+                t-att-disabled="this.isDisabled"
+                t-on-click="this.onClickCopyAndClose">
+            Copy Link &amp; Close
+        </button>
+    </t>
+</templates>

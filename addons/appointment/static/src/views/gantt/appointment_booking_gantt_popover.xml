@@ -1,0 +1,76 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="appointment.AppointmentBookingGanttPopover">
+        <div class="o_appointment_gantt_popover card border-0 shadow-sm">
+            <div class="card-header d-flex align-items-center justify-content-between gap-2 py-2 px-3">
+                <span class="fw-semibold text-truncate" t-out="this.props.record.displayName"/>
+                <span class="badge rounded-pill flex-shrink-0" t-att-class="this.statusBadgeClass" t-out="this.statusLabel"/>
+                <button type="button" class="btn-close btn-close-sm ms-1" aria-label="Close" t-on-click="this.props.close"/>
+            </div>
+            <div class="card-body py-2 px-3 small d-flex flex-column gap-2">
+                <div t-if="this.raw.total_capacity_unassigned &gt; 0" class="alert alert-warning py-1 px-2 mb-0 small">
+                    <strong>Missing Seats:</strong>
+                    <span class="ms-1" t-out="this.raw.total_capacity_unassigned"/> unassigned seat(s)
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <i class="oi text-muted" data-icon="schedule"/>
+                    <span>
+                        <t t-out="this.formattedStart"/> – <t t-out="this.formattedStop"/>
+                    </span>
+                </div>
+                <div t-if="this.raw.appointment_type_manage_capacity" class="d-flex align-items-center gap-2">
+                    <i class="oi text-muted" data-icon="groups"/>
+                    <span>Capacity reserved: <strong t-out="this.raw.total_capacity_reserved"/></span>
+                </div>
+                <div t-if="this.raw.location" class="d-flex align-items-center gap-2">
+                    <i class="oi text-muted" data-icon="location_on"/>
+                    <span class="text-truncate" t-out="this.raw.location"/>
+                </div>
+                <div t-if="this.raw.videocall_redirection" class="d-flex align-items-center gap-2">
+                    <i class="oi text-muted" data-icon="videocam"/>
+                    <button type="button" class="btn btn-link btn-sm p-0 text-decoration-none"
+                            t-on-click="this.onCopyVideoUrl">
+                        Copy Video Link
+                    </button>
+                </div>
+            </div>
+            <div class="card-footer d-flex flex-wrap align-items-center gap-1 py-2 px-3">
+                <button type="button" class="btn btn-primary btn-sm" t-on-click="this.onEdit">
+                    Edit
+                </button>
+                <t t-if="this.canEdit">
+                    <button type="button"
+                            class="btn btn-sm o_appointment_status_btn"
+                            t-att-class="this.status === 'booked' ? 'btn-info active' : 'btn-outline-secondary'"
+                            t-att-disabled="this.busy()"
+                            t-on-click="this.onSetBooked">
+                        Booked
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm o_appointment_status_btn"
+                            t-att-class="this.status === 'attended' ? 'btn-success active' : 'btn-outline-secondary'"
+                            t-att-disabled="this.busy()"
+                            t-on-click="this.onSetAttended">
+                        Check In
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm o_appointment_status_btn"
+                            t-att-class="this.status === 'no_show' ? 'btn-warning active' : 'btn-outline-secondary'"
+                            t-att-disabled="this.busy()"
+                            t-on-click="this.onSetNoShow">
+                        No Show
+                    </button>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-danger ms-auto"
+                            t-att-disabled="this.busy()"
+                            title="Cancel booking"
+                            aria-label="Delete"
+                            t-on-click="this.onDelete">
+                        Delete
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

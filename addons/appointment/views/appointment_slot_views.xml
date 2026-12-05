@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="appointment_slot_view_tree">
+        <field eval="'appointment.slot.view.list'" name="name"/>
+        <field eval="'appointment.slot'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <list string="Availability Slots" editable="bottom">
+                <field column_invisible="1" name="slot_type"/>
+                <field column_invisible="1" name="schedule_based_on"/>
+                <field name="weekday" column_invisible="parent.category == 'custom'"/>
+                <field name="start_hour" widget="float_time" column_invisible="parent.category == 'custom'"/>
+                <field name="end_hour" widget="float_time" column_invisible="parent.category == 'custom'"/>
+                <field name="start_datetime" column_invisible="parent.category != 'custom'"/>
+                <field name="end_datetime" column_invisible="parent.category != 'custom'"/>
+                <field name="allday" column_invisible="parent.category != 'custom'" groups="base.group_no_one"/>
+                <field name="restrict_to_user_ids" widget="many2many_avatar_user"
+                       domain="[('id', 'in', parent.staff_user_ids)]"
+                       column_invisible="parent.schedule_based_on != 'users'"
+                       optional="hide"/>
+                <field name="restrict_to_resource_ids" widget="many2many_tags"
+                       domain="[('id', 'in', parent.resource_ids)]"
+                       column_invisible="parent.schedule_based_on != 'resources'"
+                       optional="hide"/>
+            </list>
+        </field>
+    </record>
+</odoo>

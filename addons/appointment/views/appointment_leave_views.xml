@@ -1,0 +1,98 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="appointment_leave_view_tree">
+        <field eval="'appointment.leave.view.list'" name="name"/>
+        <field eval="'appointment.leave'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <list string="Closing Days" sample="1">
+                <field widget="badge" string="Type" name="leave_type"/>
+                <field string="Reason" name="leave_reason"/>
+                <field string="Start Date" name="date_from"/>
+                <field string="End Date" name="date_to"/>
+                <field widget="many2many_tags" name="appointment_type_ids"/>
+                <field name="resource_ids" widget="many2many_tags" optional="show"/>
+                <field name="user_ids" widget="many2many_avatar_user" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_leave_view_form">
+        <field eval="'appointment.leave.view.form'" name="name"/>
+        <field eval="'appointment.leave'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <form string="Closing Day">
+                <sheet>
+                    <field invisible="1" name="appointment_type_domain"/>
+                    <field invisible="1" name="resource_domain"/>
+                    <field invisible="1" name="user_domain"/>
+                    <field invisible="1" name="has_appointment_type_tz_mismatch"/>
+                    <div class="alert alert-info" role="status" invisible="not has_appointment_type_tz_mismatch">
+                        One or more selected appointment types use a different timezone than your profile. Closing hours will be applied in UTC across their schedules.
+                    </div>
+                    <group>
+                        <group>
+                            <field widget="badges_selection" name="leave_type"/>
+                            <field name="leave_reason" placeholder="e.g. Public Holiday or Maintenance"/>
+                            <field name="date_from" string="Dates" widget="daterange"
+                                   options="{'end_date_field': 'date_to'}"/>
+                            <field invisible="1" name="date_to"/>
+                        </group>
+                        <group>
+                            <field name="resource_ids" widget="many2many_tags"
+                                   domain="resource_domain"
+                                   invisible="leave_type != 'resources'"
+                                   required="leave_type == 'resources'"/>
+                            <field name="user_ids" widget="many2many_avatar_user"
+                                   domain="user_domain"
+                                   invisible="leave_type != 'users'"
+                                   required="leave_type == 'users'"/>
+                            <field name="appointment_type_ids" widget="many2many_tags"
+                                   domain="appointment_type_domain"
+                                   placeholder="All matching appointments"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="appointment_leave_view_search">
+        <field eval="'appointment.leave.view.search'" name="name"/>
+        <field eval="'appointment.leave'" name="model"/>
+        <field
+            type="xml"
+            name="arch">
+            <search string="Search Closing Days">
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field
+                    name="appointment_type_ids"/>
+                <field name="resource_ids"/>
+                <field name="user_ids"/>
+                <filter name="leave_appointments" string="Appointments" domain="[('leave_type', '=', 'appointments')]"/>
+                <filter name="leave_resources" string="Resources" domain="[('leave_type', '=', 'resources')]"/>
+                <filter name="leave_users" string="Users" domain="[('leave_type', '=', 'users')]"/>
+                <separator/>
+                <filter name="filter_date_from" string="Start Date" date="date_from"/>
+                <group>
+                    <filter name="group_by_type" string="Type" context="{'group_by': 'leave_type'}"/>
+                    <filter name="group_by_appointments" string="Appointments" context="{'group_by': 'appointment_type_ids'}"/>
+                    <filter name="group_by_resources" string="Resources" context="{'group_by': 'resource_ids'}"/>
+                    <filter name="group_by_users" string="Users" context="{'group_by': 'user_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="appointment_leave_action">
+        <field eval="'Closing Days'" name="name"/>
+        <field eval="'appointment.leave'" name="res_model"/>
+        <field eval="'list,form'" name="view_mode"/>
+        <field ref="appointment_leave_view_search" name="search_view_id"/>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="appointment.AppointmentBookingGanttController" t-inherit="web_gantt.TimelineController" t-inherit-mode="primary">
+        <xpath expr="//t[@t-set-slot='control-panel-buttons']" position="inside">
+            <button t-if="this.isAppointmentManager()"
+                    type="button"
+                    class="btn btn-secondary o_appointment_add_closing_day ms-1"
+                    t-on-click="this.onAddClosingDay">
+                Add Closing Day
+            </button>
+        </xpath>
+    </t>
+</templates>
