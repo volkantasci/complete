@@ -162,3 +162,27 @@ class TestAppointmentLifecycleAndInvites(TransactionCase):
         draft._compute_short_code_warnings()
         self.assertTrue(draft.short_code_unique_warning)
         self.assertTrue(draft.disable_save_button)
+
+    def test_A7_dynamic_window_actions_include_explicit_views(self):
+        """A7: Template picker and overview Share actions must expose explicit views lists."""
+        AppointmentType = self.env["appointment.type"]
+        app_type = AppointmentType.create({"name": "Action Check A7"})
+        for key in ("meeting", "video_call", "table_booking", "book_resource", "scratch"):
+            action = AppointmentType.action_setup_appointment_type_template(key)
+            self.assertEqual(action["type"], "ir.actions.act_window")
+            self.assertTrue(action.get("views"), f"Missing views list for template '{key}'")
+            self.assertEqual(action["views"][0][1], "form")
+
+        share_action = app_type.action_share_invite()
+        self.assertEqual(share_action["type"], "ir.actions.act_window")
+        self.assertTrue(share_action.get("views"))
+        self.assertEqual(share_action["views"][0][1], "form")
+
+        for method_name in (
+            "action_open_form",
+            "action_appointment_leaves",
+            "action_view_shared_links",
+            "action_view_resources",
+        ):
+            act = getattr(app_type, method_name)()
+            self.assertTrue(act.get("views"), f"Missing views list on {method_name}")

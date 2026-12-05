@@ -103,6 +103,7 @@ class AppointmentQuestion(models.Model):
             "name": _("Appointment Types"),
             "res_model": "appointment.type",
             "view_mode": "kanban,list,form",
+            "views": [[False, "kanban"], [False, "list"], [False, "form"]],
             "domain": [("id", "in", self.appointment_type_ids.ids)],
         }
 

@@ -144,9 +144,9 @@
                 <field column_invisible="1" name="active"/>
                 <field string="Subject" name="name"/>
                 <field string="Appointment" name="appointment_type_id"/>
-                <field widget="many2many_tags" string="Booked by" name="partner_ids"/>
+                <field string="Booked by" name="appointment_booker_id"/>
                 <field widget="many2many_tags" string="Appointment Resources" name="appointment_resource_ids"/>
-                <field name="appointment_booker_id" string="Attendees" optional="show"/>
+                <field widget="many2many_tags" name="partner_ids" string="Attendees" optional="show"/>
                 <field string="Start" name="start"/>
                 <field string="Stop" name="stop"/>
                 <field name="total_capacity_reserved" string="Total Capacity Reserved" sum="Total Reserved"/>
