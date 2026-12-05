@@ -1,17 +1,13 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: voip
-track: original
+track: clean_room
 slice: 015-voip
-design_doc: slices/015-voip/spec.md
-public_sources:
-  - "Odoo 20 Community base, base_setup, bus, mail, phone_validation, resource, web"
-  - "Complete slices 001a-web-shell, 001b-web-theme"
-  - "ITU-T E.161 keypad mapping, RFC 3261 / RFC 7118 SIP over WebSocket, W3C WebRTC & MediaRecorder"
 spec_sha256: 23ffe7d4f559ff4ae1b1b9966145393f573f657ae3e6539ce0f7ed16353362fc
 ee_build: "20261106"
 implementer_sessions:
   - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 5df3b488-56e8-44cd-bb59-54bd0d3adacf
 overlap:
   ratio: 0.0459
   longest_run: 4
@@ -20,9 +16,13 @@ overlap:
       summary: voip.provider, voip.call, voip.phone.country.mixin, voip.activity.mixin, res.users/settings/partner/country/mail.activity/mail.call.artifact/mail.activity.schedule extensions, /voip/* routes, and security group XML IDs
     - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
       summary: standard Owl 3 component/service patterns, Odoo 20 ir.ui.view tags, Material Symbols icons, and single-line Python/JS/SCSS framework idioms
+audit_log_sha256: d74c126e7401f6a2200151ddff39af17fea048495376b8d8288eb42a2d3ed945
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 98826544-bd33-46a2-a278-f8ced7717792; Verifiers R1 25127bd0-e748-41c1-9df9-b430350ec18b, R2 5df3b488-56e8-44cd-bb59-54bd0d3adacf)"
 dates:
   spec_approved: "2026-12-05"
   implemented: "2026-12-05"
-  verified: "pending-verifier"
+  verified: "2026-12-05"
 approvals:
-  - "owner: Track A-UX Visual & UX Parity Wave B Slice 2 (015-voip) authorized"
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave B Slice 2 (015-voip) authorized"
+  - "verifier_r2: PASS — 12/12 acceptance scenarios (A1-A12: 5 backend, 5 ui, 2 visual), F1-F3 & P1-P3 resolved, 0 rework, 0 polish, all 24 side-by-side screens verified (complete-specs commit 4ae1d7c)"
+  - "odoo_tests: PASS — voip (15/15 fast; 17/17 fresh nodemo & demo) plus dual fresh-DB installs (--without-demo=True and --with-demo with web_enterprise,voip) with zero voip warnings and zero schema errors"
