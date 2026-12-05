@@ -93,7 +93,7 @@
     position: fixed;
     left: 12px;
     bottom: 12px;
-    z-index: 1060;
+    z-index: 1045;
     width: 380px;
     height: 620px;
     max-height: calc(100vh - 76px);
@@ -110,6 +110,11 @@
         .o_voip_softphone {
             border-radius: 0;
             border: none;
+        }
+
+        .o_voip_action_tiles_grid {
+            margin-top: auto !important;
+            margin-bottom: 14px !important;
         }
     }
 }
@@ -1181,6 +1186,21 @@
         height: 100px;
         object-fit: cover;
         border-radius: 10px;
+    }
+}
+
+.o_voip_call_form {
+    .o_voip_call_heading {
+        font-size: 1.75rem;
+        line-height: 1.25;
+        min-width: 0;
+
+        .o_field_many2one,
+        .o_field_many2one_selection,
+        input {
+            width: 100%;
+            max-width: 100%;
+        }
     }
 }
 

@@ -54,6 +54,21 @@ class TestVoipHttpEndpoints(HttpCase):
             },
         )
         self.assertTrue(switched["phone_number"].startswith("+33"))
+        self.assertEqual(switched["phone_number"].count("+"), 1)
+        self.assertNotIn("+32", switched["phone_number"])
+
+        # Regression for F3: US +1 number switched to France +33 strips +1 cleanly
+        us_to_fr = self._json_rpc(
+            "/voip/update_country_code",
+            {
+                "data": {"phone_number": "+1 415 555 0101", "iso": "US", "itu": 1},
+                "target_country_data": {"iso": "FR", "itu": 33},
+            },
+        )
+        self.assertTrue(us_to_fr["phone_number"].startswith("+33"))
+        self.assertEqual(us_to_fr["phone_number"].count("+"), 1)
+        self.assertNotIn("+1", us_to_fr["phone_number"])
+        self.assertIn("415", us_to_fr["phone_number"])
 
     def test_recording_upload_endpoint_validation(self):
         """A5: /voip/upload_recording validates duration (<3m), MIME type, and call ownership."""

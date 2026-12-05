@@ -74,16 +74,39 @@ class VoipController(http.Controller):
             return {"phone_number": raw_number, "isValid": False}
 
         # Strip current country prefix to recover the national number
-        national = raw_number
+        national = ""
         try:
             parsed = phone_validation.phone_parse(raw_number, src_iso or None)
             if parsed and getattr(parsed, "national_number", None):
                 national = str(parsed.national_number)
         except Exception:
-            digits = "".join(ch for ch in raw_number if ch.isdigit())
-            src_itu = str(src.get("itu") or "")
-            if src_itu and digits.startswith(src_itu) and len(digits) > len(src_itu):
-                national = digits[len(src_itu) :]
+            national = ""
+
+        if not national:
+            cleaned = raw_number.strip()
+            has_intl = cleaned.startswith("+") or cleaned.startswith("00")
+            digits = "".join(ch for ch in cleaned if ch.isdigit())
+            if cleaned.startswith("00"):
+                digits = digits[2:]
+
+            strip_itu = ""
+            if has_intl:
+                det_iso = request.env["voip.phone.country.mixin"]._resolve_iso_for_phone_number(
+                    cleaned
+                )
+                if det_iso:
+                    det_country = Country._get_country_by_country_code(det_iso)
+                    if det_country and det_country.phone_code:
+                        strip_itu = str(det_country.phone_code)
+            if not strip_itu and src.get("itu"):
+                strip_itu = str(src.get("itu"))
+            elif not strip_itu and src_iso:
+                src_country = Country._get_country_by_country_code(src_iso)
+                if src_country and src_country.phone_code:
+                    strip_itu = str(src_country.phone_code)
+
+            if strip_itu and digits.startswith(strip_itu) and len(digits) > len(strip_itu):
+                national = digits[len(strip_itu) :]
             else:
                 national = digits.lstrip("0") or digits
 

@@ -167,11 +167,11 @@
                                    options="{'preview_image': 'avatar_128', 'size': [100, 100]}"/>
                         </div>
                         <div class="flex-grow-1 w-100">
-                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
-                                <h1 class="mb-1 flex-grow-1">
-                                    <field name="partner_id" placeholder="Unknown Contact"/>
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <h1 class="mb-1 flex-grow-1 o_voip_call_heading">
+                                    <field name="partner_id" placeholder="Unknown Contact" class="w-100"/>
                                 </h1>
-                                <field name="state" widget="voip_call_status_badge" class="mt-1"/>
+                                <field name="state" widget="voip_call_status_badge" class="mt-1 flex-shrink-0"/>
                             </div>
                             <div class="d-flex align-items-center gap-2 mt-2">
                                 <i class="oi oi-filled text-muted" data-icon="phone" title="Phone"/>

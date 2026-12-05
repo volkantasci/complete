@@ -4,7 +4,7 @@ from datetime import timedelta
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import Form, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -158,11 +158,16 @@ class TestVoipCalls(TransactionCase):
         self.assertEqual(act_dict["res_model"], "mail.activity.schedule")
         self.assertTrue(act_dict["views"])
 
-        wizard = (
-            self.env["mail.activity.schedule"]
-            .with_context(act_dict["context"])
-            .create({"summary": "Confirmed order details"})
-        )
+        # Exercise Form + onchange with action_log_call() context (F1 dynamic domains)
+        view = self.env.ref("voip.voip_activity_schedule_form_view")
+        with Form(
+            self.env["mail.activity.schedule"].with_context(act_dict["context"]), view=view
+        ) as form:
+            self.assertEqual(form.contact_id, self.alice)
+            self.assertEqual(form.activity_type_id.category, "phonecall")
+            form.summary = "Confirmed order details"
+            wizard = form.save()
+
         wizard.action_log_voip_call()
         self.assertEqual(
             (finished.activity_res_model, finished.activity_res_id), ("res.partner", self.alice.id)
