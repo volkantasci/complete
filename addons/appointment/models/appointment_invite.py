@@ -431,6 +431,7 @@ class AppointmentInvite(models.Model):
             "name": _("Bookings"),
             "res_model": "calendar.event",
             "view_mode": "list,calendar,form",
+            "views": [[False, "list"], [False, "calendar"], [False, "form"]],
             "domain": [("appointment_invite_id", "=", self.id)],
         }
 

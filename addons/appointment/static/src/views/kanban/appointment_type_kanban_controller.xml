@@ -3,8 +3,7 @@
 <templates xml:space="preserve">
     <t t-name="appointment.AppointmentTypeKanbanController" t-inherit="web.KanbanView" t-inherit-mode="primary">
         <xpath expr="//t[@t-set-slot='control-panel-buttons']" position="inside">
-            <button t-if="!this.uiService.isSmall"
-                    type="button"
+            <button type="button"
                     class="btn btn-secondary o_appointment_kanban_share_btn ms-1"
                     t-on-click="this.onClickShareAll">
                 Share

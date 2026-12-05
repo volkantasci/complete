@@ -1840,6 +1840,7 @@ class AppointmentType(models.Model):
                 "name": _("New Appointment"),
                 "res_model": "appointment.type",
                 "view_mode": "form",
+                "views": [[False, "form"]],
                 "target": "current",
             }
 
@@ -1854,16 +1855,19 @@ class AppointmentType(models.Model):
             "res_model": "appointment.type",
             "res_id": self.id,
             "view_mode": "form",
+            "views": [[False, "form"]],
             "target": "current",
         }
 
     def action_share_invite(self):
+        view_id = self.env.ref("appointment.appointment_invite_view_form").id
         action = {
             "type": "ir.actions.act_window",
             "name": _("Create a Share Link"),
             "res_model": "appointment.invite",
             "view_mode": "form",
-            "view_id": self.env.ref("appointment.appointment_invite_view_form").id,
+            "view_id": view_id,
+            "views": [[view_id, "form"]],
             "target": "new",
             "context": {
                 "default_appointment_type_ids": [(6, 0, self.ids)],
@@ -1968,6 +1972,7 @@ class AppointmentType(models.Model):
             "name": _("Closing Days"),
             "res_model": "appointment.leave",
             "view_mode": "list,form",
+            "views": [[False, "list"], [False, "form"]],
             "domain": [("id", "in", self.appointment_leave_ids.ids)],
             "context": {
                 "default_appointment_type_ids": [(6, 0, [self.id])],
@@ -1994,6 +1999,7 @@ class AppointmentType(models.Model):
             "name": _("Shared Links"),
             "res_model": "appointment.invite",
             "view_mode": "list,form",
+            "views": [[False, "list"], [False, "form"]],
             "domain": [("appointment_type_ids", "in", [self.id])],
             "context": {"default_appointment_type_ids": [(6, 0, [self.id])]},
         }
@@ -2005,6 +2011,7 @@ class AppointmentType(models.Model):
             "name": _("Resources"),
             "res_model": "appointment.resource",
             "view_mode": "list,form",
+            "views": [[False, "list"], [False, "form"]],
             "domain": [("id", "in", self.resource_ids.ids)],
             "context": {"default_appointment_type_ids": [(6, 0, [self.id])]},
         }

@@ -166,6 +166,13 @@
             object-fit: cover;
             border-radius: 4px;
         }
+
+        @include media-breakpoint-down(md) {
+            float: none !important;
+            display: block !important;
+            width: fit-content !important;
+            margin: 4px auto 18px !important;
+        }
     }
 
     .o_appointment_html_box {

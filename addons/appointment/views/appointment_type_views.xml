@@ -152,7 +152,7 @@
                 </header>
                 <field name="sequence" widget="handle" groups="appointment.group_appointment_manager"/>
                 <field string="Appointment Title" name="name"/>
-                <field string="Location" name="location"/>
+                <field string="Location" name="location_id"/>
                 <field string="Timezone" name="appointment_tz"/>
                 <field name="staff_user_ids" string="Users" widget="many2many_avatar_user" optional="hide"/>
                 <field name="resource_ids" string="Resources" widget="many2many_tags" optional="hide"/>
@@ -233,7 +233,7 @@
 
                     <div class="oe_title">
                         <label for="name" string="Appointment Title" class="d-md-none"/>
-                        <h1>
+                        <h1 class="o_outlined">
                             <field name="name" placeholder="e.g. Dental Care"/>
                         </h1>
                     </div>

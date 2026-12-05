@@ -338,10 +338,9 @@ patch(AttendeeCalendarCommonRenderer.prototype, {
                 if (!startDt || !endDt) {
                     continue;
                 }
-                const label = `${startDt.toFormat("hh:mm a")} - ${endDt.toFormat("hh:mm a")}`;
                 events.push({
                     id: `o_appt_slot_${sl.id}`,
-                    title: label,
+                    title: sl.allday ? _t("Available") : "",
                     start: startDt.toISO(),
                     end: endDt.toISO(),
                     allDay: Boolean(sl.allday),
