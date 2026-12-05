@@ -94,13 +94,17 @@ class CwmDeviceCase(CwmHostCase):
             return true;
         }})()""")
 
-    def start_report_download(self):
+    def start_report_download(self, invoice_id=None):
         """Print the invoice report when a PDF engine exists; else use the same helper."""
-        company = self.env.ref('base.user_admin').company_id
-        invoice = self.env['account.move'].search(
-            [('company_id', '=', company.id), ('move_type', '=', 'out_invoice')], limit=1
-        )
-        self.assertTrue(invoice, 'no customer invoice')
+        if invoice_id is None:
+            invoice_id = getattr(self, '_invoice_id', None)
+        if invoice_id is None:
+            company = self.env.ref('base.user_admin').company_id
+            invoice = self.env['account.move'].search(
+                [('company_id', '=', company.id), ('move_type', '=', 'out_invoice')], limit=1
+            )
+            self.assertTrue(invoice, 'no customer invoice')
+            invoice_id = invoice.id
         return self.js(f"""(async () => {{
             const env = {ENV};
             const {{ rpc }} = {MODULE}("@web/core/network/rpc");
@@ -108,7 +112,7 @@ class CwmDeviceCase(CwmHostCase):
             if (["ok", "upgrade"].includes(state)) {{
                 env.services.action.doAction("account.account_invoices", {{
                     additionalContext: {{
-                        active_ids: [{invoice.id}], active_id: {invoice.id},
+                        active_ids: [{invoice_id}], active_id: {invoice_id},
                         active_model: "account.move",
                     }},
                 }});
@@ -118,7 +122,7 @@ class CwmDeviceCase(CwmHostCase):
             const {{ downloadReport }} = {MODULE}("@web/webclient/actions/reports/utils");
             downloadReport(rpc, {{
                 report_name: "account.report_invoice", report_type: "qweb-text",
-                context: {{ active_ids: [{invoice.id}] }},
+                context: {{ active_ids: [{invoice_id}] }},
             }}, "text", {{}});
             return "helper";
         }})()""")
@@ -151,15 +155,17 @@ class TestDownloads(CwmDeviceCase):
         # Without demo data there is no customer invoice: make a draft one (the browser
         # session holds a read-only cursor, so the data is made before it starts).
         company = self.env.ref('base.user_admin').company_id
-        if not self.env['account.move'].search_count([
-            ('company_id', '=', company.id), ('move_type', '=', 'out_invoice'),
-        ]):
-            self.env['account.move'].create({
+        invoice = self.env['account.move'].search(
+            [('company_id', '=', company.id), ('move_type', '=', 'out_invoice')], limit=1
+        )
+        if not invoice:
+            invoice = self.env['account.move'].create({
                 'move_type': 'out_invoice',
                 'company_id': company.id,
                 'partner_id': self.env['res.partner'].create({'name': 'Cwm Invoice Customer'}).id,
                 'invoice_line_ids': [(0, 0, {'name': 'Cwm line', 'quantity': 1, 'price_unit': 10})],
             })
+        self._invoice_id = invoice.id
 
     def test_A26_report_download(self):
         with self.host_session(host={}):
@@ -205,16 +211,16 @@ class TestDownloads(CwmDeviceCase):
                 self.js("document.querySelector('.o_notification').textContent.trim()"), WARNING)
 
     def test_A30_no_capability(self):
+        partner = self.env.ref('base.partner_admin')
+        attachment = self.env['ir.attachment'].create({
+            'name': 'cwm_probe.txt', 'raw': b'probe', 'res_model': 'res.partner',
+            'res_id': partner.id, 'mimetype': 'text/plain',
+        })
         with self.host_session(host=without('downloadFile')):
             self.downloads_observed()
             self.watch_anchor_downloads()
             if self.start_report_download() == 'helper':
                 # no PDF engine here: the browser download is made through a file address
-                partner = self.env.ref('base.partner_admin')
-                attachment = self.env['ir.attachment'].create({
-                    'name': 'cwm_probe.txt', 'raw': b'probe', 'res_model': 'res.partner',
-                    'res_id': partner.id, 'mimetype': 'text/plain',
-                })
                 self.page_download('downloadFile', f'/web/content/{attachment.id}?download=true')
             self.wait("window.__cwmAnchors.length > 0", timeout=30)
             self.assertEqual(len(self.anchor_downloads()), 1)
