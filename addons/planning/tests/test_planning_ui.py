@@ -33,8 +33,13 @@ class TestPlanningUI(HttpCase):
 
     def _seed_ui_fixtures(self):
         today = date.today()
-        # Monday of the current week so shifts appear in the default Week view immediately
-        week_mon = today - timedelta(days=today.weekday())
+        # Monday inside the admin user's locale week (matches web_gantt timeline_dates.js
+        # localization.weekStart so Sunday in en_US opens the Sun..Sat week starting today).
+        admin = self.env.ref("base.user_admin")
+        lang = self.env["res.lang"].search([("code", "=", admin.lang or "en_US")], limit=1)
+        week_start = int(lang.week_start or 1)
+        locale_week_start = today - timedelta(days=(today.isoweekday() + 7 - week_start) % 7)
+        week_mon = locale_week_start + timedelta(days=(1 - locale_week_start.isoweekday()) % 7)
         tue = week_mon + timedelta(days=1)
         wed = week_mon + timedelta(days=2)
         thu = week_mon + timedelta(days=3)
