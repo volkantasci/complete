@@ -427,3 +427,13 @@ class TestHrAppraisalCleanRoom(TransactionCase):
         before = len(rec.sudo().message_ids)
         wiz.action_invite()
         self.assertGreater(len(rec.sudo().message_ids), before)
+
+    def test_reporting_defaults_and_done_next_date_visibility(self) -> None:
+        """Regression checks for default analysis group-bys and Done next-date display."""
+        action = self.env.ref("hr_appraisal.action_hr_appraisal_analysis")
+        self.assertIn("search_default_last_365_days", action.context)
+        self.assertIn("search_default_group_department", action.context)
+        self.assertIn("search_default_group_rating", action.context)
+        form_view = self.env.ref("hr_appraisal.view_hr_appraisal_form")
+        self.assertNotIn("not assessment_note", form_view.arch_db)
+        self.assertIn('placeholder="On demand"', form_view.arch_db)

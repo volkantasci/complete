@@ -2,87 +2,82 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <record model="ir.ui.view" id="approval_category_view_search">
-        <field name="name">approval.category.search.complete</field>
-        <field name="model" eval="'approval.category'"/>
-        <field name="arch" type="xml">
+        <field eval="'complete.approval.category.search'" name="name"/>
+        <field eval="'approval.category'" name="model"/>
+        <field type="xml" name="arch">
             <search string="Approval Categories">
-                <field name="name"/>
-                <field name="description"/>
+                <field string="Approval Category" name="name"/>
+                <field string="Description" name="description"/>
                 <separator/>
-                <filter string="Archived" name="filter_archived" domain="[('active', '=', False)]"/>
+                <filter domain="[('active', '=', False)]" name="filter_archived" string="Archived"/>
                 <group>
-                    <filter string="Company" name="group_by_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                    <filter groups="base.group_multi_company" context="{'group_by': 'company_id'}" name="group_by_company" string="Company"/>
                 </group>
             </search>
         </field>
     </record>
 
     <record model="ir.ui.view" id="approval_category_view_kanban">
-        <field name="name">approval.category.kanban.complete</field>
-        <field name="model" eval="'approval.category'"/>
-        <field name="arch" type="xml">
+        <field eval="'complete.approval.category.kanban'" name="name"/>
+        <field eval="'approval.category'" name="model"/>
+        <field type="xml" name="arch">
             <kanban
-                class="o_approvals_dashboard_kanban"
-                js_class="approvals_category_kanban"
-                create="0"
                 can_open="0"
+                create="0"
+                js_class="approvals_category_kanban"
+                class="o_approvals_dashboard_kanban"
             >
-                <field name="id"/>
-                <field name="name"/>
                 <field name="active"/>
-                <field name="description"/>
-                <field name="image"/>
-                <field name="request_to_validate_count"/>
                 <field name="automated_sequence"/>
                 <templates>
-                    <t t-name="menu" groups="approvals.group_approval_manager">
-                        <a role="menuitem" type="open" class="dropdown-item">Edit</a>
+                    <t groups="approvals.group_approval_manager" t-name="menu">
+                        <a class="dropdown-item" type="open" role="menuitem">Edit</a>
                         <a
-                            t-if="record.active.raw_value"
-                            role="menuitem"
-                            type="object"
-                            name="action_archive"
-                            confirm="Archive this approval category? Existing requests stay accessible, and you can restore the category from the Archived filter."
                             class="dropdown-item o_approvals_archive_action"
+                            confirm="Archive this approval category? Existing requests stay accessible, and you can restore the category from the Archived filter."
+                            name="action_archive"
+                            type="object"
+                            role="menuitem"
+                            t-if="record.active.raw_value"
                         >Archive</a>
                         <a
-                            t-if="!record.active.raw_value"
-                            role="menuitem"
-                            type="object"
-                            name="action_unarchive"
                             class="dropdown-item"
+                            name="action_unarchive"
+                            type="object"
+                            role="menuitem"
+                            t-if="!record.active.raw_value"
                         >Unarchive</a>
                     </t>
-                    <t t-name="card" class="o_approvals_cat_card">
+                    <t class="o_approvals_cat_card" t-name="card">
                         <div class="o_approvals_cat_layout">
                             <div class="o_approvals_cat_media">
                                 <field
-                                    name="image"
-                                    widget="image"
-                                    options="{'size': [80, 80]}"
                                     class="o_approvals_cat_img"
+                                    options="{'size': [80, 80]}"
+                                    widget="image"
+                                    name="image"
                                 />
                             </div>
                             <div class="o_approvals_cat_body">
                                 <div class="o_approvals_cat_title fw-bold pe-4">
-                                    <field name="name"/>
+                                    <field class="d-inline" name="name"/>
                                 </div>
                                 <div class="o_approvals_cat_desc text-muted small mt-1">
-                                    <field name="description"/>
+                                    <field class="d-inline" name="description"/>
                                 </div>
                                 <div class="o_approvals_cat_footer mt-auto pt-3 d-flex align-items-center justify-content-between gap-2">
                                     <button
-                                        type="object"
-                                        name="create_request"
                                         class="btn btn-primary btn-sm o_approvals_new_req_btn"
+                                        name="create_request"
+                                        type="object"
                                     >New Request</button>
                                     <button
-                                        type="object"
-                                        name="action_open_to_review"
-                                        groups="approvals.group_approval_user"
                                         class="btn btn-secondary btn-sm o_approvals_review_btn"
+                                        groups="approvals.group_approval_user"
+                                        name="action_open_to_review"
+                                        type="object"
                                     >
-                                        To Review: <field name="request_to_validate_count"/>
+                                        To Review: <field class="d-inline" name="request_to_validate_count"/>
                                     </button>
                                 </div>
                             </div>
@@ -94,92 +89,92 @@
     </record>
 
     <record model="ir.ui.view" id="approval_category_view_list">
-        <field name="name">approval.category.list.complete</field>
-        <field name="model" eval="'approval.category'"/>
-        <field name="arch" type="xml">
+        <field eval="'complete.approval.category.list'" name="name"/>
+        <field eval="'approval.category'" name="model"/>
+        <field type="xml" name="arch">
             <list string="Approval Categories">
-                <field name="sequence" widget="handle"/>
-                <field name="name" string="Approval Category"/>
-                <field name="description" optional="hide"/>
-                <field name="approval_minimum" optional="hide"/>
-                <field name="manager_approval" optional="hide"/>
-                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field widget="handle" name="sequence"/>
+                <field string="Approval Category" name="name"/>
+                <field optional="hide" name="description"/>
+                <field optional="hide" name="approval_minimum"/>
+                <field optional="hide" name="manager_approval"/>
+                <field optional="show" groups="base.group_multi_company" name="company_id"/>
             </list>
         </field>
     </record>
 
     <record model="ir.ui.view" id="approval_category_view_form">
-        <field name="name">approval.category.form.complete</field>
-        <field name="model" eval="'approval.category'"/>
-        <field name="arch" type="xml">
-            <form string="Approval Category" class="o_approvals_category_form">
+        <field eval="'complete.approval.category.form'" name="name"/>
+        <field eval="'approval.category'" name="model"/>
+        <field type="xml" name="arch">
+            <form class="o_approvals_category_form" string="Approval Category">
                 <sheet>
-                    <field name="active" invisible="1"/>
-                    <field name="invalid_minimum" invisible="1"/>
-                    <field name="has_payment_method" invisible="1"/>
-                    <field name="sequence_id" invisible="1"/>
+                    <field invisible="1" name="active"/>
                     <widget
-                        name="web_ribbon"
-                        title="Archived"
-                        bg_color="text-bg-danger"
                         invisible="active"
+                        bg_color="text-bg-danger"
+                        title="Archived"
+                        name="web_ribbon"
                     />
                     <field
-                        name="image"
-                        widget="image"
-                        class="oe_avatar o_approvals_cat_avatar"
                         options="{'size': [80, 80]}"
+                        class="oe_avatar o_approvals_cat_avatar"
+                        widget="image"
+                        name="image"
                     />
                     <div class="oe_title">
-                        <label for="name" string="Approval Category"/>
+                        <label string="Approval Category" for="name"/>
                         <h1>
-                            <field name="name" placeholder="e.g. Travel Authorization"/>
+                            <field placeholder="e.g. Travel Authorization" name="name"/>
                         </h1>
                     </div>
-                    <group col="1" class="o_approvals_cat_meta">
-                        <field name="description" placeholder="Short summary displayed on the Dashboard card..."/>
-                        <field name="automated_sequence"/>
+                    <group class="o_approvals_cat_meta" col="1">
+                        <field placeholder="Short summary displayed on the Dashboard card..." name="description"/>
+                        <field string="Automated Sequence" name="automated_sequence"/>
+                        <field invisible="1" name="sequence_id"/>
                         <field
-                            name="sequence_code"
-                            invisible="not automated_sequence"
-                            required="automated_sequence"
                             placeholder="e.g. CNT-"
+                            required="automated_sequence"
+                            invisible="not automated_sequence"
+                            name="sequence_code"
                         />
-                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field groups="base.group_multi_company" name="company_id"/>
                     </group>
                     <notebook>
-                        <page name="options" string="Options">
+                        <page string="Options" name="options">
                             <group>
-                                <group string="Configuration" name="category_fields_matrix" class="o_approvals_radio_matrix">
-                                    <field name="requirer_document" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_partner" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_date" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_period" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_product" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_quantity" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_amount" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_reference" widget="radio" options="{'horizontal': true}"/>
-                                    <field name="has_location" widget="radio" options="{'horizontal': true}"/>
+                                <group class="o_approvals_radio_matrix" name="category_fields_matrix" string="Configuration">
+                                    <field invisible="1" name="has_payment_method"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="requirer_document"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_partner"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_date"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_period"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_product"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_quantity"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_amount"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_reference"/>
+                                    <field options="{'horizontal': true}" widget="radio" name="has_location"/>
                                 </group>
-                                <group string="Approvers" name="category_approvers_panel">
-                                    <field name="manager_approval"/>
-                                    <field name="approver_ids" nolabel="1" colspan="2">
+                                <group name="category_approvers_panel" string="Approvers">
+                                    <field string="Employee's Manager" name="manager_approval"/>
+                                    <field colspan="2" nolabel="1" name="approver_ids">
                                         <list editable="bottom">
-                                            <field name="company_id" column_invisible="1"/>
-                                            <field name="existing_user_ids" column_invisible="1"/>
-                                            <field name="user_id" string="User" widget="many2one_avatar_user"/>
-                                            <field name="required"/>
+                                            <field column_invisible="1" name="company_id"/>
+                                            <field widget="many2one_avatar_user" string="User" name="user_id"/>
+                                            <field column_invisible="1" name="existing_user_ids"/>
+                                            <field string="Required" name="required"/>
                                         </list>
                                     </field>
-                                    <field name="approval_minimum"/>
+                                    <field string="Minimum Approval" name="approval_minimum"/>
+                                    <field invisible="1" name="invalid_minimum"/>
                                     <div
-                                        class="alert alert-warning d-flex align-items-start gap-2 mt-2 mb-0"
-                                        role="alert"
-                                        colspan="2"
                                         invisible="not invalid_minimum"
+                                        colspan="2"
+                                        role="alert"
+                                        class="alert alert-warning d-flex align-items-start gap-2 mt-2 mb-0"
                                     >
-                                        <i class="oi mt-1 flex-shrink-0" data-icon="warning" title="Warning"/>
-                                        <field name="invalid_minimum_warning" nolabel="1" readonly="1"/>
+                                        <i title="Warning" data-icon="warning" class="oi mt-1 flex-shrink-0"/>
+                                        <field readonly="1" nolabel="1" name="invalid_minimum_warning"/>
                                     </div>
                                 </group>
                             </group>
@@ -191,24 +186,24 @@
     </record>
 
     <record model="ir.actions.act_window" id="approval_category_action">
-        <field name="name" eval="'Dashboard'"/>
-        <field name="res_model" eval="'approval.category'"/>
-        <field name="path" eval="'approvals'"/>
-        <field name="view_mode">kanban,form</field>
-        <field name="view_id" ref="approval_category_view_kanban"/>
-        <field name="search_view_id" ref="approval_category_view_search"/>
-        <field name="help" type="html">
+        <field eval="'Dashboard'" name="name"/>
+        <field eval="'approval.category'" name="res_model"/>
+        <field eval="'approvals'" name="path"/>
+        <field eval="'kanban,form'" name="view_mode"/>
+        <field ref="approval_category_view_kanban" name="view_id"/>
+        <field ref="approval_category_view_search" name="search_view_id"/>
+        <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">No approval categories configured yet</p>
             <p>Set up approval categories under Configuration to let colleagues launch requests from this dashboard.</p>
         </field>
     </record>
 
     <record model="ir.actions.act_window" id="approval_category_action_config">
-        <field name="name" eval="'Approval Categories'"/>
-        <field name="res_model" eval="'approval.category'"/>
-        <field name="view_mode">list,form</field>
-        <field name="search_view_id" ref="approval_category_view_search"/>
-        <field name="help" type="html">
+        <field eval="'Approval Categories'" name="name"/>
+        <field eval="'approval.category'" name="res_model"/>
+        <field eval="'list,form'" name="view_mode"/>
+        <field ref="approval_category_view_search" name="search_view_id"/>
+        <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">Create an approval category</p>
             <p>Define required fields, automated prefixes, default approvers, and minimum approval counts for each request workflow.</p>
         </field>
