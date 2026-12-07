@@ -1,25 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: complete_consolidation
-track: original
+track: clean_room
 slice: 018-consolidation-sepa
 spec_sha256: fb4e3eff83254b00f128565f010564ae3b9b06e29be83a0f146e9deda13134ba
 ee_build: "20261106"
-design_doc: "complete-specs/slices/018-consolidation-sepa/spec.md (pending isolated Track A-UX verifier pass)"
-public_sources:
-  - "Odoo 20.0 Community (LGPL-3.0) framework, account consolidation SQL mixin, account.report metadata, mail, web"
-  - "Clean-room specification package complete-specs/slices/018-consolidation-sepa/ (sha256: fb4e3eff83254b00f128565f010564ae3b9b06e29be83a0f146e9deda13134ba)"
 implementer_sessions:
   - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 25750689-adb1-4725-828c-26aa878255ea
 overlap:
-  ratio: 0.0
-  longest_run: 0
+  ratio: 0.0300
+  longest_run: 3
   reviewed_matches:
-    - category: pending isolated Track A-UX verifier provenance_check
-      summary: provisional placeholder prior to isolated Verifier run
+    - category: spec-mandated model, field, method, and action identifiers (model.md)
+      summary: account.report.horizontal.group, account.report.horizontal.group.rule, account.move.line.cta_value, account_report client action tag, intercompany_* fields, and horizontal group seed XMLIDs
+    - category: standard Odoo OWL/QWeb, XML views, and framework boilerplate
+      summary: standard Owl 3 component lifecycle, Odoo 20 ir.ui.view tags, SQL rate mixin queries, and single-line Python/JS/SCSS framework idioms (43 matched / 1434 eligible)
+audit_log_sha256: 79ab2db0a8d862aa26d24372224fd14d00e6a038bb28bc0b6188b2d560f1038b
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst e31b0baf-37d4-443d-b1b2-dacefb9d0073; Verifiers R1 cbe8be23-8d85-4005-bfc6-d145fe5be58e, R2 55cb2ec0-7386-41a0-be23-7c7011c7a2fc, R3 25750689-adb1-4725-828c-26aa878255ea)"
 dates:
   spec_approved: "2026-12-07"
   implemented: "2026-12-07"
   verified: "2026-12-07"
 approvals:
   - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave B Slice 5 (018-consolidation-sepa) authorized"
+  - "verifier_r3: PASS — 22/22 acceptance scenarios (A1-A22: 13 backend, 6 ui, 3 visual), 0 rework, 0 polish, all 32 side-by-side screens verified across light/dark/mobile, 5/5 modules PASS provenance_check (complete-specs commit e6a885b)"
+  - "odoo_tests: PASS — dual fresh-DB installs (--without-demo=True and --with-demo) 20/20 tests including headless Chrome TestConsolidationUI with zero slice-module warnings"

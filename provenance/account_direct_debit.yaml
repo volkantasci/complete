@@ -1,25 +1,26 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: account_direct_debit
-track: original
+track: clean_room
 slice: 018-consolidation-sepa
 spec_sha256: fb4e3eff83254b00f128565f010564ae3b9b06e29be83a0f146e9deda13134ba
 ee_build: "20261106"
-design_doc: "complete-specs/slices/018-consolidation-sepa/spec.md (pending isolated Track A-UX verifier pass)"
-public_sources:
-  - "Odoo 20.0 Community (LGPL-3.0) framework, account, mail"
-  - "Clean-room specification package complete-specs/slices/018-consolidation-sepa/ (sha256: fb4e3eff83254b00f128565f010564ae3b9b06e29be83a0f146e9deda13134ba)"
 implementer_sessions:
   - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 25750689-adb1-4725-828c-26aa878255ea
 overlap:
-  ratio: 0.0
-  longest_run: 0
+  ratio: 0.0100
+  longest_run: 1
   reviewed_matches:
-    - category: pending isolated Track A-UX verifier provenance_check
-      summary: provisional placeholder prior to isolated Verifier run
+    - category: spec-mandated model, field, report, and wizard identifiers (model.md)
+      summary: account.direct.debit.mandate, account.mandate.send.wizard, mandate_form_report, mandate_id, has_usable_mandate, and standard single-line ORM inheritance boilerplate (7 matched / 700 eligible)
+audit_log_sha256: 79ab2db0a8d862aa26d24372224fd14d00e6a038bb28bc0b6188b2d560f1038b
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst e31b0baf-37d4-443d-b1b2-dacefb9d0073; Verifiers R1 cbe8be23-8d85-4005-bfc6-d145fe5be58e, R2 55cb2ec0-7386-41a0-be23-7c7011c7a2fc, R3 25750689-adb1-4725-828c-26aa878255ea)"
 dates:
   spec_approved: "2026-12-07"
   implemented: "2026-12-07"
   verified: "2026-12-07"
 approvals:
   - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave B Slice 5 (018-consolidation-sepa) authorized"
+  - "verifier_r3: PASS — 22/22 acceptance scenarios (A1-A22: 13 backend, 6 ui, 3 visual), 0 rework, 0 polish, all 32 side-by-side screens verified across light/dark/mobile, F2 resolved (0.1075/5 -> 0.0100/1, complete-specs commit e6a885b)"
+  - "odoo_tests: PASS — dual fresh-DB installs (--without-demo=True and --with-demo) 20/20 tests with zero slice-module warnings"
