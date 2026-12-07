@@ -1,0 +1,192 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.report" id="action_report_approval_request">
+        <field name="name" eval="'Approval Request'"/>
+        <field name="model" eval="'approval.request'"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name" eval="'approvals.report_approval_request'"/>
+        <field name="print_report_name">'Approval - %s' % (object.name or 'Request')</field>
+        <field name="binding_model_id" ref="model_approval_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_approval_request" name="Approval Request Summary PDF">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="req">
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-family: sans-serif; color: #212529;">
+                        <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-4">
+                            <div>
+                                <div class="text-uppercase text-muted small fw-semibold" style="letter-spacing: 0.06em;">
+                                    <t t-out="req.category_id.name"/>
+                                </div>
+                                <h2 class="mt-1 mb-1 fw-bold" style="color: #714B67;">
+                                    <t t-out="req.name"/>
+                                </h2>
+                                <div class="small text-muted">
+                                    <span>Requester: </span>
+                                    <strong t-out="req.request_owner_id.display_name"/>
+                                    <t t-if="req.date_confirmed">
+                                        <span class="ms-3">Submitted: </span>
+                                        <span t-field="req.date_confirmed" t-options='{"widget": "datetime"}'/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span
+                                    t-if="req.request_status == 'approved'"
+                                    class="badge px-3 py-2"
+                                    style="background-color: #d4edda; color: #155724; font-size: 11pt;"
+                                >Approved</span>
+                                <span
+                                    t-elif="req.request_status == 'refused'"
+                                    class="badge px-3 py-2"
+                                    style="background-color: #f8d7da; color: #721c24; font-size: 11pt;"
+                                >Refused</span>
+                                <span
+                                    t-elif="req.request_status == 'pending'"
+                                    class="badge px-3 py-2"
+                                    style="background-color: #fff3cd; color: #856404; font-size: 11pt;"
+                                >Submitted</span>
+                                <span
+                                    t-elif="req.request_status == 'cancel'"
+                                    class="badge px-3 py-2"
+                                    style="background-color: #e2e3e5; color: #383d41; font-size: 11pt;"
+                                >Canceled</span>
+                                <span
+                                    t-else=""
+                                    class="badge px-3 py-2"
+                                    style="background-color: #d1ecf1; color: #0c5460; font-size: 11pt;"
+                                >To Submit</span>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr t-if="req.partner_id">
+                                            <th class="text-muted ps-0" style="width: 38%;">Contact</th>
+                                            <td t-out="req.partner_id.display_name"/>
+                                        </tr>
+                                        <tr t-if="req.date">
+                                            <th class="text-muted ps-0">Date</th>
+                                            <td><span t-field="req.date" t-options='{"widget": "datetime"}'/></td>
+                                        </tr>
+                                        <tr t-if="req.date_start or req.date_end">
+                                            <th class="text-muted ps-0">Period</th>
+                                            <td>
+                                                <span t-if="req.date_start" t-field="req.date_start" t-options='{"widget": "datetime"}'/>
+                                                <t t-if="req.date_start and req.date_end"> &#x2192; </t>
+                                                <span t-if="req.date_end" t-field="req.date_end" t-options='{"widget": "datetime"}'/>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="req.location">
+                                            <th class="text-muted ps-0">Location</th>
+                                            <td t-out="req.location"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-6">
+                                <table class="table table-sm table-borderless mb-0">
+                                    <tbody>
+                                        <tr t-if="req.has_amount != 'no' and req.amount">
+                                            <th class="text-muted ps-0" style="width: 38%;">Amount</th>
+                                            <td><span t-field="req.amount" t-options='{"widget": "float", "precision": 2}'/></td>
+                                        </tr>
+                                        <tr t-if="req.has_quantity != 'no' and req.has_product == 'no' and req.quantity">
+                                            <th class="text-muted ps-0">Quantity</th>
+                                            <td><span t-field="req.quantity" t-options='{"widget": "float", "precision": 2}'/></td>
+                                        </tr>
+                                        <tr t-if="req.reference">
+                                            <th class="text-muted ps-0">Reference</th>
+                                            <td t-out="req.reference"/>
+                                        </tr>
+                                        <tr>
+                                            <th class="text-muted ps-0">Company</th>
+                                            <td t-out="req.company_id.name"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div t-if="req.approver_ids" class="mb-4">
+                            <h5 class="fw-semibold border-bottom pb-1 mb-2" style="color: #495057;">Approver(s)</h5>
+                            <table class="table table-sm table-bordered">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th>Approver</th>
+                                        <th style="width: 18%;" class="text-center">Required</th>
+                                        <th style="width: 24%;">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="req.approver_ids" t-as="line">
+                                        <td>
+                                            <span
+                                                t-if="line.status == 'approved'"
+                                                style="color: #198754; font-weight: 700; margin-right: 6px;"
+                                            >&#x2713;</span>
+                                            <span
+                                                t-elif="line.status == 'refused'"
+                                                style="color: #dc3545; font-weight: 700; margin-right: 6px;"
+                                            >&#x2717;</span>
+                                            <t t-out="line.user_id.display_name"/>
+                                        </td>
+                                        <td class="text-center">
+                                            <t t-if="line.required">Yes</t>
+                                            <t t-else="">No</t>
+                                        </td>
+                                        <td>
+                                            <span t-field="line.status"/>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div t-if="req.product_line_ids" class="mb-4">
+                            <h5 class="fw-semibold border-bottom pb-1 mb-2" style="color: #495057;">Products</h5>
+                            <table class="table table-sm table-bordered">
+                                <thead style="background-color: #f8f9fa;">
+                                    <tr>
+                                        <th>Description</th>
+                                        <th style="width: 18%;" class="text-end">Quantity</th>
+                                        <th style="width: 20%;">Unit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="req.product_line_ids" t-as="pline">
+                                        <td t-out="pline.description"/>
+                                        <td class="text-end">
+                                            <span t-field="pline.quantity" t-options='{"widget": "float", "precision": 2}'/>
+                                        </td>
+                                        <td t-out="pline.product_uom_id.name or ''"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div t-if="req.reason" class="mb-4">
+                            <h5 class="fw-semibold border-bottom pb-1 mb-2" style="color: #495057;">Description</h5>
+                            <div class="p-2 border rounded" style="background-color: #fcfcfd;" t-field="req.reason"/>
+                        </div>
+
+                        <div t-if="req.attachment_ids" class="mb-3">
+                            <h5 class="fw-semibold border-bottom pb-1 mb-2" style="color: #495057;">Attached Documents</h5>
+                            <ul class="list-unstyled mb-0">
+                                <li t-foreach="req.attachment_ids" t-as="att" class="py-1">
+                                    <span>&#x2022; </span>
+                                    <span t-out="att.name"/>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

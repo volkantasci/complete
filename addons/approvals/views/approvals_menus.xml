@@ -1,0 +1,82 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem
+        id="approvals_menu_root"
+        name="Approvals"
+        sequence="255"
+        web_icon="approvals,static/description/icon.png"
+        action="approval_category_action"
+    />
+
+    <menuitem
+        id="approvals_menu_dashboard"
+        name="Dashboard"
+        parent="approvals_menu_root"
+        sequence="10"
+        action="approval_category_action"
+    />
+
+    <menuitem
+        id="approvals_menu_my_approvals"
+        name="My Approvals"
+        parent="approvals_menu_root"
+        sequence="20"
+    />
+    <menuitem
+        id="approvals_menu_my_requests"
+        name="My Requests"
+        parent="approvals_menu_my_approvals"
+        sequence="10"
+        action="approval_request_action"
+    />
+
+    <menuitem
+        id="approvals_menu_manager"
+        name="Manager"
+        parent="approvals_menu_root"
+        sequence="30"
+    />
+    <menuitem
+        id="approvals_menu_to_review"
+        name="Approvals to Review"
+        parent="approvals_menu_manager"
+        sequence="10"
+        action="approval_request_action_to_review"
+    />
+    <menuitem
+        id="approvals_menu_all_approvals"
+        name="All Approvals"
+        parent="approvals_menu_manager"
+        sequence="20"
+        action="approval_request_action_all"
+    />
+
+    <menuitem
+        id="approvals_menu_config"
+        name="Configuration"
+        parent="approvals_menu_root"
+        sequence="40"
+        groups="approvals.group_approval_manager"
+    />
+    <menuitem
+        id="approvals_menu_config_categories"
+        name="Approval Categories"
+        parent="approvals_menu_config"
+        sequence="10"
+        action="approval_category_action_config"
+    />
+    <menuitem
+        id="approvals_menu_config_products_group"
+        name="Products"
+        parent="approvals_menu_config"
+        sequence="20"
+    />
+    <menuitem
+        id="approvals_menu_config_products"
+        name="Products"
+        parent="approvals_menu_config_products_group"
+        sequence="10"
+        action="approval_product_template_action"
+    />
+</odoo>

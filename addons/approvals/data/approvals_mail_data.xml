@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="mail.activity.type" id="mail_activity_data_approval">
+            <field name="name" eval="'Approval'"/>
+            <field name="icon" eval="'check_circle'"/>
+            <field name="res_model" eval="'approval.request'"/>
+            <field name="active" eval="False"/>
+        </record>
+
+        <record model="mail.message.subtype" id="mt_approval_request_status">
+            <field name="name" eval="'Approval Status Change'"/>
+            <field name="res_model" eval="'approval.request'"/>
+            <field name="default" eval="False"/>
+            <field name="description" eval="'Approval request status updated'"/>
+        </record>
+    </data>
+</odoo>

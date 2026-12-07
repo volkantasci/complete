@@ -1,0 +1,145 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="ir.config_parameter" id="param_appraisal_advance_days">
+            <field name="key">hr_appraisal.appraisal_create_in_advance_days</field>
+            <field name="value">8</field>
+        </record>
+
+        <record model="hr.appraisal.template" id="appraisal_template_default">
+            <field name="description">Default</field>
+            <field name="sequence" eval="1"/>
+            <field name="company_id" eval="False"/>
+            <field name="appraisal_employee_feedback_template" type="html">
+                <div class="o_appraisal_tpl_doc">
+                    <h3><strong>My accomplishments</strong></h3>
+                    <h4>What key outcomes am I proudest of delivering since the prior review?</h4>
+                    <p><em>Summarize major milestones, initiatives, or improvements you contributed to the team.</em></p>
+                    <p><br/></p>
+                    <h4>Which situation tested me the most this cycle, and how did I handle it?</h4>
+                    <p><em>Reflect on obstacles encountered, adjustments made, and lessons carried forward.</em></p>
+                    <p><br/></p>
+                    <h4>Where would extra training, tools, or coaching help me succeed?</h4>
+                    <p><em>Note any workflows, skills, or cross-team support that could raise your effectiveness.</em></p>
+                    <p><br/></p>
+                    <h3><strong>Looking ahead</strong></h3>
+                    <h4>What priorities do I want to target in the near term and longer term?</h4>
+                    <ul>
+                        <li><em>Near-term milestone (next 6 months)</em></li>
+                        <li><em>Longer-term career growth step (beyond 6 months)</em></li>
+                    </ul>
+                    <p><br/></p>
+                    <h4>Which daily responsibilities energize me most, and which drain my focus?</h4>
+                    <p><em>Share the parts of your role you enjoy leading and where rebalancing would help.</em></p>
+                </div>
+            </field>
+            <field name="appraisal_manager_feedback_template" type="html">
+                <div class="o_appraisal_tpl_doc">
+                    <h3><strong>Manager assessment</strong></h3>
+                    <h4>Highlight a concrete contribution that showcased the employee's strengths.</h4>
+                    <p><em>Reference specific deliverables, reliability, or teamwork shown during the period.</em></p>
+                    <p><br/></p>
+                    <h3><strong>Core competencies</strong></h3>
+                    <table class="table table-bordered o_appraisal_star_table">
+                        <tbody>
+                            <tr>
+                                <td><em>Composure under pressure</em></td>
+                                <td class="o_appraisal_stars">&#9734;&#9734;&#9734;&#9734;&#9734;</td>
+                            </tr>
+                            <tr>
+                                <td><em>Planning &amp; timeliness</em></td>
+                                <td class="o_appraisal_stars">&#9734;&#9734;&#9734;&#9734;&#9734;</td>
+                            </tr>
+                            <tr>
+                                <td><em>Collaboration</em></td>
+                                <td class="o_appraisal_stars">&#9734;&#9734;&#9734;&#9734;&#9734;</td>
+                            </tr>
+                            <tr>
+                                <td><em>Ownership &amp; autonomy</em></td>
+                                <td class="o_appraisal_stars">&#9734;&#9734;&#9734;&#9734;&#9734;</td>
+                            </tr>
+                            <tr>
+                                <td><em>Initiative</em></td>
+                                <td class="o_appraisal_stars">&#9734;&#9734;&#9734;&#9734;&#9734;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p><br/></p>
+                    <h3><strong>Growth areas</strong></h3>
+                    <h4>Which capabilities should we strengthen during the next review cycle?</h4>
+                    <p><em>Outline constructive steps and support mechanisms to address skill gaps.</em></p>
+                    <p><br/></p>
+                    <h4>Next 6-month action plan and agreed checkpoints</h4>
+                    <p><em>Document concrete follow-ups discussed for the upcoming review meeting.</em></p>
+                </div>
+            </field>
+        </record>
+
+        <record model="mail.template" id="mail_template_appraisal_confirmation">
+            <field name="name">Appraisal: Confirmation Notice</field>
+            <field name="model_id" ref="model_hr_appraisal"/>
+            <field name="subject">Performance appraisal confirmed for {{ object.employee_id.name }}</field>
+            <field name="email_to">{{ object.employee_id.work_email or '' }}</field>
+            <field name="partner_to">{{ ','.join(str(p.id) for p in ((object.employee_id.user_id.partner_id | object.manager_ids.mapped('user_id.partner_id')) if object.employee_id else [])) }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello,</p>
+                    <p>A performance appraisal for <strong><t t-out="object.employee_id.name"/></strong> is now active with a target date of <strong><t t-out="object.date_close"/></strong>.</p>
+                    <p>Please fill in your respective evaluation notes and coordinate a review meeting before the target date.</p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record model="mail.template" id="mail_template_appraisal_reminder">
+            <field name="name">Appraisal: Manager Reminder</field>
+            <field name="model_id" ref="model_hr_appraisal"/>
+            <field name="subject">Appraisal Reminder</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello <t t-out="object.employee_id.name"/>,</p>
+                    <p>This is a friendly reminder to complete and share your self-evaluation ahead of your upcoming performance review scheduled for <strong><t t-out="object.date_close"/></strong>.</p>
+                    <p>
+                        <a t-attf-href="/odoo/appraisals/{{ object.id }}" style="display:inline-block;padding:8px 16px;background-color:#714B67;color:#ffffff;text-decoration:none;border-radius:4px;">Open Appraisal</a>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record model="mail.template" id="mail_template_appraisal_employee_request">
+            <field name="name">Appraisal: Employee Request</field>
+            <field name="model_id" ref="model_hr_appraisal"/>
+            <field name="subject">Appraisal Request from {{ object.employee_id.name }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello,</p>
+                    <p><strong><t t-out="object.employee_id.name"/></strong> has requested a performance appraisal targeting <strong><t t-out="object.date_close"/></strong>.</p>
+                    <p>
+                        <a t-attf-href="/odoo/appraisals/{{ object.id }}" style="display:inline-block;padding:8px 16px;background-color:#714B67;color:#ffffff;text-decoration:none;border-radius:4px;">Review Draft Appraisal</a>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <record model="mail.activity.type" id="mail_activity_type_appraisal_review">
+            <field name="name">Appraisal Review</field>
+            <field name="icon">star_half</field>
+            <field name="res_model">hr.appraisal</field>
+            <field name="delay_count" eval="7"/>
+            <field name="delay_unit">days</field>
+        </record>
+
+        <record model="ir.cron" id="ir_cron_scheduler_appraisal">
+            <field name="name">Appraisals: Run Automated Employee Appraisal Plans</field>
+            <field name="model_id" ref="base.model_res_company"/>
+            <field name="state">code</field>
+            <field name="code">model._run_employee_appraisal_plans()</field>
+            <field name="interval_number" eval="1"/>
+            <field name="interval_type">days</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

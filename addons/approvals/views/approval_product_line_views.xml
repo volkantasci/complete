@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="approval_product_line_view_list">
+        <field name="name">approval.product.line.list.complete</field>
+        <field name="model" eval="'approval.product.line'"/>
+        <field name="arch" type="xml">
+            <list string="Product Lines" editable="bottom">
+                <field name="company_id" column_invisible="1"/>
+                <field name="product_id"/>
+                <field name="description"/>
+                <field name="quantity"/>
+                <field name="product_uom_id" groups="uom.group_uom"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="approval_product_template_action">
+        <field name="name" eval="'Products'"/>
+        <field name="res_model" eval="'product.template'"/>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('purchase_ok', '=', True)]</field>
+        <field name="context">{'default_purchase_ok': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a purchasable product</p>
+            <p>Maintain catalog items that requesters can pick inside approval request product lines.</p>
+        </field>
+    </record>
+</odoo>

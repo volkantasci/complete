@@ -1,0 +1,19 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: approvals
+track: original
+design_doc: docs/process.md
+public_sources:
+- Odoo 20 Community mail, hr, and product APIs
+- Approved clean-room spec slice 019-appraisal-approvals (pending isolated Verifier)
+implementer_sessions:
+- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+dates:
+  implemented: '2026-12-07'
+  verified: '2026-12-07'
+approvals:
+- 'provisional: awaiting Slice 019 isolated Track A-UX Verifier before upgrading to clean_room'

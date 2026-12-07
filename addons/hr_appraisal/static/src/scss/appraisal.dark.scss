@@ -1,0 +1,63 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_appraisal_col_employee {
+    background-color: #262a36;
+}
+
+.o_appraisal_col_manager {
+    background-color: #2e3240;
+}
+
+.o_appraisal_form {
+    .o_appraisal_guidance {
+        background-color: #2c5278;
+        border-color: #3a6894;
+        color: #eef4fa;
+
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+    }
+
+    .o_appraisal_emp_name {
+        color: #32b8c6;
+    }
+
+    .o_appraisal_split_wrap {
+        border-top-color: #383c4a;
+    }
+
+    .o_appraisal_expand_btn {
+        color: #cfd6e1;
+
+        &:hover {
+            color: #32b8c6;
+        }
+    }
+
+    .o_appraisal_blur_notice {
+        color: #f1f3f5;
+    }
+}
+
+.o_appraisal_star_table {
+    border-color: #414656;
+
+    td {
+        border-color: #414656;
+        color: #e9ecef;
+    }
+}
+
+.o_appraisal_campaign_warning {
+    background-color: #4a3b14;
+    border-color: #70591e;
+    color: #ffe8a1;
+}
+
+.o_appraisal_pie_widget {
+    .o_appraisal_pie_ratio {
+        color: #d69bc5;
+    }
+}

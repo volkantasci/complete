@@ -1,0 +1,99 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- hr.employee Form Integration -->
+    <record model="ir.ui.view" id="view_employee_form_inherit_appraisal">
+        <field name="name">hr.employee.form.inherit.appraisal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="is_last_appraisal_late" invisible="1"/>
+                <field name="last_ongoing_appraisal_date" invisible="1"/>
+                <field name="ongoing_appraisal_count" invisible="1"/>
+                <button name="action_open_employee_appraisals" type="object" class="oe_stat_button" icon="star_half"
+                        invisible="appraisal_count == 0 and not can_request_appraisal">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">
+                            <field name="appraisal_count" class="me-1"/>Appraisals
+                        </span>
+                        <span class="o_stat_text small text-danger fw-bold"
+                              invisible="not last_ongoing_appraisal_date or not is_last_appraisal_late">
+                            <field name="last_ongoing_appraisal_date"/>
+                        </span>
+                        <span class="o_stat_text small text-muted"
+                              invisible="not last_ongoing_appraisal_date or is_last_appraisal_late">
+                            <field name="last_ongoing_appraisal_date"/>
+                        </span>
+                    </div>
+                </button>
+                <button name="action_open_employee_goals" type="object" class="oe_stat_button" icon="flag"
+                        invisible="goals_count == 0 and not can_request_appraisal">
+                    <field name="goals_count" widget="statinfo" string="Goals"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='work_information']//field[@name='parent_id']" position="after">
+                <field name="can_request_appraisal" invisible="1"/>
+                <field name="next_appraisal_date" groups="hr.group_hr_user"
+                       placeholder="Ongoing"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Launch Campaign Action from Employees List -->
+    <record model="ir.actions.server" id="action_employee_launch_campaign">
+        <field name="name">Launch Campaign</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[Command.set([ref('group_hr_appraisal_user')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = env['hr.appraisal'].with_context(active_model='hr.employee', active_ids=records.ids).action_open_appraisal_campaign_wizard()</field>
+    </record>
+
+    <!-- hr.employee.public Form Integration -->
+    <record model="ir.ui.view" id="view_employee_public_form_inherit_appraisal">
+        <field name="name">hr.employee.public.form.inherit.appraisal</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="can_request_appraisal" invisible="1"/>
+                <field name="last_appraisal_id" invisible="1"/>
+                <field name="last_appraisal_date" invisible="1"/>
+                <button name="action_open_last_appraisal" type="object" class="oe_stat_button" icon="star_half"
+                        invisible="not last_appraisal_id">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Last Appraisal</span>
+                        <span class="o_stat_text small text-muted" invisible="not last_appraisal_date">
+                            <field name="last_appraisal_date"/>
+                        </span>
+                    </div>
+                </button>
+                <button name="action_send_appraisal_request" type="object" class="oe_stat_button" icon="star_half"
+                        invisible="last_appraisal_id or not can_request_appraisal">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Request Appraisal</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- hr.department Kanban Integration -->
+    <record model="ir.ui.view" id="view_department_kanban_inherit_appraisal">
+        <field name="name">hr.department.kanban.inherit.appraisal</field>
+        <field name="model">hr.department</field>
+        <field name="inherit_id" ref="hr.hr_department_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='kanban_primary_right']" position="inside">
+                <field name="appraisals_to_process_count" invisible="1"/>
+                <div t-if="record.appraisals_to_process_count.raw_value &gt; 0" class="mb-1">
+                    <a name="action_open_appraisals" type="object" class="small">
+                        <field name="appraisals_to_process_count"/> Appraisal(s)
+                    </a>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,510 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Appraisals Kanban View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_kanban">
+        <field name="name">hr.appraisal.kanban</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <kanban js_class="appraisal_kanban_view" class="o_hr_appraisal_kanban" sample="1">
+                <field name="state"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date_close"/>
+                <field name="manager_ids"/>
+                <field name="waiting_feedback"/>
+                <field name="activity_ids"/>
+                <field name="activity_state"/>
+                <field name="avatar_128"/>
+                <templates>
+                    <t t-name="card" class="flex-row p-0 o_appraisal_kanban_card position-relative overflow-hidden">
+                        <widget name="web_ribbon" title="Confirmed" bg_color="text-bg-success" invisible="state != '2_pending'"/>
+                        <widget name="web_ribbon" title="Done" bg_color="text-bg-primary" invisible="state != '3_done'"/>
+                        <aside class="o_appraisal_card_aside flex-shrink-0">
+                            <field name="avatar_128" widget="image" options="{'img_class': 'object-fit-cover w-100 h-100'}" alt="Employee"/>
+                        </aside>
+                        <main class="d-flex flex-column justify-content-between p-2 ps-3 flex-grow-1 min-w-0">
+                            <div class="pe-4">
+                                <div class="fw-bold fs-6 text-truncate">
+                                    <field name="employee_id"/>
+                                </div>
+                                <div class="text-muted small text-truncate" t-if="record.department_id.raw_value">
+                                    <field name="department_id"/>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    <field name="date_close"/>
+                                </div>
+                                <field name="appraisal_properties" widget="properties" invisible="not appraisal_properties"/>
+                            </div>
+                            <footer class="d-flex align-items-center justify-content-end gap-2 mt-2 pt-0 border-0">
+                                <span t-if="record.state.raw_value === '2_pending' and !record.waiting_feedback.raw_value"
+                                      class="text-success" title="Both feedback sections shared">
+                                    <i class="oi" data-icon="check"/>
+                                </span>
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <field name="manager_ids" widget="appraisal_manager_chat"/>
+                            </footer>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Appraisals List View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_list">
+        <field name="name">hr.appraisal.list</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <list js_class="appraisal_list_view" multi_edit="1" sample="1" decoration-muted="state == '3_done'">
+                <field name="employee_id" string="Name" widget="many2one_avatar_employee"/>
+                <field name="department_id"/>
+                <field name="date_close" string="Appraisal Date" widget="appraisal_relative_date"/>
+                <field name="state" string="Status" widget="badge"
+                       invisible="state == '1_new'"
+                       decoration-success="state == '2_pending'"
+                       decoration-primary="state == '3_done'"/>
+                <field name="assessment_note" string="Final Rating" optional="hide"/>
+                <field name="next_appraisal_date" optional="hide"/>
+                <field name="job_id" optional="hide"/>
+                <field name="manager_ids" widget="many2many_avatar_employee" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Appraisals Gantt View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_gantt">
+        <field name="name">hr.appraisal.gantt</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <gantt js_class="appraisal_gantt"
+                   string="Appraisals"
+                   date_start="date_close"
+                   date_stop="date_close"
+                   default_group_by="department_id"
+                   default_range="quarter"
+                   scales="week,month,quarter,year"
+                   color="employee_id"
+                   display_unavailability="0"
+                   pill_label="True">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date_close"/>
+                <field name="state"/>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- Appraisals Calendar View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_calendar">
+        <field name="name">hr.appraisal.calendar</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <calendar string="Appraisals" date_start="date_close" color="employee_id" mode="month" quick_create="0">
+                <field name="employee_id" filters="1" avatar_field="avatar_128"/>
+                <field name="department_id"/>
+                <field name="state"/>
+                <field name="appraisal_properties" invisible="not appraisal_properties"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Appraisals Activity View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_activity">
+        <field name="name">hr.appraisal.activity</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <activity string="Appraisals">
+                <field name="employee_id"/>
+                <field name="avatar_128"/>
+                <templates>
+                    <div t-name="activity-box" class="d-flex align-items-center gap-2">
+                        <img class="rounded-circle o_avatar" t-att-src="activity_image('hr.employee', 'avatar_128', record.employee_id.raw_value)" t-att-title="record.employee_id.value" t-att-alt="record.employee_id.value"/>
+                        <div>
+                            <field name="employee_id" display="full" class="fw-bold"/>
+                            <div class="text-muted small"><field name="department_id"/></div>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- Appraisals Graph & Pivot Views -->
+    <record model="ir.ui.view" id="view_hr_appraisal_graph">
+        <field name="name">hr.appraisal.graph</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <graph string="Appraisal Analysis" type="bar" stacked="1" sample="1">
+                <field name="department_id"/>
+                <field name="assessment_note"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_hr_appraisal_pivot">
+        <field name="name">hr.appraisal.pivot</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <pivot string="Appraisal Analysis" sample="1">
+                <field name="department_id" type="row"/>
+                <field name="assessment_note" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Expanded Feedback Modal Form View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_feedback_popup">
+        <field name="name">hr.appraisal.feedback.popup</field>
+        <field name="model">hr.appraisal</field>
+        <field name="priority" eval="90"/>
+        <field name="arch" type="xml">
+            <form string="Feedback Editor">
+                <field name="state" invisible="1"/>
+                <field name="can_see_employee_publish" invisible="1"/>
+                <field name="can_see_manager_publish" invisible="1"/>
+                <div class="o_appraisal_popup_body">
+                    <field name="accessible_employee_feedback"
+                           nolabel="1"
+                           invisible="context.get('feedback_type') != 'employee'"
+                           readonly="state == '3_done' or not can_see_employee_publish"/>
+                    <field name="accessible_manager_feedback"
+                           nolabel="1"
+                           invisible="context.get('feedback_type') != 'manager'"
+                           readonly="state == '3_done' or not can_see_manager_publish"/>
+                </div>
+                <footer>
+                    <button string="Save &amp; Close" special="save" class="btn-primary" invisible="state == '3_done'"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Appraisals Main Form View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_form">
+        <field name="name">hr.appraisal.form</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <form string="Appraisal" class="o_appraisal_form">
+                <field name="active" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="employee_user_id" invisible="1"/>
+                <field name="is_manager" invisible="1"/>
+                <field name="can_see_employee_publish" invisible="1"/>
+                <field name="can_see_manager_publish" invisible="1"/>
+                <field name="show_employee_feedback_full" invisible="1"/>
+                <field name="show_manager_feedback_full" invisible="1"/>
+                <field name="waiting_feedback" invisible="1"/>
+                <field name="employee_appraisal_count" invisible="1"/>
+                <field name="employee_autocomplete_ids" invisible="1"/>
+                <field name="duplicate_appraisal_id" invisible="1"/>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != '1_new' or not is_manager or employee_user_id == uid"/>
+                    <button name="action_done" type="object" string="Mark as Done" class="btn-primary"
+                            invisible="state != '2_pending' or not is_manager or employee_user_id == uid"/>
+                    <button name="action_calendar_event" type="object" string="Schedule Meeting" class="btn-secondary"
+                            invisible="state != '2_pending'"/>
+                    <button name="action_send_appraisal_request" type="object" string="Send by email" class="btn-secondary"
+                            invisible="state == '3_done' or (state == '1_new' and employee_user_id != uid)"/>
+                    <button name="action_back" type="object" string="Reset" class="btn-secondary"
+                            invisible="state != '2_pending' or not is_manager or employee_user_id == uid"
+                            confirm="Resetting this appraisal to Draft will clear the final rating and restore default template content. Continue?"/>
+                    <button name="action_reopen" type="object" string="Reopen" class="btn-secondary"
+                            invisible="state != '3_done' or not is_manager or employee_user_id == uid"/>
+                    <field name="state" widget="statusbar" statusbar_visible="1_new,2_pending,3_done"/>
+                </header>
+                <sheet class="o_appraisal_sheet">
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_goals" type="object" class="oe_stat_button" icon="flag" invisible="not employee_id">
+                            <field name="uncomplete_goals_count" widget="statinfo" string="Goals"/>
+                        </button>
+                        <button name="action_open_employee_appraisals" type="object" class="oe_stat_button" icon="star_half" invisible="employee_appraisal_count &lt; 2">
+                            <field name="employee_appraisal_count" widget="statinfo" string="Appraisals"/>
+                        </button>
+                    </div>
+
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <!-- Duplicate Draft Warning -->
+                    <div class="alert alert-warning mb-3" role="alert" invisible="not duplicate_appraisal_id">
+                        An open appraisal already exists for this employee with the same appraiser set.
+                    </div>
+
+                    <!-- Contextual Guidance Banner (Ongoing) -->
+                    <div class="alert alert-info alert-dismissible fade show o_appraisal_guidance mb-3" role="status"
+                         invisible="state != '2_pending' or employee_user_id == uid">
+                        <div>
+                            Complete your manager review before <strong><field name="date_close" readonly="1" class="oe_inline"/></strong> and arrange a one-on-one conversation to align on next steps.
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"/>
+                    </div>
+                    <div class="alert alert-info alert-dismissible fade show o_appraisal_guidance mb-3" role="status"
+                         invisible="state != '2_pending' or employee_user_id != uid">
+                        <div>
+                            Prepare your self-evaluation ahead of <strong><field name="date_close" readonly="1" class="oe_inline"/></strong> and switch the toggle when ready to share it with your appraisers.
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"/>
+                    </div>
+
+                    <!-- Employee Heading & Portrait -->
+                    <div class="mb-3">
+                        <div class="text-muted small mb-1">Employee to review</div>
+                        <div class="d-flex align-items-center gap-3 o_appraisal_title_row">
+                            <field name="avatar_128" widget="image" class="o_appraisal_form_avatar rounded overflow-hidden flex-shrink-0"
+                                   options="{'img_class': 'object-fit-cover w-100 h-100'}" readonly="1"/>
+                            <h1 class="mb-0 flex-grow-1">
+                                <field name="employee_id"
+                                       domain="[('id', 'in', employee_autocomplete_ids)]"
+                                       readonly="state != '1_new'"
+                                       placeholder="Select employee..."
+                                       class="o_appraisal_emp_name"/>
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Two-column Metadata -->
+                    <group class="o_appraisal_meta_grid">
+                        <group>
+                            <field name="manager_ids" widget="many2many_avatar_employee"
+                                   readonly="state == '3_done' or employee_user_id == uid"/>
+                            <field name="date_close" readonly="state == '3_done' or employee_user_id == uid"/>
+                            <field name="appraisal_template_id"
+                                   invisible="state != '1_new'"
+                                   readonly="state != '1_new' or employee_user_id == uid"
+                                   options="{'no_create_edit': True}"/>
+                            <field name="assessment_note"
+                                   invisible="state == '1_new' or employee_user_id == uid"
+                                   readonly="state == '3_done' or not is_manager"
+                                   options="{'no_open': True, 'no_create': True}"/>
+                            <field name="next_appraisal_date"
+                                   placeholder="On demand"
+                                   invisible="state != '3_done' or employee_user_id == uid or not assessment_note"
+                                   readonly="not is_manager"/>
+                        </group>
+                        <group>
+                            <field name="job_id" invisible="state != '1_new'" readonly="1"/>
+                            <field name="department_id" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <field name="appraisal_properties" widget="properties" columns="2" nolabel="1"
+                           readonly="state == '3_done'"/>
+
+                    <!-- Notebook: Split Feedback + Private Note -->
+                    <notebook class="o_appraisal_notebook mt-3">
+                        <page string="Appraisal" name="appraisal">
+                            <div class="row g-0 o_appraisal_split_wrap">
+                                <!-- Left Column: Employee's Feedback -->
+                                <div class="col-12 col-md-6 o_appraisal_col o_appraisal_col_employee">
+                                    <div class="o_appraisal_col_header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-1">
+                                            <span class="o_appraisal_col_title">Employee's Feedback</span>
+                                            <button name="action_open_feedback_popup"
+                                                    type="object"
+                                                    class="btn btn-link btn-sm p-1 o_appraisal_expand_btn"
+                                                    context="{'feedback_type': 'employee'}"
+                                                    title="Expand editor"
+                                                    icon="expand_content"
+                                                    invisible="not employee_feedback_published and not can_see_employee_publish"/>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 o_appraisal_publish_bar"
+                                             invisible="state == '3_done'">
+                                            <span class="small fw-semibold text-info"
+                                                  invisible="employee_feedback_published">Private</span>
+                                            <span class="small text-muted" invisible="not employee_feedback_published">Private</span>
+                                            <field name="employee_feedback_published"
+                                                   widget="boolean_toggle_confirm"
+                                                   nolabel="1"
+                                                   readonly="state == '1_new' or (not can_see_employee_publish and not is_manager)"
+                                                   options="{'confirm_message': 'The employee has not shared their self-evaluation yet. Publishing now reveals it immediately and logs an audit note in the chatter. Continue?', 'confirm_field': 'show_employee_feedback_full'}"/>
+                                            <span class="small fw-semibold text-success" invisible="not employee_feedback_published">Shared to Appraisers</span>
+                                            <span class="small text-muted" invisible="employee_feedback_published">Shared to Appraisers</span>
+                                        </div>
+                                    </div>
+                                    <div class="o_appraisal_col_body position-relative">
+                                        <!-- Live editable/readable feedback when published or author/officer -->
+                                        <div invisible="not employee_feedback_published and not can_see_employee_publish">
+                                            <field name="accessible_employee_feedback"
+                                                   nolabel="1"
+                                                   class="o_appraisal_html_field"
+                                                   readonly="state == '3_done' or not can_see_employee_publish"/>
+                                        </div>
+                                        <!-- Blurred placeholder overlay before employee shares -->
+                                        <div class="o_appraisal_blur_container position-relative"
+                                             invisible="employee_feedback_published or can_see_employee_publish">
+                                            <div class="o_appraisal_blur_preview pe-none user-select-none">
+                                                <field name="employee_feedback_template" nolabel="1" readonly="1"/>
+                                            </div>
+                                            <div class="o_appraisal_blur_notice d-flex flex-column align-items-center justify-content-center text-center p-4">
+                                                <span class="fs-5 fw-medium">Employee self-review will appear here</span>
+                                                <span class="fs-5 fw-medium">once shared</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Right Column: Manager's Feedback -->
+                                <div class="col-12 col-md-6 o_appraisal_col o_appraisal_col_manager">
+                                    <div class="o_appraisal_col_header d-flex flex-wrap align-items-center justify-content-between gap-2">
+                                        <div class="d-flex align-items-center gap-1">
+                                            <span class="o_appraisal_col_title">Manager's Feedback</span>
+                                            <button name="action_open_feedback_popup"
+                                                    type="object"
+                                                    class="btn btn-link btn-sm p-1 o_appraisal_expand_btn"
+                                                    context="{'feedback_type': 'manager'}"
+                                                    title="Expand editor"
+                                                    icon="expand_content"
+                                                    invisible="not manager_feedback_published and not can_see_manager_publish"/>
+                                        </div>
+                                        <div class="d-flex align-items-center gap-2 o_appraisal_publish_bar"
+                                             invisible="state == '3_done'">
+                                            <span class="small fw-semibold text-info" invisible="manager_feedback_published">Private</span>
+                                            <span class="small text-muted" invisible="not manager_feedback_published">Private</span>
+                                            <field name="manager_feedback_published"
+                                                   widget="boolean_toggle"
+                                                   nolabel="1"
+                                                   readonly="state == '1_new' or not can_see_manager_publish"/>
+                                            <span class="small fw-semibold text-success" invisible="not manager_feedback_published">Shared to Employee</span>
+                                            <span class="small text-muted" invisible="manager_feedback_published">Shared to Employee</span>
+                                        </div>
+                                    </div>
+                                    <div class="o_appraisal_col_body position-relative">
+                                        <div invisible="not manager_feedback_published and not can_see_manager_publish">
+                                            <field name="accessible_manager_feedback"
+                                                   nolabel="1"
+                                                   class="o_appraisal_html_field"
+                                                   readonly="state == '3_done' or not can_see_manager_publish"/>
+                                        </div>
+                                        <div class="o_appraisal_blur_container position-relative"
+                                             invisible="manager_feedback_published or can_see_manager_publish">
+                                            <div class="o_appraisal_blur_preview pe-none user-select-none">
+                                                <field name="manager_feedback_template" nolabel="1" readonly="1"/>
+                                            </div>
+                                            <div class="o_appraisal_blur_notice d-flex flex-column align-items-center justify-content-center text-center p-4">
+                                                <span class="fs-5 fw-medium">Manager evaluation will appear here</span>
+                                                <span class="fs-5 fw-medium">once shared</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                        <page string="Private Note" name="private_note"
+                              invisible="employee_user_id == uid or not is_manager">
+                            <field name="note" nolabel="1" placeholder="Record confidential notes visible only to appraisers and HR officers..."
+                                   readonly="state == '3_done'"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Appraisals Search View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_search">
+        <field name="name">hr.appraisal.search</field>
+        <field name="model">hr.appraisal</field>
+        <field name="arch" type="xml">
+            <search string="Search Appraisals">
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="activity_user_id" string="Activities of"/>
+                <field name="activity_type_id" string="Activity type"/>
+                <filter name="to_confirm" string="To Confirm" domain="[('state', '=', '1_new')]"/>
+                <filter name="confirmed" string="Confirmed" domain="[('state', '=', '2_pending')]"/>
+                <filter name="done" string="Done" domain="[('state', '=', '3_done')]"/>
+                <separator/>
+                <filter name="my_appraisals" string="My Appraisals" domain="['|', ('employee_id.user_id', '=', uid), ('manager_ids.user_id', 'in', [uid])]"/>
+                <filter name="my_team" string="My team" domain="[('employee_id.parent_id.user_id', '=', uid)]" groups="hr_appraisal.group_hr_appraisal_user"/>
+                <separator/>
+                <filter name="filter_create_date" string="Creation Date" date="create_date"/>
+                <filter name="filter_date_close" string="Appraisal Date" date="date_close"/>
+                <filter name="last_365_days" string="Last 365 days" domain="[('date_close', '&gt;=', (context_today() - relativedelta(days=365)).strftime('%Y-%m-%d'))]"/>
+                <filter name="late" string="Late" domain="[('state', 'in', ['1_new', '2_pending']), ('date_close', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="inactive" string="Archived" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="activities_overdue" string="Late Activities" invisible="1"
+                        domain="[('my_activity_date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="activities_today" string="Today Activities" invisible="1"
+                        domain="[('my_activity_date_deadline', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="activities_upcoming_all" string="Future Activities" invisible="1"
+                        domain="[('my_activity_date_deadline', '&gt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_rating" string="Final Rating" context="{'group_by': 'assessment_note'}"/>
+                    <filter name="group_job" string="Job" context="{'group_by': 'job_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                    <filter name="group_create_date" string="Creation Date" context="{'group_by': 'create_date'}"/>
+                    <filter name="group_date_close" string="Appraisal Date" context="{'group_by': 'date_close'}"/>
+                    <filter name="group_properties" string="Properties" context="{'group_by': 'appraisal_properties'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Main Appraisals Action -->
+    <record model="ir.actions.act_window" id="action_hr_appraisal">
+        <field name="name">Appraisals</field>
+        <field name="res_model">hr.appraisal</field>
+        <field name="path">appraisals</field>
+        <field name="view_mode">kanban,list,gantt,calendar,activity,graph,pivot,form</field>
+        <field name="search_view_id" ref="view_hr_appraisal_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Schedule your first employee appraisal</p>
+            <p>Track self-evaluations, manager reviews, ratings, and follow-up goals in one place.</p>
+        </field>
+    </record>
+
+    <!-- Reporting: Appraisal Analysis Action -->
+    <record model="ir.actions.act_window" id="action_hr_appraisal_analysis">
+        <field name="name">Appraisal Analysis</field>
+        <field name="res_model">hr.appraisal</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="view_hr_appraisal_search"/>
+        <field name="context">{'search_default_last_365_days': 1, 'group_by': ['department_id', 'assessment_note']}</field>
+    </record>
+
+    <!-- Batch Server Actions -->
+    <record model="ir.actions.server" id="action_server_appraisal_confirm">
+        <field name="name">Confirm</field>
+        <field name="model_id" ref="model_hr_appraisal"/>
+        <field name="binding_model_id" ref="model_hr_appraisal"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_confirm()</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_server_appraisal_done">
+        <field name="name">Mark as Done</field>
+        <field name="model_id" ref="model_hr_appraisal"/>
+        <field name="binding_model_id" ref="model_hr_appraisal"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">records.action_done()</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_server_appraisal_email">
+        <field name="name">Send By Email</field>
+        <field name="model_id" ref="model_hr_appraisal"/>
+        <field name="binding_model_id" ref="model_hr_appraisal"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_batch_send_email()</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_server_appraisal_reset">
+        <field name="name">Reset</field>
+        <field name="model_id" ref="model_hr_appraisal"/>
+        <field name="binding_model_id" ref="model_hr_appraisal"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">records.action_back()</field>
+    </record>
+</odoo>

@@ -1,0 +1,31 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_appraisal.AppraisalRelativeDate">
+        <span t-att-class="this.dateClass" t-out="this.formattedDate"/>
+    </t>
+
+    <t t-name="hr_appraisal.AppraisalPercentPie">
+        <div class="o_appraisal_pie_widget">
+            <span class="o_appraisal_pie_ring" t-att-style="this.pieBackground"/>
+            <div class="o_appraisal_pie_meta">
+                <span class="o_appraisal_pie_parent" t-out="this.parentTitle"/>
+                <span class="o_appraisal_pie_ratio" t-out="this.ratioText"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="hr_appraisal.AppraisalManagerChat">
+        <div class="o_appraisal_mgr_chat">
+            <t t-foreach="this.managerRecords" t-as="mgr" t-key="mgr.resId">
+                <button type="button"
+                        class="o_appraisal_mgr_btn"
+                        t-att-title="mgr.data.display_name"
+                        t-on-click.stop="() => this.openManagerChat(mgr.resId)">
+                    <img t-attf-src="/web/image/hr.employee.public/{{ mgr.resId }}/avatar_128"
+                         t-att-alt="mgr.data.display_name || 'Appraiser'"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

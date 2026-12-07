@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="0">
+        <record model="res.groups.privilege" id="res_groups_privilege_appraisals">
+            <field name="name">Appraisals</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="sequence" eval="18"/>
+        </record>
+
+        <record model="res.groups" id="group_hr_appraisal_user">
+            <field name="name">Officer: Access all appraisals</field>
+            <field name="sequence" eval="10"/>
+            <field name="privilege_id" ref="res_groups_privilege_appraisals"/>
+            <field name="implied_ids" eval="[Command.link(ref('hr.group_hr_user'))]"/>
+            <field name="comment">View and coordinate appraisals, employee goals, templates, and review campaigns across allowed companies.</field>
+        </record>
+
+        <record model="res.groups" id="group_hr_appraisal_manager">
+            <field name="name">Administrator</field>
+            <field name="sequence" eval="20"/>
+            <field name="privilege_id" ref="res_groups_privilege_appraisals"/>
+            <field name="implied_ids" eval="[Command.link(ref('group_hr_appraisal_user'))]"/>
+            <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+            <field name="comment">Configure evaluation scales, goal tags, appraisal reporting, activity plans, and override campaign appraisers.</field>
+        </record>
+    </data>
+</odoo>

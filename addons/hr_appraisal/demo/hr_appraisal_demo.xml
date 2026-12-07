@@ -1,0 +1,221 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Demo Goal Tags -->
+        <record model="hr.appraisal.goal.tag" id="demo_tag_training">
+            <field name="name">Training</field>
+            <field name="color" eval="10"/>
+        </record>
+        <record model="hr.appraisal.goal.tag" id="demo_tag_soft_skills">
+            <field name="name">Soft Skills</field>
+            <field name="color" eval="7"/>
+        </record>
+        <record model="hr.appraisal.goal.tag" id="demo_tag_external">
+            <field name="name">External</field>
+            <field name="color" eval="2"/>
+        </record>
+        <record model="hr.appraisal.goal.tag" id="demo_tag_internal">
+            <field name="name">Internal</field>
+            <field name="color" eval="3"/>
+        </record>
+        <record model="hr.appraisal.goal.tag" id="demo_tag_engineering">
+            <field name="name">Engineering</field>
+            <field name="color" eval="4"/>
+        </record>
+
+        <!-- Hierarchical Goal Template Library -->
+        <record model="hr.appraisal.goal" id="demo_goal_tpl_root">
+            <field name="name">Platform Mastery Track</field>
+            <field name="employee_ids" eval="False"/>
+            <field name="usual_duration_month" eval="6"/>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_external'), ref('demo_tag_training')])]"/>
+            <field name="description" type="html"><p>Complete the full engineering and delivery curriculum across architecture, teamwork, and client readiness.</p></field>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_tpl_child_arch">
+            <field name="name">Core Architecture Workshop</field>
+            <field name="employee_ids" eval="False"/>
+            <field name="parent_id" ref="demo_goal_tpl_root"/>
+            <field name="usual_duration_month" eval="3"/>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_engineering'), ref('demo_tag_training')])]"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_tpl_child_pm">
+            <field name="name">Delivery Planning Essentials</field>
+            <field name="employee_ids" eval="False"/>
+            <field name="parent_id" ref="demo_goal_tpl_root"/>
+            <field name="usual_duration_month" eval="1"/>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_soft_skills')])]"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_tpl_child_demo">
+            <field name="name">Stakeholder Walkthrough Presentation</field>
+            <field name="employee_ids" eval="False"/>
+            <field name="parent_id" ref="demo_goal_tpl_root"/>
+            <field name="usual_duration_month" eval="1"/>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_internal'), ref('demo_tag_soft_skills')])]"/>
+            <field name="description" type="html"><p>Present a structured end-to-end product walkthrough for a pilot stakeholder review.</p></field>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_tpl_leaf_lab">
+            <field name="name">Hands-on Module Lab</field>
+            <field name="employee_ids" eval="False"/>
+            <field name="parent_id" ref="demo_goal_tpl_child_arch"/>
+            <field name="usual_duration_month" eval="2"/>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_engineering')])]"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_tpl_leaf_quiz">
+            <field name="name">Certification Assessment</field>
+            <field name="employee_ids" eval="False"/>
+            <field name="parent_id" ref="demo_goal_tpl_child_arch"/>
+            <field name="usual_duration_month" eval="1"/>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_training')])]"/>
+        </record>
+
+        <!-- Demo Employee Goals -->
+        <record model="hr.appraisal.goal" id="demo_goal_emp_parent">
+            <field name="name">Platform Mastery Track</field>
+            <field name="employee_ids" eval="[Command.set([ref('hr.employee_qdp')])]"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="template_goal_id" ref="demo_goal_tpl_root"/>
+            <field name="deadline" eval="(DateTime.today() + relativedelta(months=6)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_emp_1">
+            <field name="name">Stakeholder Walkthrough Presentation</field>
+            <field name="employee_ids" eval="[Command.set([ref('hr.employee_qdp')])]"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="parent_id" ref="demo_goal_emp_parent"/>
+            <field name="template_goal_id" ref="demo_goal_tpl_child_demo"/>
+            <field name="progression">000</field>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_internal'), ref('demo_tag_soft_skills')])]"/>
+            <field name="deadline" eval="(DateTime.today() + relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+            <field name="description" type="html"><p>Run a comprehensive live demonstration for an internal steering group.</p></field>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_emp_2">
+            <field name="name">Delivery Planning Essentials</field>
+            <field name="employee_ids" eval="[Command.set([ref('hr.employee_qdp')])]"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="parent_id" ref="demo_goal_emp_parent"/>
+            <field name="template_goal_id" ref="demo_goal_tpl_child_pm"/>
+            <field name="progression">100</field>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_soft_skills')])]"/>
+            <field name="deadline" eval="(DateTime.today() + relativedelta(days=28)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_emp_3">
+            <field name="name">Core Architecture Workshop</field>
+            <field name="employee_ids" eval="[Command.set([ref('hr.employee_qdp')])]"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="parent_id" ref="demo_goal_emp_parent"/>
+            <field name="template_goal_id" ref="demo_goal_tpl_child_arch"/>
+            <field name="progression">050</field>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_engineering'), ref('demo_tag_training')])]"/>
+            <field name="deadline" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_emp_overdue">
+            <field name="name">Data Privacy Checklist Review</field>
+            <field name="employee_ids" eval="[Command.set([ref('hr.employee_qdp')])]"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="progression">075</field>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_internal')])]"/>
+            <field name="deadline" eval="(DateTime.today() - relativedelta(weeks=3)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_shared">
+            <field name="name">Cross-team Code Review Guild</field>
+            <field name="employee_ids" eval="[Command.set([ref('hr.employee_qdp'), ref('hr.employee_al')])]"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="progression">025</field>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_engineering'), ref('demo_tag_soft_skills')])]"/>
+            <field name="deadline" eval="(DateTime.today() + relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+        </record>
+        <record model="hr.appraisal.goal" id="demo_goal_al_done">
+            <field name="name">Automated Regression Checklist</field>
+            <field name="employee_ids" eval="[Command.set([ref('hr.employee_al')])]"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="progression">100</field>
+            <field name="tag_ids" eval="[Command.set([ref('demo_tag_training')])]"/>
+            <field name="deadline" eval="(DateTime.today() - relativedelta(weeks=2)).strftime('%Y-%m-%d')"/>
+        </record>
+
+        <!-- Demo Appraisals spanning Draft, Ongoing (published & unpublished), and Done -->
+        <record model="hr.appraisal" id="demo_appraisal_draft_1">
+            <field name="employee_id" ref="hr.employee_qdp"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="date_close" eval="(DateTime.today() + relativedelta(months=1)).strftime('%Y-%m-%d')"/>
+            <field name="appraisal_template_id" ref="appraisal_template_default"/>
+            <field name="state">1_new</field>
+        </record>
+        <record model="hr.appraisal" id="demo_appraisal_ongoing_published">
+            <field name="employee_id" ref="hr.employee_al"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="date_close" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+            <field name="appraisal_template_id" ref="appraisal_template_default"/>
+            <field name="state">2_pending</field>
+            <field name="employee_feedback_published" eval="True"/>
+            <field name="manager_feedback_published" eval="False"/>
+            <field name="employee_feedback" type="html">
+                <div>
+                    <h3><strong>My accomplishments</strong></h3>
+                    <h4>What key outcomes am I proudest of delivering since the prior review?</h4>
+                    <p>Streamlined the quarterly release verification checklist, reducing turnaround time across two product squads while keeping defect leakage low.</p>
+                    <h4>Which situation tested me the most this cycle, and how did I handle it?</h4>
+                    <p>Coordinating shifting priorities during the Q3 launch required clearer daily handoffs, which we resolved by establishing shared sprint milestones.</p>
+                </div>
+            </field>
+            <field name="manager_feedback" type="html">
+                <div>
+                    <h3><strong>Manager assessment</strong></h3>
+                    <h4>Highlight a concrete contribution that showcased the employee's strengths.</h4>
+                    <p>Reliable ownership across every deployment milestone this cycle, paired with calm coordination when diagnosing production regressions.</p>
+                    <h3><strong>Core competencies</strong></h3>
+                    <table class="table table-bordered o_appraisal_star_table">
+                        <tbody>
+                            <tr><td><em>Composure under pressure</em></td><td class="o_appraisal_stars"><span class="o_star_filled">&#9733;&#9733;&#9733;&#9733;</span>&#9734;</td></tr>
+                            <tr><td><em>Planning &amp; timeliness</em></td><td class="o_appraisal_stars"><span class="o_star_filled">&#9733;&#9733;&#9733;&#9733;</span>&#9734;</td></tr>
+                            <tr><td><em>Collaboration</em></td><td class="o_appraisal_stars"><span class="o_star_filled">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td></tr>
+                            <tr><td><em>Ownership &amp; autonomy</em></td><td class="o_appraisal_stars"><span class="o_star_filled">&#9733;&#9733;&#9733;&#9733;</span>&#9734;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </field>
+            <field name="note" type="html"><p>Consider pairing with a junior developer during the upcoming onboarding wave.</p></field>
+        </record>
+        <record model="hr.appraisal" id="demo_appraisal_ongoing_unpublished">
+            <field name="employee_id" ref="hr.employee_ngh"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="date_close" eval="(DateTime.today() + relativedelta(months=2)).strftime('%Y-%m-%d')"/>
+            <field name="appraisal_template_id" ref="appraisal_template_default"/>
+            <field name="state">2_pending</field>
+            <field name="employee_feedback_published" eval="False"/>
+            <field name="manager_feedback_published" eval="False"/>
+        </record>
+        <record model="hr.appraisal" id="demo_appraisal_draft_2">
+            <field name="employee_id" ref="hr.employee_light"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="date_close" eval="(DateTime.today() + relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+            <field name="appraisal_template_id" ref="appraisal_template_default"/>
+            <field name="state">1_new</field>
+        </record>
+        <record model="hr.appraisal" id="demo_appraisal_draft_3">
+            <field name="employee_id" ref="hr.employee_vad"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="date_close" eval="(DateTime.today() + relativedelta(months=4)).strftime('%Y-%m-%d')"/>
+            <field name="appraisal_template_id" ref="appraisal_template_default"/>
+            <field name="state">1_new</field>
+        </record>
+        <record model="hr.appraisal" id="demo_appraisal_draft_4">
+            <field name="employee_id" ref="hr.employee_hne"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="date_close" eval="(DateTime.today() + relativedelta(months=5)).strftime('%Y-%m-%d')"/>
+            <field name="appraisal_template_id" ref="appraisal_template_default"/>
+            <field name="state">1_new</field>
+        </record>
+        <record model="hr.appraisal" id="demo_appraisal_done_1">
+            <field name="employee_id" ref="hr.employee_qdp"/>
+            <field name="manager_ids" eval="[Command.set([ref('hr.employee_admin')])]"/>
+            <field name="date_close" eval="(DateTime.today() - relativedelta(months=3)).strftime('%Y-%m-%d')"/>
+            <field name="appraisal_template_id" ref="appraisal_template_default"/>
+            <field name="state">3_done</field>
+            <field name="employee_feedback_published" eval="True"/>
+            <field name="manager_feedback_published" eval="True"/>
+            <field name="employee_feedback" type="html"><p>I built strong confidence owning end-to-end delivery modules throughout the year.</p></field>
+            <field name="manager_feedback" type="html"><p>Consistently autonomous execution and constructive peer reviews across the team.</p></field>
+        </record>
+    </data>
+</odoo>

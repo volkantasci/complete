@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="0">
+        <record model="res.groups.privilege" id="res_groups_privilege_approvals">
+            <field name="name" eval="'Approvals'"/>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="sequence" eval="9"/>
+        </record>
+
+        <record model="res.groups" id="group_approval_user">
+            <field name="name" eval="'Officer: Approve all requests'"/>
+            <field name="sequence" eval="10"/>
+            <field name="privilege_id" ref="res_groups_privilege_approvals"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">View and manage all company approval requests, reassign owners, edit draft approvers, and trigger force approvals.</field>
+        </record>
+
+        <record model="res.groups" id="group_approval_manager">
+            <field name="name" eval="'Administrator'"/>
+            <field name="sequence" eval="20"/>
+            <field name="privilege_id" ref="res_groups_privilege_approvals"/>
+            <field name="implied_ids" eval="[(4, ref('group_approval_user'))]"/>
+            <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">Full administrative control over approval categories, sequences, default approvers, and company requests.</field>
+        </record>
+    </data>
+</odoo>

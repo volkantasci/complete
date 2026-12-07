@@ -1,0 +1,25 @@
+id,name,model_id,group_id/id,operation,domain
+access_approval_category_company,approval.category company isolation,approval.category,,crud,"[('company_id', 'in', company_ids)]"
+access_approval_category_internal_r,approval.category internal read,approval.category,base.group_user,r,
+access_approval_category_manager_crud,approval.category admin crud,approval.category,group_approval_manager,crud,
+access_approval_category_approver_company,approval.category.approver company isolation,approval.category.approver,,crud,"[('company_id', 'in', company_ids)]"
+access_approval_category_approver_internal_r,approval.category.approver internal read,approval.category.approver,base.group_user,r,
+access_approval_category_approver_manager_crud,approval.category.approver admin crud,approval.category.approver,group_approval_manager,crud,
+access_approval_request_company,approval.request company isolation,approval.request,,crud,"[('company_id', 'in', company_ids)]"
+access_approval_request_internal_cru,approval.request internal cru,approval.request,base.group_user,cru,"['|', '|', ('request_owner_id', '=', user.id), ('approver_ids.user_id', 'in', [user.id]), '&', ('category_id.manager_approval', '=', True), ('request_owner_id.employee_ids.parent_id.user_id', '=', user.id)]"
+access_approval_request_internal_d,approval.request internal delete draft cancel,approval.request,base.group_user,d,"[('request_owner_id', '=', user.id), ('request_status', 'in', ['new', 'cancel'])]"
+access_approval_request_officer_cru,approval.request officer cru,approval.request,group_approval_user,cru,
+access_approval_request_officer_d,approval.request officer delete cancel,approval.request,group_approval_user,d,"[('request_status', '=', 'cancel')]"
+access_approval_request_manager_crud,approval.request admin crud,approval.request,group_approval_manager,crud,
+access_approval_approver_company,approval.approver company isolation,approval.approver,,crud,"[('company_id', 'in', company_ids)]"
+access_approval_approver_internal_r,approval.approver internal read,approval.approver,base.group_user,r,"['|', '|', '|', ('user_id', '=', user.id), ('request_id.request_owner_id', '=', user.id), ('request_id.approver_ids.user_id', 'in', [user.id]), '&', ('request_id.category_id.manager_approval', '=', True), ('request_id.request_owner_id.employee_ids.parent_id.user_id', '=', user.id)]"
+access_approval_approver_internal_u,approval.approver internal write self,approval.approver,base.group_user,u,"[('user_id', '=', user.id)]"
+access_approval_approver_internal_c,approval.approver internal create own draft,approval.approver,base.group_user,c,"[('request_id.request_owner_id', '=', user.id), ('request_id.request_status', '=', 'new')]"
+access_approval_approver_officer_cru,approval.approver officer cru,approval.approver,group_approval_user,cru,
+access_approval_approver_officer_d,approval.approver officer delete open,approval.approver,group_approval_user,d,"[('request_id.request_status', 'in', ['new', 'pending', 'cancel'])]"
+access_approval_approver_manager_crud,approval.approver admin crud,approval.approver,group_approval_manager,crud,
+access_approval_product_line_company,approval.product.line company isolation,approval.product.line,,crud,"[('company_id', 'in', company_ids)]"
+access_approval_product_line_internal_crud,approval.product.line internal crud,approval.product.line,base.group_user,crud,"['|', '|', ('approval_request_id.request_owner_id', '=', user.id), ('approval_request_id.approver_ids.user_id', 'in', [user.id]), '&', ('approval_request_id.category_id.manager_approval', '=', True), ('approval_request_id.request_owner_id.employee_ids.parent_id.user_id', '=', user.id)]"
+access_approval_product_line_officer_cru,approval.product.line officer cru,approval.product.line,group_approval_user,cru,
+access_approval_product_line_officer_d,approval.product.line officer delete cancel,approval.product.line,group_approval_user,d,"[('approval_request_id.request_status', '=', 'cancel')]"
+access_approval_product_line_manager_crud,approval.product.line admin crud,approval.product.line,group_approval_manager,crud,
