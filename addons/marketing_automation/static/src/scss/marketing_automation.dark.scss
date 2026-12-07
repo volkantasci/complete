@@ -1,0 +1,314 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_mkauto_campaign_kanban {
+    .o_mkauto_kanban_header {
+        border-bottom-color: #3c4252;
+    }
+
+    .o_mkauto_kanban_title {
+        color: #c896bd;
+    }
+
+    .o_mkauto_kanban_kpis {
+        .o_mkauto_kpi_col + .o_mkauto_kpi_col {
+            border-left-color: #495057;
+        }
+    }
+
+    .o_mkauto_kpi_label {
+        color: #b794b0;
+    }
+
+    .o_mkauto_kpi_num {
+        color: #f8f9fa;
+    }
+}
+
+.o_mkauto_campaign_toolbar {
+    background-color: #1f222d;
+    border-bottom-color: #343a46 !important;
+
+    .o_mkauto_title_box {
+        background-color: #262a36 !important;
+        border-color: #3c4252 !important;
+        color: #f1f3f5;
+
+        .o_mkauto_state_pill {
+            background: transparent;
+
+            .badge,
+            .o_badge {
+                background-color: #343a46 !important;
+                color: #e9ecef !important;
+            }
+        }
+
+        .o_mkauto_participant_ref {
+            border-bottom-color: #868e96;
+
+            a {
+                color: #f1f3f5;
+            }
+        }
+    }
+
+    .o_mkauto_chatter_toggle {
+        color: #ced4da;
+
+        &.active {
+            background-color: rgba(23, 162, 184, 0.2);
+            border-color: #17a2b8;
+            color: #4dd0e1;
+        }
+    }
+}
+
+.o_mkauto_onboarding {
+    background-color: #1b1d26;
+
+    .o_mkauto_onboarding_title {
+        color: #f8f9fa;
+    }
+
+    .o_mkauto_onboarding_sub {
+        color: #adb5bd;
+    }
+
+    .o_mkauto_starter_card {
+        background-color: #262a36;
+        border-color: #3c4252;
+        color: #f1f3f5;
+
+        &:hover {
+            background-color: #303545;
+            border-color: #5c6478;
+        }
+    }
+}
+
+.o_mkauto_template_card {
+    background-color: #262a36;
+    border-color: #3c4252;
+
+    &.selected {
+        border-color: #17a2b8;
+        background-color: rgba(23, 162, 184, 0.18);
+    }
+
+    .o_mkauto_tpl_title {
+        color: #f8f9fa;
+    }
+
+    .o_mkauto_tpl_desc {
+        color: #adb5bd;
+    }
+
+    .o_mkauto_tpl_badge {
+        background-color: #343a46;
+        color: #dee2e6;
+    }
+}
+
+.o_mkauto_flow_canvas {
+    background-color: #1b1d26;
+    background-image: radial-gradient(circle, #343a46 1px, transparent 1px);
+}
+
+.o_mkauto_flow_svg {
+    .o_mkauto_edge {
+        stroke: #495057;
+
+        &.status_processed {
+            stroke: #34c759;
+        }
+
+        &.status_scheduled,
+        &.status_waiting {
+            stroke: #f5b942;
+        }
+
+        &.status_canceled,
+        &.status_error,
+        &.status_rejected {
+            stroke: #f15b67;
+        }
+    }
+}
+
+.o_mkauto_node {
+    background-color: #262a36;
+    border-color: #3c4252;
+    color: #f1f3f5;
+
+    &:hover {
+        border-color: #868e96;
+    }
+
+    &.status_processed {
+        border-color: #34c759;
+    }
+
+    &.status_scheduled,
+    &.status_waiting {
+        border-color: #f5b942;
+    }
+
+    &.status_canceled,
+    &.status_error,
+    &.status_rejected {
+        border-color: #f15b67;
+    }
+
+    .o_mkauto_node_title {
+        color: #f8f9fa;
+    }
+
+    .o_mkauto_node_sub {
+        color: #ced4da;
+    }
+
+    .o_mkauto_node_stats {
+        background-color: #1f232e;
+        border-top-color: #3c4252;
+        color: #adb5bd;
+
+        .o_mkauto_stat_link strong {
+            color: #f8f9fa;
+        }
+    }
+}
+
+.o_ma_dynamic_field {
+    background-color: rgba(23, 162, 184, 0.24);
+    color: #8ce9f4;
+}
+
+.o_mkauto_cat_icon {
+    &.cat_communicate {
+        color: #4dd0e1;
+        background-color: rgba(23, 162, 184, 0.22);
+    }
+
+    &.cat_flow {
+        color: #ced4da;
+        background-color: rgba(206, 212, 218, 0.14);
+    }
+
+    &.cat_action {
+        color: #b794f4;
+        background-color: rgba(183, 148, 244, 0.2);
+    }
+}
+
+.o_mkauto_edge_btn,
+.o_mkauto_reply_launcher {
+    background-color: #9b5f8d;
+
+    &:hover {
+        background-color: #b073a2;
+    }
+}
+
+.o_mkauto_end_flag {
+    background-color: #2d3240;
+    border-color: #3c4252;
+    color: #e9ecef;
+}
+
+.o_mkauto_split_badge {
+    background-color: #262a36;
+    border-color: #495057;
+    color: #e9ecef;
+
+    &.status_processed {
+        border-color: #34c759;
+        color: #5ee27f;
+    }
+
+    &.status_scheduled,
+    &.status_waiting {
+        border-color: #f5b942;
+        color: #f9cf6f;
+    }
+
+    &.status_canceled,
+    &.status_error,
+    &.status_rejected {
+        border-color: #f15b67;
+        color: #ff808b;
+    }
+}
+
+.o_mkauto_trace_pill {
+    &.status_processed {
+        color: #5ee27f;
+        border-color: #34c759;
+        background-color: rgba(52, 199, 89, 0.14);
+    }
+
+    &.status_scheduled,
+    &.status_waiting {
+        color: #f9cf6f;
+        border-color: #f5b942;
+        background-color: rgba(245, 185, 66, 0.14);
+    }
+
+    &.status_canceled,
+    &.status_error,
+    &.status_rejected {
+        color: #ff808b;
+        border-color: #f15b67;
+        background-color: rgba(241, 91, 103, 0.14);
+    }
+}
+
+.o_mkauto_canvas_controls {
+    .o_mkauto_ctrl_group {
+        background-color: #262a36;
+        border-color: #3c4252;
+    }
+
+    .o_mkauto_ctrl_btn {
+        color: #f1f3f5;
+
+        &:hover,
+        &.o_mkauto_fit_btn {
+            background-color: #343a46;
+        }
+    }
+}
+
+.o_mkauto_add_step_menu {
+    background-color: #262a36;
+    border-color: #3c4252;
+
+    .o_mkauto_menu_heading {
+        color: #adb5bd;
+    }
+
+    .o_mkauto_menu_item {
+        color: #f1f3f5;
+
+        &:hover {
+            background-color: #343a46;
+        }
+
+        &.cat_communicate .oi {
+            color: #4dd0e1;
+        }
+
+        &.cat_flow .oi {
+            color: #ced4da;
+        }
+
+        &.cat_action .oi {
+            color: #b794f4;
+        }
+    }
+}
+
+.o_mkauto_modal_header .o_mkauto_modal_icon {
+    background-color: #343a46;
+    color: #f1f3f5;
+}

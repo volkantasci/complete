@@ -1,0 +1,312 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="marketing_campaign_view_search" model="ir.ui.view">
+        <field name="name">complete.mkauto.campaign.search</field>
+        <field name="model">marketing.campaign</field>
+        <field type="xml" name="arch">
+            <search string="Search Campaigns">
+                <field string="Campaign" name="title"/>
+                <field string="Target" name="model_id"/>
+                <filter domain="[('state', '=', 'draft')]" string="New" name="filter_draft"/>
+                <filter domain="[('state', '=', 'running')]" string="Running" name="filter_running"/>
+                <filter domain="[('state', '=', 'stopped')]" string="Stopped" name="filter_stopped"/>
+                <separator/>
+                <filter domain="[('active', '=', False)]" string="Archived" name="filter_archived"/>
+                <filter domain="[('cron_enroll_failure_dt', '!=', False), ('cron_activities_failure_dt', '!=', False)]" string="Failed Cron" name="filter_failed_cron"/>
+                <group>
+                    <filter context="{'group_by': 'model_id'}" string="Target" name="group_by_target"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="marketing_campaign_view_kanban" model="ir.ui.view">
+        <field name="name">complete.mkauto.campaign.kanban</field>
+        <field name="model">marketing.campaign</field>
+        <field type="xml" name="arch">
+            <kanban class="o_mkauto_campaign_kanban" default_group_by="state" quick_create="false" records_draggable="false" groups_draggable="false">
+                <templates>
+                    <t t-name="card" class="o_mkauto_kanban_card p-0">
+                        <div class="o_mkauto_kanban_header px-3 py-2">
+                            <field class="o_mkauto_kanban_title text-truncate d-block fw-medium" name="title"/>
+                        </div>
+                        <div class="o_mkauto_kanban_kpis d-flex text-center">
+                            <div class="o_mkauto_kpi_col flex-fill py-2">
+                                <div class="o_mkauto_kpi_label text-uppercase">TOTAL</div>
+                                <div class="o_mkauto_kpi_num h2 mb-0 fw-bold">
+                                    <field name="total_participant_count"/>
+                                </div>
+                            </div>
+                            <div class="o_mkauto_kpi_col flex-fill py-2">
+                                <div class="o_mkauto_kpi_label text-uppercase">RUNNING</div>
+                                <div class="o_mkauto_kpi_num h2 mb-0 fw-bold">
+                                    <field name="running_participant_count"/>
+                                </div>
+                            </div>
+                            <div class="o_mkauto_kpi_col flex-fill py-2">
+                                <div class="o_mkauto_kpi_label text-uppercase">COMPLETED</div>
+                                <div class="o_mkauto_kpi_num h2 mb-0 fw-bold">
+                                    <field name="completed_participant_count"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="marketing_campaign_view_list" model="ir.ui.view">
+        <field name="name">complete.mkauto.campaign.list</field>
+        <field name="model">marketing.campaign</field>
+        <field type="xml" name="arch">
+            <list string="Campaigns">
+                <field string="Name" name="title"/>
+                <field string="Target" name="model_id"/>
+                <field string="Mailings" name="mass_mailing_count"/>
+                <field string="Clicks" name="link_tracker_click_count"/>
+                <field string="Participants" name="total_participant_count"/>
+                <field decoration-info="state == 'draft'" decoration-muted="state == 'stopped'" decoration-success="state == 'running'" string="State" widget="badge" name="state"/>
+                <field optional="hide" string="Enroll Failure" name="cron_enroll_failure_dt"/>
+                <field optional="hide" string="Execution Failure" name="cron_activities_failure_dt"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Main Full-Height Interactive Campaign Flow Editor -->
+    <record id="marketing_campaign_view_form" model="ir.ui.view">
+        <field name="name">complete.mkauto.campaign.form</field>
+        <field name="model">marketing.campaign</field>
+        <field type="xml" name="arch">
+            <form class="o_mkauto_campaign_form" js_class="marketing_campaign_form_view" string="Marketing Campaign">
+                <div class="oe_button_box" name="button_box">
+                    <button class="oe_stat_button" icon="mail" type="object" name="action_view_mailings">
+                        <field string="Mailings" widget="statinfo" name="mass_mailing_count"/>
+                    </button>
+                    <button class="oe_stat_button" icon="arrow_selector_tool" invisible="not id or (state == 'draft' and link_tracker_click_count == 0)" type="object" name="action_view_tracker_statistics">
+                        <field string="Clicks" widget="statinfo" name="link_tracker_click_count"/>
+                    </button>
+                    <button class="oe_stat_button" icon="science" invisible="test_participant_count == 0" type="object" name="action_view_tests">
+                        <field string="Tests" widget="statinfo" name="test_participant_count"/>
+                    </button>
+                    <button class="oe_stat_button" icon="fork_right" invisible="not id or (state == 'draft' and total_participant_count == 0)" type="object" name="action_view_participants">
+                        <field string="Participants" widget="statinfo" name="total_participant_count"/>
+                    </button>
+                </div>
+
+                <div class="o_mkauto_campaign_toolbar d-flex align-items-center justify-content-between gap-2 px-3 py-2 border-bottom">
+                    <div class="o_mkauto_title_box d-flex align-items-center gap-2 bg-view border rounded px-2 py-1">
+                        <field placeholder="e.g. Quarterly Welcome Flow" widget="autosize_char" name="campaign_title"/>
+                        <field invisible="not id" widget="badge" class="o_mkauto_state_pill" name="state"/>
+                        <field invisible="1" name="title"/>
+                        <field invisible="1" name="utm_campaign_id"/>
+                    </div>
+                    <div class="o_mkauto_toolbar_actions d-flex align-items-center gap-2">
+                        <button class="btn btn-primary" invisible="state == 'running'" string="Start" type="object" name="action_start_campaign"/>
+                        <button class="btn btn-primary" invisible="state != 'running'" string="Stop" type="object" name="action_stop_campaign"/>
+                        <button class="btn btn-secondary" context="{'default_campaign_id': id}" invisible="not id or state == 'stopped' or not marketing_activity_ids" string="Test" type="action" name="%(marketing_campaign_test_action)d"/>
+                        <button class="btn btn-secondary" groups="base.group_no_one" invisible="state != 'running'" string="Generate participants" type="object" name="action_synchronize_participants"/>
+                        <button class="btn btn-secondary" groups="base.group_no_one" invisible="state != 'running'" string="Run" type="object" name="action_execute_activities"/>
+                        <button class="btn btn-outline-warning btn-sm" invisible="not require_sync" string="Sync Traces" type="object" name="action_synchronize_traces"/>
+                        <widget name="campaign_panel_buttons"/>
+                    </div>
+                </div>
+
+                <div class="o_mkauto_workspace d-flex flex-grow-1 position-relative overflow-hidden">
+                    <div class="o_mkauto_canvas_host flex-grow-1 position-relative overflow-hidden">
+                        <field invisible="1" name="model_id"/>
+                        <field invisible="1" name="model_name"/>
+                        <field invisible="1" name="enroll_type"/>
+                        <field invisible="1" name="collect_reply_early_end"/>
+                        <field invisible="1" name="require_sync"/>
+                        <field invisible="1" name="view_coordinates"/>
+                        <field invisible="1" name="active"/>
+                        <field nolabel="1" widget="campaign_flow_view" name="marketing_activity_ids">
+                            <list>
+                                <field name="name"/>
+                                <field name="description"/>
+                                <field name="activity_type"/>
+                                <field name="server_action_state"/>
+                                <field name="mass_mailing_id"/>
+                                <field name="parent_id"/>
+                                <field name="is_split_no"/>
+                                <field name="trigger_type"/>
+                                <field name="triggering_activity_id"/>
+                                <field name="interval_number"/>
+                                <field name="interval_type"/>
+                                <field name="validity_duration"/>
+                                <field name="validity_duration_number"/>
+                                <field name="validity_duration_type"/>
+                                <field name="split_domain"/>
+                                <field name="wait_value_domain"/>
+                                <field name="total_sent"/>
+                                <field name="total_open"/>
+                                <field name="total_click"/>
+                                <field name="total_reply"/>
+                                <field name="total_bounce"/>
+                                <field name="processed"/>
+                                <field name="rejected"/>
+                                <field name="view_coordinates"/>
+                            </list>
+                        </field>
+                    </div>
+                    <div class="o_mkauto_chatter_panel border-start bg-view overflow-y-auto">
+                        <chatter/>
+                    </div>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- Define a Trigger Modal -->
+    <record id="marketing_campaign_view_form_trigger" model="ir.ui.view">
+        <field name="name">complete.mkauto.campaign.trigger.form</field>
+        <field name="model">marketing.campaign</field>
+        <field eval="40" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Define a Trigger">
+                <sheet class="p-3">
+                    <div class="mb-3">
+                        <field class="fs-2 fw-normal w-100 o_mkauto_trigger_title" placeholder="e.g. &quot;Customer Welcome Flow&quot;" name="campaign_title"/>
+                        <field invisible="1" name="state"/>
+                    </div>
+                    <notebook>
+                        <page name="enrollment" string="Enrollment">
+                            <group class="o_mkauto_trigger_group">
+                                <field options="{'no_create': True, 'no_open': True}" readonly="state != 'draft'" string="Target" name="model_id"/>
+                                <field invisible="1" name="model_name"/>
+                                <field invisible="1" name="blacklisted_enroll_type"/>
+                                <field options="{'excluded_selection_field': 'blacklisted_enroll_type'}" string="Trigger type" widget="badges_selection" name="enroll_type"/>
+                                <field groups="base.group_no_one" string="Responsible" name="user_id"/>
+
+                                <!-- Event Mode -->
+                                <field invisible="enroll_type != 'action'" required="enroll_type == 'action'" string="Event Type" widget="radio" name="enroll_action_type"/>
+                                <field invisible="enroll_type != 'action' or enroll_action_type != 'subscribe'" placeholder="Choose mailing lists..." string="Mailing Lists" widget="many2many_tags" name="mailing_list_ids"/>
+
+                                <!-- Date / Anniversary Mode -->
+                                <field invisible="enroll_type not in ('date', 'anniversary')" options="{'no_create': True, 'no_open': True}" required="enroll_type in ('date', 'anniversary')" string="Date Field" name="enroll_date_field_id"/>
+                                <label for="enroll_date_delay_number" invisible="enroll_type not in ('date', 'anniversary')" string="Trigger Delay"/>
+                                <div class="d-flex align-items-center gap-2" invisible="enroll_type not in ('date', 'anniversary')">
+                                    <field class="oe_inline" name="enroll_date_delay_number"/>
+                                    <field class="oe_inline" name="enroll_date_delay_type"/>
+                                    <field class="oe_inline" name="enroll_date_delay_order"/>
+                                </div>
+
+                                <!-- Webhook Mode -->
+                                <field invisible="enroll_type != 'webhook'" readonly="1" string="Webhook URL" widget="CopyClipboardURL" name="webhook_url"/>
+                                <field invisible="1" name="is_admin_and_debug"/>
+                                <div class="mb-2" colspan="2" invisible="enroll_type != 'webhook' or not is_admin_and_debug">
+                                    <button class="btn btn-link btn-sm ps-0" icon="refresh" string="Renew" type="object" name="action_rotate_webhook_uuid"/>
+                                </div>
+                                <field invisible="enroll_type != 'webhook'" string="Allow Create" widget="boolean_toggle" name="webhook_allow_create"/>
+                                <div class="o_mkauto_webhook_guide text-muted small" colspan="2" invisible="enroll_type != 'webhook'">
+                                    <p class="mb-1">
+                                        <i class="oi me-1" data-icon="info" title="Webhook payload guide"/>
+                                        Post a JSON object to this URL to enroll existing or newly created records into the campaign:
+                                    </p>
+                                    <ul class="mb-2 ps-4">
+                                        <li>
+                                            <code>search_domain</code>: filter domain locating records to enroll
+                                            <ul>
+                                                <li><code>[["email_normalized", "ilike", "%@example.org"], ["company_id", "=", 1]]</code></li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <code>create_values</code>: field map (or list of maps) created when no record matches and Allow Create is enabled
+                                            <ul>
+                                                <li><code>[{"name": "Jordan Patel", "email": "jordan.patel@example.org"}]</code></li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                    <p class="mb-1">
+                                        Append <code>/test</code> for a dry run that rolls back all writes. While the campaign is Draft, matched or created record IDs are echoed in the response.
+                                    </p>
+                                    <p class="text-warning mb-0" invisible="state == 'running'">
+                                        <i class="oi me-1" data-icon="warning" title="Campaign not running"/>
+                                        Start the campaign before sending live enrollments; paused or draft campaigns reject live requests.
+                                    </p>
+                                </div>
+                                <field groups="base.group_system" invisible="enroll_type != 'webhook' or not is_admin_and_debug" string="Log Calls" widget="boolean_toggle" name="webhook_log_calls"/>
+                                <div colspan="2" invisible="enroll_type != 'webhook' or not is_admin_and_debug">
+                                    <button class="btn btn-secondary btn-sm" string="View Logs" type="object" name="action_view_webhook_logs"/>
+                                </div>
+                            </group>
+
+                            <separator invisible="enroll_type == 'domain'" string="Extra Filter"/>
+                            <group class="o_mkauto_trigger_group">
+                                <field placeholder="Select dynamic lists..." string="Dynamic Lists" widget="mailing_many2many_tags" name="mailing_filter_ids"/>
+                                <field options="{'model': 'model_name', 'model_id': 'model_id', 'in_dialog': True}" string="Filter" widget="domain_savable" name="enroll_domain"/>
+                            </group>
+                        </page>
+                        <page name="options" string="Options">
+                            <group class="o_mkauto_trigger_group">
+                                <field invisible="enroll_type in ('domain', 'on_demand')" string="Participants can re-enroll" name="enroll_multiple"/>
+                                <field invisible="enroll_multiple" options="{'no_create': True, 'no_open': True}" placeholder="Record ID only" string="Deduplication via" name="enroll_unique_field_id"/>
+                                <field options="{'no_create': True, 'no_open': True}" placeholder="Standard 7-day week" string="Use Calendar" name="scheduling_calendar_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Configure Reply Path Modal -->
+    <record id="marketing_campaign_view_form_reply_trigger" model="ir.ui.view">
+        <field name="name">complete.mkauto.campaign.reply.trigger.form</field>
+        <field name="model">marketing.campaign</field>
+        <field eval="45" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Configure Reply Path">
+                <sheet class="p-3">
+                    <p class="mb-3">
+                        Route participants onto a dedicated branch whenever they reply to any campaign email.
+                    </p>
+                    <div class="d-flex align-items-center gap-3">
+                        <label class="mb-0" for="collect_reply_early_end" string="Cancel main workflow when triggered?"/>
+                        <field widget="boolean_toggle" name="collect_reply_early_end"/>
+                    </div>
+                </sheet>
+                <footer>
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Campaign Window Actions -->
+    <record id="marketing_campaign_action" model="ir.actions.act_window">
+        <field name="name">Campaigns</field>
+        <field name="path">marketing-automation</field>
+        <field name="res_model">marketing.campaign</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field eval="[(5, 0, 0), (0, 0, {'view_mode': 'kanban', 'view_id': ref('marketing_campaign_view_kanban')}), (0, 0, {'view_mode': 'list', 'view_id': ref('marketing_campaign_view_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('marketing_campaign_view_form')})]" name="view_ids"/>
+        <field ref="marketing_campaign_view_search" name="search_view_id"/>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">Create a Campaign</p>
+            <p>Start an automated journey from scratch or choose one of the built-in blueprints to reach your audience on schedule.</p>
+        </field>
+    </record>
+
+    <record id="marketing_campaign_create_trigger" model="ir.actions.act_window">
+        <field name="name">Define a Trigger</field>
+        <field name="res_model">marketing.campaign</field>
+        <field name="view_mode">form</field>
+        <field ref="marketing_campaign_view_form_trigger" name="view_id"/>
+        <field name="target">new</field>
+    </record>
+
+    <record id="marketing_campaign_create_reply_trigger" model="ir.actions.act_window">
+        <field name="name">Configure Reply Path</field>
+        <field name="res_model">marketing.campaign</field>
+        <field name="view_mode">form</field>
+        <field ref="marketing_campaign_view_form_reply_trigger" name="view_id"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem groups="marketing_automation.group_marketing_automation_user" id="marketing_automation_menu" name="Marketing Automation" sequence="110" web_icon="base,static/img/icons/marketing_automation.png"/>
+
+    <menuitem action="marketing_campaign_action" id="marketing_automation_campaigns_menu" name="Campaigns" parent="marketing_automation_menu" sequence="1"/>
+    <menuitem action="mass_mailing.mailing_mailing_action_templates" id="marketing_automation_templates_menu" name="Templates" parent="marketing_automation_menu" sequence="2"/>
+
+    <menuitem id="marketing_automation_reporting_menu" name="Reporting" parent="marketing_automation_menu" sequence="3"/>
+    <menuitem action="link_tracker_action_marketing_campaign" id="marketing_automation_reporting_link_menu" name="Link Tracker" parent="marketing_automation_reporting_menu" sequence="1"/>
+    <menuitem action="marketing_trace_action" id="marketing_automation_reporting_traces_menu" name="Traces" parent="marketing_automation_reporting_menu" sequence="16"/>
+    <menuitem action="marketing_participants_action_reporting" id="marketing_automation_reporting_participants_menu" name="Participants" parent="marketing_automation_reporting_menu" sequence="32"/>
+
+    <menuitem id="marketing_automation_configuration_menu" name="Configuration" parent="marketing_automation_menu" sequence="4"/>
+    <menuitem action="mass_mailing.mailing_filter_action" id="marketing_automation_config_dynamic_lists_menu" name="Dynamic Lists" parent="marketing_automation_configuration_menu" sequence="5"/>
+    <menuitem action="mail_mass_mailing_action_marketing_automation" groups="base.group_no_one" id="marketing_automation_config_mailings_menu" name="Mailings" parent="marketing_automation_configuration_menu" sequence="6"/>
+    <menuitem action="marketing_activity_action" groups="base.group_no_one" id="marketing_automation_config_activities_menu" name="Activities" parent="marketing_automation_configuration_menu" sequence="10"/>
+</odoo>

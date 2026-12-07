@@ -1,0 +1,885 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_mkauto_campaign_kanban {
+    .o_kanban_record {
+        padding: 0 !important;
+        overflow: hidden;
+    }
+
+    .o_mkauto_kanban_header {
+        border-bottom: 1px solid var(--border-color, #dee2e6);
+    }
+
+    .o_mkauto_kanban_title {
+        color: var(--o-brand-odoo, #714b67);
+        font-size: 0.9rem;
+    }
+
+    .o_mkauto_kanban_kpis {
+        .o_mkauto_kpi_col + .o_mkauto_kpi_col {
+            border-left: 1px solid var(--border-color, #dee2e6);
+        }
+    }
+
+    .o_mkauto_kpi_label {
+        font-size: 0.72rem;
+        letter-spacing: 0.04em;
+        color: var(--o-brand-odoo, #714b67);
+        opacity: 0.85;
+        margin-bottom: 2px;
+    }
+
+    .o_mkauto_kpi_num {
+        font-size: 1.35rem;
+        line-height: 1.2;
+    }
+}
+
+// Full-height Campaign & Participant Flow Form Shell
+.o_mkauto_full_form {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden !important;
+
+    .o_content {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        overflow: hidden !important;
+        padding: 0 !important;
+    }
+
+    .o_form_view_container,
+    .o_form_renderer {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: none !important;
+        overflow: hidden !important;
+    }
+
+    .o_mkauto_campaign_form,
+    .o_mkauto_participant_form {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 0;
+        min-height: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+    }
+}
+
+.o_mkauto_campaign_toolbar {
+    background-color: #f8f9fa;
+    flex-shrink: 0;
+    z-index: 3;
+
+    .o_mkauto_title_box {
+        min-width: 180px;
+        max-width: 440px;
+
+        .o_mkauto_autosize_input {
+            border: 0;
+            outline: none;
+            background: transparent;
+            font-size: 0.95rem;
+            padding: 2px 4px;
+            min-width: 140px;
+            max-width: 310px;
+            width: auto;
+            color: inherit;
+        }
+
+        .o_mkauto_state_pill {
+            flex-shrink: 0;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+
+            .badge,
+            .o_badge {
+                font-size: 0.78rem;
+                font-weight: 500;
+                background-color: #e9ecef !important;
+                color: #495057 !important;
+                border-radius: 999px;
+                padding: 4px 10px;
+                border: 0;
+            }
+        }
+
+        .o_mkauto_participant_ref {
+            max-width: 240px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #495057;
+            padding-bottom: 1px;
+
+            a {
+                color: #212529;
+                text-decoration: none;
+
+                &:hover {
+                    color: #017e84;
+                }
+            }
+        }
+    }
+
+    .o_mkauto_chatter_toggle {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 4px;
+        color: #495057;
+
+        &.active {
+            background-color: rgba(1, 126, 132, 0.12);
+            border: 1px solid #017e84;
+            color: #017e84;
+        }
+    }
+}
+
+.o_mkauto_workspace {
+    display: flex !important;
+    flex: 1 1 0 !important;
+    min-height: 0 !important;
+    height: auto !important;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    > .o_widget {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 0 !important;
+        width: 100%;
+        height: 100%;
+        min-height: 0 !important;
+    }
+}
+
+.o_mkauto_canvas_host {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+
+    > .o_field_widget {
+        display: flex;
+        flex: 1 1 auto;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        margin: 0;
+    }
+}
+
+.o_mkauto_chatter_panel {
+    width: 0;
+    flex: 0 0 0;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: flex-basis 0.18s ease, width 0.18s ease, opacity 0.15s ease;
+    border-left-width: 0 !important;
+}
+
+.o_mkauto_panel_open .o_mkauto_chatter_panel {
+    width: 25%;
+    flex: 0 0 25%;
+    min-width: 300px;
+    max-width: 460px;
+    opacity: 1;
+    pointer-events: auto;
+    overflow-y: auto;
+    border-left-width: 1px !important;
+}
+
+// Onboarding Screen (New Campaign)
+.o_mkauto_onboarding {
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f8f9fa;
+    padding: 32px 16px;
+    text-align: center;
+
+    .o_mkauto_onboarding_title {
+        font-size: 2rem;
+        font-weight: 500;
+        margin-bottom: 8px;
+        color: #111827;
+    }
+
+    .o_mkauto_onboarding_sub {
+        font-size: 1.05rem;
+        color: #495057;
+        margin-bottom: 24px;
+    }
+
+    .o_mkauto_onboarding_cards {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+    }
+
+    .o_mkauto_starter_card {
+        width: 156px;
+        height: 146px;
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+        padding: 14px;
+        color: #212529;
+        font-size: 0.9rem;
+        font-weight: 500;
+
+        &:hover {
+            background-color: #e9ecef;
+            border-color: #adb5bd;
+        }
+
+        svg {
+            width: 58px;
+            height: 58px;
+        }
+    }
+}
+
+// Campaign Template Picker Modal
+.o_mkauto_template_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+
+    @media (max-width: 767.98px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.o_mkauto_template_card {
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 16px;
+    background-color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    min-height: 150px;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+
+    &:hover {
+        border-color: #017e84;
+    }
+
+    &.selected {
+        border-color: #017e84;
+        background-color: rgba(1, 126, 132, 0.12);
+    }
+
+    .o_mkauto_tpl_title {
+        font-size: 1.05rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #212529;
+    }
+
+    .o_mkauto_tpl_desc {
+        font-size: 0.88rem;
+        color: #6c757d;
+        line-height: 1.45;
+        flex: 1 1 auto;
+        margin-bottom: 14px;
+    }
+
+    .o_mkauto_tpl_badge {
+        align-self: flex-start;
+        font-size: 0.76rem;
+        font-weight: 500;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background-color: #e9ecef;
+        color: #495057;
+    }
+}
+
+// Pan & Zoom Dotted-Grid Flow Canvas
+.o_mkauto_flow_canvas {
+    position: relative;
+    flex: 1 1 auto;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #f8f9fa;
+    background-image: radial-gradient(circle, #cfd4da 1px, transparent 1px);
+    touch-action: none;
+    user-select: none;
+    cursor: grab;
+
+    &.is_panning {
+        cursor: grabbing;
+    }
+}
+
+.o_mkauto_flow_stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+.o_mkauto_flow_svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+    pointer-events: none;
+
+    .o_mkauto_edge {
+        fill: none;
+        stroke: #ced4da;
+        stroke-width: 2;
+
+        &.edge_dashed {
+            stroke-dasharray: 10 5;
+        }
+
+        &.status_processed {
+            stroke: #28a745;
+            stroke-width: 2.2;
+        }
+
+        &.status_scheduled,
+        &.status_waiting {
+            stroke: #f0ad4e;
+            stroke-width: 2.2;
+        }
+
+        &.status_canceled,
+        &.status_error,
+        &.status_rejected {
+            stroke: #dc3545;
+            stroke-width: 2.2;
+        }
+    }
+}
+
+// Canvas Node Cards (250px fixed logical width)
+.o_mkauto_node {
+    position: absolute;
+    width: 250px;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+    box-sizing: border-box;
+
+    &:hover {
+        border-color: #495057;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    &.is_dragging {
+        cursor: grabbing;
+        z-index: 20;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    }
+
+    &.status_processed {
+        border-color: #28a745;
+        border-width: 1.8px;
+    }
+
+    &.status_scheduled,
+    &.status_waiting {
+        border-color: #f0ad4e;
+        border-width: 1.8px;
+    }
+
+    &.status_canceled,
+    &.status_error,
+    &.status_rejected {
+        border-color: #dc3545;
+        border-width: 1.8px;
+    }
+
+    .o_mkauto_node_body {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 14px;
+    }
+
+    .o_mkauto_node_text {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .o_mkauto_node_title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #212529;
+        line-height: 1.3;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .o_mkauto_node_sub {
+        font-size: 0.78rem;
+        color: #495057;
+        line-height: 1.35;
+        margin-top: 2px;
+        word-break: break-word;
+    }
+
+    .o_mkauto_node_stats {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 10px;
+        background-color: #e9ecef;
+        border-top: 1px solid #dee2e6;
+        border-radius: 0 0 3px 3px;
+        font-size: 0.72rem;
+        color: #495057;
+
+        .o_mkauto_stat_link {
+            cursor: pointer;
+            white-space: nowrap;
+
+            strong {
+                color: #212529;
+                font-weight: 700;
+                margin-right: 2px;
+            }
+
+            &:hover {
+                color: #017e84;
+            }
+        }
+    }
+}
+
+.o_ma_dynamic_field {
+    background-color: rgba(1, 126, 132, 0.14);
+    color: #0c5460;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-weight: 500;
+}
+
+// 32x32 Category Icon Badges
+.o_mkauto_cat_icon {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+
+    &.cat_communicate {
+        color: #017e84;
+        background-color: rgba(1, 126, 132, 0.12);
+    }
+
+    &.cat_flow {
+        color: #495057;
+        background-color: rgba(73, 80, 87, 0.12);
+    }
+
+    &.cat_action {
+        color: #6b4c9a;
+        background-color: rgba(107, 76, 154, 0.12);
+    }
+}
+
+.o_mkauto_icon_rot90 {
+    display: inline-block;
+    transform: rotate(90deg);
+}
+
+// Circular + Edge Insertion & Reply Path Launcher Buttons
+.o_mkauto_edge_btn {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    margin-left: -14px;
+    margin-top: -14px;
+    border-radius: 50%;
+    border: 0;
+    background-color: #714b67;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+    z-index: 6;
+    transition: transform 0.12s ease, background-color 0.12s ease;
+
+    &:hover {
+        background-color: #5c3b53;
+        transform: scale(1.1);
+    }
+}
+
+.o_mkauto_reply_launcher {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 0;
+    background-color: #714b67;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+    z-index: 7;
+
+    &:hover {
+        background-color: #5c3b53;
+        transform: translateX(-50%) scale(1.08);
+    }
+}
+
+// Terminal END Flags & Split Yes/No Badges
+.o_mkauto_end_flag {
+    position: absolute;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background-color: #e9ecef;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: grab;
+    white-space: nowrap;
+
+    &.is_pending_fork {
+        border-style: dashed;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+            color: #dc3545;
+        }
+    }
+}
+
+.o_mkauto_split_badge {
+    position: absolute;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: #ffffff;
+    border: 1px solid #ced4da;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #495057;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+
+    &.status_processed {
+        border-color: #28a745;
+        color: #1e7e34;
+    }
+
+    &.status_scheduled,
+    &.status_waiting {
+        border-color: #f0ad4e;
+        color: #b7791f;
+    }
+
+    &.status_canceled,
+    &.status_error,
+    &.status_rejected {
+        border-color: #dc3545;
+        color: #c82333;
+    }
+}
+
+// Participant Trace Status Pills & Inline Run/Cancel Buttons
+.o_mkauto_trace_pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.73rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+
+    &.status_processed {
+        color: #1e7e34;
+        border-color: #28a745;
+        background-color: rgba(40, 167, 69, 0.08);
+    }
+
+    &.status_scheduled,
+    &.status_waiting {
+        color: #b7791f;
+        border-color: #f0ad4e;
+        background-color: rgba(240, 173, 78, 0.1);
+    }
+
+    &.status_canceled,
+    &.status_error,
+    &.status_rejected {
+        color: #c82333;
+        border-color: #dc3545;
+        background-color: rgba(220, 53, 69, 0.08);
+    }
+}
+
+.o_mkauto_trace_actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+
+    .btn {
+        font-size: 0.74rem;
+        padding: 2px 10px;
+        line-height: 1.4;
+    }
+}
+
+// Floating Bottom-Left Zoom & Tidy Up Bars
+.o_mkauto_canvas_controls {
+    position: absolute;
+    left: 16px;
+    bottom: 16px;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .o_mkauto_ctrl_group {
+        display: inline-flex;
+        align-items: center;
+        background-color: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 3px;
+        gap: 2px;
+    }
+
+    .o_mkauto_ctrl_btn {
+        min-width: 34px;
+        height: 34px;
+        border: 0;
+        background: transparent;
+        border-radius: 4px;
+        color: #212529;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 0.85rem;
+        padding: 0 8px;
+
+        &:hover {
+            background-color: #e9ecef;
+        }
+
+        &.o_mkauto_fit_btn {
+            background-color: #e9ecef;
+        }
+    }
+
+    .o_mkauto_zoom_label {
+        min-width: 48px;
+        font-variant-numeric: tabular-nums;
+        font-weight: 500;
+    }
+}
+
+// Add Step Floating Popover Menu
+.o_mkauto_add_step_menu {
+    position: fixed;
+    z-index: 1060;
+    width: 230px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+    background-color: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+    padding: 10px 8px;
+
+    .o_mkauto_menu_section + .o_mkauto_menu_section {
+        margin-top: 8px;
+    }
+
+    .o_mkauto_menu_heading {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: #6c757d;
+        padding: 4px 10px 2px;
+    }
+
+    .o_mkauto_menu_item {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 14px;
+        border-radius: 5px;
+        font-size: 0.88rem;
+        color: #212529;
+        cursor: pointer;
+        text-align: left;
+
+        &:hover {
+            background-color: #f1f3f5;
+        }
+
+        .oi {
+            font-size: 18px;
+        }
+
+        &.cat_communicate .oi {
+            color: #017e84;
+        }
+
+        &.cat_flow .oi {
+            color: #343a40;
+        }
+
+        &.cat_action .oi {
+            color: #6b4c9a;
+        }
+    }
+}
+
+// Step Configuration Modal Header Icon & Footer
+.o_mkauto_modal_header {
+    .o_mkauto_modal_icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 6px;
+        background-color: #e9ecef;
+        color: #212529;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+}
+
+.o_mkauto_trigger_title input {
+    font-size: 1.5rem;
+    border-bottom: 2px solid #017e84;
+}
+
+.o_mkauto_cog_icon {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    margin-right: 6px;
+}
+
+// Mobile Touch Adaptations (<= 767px)
+@media (max-width: 767.98px) {
+    .o_mkauto_campaign_toolbar {
+        padding: 8px 10px !important;
+
+        .o_mkauto_title_box {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 4px !important;
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: calc(100% - 140px);
+
+            .o_mkauto_autosize_input {
+                width: 100% !important;
+                max-width: 100%;
+                min-width: 0;
+                border-bottom: 1px solid #495057;
+            }
+        }
+    }
+
+    .o_mkauto_panel_open .o_mkauto_chatter_panel {
+        position: absolute;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        z-index: 18;
+    }
+
+    .o_mkauto_step_footer {
+        flex-direction: column !important;
+
+        .btn {
+            width: 100%;
+            margin-left: 0 !important;
+        }
+    }
+
+    .o_mkauto_canvas_controls {
+        left: 10px;
+        bottom: 10px;
+
+        .o_mkauto_ctrl_btn {
+            min-width: 40px;
+            height: 40px;
+        }
+    }
+}

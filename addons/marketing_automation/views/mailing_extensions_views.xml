@@ -1,0 +1,119 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Exclude automation mailings from standalone Email Marketing list -->
+    <record id="mass_mailing.mailing_mailing_action_mail" model="ir.actions.act_window">
+        <field name="domain">[('mailing_type', '=', 'mail'), ('is_template', '=', False), ('use_in_marketing_automation', '=', False)]</field>
+    </record>
+
+    <!-- Streamlined Mailing Form inside Marketing Automation -->
+    <record id="mailing_mailing_view_form_mkauto" model="ir.ui.view">
+        <field name="name">complete.mkauto.mailing.form</field>
+        <field name="model">mailing.mailing</field>
+        <field name="mode">primary</field>
+        <field eval="25" name="priority"/>
+        <field ref="mass_mailing.view_mail_mass_mailing_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//header" position="replace">
+                <header>
+                    <button class="btn-secondary" string="Save and Go Back" type="object" name="action_save_and_go_back"/>
+                    <field invisible="1" name="state"/>
+                    <field invisible="1" name="is_template"/>
+                    <field invisible="1" name="use_in_marketing_automation"/>
+                </header>
+            </xpath>
+            <xpath expr="//label[@for='mailing_model_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='mailing_model_id_container']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//label[@for='mailing_domain']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mailing_domain']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mailing_filter_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//div[@name='ab_testing']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='campaign_id']" position="after">
+                <field readonly="1" string="Activities" widget="many2many_tags" name="marketing_activity_ids"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Debug / Smart-Button Mailings List -->
+    <record id="mailing_mailing_view_list_mkauto" model="ir.ui.view">
+        <field name="name">complete.mkauto.mailing.list</field>
+        <field name="model">mailing.mailing</field>
+        <field name="mode">primary</field>
+        <field eval="25" name="priority"/>
+        <field ref="mass_mailing.view_mail_mass_mailing_tree" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//list" position="attributes">
+                <attribute name="create">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='campaign_id']" position="attributes">
+                <attribute name="optional">show</attribute>
+            </xpath>
+            <xpath expr="//field[@name='campaign_id']" position="after">
+                <field string="Activities" widget="many2many_tags" name="marketing_activity_ids"/>
+            </xpath>
+            <xpath expr="//field[@name='state']" position="attributes">
+                <attribute name="column_invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mailing_mailing_action_view_form" model="ir.actions.act_window">
+        <field name="name">Marketing Automation Mailing</field>
+        <field name="res_model">mailing.mailing</field>
+        <field name="view_mode">form</field>
+        <field ref="mailing_mailing_view_form_mkauto" name="view_id"/>
+        <field name="context">{'default_mailing_type': 'mail', 'default_use_in_marketing_automation': True}</field>
+    </record>
+
+    <record id="mail_mass_mailing_action_marketing_automation" model="ir.actions.act_window">
+        <field name="name">Marketing Automation Mailings</field>
+        <field name="res_model">mailing.mailing</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('mailing_type', '=', 'mail'), ('is_template', '=', False), ('use_in_marketing_automation', '=', True)]</field>
+        <field eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('mailing_mailing_view_list_mkauto')}), (0, 0, {'view_mode': 'form', 'view_id': ref('mailing_mailing_view_form_mkauto')})]" name="view_ids"/>
+        <field name="context">{'create': False, 'default_mailing_type': 'mail', 'default_use_in_marketing_automation': True}</field>
+    </record>
+
+    <record id="mailing_mailing_action" model="ir.actions.act_window">
+        <field name="name">Mailings</field>
+        <field name="res_model">mailing.mailing</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('mailing_type', '=', 'mail'), ('is_template', '=', False), ('use_in_marketing_automation', '=', True)]</field>
+        <field eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('mailing_mailing_view_list_mkauto')}), (0, 0, {'view_mode': 'form', 'view_id': ref('mailing_mailing_view_form_mkauto')})]" name="view_ids"/>
+        <field name="context">{'create': False, 'default_mailing_type': 'mail', 'default_use_in_marketing_automation': True}</field>
+    </record>
+
+    <!-- Reporting: Link Tracker scoped strictly to Marketing Automation mailings -->
+    <record id="link_tracker_view_graph_mkauto" model="ir.ui.view">
+        <field name="name">complete.mkauto.link.tracker.graph</field>
+        <field name="model">link.tracker</field>
+        <field eval="25" name="priority"/>
+        <field type="xml" name="arch">
+            <graph string="Link Statistics" type="bar">
+                <field name="url"/>
+                <field type="measure" name="count"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="link_tracker_action_marketing_campaign" model="ir.actions.act_window">
+        <field name="name">Link Statistics</field>
+        <field name="res_model">link.tracker</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="domain">[('mass_mailing_id.use_in_marketing_automation', '=', True)]</field>
+        <field eval="[(5, 0, 0), (0, 0, {'view_mode': 'graph', 'view_id': ref('link_tracker_view_graph_mkauto')}), (0, 0, {'view_mode': 'pivot'}), (0, 0, {'view_mode': 'list'}), (0, 0, {'view_mode': 'form'})]" name="view_ids"/>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

@@ -1,0 +1,502 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Auto-resizing Campaign Title Input -->
+    <t t-name="marketing_automation.AutosizeCharField">
+        <t t-if="this.props.readonly">
+            <span class="o_mkauto_autosize_readonly fw-medium px-1" t-esc="this.value"/>
+        </t>
+        <t t-else="">
+            <input
+                type="text"
+                class="o_mkauto_autosize_input"
+                t-att-value="this.value"
+                t-att-size="this.inputSize"
+                t-att-placeholder="this.props.placeholder"
+                t-on-input="(ev) => this.onInput(ev)"
+            />
+        </t>
+    </t>
+
+    <!-- Mailing Many2One with Start Designing CTA -->
+    <t t-name="marketing_automation.MailingMany2OneField">
+        <t t-if="this.showStartDesigning">
+            <button
+                type="button"
+                class="btn btn-secondary o_mkauto_start_designing"
+                t-on-click="() => this.onStartDesigning()"
+            >
+                Start Designing
+            </button>
+        </t>
+        <t t-else="">
+            <Many2One t-props="this.m2oProps"/>
+        </t>
+    </t>
+
+    <!-- Campaign Chatter Side Panel Toggle -->
+    <t t-name="marketing_automation.CampaignPanelButtons">
+        <button
+            type="button"
+            class="btn btn-light border-0 o_mkauto_chatter_toggle"
+            t-att-class="{ active: this.isOpen }"
+            data-hotkey="d"
+            title="Toggle Chatter"
+            aria-label="Toggle Chatter"
+            t-on-click="() => this.onToggle()"
+        >
+            <i class="oi" data-icon="forum"/>
+        </button>
+    </t>
+
+    <!-- Campaign Template Picker Modal -->
+    <t t-name="marketing_automation.CampaignTemplateDialog">
+        <Dialog size="'lg'" title="this.dialogTitle">
+            <div class="o_mkauto_template_grid py-1">
+                <t t-foreach="this.state.templates" t-as="tpl" t-key="tpl.key">
+                    <div
+                        class="o_mkauto_template_card"
+                        t-att-class="{ selected: this.state.selectedKey === tpl.key }"
+                        role="button"
+                        tabindex="0"
+                        t-on-click="() => this.selectTemplate(tpl.key)"
+                        t-on-dblclick="() => this.onConfirm()"
+                    >
+                        <div class="o_mkauto_tpl_title" t-esc="tpl.title"/>
+                        <div class="o_mkauto_tpl_desc" t-esc="tpl.description"/>
+                        <span class="o_mkauto_tpl_badge" t-esc="tpl.category"/>
+                    </div>
+                </t>
+            </div>
+            <t t-set-slot="footer">
+                <button
+                    type="button"
+                    class="btn btn-primary"
+                    t-att-disabled="this.state.submitting"
+                    t-on-click="() => this.onConfirm()"
+                >
+                    Use this Template
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    t-on-click="() => this.props.close()"
+                >
+                    Discard
+                </button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- Add Step Popover Menu -->
+    <t t-name="marketing_automation.AddStepMenu">
+        <div class="o_mkauto_add_step_menu" t-att-style="this.menuStyle">
+            <t t-foreach="this.sections" t-as="section" t-key="section.title">
+                <div class="o_mkauto_menu_section">
+                    <div class="o_mkauto_menu_heading" t-esc="section.title"/>
+                    <t t-foreach="section.items" t-as="item" t-key="item.key">
+                        <button
+                            type="button"
+                            t-attf-class="o_mkauto_menu_item {{ item.category }}"
+                            t-att-data-step-key="item.key"
+                            t-on-click="() => this.props.onSelect(item.key)"
+                        >
+                            <i
+                                class="oi"
+                                t-att-class="{ o_mkauto_icon_rot90: item.rotate }"
+                                t-att-data-icon="item.icon"
+                            />
+                            <span t-esc="item.label"/>
+                        </button>
+                    </t>
+                </div>
+            </t>
+        </div>
+    </t>
+
+    <!-- Editable Horizontal Campaign Flow Canvas -->
+    <t t-name="marketing_automation.CampaignFlowView">
+        <t t-if="this.isOnboarding">
+            <div class="o_mkauto_onboarding">
+                <h1 class="o_mkauto_onboarding_title">Welcome to your Automation Campaign!</h1>
+                <p class="o_mkauto_onboarding_sub">Choose how you would like to begin this workflow</p>
+                <div class="o_mkauto_onboarding_cards">
+                    <button
+                        type="button"
+                        class="o_mkauto_starter_card"
+                        data-onboarding="trigger"
+                        t-on-click="() => this.onDefineTrigger()"
+                    >
+                        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <polygon points="36,6 18,35 31,35 24,58 46,27 33,27" fill="#E8D8E4" stroke="#714B67" stroke-width="2.2" stroke-linejoin="round"/>
+                            <polygon points="36,6 31,35 24,58 46,27 33,27" fill="#D5B8CE" opacity="0.45"/>
+                        </svg>
+                        <span>Define a Trigger</span>
+                    </button>
+                    <span class="text-muted small">or</span>
+                    <button
+                        type="button"
+                        class="o_mkauto_starter_card"
+                        data-onboarding="template"
+                        t-on-click="() => this.onLoadTemplate()"
+                    >
+                        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <path d="M16 24h10a5 5 0 1 1 10 0h12v11a5 5 0 1 1 0 10v9H16V43a5 5 0 1 0 0-10V24z" fill="#D3ECEE" stroke="#017E84" stroke-width="2.2" stroke-linejoin="round"/>
+                            <path d="M32 24v30" stroke="#017E84" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.5"/>
+                        </svg>
+                        <span>Load a Template</span>
+                    </button>
+                </div>
+            </div>
+        </t>
+        <t t-else="">
+            <div
+                class="o_mkauto_flow_canvas"
+                t-ref="this.canvasRef"
+                t-att-class="{ is_panning: this.view.isPanning }"
+                t-att-style="this.canvasBgStyle"
+                t-on-wheel="(ev) => this.onWheel(ev)"
+                t-on-pointerdown="(ev) => this.onCanvasPointerDown(ev)"
+            >
+                <t t-set="flowGraph" t-value="this.graph"/>
+                <div class="o_mkauto_flow_stage" t-att-style="this.stageStyle">
+                    <svg class="o_mkauto_flow_svg" width="1" height="1">
+                        <t t-foreach="flowGraph.edges" t-as="edge" t-key="edge.key">
+                            <path
+                                t-att-d="edge.d"
+                                class="o_mkauto_edge"
+                                t-att-class="{ edge_dashed: edge.dashed }"
+                            />
+                        </t>
+                    </svg>
+
+                    <!-- Split Yes / No Annotations -->
+                    <t t-foreach="flowGraph.splitBadges" t-as="sb" t-key="sb.key">
+                        <span
+                            class="o_mkauto_split_badge"
+                            t-attf-style="left: {{ sb.x }}px; top: {{ sb.y }}px;"
+                            t-esc="sb.label"
+                        />
+                    </t>
+
+                    <!-- Circular + Insertion Buttons on Edges -->
+                    <t t-foreach="flowGraph.edges" t-as="edge" t-key="'btn_' + edge.key">
+                        <button
+                            t-if="edge.insertCtx"
+                            type="button"
+                            class="o_mkauto_edge_btn"
+                            title="Add Step"
+                            aria-label="Add Step"
+                            t-attf-style="left: {{ edge.midX }}px; top: {{ edge.midY }}px;"
+                            t-on-click="(ev) => this.onOpenAddStep(edge, ev)"
+                        >
+                            <i class="oi" data-icon="add"/>
+                        </button>
+                    </t>
+
+                    <!-- Draggable Flow Nodes -->
+                    <t t-foreach="flowGraph.nodes" t-as="node" t-key="node.key">
+                        <div
+                            class="o_mkauto_node"
+                            t-att-class="{ is_dragging: this.view.draggingKey === node.key }"
+                            t-att-data-node-key="node.key"
+                            t-attf-style="left: {{ node.x }}px; top: {{ node.y }}px;"
+                            t-on-pointerdown="(ev) => this.onNodePointerDown(node, ev)"
+                        >
+                            <div class="o_mkauto_node_body">
+                                <span
+                                    t-if="node.icon"
+                                    t-attf-class="o_mkauto_cat_icon {{ node.category }}"
+                                >
+                                    <i class="oi" t-att-data-icon="node.icon"/>
+                                </span>
+                                <div class="o_mkauto_node_text">
+                                    <div class="o_mkauto_node_title" t-esc="node.title"/>
+                                    <div
+                                        t-if="node.subtitleHtml"
+                                        class="o_mkauto_node_sub"
+                                        t-out="node.subtitleHtml"
+                                    />
+                                    <div
+                                        t-elif="node.subtitle"
+                                        class="o_mkauto_node_sub"
+                                        t-esc="node.subtitle"
+                                    />
+                                    <div
+                                        t-if="node.validityBadge"
+                                        class="small text-muted mt-1"
+                                        t-esc="node.validityBadge"
+                                    />
+                                </div>
+                            </div>
+                            <div t-if="node.showMailStats" class="o_mkauto_node_stats">
+                                <span
+                                    class="o_mkauto_stat_link"
+                                    t-on-click="(ev) => this.onStatClick(node.activityId, 'action_view_sent', ev)"
+                                >
+                                    <strong t-esc="node.stats.sent"/>Sent
+                                </span>
+                                <span
+                                    class="o_mkauto_stat_link"
+                                    t-on-click="(ev) => this.onStatClick(node.activityId, 'action_view_opened', ev)"
+                                >
+                                    <strong t-esc="node.stats.open"/>Opened
+                                </span>
+                                <span
+                                    class="o_mkauto_stat_link"
+                                    t-on-click="(ev) => this.onStatClick(node.activityId, 'action_view_clicked', ev)"
+                                >
+                                    <strong t-esc="node.stats.click"/>Clicks
+                                </span>
+                                <span
+                                    class="o_mkauto_stat_link"
+                                    t-on-click="(ev) => this.onStatClick(node.activityId, 'action_view_replied', ev)"
+                                >
+                                    <strong t-esc="node.stats.reply"/>Replied
+                                </span>
+                            </div>
+                            <button
+                                t-if="node.showReplyLauncher"
+                                type="button"
+                                class="o_mkauto_reply_launcher"
+                                title="Add Global Reply Path"
+                                aria-label="Add Global Reply Path"
+                                t-on-click="(ev) => this.onEnableReplyPath(ev)"
+                            >
+                                <i class="oi" data-icon="family_history"/>
+                            </button>
+                        </div>
+                    </t>
+
+                    <!-- Terminal END Flags & Pending Fork Flags -->
+                    <t t-foreach="flowGraph.flags" t-as="flag" t-key="flag.key">
+                        <div
+                            class="o_mkauto_end_flag"
+                            t-att-class="{ is_pending_fork: flag.kind === 'pending_fork' }"
+                            t-attf-style="left: {{ flag.x }}px; top: {{ flag.y }}px;"
+                            t-att-title="flag.kind === 'pending_fork' ? 'Discard pending branch' : 'End of path'"
+                            t-on-pointerdown="(ev) => this.onNodePointerDown(flag, ev)"
+                        >
+                            <span t-esc="flag.label"/>
+                            <i t-if="flag.kind === 'pending_fork'" class="oi" data-icon="delete"/>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Bottom-Left Floating Zoom + Tidy Up Controls -->
+                <div class="o_mkauto_canvas_controls">
+                    <div class="o_mkauto_ctrl_group">
+                        <button
+                            type="button"
+                            class="o_mkauto_ctrl_btn"
+                            title="Zoom Out"
+                            aria-label="Zoom Out"
+                            t-on-click="() => this.zoomBy(-0.1)"
+                        >
+                            <i class="oi" data-icon="remove"/>
+                        </button>
+                        <button
+                            type="button"
+                            class="o_mkauto_ctrl_btn o_mkauto_zoom_label"
+                            title="Reset Zoom to 100%"
+                            t-on-click="() => this.resetZoom()"
+                            t-esc="this.zoomPercent"
+                        />
+                        <button
+                            type="button"
+                            class="o_mkauto_ctrl_btn"
+                            title="Zoom In"
+                            aria-label="Zoom In"
+                            t-on-click="() => this.zoomBy(0.1)"
+                        >
+                            <i class="oi" data-icon="add"/>
+                        </button>
+                        <button
+                            type="button"
+                            class="o_mkauto_ctrl_btn o_mkauto_fit_btn"
+                            title="Fit Graph to View"
+                            aria-label="Fit Graph to View"
+                            t-on-click="() => this.fitToView()"
+                        >
+                            <i class="oi" data-icon="fullscreen"/>
+                        </button>
+                    </div>
+                    <div class="o_mkauto_ctrl_group">
+                        <button
+                            type="button"
+                            class="o_mkauto_ctrl_btn o_mkauto_tidy_btn"
+                            title="Tidy Up"
+                            aria-label="Tidy Up"
+                            t-on-click="() => this.onTidyUp()"
+                        >
+                            <i class="oi" data-icon="account_tree"/>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Add Step Floating Popover -->
+                <AddStepMenu
+                    t-if="this.view.menu"
+                    left="this.view.menu.left"
+                    top="this.view.menu.top"
+                    canCreateServerAction="this.view.canCreateServerAction"
+                    onSelect="(k) => this.onSelectStepType(k)"
+                    onClose="() => this.closeAddStepMenu()"
+                />
+            </div>
+        </t>
+    </t>
+
+    <!-- Read-Only-Layout Participant Trace Flow Canvas -->
+    <t t-name="marketing_automation.CampaignTraceFlowView">
+        <div
+            class="o_mkauto_flow_canvas o_mkauto_trace_canvas"
+            t-ref="this.canvasRef"
+            t-att-class="{ is_panning: this.state.isPanning }"
+            t-att-style="this.canvasBgStyle"
+            t-on-wheel="(ev) => this.onWheel(ev)"
+            t-on-pointerdown="(ev) => this.onCanvasPointerDown(ev)"
+        >
+            <t t-set="traceGraph" t-value="this.graph"/>
+            <div class="o_mkauto_flow_stage" t-att-style="this.stageStyle">
+                <svg class="o_mkauto_flow_svg" width="1" height="1">
+                    <t t-foreach="traceGraph.edges" t-as="edge" t-key="edge.key">
+                        <path
+                            t-att-d="edge.d"
+                            t-attf-class="o_mkauto_edge {{ edge.statusClass }}"
+                        />
+                    </t>
+                </svg>
+
+                <t t-foreach="traceGraph.splitBadges" t-as="sb" t-key="sb.key">
+                    <span
+                        t-attf-class="o_mkauto_split_badge {{ sb.statusClass }}"
+                        t-attf-style="left: {{ sb.x }}px; top: {{ sb.y }}px;"
+                        t-esc="sb.label"
+                    />
+                </t>
+
+                <t t-foreach="traceGraph.nodes" t-as="node" t-key="node.key">
+                    <div
+                        t-attf-class="o_mkauto_node {{ node.traceStatusClass }}"
+                        t-att-data-trace-id="node.traceId || ''"
+                        t-attf-style="left: {{ node.x }}px; top: {{ node.y }}px;"
+                        t-on-click="(ev) => this.onOpenTrace(node, ev)"
+                    >
+                        <div class="o_mkauto_node_body">
+                            <span
+                                t-if="node.icon"
+                                t-attf-class="o_mkauto_cat_icon {{ node.category }}"
+                            >
+                                <i class="oi" t-att-data-icon="node.icon"/>
+                            </span>
+                            <div class="o_mkauto_node_text">
+                                <div class="o_mkauto_node_title" t-esc="node.title"/>
+                                <t t-if="node.tracePillLabel">
+                                    <span t-attf-class="o_mkauto_trace_pill {{ node.traceStatusClass }}">
+                                        <i class="oi" t-att-data-icon="node.tracePillIcon"/>
+                                        <span t-esc="node.tracePillLabel"/>
+                                    </span>
+                                </t>
+                                <t t-elif="node.subtitleHtml">
+                                    <div class="o_mkauto_node_sub" t-out="node.subtitleHtml"/>
+                                </t>
+                                <t t-elif="node.subtitle">
+                                    <div class="o_mkauto_node_sub" t-esc="node.subtitle"/>
+                                </t>
+                                <div t-if="node.showTraceActions" class="o_mkauto_trace_actions">
+                                    <button
+                                        type="button"
+                                        class="btn btn-primary btn-sm o_mkauto_run_trace"
+                                        t-att-disabled="this.state.busyTraceId === node.traceId"
+                                        t-on-click="(ev) => this.onRunTrace(node.traceId, ev)"
+                                    >
+                                        Run
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn btn-secondary btn-sm o_mkauto_cancel_trace"
+                                        t-att-disabled="this.state.busyTraceId === node.traceId"
+                                        t-on-click="(ev) => this.onCancelTrace(node.traceId, ev)"
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+
+                <t t-foreach="traceGraph.flags" t-as="flag" t-key="flag.key">
+                    <div
+                        class="o_mkauto_end_flag"
+                        t-attf-style="left: {{ flag.x }}px; top: {{ flag.y }}px;"
+                        t-esc="flag.label"
+                    />
+                </t>
+            </div>
+
+            <!-- Zoom Controls Only (no Tidy Up on Participant Trace Flow) -->
+            <div class="o_mkauto_canvas_controls">
+                <div class="o_mkauto_ctrl_group">
+                    <button
+                        type="button"
+                        class="o_mkauto_ctrl_btn"
+                        title="Zoom Out"
+                        aria-label="Zoom Out"
+                        t-on-click="() => this.zoomBy(-0.1)"
+                    >
+                        <i class="oi" data-icon="remove"/>
+                    </button>
+                    <button
+                        type="button"
+                        class="o_mkauto_ctrl_btn o_mkauto_zoom_label"
+                        title="Reset Zoom to 100%"
+                        t-on-click="() => this.resetZoom()"
+                        t-esc="this.zoomPercent"
+                    />
+                    <button
+                        type="button"
+                        class="o_mkauto_ctrl_btn"
+                        title="Zoom In"
+                        aria-label="Zoom In"
+                        t-on-click="() => this.zoomBy(0.1)"
+                    >
+                        <i class="oi" data-icon="add"/>
+                    </button>
+                    <button
+                        type="button"
+                        class="o_mkauto_ctrl_btn o_mkauto_fit_btn"
+                        title="Fit Graph to View"
+                        aria-label="Fit Graph to View"
+                        t-on-click="() => this.fitToView()"
+                    >
+                        <i class="oi" data-icon="fullscreen"/>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <!-- Cross-App Form Cog Menu: Marketing Submenu -->
+    <t t-name="marketing_automation.MarketingCogMenu">
+        <Dropdown position="'right-start'" menuClass="'o_mkauto_cog_submenu'">
+            <button type="button" class="dropdown-item d-flex align-items-center">
+                <img
+                    src="/base/static/img/icons/marketing_automation.png"
+                    alt=""
+                    class="o_mkauto_cog_icon"
+                />
+                <span>Marketing</span>
+            </button>
+            <t t-set-slot="content">
+                <DropdownItem onSelected="() => this.onAddToCampaign()">
+                    Add to Campaign
+                </DropdownItem>
+                <DropdownItem onSelected="() => this.onSeeParticipants()">
+                    See Participants
+                </DropdownItem>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

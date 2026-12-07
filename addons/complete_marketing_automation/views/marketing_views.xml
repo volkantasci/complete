@@ -117,6 +117,7 @@
         id="menu_complete_marketing_root"
         name="Marketing Automation"
         sequence="44"
+        active="False"
         groups="group_marketing_user"
     />
     <menuitem

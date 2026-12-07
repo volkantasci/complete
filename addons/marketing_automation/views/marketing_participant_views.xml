@@ -1,0 +1,115 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="marketing_participant_view_search" model="ir.ui.view">
+        <field name="name">complete.mkauto.participant.search</field>
+        <field name="model">marketing.participant</field>
+        <field type="xml" name="arch">
+            <search string="Search Participants">
+                <field string="Resource Name" name="resource_ref"/>
+                <field string="Campaign" name="campaign_id"/>
+                <filter domain="[('state', '=', 'running')]" string="Running" name="filter_running"/>
+                <filter domain="[('state', '=', 'completed')]" string="Completed" name="filter_completed"/>
+                <separator/>
+                <filter date="create_date" string="Create Date" name="filter_create_date"/>
+                <filter domain="[('is_test', '=', False)]" string="Exclude Test" name="filter_exclude_test"/>
+                <group>
+                    <filter context="{'group_by': 'campaign_id'}" string="Campaign" name="group_by_campaign"/>
+                    <filter context="{'group_by': 'state'}" string="State" name="group_by_state"/>
+                    <filter context="{'group_by': 'model_id'}" string="Model" name="group_by_model"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="marketing_participant_view_list" model="ir.ui.view">
+        <field name="name">complete.mkauto.participant.list</field>
+        <field name="model">marketing.participant</field>
+        <field type="xml" name="arch">
+            <list create="0" string="Participants">
+                <field string="Participant Name" name="resource_ref"/>
+                <field string="Target Model" name="model_id"/>
+                <field decoration-danger="state == 'unlinked'" decoration-info="state == 'running'" decoration-muted="state in ('rejected', 'canceled')" decoration-success="state == 'completed'" string="State" widget="badge" name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="marketing_participant_view_form" model="ir.ui.view">
+        <field name="name">complete.mkauto.participant.form</field>
+        <field name="model">marketing.participant</field>
+        <field type="xml" name="arch">
+            <form class="o_mkauto_participant_form" create="0" js_class="marketing_participant_form_view" string="Participant">
+                <div class="o_mkauto_campaign_toolbar d-flex align-items-center justify-content-between gap-2 px-3 py-2 border-bottom">
+                    <div class="o_mkauto_title_box d-flex align-items-center gap-2 bg-view border rounded px-2 py-1">
+                        <field class="o_mkauto_participant_ref" readonly="1" name="resource_ref"/>
+                        <field class="o_mkauto_state_pill" widget="badge" name="state"/>
+                        <field invisible="1" name="campaign_id"/>
+                        <field invisible="1" name="is_test"/>
+                        <field invisible="1" name="model_name"/>
+                        <field invisible="1" name="res_id"/>
+                    </div>
+                    <div class="o_mkauto_toolbar_actions d-flex align-items-center gap-2">
+                        <button class="btn btn-secondary" invisible="state != 'running'" string="Stop" type="object" name="action_set_completed_manual"/>
+                    </div>
+                </div>
+                <div class="o_mkauto_workspace flex-grow-1 position-relative overflow-hidden">
+                    <widget name="campaign_trace_flow_view"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="marketing_participant_view_graph" model="ir.ui.view">
+        <field name="name">complete.mkauto.participant.graph</field>
+        <field name="model">marketing.participant</field>
+        <field type="xml" name="arch">
+            <graph string="Participants" type="pie">
+                <field name="model_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="marketing_participant_view_pivot" model="ir.ui.view">
+        <field name="name">complete.mkauto.participant.pivot</field>
+        <field name="model">marketing.participant</field>
+        <field type="xml" name="arch">
+            <pivot string="Participants">
+                <field type="row" name="state"/>
+                <field type="col" name="campaign_id"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="marketing_participant_action_campaign" model="ir.actions.act_window">
+        <field name="name">Participants</field>
+        <field name="res_model">marketing.participant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_test', '=', False)]</field>
+        <field name="context">{'search_default_campaign_id': active_id, 'default_campaign_id': active_id, 'create': False}</field>
+    </record>
+
+    <record id="marketing_participant_action_campaign_test" model="ir.actions.act_window">
+        <field name="name">Test Participants</field>
+        <field name="res_model">marketing.participant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_test', '=', True)]</field>
+        <field name="context">{'search_default_campaign_id': active_id, 'default_campaign_id': active_id, 'default_is_test': True, 'create': False}</field>
+    </record>
+
+    <record id="marketing_participants_action_reporting" model="ir.actions.act_window">
+        <field name="name">Participants</field>
+        <field name="res_model">marketing.participant</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field ref="marketing_participant_view_search" name="search_view_id"/>
+        <field name="context">{'create': False}</field>
+    </record>
+
+    <record id="marketing_participants_action_mail" model="ir.actions.act_window">
+        <field name="name">Participants</field>
+        <field name="res_model">marketing.participant</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('is_test', '=', False)]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>
