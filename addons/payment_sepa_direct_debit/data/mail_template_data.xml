@@ -1,11 +1,11 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo noupdate="1">
-    <record id="mail_template_sdd_mandate_validated" model="mail.template">
-        <field name="name">SEPA Direct Debit: Validation Notification</field>
-        <field name="model_id" ref="account_direct_debit.model_account_direct_debit_mandate"/>
+    <record model="mail.template" id="mail_template_sdd_mandate_validated">
+        <field name="name" eval="'SEPA Direct Debit: Validation Notification'"/>
+        <field ref="account_direct_debit.model_account_direct_debit_mandate" name="model_id"/>
         <field name="subject">Mandate Active: {{ object.name }} (SEPA Direct Debit)</field>
-        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted if object.company_id.email else user.email_formatted }}</field>
         <field name="partner_to">{{ object.partner_id.id }}</field>
         <field name="body_html" type="html">
 <div class="o_sdd_mail_validated">

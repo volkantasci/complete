@@ -5,7 +5,7 @@
 from odoo import api, fields, models
 
 
-class AccountBatchErrorWizard(models.TransientModel):
+class BatchValidationWizard(models.TransientModel):
     _name = "account.batch.error.wizard"
     _description = "Batch Payment Validation Summary"
 
@@ -29,7 +29,7 @@ class AccountBatchErrorWizard(models.TransientModel):
         return self.batch_payment_id.with_context(skip_batch_warnings=True).validate_batch()
 
 
-class AccountBatchErrorWizardLine(models.TransientModel):
+class BatchValidationWizardLine(models.TransientModel):
     _name = "account.batch.error.wizard.line"
     _description = "Batch Payment Validation Finding"
 

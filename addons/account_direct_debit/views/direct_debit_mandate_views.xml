@@ -27,7 +27,7 @@
                 <field string="Bank Account" name="partner_bank_id"/>
                 <field string="Identifier" name="name"/>
                 <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
-                <filter string="Active" name="active" domain="[('state', '=', 'active')]"/>
+                <filter domain="[('state', '=', 'active')]" name="active" string="Active"/>
                 <filter string="Closed" name="closed" domain="[('state', 'in', ('closed', 'revoked'))]"/>
                 <group>
                     <filter string="Type" name="group_type" context="{'group_by': 'mandate_type'}"/>
@@ -95,9 +95,9 @@
     </record>
 
     <record id="action_direct_debit_mandates" model="ir.actions.act_window">
-        <field name="name">Direct Debit Mandates</field>
+        <field name="name" eval="'Direct Debit Mandates'"/>
         <field name="res_model" eval="'account.direct.debit.mandate'"/>
-        <field name="path">direct-debit-mandates</field>
+        <field name="path" eval="'direct-debit-mandates'"/>
         <field name="view_mode">list,form</field>
         <field name="context" eval="{'search_default_active': 1}"/>
         <field name="help" type="html">

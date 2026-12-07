@@ -1,9 +1,9 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo noupdate="1">
-    <record id="cron_auto_confirm_paid_sepa_txs" model="ir.cron">
-        <field name="name">SEPA Direct Debit: Confirm Paid Transactions</field>
-        <field name="model_id" ref="account.model_account_bank_statement_line"/>
+    <record model="ir.cron" id="cron_auto_confirm_paid_sepa_txs">
+        <field name="name" eval="'SEPA Direct Debit: Confirm Paid Transactions'"/>
+        <field ref="account.model_account_bank_statement_line" name="model_id"/>
         <field name="state" eval="'code'"/>
         <field name="code" eval="'model._cron_confirm_sepa_transactions()'"/>
         <field name="interval_number" eval="1"/>

@@ -50,9 +50,12 @@ def _pack_wizard_rows(items, *, blocking):
     return rows
 
 
-class AccountBatchPayment(models.Model):
+_MONEY_TOTAL_OPTS = {"compute": "_compute_currency_and_totals", "store": True}
+
+
+class CompleteBatchPayment(models.Model):
     _name = "account.batch.payment"
-    _description = "Batch Payment"
+    _description = "Payment Batch"
     _inherit = ["mail.thread", "mail.activity.mixin"]
     _order = "date desc, id desc"
 
@@ -95,7 +98,7 @@ class AccountBatchPayment(models.Model):
     payment_method_id = fields.Many2one(
         "account.payment.method",
         "Payment Method",
-        compute="_compute_payment_method_id",
+        compute="_compute_batch_payment_method",
         store=True,
         readonly=False,
         tracking=True,
@@ -114,10 +117,7 @@ class AccountBatchPayment(models.Model):
         "Amount", compute="_compute_currency_and_totals", store=True, currency_field="currency_id"
     )
     amount_unsigned = fields.Monetary(
-        "Unsigned Amount",
-        compute="_compute_currency_and_totals",
-        store=True,
-        currency_field="currency_id",
+        "Unsigned Amount", currency_field="currency_id", **_MONEY_TOTAL_OPTS
     )
     amount_residual = fields.Monetary(
         "Residual Amount",
@@ -138,7 +138,7 @@ class AccountBatchPayment(models.Model):
     export_filename = fields.Char("Export Filename", copy=False, readonly=True)
     export_file_create_date = fields.Date("Generated On", copy=False, readonly=True)
     file_generation_enabled = fields.Boolean(
-        "File Generation Enabled", compute="_compute_file_generation_enabled"
+        "File Generation Enabled", compute="_compute_can_generate_file"
     )
 
     @api.depends("batch_type", "journal_id")
@@ -156,7 +156,7 @@ class AccountBatchPayment(models.Model):
             rec.available_payment_method_ids = method_lines.mapped("payment_method_id")
 
     @api.depends("available_payment_method_ids", "payment_ids.payment_method_id")
-    def _compute_payment_method_id(self):
+    def _compute_batch_payment_method(self) -> None:
         for rec in self:
             chosen = rec.payment_ids.mapped("payment_method_id")
             if chosen:
@@ -218,7 +218,7 @@ class AccountBatchPayment(models.Model):
             rec.amount_residual = rem_comp * direction_sign
 
     @api.depends("payment_method_code")
-    def _compute_file_generation_enabled(self):
+    def _compute_can_generate_file(self) -> None:
         supported = frozenset(self._get_methods_generating_files())
         for rec in self:
             rec.file_generation_enabled = bool(rec.payment_method_code in supported)
@@ -285,7 +285,7 @@ class AccountBatchPayment(models.Model):
         return super().unlink()
 
     @api.constrains("batch_type", "journal_id", "payment_ids", "payment_method_id")
-    def _check_payments_constrains(self):
+    def _verify_batch_payment_lines(self) -> None:
         for rec in self:
             for item in rec.payment_ids:
                 self._assert_payment_fits_batch(rec, item)
@@ -327,17 +327,17 @@ class AccountBatchPayment(models.Model):
             )
 
     @api.model
-    def _get_methods_generating_files(self):
+    def _get_methods_generating_files(self) -> list[str]:
         return []
 
-    def _check_batch_validity(self):
+    def _check_batch_validity(self) -> None:
         self.ensure_one()
         if not self.payment_ids:
             raise UserError(_("Add at least one payment before validating this batch."))
         if self.state != "draft":
             raise UserError(_("Only batches in New status can be validated."))
 
-    def check_payments_for_errors(self):
+    def check_payments_for_errors(self) -> list[dict]:
         self.ensure_one()
         checks = [
             (
@@ -370,15 +370,15 @@ class AccountBatchPayment(models.Model):
                 findings.append(row)
         return findings
 
-    def check_payments_for_warnings(self):
+    def check_payments_for_warnings(self) -> list[dict]:
         self.ensure_one()
         return []
 
-    def _generate_export_file(self):
+    def _generate_export_file(self) -> dict:
         self.ensure_one()
         return {}
 
-    def export_batch_payment(self):
+    def export_batch_payment(self) -> dict | bool:
         self.ensure_one()
         bundle = self._generate_export_file()
         encoded = bundle.get("file") if bundle else None
@@ -410,13 +410,14 @@ class AccountBatchPayment(models.Model):
         )
         return _file_download_action(att_rec.id)
 
-    def _send_after_validation(self):
+    def _send_after_validation(self) -> None:
         self.ensure_one()
-        self.payment_ids.mark_as_sent()
-        if self.file_generation_enabled:
+        bundled = self.payment_ids
+        bundled.mark_as_sent()
+        if bool(self.file_generation_enabled):
             self.export_batch_payment()
 
-    def validate_batch(self, initiate_payment=False):
+    def validate_batch(self, initiate_payment: bool = False) -> bool | dict:
         self.ensure_one()
         self._check_batch_validity()
         blockers = self.check_payments_for_errors()
@@ -432,7 +433,7 @@ class AccountBatchPayment(models.Model):
         self.invalidate_recordset(["state"])
         return True
 
-    def validate_batch_button(self):
+    def validate_batch_button(self) -> bool | dict:
         self.ensure_one()
         return self.with_context(open_batch_error_wizard=True).validate_batch()
 
@@ -445,7 +446,7 @@ class AccountBatchPayment(models.Model):
         )
         return _modal_window(_("Batch Validation Check"), "account.batch.error.wizard", wiz.id)
 
-    def print_batch_payment(self):
+    def print_batch_payment(self) -> dict:
         self.ensure_one()
         report = self.env.ref("account_batch_payment.action_print_batch_payment")
         return report.report_action(self, config=False)

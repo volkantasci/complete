@@ -49,9 +49,13 @@ def _open_filtered_list(title, model_name, record_ids):
     }
 
 
-class AccountDirectDebitMandate(models.Model):
+_RO_FLAG = {"default": False, "readonly": True, "copy": False}
+_BANK_OWNER_DOMAIN = "[('partner_id', '=', partner_id)]"
+
+
+class CustomerDirectDebitMandate(models.Model):
     _name = "account.direct.debit.mandate"
-    _description = "Direct Debit Mandate"
+    _description = "Customer Direct Debit Mandate"
     _inherit = ["mail.thread.main.attachment", "mail.activity.mixin"]
     _order = "start_date, id"
 
@@ -111,7 +115,7 @@ class AccountDirectDebitMandate(models.Model):
     partner_bank_id = fields.Many2one(
         "res.partner.bank",
         "Bank Account",
-        domain="[('partner_id', '=', partner_id)]",
+        domain=_BANK_OWNER_DOMAIN,
         check_company=True,
         tracking=True,
         help="Trusted customer bank account used for direct debit collections.",
@@ -144,9 +148,7 @@ class AccountDirectDebitMandate(models.Model):
         default=2,
         help="Minimum advance warning in calendar days provided before debiting.",
     )
-    expiration_warning_already_sent = fields.Boolean(
-        "Expiry Notice Sent", default=False, readonly=True, copy=False
-    )
+    expiration_warning_already_sent = fields.Boolean("Expiry Notice Sent", **_RO_FLAG)
     last_validity_check_time = fields.Datetime("Last Validity Check", readonly=True, copy=False)
     payment_ids = fields.One2many("account.payment", "mandate_id", "Payments", readonly=True)
     payments_to_collect_nber = fields.Integer("Collections", compute="_compute_mandate_counters")
@@ -158,13 +160,13 @@ class AccountDirectDebitMandate(models.Model):
     alerts = fields.Json("Alerts", compute="_compute_alerts")
 
     @api.depends("company_id")
-    def _compute_mandate_type(self):
+    def _compute_mandate_type(self) -> None:
         for rec in self:
             if not rec.mandate_type:
                 rec.mandate_type = "generic"
 
     @api.depends("mandate_type")
-    def _compute_pre_notification_period(self):
+    def _compute_pre_notification_period(self) -> None:
         for rec in self:
             floor_days = rec._get_min_pre_notification_days()
             if (rec.pre_notification_period or 0) < floor_days:
@@ -262,10 +264,11 @@ class AccountDirectDebitMandate(models.Model):
     def _check_customer_details_for_mandate(self):
         self.ensure_one()
         if not self.partner_id.country_id:
+            cust_label = self.partner_id.display_name
             msg = _(
                 "Customer %(partner)s requires a country before sending "
                 "or validating this mandate.",
-                partner=self.partner_id.display_name,
+                partner=cust_label,
             )
             raise RedirectWarning(
                 msg, _open_record_form("res.partner", self.partner_id.id), _("Open Customer")
@@ -314,7 +317,7 @@ class AccountDirectDebitMandate(models.Model):
             "target": "new",
         }
 
-    def action_validate_mandate(self):
+    def action_validate_mandate(self) -> bool:
         if not self.env.su and not self.env.user.has_group("account.group_validate_bank_account"):
             raise AccessError(
                 _(
@@ -339,14 +342,14 @@ class AccountDirectDebitMandate(models.Model):
             rec.state = "active"
         return True
 
-    def action_cancel_mandate(self):
+    def action_cancel_mandate(self) -> bool:
         for rec in self:
             if rec.state != "draft":
                 raise UserError(_("Only draft mandates can be cancelled."))
             rec.state = "cancelled"
         return True
 
-    def action_close_mandate(self):
+    def action_close_mandate(self) -> bool:
         now_day = fields.Date.context_today(self)
         for rec in self:
             if rec.state != "active":
@@ -357,18 +360,18 @@ class AccountDirectDebitMandate(models.Model):
             rec.write(patch)
         return True
 
-    def action_revoke_mandate(self):
+    def action_revoke_mandate(self) -> bool:
         for rec in self:
             if rec.state != "active":
                 raise UserError(_("Only active mandates can be revoked."))
             rec.state = "revoked"
         return True
 
-    def action_view_paid_invoices(self):
+    def action_view_paid_invoices(self) -> dict:
         self.ensure_one()
         return _open_filtered_list(_("Invoices Paid"), "account.move", self.paid_invoice_ids.ids)
 
-    def action_view_payments_to_collect(self):
+    def action_view_payments_to_collect(self) -> dict:
         self.ensure_one()
         posted_ids = self.payment_ids.filtered(lambda p: p.state in _SETTLED_PAY_STATES).ids
         return _open_filtered_list(_("Collections"), "account.payment", posted_ids)
@@ -404,10 +407,10 @@ class AccountDirectDebitMandate(models.Model):
         )
         return self.search(clauses, order="start_date desc, id desc", limit=1)
 
-    def _get_expiry_date_per_mandate(self):
+    def _get_expiry_date_per_mandate(self) -> dict:
         return {rec.id: rec.end_date for rec in self}
 
-    def _update_and_partition_state_by_validity(self):
+    def _update_and_partition_state_by_validity(self) -> tuple:
         now_day = fields.Date.context_today(self)
         checked_at = fields.Datetime.now()
         expiries = self._get_expiry_date_per_mandate()
@@ -445,7 +448,7 @@ class AccountDirectDebitMandate(models.Model):
         self.expiration_warning_already_sent = True
 
     @api.model
-    def cron_update_and_remind_expired_mandates(self, batch_size=1000):
+    def cron_update_and_remind_expired_mandates(self, batch_size: int = 1000) -> bool:
         now_day = fields.Date.context_today(self)
         horizon = now_day + timedelta(days=_EXPIRY_NOTICE_HORIZON_DAYS)
         cursor = 0
