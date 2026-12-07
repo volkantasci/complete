@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_mandate_portal,account.direct.debit.mandate portal,account.direct.debit.mandate,base.group_portal,cr,"[('state', '=', 'draft'), ('partner_id', 'in', [user.partner_id.id, user.partner_id.commercial_partner_id.id])]"
+access_mandate_invoice,account.direct.debit.mandate invoice,account.direct.debit.mandate,account.group_account_invoice,r,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_mandate_basic,account.direct.debit.mandate basic,account.direct.debit.mandate,account.group_account_basic,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_mandate_send_wizard_basic,account.mandate.send.wizard basic,account.mandate.send.wizard,account.group_account_basic,crud,

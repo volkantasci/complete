@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_horizontal_group_readonly,account.report.horizontal.group readonly,account.report.horizontal.group,account.group_account_readonly,r,
+access_horizontal_group_manager,account.report.horizontal.group manager,account.report.horizontal.group,account.group_account_manager,crud,
+access_horizontal_group_rule_readonly,account.report.horizontal.group.rule readonly,account.report.horizontal.group.rule,account.group_account_readonly,r,
+access_horizontal_group_rule_manager,account.report.horizontal.group.rule manager,account.report.horizontal.group.rule,account.group_account_manager,crud,

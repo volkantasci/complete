@@ -1,0 +1,40 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_direct_debit_mandate_form_online" model="ir.ui.view">
+        <field name="name">complete.direct.debit.mandate.form.online</field>
+        <field name="model" eval="'account.direct.debit.mandate'"/>
+        <field name="inherit_id" ref="account_direct_debit.view_direct_debit_mandate_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_sent']" position="after">
+                <field name="is_online_payment" invisible="1"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']/button[@name='action_view_paid_invoices']" position="before">
+                <button
+                    name="action_view_payment_transactions"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="credit_card"
+                >
+                    <field name="payment_transaction_count" widget="statinfo" string="Transactions"/>
+                </button>
+            </xpath>
+            <xpath expr="//header/button[@name='action_validate_mandate'][1]" position="attributes">
+                <attribute name="invisible">state != 'draft' or is_sent or is_online_payment</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_validate_mandate'][2]" position="attributes">
+                <attribute name="invisible">state != 'draft' or not is_sent or is_online_payment</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_validate_mandate'][2]" position="after">
+                <button
+                    name="action_validate_mandate"
+                    string="Validate"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="state != 'draft' or not is_online_payment"
+                    confirm="This mandate was initiated via online checkout and has not been matched to an incoming bank transfer yet. Validate manually anyway?"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="payment_provider_form_sdd" model="ir.ui.view">
+        <field name="name">complete.payment.provider.form.sdd</field>
+        <field name="model" eval="'payment.provider'"/>
+        <field name="inherit_id" ref="payment_custom.payment_provider_form"/>
+        <field name="priority" eval="40"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='is_live']" position="attributes">
+                <attribute name="invisible">code == 'custom' and custom_mode != 'sepa_direct_debit'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='qr_code']" position="attributes">
+                <attribute name="invisible">custom_mode not in ('wire_transfer', 'sepa_direct_debit')</attribute>
+            </xpath>
+            <xpath expr="//group[@name='provider_config_others']" position="attributes">
+                <attribute name="invisible">code == 'custom' and custom_mode != 'sepa_direct_debit'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='pre_msg']" position="attributes">
+                <attribute name="invisible">code == 'custom' and custom_mode != 'sepa_direct_debit'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='done_msg']" position="attributes">
+                <attribute name="invisible">code == 'custom' and custom_mode != 'sepa_direct_debit'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='cancel_msg']" position="attributes">
+                <attribute name="invisible">code == 'custom' and custom_mode != 'sepa_direct_debit'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

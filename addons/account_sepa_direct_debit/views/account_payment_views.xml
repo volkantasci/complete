@@ -1,0 +1,67 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_account_payment_form_sdd" model="ir.ui.view">
+        <field name="name">complete.account.payment.form.sdd</field>
+        <field name="model" eval="'account.payment'"/>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_post']" position="after">
+                <field name="show_download_xml_button" invisible="1"/>
+                <button
+                    name="action_download_xml"
+                    string="Download XML"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="not show_download_xml_button"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_tree_sdd" model="ir.ui.view">
+        <field name="name">complete.account.payment.tree.sdd</field>
+        <field name="model" eval="'account.payment'"/>
+        <field name="inherit_id" ref="account.view_account_payment_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_method_line_id']" position="after">
+                <field name="sdd_mandate_scheme" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_search_sdd" model="ir.ui.view">
+        <field name="name">complete.account.payment.search.sdd</field>
+        <field name="model" eval="'account.payment'"/>
+        <field name="inherit_id" ref="account.view_account_payment_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter
+                    name="sdd_core"
+                    string="SDD CORE"
+                    domain="[('sdd_mandate_scheme', '=', 'CORE')]"
+                />
+                <filter
+                    name="sdd_b2b"
+                    string="SDD B2B"
+                    domain="[('sdd_mandate_scheme', '=', 'B2B')]"
+                />
+                <filter
+                    name="revoked_mandate"
+                    string="Revoked Mandate"
+                    domain="[('mandate_id.state', '=', 'revoked')]"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_account_payment_download_sdd_xml" model="ir.actions.server">
+        <field name="name">Download XML</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_download_xml()</field>
+    </record>
+</odoo>

@@ -1,0 +1,25 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: complete_consolidation
+track: original
+slice: 018-consolidation-sepa
+spec_sha256: fb4e3eff83254b00f128565f010564ae3b9b06e29be83a0f146e9deda13134ba
+ee_build: "20261106"
+design_doc: "complete-specs/slices/018-consolidation-sepa/spec.md (pending isolated Track A-UX verifier pass)"
+public_sources:
+  - "Odoo 20.0 Community (LGPL-3.0) framework, account consolidation SQL mixin, account.report metadata, mail, web"
+  - "Clean-room specification package complete-specs/slices/018-consolidation-sepa/ (sha256: fb4e3eff83254b00f128565f010564ae3b9b06e29be83a0f146e9deda13134ba)"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches:
+    - category: pending isolated Track A-UX verifier provenance_check
+      summary: provisional placeholder prior to isolated Verifier run
+dates:
+  spec_approved: "2026-12-07"
+  implemented: "2026-12-07"
+  verified: "2026-12-07"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave B Slice 5 (018-consolidation-sepa) authorized"

@@ -1,0 +1,48 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_mandate_send_wizard_form" model="ir.ui.view">
+        <field name="name">complete.mandate.send.wizard.form</field>
+        <field name="model" eval="'account.mandate.send.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Send">
+                <field name="mandate_id" invisible="1"/>
+                <field name="partner_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="render_model" invisible="1"/>
+                <field name="can_edit_body" invisible="1"/>
+                <field name="is_mail_template_editor" invisible="1"/>
+                <div invisible="not alerts" class="mb-2">
+                    <field name="alerts" widget="actionable_errors"/>
+                </div>
+                <group>
+                    <field name="checkbox_download"/>
+                    <field name="checkbox_send_mail"/>
+                    <field
+                        name="template_id"
+                        invisible="not checkbox_send_mail"
+                        options="{'no_create': True}"
+                    />
+                    <field
+                        name="recipient_ids"
+                        widget="many2many_tags_email"
+                        invisible="not checkbox_send_mail"
+                    />
+                    <field name="subject" invisible="not checkbox_send_mail"/>
+                </group>
+                <div invisible="not checkbox_send_mail" class="mt-2">
+                    <field name="body" widget="html" nolabel="1" options="{'style-inline': true}"/>
+                </div>
+                <footer>
+                    <button
+                        name="action_send_and_print"
+                        string="Send &amp; Print"
+                        type="object"
+                        class="btn-primary"
+                    />
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

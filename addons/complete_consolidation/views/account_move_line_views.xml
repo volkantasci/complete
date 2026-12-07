@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_move_line_consolidation_audit_tree" model="ir.ui.view">
+        <field name="name">complete.move.line.consolidation.audit.tree</field>
+        <field name="model" eval="'account.move.line'"/>
+        <field name="arch" type="xml">
+            <list string="Consolidated Journal Items" create="false" edit="false">
+                <field name="date"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="journal_id"/>
+                <field name="move_name" string="Journal Entry"/>
+                <field name="account_id"/>
+                <field name="partner_id"/>
+                <field name="name" string="Label"/>
+                <field name="currency_id" optional="show"/>
+                <field name="amount_currency" optional="show"/>
+                <field name="consolidation_currency_id" column_invisible="1"/>
+                <field name="consolidation_rate" string="Rate" digits="[16, 12]"/>
+                <field
+                    name="consolidation_balance"
+                    string="Balance"
+                    widget="monetary"
+                    options="{'currency_field': 'consolidation_currency_id'}"
+                    sum="Total Balance"
+                />
+                <field
+                    name="cta_value"
+                    string="CTA"
+                    widget="monetary"
+                    options="{'currency_field': 'consolidation_currency_id'}"
+                    optional="show"
+                    sum="Total CTA"
+                />
+            </list>
+        </field>
+    </record>
+</odoo>

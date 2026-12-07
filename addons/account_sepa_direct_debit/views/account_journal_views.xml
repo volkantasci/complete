@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_account_journal_form_sdd" model="ir.ui.view">
+        <field name="name">complete.account.journal.form.sdd</field>
+        <field name="model" eval="'account.journal'"/>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='inbound_payment_method_line_ids']" position="after">
+                <field name="is_sepa_zone" invisible="1"/>
+                <group invisible="type != 'bank' or not is_sepa_zone" class="mt-3">
+                    <group string="SEPA Pain Version" name="sdd_pain_version_group">
+                        <field name="debit_sepa_pain_version"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

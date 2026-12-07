@@ -1,0 +1,42 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_intercompany" model="ir.ui.view">
+        <field name="name">complete.res.config.settings.form.intercompany</field>
+        <field name="model" eval="'res.config.settings'"/>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block
+                    title="Inter-Company Transactions"
+                    name="intercompany_transactions_block"
+                    groups="base.group_multi_company"
+                >
+                    <setting
+                        id="complete_intercompany_bills"
+                        string="Inter-Company Transactions"
+                        company_dependent="1"
+                        help="Generate mirror vendor bills and refunds automatically when another group company confirms an invoice to this company"
+                    >
+                        <field name="intercompany_generate_bills_refund"/>
+                        <div class="content-group mt-2" invisible="not intercompany_generate_bills_refund">
+                            <div class="row mb-2 align-items-baseline">
+                                <label for="intercompany_document_state" class="col-lg-4 o_light_label"/>
+                                <field name="intercompany_document_state" class="col-lg-8"/>
+                            </div>
+                            <div class="row align-items-baseline">
+                                <label for="intercompany_purchase_journal_id" class="col-lg-4 o_light_label"/>
+                                <field
+                                    name="intercompany_purchase_journal_id"
+                                    class="col-lg-8"
+                                    domain="[('type', '=', 'purchase'), ('company_id', '=', company_id)]"
+                                    options="{'no_create': True}"
+                                />
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

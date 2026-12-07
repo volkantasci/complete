@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_batch_error_wizard_form" model="ir.ui.view">
+        <field name="name">complete.batch.error.wizard.form</field>
+        <field name="model" eval="'account.batch.error.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Batch Validation Check">
+                <field name="batch_payment_id" invisible="1"/>
+                <field name="has_blocking_errors" invisible="1"/>
+                <div class="alert alert-danger" role="alert" invisible="not has_blocking_errors">
+                    Resolve the blocking items listed below before validating this batch.
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="has_blocking_errors">
+                    Review the notices below. You may continue if everything looks accurate.
+                </div>
+                <field name="error_line_ids" nolabel="1">
+                    <list>
+                        <field name="is_error" string="Blocking"/>
+                        <field name="description"/>
+                        <field name="payment_ids" widget="many2many_tags"/>
+                        <field name="help_message"/>
+                    </list>
+                </field>
+                <footer>
+                    <button
+                        name="action_proceed"
+                        string="Continue Anyway"
+                        type="object"
+                        class="btn-primary"
+                        invisible="has_blocking_errors"
+                    />
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_create_batch_error_wizard_form" model="ir.ui.view">
+        <field name="name">complete.create.batch.error.wizard.form</field>
+        <field name="model" eval="'account.create.batch.error.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Cannot Create Batch Payment">
+                <div class="alert alert-warning" role="alert">
+                    <field name="error_message" nolabel="1" readonly="1"/>
+                </div>
+                <footer>
+                    <button string="Close" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

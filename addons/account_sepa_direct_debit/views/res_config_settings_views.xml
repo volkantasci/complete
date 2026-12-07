@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_sdd" model="ir.ui.view">
+        <field name="name">complete.res.config.settings.form.sdd</field>
+        <field name="model" eval="'res.config.settings'"/>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='collect_customer_payment']" position="replace">
+                <setting
+                    id="collect_customer_payment"
+                    string="SEPA Direct Debit (SDD)"
+                    company_dependent="1"
+                    help="Collect Euro customer invoices using SEPA Direct Debit mandates and ISO 20022 XML batches"
+                    invisible="'SEPA' not in company_country_group_codes"
+                >
+                    <field name="module_account_sepa_direct_debit" class="oe_inline"/>
+                    <div class="content-group mt-2" invisible="not module_account_sepa_direct_debit">
+                        <div class="row align-items-baseline">
+                            <label for="sdd_creditor_identifier" class="col-lg-4 o_light_label"/>
+                            <field
+                                name="sdd_creditor_identifier"
+                                class="col-lg-8"
+                                placeholder="e.g. BE71ZZZ0419283746"
+                            />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

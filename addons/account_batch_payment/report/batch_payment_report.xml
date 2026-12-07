@@ -1,0 +1,74 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="print_batch_payment_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h2 class="mb-3">
+                    <span>Batch Payment Summary: </span>
+                    <span t-field="o.name"/>
+                </h2>
+                <div class="row mb-4">
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Bank Journal:</strong> <span t-field="o.journal_id.display_name"/></p>
+                        <p class="mb-1"><strong>Payment Method:</strong> <span t-field="o.payment_method_id.name"/></p>
+                        <p class="mb-1"><strong>Direction:</strong> <span t-field="o.batch_type"/></p>
+                    </div>
+                    <div class="col-6">
+                        <p class="mb-1"><strong>Date:</strong> <span t-field="o.date"/></p>
+                        <p class="mb-1"><strong>Status:</strong> <span t-field="o.state"/></p>
+                        <p class="mb-1" t-if="o.export_filename"><strong>Export File:</strong> <span t-field="o.export_filename"/></p>
+                    </div>
+                </div>
+                <table class="table table-sm table-bordered">
+                    <thead>
+                        <tr>
+                            <th>Number</th>
+                            <th>Date</th>
+                            <th>Partner</th>
+                            <th>Memo</th>
+                            <th class="text-end">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="o.payment_ids" t-as="pay">
+                            <td><span t-field="pay.name"/></td>
+                            <td><span t-field="pay.date"/></td>
+                            <td><span t-field="pay.partner_id.name"/></td>
+                            <td><span t-field="pay.memo"/></td>
+                            <td class="text-end">
+                                <span t-field="pay.amount" t-options="{'widget': 'monetary', 'display_currency': pay.currency_id}"/>
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="4" class="text-end fw-bold">Total</td>
+                            <td class="text-end fw-bold">
+                                <span t-field="o.amount_unsigned" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="print_batch_payment_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="account_batch_payment.print_batch_payment_document"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_print_batch_payment" model="ir.actions.report">
+        <field name="name">Batch Payment Summary</field>
+        <field name="model" eval="'account.batch.payment'"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">account_batch_payment.print_batch_payment_template</field>
+        <field name="print_report_name">'Batch_' + (object.name or '').replace('/', '_')</field>
+        <field name="binding_model_id" ref="model_account_batch_payment"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

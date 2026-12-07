@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_direct_debit_mandate_list_sdd" model="ir.ui.view">
+        <field name="name">complete.direct.debit.mandate.list.sdd</field>
+        <field name="model" eval="'account.direct.debit.mandate'"/>
+        <field name="inherit_id" ref="account_direct_debit.view_direct_debit_mandate_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mandate_type']" position="after">
+                <field name="sdd_scheme" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_direct_debit_mandate_form_sdd" model="ir.ui.view">
+        <field name="name">complete.direct.debit.mandate.form.sdd</field>
+        <field name="model" eval="'account.direct.debit.mandate'"/>
+        <field name="inherit_id" ref="account_direct_debit.view_direct_debit_mandate_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_bank_id']" position="after">
+                <field
+                    name="sdd_scheme"
+                    invisible="mandate_type != 'sepa'"
+                    readonly="state != 'draft'"
+                />
+                <field
+                    name="sdd_debtor_id_code"
+                    invisible="mandate_type != 'sepa'"
+                    readonly="state != 'draft'"
+                    groups="base.group_no_one"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

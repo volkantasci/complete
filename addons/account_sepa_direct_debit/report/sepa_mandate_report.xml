@@ -1,0 +1,58 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="mandate_form_document_sepa" inherit_id="account_direct_debit.mandate_form_document">
+        <xpath expr="//h2[@name='mandate_title']" position="replace">
+            <h2 name="mandate_title" class="fw-bold mb-3" style="font-size: 22px;">
+                <t t-if="o.mandate_type == 'sepa'">SEPA Direct Debit Mandate</t>
+                <t t-else="">Direct Debit Mandate</t>
+            </h2>
+        </xpath>
+        <xpath expr="//div[@name='mandate_authorization_clause']" position="replace">
+            <div name="mandate_authorization_clause" class="mb-4">
+                <t t-if="o.mandate_type == 'sepa' and o.sdd_scheme == 'B2B'">
+                    <p>
+                        This business-to-business (B2B) mandate authorizes
+                        <strong><span t-out="o.company_id.name"/></strong> to submit SEPA Direct Debit
+                        collection orders to your bank and instructs your bank to settle those debits.
+                        <strong>Important:</strong> This scheme applies exclusively to business accounts.
+                        Once your account is debited under a valid B2B instruction, you are not entitled to
+                        request a bank refund; you may only instruct your bank not to debit the account up to
+                        the scheduled due date.
+                    </p>
+                </t>
+                <t t-elif="o.mandate_type == 'sepa'">
+                    <p>
+                        Signing this SEPA CORE mandate gives
+                        <strong><span t-out="o.company_id.name"/></strong> permission to initiate Euro
+                        collection orders with your bank and directs your bank to debit the designated account.
+                        Under your banking agreement, you hold the right to request a reimbursement from your
+                        bank within 8 weeks following the debit date. Full terms describing your protection are
+                        available directly from your bank.
+                    </p>
+                </t>
+                <t t-else="">
+                    <p>
+                        By signing this authorization, you permit
+                        <span t-out="o.company_id.name"/> to submit collection orders to your bank
+                        and instruct your bank to debit your account accordingly.
+                    </p>
+                </t>
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='creditor_extra_lines']" position="inside">
+            <p class="mb-1" t-if="o.mandate_type == 'sepa'">
+                <strong>Creditor identifier:</strong>
+                <span t-if="o.company_id.sdd_creditor_identifier" t-out="o.company_id.sdd_creditor_identifier"/>
+                <span t-else="">....................................................</span>
+            </p>
+        </xpath>
+        <xpath expr="//div[@name='debtor_extra_lines']" position="inside">
+            <p class="mb-1" t-if="o.mandate_type == 'sepa'">
+                <strong>Identification code (if applicable):</strong>
+                <span t-if="o.sdd_debtor_id_code" t-out="o.sdd_debtor_id_code"/>
+                <span t-else="">....................................................</span>
+            </p>
+        </xpath>
+    </template>
+</odoo>

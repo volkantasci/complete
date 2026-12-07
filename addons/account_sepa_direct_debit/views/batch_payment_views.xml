@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_batch_payment_form_sdd" model="ir.ui.view">
+        <field name="name">complete.batch.payment.form.sdd</field>
+        <field name="model" eval="'account.batch.payment'"/>
+        <field name="inherit_id" ref="account_batch_payment.view_batch_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='batch_warnings']" position="inside">
+                <field name="is_sdd_batch" invisible="1"/>
+                <field name="sdd_min_required_collection_date" invisible="1"/>
+                <field name="sdd_show_first_time_warning" invisible="1"/>
+                <div
+                    role="alert"
+                    class="alert alert-warning mb-2"
+                    invisible="not sdd_show_first_time_warning"
+                >
+                    <span>
+                        First-time mandate collections detected without prior bank settlement:
+                    </span>
+                    <field
+                        name="sdd_first_time_payment_ids"
+                        widget="x2many_buttons"
+                        class="ms-1"
+                    />
+                    <span class="me-1">.</span>
+                    <span>SEPA rules expect at least 5 calendar days of advance notice.</span>
+                </div>
+            </xpath>
+            <xpath expr="//group[@name='batch_right']/field[@name='name']" position="after">
+                <field
+                    name="sdd_required_collection_date"
+                    invisible="not is_sdd_batch"
+                    readonly="state != 'draft'"
+                />
+                <field
+                    name="sdd_batch_booking"
+                    invisible="not is_sdd_batch"
+                    readonly="state != 'draft'"
+                />
+                <field
+                    name="sdd_scheme"
+                    invisible="not is_sdd_batch"
+                    readonly="state != 'draft'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

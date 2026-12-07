@@ -12,7 +12,6 @@ COMPLETE_SETTINGS_MODULE_MAP = {
     "hr_expense_extract": "complete_hr_expense_ocr",
     "hr_recruitment_extract": "complete_hr_recruitment_ocr",
     "currency_rate_live": "currency_rate_update",
-    "account_batch_payment": "account_payment_order",
     "sale_commission": "sale_commission_oca",
     "quality_control_worksheet": "complete_worksheet",
     "maintenance_worksheet": "complete_worksheet",

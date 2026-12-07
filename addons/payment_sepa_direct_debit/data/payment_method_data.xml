@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="payment_method_sepa_direct_debit" model="payment.method">
+        <field name="name">SEPA Direct Debit</field>
+        <field name="code" eval="'sepa_direct_debit'"/>
+        <field name="provider_id" ref="payment.payment_provider_sepa_direct_debit"/>
+        <field name="image" type="bytes" file="base/static/img/icons/payment_sepa_direct_debit.png"/>
+        <field name="support_tokenization" eval="True"/>
+        <field name="support_express_checkout" eval="False"/>
+        <field name="support_manual_capture">none</field>
+        <field name="support_refund">none</field>
+        <field name="supported_currency_ids" eval="[(6, 0, [ref('base.EUR')])]"/>
+    </record>
+</odoo>

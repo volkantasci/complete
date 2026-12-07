@@ -1,0 +1,62 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="report_balance_sheet" model="account.report">
+        <field name="name">Balance Sheet</field>
+        <field name="sequence" eval="1"/>
+        <field name="consolidation_report_kind">balance_sheet</field>
+        <field name="filter_date_range" eval="False"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="currency_translation">cta</field>
+        <field name="search_bar" eval="False"/>
+    </record>
+
+    <record id="report_profit_and_loss" model="account.report">
+        <field name="name">Profit and Loss</field>
+        <field name="sequence" eval="2"/>
+        <field name="consolidation_report_kind">profit_and_loss</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="currency_translation">cta</field>
+        <field name="search_bar" eval="False"/>
+    </record>
+
+    <record id="report_trial_balance" model="account.report">
+        <field name="name">Trial Balance</field>
+        <field name="sequence" eval="3"/>
+        <field name="consolidation_report_kind">trial_balance</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="currency_translation">cta</field>
+        <field name="search_bar" eval="True"/>
+    </record>
+
+    <record id="report_general_ledger" model="account.report">
+        <field name="name">General Ledger</field>
+        <field name="sequence" eval="4"/>
+        <field name="consolidation_report_kind">general_ledger</field>
+        <field name="filter_date_range" eval="True"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+        <field name="currency_translation">cta</field>
+        <field name="search_bar" eval="True"/>
+    </record>
+
+    <record id="horizontal_group_ledger" model="account.report.horizontal.group">
+        <field name="name">Ledger</field>
+        <field name="report_ids" eval="[(6, 0, [ref('report_balance_sheet'), ref('report_profit_and_loss'), ref('report_trial_balance')])]"/>
+        <field name="rule_ids" eval="[(0, 0, {'field_name': 'journal_group_id', 'domain': '[]'})]"/>
+    </record>
+
+    <record id="horizontal_group_company" model="account.report.horizontal.group">
+        <field name="name">By Company</field>
+        <field name="report_ids" eval="[(6, 0, [ref('report_balance_sheet'), ref('report_profit_and_loss'), ref('report_trial_balance')])]"/>
+        <field name="rule_ids" eval="[(0, 0, {'field_name': 'company_id', 'domain': '[]'})]"/>
+    </record>
+</odoo>
