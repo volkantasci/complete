@@ -4,10 +4,10 @@
     <record id="cron_auto_confirm_paid_sepa_txs" model="ir.cron">
         <field name="name">SEPA Direct Debit: Confirm Paid Transactions</field>
         <field name="model_id" ref="account.model_account_bank_statement_line"/>
-        <field name="state">code</field>
-        <field name="code">model._cron_confirm_sepa_transactions()</field>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_confirm_sepa_transactions()'"/>
         <field name="interval_number" eval="1"/>
-        <field name="interval_type">days</field>
+        <field name="interval_type" eval="'days'"/>
         <field name="active" eval="True"/>
     </record>
 </odoo>

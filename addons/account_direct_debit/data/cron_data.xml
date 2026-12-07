@@ -4,10 +4,10 @@
     <record id="ir_cron_mandate_state_updater" model="ir.cron">
         <field name="name">Direct Debit: Mandate State Updater</field>
         <field name="model_id" ref="model_account_direct_debit_mandate"/>
-        <field name="state">code</field>
-        <field name="code">model.cron_update_and_remind_expired_mandates()</field>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model.cron_update_and_remind_expired_mandates()'"/>
         <field name="interval_number" eval="1"/>
-        <field name="interval_type">days</field>
+        <field name="interval_type" eval="'days'"/>
         <field name="active" eval="True"/>
     </record>
 </odoo>

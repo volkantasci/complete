@@ -1,197 +1,202 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+"""SEPA Direct Debit batch scheduling, scheme consistency, XML export, and pre-notification."""
+
 from datetime import datetime, timedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import RedirectWarning, ValidationError
 
+_SDD_BATCH_SCHEMES = [("CORE", "CORE"), ("B2B", "B2B")]
+_MIN_COLLECTION_LEAD_DAYS = 2
+_FIRST_COLLECTION_LEAD_DAYS = 5
+_DISABLE_PRENOTIF_KEY = "account_sepa_direct_debit.disable_sdd_pre_notification"
+_TRUTHY_FLAGS = frozenset({"1", "true", "yes"})
+
+
+def _is_mandate_stale_for_payment(pay):
+    auth = pay.mandate_id
+    if not auth:
+        return False
+    if auth.state in ("draft", "cancelled"):
+        return True
+    return bool(
+        auth.state == "closed"
+        and not auth.one_off
+        and auth.end_date
+        and pay.date
+        and auth.end_date < pay.date
+    )
+
 
 class AccountBatchPayment(models.Model):
     _inherit = "account.batch.payment"
 
-    is_sdd_batch = fields.Boolean(
-        compute="_compute_is_sdd_batch",
-    )
+    is_sdd_batch = fields.Boolean(compute="_compute_is_sdd_batch", string="Is SDD Batch")
     sdd_required_collection_date = fields.Date(
-        string="Required Collection Date",
+        "Required Collection Date",
         compute="_compute_sdd_required_collection_date",
         store=True,
         readonly=False,
-        help="Target settlement date encoded in ISO 20022 ReqdColltnDt (min 2 calendar days).",
+        help="Settlement date encoded in ISO 20022 ReqdColltnDt (minimum 2 calendar days ahead).",
     )
     sdd_min_required_collection_date = fields.Date(
-        compute="_compute_sdd_first_time_notice",
+        compute="_compute_sdd_first_time_notice", string="Earliest Collection Date"
     )
     sdd_first_time_payment_ids = fields.Many2many(
-        comodel_name="account.payment",
-        compute="_compute_sdd_first_time_notice",
+        "account.payment", compute="_compute_sdd_first_time_notice", string="First-Time Collections"
     )
     sdd_show_first_time_warning = fields.Boolean(
-        compute="_compute_sdd_first_time_notice",
+        compute="_compute_sdd_first_time_notice", string="Show First-Time Notice"
     )
     sdd_batch_booking = fields.Boolean(
-        string="Batch Booking",
+        "Batch Booking",
         default=False,
-        help="Request the bank to post a single grouped entry on the bank statement (BtchBookg).",
+        help="Instruct the bank to post one grouped line on the statement (BtchBookg).",
     )
     sdd_scheme = fields.Selection(
-        selection=[("CORE", "CORE"), ("B2B", "B2B")],
-        string="SDD Scheme",
+        _SDD_BATCH_SCHEMES,
+        "SDD Scheme",
         compute="_compute_sdd_scheme",
         store=True,
         readonly=False,
-        help="SEPA Direct Debit rulebook shared by every payment in this batch.",
+        help="SEPA Direct Debit rulebook shared across all items inside this batch.",
     )
 
     @api.depends("batch_type", "payment_method_code")
     def _compute_is_sdd_batch(self):
-        codes = set(self.env["account.payment.method"]._get_sdd_payment_method_code())
-        for batch in self:
-            batch.is_sdd_batch = bool(
-                batch.batch_type == "inbound" and batch.payment_method_code in codes
-            )
+        sdd_set = frozenset(self.env["account.payment.method"]._get_sdd_payment_method_code())
+        for rec in self:
+            rec.is_sdd_batch = rec.batch_type == "inbound" and rec.payment_method_code in sdd_set
 
-    @api.depends("payment_ids.mandate_id.sdd_scheme", "is_sdd_batch")
+    @api.depends("is_sdd_batch", "payment_ids.mandate_id.sdd_scheme")
     def _compute_sdd_scheme(self):
-        for batch in self:
-            if not batch.is_sdd_batch:
-                batch.sdd_scheme = False
+        for rec in self:
+            if not rec.is_sdd_batch:
+                rec.sdd_scheme = False
                 continue
-            schemes = [
-                p.mandate_id.sdd_scheme
-                for p in batch.payment_ids
-                if p.mandate_id and p.mandate_id.sdd_scheme
+            found = [
+                item.mandate_id.sdd_scheme for item in rec.payment_ids if item.mandate_id.sdd_scheme
             ]
-            if schemes:
-                batch.sdd_scheme = schemes[0]
-            elif not batch.sdd_scheme:
-                batch.sdd_scheme = "CORE"
+            if found:
+                rec.sdd_scheme = found[0]
+            elif not rec.sdd_scheme:
+                rec.sdd_scheme = "CORE"
 
     def _find_first_time_sdd_payments(self):
         self.ensure_one()
-        first_time = self.env["account.payment"]
-        for pay in self.payment_ids:
-            mandate = pay.mandate_id
-            if not mandate:
-                continue
-            prior_matched = mandate.payment_ids.filtered(
-                lambda p, cid=pay.id: p.id != cid and p.is_matched
-            )
-            if not prior_matched:
-                first_time |= pay
-        return first_time
+        unsettled = self.env["account.payment"]
+        for item in self.payment_ids:
+            auth = item.mandate_id
+            if auth and not any(
+                other.id != item.id and other.is_matched for other in auth.payment_ids
+            ):
+                unsettled |= item
+        return unsettled
 
-    @api.depends("is_sdd_batch", "payment_ids", "payment_ids.mandate_id.pre_notification_period")
+    @api.depends("is_sdd_batch", "payment_ids.mandate_id.pre_notification_period", "payment_ids")
     def _compute_sdd_required_collection_date(self):
-        today = fields.Date.context_today(self)
-        for batch in self:
-            if not batch.is_sdd_batch:
-                batch.sdd_required_collection_date = False
+        base_day = fields.Date.context_today(self)
+        for rec in self:
+            if not rec.is_sdd_batch:
+                rec.sdd_required_collection_date = False
                 continue
-            first_time = batch._find_first_time_sdd_payments()
-            base_offset = 5 if first_time else 2
-            max_notice = max(
-                (
-                    p.mandate_id.pre_notification_period or 2
-                    for p in batch.payment_ids
-                    if p.mandate_id
-                ),
-                default=2,
+            if rec.sdd_required_collection_date:
+                continue
+            lead = (
+                _FIRST_COLLECTION_LEAD_DAYS
+                if rec._find_first_time_sdd_payments()
+                else _MIN_COLLECTION_LEAD_DAYS
             )
-            suggested = today + timedelta(days=max(base_offset, max_notice))
-            if not batch.sdd_required_collection_date:
-                batch.sdd_required_collection_date = suggested
+            mandate_lead = max(
+                (
+                    item.mandate_id.pre_notification_period or _MIN_COLLECTION_LEAD_DAYS
+                    for item in rec.payment_ids
+                    if item.mandate_id
+                ),
+                default=_MIN_COLLECTION_LEAD_DAYS,
+            )
+            rec.sdd_required_collection_date = base_day + timedelta(days=max(lead, mandate_lead))
 
     @api.depends("is_sdd_batch", "payment_ids", "sdd_required_collection_date", "state")
     def _compute_sdd_first_time_notice(self):
-        today = fields.Date.context_today(self)
-        min_date = today + timedelta(days=2)
-        five_days = today + timedelta(days=5)
-        for batch in self:
-            if not batch.is_sdd_batch:
-                batch.sdd_min_required_collection_date = False
-                batch.sdd_first_time_payment_ids = False
-                batch.sdd_show_first_time_warning = False
+        base_day = fields.Date.context_today(self)
+        floor_day = base_day + timedelta(days=_MIN_COLLECTION_LEAD_DAYS)
+        warn_day = base_day + timedelta(days=_FIRST_COLLECTION_LEAD_DAYS)
+        for rec in self:
+            if not rec.is_sdd_batch:
+                rec.update(
+                    {
+                        "sdd_min_required_collection_date": False,
+                        "sdd_first_time_payment_ids": False,
+                        "sdd_show_first_time_warning": False,
+                    }
+                )
                 continue
-            batch.sdd_min_required_collection_date = min_date
-            first_time = batch._find_first_time_sdd_payments()
-            batch.sdd_first_time_payment_ids = first_time
-            batch.sdd_show_first_time_warning = bool(
-                batch.state == "draft"
-                and first_time
-                and batch.sdd_required_collection_date
-                and batch.sdd_required_collection_date < five_days
+            first_items = rec._find_first_time_sdd_payments()
+            rec.sdd_min_required_collection_date = floor_day
+            rec.sdd_first_time_payment_ids = first_items
+            rec.sdd_show_first_time_warning = bool(
+                rec.state == "draft"
+                and first_items
+                and rec.sdd_required_collection_date
+                and rec.sdd_required_collection_date < warn_day
             )
 
-    @api.constrains("batch_type", "payment_method_id", "sdd_scheme", "payment_ids")
+    @api.constrains("batch_type", "payment_ids", "payment_method_id", "sdd_scheme")
     def _check_sdd_scheme_consistency(self):
-        for batch in self:
-            if not batch.is_sdd_batch:
-                continue
-            schemes = {
-                p.mandate_id.sdd_scheme
-                for p in batch.payment_ids
-                if p.mandate_id and p.mandate_id.sdd_scheme
+        for rec in self.filtered("is_sdd_batch"):
+            distinct = {
+                item.mandate_id.sdd_scheme for item in rec.payment_ids if item.mandate_id.sdd_scheme
             }
-            if len(schemes) > 1:
+            if len(distinct) > 1:
                 raise ValidationError(
                     _(
                         "Cannot mix CORE and B2B SEPA Direct Debit mandates "
                         "in the same batch payment."
                     )
                 )
-            if batch.sdd_scheme and schemes and batch.sdd_scheme not in schemes:
+            if rec.sdd_scheme and distinct and rec.sdd_scheme not in distinct:
                 raise ValidationError(
                     _(
                         "All payments in this batch must match SDD Scheme %(scheme)s.",
-                        scheme=batch.sdd_scheme,
+                        scheme=rec.sdd_scheme,
                     )
                 )
 
     @api.constrains("batch_type", "payment_method_id", "sdd_required_collection_date")
     def _check_sdd_collection_date(self):
-        today = fields.Date.context_today(self)
-        earliest = today + timedelta(days=2)
-        for batch in self:
-            if (
-                batch.is_sdd_batch
-                and batch.state == "draft"
-                and batch.sdd_required_collection_date
-                and batch.sdd_required_collection_date < earliest
-            ):
+        floor_day = fields.Date.context_today(self) + timedelta(days=_MIN_COLLECTION_LEAD_DAYS)
+        for rec in self.filtered(lambda b: b.is_sdd_batch and b.state == "draft"):
+            if rec.sdd_required_collection_date and rec.sdd_required_collection_date < floor_day:
                 raise ValidationError(
                     _(
                         "Required Collection Date must be on or after %(earliest)s "
                         "(at least 2 days from today).",
-                        earliest=earliest,
+                        earliest=floor_day,
                     )
                 )
 
     @api.model
     def _get_methods_generating_files(self):
-        methods = super()._get_methods_generating_files()
-        sdd_codes = self.env["account.payment.method"]._get_sdd_payment_method_code()
-        return list(dict.fromkeys([*methods, *sdd_codes]))
+        existing = super()._get_methods_generating_files()
+        extra = self.env["account.payment.method"]._get_sdd_payment_method_code()
+        return list(dict.fromkeys([*existing, *extra]))
 
     def _check_batch_validity(self):
         super()._check_batch_validity()
         if not self.is_sdd_batch:
             return
         if not (self.company_id.sdd_creditor_identifier or "").strip():
-            settings_action = self.env.ref("account.action_account_config").id
-            raise RedirectWarning(
-                _(
-                    "Configure a SEPA Creditor Identifier for %(company)s in Accounting Settings "
-                    "before validating a SEPA Direct Debit batch.",
-                    company=self.company_id.display_name,
-                ),
-                settings_action,
-                _("Go to Settings"),
+            cfg_id = self.env.ref("account.action_account_config").id
+            msg = _(
+                "Configure a SEPA Creditor Identifier for %(company)s in Accounting Settings "
+                "before validating a SEPA Direct Debit batch.",
+                company=self.company_id.display_name,
             )
-        if (
-            not self.journal_id.bank_account_id
-            or self.journal_id.bank_account_id.account_type != "iban"
-        ):
+            raise RedirectWarning(msg, cfg_id, _("Go to Settings"))
+        acct = self.journal_id.bank_account_id
+        if not acct or acct.account_type != "iban":
             raise ValidationError(
                 _(
                     "Bank journal '%(journal)s' must have a valid IBAN account "
@@ -199,136 +204,105 @@ class AccountBatchPayment(models.Model):
                     journal=self.journal_id.display_name,
                 )
             )
-        today = fields.Date.context_today(self)
-        earliest = today + timedelta(days=2)
+        base_day = fields.Date.context_today(self)
+        floor_day = base_day + timedelta(days=_MIN_COLLECTION_LEAD_DAYS)
         if not self.sdd_required_collection_date:
-            self.sdd_required_collection_date = today + timedelta(
-                days=5 if self._find_first_time_sdd_payments() else 2
+            offset = (
+                _FIRST_COLLECTION_LEAD_DAYS
+                if self._find_first_time_sdd_payments()
+                else _MIN_COLLECTION_LEAD_DAYS
             )
-        elif self.sdd_required_collection_date < earliest:
+            self.sdd_required_collection_date = base_day + timedelta(days=offset)
+        elif self.sdd_required_collection_date < floor_day:
             raise ValidationError(
                 _(
                     "Required Collection Date must be on or after %(earliest)s "
                     "(at least 2 days from today).",
-                    earliest=earliest,
+                    earliest=floor_day,
                 )
             )
 
     def check_payments_for_errors(self):
-        errors = super().check_payments_for_errors()
+        findings = super().check_payments_for_errors()
         if not self.is_sdd_batch:
-            return errors
-        no_mandate = self.payment_ids.filtered(lambda p: not p.mandate_id)
-        if no_mandate:
-            errors.append(
-                {
-                    "title": _("Payments missing a linked SEPA Direct Debit mandate."),
-                    "records": no_mandate,
-                }
-            )
-        revoked = self.payment_ids.filtered(
-            lambda p: p.mandate_id and p.mandate_id.state == "revoked"
-        )
-        if revoked:
-            errors.append(
-                {
-                    "title": _(
-                        "Revoked SEPA mandates cannot be included in an XML collection export."
-                    ),
-                    "records": revoked,
-                    "help": _("Remove payments referencing revoked mandates before validating."),
-                }
-            )
-        invalid_state = self.payment_ids.filtered(
-            lambda p: (
-                p.mandate_id
-                and (
-                    p.mandate_id.state in ("draft", "cancelled")
-                    or (
-                        p.mandate_id.state == "closed"
-                        and not p.mandate_id.one_off
-                        and p.mandate_id.end_date
-                        and p.date
-                        and p.mandate_id.end_date < p.date
-                    )
-                )
-            )
-        )
-        if invalid_state:
-            errors.append(
-                {
-                    "title": _(
-                        "Payments referencing unvalidated, cancelled, or expired SEPA mandates."
-                    ),
-                    "records": invalid_state,
-                }
-            )
-        non_eur = self.payment_ids.filtered(lambda p: p.currency_id.name != "EUR")
-        if non_eur:
-            errors.append(
-                {
-                    "title": _("SEPA Direct Debit XML export supports EUR payments only."),
-                    "records": non_eur,
-                }
-            )
-        schemes = {p.mandate_id.sdd_scheme for p in self.payment_ids if p.mandate_id}
-        if len(schemes) > 1:
-            errors.append(
+            return findings
+        rules = [
+            (
+                self.payment_ids.filtered(lambda p: not p.mandate_id),
+                _("Payments missing a linked SEPA Direct Debit mandate."),
+                None,
+            ),
+            (
+                self.payment_ids.filtered(lambda p: p.mandate_id.state == "revoked"),
+                _("Revoked SEPA mandates cannot be included in an XML collection export."),
+                _("Remove payments referencing revoked mandates before validating."),
+            ),
+            (
+                self.payment_ids.filtered(_is_mandate_stale_for_payment),
+                _("Payments referencing unvalidated, cancelled, or expired SEPA mandates."),
+                None,
+            ),
+            (
+                self.payment_ids.filtered(lambda p: p.currency_id.name != "EUR"),
+                _("SEPA Direct Debit XML export supports EUR payments only."),
+                None,
+            ),
+        ]
+        for subset, headline, guidance in rules:
+            if subset:
+                entry = {"title": headline, "records": subset}
+                if guidance:
+                    entry["help"] = guidance
+                findings.append(entry)
+        if len({item.mandate_id.sdd_scheme for item in self.payment_ids if item.mandate_id}) > 1:
+            findings.append(
                 {
                     "title": _("Mixed CORE and B2B SEPA schemes detected in the same batch."),
                     "records": self.payment_ids,
                 }
             )
-        return errors
+        return findings
 
     def _generate_export_file(self):
         if not self.is_sdd_batch:
             return super()._generate_export_file()
-        now_dt = datetime.utcnow()
-        collection_date = self.sdd_required_collection_date or (
-            fields.Date.context_today(self) + timedelta(days=2)
+        stamp = datetime.utcnow().strftime("%Y%m%d%H%M%S")
+        target_day = self.sdd_required_collection_date or (
+            fields.Date.context_today(self) + timedelta(days=_MIN_COLLECTION_LEAD_DAYS)
         )
-        xml_bytes = self.payment_ids.generate_xml(
+        payload_bytes = self.payment_ids.generate_xml(
             company_id=self.company_id,
-            required_collection_date=collection_date,
+            required_collection_date=target_day,
             batch_booking=self.sdd_batch_booking,
             version=self.journal_id.debit_sepa_pain_version,
         )
-        filename = f"PAIN008{now_dt.strftime('%Y%m%d%H%M%S')}.xml"
         return {
-            "file": self._encode_bytes(xml_bytes),
-            "filename": filename,
+            "file": self._encode_bytes(payload_bytes),
+            "filename": f"PAIN008{stamp}.xml",
             "mimetype": "application/xml",
         }
 
-    def _send_sdd_pre_notifications(self):
-        self.ensure_one()
-        param_rec = (
+    def _is_pre_notification_disabled(self):
+        row = (
             self.env["ir.config_parameter"]
             .sudo()
-            .search(
-                [("key", "=", "account_sepa_direct_debit.disable_sdd_pre_notification")], limit=1
-            )
+            .search([("key", "=", _DISABLE_PRENOTIF_KEY)], limit=1)
         )
-        disabled = param_rec.value if param_rec else ""
-        if str(disabled).strip().lower() in ("1", "true", "yes"):
+        return bool(row and str(row.value or "").strip().lower() in _TRUTHY_FLAGS)
+
+    def _send_sdd_pre_notifications(self):
+        self.ensure_one()
+        if self._is_pre_notification_disabled():
             return
-        template = self.env.ref(
-            "account_sepa_direct_debit.mail_template_sdd_pre_notification",
-            raise_if_not_found=False,
+        tpl = self.env.ref(
+            "account_sepa_direct_debit.mail_template_sdd_pre_notification", raise_if_not_found=False
         )
-        if not template:
+        if not tpl:
             return
-        for pay in self.payment_ids:
-            if not pay.mandate_id:
-                continue
-            pay.with_context(
+        for item in self.payment_ids.filtered("mandate_id"):
+            item.with_context(
                 sdd_collection_date=self.sdd_required_collection_date
-            ).message_post_with_source(
-                template,
-                message_type="comment",
-                subtype_xmlid="mail.mt_comment",
-            )
+            ).message_post_with_source(tpl, message_type="comment", subtype_xmlid="mail.mt_comment")
 
     def _send_after_validation(self):
         super()._send_after_validation()

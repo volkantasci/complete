@@ -1,5 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+"""Bank statement line matching scheduler for pending online SEPA Direct Debit transactions."""
+
 import re
 
 from odoo import api, models
@@ -7,8 +9,37 @@ from odoo.addons.payment_custom import const as custom_const
 from odoo.tools.float_utils import float_compare
 
 
-def _clean_iban_str(value):
-    return re.sub(r"\s+", "", (value or "")).upper()
+def _normalize_iban_key(text):
+    return re.sub(r"\s+", "", text or "").upper()
+
+
+def _extract_eur_amount(stmt_line, euro):
+    if stmt_line.foreign_currency_id == euro:
+        return stmt_line.amount_currency
+    if (stmt_line.currency_id or stmt_line.company_id.currency_id) == euro:
+        return stmt_line.amount
+    return None
+
+
+def _statement_matches_tx(stmt_line, tx_rec, euro, holder, expected_iban):
+    eur_amt = _extract_eur_amount(stmt_line, euro)
+    if (
+        eur_amt is None
+        or float_compare(eur_amt, tx_rec.amount, precision_rounding=euro.rounding) != 0
+    ):
+        return False
+    if stmt_line.partner_id:
+        same_party = stmt_line.partner_id.commercial_partner_id == holder
+    else:
+        same_party = bool(
+            stmt_line.partner_name
+            and holder.name
+            and stmt_line.partner_name.strip().lower() == holder.name.strip().lower()
+        )
+    if not same_party:
+        return False
+    stmt_iban = _normalize_iban_key(stmt_line.account_number)
+    return not (stmt_iban and expected_iban and stmt_iban != expected_iban)
 
 
 class AccountBankStatementLine(models.Model):
@@ -16,84 +47,47 @@ class AccountBankStatementLine(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        lines = super().create(vals_list)
-        cron = self.env.ref(
-            "payment_sepa_direct_debit.cron_auto_confirm_paid_sepa_txs",
-            raise_if_not_found=False,
+        created = super().create(vals_list)
+        job = self.env.ref(
+            "payment_sepa_direct_debit.cron_auto_confirm_paid_sepa_txs", raise_if_not_found=False
         )
-        if cron:
-            cron.sudo()._trigger()
-        return lines
+        if job:
+            job.sudo()._trigger()
+        return created
 
     @api.model
     def _cron_confirm_sepa_transactions(self):
-        """Match pending online SEPA transactions against EUR bank statement lines."""
-        eur = self.env.ref("base.EUR", raise_if_not_found=False)
-        if not eur:
+        """Confirm pending EUR online SEPA transactions matched by imported bank statement lines."""
+        euro = self.env.ref("base.EUR", raise_if_not_found=False)
+        if not euro:
             return 0
-        pending_txs = (
+        pending = (
             self.env["payment.transaction"]
             .sudo()
             .search(
                 [
-                    ("state", "=", "pending"),
-                    ("provider_id.code", "=", "custom"),
+                    ("currency_id", "=", euro.id),
                     ("provider_id.custom_mode", "=", "sepa_direct_debit"),
-                    ("currency_id", "=", eur.id),
+                    ("provider_id.code", "=", "custom"),
+                    ("state", "=", "pending"),
                 ]
             )
         )
-        if not pending_txs:
-            return 0
-
-        confirmed_count = 0
-        for tx in pending_txs:
-            ref = (tx.reference or "").strip()
-            if not ref:
+        matched_total = 0
+        for tx_rec in pending:
+            ref_code = (tx_rec.reference or "").strip()
+            if not ref_code:
                 continue
-            candidates = self.sudo().search(
-                [
-                    ("company_id", "=", tx.company_id.id),
-                    ("payment_ref", "=", ref),
-                ]
+            holder = tx_rec.partner_id.commercial_partner_id
+            bank_rec = tx_rec.mandate_id.partner_bank_id
+            expected_iban = _normalize_iban_key(bank_rec.account_number if bank_rec else "")
+            pool = self.sudo().search(
+                [("payment_ref", "=", ref_code), ("company_id", "=", tx_rec.company_id.id)]
             )
-            tx_commercial = tx.partner_id.commercial_partner_id
-            tx_iban = _clean_iban_str(
-                tx.mandate_id.partner_bank_id.account_number
-                if tx.mandate_id and tx.mandate_id.partner_bank_id
-                else ""
-            )
-            matched_line = False
-            for line in candidates:
-                # Determine line currency and amount in EUR
-                if line.foreign_currency_id and line.foreign_currency_id == eur:
-                    line_amount = line.amount_currency
-                elif (line.currency_id or line.company_id.currency_id) == eur:
-                    line_amount = line.amount
-                else:
-                    continue
-                if float_compare(line_amount, tx.amount, precision_rounding=eur.rounding) != 0:
-                    continue
-                # Partner match (commercial partner ID or case-insensitive partner_name)
-                partner_ok = False
-                if line.partner_id:
-                    partner_ok = line.partner_id.commercial_partner_id == tx_commercial
-                elif line.partner_name and tx_commercial.name:
-                    partner_ok = (
-                        line.partner_name.strip().lower() == tx_commercial.name.strip().lower()
-                    )
-                if not partner_ok:
-                    continue
-                # Optional IBAN match when statement line provides account_number
-                line_iban = _clean_iban_str(line.account_number)
-                if line_iban and tx_iban and line_iban != tx_iban:
-                    continue
-                matched_line = line
-                break
-            if matched_line:
-                safe_tx = tx.with_context(payment_safe_write=True)
-                safe_tx._record({custom_const.CUSTOM_STATE_DONE_KEY: True})
-                if safe_tx.state == "pending":
-                    safe_tx._set_done()
-                confirmed_count += 1
-        return confirmed_count
+            if any(_statement_matches_tx(row, tx_rec, euro, holder, expected_iban) for row in pool):
+                writable = tx_rec.with_context(payment_safe_write=True)
+                writable._record({custom_const.CUSTOM_STATE_DONE_KEY: True})
+                if writable.state == "pending":
+                    writable._set_done()
+                matched_total += 1
+        return matched_total

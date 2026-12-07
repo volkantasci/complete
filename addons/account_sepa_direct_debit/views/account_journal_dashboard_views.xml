@@ -7,16 +7,11 @@
         <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@id='dashboard_bank_cash_right']/t[@t-call='JournalChecks']" position="before">
-                <div
-                    class="row"
-                    t-if="dashboard.sdd_payments_to_send_number &gt; 0"
-                    groups="account.group_account_invoice"
-                >
-                    <div class="col overflow-hidden text-start">
-                        <a type="object" name="open_sdd_payments">
-                            <t t-out="dashboard.sdd_payments_to_send_number"/>
-                            <t t-if="dashboard.sdd_payments_to_send_number == 1"> Direct Debit Payment to Collect</t>
-                            <t t-else=""> Direct Debit Payments to Collect</t>
+                <div class="row o_sdd_dash_pending" groups="account.group_account_invoice" t-if="dashboard.sdd_payments_to_send_number">
+                    <div class="col text-start text-truncate">
+                        <a name="open_sdd_payments" type="object" class="o_sdd_dash_link">
+                            <span t-out="dashboard.sdd_payments_to_send_number"/>
+                            <span t-out="dashboard.sdd_payments_to_send_number == 1 and ' Direct Debit Payment to Collect' or ' Direct Debit Payments to Collect'"/>
                         </a>
                     </div>
                 </div>

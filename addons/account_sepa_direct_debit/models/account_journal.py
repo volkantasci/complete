@@ -1,28 +1,30 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+"""Bank journal ISO 20022 pain.008 schema selector and pending-collection counter."""
+
 from odoo import _, api, fields, models
 
 from .sepa_utils import PAIN_008_02, PAIN_008_08
+
+_PAIN_VERSION_OPTIONS = [
+    (PAIN_008_02, "Default (Pain 008.001.02)"),
+    (PAIN_008_08, "Updated 2023 (Pain 008.001.08)"),
+]
 
 
 class AccountJournal(models.Model):
     _inherit = "account.journal"
 
     debit_sepa_pain_version = fields.Selection(
-        selection=[
-            (PAIN_008_02, "Default (Pain 008.001.02)"),
-            (PAIN_008_08, "Updated 2023 (Pain 008.001.08)"),
-        ],
-        string="SEPA Pain version",
+        _PAIN_VERSION_OPTIONS,
+        "SEPA Pain version",
         required=True,
         default=PAIN_008_02,
-        help="ISO 20022 Customer Direct Debit Initiation schema version for this bank journal.",
+        help="ISO 20022 Customer Direct Debit Initiation schema applied by this bank journal.",
     )
-    is_sepa_zone = fields.Boolean(
-        compute="_compute_is_sepa_zone",
-    )
+    is_sepa_zone = fields.Boolean(compute="_compute_is_sepa_zone", string="In SEPA Zone")
     sdd_payments_to_send_number = fields.Integer(
-        compute="_compute_sdd_payments_to_send_number",
+        compute="_compute_sdd_payments_to_send_number", string="Pending SDD Collections"
     )
 
     @api.depends(
@@ -31,45 +33,40 @@ class AccountJournal(models.Model):
         "inbound_payment_method_line_ids.code",
     )
     def _compute_is_sepa_zone(self):
-        sepa_zone = self.env.ref("base.sepa_zone", raise_if_not_found=False)
-        sepa_ids = set(sepa_zone.country_ids.ids) if sepa_zone else set()
-        sdd_codes = set(self.env["account.payment.method"]._get_sdd_payment_method_code())
-        for journal in self:
-            countries = journal.company_id.account_fiscal_country_id | journal.company_id.country_id
-            has_sdd = any(ln.code in sdd_codes for ln in journal.inbound_payment_method_line_ids)
-            journal.is_sepa_zone = bool(has_sdd or any(c.id in sepa_ids for c in countries))
+        zone = self.env.ref("base.sepa_zone", raise_if_not_found=False)
+        zone_ids = frozenset(zone.country_ids.ids) if zone else frozenset()
+        sdd_set = frozenset(self.env["account.payment.method"]._get_sdd_payment_method_code())
+        for jnl in self:
+            company_countries = jnl.company_id.account_fiscal_country_id | jnl.company_id.country_id
+            uses_sdd = any(ln.code in sdd_set for ln in jnl.inbound_payment_method_line_ids)
+            jnl.is_sepa_zone = uses_sdd or any(ctry.id in zone_ids for ctry in company_countries)
 
     def _sdd_pending_payments_domain(self):
-        codes = self.env["account.payment.method"]._get_sdd_payment_method_code()
+        sdd_list = list(self.env["account.payment.method"]._get_sdd_payment_method_code())
         return [
-            ("journal_id", "in", self.ids),
+            ("payment_method_code", "in", sdd_list),
             ("payment_type", "=", "inbound"),
-            ("payment_method_code", "in", list(codes)),
+            ("journal_id", "in", self.ids),
             ("state", "in", ("paid", "reconciled")),
             ("is_sent", "=", False),
             ("is_matched", "=", False),
         ]
 
     def _compute_sdd_payments_to_send_number(self):
-        bank_journals = self.filtered(lambda j: j.type == "bank")
-        counts = {}
-        if bank_journals:
-            rows = self.env["account.payment"]._read_group(
-                bank_journals._sdd_pending_payments_domain(),
-                groupby=["journal_id"],
-                aggregates=["__count"],
+        banks = self.filtered(lambda j: j.type == "bank")
+        totals = {}
+        if banks:
+            grouped = self.env["account.payment"]._read_group(
+                banks._sdd_pending_payments_domain(), groupby=["journal_id"], aggregates=["__count"]
             )
-            counts = {journal.id: cnt for journal, cnt in rows}
-        for journal in self:
-            journal.sdd_payments_to_send_number = counts.get(journal.id, 0)
+            totals = {jnl.id: qty for jnl, qty in grouped}
+        for jnl in self:
+            jnl.sdd_payments_to_send_number = totals.get(jnl.id, 0)
 
     def _fill_bank_cash_dashboard_data(self, dashboard_data):
         super()._fill_bank_cash_dashboard_data(dashboard_data)
-        for journal in self.filtered(lambda j: j.type == "bank"):
-            if journal.id in dashboard_data:
-                dashboard_data[journal.id]["sdd_payments_to_send_number"] = (
-                    journal.sdd_payments_to_send_number
-                )
+        for jnl in self.filtered(lambda j: j.type == "bank" and j.id in dashboard_data):
+            dashboard_data[jnl.id]["sdd_payments_to_send_number"] = jnl.sdd_payments_to_send_number
 
     def open_sdd_payments(self):
         self.ensure_one()
@@ -81,7 +78,7 @@ class AccountJournal(models.Model):
             "domain": self._sdd_pending_payments_domain(),
             "context": {
                 "default_journal_id": self.id,
-                "default_payment_type": "inbound",
                 "default_partner_type": "customer",
+                "default_payment_type": "inbound",
             },
         }

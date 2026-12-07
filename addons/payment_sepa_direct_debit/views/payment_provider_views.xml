@@ -10,8 +10,11 @@
             <xpath expr="//field[@name='is_live']" position="attributes">
                 <attribute name="invisible">code == 'custom' and custom_mode != 'sepa_direct_debit'</attribute>
             </xpath>
+            <xpath expr="//field[@name='allow_tokenization']" position="attributes">
+                <attribute name="invisible" add="custom_mode == 'sepa_direct_debit'" separator=" or "/>
+            </xpath>
             <xpath expr="//field[@name='qr_code']" position="attributes">
-                <attribute name="invisible">custom_mode not in ('wire_transfer', 'sepa_direct_debit')</attribute>
+                <attribute name="invisible">custom_mode not in ('sepa_direct_debit', 'wire_transfer')</attribute>
             </xpath>
             <xpath expr="//group[@name='provider_config_others']" position="attributes">
                 <attribute name="invisible">code == 'custom' and custom_mode != 'sepa_direct_debit'</attribute>

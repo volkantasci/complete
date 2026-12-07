@@ -33,6 +33,8 @@ export class ConsolidationReportAction extends Component {
             customDateTo: "",
         });
         this._searchTimer = null;
+        this._mobileTitleEl = null;
+        this._onResize = () => this.syncMobileNavTitle();
         this._onDocClick = (ev) => {
             if (!this.state.openMenu) {
                 return;
@@ -44,14 +46,49 @@ export class ConsolidationReportAction extends Component {
         };
         onMounted(async () => {
             document.addEventListener("click", this._onDocClick);
+            window.addEventListener("resize", this._onResize);
+            this.syncMobileNavTitle();
             await this.initReport();
         });
         onWillUnmount(() => {
             document.removeEventListener("click", this._onDocClick);
+            window.removeEventListener("resize", this._onResize);
+            this._removeMobileNavTitle();
             if (this._searchTimer) {
                 clearTimeout(this._searchTimer);
             }
         });
+    }
+
+    _removeMobileNavTitle() {
+        if (this._mobileTitleEl) {
+            this._mobileTitleEl.remove();
+            this._mobileTitleEl = null;
+        }
+    }
+
+    syncMobileNavTitle() {
+        const title =
+            this.state.options.report_name ||
+            this.props.action?.name ||
+            "Financial Report";
+        if (this.env.config?.setDisplayName) {
+            this.env.config.setDisplayName(title);
+        }
+        const slot = document.querySelector(".o_main_navbar .o_navbar_breadcrumbs");
+        const isMobile = window.innerWidth < 768;
+        if (!slot || !isMobile) {
+            this._removeMobileNavTitle();
+            return;
+        }
+        if (!this._mobileTitleEl || !slot.contains(this._mobileTitleEl)) {
+            this._removeMobileNavTitle();
+            const span = document.createElement("span");
+            span.className = "o_cr_mobile_nav_title";
+            slot.appendChild(span);
+            this._mobileTitleEl = span;
+        }
+        this._mobileTitleEl.textContent = title;
     }
 
     async initReport() {
@@ -87,6 +124,7 @@ export class ConsolidationReportAction extends Component {
             this.state.pnlReportId = payload.pnl_report_id || false;
             this.state.customDateFrom = this.state.options.date?.date_from || "";
             this.state.customDateTo = this.state.options.date?.date_to || "";
+            this.syncMobileNavTitle();
         } finally {
             this.state.loading = false;
         }
