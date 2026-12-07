@@ -53,7 +53,7 @@ class ResPartner(models.Model):
     mandate_count = fields.Integer("Mandate Count", compute="_compute_mandate_count")
 
     @api.depends("mandate_ids")
-    def _compute_mandate_count(self):
+    def _compute_mandate_count(self) -> None:
         grouped = self.env["account.direct.debit.mandate"]._read_group(
             [("partner_id", "in", self.ids)], groupby=["partner_id"], aggregates=["__count"]
         )
@@ -61,7 +61,7 @@ class ResPartner(models.Model):
         for rec in self:
             rec.mandate_count = totals.get(rec.id, 0)
 
-    def action_open_mandates(self):
+    def action_open_mandates(self) -> dict:
         self.ensure_one()
         return {
             "name": _("Direct Debit Mandates"),
@@ -77,7 +77,7 @@ class AccountPaymentMethod(models.Model):
     _inherit = "account.payment.method"
 
     @api.model
-    def _get_mandate_type_per_code(self):
+    def _get_mandate_type_per_code(self) -> dict:
         return {}
 
 
@@ -88,7 +88,7 @@ class AccountMove(models.Model):
         "Has Mandate", compute="_compute_has_usable_mandate", search="_search_has_usable_mandate"
     )
 
-    def _compute_has_usable_mandate(self):
+    def _compute_has_usable_mandate(self) -> None:
         mandate_api = self.env["account.direct.debit.mandate"]
         for doc in self:
             if doc.move_type not in _CUSTOMER_MOVE_KINDS or not doc.commercial_partner_id:
@@ -130,7 +130,7 @@ class AccountPayment(models.Model):
     )
 
     @api.depends("payment_method_code", "payment_type")
-    def _compute_needs_mandate_of_type(self):
+    def _compute_needs_mandate_of_type(self) -> None:
         for rec in self:
             rec.needs_mandate_of_type = _lookup_required_mandate_kind(
                 self.env, rec.payment_type, rec.payment_method_code
@@ -175,9 +175,10 @@ class AccountPayment(models.Model):
             and (not auth.end_date or auth.end_date >= when)
         )
         if not covered:
+            cust_label = self.partner_id.display_name
             err = _(
                 "No active direct debit mandate covers customer %(partner)s on %(date)s.",
-                partner=self.partner_id.display_name,
+                partner=cust_label,
                 date=when,
             )
             raise RedirectWarning(
@@ -232,7 +233,7 @@ class AccountPaymentRegister(models.TransientModel):
     )
 
     @api.depends("payment_method_code", "payment_type")
-    def _compute_needs_mandate_of_type(self):
+    def _compute_needs_mandate_of_type(self) -> None:
         for dlg in self:
             dlg.needs_mandate_of_type = _lookup_required_mandate_kind(
                 self.env, dlg.payment_type, dlg.payment_method_code
@@ -350,4 +351,5 @@ class AccountPaymentRegister(models.TransientModel):
                         _("None of the selected invoices have an active direct debit mandate.")
                     )
                 self.line_ids = kept
-        return super()._create_payments()
+        created = super()._create_payments()
+        return created

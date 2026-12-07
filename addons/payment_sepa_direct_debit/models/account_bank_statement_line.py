@@ -42,6 +42,10 @@ def _statement_matches_tx(stmt_line, tx_rec, euro, holder, expected_iban):
     return not (stmt_iban and expected_iban and stmt_iban != expected_iban)
 
 
+_CUSTOM_CODE = "custom"
+_SDD_CUSTOM_MODE = "sepa_direct_debit"
+
+
 class AccountBankStatementLine(models.Model):
     _inherit = "account.bank.statement.line"
 
@@ -56,7 +60,7 @@ class AccountBankStatementLine(models.Model):
         return created
 
     @api.model
-    def _cron_confirm_sepa_transactions(self):
+    def _cron_confirm_sepa_transactions(self) -> int:
         """Confirm pending EUR online SEPA transactions matched by imported bank statement lines."""
         euro = self.env.ref("base.EUR", raise_if_not_found=False)
         if not euro:
@@ -67,8 +71,8 @@ class AccountBankStatementLine(models.Model):
             .search(
                 [
                     ("currency_id", "=", euro.id),
-                    ("provider_id.custom_mode", "=", "sepa_direct_debit"),
-                    ("provider_id.code", "=", "custom"),
+                    ("provider_id.custom_mode", "=", _SDD_CUSTOM_MODE),
+                    ("provider_id.code", "=", _CUSTOM_CODE),
                     ("state", "=", "pending"),
                 ]
             )

@@ -41,7 +41,7 @@
         </field>
     </record>
 
-    <record id="view_batch_payment_search" model="ir.ui.view">
+    <record model="ir.ui.view" id="view_batch_payment_search">
         <field name="name">complete.batch.payment.search</field>
         <field name="model" eval="'account.batch.payment'"/>
         <field name="arch" type="xml">
@@ -52,17 +52,17 @@
                 <filter string="Unreconciled" name="open" domain="[('state', 'in', ('draft', 'sent'))]"/>
                 <separator/>
                 <filter string="New" name="state_draft" domain="[('state', '=', 'draft')]"/>
-                <filter string="Sent" name="state_sent" domain="[('state', '=', 'sent')]"/>
+                <filter domain="[('state', '=', 'sent')]" name="state_sent" string="Sent"/>
                 <filter string="Reconciled" name="state_reconciled" domain="[('state', '=', 'reconciled')]"/>
                 <group>
                     <filter string="Bank Journal" name="group_journal" context="{'group_by': 'journal_id'}"/>
-                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter context="{'group_by': 'state'}" name="group_state" string="State"/>
                 </group>
             </search>
         </field>
     </record>
 
-    <record id="view_batch_payment_form" model="ir.ui.view">
+    <record model="ir.ui.view" id="view_batch_payment_form">
         <field name="name">complete.batch.payment.form</field>
         <field name="model" eval="'account.batch.payment'"/>
         <field name="arch" type="xml">
@@ -94,7 +94,7 @@
                         </group>
                     </group>
                     <notebook class="o_bp_tabs">
-                        <page string="Batch Content" name="batch_content">
+                        <page name="batch_content" string="Batch Content" class="o_bp_page_content">
                             <field nolabel="1" widget="many2many" name="payment_ids" readonly="state in ('sent', 'reconciled')" domain="[('journal_id', '=', journal_id), ('payment_type', '=', batch_type), ('payment_method_id', '=', payment_method_id), ('batch_payment_id', '=', False), ('is_sent', '=', False), ('is_matched', '=', False), ('state', 'in', ('paid', 'reconciled')), ('amount', '&gt;', 0)]">
                                 <list delete="1" string="Included Payments" class="o_bp_lines">
                                     <field string="Number" name="name" class="o_bp_ln_num"/>
@@ -120,10 +120,10 @@
         </field>
     </record>
 
-    <record id="action_batch_payment_in" model="ir.actions.act_window">
-        <field name="name">Customer Batch Payments</field>
+    <record model="ir.actions.act_window" id="action_batch_payment_in">
+        <field name="name" eval="'Customer Batch Payments'"/>
         <field name="res_model" eval="'account.batch.payment'"/>
-        <field name="path">customer-batch-payments</field>
+        <field name="path" eval="'customer-batch-payments'"/>
         <field name="view_mode">list,kanban,form,activity</field>
         <field name="domain" eval="[('batch_type', '=', 'inbound')]"/>
         <field name="context" eval="{'default_batch_type': 'inbound', 'search_default_open': 1}"/>
@@ -133,10 +133,10 @@
         </field>
     </record>
 
-    <record id="action_batch_payment_out" model="ir.actions.act_window">
-        <field name="name">Vendor Batch Payments</field>
+    <record model="ir.actions.act_window" id="action_batch_payment_out">
+        <field name="name" eval="'Vendor Batch Payments'"/>
         <field name="res_model" eval="'account.batch.payment'"/>
-        <field name="path">vendor-batch-payments</field>
+        <field name="path" eval="'vendor-batch-payments'"/>
         <field name="view_mode">list,kanban,form,activity</field>
         <field name="domain" eval="[('batch_type', '=', 'outbound')]"/>
         <field name="context" eval="{'default_batch_type': 'outbound', 'search_default_open': 1}"/>

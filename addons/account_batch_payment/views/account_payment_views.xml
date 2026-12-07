@@ -10,7 +10,7 @@
                 <field invisible="1" name="batch_payment_id"/>
                 <button type="object" class="oe_stat_button o_bp_stat" icon="payments" name="button_open_batch_payment" invisible="not batch_payment_id">
                     <div class="o_form_field o_stat_info">
-                        <span class="o_stat_text">Batch payment</span>
+                        <span class="o_stat_text o_bp_lbl">Batch payment</span>
                         <span class="o_stat_value small text-muted"><field name="batch_payment_count"/> payments</span>
                     </div>
                 </button>
@@ -19,7 +19,7 @@
     </record>
 
     <record id="action_account_create_batch_payment" model="ir.actions.server">
-        <field name="name">Create batch payment</field>
+        <field name="name" eval="'Create batch payment'"/>
         <field name="model_id" ref="account.model_account_payment"/>
         <field name="binding_model_id" ref="account.model_account_payment"/>
         <field name="binding_view_types" eval="'list,kanban'"/>

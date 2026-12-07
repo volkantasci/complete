@@ -12,9 +12,9 @@ from werkzeug.exceptions import NotFound
 _ENDPOINT_PATH = "/payment/sepa_direct_debit/set_mandate"
 
 
-class SepaDirectDebitController(Controller):
+class OnlineSepaCheckoutController(Controller):
     @route(_ENDPOINT_PATH, auth="public", methods=["POST"], type="jsonrpc")
-    def sdd_set_mandate(self, reference, iban, access_token):
+    def sdd_set_mandate(self, reference: str, iban: str, access_token: str) -> dict:
         """Verify token & IBAN, attach or create a draft mandate, and set transaction pending."""
         tx_rec = (
             request.env["payment.transaction"]

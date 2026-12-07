@@ -70,7 +70,7 @@ class PaymentTransaction(models.Model):
             writable.mandate_id = auth
         writable._set_done()
 
-    def _set_done(self, **kwargs):
+    def _set_done(self, **kwargs) -> models.Model:
         confirmed = super()._set_done(**kwargs)
         for rec in confirmed.filtered(lambda t: t.provider_id.custom_mode == _SDD_CUSTOM_MODE):
             auth = rec.mandate_id or rec.token_id.sdd_mandate_id
@@ -92,4 +92,5 @@ class PaymentTransaction(models.Model):
             if self.mandate_id.partner_bank_id:
                 merged.setdefault("return_partner_bank_id", self.mandate_id.partner_bank_id.id)
             extra_create_values = merged
-        return super()._create_payment(**extra_create_values)
+        payment = super()._create_payment(**extra_create_values)
+        return payment

@@ -12,15 +12,19 @@ def _strip_iban_spaces(raw_text):
     return re.sub(r"\s+", "", raw_text or "").upper()
 
 
-class PaymentToken(models.Model):
+_SDD_MODE = "sepa_direct_debit"
+_MANDATE_LINK_KW = {
+    "domain": [("mandate_type", "=", "sepa")],
+    "readonly": True,
+    "ondelete": "set null",
+}
+
+
+class OnlineSepaToken(models.Model):
     _inherit = "payment.token"
 
     sdd_mandate_id = fields.Many2one(
-        "account.direct.debit.mandate",
-        "SEPA Direct Debit Mandate",
-        domain=[("mandate_type", "=", "sepa")],
-        readonly=True,
-        ondelete="set null",
+        "account.direct.debit.mandate", "SEPA Direct Debit Mandate", **_MANDATE_LINK_KW
     )
 
     def _extract_raw_iban_label(self):
@@ -34,7 +38,7 @@ class PaymentToken(models.Model):
 
     def _build_display_name(self, *args, **kwargs):
         self.ensure_one()
-        if self.provider_id.custom_mode != "sepa_direct_debit":
+        if self.provider_id.custom_mode != _SDD_MODE:
             return super()._build_display_name(*args, **kwargs)
         stripped = _strip_iban_spaces(self._extract_raw_iban_label())
         if not stripped:

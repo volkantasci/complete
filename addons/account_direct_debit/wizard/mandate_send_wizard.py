@@ -7,7 +7,7 @@ import base64
 from odoo import _, api, fields, models
 
 
-class AccountMandateSendWizard(models.TransientModel):
+class DirectDebitSendWizard(models.TransientModel):
     _name = "account.mandate.send.wizard"
     _description = "Send and Print Direct Debit Mandate"
     _inherit = ["mail.composer.mixin"]
@@ -129,10 +129,11 @@ class AccountMandateSendWizard(models.TransientModel):
         auth._check_customer_details_for_mandate()
         pdf_att = self._generate_mandate_pdf_attachment()
         if self.checkbox_send_mail:
+            targets = self.recipient_ids.ids
             auth.message_post(
                 body=self.body or _("Attached is your direct debit mandate form for signature."),
                 subject=self.subject or _("Direct Debit Mandate %s", auth.name),
-                partner_ids=self.recipient_ids.ids,
+                partner_ids=targets,
                 author_id=self.author_id.id or self.env.user.partner_id.id,
                 attachment_ids=[pdf_att.id],
                 message_type="comment",

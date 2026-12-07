@@ -11,6 +11,7 @@ from odoo.tools.bank_account_number import (
 )
 
 _SDD_MODE = "sepa_direct_debit"
+_SEPA_MANDATE_KIND = "sepa"
 
 
 def _is_sdd_rec(rec):
@@ -43,7 +44,7 @@ class PaymentProvider(models.Model):
             self.env.ref("base.EUR") if _is_sdd_rec(self) else super()._get_supported_currencies()
         )
 
-    def _is_tokenization_required(self, **kwargs):
+    def _is_tokenization_required(self, **kwargs) -> bool:
         if len(self) == 1 and _is_sdd_rec(self):
             return True
         return super()._is_tokenization_required(**kwargs)
@@ -86,7 +87,7 @@ class PaymentProvider(models.Model):
         return found
 
     @api.constrains("available_country_ids", "custom_mode")
-    def _check_country_in_sepa_zone(self):
+    def _check_country_in_sepa_zone(self) -> None:
         zone = self.env.ref("base.sepa_zone", raise_if_not_found=False)
         allowed = zone.country_ids if zone else self.env["res.country"]
         for rec in self.filtered(_is_sdd_rec):
@@ -102,7 +103,7 @@ class PaymentProvider(models.Model):
                 )
 
     @api.constrains("company_id", "custom_mode", "is_live")
-    def _check_has_creditor_identifier(self):
+    def _check_has_creditor_identifier(self) -> None:
         for rec in self.filtered(lambda r: _is_sdd_rec(r) and r.is_live):
             if not (rec.company_id.sdd_creditor_identifier or "").strip():
                 raise ValidationError(
@@ -114,7 +115,7 @@ class PaymentProvider(models.Model):
                 )
 
     @api.constrains("custom_mode", "is_live")
-    def _check_journal_iban_is_valid(self):
+    def _check_journal_iban_is_valid(self) -> None:
         for rec in self.filtered(lambda r: _is_sdd_rec(r) and r.is_live):
             acct = rec.journal_id.bank_account_id
             if not (rec.journal_id and acct and acct.account_type == "iban"):
@@ -159,7 +160,7 @@ class PaymentProvider(models.Model):
         mandate_api = self.env["account.direct.debit.mandate"].sudo()
         crit = [
             ("company_id", "=", company.id),
-            ("mandate_type", "=", "sepa"),
+            ("mandate_type", "=", _SEPA_MANDATE_KIND),
             ("partner_bank_id", "=", acct.id),
             ("partner_id", "=", holder.id),
             ("state", "in", ("active", "draft")),

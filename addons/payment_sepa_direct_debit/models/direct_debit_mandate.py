@@ -7,23 +7,20 @@ import base64
 from odoo import _, api, fields, models
 
 _TERMINAL_STATES = frozenset({"closed", "revoked", "cancelled"})
+_ONLINE_SDD_MODE = "sepa_direct_debit"
 
 
-class AccountDirectDebitMandate(models.Model):
+class OnlineSepaMandate(models.Model):
     _inherit = "account.direct.debit.mandate"
 
     payment_transaction_ids = fields.One2many(
         "payment.transaction", "mandate_id", "Payment Transactions", readonly=True
     )
-    payment_transaction_count = fields.Integer(
-        "Transactions", compute="_compute_payment_transaction_stats"
-    )
-    is_online_payment = fields.Boolean(
-        "Initiated Online", compute="_compute_payment_transaction_stats"
-    )
+    payment_transaction_count = fields.Integer("Transactions", compute="_compute_tx_stats")
+    is_online_payment = fields.Boolean("Initiated Online", compute="_compute_tx_stats")
 
     @api.depends("payment_transaction_ids")
-    def _compute_payment_transaction_stats(self):
+    def _compute_tx_stats(self) -> None:
         for rec in self:
             total = len(rec.payment_transaction_ids)
             rec.payment_transaction_count = total
@@ -41,10 +38,11 @@ class AccountDirectDebitMandate(models.Model):
     def _ensure_sdd_provider_token(self):
         prov_api = self.env["payment.provider"].sudo()
         for rec in self.filtered(lambda r: r.mandate_type == "sepa" and r.state == "active"):
+            owner_id = rec.company_id.id
             dom = [
-                ("company_id", "=", rec.company_id.id),
+                ("company_id", "=", owner_id),
                 ("code", "=", "custom"),
-                ("custom_mode", "=", "sepa_direct_debit"),
+                ("custom_mode", "=", _ONLINE_SDD_MODE),
                 ("is_published", "=", True),
             ]
             prov = prov_api.search(dom, limit=1)
@@ -92,7 +90,7 @@ class AccountDirectDebitMandate(models.Model):
                 tpl, attachment_ids=att_ids, message_type="comment", subtype_xmlid="mail.mt_comment"
             )
 
-    def action_validate_mandate(self):
+    def action_validate_mandate(self) -> bool:
         outcome = super().action_validate_mandate()
         self._ensure_sdd_provider_token()
         return outcome
@@ -105,12 +103,12 @@ class AccountDirectDebitMandate(models.Model):
         draft_sepa._ensure_sdd_provider_token()
         return outcome
 
-    def action_close_mandate(self):
+    def action_close_mandate(self) -> bool:
         outcome = super().action_close_mandate()
         self._archive_linked_sdd_tokens()
         return outcome
 
-    def action_revoke_mandate(self):
+    def action_revoke_mandate(self) -> bool:
         outcome = super().action_revoke_mandate()
         self._archive_linked_sdd_tokens()
         return outcome

@@ -55,7 +55,7 @@ class AccountPayment(models.Model):
                 )
         return super().write(vals)
 
-    def button_open_batch_payment(self):
+    def button_open_batch_payment(self) -> dict | bool:
         self.ensure_one()
         return (
             _single_form_action(
@@ -107,7 +107,7 @@ class AccountPayment(models.Model):
         ]
         return [msg for failed, msg in rules if failed]
 
-    def create_batch_payment(self):
+    def create_batch_payment(self) -> dict:
         if not self:
             raise UserError(_("Select at least one payment to create a batch."))
         issues = self._collect_batch_creation_issues()

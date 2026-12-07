@@ -59,13 +59,13 @@
         </t>
     </template>
 
-    <record id="action_print_batch_payment" model="ir.actions.report">
+    <record model="ir.actions.report" id="action_print_batch_payment">
         <field name="name">Batch Payment Summary</field>
         <field name="model" eval="'account.batch.payment'"/>
         <field name="report_type" eval="'qweb-pdf'"/>
         <field name="report_name">account_batch_payment.print_batch_payment_template</field>
         <field name="print_report_name">'Batch_' + (object.name or '').replace('/', '_')</field>
-        <field name="binding_model_id" ref="model_account_batch_payment"/>
+        <field ref="model_account_batch_payment" name="binding_model_id"/>
         <field name="binding_type" eval="'report'"/>
     </record>
 </odoo>
