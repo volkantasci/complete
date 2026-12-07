@@ -3,23 +3,23 @@
 <odoo>
     <!-- Send by Email Wizard -->
     <record model="ir.ui.view" id="view_request_appraisal_form">
-        <field name="name">request.appraisal.form</field>
-        <field name="model">request.appraisal</field>
-        <field name="arch" type="xml">
+        <field eval="'complete.request.appraisal.form'" name="name"/>
+        <field eval="'request.appraisal'" name="model"/>
+        <field type="xml" name="arch">
             <form string="Appraisal Request">
-                <field name="appraisal_id" invisible="1"/>
-                <field name="employee_id" invisible="1"/>
-                <field name="author_id" invisible="1"/>
-                <field name="template_id" invisible="1"/>
-                <field name="render_model" invisible="1"/>
+                <field invisible="1" name="appraisal_id"/>
+                <field invisible="1" name="render_model"/>
                 <group>
-                    <field name="recipient_ids" widget="many2many_tags_email" placeholder="Select recipients..."/>
-                    <field name="subject"/>
+                    <field placeholder="Select recipients..." widget="many2many_tags_email" name="recipient_ids"/>
+                    <field string="Subject" name="subject"/>
+                    <field invisible="1" name="employee_id"/>
                 </group>
-                <field name="user_body" nolabel="1" placeholder="Optional comment..." class="o_appraisal_mail_note"/>
+                <field invisible="1" name="author_id"/>
+                <field class="o_appraisal_mail_note" placeholder="Optional comment..." nolabel="1" name="user_body"/>
+                <field invisible="1" name="template_id"/>
                 <footer>
-                    <button name="action_invite" type="object" string="Send" class="btn-primary"/>
-                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                    <button class="btn-primary" string="Send" type="object" name="action_invite"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
                 </footer>
             </form>
         </field>
@@ -27,28 +27,28 @@
 
     <!-- Launch Campaign Wizard -->
     <record model="ir.ui.view" id="view_hr_appraisal_campaign_wizard_form">
-        <field name="name">hr.appraisal.campaign.wizard.form</field>
-        <field name="model">hr.appraisal.campaign.wizard</field>
-        <field name="arch" type="xml">
+        <field eval="'complete.hr.appraisal.campaign.wizard.form'" name="name"/>
+        <field eval="'hr.appraisal.campaign.wizard'" name="model"/>
+        <field type="xml" name="arch">
             <form string="Appraisal Campaign">
-                <field name="company_id" invisible="1"/>
-                <field name="employee_autocomplete_ids" invisible="1"/>
                 <group>
-                    <field name="employee_ids" widget="many2many_tags" placeholder="All Employees"/>
-                    <field name="manager" widget="radio" groups="hr_appraisal.group_hr_appraisal_manager"/>
-                    <field name="manager_ids" widget="many2many_avatar_employee"
-                           invisible="manager != 'person'"
+                    <field invisible="1" name="company_id"/>
+                    <field placeholder="All Employees" widget="many2many_tags" name="employee_ids"/>
+                    <field invisible="1" name="employee_autocomplete_ids"/>
+                    <field groups="hr_appraisal.group_hr_appraisal_manager" widget="radio" name="manager"/>
+                    <field groups="hr_appraisal.group_hr_appraisal_manager"
                            required="manager == 'person'"
-                           groups="hr_appraisal.group_hr_appraisal_manager"/>
-                    <field name="appraisal_template_id" options="{'no_create_edit': True}"/>
-                    <field name="appraisal_date"/>
+                           invisible="manager != 'person'"
+                           widget="many2many_avatar_employee" name="manager_ids"/>
+                    <field options="{'no_create_edit': True}" name="appraisal_template_id"/>
+                    <field string="Appraisal Date" name="appraisal_date"/>
                 </group>
-                <div class="alert alert-warning o_appraisal_campaign_warning mt-2 mb-0" role="alert" invisible="not warning">
-                    <field name="warning" readonly="1" nolabel="1" class="d-block"/>
+                <div invisible="not warning" role="alert" class="alert alert-warning o_appraisal_campaign_warning mt-2 mb-0">
+                    <field class="d-block" nolabel="1" readonly="1" name="warning"/>
                 </div>
                 <footer>
-                    <button name="action_generate_appraisals" type="object" string="Schedule" class="btn-primary"/>
-                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                    <button class="btn-primary" string="Schedule" type="object" name="action_generate_appraisals"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
                 </footer>
             </form>
         </field>

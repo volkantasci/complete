@@ -118,6 +118,12 @@ class TestApprovalsUI(HttpCase):
                 if (cols.length < 5) {{
                     throw new Error("Expected 5 status columns, got " + cols.length);
                 }}
+                if (document.querySelector(".o-kanban-button-new")) {{
+                    throw new Error("My Requests Kanban should omit top-left New button");
+                }}
+                if (document.querySelector(".o_kanban_quick_add")) {{
+                    throw new Error("My Requests Kanban should omit column quick-create");
+                }}
                 console.log("test successful");
             }})().catch((err) => {{ console.error(err); throw err; }});
             """,

@@ -1,82 +1,24 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <menuitem
-        id="approvals_menu_root"
-        name="Approvals"
-        sequence="255"
-        web_icon="approvals,static/description/icon.png"
-        action="approval_category_action"
-    />
+    <!-- Root Approvals Application -->
+    <menuitem sequence="255" action="approval_category_action" web_icon="approvals,static/description/icon.png" name="Approvals" id="approvals_menu_root"/>
 
-    <menuitem
-        id="approvals_menu_dashboard"
-        name="Dashboard"
-        parent="approvals_menu_root"
-        sequence="10"
-        action="approval_category_action"
-    />
+    <!-- Dashboard -->
+    <menuitem sequence="10" action="approval_category_action" parent="approvals_menu_root" name="Dashboard" id="approvals_menu_dashboard"/>
 
-    <menuitem
-        id="approvals_menu_my_approvals"
-        name="My Approvals"
-        parent="approvals_menu_root"
-        sequence="20"
-    />
-    <menuitem
-        id="approvals_menu_my_requests"
-        name="My Requests"
-        parent="approvals_menu_my_approvals"
-        sequence="10"
-        action="approval_request_action"
-    />
+    <!-- My Approvals -->
+    <menuitem sequence="20" parent="approvals_menu_root" name="My Approvals" id="approvals_menu_my_approvals"/>
+    <menuitem sequence="10" action="approval_request_action" parent="approvals_menu_my_approvals" name="My Requests" id="approvals_menu_my_requests"/>
 
-    <menuitem
-        id="approvals_menu_manager"
-        name="Manager"
-        parent="approvals_menu_root"
-        sequence="30"
-    />
-    <menuitem
-        id="approvals_menu_to_review"
-        name="Approvals to Review"
-        parent="approvals_menu_manager"
-        sequence="10"
-        action="approval_request_action_to_review"
-    />
-    <menuitem
-        id="approvals_menu_all_approvals"
-        name="All Approvals"
-        parent="approvals_menu_manager"
-        sequence="20"
-        action="approval_request_action_all"
-    />
+    <!-- Manager Queues -->
+    <menuitem sequence="30" parent="approvals_menu_root" name="Manager" id="approvals_menu_manager"/>
+    <menuitem sequence="10" action="approval_request_action_to_review" parent="approvals_menu_manager" name="Approvals to Review" id="approvals_menu_to_review"/>
+    <menuitem sequence="20" action="approval_request_action_all" parent="approvals_menu_manager" name="All Approvals" id="approvals_menu_all_approvals"/>
 
-    <menuitem
-        id="approvals_menu_config"
-        name="Configuration"
-        parent="approvals_menu_root"
-        sequence="40"
-        groups="approvals.group_approval_manager"
-    />
-    <menuitem
-        id="approvals_menu_config_categories"
-        name="Approval Categories"
-        parent="approvals_menu_config"
-        sequence="10"
-        action="approval_category_action_config"
-    />
-    <menuitem
-        id="approvals_menu_config_products_group"
-        name="Products"
-        parent="approvals_menu_config"
-        sequence="20"
-    />
-    <menuitem
-        id="approvals_menu_config_products"
-        name="Products"
-        parent="approvals_menu_config_products_group"
-        sequence="10"
-        action="approval_product_template_action"
-    />
+    <!-- Configuration -->
+    <menuitem sequence="40" groups="approvals.group_approval_manager" parent="approvals_menu_root" name="Configuration" id="approvals_menu_config"/>
+    <menuitem sequence="10" action="approval_category_action_config" parent="approvals_menu_config" name="Approval Categories" id="approvals_menu_config_categories"/>
+    <menuitem sequence="20" parent="approvals_menu_config" name="Products" id="approvals_menu_config_products_group"/>
+    <menuitem sequence="10" action="approval_product_template_action" parent="approvals_menu_config_products_group" name="Products" id="approvals_menu_config_products"/>
 </odoo>

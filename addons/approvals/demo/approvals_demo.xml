@@ -4,229 +4,229 @@
     <data noupdate="1">
         <!-- Demo Partner & Products -->
         <record model="res.partner" id="partner_approvals_vendor">
-            <field name="name" eval="'Northwind Advisory'"/>
-            <field name="is_company" eval="True"/>
-            <field name="email" eval="'contracts@northwind-advisory.example'"/>
-            <field name="phone" eval="'+41 44 555 0192'"/>
+            <field eval="True" name="is_company"/>
+            <field eval="'Northwind Advisory'" name="name"/>
+            <field eval="'+41 44 555 0192'" name="phone"/>
+            <field eval="'contracts@northwind-advisory.example'" name="email"/>
         </record>
 
         <record model="product.product" id="product_demo_display_stand">
-            <field name="name" eval="'Portable Display Stand'"/>
-            <field name="default_code" eval="'EQ-104'"/>
-            <field name="description_purchase" eval="'Portable Display Stand (Folding Frame)'"/>
-            <field name="purchase_ok" eval="True"/>
-            <field name="sale_ok" eval="False"/>
+            <field eval="'EQ-104'" name="default_code"/>
+            <field eval="'Portable Display Stand'" name="name"/>
+            <field eval="'Portable Display Stand (Folding Frame)'" name="description_purchase"/>
+            <field eval="False" name="sale_ok"/>
+            <field eval="True" name="purchase_ok"/>
         </record>
 
         <record model="product.product" id="product_demo_storage_case">
-            <field name="name" eval="'Rolling Equipment Cabinet'"/>
-            <field name="default_code" eval="'EQ-208'"/>
-            <field name="description_purchase" eval="'Rolling Equipment Cabinet (Lockable)'"/>
-            <field name="purchase_ok" eval="True"/>
-            <field name="sale_ok" eval="False"/>
+            <field eval="'EQ-208'" name="default_code"/>
+            <field eval="'Rolling Equipment Cabinet'" name="name"/>
+            <field eval="'Rolling Equipment Cabinet (Lockable)'" name="description_purchase"/>
+            <field eval="False" name="sale_ok"/>
+            <field eval="True" name="purchase_ok"/>
         </record>
 
         <record model="product.product" id="product_demo_measurement_kit">
-            <field name="name" eval="'Laser Measurement Toolkit'"/>
-            <field name="default_code" eval="'TL-019'"/>
-            <field name="description_purchase" eval="'Laser Measurement Toolkit with Tripod'"/>
-            <field name="purchase_ok" eval="True"/>
-            <field name="sale_ok" eval="False"/>
+            <field eval="'TL-019'" name="default_code"/>
+            <field eval="'Laser Measurement Toolkit'" name="name"/>
+            <field eval="'Laser Measurement Toolkit with Tripod'" name="description_purchase"/>
+            <field eval="False" name="sale_ok"/>
+            <field eval="True" name="purchase_ok"/>
         </record>
 
         <!-- Demo Users (isolated so other modules' HR hierarchies remain untouched) -->
         <record model="res.users" id="user_approvals_reviewer">
-            <field name="name" eval="'Nadia Mercer'"/>
-            <field name="login" eval="'nadia.mercer@approvals.example'"/>
-            <field name="email" eval="'nadia.mercer@approvals.example'"/>
-            <field name="company_id" ref="base.main_company"/>
-            <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
-            <field name="group_ids" eval="[Command.set([ref('base.group_user'), ref('approvals.group_approval_user')])]"/>
+            <field eval="'nadia.mercer@approvals.example'" name="login"/>
+            <field eval="'Nadia Mercer'" name="name"/>
+            <field eval="'nadia.mercer@approvals.example'" name="email"/>
+            <field ref="base.main_company" name="company_id"/>
+            <field eval="[Command.set([ref('base.main_company')])]" name="company_ids"/>
+            <field eval="[Command.set([ref('base.group_user'), ref('approvals.group_approval_user')])]" name="group_ids"/>
         </record>
 
         <record model="res.users" id="user_approvals_requester">
-            <field name="name" eval="'Devon Brooks'"/>
-            <field name="login" eval="'devon.brooks@approvals.example'"/>
-            <field name="email" eval="'devon.brooks@approvals.example'"/>
-            <field name="company_id" ref="base.main_company"/>
-            <field name="company_ids" eval="[Command.set([ref('base.main_company')])]"/>
-            <field name="group_ids" eval="[Command.set([ref('base.group_user')])]"/>
+            <field eval="'devon.brooks@approvals.example'" name="login"/>
+            <field eval="'Devon Brooks'" name="name"/>
+            <field eval="'devon.brooks@approvals.example'" name="email"/>
+            <field ref="base.main_company" name="company_id"/>
+            <field eval="[Command.set([ref('base.main_company')])]" name="company_ids"/>
+            <field eval="[Command.set([ref('base.group_user')])]" name="group_ids"/>
         </record>
 
         <record model="hr.employee" id="employee_approvals_requester">
-            <field name="name" eval="'Devon Brooks'"/>
-            <field name="user_id" ref="user_approvals_requester"/>
-            <field name="parent_id" ref="hr.employee_admin"/>
-            <field name="company_id" ref="base.main_company"/>
-            <field name="work_email" eval="'devon.brooks@approvals.example'"/>
-            <field name="job_title" eval="'Operations Analyst'"/>
+            <field ref="user_approvals_requester" name="user_id"/>
+            <field ref="hr.employee_admin" name="parent_id"/>
+            <field ref="base.main_company" name="company_id"/>
+            <field eval="'Devon Brooks'" name="name"/>
+            <field eval="'Operations Analyst'" name="job_title"/>
+            <field eval="'devon.brooks@approvals.example'" name="work_email"/>
         </record>
 
         <!-- Configure Contract Approval with default approvers & minimum 2 -->
         <record model="approval.category.approver" id="cat_approver_contract_admin">
-            <field name="category_id" ref="approval_category_data_contract_approval"/>
-            <field name="user_id" ref="base.user_admin"/>
-            <field name="required" eval="True"/>
+            <field eval="True" name="required"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="approval_category_data_contract_approval" name="category_id"/>
         </record>
         <record model="approval.category.approver" id="cat_approver_contract_reviewer">
-            <field name="category_id" ref="approval_category_data_contract_approval"/>
-            <field name="user_id" ref="user_approvals_reviewer"/>
-            <field name="required" eval="False"/>
+            <field eval="False" name="required"/>
+            <field ref="user_approvals_reviewer" name="user_id"/>
+            <field ref="approval_category_data_contract_approval" name="category_id"/>
         </record>
         <record model="approval.category" id="approval_category_data_contract_approval">
-            <field name="approval_minimum" eval="2"/>
+            <field eval="2" name="approval_minimum"/>
         </record>
 
         <!-- 1. Draft request with Product Lines and attached PDF (owned by Admin) -->
         <record model="approval.request" id="approval_request_demo_draft">
-            <field name="name" eval="'Meeting Wing Display Setup'"/>
-            <field name="category_id" ref="approval_category_data_borrow_items"/>
-            <field name="request_owner_id" ref="base.user_admin"/>
-            <field name="date_start" eval="'2026-12-10 10:00:00'"/>
-            <field name="date_end" eval="'2026-12-18 18:00:00'"/>
-            <field name="reason" type="html"><p>Temporary hardware loan for the year-end product briefing sessions in the main wing.</p></field>
+            <field ref="base.user_admin" name="request_owner_id"/>
+            <field ref="approval_category_data_borrow_items" name="category_id"/>
+            <field eval="'Meeting Wing Display Setup'" name="name"/>
+            <field eval="'2026-12-10 10:00:00'" name="date_start"/>
+            <field eval="'2026-12-18 18:00:00'" name="date_end"/>
+            <field type="html" name="reason"><p>Temporary hardware loan for the year-end product briefing sessions in the main wing.</p></field>
         </record>
         <record model="approval.approver" id="approval_approver_demo_draft_reviewer">
-            <field name="request_id" ref="approval_request_demo_draft"/>
-            <field name="user_id" ref="user_approvals_reviewer"/>
-            <field name="required" eval="True"/>
+            <field eval="True" name="required"/>
+            <field ref="user_approvals_reviewer" name="user_id"/>
+            <field ref="approval_request_demo_draft" name="request_id"/>
         </record>
         <record model="approval.product.line" id="approval_pline_demo_draft_1">
-            <field name="approval_request_id" ref="approval_request_demo_draft"/>
-            <field name="product_id" ref="product_demo_display_stand"/>
-            <field name="quantity" eval="2.0"/>
+            <field eval="2.0" name="quantity"/>
+            <field ref="product_demo_display_stand" name="product_id"/>
+            <field ref="approval_request_demo_draft" name="approval_request_id"/>
         </record>
         <record model="approval.product.line" id="approval_pline_demo_draft_2">
-            <field name="approval_request_id" ref="approval_request_demo_draft"/>
-            <field name="product_id" ref="product_demo_storage_case"/>
-            <field name="quantity" eval="1.0"/>
+            <field eval="1.0" name="quantity"/>
+            <field ref="product_demo_storage_case" name="product_id"/>
+            <field ref="approval_request_demo_draft" name="approval_request_id"/>
         </record>
         <record model="ir.attachment" id="approval_attachment_demo_draft">
-            <field name="name" eval="'Equipment_Checkout_Checklist.pdf'"/>
-            <field name="res_model" eval="'approval.request'"/>
-            <field name="res_id" ref="approval_request_demo_draft"/>
-            <field name="mimetype" eval="'application/pdf'"/>
-            <field name="raw" type="bytes" file="approvals/demo/equipment_checklist.pdf"/>
+            <field eval="'approval.request'" name="res_model"/>
+            <field ref="approval_request_demo_draft" name="res_id"/>
+            <field eval="'application/pdf'" name="mimetype"/>
+            <field eval="'Equipment_Checkout_Checklist.pdf'" name="name"/>
+            <field file="approvals/demo/equipment_checklist.pdf" type="bytes" name="raw"/>
         </record>
         <record model="approval.request" id="approval_request_demo_draft">
-            <field name="message_main_attachment_id" ref="approval_attachment_demo_draft"/>
+            <field ref="approval_attachment_demo_draft" name="message_main_attachment_id"/>
         </record>
 
         <!-- 2. Submitted Contract Approval (CNT-00001) with PDF preview & parallel activities -->
         <record model="approval.request" id="approval_request_demo_contract">
-            <field name="name" eval="'New'"/>
-            <field name="category_id" ref="approval_category_data_contract_approval"/>
-            <field name="request_owner_id" ref="user_approvals_requester"/>
-            <field name="partner_id" ref="partner_approvals_vendor"/>
-            <field name="amount" eval="14500.0"/>
-            <field name="reference" eval="'AGR-2026-041'"/>
-            <field name="reason" type="html"><p>Annual advisory retainer covering security review workshops and quarterly audits.</p></field>
+            <field ref="user_approvals_requester" name="request_owner_id"/>
+            <field ref="approval_category_data_contract_approval" name="category_id"/>
+            <field ref="partner_approvals_vendor" name="partner_id"/>
+            <field eval="'New'" name="name"/>
+            <field eval="14500.0" name="amount"/>
+            <field eval="'AGR-2026-041'" name="reference"/>
+            <field type="html" name="reason"><p>Annual advisory retainer covering security review workshops and quarterly audits.</p></field>
         </record>
         <record model="ir.attachment" id="approval_attachment_demo_contract">
-            <field name="name" eval="'Service_Agreement_Brief.pdf'"/>
-            <field name="res_model" eval="'approval.request'"/>
-            <field name="res_id" ref="approval_request_demo_contract"/>
-            <field name="mimetype" eval="'application/pdf'"/>
-            <field name="raw" type="bytes" file="approvals/demo/service_agreement_brief.pdf"/>
+            <field eval="'approval.request'" name="res_model"/>
+            <field ref="approval_request_demo_contract" name="res_id"/>
+            <field eval="'application/pdf'" name="mimetype"/>
+            <field eval="'Service_Agreement_Brief.pdf'" name="name"/>
+            <field file="approvals/demo/service_agreement_brief.pdf" type="bytes" name="raw"/>
         </record>
         <record model="approval.request" id="approval_request_demo_contract">
-            <field name="message_main_attachment_id" ref="approval_attachment_demo_contract"/>
+            <field ref="approval_attachment_demo_contract" name="message_main_attachment_id"/>
         </record>
-        <function model="approval.request" name="action_confirm" eval="[[ref('approval_request_demo_contract')]]"/>
+        <function eval="[[ref('approval_request_demo_contract')]]" name="action_confirm" model="approval.request"/>
 
         <!-- 3. Submitted Borrow Items request awaiting Admin review -->
         <record model="approval.request" id="approval_request_demo_borrow_pending">
-            <field name="name" eval="'Field Measurement Kit Loan'"/>
-            <field name="category_id" ref="approval_category_data_borrow_items"/>
-            <field name="request_owner_id" ref="base.user_demo"/>
-            <field name="date_start" eval="'2026-12-12 09:00:00'"/>
-            <field name="date_end" eval="'2026-12-15 17:00:00'"/>
-            <field name="reason" type="html"><p>Needed for warehouse bay layout checks during the December inventory audit.</p></field>
+            <field ref="base.user_demo" name="request_owner_id"/>
+            <field ref="approval_category_data_borrow_items" name="category_id"/>
+            <field eval="'Field Measurement Kit Loan'" name="name"/>
+            <field eval="'2026-12-12 09:00:00'" name="date_start"/>
+            <field eval="'2026-12-15 17:00:00'" name="date_end"/>
+            <field type="html" name="reason"><p>Needed for warehouse bay layout checks during the December inventory audit.</p></field>
         </record>
         <record model="approval.approver" id="approval_approver_demo_borrow_admin">
-            <field name="request_id" ref="approval_request_demo_borrow_pending"/>
-            <field name="user_id" ref="base.user_admin"/>
-            <field name="required" eval="True"/>
+            <field eval="True" name="required"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="approval_request_demo_borrow_pending" name="request_id"/>
         </record>
         <record model="approval.product.line" id="approval_pline_demo_borrow_1">
-            <field name="approval_request_id" ref="approval_request_demo_borrow_pending"/>
-            <field name="product_id" ref="product_demo_measurement_kit"/>
-            <field name="quantity" eval="1.0"/>
+            <field eval="1.0" name="quantity"/>
+            <field ref="product_demo_measurement_kit" name="product_id"/>
+            <field ref="approval_request_demo_borrow_pending" name="approval_request_id"/>
         </record>
-        <function model="approval.request" name="action_confirm" eval="[[ref('approval_request_demo_borrow_pending')]]"/>
+        <function eval="[[ref('approval_request_demo_borrow_pending')]]" name="action_confirm" model="approval.request"/>
 
         <!-- 4. Submitted Business Trip owned by Admin (shows under My Requests -> Submitted) -->
         <record model="approval.request" id="approval_request_demo_trip_pending">
-            <field name="name" eval="'Quarterly Summit in Munich'"/>
-            <field name="category_id" ref="approval_category_data_business_trip"/>
-            <field name="request_owner_id" ref="base.user_admin"/>
-            <field name="date_start" eval="'2026-12-19 08:00:00'"/>
-            <field name="date_end" eval="'2026-12-21 19:00:00'"/>
-            <field name="location" eval="'Munich, Germany'"/>
-            <field name="amount" eval="1420.0"/>
-            <field name="reason" type="html"><p>Regional partner summit covering roadmap alignment and support operations.</p></field>
+            <field ref="base.user_admin" name="request_owner_id"/>
+            <field ref="approval_category_data_business_trip" name="category_id"/>
+            <field eval="'Quarterly Summit in Munich'" name="name"/>
+            <field eval="'2026-12-19 08:00:00'" name="date_start"/>
+            <field eval="'2026-12-21 19:00:00'" name="date_end"/>
+            <field eval="'Munich, Germany'" name="location"/>
+            <field eval="1420.0" name="amount"/>
+            <field type="html" name="reason"><p>Regional partner summit covering roadmap alignment and support operations.</p></field>
         </record>
         <record model="approval.approver" id="approval_approver_demo_trip_reviewer">
-            <field name="request_id" ref="approval_request_demo_trip_pending"/>
-            <field name="user_id" ref="user_approvals_reviewer"/>
-            <field name="required" eval="True"/>
+            <field eval="True" name="required"/>
+            <field ref="user_approvals_reviewer" name="user_id"/>
+            <field ref="approval_request_demo_trip_pending" name="request_id"/>
         </record>
-        <function model="approval.request" name="action_confirm" eval="[[ref('approval_request_demo_trip_pending')]]"/>
+        <function eval="[[ref('approval_request_demo_trip_pending')]]" name="action_confirm" model="approval.request"/>
 
         <!-- 5. Approved request (decided by Admin -> shows Withdraw button for Admin) -->
         <record model="approval.request" id="approval_request_demo_approved">
-            <field name="name" eval="'Partner Architecture Workshop'"/>
-            <field name="category_id" ref="approval_category_data_business_trip"/>
-            <field name="request_owner_id" ref="base.user_demo"/>
-            <field name="date_start" eval="'2026-12-14 09:00:00'"/>
-            <field name="date_end" eval="'2026-12-17 17:00:00'"/>
-            <field name="location" eval="'Zurich, Switzerland'"/>
-            <field name="amount" eval="1850.0"/>
-            <field name="reason" type="html"><p>On-site architecture workshop with key enterprise implementation engineers.</p></field>
+            <field ref="base.user_demo" name="request_owner_id"/>
+            <field ref="approval_category_data_business_trip" name="category_id"/>
+            <field eval="'Partner Architecture Workshop'" name="name"/>
+            <field eval="'2026-12-14 09:00:00'" name="date_start"/>
+            <field eval="'2026-12-17 17:00:00'" name="date_end"/>
+            <field eval="'Zurich, Switzerland'" name="location"/>
+            <field eval="1850.0" name="amount"/>
+            <field type="html" name="reason"><p>On-site architecture workshop with key enterprise implementation engineers.</p></field>
         </record>
         <record model="approval.approver" id="approval_approver_demo_approved_admin">
-            <field name="request_id" ref="approval_request_demo_approved"/>
-            <field name="user_id" ref="base.user_admin"/>
-            <field name="required" eval="True"/>
+            <field eval="True" name="required"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="approval_request_demo_approved" name="request_id"/>
         </record>
-        <function model="approval.request" name="action_confirm" eval="[[ref('approval_request_demo_approved')]]"/>
-        <function model="approval.approver" name="action_approve" eval="[[ref('approval_approver_demo_approved_admin')]]"/>
+        <function eval="[[ref('approval_request_demo_approved')]]" name="action_confirm" model="approval.request"/>
+        <function eval="[[ref('approval_approver_demo_approved_admin')]]" name="action_approve" model="approval.approver"/>
 
         <!-- 6. Refused Payment Application (decided by Admin -> shows Withdraw button) -->
         <record model="approval.request" id="approval_request_demo_refused">
-            <field name="name" eval="'Urgent Server Deposit'"/>
-            <field name="category_id" ref="approval_category_data_payment"/>
-            <field name="request_owner_id" ref="base.user_demo"/>
-            <field name="date" eval="'2026-12-11 14:00:00'"/>
-            <field name="partner_id" ref="partner_approvals_vendor"/>
-            <field name="amount" eval="6400.0"/>
-            <field name="reference" eval="'INV-2026-908'"/>
-            <field name="reason" type="html"><p>Advance wire deposit requested ahead of the finalized hardware quotation.</p></field>
+            <field ref="base.user_demo" name="request_owner_id"/>
+            <field ref="approval_category_data_payment" name="category_id"/>
+            <field ref="partner_approvals_vendor" name="partner_id"/>
+            <field eval="'Urgent Server Deposit'" name="name"/>
+            <field eval="'2026-12-11 14:00:00'" name="date"/>
+            <field eval="6400.0" name="amount"/>
+            <field eval="'INV-2026-908'" name="reference"/>
+            <field type="html" name="reason"><p>Advance wire deposit requested ahead of the finalized hardware quotation.</p></field>
         </record>
         <record model="approval.approver" id="approval_approver_demo_refused_admin">
-            <field name="request_id" ref="approval_request_demo_refused"/>
-            <field name="user_id" ref="base.user_admin"/>
-            <field name="required" eval="True"/>
+            <field eval="True" name="required"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field ref="approval_request_demo_refused" name="request_id"/>
         </record>
-        <function model="approval.request" name="action_confirm" eval="[[ref('approval_request_demo_refused')]]"/>
-        <function model="approval.approver" name="action_refuse" eval="[[ref('approval_approver_demo_refused_admin')]]"/>
+        <function eval="[[ref('approval_request_demo_refused')]]" name="action_confirm" model="approval.request"/>
+        <function eval="[[ref('approval_approver_demo_refused_admin')]]" name="action_refuse" model="approval.approver"/>
 
         <!-- 7. Canceled Car Rental owned by Admin (shows Back To Draft button) -->
         <record model="approval.request" id="approval_request_demo_canceled">
-            <field name="name" eval="'Regional Visit Rental Sedan'"/>
-            <field name="category_id" ref="approval_category_data_car_rental"/>
-            <field name="request_owner_id" ref="base.user_admin"/>
-            <field name="date_start" eval="'2026-12-22 09:00:00'"/>
-            <field name="date_end" eval="'2026-12-23 18:00:00'"/>
-            <field name="location" eval="'Basel, Switzerland'"/>
-            <field name="reason" type="html"><p>Field visit deferred until next quarter after customer scheduling update.</p></field>
+            <field ref="base.user_admin" name="request_owner_id"/>
+            <field ref="approval_category_data_car_rental" name="category_id"/>
+            <field eval="'Regional Visit Rental Sedan'" name="name"/>
+            <field eval="'2026-12-22 09:00:00'" name="date_start"/>
+            <field eval="'2026-12-23 18:00:00'" name="date_end"/>
+            <field eval="'Basel, Switzerland'" name="location"/>
+            <field type="html" name="reason"><p>Field visit deferred until next quarter after customer scheduling update.</p></field>
         </record>
         <record model="approval.approver" id="approval_approver_demo_canceled_reviewer">
-            <field name="request_id" ref="approval_request_demo_canceled"/>
-            <field name="user_id" ref="user_approvals_reviewer"/>
-            <field name="required" eval="True"/>
+            <field eval="True" name="required"/>
+            <field ref="user_approvals_reviewer" name="user_id"/>
+            <field ref="approval_request_demo_canceled" name="request_id"/>
         </record>
-        <function model="approval.request" name="action_confirm" eval="[[ref('approval_request_demo_canceled')]]"/>
-        <function model="approval.request" name="action_cancel" eval="[[ref('approval_request_demo_canceled')]]"/>
+        <function eval="[[ref('approval_request_demo_canceled')]]" name="action_confirm" model="approval.request"/>
+        <function eval="[[ref('approval_request_demo_canceled')]]" name="action_cancel" model="approval.request"/>
     </data>
 </odoo>
