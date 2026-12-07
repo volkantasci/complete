@@ -1,0 +1,87 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Dark theme styling for Approvals (loaded strictly via web.assets_web_dark)
+.o_approvals_dashboard_kanban {
+    .o_kanban_renderer.o_kanban_ungrouped {
+        .o_kanban_record {
+            background-color: #262a36;
+            border-color: #383c4a;
+            color: #f1f3f7;
+        }
+    }
+
+    .o_approvals_cat_media {
+        background-color: #ffffff;
+        border: 1px solid #494e5f;
+        padding: 3px;
+        border-radius: 6px;
+    }
+
+    .o_approvals_cat_title {
+        color: #f1f3f7;
+    }
+
+    .o_approvals_cat_desc {
+        color: #a9b1c2 !important;
+    }
+
+    .o_approvals_review_btn {
+        background-color: #2e3342;
+        border-color: #4a5063;
+        color: #e6e9f0;
+
+        &:hover {
+            background-color: #3a4052;
+            border-color: #5e667d;
+        }
+    }
+}
+
+.o_approvals_request_kanban {
+    .o_approvals_req_media {
+        background-color: #ffffff;
+        border: 1px solid #494e5f;
+        padding: 3px;
+        border-radius: 6px;
+    }
+
+    .o_approvals_req_title {
+        color: #f1f3f7;
+    }
+}
+
+.o_approvals_request_form,
+.o_approvals_category_form {
+    .o_approvals_req_avatar,
+    .o_approvals_cat_avatar {
+        background-color: #ffffff;
+        border: 1px solid #494e5f;
+        padding: 3px;
+        border-radius: 6px;
+    }
+
+    .o_attachment_preview {
+        border-left: 1px solid #383c4a;
+    }
+}
+
+.o_approvals_category_form {
+    .o_approvals_radio_matrix {
+        .form-check-input:checked {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+        }
+    }
+}
+
+.o_approvals_activity_actions {
+    .o_approvals_act_approve,
+    .o_approvals_act_refuse {
+        color: #e6e9f0;
+
+        &:hover {
+            color: #ffffff;
+        }
+    }
+}

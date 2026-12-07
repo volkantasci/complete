@@ -123,7 +123,7 @@
         <field name="view_mode">list,form</field>
     </record>
 
-    <menuitem id="menu_complete_approvals_root" name="Approvals" sequence="58" groups="base.group_user"/>
+    <menuitem id="menu_complete_approvals_root" name="Approvals" sequence="58" active="False" groups="base.group_user"/>
     <menuitem id="menu_complete_approvals_requests" name="Requests" parent="menu_complete_approvals_root" action="action_complete_approval_requests" sequence="10"/>
     <menuitem id="menu_complete_approvals_config" name="Configuration" parent="menu_complete_approvals_root" sequence="90" groups="complete_approvals.group_approvals_manager"/>
     <menuitem id="menu_complete_approvals_types" name="Approval Types" parent="menu_complete_approvals_config" action="action_complete_approval_types" sequence="10"/>

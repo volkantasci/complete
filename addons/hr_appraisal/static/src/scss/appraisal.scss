@@ -1,0 +1,358 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_hr_appraisal_kanban {
+    .o_kanban_renderer {
+        --KanbanRecord-width: 360px;
+    }
+
+    .o_appraisal_kanban_card {
+        min-height: 108px;
+        border-radius: 6px;
+
+        .o_appraisal_card_aside {
+            width: 106px;
+            min-height: 106px;
+            overflow: hidden;
+
+            .o_field_image,
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                display: block;
+            }
+        }
+
+        .ribbon {
+            z-index: 2;
+        }
+    }
+}
+
+.o_appraisal_mgr_chat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    .o_appraisal_mgr_btn {
+        border: 0;
+        padding: 0;
+        background: transparent;
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        overflow: hidden;
+        cursor: pointer;
+
+        img {
+            width: 24px;
+            height: 24px;
+            object-fit: cover;
+            display: block;
+        }
+    }
+}
+
+.o_appraisal_form {
+    &.o_form_renderer,
+    .o_form_renderer {
+        flex-direction: column !important;
+        flex-wrap: nowrap !important;
+    }
+
+    .o_form_sheet_bg {
+        flex: 0 0 auto !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .o-mail-Form-chatter,
+    .o-mail-Form-chatter.o-aside {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
+        border-left: 0 !important;
+        margin-top: 0.75rem;
+    }
+
+    .o_appraisal_sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        padding-bottom: 0 !important;
+        overflow: hidden;
+    }
+
+    .o_appraisal_form_avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 6px;
+
+        img {
+            width: 58px;
+            height: 58px;
+            object-fit: cover;
+        }
+    }
+
+    .o_appraisal_emp_name {
+        color: var(--o-action, #017e84);
+        font-weight: 400;
+    }
+
+    .o_appraisal_guidance {
+        background-color: #d1ecf1;
+        border-color: #bee5eb;
+        color: #0c5460;
+        border-radius: 6px;
+        padding: 0.85rem 2.75rem 0.85rem 1.1rem;
+    }
+
+    .o_appraisal_notebook {
+        margin-left: -32px;
+        margin-right: -32px;
+
+        > .o_notebook_headers {
+            padding-left: 32px;
+            padding-right: 32px;
+        }
+
+        .tab-content > .tab-pane[name="private_note"],
+        .tab-content > .tab-pane:not(:first-child) {
+            padding: 1.25rem 32px;
+            min-height: 280px;
+        }
+    }
+
+    .o_appraisal_split_wrap {
+        min-height: 460px;
+        border-top: 1px solid #dee2e6;
+    }
+
+    .o_appraisal_col {
+        padding: 1.15rem 1.5rem 2rem;
+        min-height: 440px;
+    }
+
+    .o_appraisal_col_header {
+        margin-bottom: 0.9rem;
+    }
+
+    .o_appraisal_col_title {
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+
+    .o_appraisal_expand_btn {
+        color: #495057;
+        text-decoration: none;
+
+        &:hover {
+            color: #017e84;
+        }
+    }
+
+    .o_appraisal_publish_bar {
+        .o_field_boolean_toggle {
+            margin-bottom: 0 !important;
+        }
+    }
+
+    .o_appraisal_blur_container {
+        min-height: 320px;
+        overflow: hidden;
+    }
+
+    .o_appraisal_blur_preview {
+        filter: blur(5px);
+        opacity: 0.3;
+    }
+
+    .o_appraisal_blur_notice {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding-top: 84px !important;
+        justify-content: flex-start !important;
+        z-index: 2;
+        color: #212529;
+        pointer-events: none;
+    }
+}
+
+.o_appraisal_col_employee {
+    background-color: #ffffff;
+}
+
+.o_appraisal_col_manager {
+    background-color: #e9ecef;
+}
+
+.o_appraisal_star_table {
+    max-width: 560px;
+
+    td {
+        padding: 0.55rem 0.75rem;
+        vertical-align: middle;
+    }
+
+    .o_appraisal_stars {
+        width: 145px;
+        letter-spacing: 2px;
+        font-size: 1rem;
+    }
+
+    .o_star_filled {
+        color: #f4c430;
+    }
+}
+
+.o_appraisal_template_form {
+    .o_form_sheet {
+        max-width: 100% !important;
+    }
+
+    .o_appraisal_tpl_box {
+        min-height: 480px;
+    }
+}
+
+.o_appraisal_plan_inputs {
+    .o_appraisal_month_input {
+        width: 44px !important;
+        min-width: 44px !important;
+        max-width: 44px !important;
+        flex: 0 0 44px !important;
+        display: inline-block !important;
+        margin: 0 4px 0 0;
+
+        input.o_input {
+            width: 44px !important;
+            min-width: 44px !important;
+            max-width: 44px !important;
+            text-align: center !important;
+            padding-left: 2px !important;
+            padding-right: 2px !important;
+        }
+    }
+}
+
+.o_appraisal_campaign_warning {
+    white-space: pre-line;
+    background-color: #fff3cd;
+    border-color: #ffe69c;
+    color: #664d03;
+}
+
+.o_appraisal_mail_note {
+    min-height: 180px;
+}
+
+.o_appraisal_popup_body {
+    min-height: 360px;
+}
+
+.o_appraisal_pie_widget {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 6px;
+    max-width: 240px;
+
+    .o_appraisal_pie_ring {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        border: 1px solid rgba(1, 126, 132, 0.25);
+    }
+
+    .o_appraisal_pie_meta {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.2;
+        text-align: left;
+        min-width: 0;
+    }
+
+    .o_appraisal_pie_parent {
+        font-size: 0.78rem;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_appraisal_pie_ratio {
+        font-size: 0.76rem;
+        color: #714b67;
+        font-weight: 600;
+    }
+}
+
+.o_appraisal_hierarchy {
+    .o_hierarchy_node_container {
+        width: 330px !important;
+        min-width: 300px;
+    }
+}
+
+.o_appraisal_hierarchy_card {
+    border-radius: 6px;
+}
+
+@media (max-width: 767.98px) {
+    .o_appraisal_form {
+        .o_appraisal_notebook {
+            margin-left: -16px;
+            margin-right: -16px;
+
+            > .o_notebook_headers {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+        }
+
+        .o_appraisal_col {
+            padding: 1rem;
+            min-height: 260px;
+        }
+
+        .o_appraisal_col_header {
+            flex-direction: column;
+            align-items: flex-start !important;
+        }
+
+        .o_appraisal_publish_bar {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+    }
+
+    .o_hr_appraisal_kanban .o_appraisal_kanban_card {
+        border-radius: 0;
+    }
+}
+
+@media print {
+    .o_main_navbar,
+    .o_control_panel,
+    .o_form_statusbar,
+    .o_appraisal_publish_bar,
+    .o_appraisal_expand_btn,
+    .o-mail-ChatterContainer {
+        display: none !important;
+    }
+
+    .o_appraisal_split_wrap {
+        display: flex !important;
+    }
+
+    .o_appraisal_col {
+        width: 50% !important;
+        break-inside: avoid;
+    }
+}

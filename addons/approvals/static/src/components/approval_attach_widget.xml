@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="approvals.ApprovalAttachWidget">
+        <button
+            type="button"
+            t-att-class="this.buttonClass"
+            t-att-disabled="this.state.uploading"
+            t-on-click="() => this.onClickTrigger()"
+        >Attach Document</button>
+        <input
+            type="file"
+            multiple="multiple"
+            class="d-none o_approvals_attach_input"
+            t-ref="this.fileInput"
+            t-on-change="(ev) => this.onFilesSelected(ev)"
+        />
+    </t>
+</templates>

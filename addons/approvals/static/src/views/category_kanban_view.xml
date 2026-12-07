@@ -1,0 +1,11 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="approvals.CategoryKanbanButtons">
+        <button
+            type="button"
+            class="btn btn-primary o_approvals_dashboard_new_btn"
+            t-on-click="() => this.onClickNewRequest()"
+        >New Request</button>
+    </t>
+</templates>

@@ -1,5 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+from __future__ import annotations
+
 from odoo.tests import TransactionCase, tagged
 
 
@@ -7,7 +9,7 @@ from odoo.tests import TransactionCase, tagged
 class TestHrAppraisalApp(TransactionCase):
     """Verify hr_appraisal replaces the CE upsell stub with Complete's AGPL-3 app."""
 
-    def test_module_metadata_is_agpl_and_installable(self):
+    def test_module_metadata_is_agpl_and_installable(self) -> None:
         module = self.env["ir.module.module"].search(
             [("name", "=", "hr_appraisal")], limit=1
         )
@@ -18,10 +20,8 @@ class TestHrAppraisalApp(TransactionCase):
         self.assertEqual(module.author, "Complete contributors")
         self.assertTrue(module.application)
 
-    def test_bundled_dependencies_and_models_are_active(self):
-        expected_deps = [
-            "complete_appraisal",
-        ]
+    def test_bundled_dependencies_and_models_are_active(self) -> None:
+        expected_deps = ["calendar", "hr_gantt", "web_hierarchy"]
         installed = set(
             self.env["ir.module.module"]
             .search([("name", "in", expected_deps), ("state", "=", "installed")])
@@ -30,9 +30,13 @@ class TestHrAppraisalApp(TransactionCase):
         self.assertEqual(installed, set(expected_deps))
 
         expected_models = [
-            "complete.appraisal.review",
-            "complete.appraisal.goal",
-            "complete.appraisal.scale",
+            "hr.appraisal",
+            "hr.appraisal.goal",
+            "hr.appraisal.goal.tag",
+            "hr.appraisal.note",
+            "hr.appraisal.template",
+            "request.appraisal",
+            "hr.appraisal.campaign.wizard",
         ]
         for model_name in expected_models:
             self.assertIn(model_name, self.env, f"Missing model {model_name}")

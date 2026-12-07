@@ -1,0 +1,389 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Employee Goals List View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_list">
+        <field name="name">hr.appraisal.goal.list</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <list js_class="goal_list_view" expand="1" sample="1">
+                <field name="name"/>
+                <field name="progression" string="Progress" widget="badge" class="text-center"
+                       decoration-success="progression == '100'"
+                       decoration-muted="progression != '100'"/>
+                <field name="employee_ids" string="Employee" widget="many2many_avatar_employee"/>
+                <field name="deadline" widget="relative_date"/>
+                <field name="manager_ids" string="Manager" widget="many2many_avatar_employee" optional="hide"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Employee Goals Kanban View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_kanban">
+        <field name="name">hr.appraisal.goal.kanban</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <kanban js_class="goal_kanban_view" default_group_by="employee_ids" class="o_hr_goal_kanban" sample="1">
+                <field name="name"/>
+                <field name="progression"/>
+                <field name="progression_display"/>
+                <field name="deadline"/>
+                <field name="tag_ids"/>
+                <field name="employee_ids"/>
+                <field name="activity_ids"/>
+                <templates>
+                    <t t-name="card" class="position-relative overflow-hidden p-3">
+                        <widget name="web_ribbon" title="Done" bg_color="text-bg-success" invisible="progression != '100'"/>
+                        <div class="fw-semibold fs-6 pe-4 mb-1">
+                            <field name="name"/>
+                        </div>
+                        <div class="small text-muted mb-1" t-if="record.progression.raw_value !== '100'">
+                            Progress: <field name="progression_display"/>
+                        </div>
+                        <div class="mb-2" t-if="record.tag_ids.raw_value.length">
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </div>
+                        <footer class="d-flex align-items-center justify-content-between mt-auto pt-1 border-0">
+                            <span class="small text-muted">
+                                <field name="deadline"/>
+                            </span>
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <field name="employee_ids" widget="many2many_avatar_employee"/>
+                            </div>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Employee Goal Form View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_form">
+        <field name="name">hr.appraisal.goal.form</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <form string="Goal" js_class="appraisal_goal_delete_form" class="o_appraisal_goal_form">
+                <field name="active" invisible="1"/>
+                <field name="has_edit_right" invisible="1"/>
+                <field name="is_manager" invisible="1"/>
+                <field name="employee_autocomplete_ids" invisible="1"/>
+                <field name="template_goal_id" invisible="1"/>
+                <field name="parent_id" invisible="1"/>
+                <field name="child_count" invisible="1"/>
+                <field name="number_of_sibling_goals" invisible="1"/>
+                <field name="number_of_completed_sibling_goals" invisible="1"/>
+                <header>
+                    <button name="action_confirm" type="object" string="Mark as Done" class="btn-primary"
+                            invisible="progression == '100' or child_count &gt; 0 or not has_edit_right"/>
+                    <button name="action_save_as_template" type="object" string="Save as Template" class="btn-secondary"
+                            groups="hr_appraisal.group_hr_appraisal_user"
+                            invisible="template_goal_id or not employee_ids"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_goal_template" type="object" class="oe_stat_button o_appraisal_pie_btn"
+                                invisible="not parent_id">
+                            <field name="sibling_goals_ratio" widget="appraisal_percentpie"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title mb-3">
+                        <h1>
+                            <field name="name" placeholder="e.g. Complete quarterly architecture review"
+                                   readonly="not has_edit_right"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_ids" string="Employee" widget="many2many_avatar_employee"
+                                   domain="[('id', 'in', employee_autocomplete_ids)]"
+                                   readonly="not has_edit_right"/>
+                            <field name="progression" string="Progress" widget="badges_selection"
+                                   invisible="child_count &gt; 0"
+                                   readonly="not has_edit_right"/>
+                            <field name="progression_display" string="Progress" readonly="1"
+                                   invisible="child_count == 0"/>
+                        </group>
+                        <group>
+                            <field name="manager_ids" string="Manager" widget="many2many_avatar_employee"
+                                   readonly="not has_edit_right"/>
+                            <field name="deadline" readonly="not has_edit_right"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"
+                                   readonly="not has_edit_right"/>
+                        </group>
+                    </group>
+                    <div class="mt-3">
+                        <label for="description" string="Description" class="fw-semibold mb-2"/>
+                        <field name="description" nolabel="1" placeholder="Describe expected outcomes and verification criteria..."
+                               readonly="not has_edit_right"/>
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Employee Goal Graph View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_graph">
+        <field name="name">hr.appraisal.goal.graph</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <graph string="Goals Overview" type="bar" sample="1">
+                <field name="progression"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Goal Template Hierarchy View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_hierarchy">
+        <field name="name">hr.appraisal.goal.hierarchy</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <hierarchy child_field="child_ids" draggable="1" class="o_appraisal_hierarchy">
+                <field name="name"/>
+                <field name="usual_duration_month"/>
+                <field name="tag_ids"/>
+                <field name="progression_display"/>
+                <field name="employee_ids"/>
+                <templates>
+                    <t t-name="hierarchy-box">
+                        <div class="o_appraisal_hierarchy_card p-3 d-flex flex-column gap-1">
+                            <div class="fw-semibold fs-6 text-body mb-1">
+                                <field name="name" class="fw-semibold d-block"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small" t-if="!record.employee_ids.raw_value.length">
+                                <span class="text-muted">Expected Time:</span>
+                                <span><field name="usual_duration_month"/> months</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small" t-else="">
+                                <span class="text-muted">Progress:</span>
+                                <span class="fw-semibold"><field name="progression_display"/></span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small flex-wrap" t-if="record.tag_ids.raw_value.length">
+                                <span class="text-muted">Tags:</span>
+                                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </hierarchy>
+        </field>
+    </record>
+
+    <!-- Goal Template List View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_template_list">
+        <field name="name">hr.appraisal.goal.template.list</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="priority" eval="90"/>
+        <field name="arch" type="xml">
+            <list js_class="appraisal_goal_delete_list" string="Goals Template">
+                <field name="name"/>
+                <field name="parent_id"/>
+                <field name="usual_duration_month" string="Expected Time (Months)"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Goal Template Form View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_template_form">
+        <field name="name">hr.appraisal.goal.template.form</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="priority" eval="90"/>
+        <field name="arch" type="xml">
+            <form string="Goal Template" js_class="appraisal_goal_delete_form">
+                <field name="active" invisible="1"/>
+                <header>
+                    <button name="action_select_employees" type="object" string="Generate Goals" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title mb-3">
+                        <h1><field name="name" placeholder="Goal template title..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="parent_id" domain="[('employee_ids', '=', False), ('id', '!=', id)]"/>
+                            <field name="usual_duration_month" string="Expected Time (Months)"/>
+                        </group>
+                        <group>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" nolabel="1" placeholder="Write template guidance..."/>
+                        </page>
+                        <page string="Sub-goals" name="children">
+                            <field name="child_ids" context="{'goal_is_template': True, 'default_parent_id': id}">
+                                <list editable="bottom">
+                                    <field name="name"/>
+                                    <field name="usual_duration_month" string="Months"/>
+                                    <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Open Library Picker List View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_library_list">
+        <field name="name">hr.appraisal.goal.library.list</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="priority" eval="95"/>
+        <field name="arch" type="xml">
+            <list js_class="goal_library_list" string="Goals Template Library" create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="usual_duration_month" string="Expected Time (Months)"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <button name="action_select_employees" type="object" string="Assign" class="btn-primary btn-sm"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Employee Selection Modal Views for Library Instantiation -->
+    <record model="ir.ui.view" id="view_hr_employee_selection_list">
+        <field name="name">hr.employee.goal.selection.list</field>
+        <field name="model">hr.employee</field>
+        <field name="priority" eval="90"/>
+        <field name="arch" type="xml">
+            <list js_class="hr_employee_selection_list" string="Select Employees" create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_hr_employee_public_selection_list">
+        <field name="name">hr.employee.public.goal.selection.list</field>
+        <field name="model">hr.employee.public</field>
+        <field name="priority" eval="90"/>
+        <field name="arch" type="xml">
+            <list js_class="hr_employee_selection_list" string="Select Employees" create="0" edit="0" delete="0">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="job_title"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Goals Search View -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_search">
+        <field name="name">hr.appraisal.goal.search</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="arch" type="xml">
+            <search string="Search Goals">
+                <field name="name" string="Goal or Employee" filter_domain="['|', ('name', 'ilike', self), ('employee_ids.name', 'ilike', self)]"/>
+                <field name="manager_ids" string="Manager"/>
+                <field name="department_ids" string="Department"/>
+                <field name="job_ids" string="Job Position" groups="hr.group_hr_user"/>
+                <field name="tag_ids" string="Tags"/>
+                <filter name="my_goals" string="My Goals" domain="[('employee_ids.user_id', 'in', [uid])]"/>
+                <filter name="my_team" string="My Team" domain="[('manager_ids.user_id', 'in', [uid])]" groups="hr_appraisal.group_hr_appraisal_user"/>
+                <separator/>
+                <filter name="in_progress" string="In Progress" domain="[('progression', '!=', '100')]"/>
+                <filter name="done" string="Done" domain="[('progression', '=', '100')]"/>
+                <filter name="late" string="Late" domain="[('progression', '!=', '100'), ('deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="filter_deadline" string="Deadline" date="deadline"/>
+                <group>
+                    <filter name="group_deadline" string="Deadline" context="{'group_by': 'deadline'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_ids'}"/>
+                    <filter name="group_manager" string="Manager" context="{'group_by': 'manager_ids'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_ids'}"/>
+                    <filter name="group_job" string="Job Position" context="{'group_by': 'job_ids'}" groups="hr.group_hr_user"/>
+                    <filter name="group_tags" string="Tags" context="{'group_by': 'tag_ids'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Actions for Goals & Library -->
+    <record model="ir.actions.act_window" id="action_hr_appraisal_goal">
+        <field name="name">Goals</field>
+        <field name="res_model">hr.appraisal.goal</field>
+        <field name="view_mode">list,kanban,graph,form</field>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_hr_appraisal_goal_list')}),
+            Command.create({'view_mode': 'kanban', 'view_id': ref('view_hr_appraisal_goal_kanban')}),
+            Command.create({'view_mode': 'graph', 'view_id': ref('view_hr_appraisal_goal_graph')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('view_hr_appraisal_goal_form')}),
+        ]"/>
+        <field name="domain">[('employee_ids', '!=', False), ('child_ids', '=', False)]</field>
+        <field name="context">{'search_default_group_employee': 1}</field>
+        <field name="search_view_id" ref="view_hr_appraisal_goal_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first employee goal</p>
+            <p>Assign objectives directly or launch a structured tree from the Goal Library.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_hr_appraisal_goal_template">
+        <field name="name">Goals Template</field>
+        <field name="res_model">hr.appraisal.goal</field>
+        <field name="view_mode">list,hierarchy,form</field>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_hr_appraisal_goal_template_list')}),
+            Command.create({'view_mode': 'hierarchy', 'view_id': ref('view_hr_appraisal_goal_hierarchy')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('view_hr_appraisal_goal_template_form')}),
+        ]"/>
+        <field name="domain">[('employee_ids', '=', False)]</field>
+        <field name="context">{'goal_is_template': True}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_hr_appraisal_goal_library_modal">
+        <field name="name">Goals Template Library</field>
+        <field name="res_model">hr.appraisal.goal</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_hr_appraisal_goal_library_list"/>
+        <field name="domain">[('employee_ids', '=', False)]</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Batch Contextual Actions on Goals -->
+    <record model="ir.actions.server" id="action_server_goal_save_template">
+        <field name="name">Save as template</field>
+        <field name="model_id" ref="model_hr_appraisal_goal"/>
+        <field name="binding_model_id" ref="model_hr_appraisal_goal"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="group_ids" eval="[Command.set([ref('group_hr_appraisal_user')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_save_as_template()</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_server_goal_mark_done">
+        <field name="name">Mark as Done</field>
+        <field name="model_id" ref="model_hr_appraisal_goal"/>
+        <field name="binding_model_id" ref="model_hr_appraisal_goal"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">records.action_confirm()</field>
+    </record>
+
+    <!-- Goal Tags List & Action -->
+    <record model="ir.ui.view" id="view_hr_appraisal_goal_tag_list">
+        <field name="name">hr.appraisal.goal.tag.list</field>
+        <field name="model">hr.appraisal.goal.tag</field>
+        <field name="arch" type="xml">
+            <list string="Goal Tags" editable="bottom">
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_hr_appraisal_goal_tag">
+        <field name="name">Tags</field>
+        <field name="res_model">hr.appraisal.goal.tag</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,96 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_hr_appraisal_root"
+              name="Appraisals"
+              sequence="190"
+              web_icon="base,static/img/icons/hr_appraisal.png"
+              groups="base.group_user"/>
+
+    <menuitem id="menu_hr_appraisal_main"
+              name="Appraisals"
+              parent="menu_hr_appraisal_root"
+              action="action_hr_appraisal"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_appraisal_goals"
+              name="Goals"
+              parent="menu_hr_appraisal_root"
+              action="action_hr_appraisal_goal"
+              sequence="2"/>
+
+    <menuitem id="menu_hr_appraisal_reporting"
+              name="Reporting"
+              parent="menu_hr_appraisal_root"
+              groups="hr_appraisal.group_hr_appraisal_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_hr_appraisal_analysis"
+              name="Appraisal Analysis"
+              parent="menu_hr_appraisal_reporting"
+              action="action_hr_appraisal_analysis"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_appraisal_configuration"
+              name="Configuration"
+              parent="menu_hr_appraisal_root"
+              groups="hr_appraisal.group_hr_appraisal_user"
+              sequence="99"/>
+
+    <menuitem id="menu_hr_appraisal_settings"
+              name="Settings"
+              parent="menu_hr_appraisal_configuration"
+              action="action_hr_appraisal_settings"
+              groups="base.group_system"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_appraisal_templates"
+              name="Appraisal Templates"
+              parent="menu_hr_appraisal_configuration"
+              action="action_hr_appraisal_template"
+              groups="hr_appraisal.group_hr_appraisal_user"
+              sequence="10"/>
+
+    <menuitem id="menu_hr_appraisal_notes"
+              name="Evaluation Scale"
+              parent="menu_hr_appraisal_configuration"
+              action="action_hr_appraisal_note"
+              groups="hr_appraisal.group_hr_appraisal_manager"
+              sequence="20"/>
+
+    <menuitem id="menu_hr_appraisal_config_goals"
+              name="Goals"
+              parent="menu_hr_appraisal_configuration"
+              groups="hr_appraisal.group_hr_appraisal_user"
+              sequence="30"/>
+
+    <menuitem id="menu_hr_appraisal_goal_library"
+              name="Library"
+              parent="menu_hr_appraisal_config_goals"
+              action="action_hr_appraisal_goal_template"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_appraisal_goal_tags"
+              name="Tags"
+              parent="menu_hr_appraisal_config_goals"
+              action="action_hr_appraisal_goal_tag"
+              sequence="2"/>
+
+    <menuitem id="menu_hr_appraisal_config_activities"
+              name="Activities"
+              parent="menu_hr_appraisal_configuration"
+              groups="hr_appraisal.group_hr_appraisal_user"
+              sequence="40"/>
+
+    <menuitem id="menu_hr_appraisal_activity_types"
+              name="Activity Types"
+              parent="menu_hr_appraisal_config_activities"
+              action="action_hr_appraisal_activity_types"
+              sequence="1"/>
+
+    <menuitem id="menu_hr_appraisal_activity_plans"
+              name="Activity Plans"
+              parent="menu_hr_appraisal_config_activities"
+              action="action_hr_appraisal_activity_plans"
+              sequence="2"/>
+</odoo>

@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="approvals.ApprovalActivityActions">
+        <span class="o_approvals_activity_actions d-inline-flex align-items-center gap-3">
+            <t t-if="this.canDecide">
+                <button
+                    type="button"
+                    class="btn btn-link text-action p-0 o_approvals_act_approve"
+                    t-att-disabled="this.state.busy"
+                    t-on-click="(ev) => this.onClickApprove(ev)"
+                >
+                    <i class="oi me-1" data-icon="check" role="img" aria-hidden="true"/>
+                    <span>Approve</span>
+                </button>
+                <button
+                    type="button"
+                    class="btn btn-link text-action p-0 o_approvals_act_refuse"
+                    t-att-disabled="this.state.busy"
+                    t-on-click="(ev) => this.onClickRefuse(ev)"
+                >
+                    <i class="oi me-1" data-icon="close" role="img" aria-hidden="true"/>
+                    <span>Refuse</span>
+                </button>
+            </t>
+        </span>
+    </t>
+</templates>

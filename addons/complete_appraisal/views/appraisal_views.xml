@@ -108,7 +108,7 @@
         <field name="view_mode">list</field>
     </record>
 
-    <menuitem id="menu_complete_appraisal_root" name="Appraisals" sequence="59" groups="base.group_user"/>
+    <menuitem id="menu_complete_appraisal_root" name="Appraisals" sequence="59" active="False" groups="base.group_user"/>
     <menuitem id="menu_complete_appraisal_reviews" name="Appraisals" parent="menu_complete_appraisal_root" action="action_complete_appraisal_reviews" sequence="10"/>
     <menuitem id="menu_complete_appraisal_config" name="Configuration" parent="menu_complete_appraisal_root" sequence="90" groups="complete_appraisal.group_appraisal_manager"/>
     <menuitem id="menu_complete_appraisal_scales" name="Rating Scales" parent="menu_complete_appraisal_config" action="action_complete_appraisal_scales" sequence="10"/>

@@ -1,0 +1,62 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_appraisal.AppraisalKanbanButtons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o-kanban-button-new')]" position="after">
+            <button t-if="this.canLaunchCampaign"
+                    type="button"
+                    class="btn btn-secondary o_appraisal_launch_campaign_btn"
+                    t-on-click="() => this.onClickLaunchCampaign()">
+                Launch Campaign
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="hr_appraisal.AppraisalListButtons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_list_button_add')]" position="after">
+            <button t-if="this.canLaunchCampaign"
+                    type="button"
+                    class="btn btn-secondary o_appraisal_launch_campaign_btn"
+                    t-on-click="() => this.onClickLaunchCampaign()">
+                Launch Campaign
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="hr_appraisal.GoalKanbanButtons" t-inherit="web.KanbanView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o-kanban-button-new')]" position="after">
+            <button type="button"
+                    class="btn btn-secondary o_appraisal_open_library_btn"
+                    t-on-click="() => this.onClickOpenLibrary()">
+                Open Library
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="hr_appraisal.GoalListButtons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_list_button_add')]" position="after">
+            <button type="button"
+                    class="btn btn-secondary o_appraisal_open_library_btn"
+                    t-on-click="() => this.onClickOpenLibrary()">
+                Open Library
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="hr_appraisal.EmployeeSelectionButtons" t-inherit="web.ListView.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_list_button_add')]" position="after">
+            <button type="button"
+                    class="btn btn-primary o_appraisal_confirm_employees_btn"
+                    t-on-click="() => this.onConfirmEmployees()">
+                Generate Goals
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="hr_appraisal.PrintCogMenuItem">
+        <DropdownItem class="'o_appraisal_print_item'" onSelected="() => this.onPrint()">
+            <i class="oi me-2" data-icon="print"/>
+            Print
+        </DropdownItem>
+    </t>
+</templates>

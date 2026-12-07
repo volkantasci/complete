@@ -1,0 +1,115 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="approval.category" id="approval_category_data_business_trip">
+            <field name="name" eval="'Business Trip'"/>
+            <field name="sequence" eval="1"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Obtain clearance before booking flights, lodging, or client travel.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_business_trip.png"/>
+            <field name="has_period" eval="'required'"/>
+            <field name="has_location" eval="'optional'"/>
+            <field name="has_amount" eval="'optional'"/>
+            <field name="has_reference" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+
+        <record model="approval.category" id="approval_category_data_borrow_items">
+            <field name="name" eval="'Borrow Items'"/>
+            <field name="sequence" eval="2"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Check out shared hardware, instruments, or office gear temporarily.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_borrow_items.png"/>
+            <field name="has_period" eval="'required'"/>
+            <field name="has_product" eval="'required'"/>
+            <field name="has_quantity" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+
+        <record model="approval.category" id="approval_category_data_general">
+            <field name="name" eval="'General Approval'"/>
+            <field name="sequence" eval="3"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Route miscellaneous internal requests for leadership review.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_general.png"/>
+            <field name="has_date" eval="'optional'"/>
+            <field name="has_reference" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+
+        <record model="approval.category" id="approval_category_data_contract_approval">
+            <field name="name" eval="'Contract Approval'"/>
+            <field name="sequence" eval="4"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Collect legal and commercial approval ahead of signing agreements.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_contract.png"/>
+            <field name="automated_sequence" eval="True"/>
+            <field name="sequence_code" eval="'CNT-'"/>
+            <field name="has_partner" eval="'required'"/>
+            <field name="has_reference" eval="'required'"/>
+            <field name="has_amount" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="manager_approval" eval="True"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+
+        <record model="approval.category" id="approval_category_data_payment">
+            <field name="name" eval="'Payment Application'"/>
+            <field name="sequence" eval="5"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Clear supplier invoices, deposits, or scheduled payouts.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_payment.png"/>
+            <field name="has_date" eval="'optional'"/>
+            <field name="has_partner" eval="'required'"/>
+            <field name="has_amount" eval="'required'"/>
+            <field name="has_reference" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+
+        <record model="approval.category" id="approval_category_data_car_rental">
+            <field name="name" eval="'Car Rental Application'"/>
+            <field name="sequence" eval="6"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Request a fleet or rented vehicle for off-site assignments.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_car_rental.png"/>
+            <field name="has_period" eval="'required'"/>
+            <field name="has_location" eval="'optional'"/>
+            <field name="has_amount" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+
+        <record model="approval.category" id="approval_category_data_referral">
+            <field name="name" eval="'Job Referral Award'"/>
+            <field name="sequence" eval="7"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Submit an eligible candidate referral for bonus payout.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_referral.png"/>
+            <field name="has_partner" eval="'optional'"/>
+            <field name="has_amount" eval="'optional'"/>
+            <field name="has_reference" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+
+        <record model="approval.category" id="approval_category_data_procurement">
+            <field name="name" eval="'Procurement'"/>
+            <field name="sequence" eval="8"/>
+            <field name="company_id" ref="base.main_company"/>
+            <field name="description">Authorize ordering new inventory, software, or capital goods.</field>
+            <field name="image" type="bytes" file="approvals/static/img/cat_procurement.png"/>
+            <field name="has_product" eval="'optional'"/>
+            <field name="has_quantity" eval="'optional'"/>
+            <field name="has_amount" eval="'optional'"/>
+            <field name="has_partner" eval="'optional'"/>
+            <field name="has_reference" eval="'optional'"/>
+            <field name="requirer_document" eval="'optional'"/>
+            <field name="approval_minimum" eval="1"/>
+        </record>
+    </data>
+</odoo>

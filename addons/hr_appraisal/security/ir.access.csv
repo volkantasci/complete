@@ -1,0 +1,23 @@
+id,name,model_id,group_id/id,operation,domain
+hr_appraisal_comp_rule,Appraisal multi-company rule,hr.appraisal,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_appraisal_employee_cru,Appraisal own or team CRU,hr.appraisal,base.group_user,cru,"['|', '|', ('employee_id.user_id', '=', user.id), ('manager_ids.user_id', 'in', [user.id]), ('employee_id', 'child_of', user.employee_ids.ids)]"
+access_appraisal_employee_d,Appraisal own or assigned delete,hr.appraisal,base.group_user,d,"['|', ('employee_id.user_id', '=', user.id), ('manager_ids.user_id', 'in', [user.id])]"
+access_appraisal_officer,Appraisal officer full access,hr.appraisal,group_hr_appraisal_user,crud,
+hr_appraisal_goal_comp_rule,Appraisal goal multi-company rule,hr.appraisal.goal,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_appraisal_goal_user_cr,Appraisal goal user CR,hr.appraisal.goal,base.group_user,cr,"['&', ('employee_ids', '!=', False), '|', '|', '|', '|', ('employee_ids.user_id', 'in', [user.id]), ('manager_ids.user_id', 'in', [user.id]), ('employee_ids.parent_id.user_id', 'in', [user.id]), ('employee_ids', 'child_of', user.employee_ids.ids), '&', ('employee_ids.last_appraisal_id.state', 'in', ['1_new', '2_pending']), ('employee_ids.last_appraisal_id.manager_ids.user_id', 'in', [user.id])]"
+access_appraisal_goal_user_u,Appraisal goal user leaf write,hr.appraisal.goal,base.group_user,u,"['&', '&', ('employee_ids', '!=', False), ('child_ids', '=', False), '|', '|', '|', '|', ('employee_ids.user_id', 'in', [user.id]), ('manager_ids.user_id', 'in', [user.id]), ('employee_ids.parent_id.user_id', 'in', [user.id]), ('employee_ids', 'child_of', user.employee_ids.ids), '&', ('employee_ids.last_appraisal_id.state', 'in', ['1_new', '2_pending']), ('employee_ids.last_appraisal_id.manager_ids.user_id', 'in', [user.id])]"
+access_appraisal_goal_user_d,Appraisal goal user delete,hr.appraisal.goal,base.group_user,d,"['&', ('employee_ids', '!=', False), '|', '|', '&', ('create_uid', '=', user.id), ('employee_ids.user_id', 'in', [user.id]), ('employee_ids.parent_id.user_id', 'in', [user.id]), '&', ('employee_ids.last_appraisal_id.state', 'in', ['1_new', '2_pending']), ('employee_ids.last_appraisal_id.manager_ids.user_id', 'in', [user.id])]"
+access_appraisal_goal_officer,Appraisal goal officer all,hr.appraisal.goal,group_hr_appraisal_user,crud,
+access_appraisal_goal_tag_read,Appraisal goal tag read,hr.appraisal.goal.tag,base.group_user,r,
+access_appraisal_goal_tag_admin,Appraisal goal tag admin,hr.appraisal.goal.tag,group_hr_appraisal_manager,crud,
+hr_appraisal_note_comp_rule,Evaluation scale multi-company rule,hr.appraisal.note,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_appraisal_note_read,Evaluation scale read,hr.appraisal.note,base.group_user,r,
+access_appraisal_note_admin,Evaluation scale admin,hr.appraisal.note,group_hr_appraisal_manager,crud,
+hr_appraisal_template_comp_rule,Appraisal template multi-company rule,hr.appraisal.template,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_appraisal_template_read,Appraisal template read,hr.appraisal.template,base.group_user,r,
+access_appraisal_template_officer,Appraisal template officer CRU,hr.appraisal.template,group_hr_appraisal_user,cru,
+access_appraisal_template_admin,Appraisal template admin CRUD,hr.appraisal.template,group_hr_appraisal_manager,crud,
+access_request_appraisal_user,Request appraisal wizard CRU,request.appraisal,base.group_user,cru,
+access_campaign_wizard_user,Campaign wizard user CRU,hr.appraisal.campaign.wizard,base.group_user,cru,
+access_campaign_wizard_officer,Campaign wizard officer CRU,hr.appraisal.campaign.wizard,group_hr_appraisal_user,cru,
+access_campaign_wizard_admin,Campaign wizard admin CRUD,hr.appraisal.campaign.wizard,group_hr_appraisal_manager,crud,

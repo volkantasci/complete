@@ -1,0 +1,509 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="approval_request_view_search">
+        <field name="name">approval.request.search.complete</field>
+        <field name="model" eval="'approval.request'"/>
+        <field name="arch" type="xml">
+            <search string="Approvals">
+                <field name="name"/>
+                <field name="request_owner_id"/>
+                <field name="category_id"/>
+                <field name="partner_id"/>
+                <field name="reference"/>
+                <filter
+                    string="My Request"
+                    name="filter_my_request"
+                    domain="[('request_owner_id', '=', uid)]"
+                />
+                <filter
+                    string="My Approvals to Review"
+                    name="filter_to_review"
+                    domain="[('approver_ids.user_id', '=', uid), ('request_status', '=', 'pending')]"
+                />
+                <separator/>
+                <filter
+                    string="Approved"
+                    name="filter_approved"
+                    domain="[('request_status', '=', 'approved')]"
+                />
+                <filter
+                    string="Refused"
+                    name="filter_refused"
+                    domain="[('request_status', '=', 'refused')]"
+                />
+                <filter
+                    string="Canceled"
+                    name="filter_canceled"
+                    domain="[('request_status', '=', 'cancel')]"
+                />
+                <separator/>
+                <filter
+                    string="Archived"
+                    name="filter_archived"
+                    domain="[('active', '=', False)]"
+                />
+                <separator/>
+                <filter
+                    string="Late Activities"
+                    name="activities_overdue"
+                    domain="[('my_activity_date_deadline', '&lt;', context_today().strftime('%Y-%m-%d'))]"
+                />
+                <filter
+                    string="Today Activities"
+                    name="activities_today"
+                    domain="[('my_activity_date_deadline', '=', context_today().strftime('%Y-%m-%d'))]"
+                />
+                <filter
+                    string="Future Activities"
+                    name="activities_upcoming"
+                    domain="[('my_activity_date_deadline', '&gt;', context_today().strftime('%Y-%m-%d'))]"
+                />
+                <group>
+                    <filter
+                        string="Request Owner"
+                        name="group_by_owner"
+                        context="{'group_by': 'request_owner_id'}"
+                    />
+                    <filter
+                        string="Category"
+                        name="group_by_category"
+                        context="{'group_by': 'category_id'}"
+                    />
+                    <filter
+                        string="Request Status"
+                        name="group_by_status"
+                        context="{'group_by': 'request_status'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="approval_request_view_kanban">
+        <field name="name">approval.request.kanban.complete</field>
+        <field name="model" eval="'approval.request'"/>
+        <field name="arch" type="xml">
+            <kanban
+                class="o_approvals_request_kanban"
+                default_group_by="request_status"
+                records_draggable="0"
+                groups_draggable="0"
+                sample="1"
+            >
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="category_image"/>
+                <field name="request_owner_id"/>
+                <field name="request_status"/>
+                <field name="user_status"/>
+                <field name="date"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="activity_ids"/>
+                <field name="activity_state"/>
+                <templates>
+                    <t t-name="card" class="o_approvals_req_card">
+                        <div class="o_approvals_req_layout">
+                            <div class="o_approvals_req_media">
+                                <field
+                                    name="category_image"
+                                    widget="image"
+                                    options="{'size': [64, 64]}"
+                                    class="o_approvals_req_img"
+                                />
+                            </div>
+                            <div class="o_approvals_req_body">
+                                <div class="d-flex align-items-start justify-content-between gap-2">
+                                    <field name="name" class="fw-bold o_approvals_req_title"/>
+                                    <field
+                                        name="request_status"
+                                        widget="badge"
+                                        class="flex-shrink-0"
+                                        decoration-info="request_status == 'new'"
+                                        decoration-warning="request_status == 'pending'"
+                                        decoration-success="request_status == 'approved'"
+                                        decoration-danger="request_status == 'refused'"
+                                        decoration-muted="request_status == 'cancel'"
+                                    />
+                                </div>
+                                <div class="mt-2 small">
+                                    <field name="request_owner_id" widget="many2one_avatar_user" options="{'display_avatar_name': True}"/>
+                                </div>
+                                <div
+                                    t-if="record.date_start.raw_value or record.date_end.raw_value"
+                                    class="text-muted small mt-1 d-inline-flex align-items-center gap-1 flex-wrap"
+                                >
+                                    <field t-if="record.date_start.raw_value" name="date_start" widget="datetime" options="{'show_time': False}" class="w-auto"/>
+                                    <span t-if="record.date_start.raw_value and record.date_end.raw_value">-</span>
+                                    <field t-if="record.date_end.raw_value" name="date_end" widget="datetime" options="{'show_time': False}" class="w-auto"/>
+                                </div>
+                                <div t-elif="record.date.raw_value" class="text-muted small mt-1">
+                                    <field name="date" widget="datetime" options="{'show_time': False}"/>
+                                </div>
+                                <field name="approval_properties" widget="properties" class="mt-1"/>
+                            </div>
+                        </div>
+                        <footer class="o_approvals_req_footer mt-2 pt-2 d-flex align-items-center justify-content-between gap-2">
+                            <div
+                                t-if="record.user_status.raw_value === 'pending' and record.request_status.raw_value === 'pending'"
+                                class="d-flex align-items-center gap-1"
+                            >
+                                <button
+                                    type="object"
+                                    name="action_approve"
+                                    class="btn btn-primary btn-sm o_approvals_card_approve"
+                                >
+                                    <i class="oi me-1" data-icon="check"/>Approve
+                                </button>
+                                <button
+                                    type="object"
+                                    name="action_refuse"
+                                    class="btn btn-secondary btn-sm o_approvals_card_refuse"
+                                >
+                                    <i class="oi me-1" data-icon="close"/>Refuse
+                                </button>
+                            </div>
+                            <field name="activity_ids" widget="kanban_activity" class="ms-auto"/>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="approval_request_view_list">
+        <field name="name">approval.request.list.complete</field>
+        <field name="model" eval="'approval.request'"/>
+        <field name="arch" type="xml">
+            <list string="Approvals" decoration-info="request_status == 'new'" sample="1">
+                <field name="name"/>
+                <field name="request_owner_id" widget="many2one_avatar_user"/>
+                <field name="category_id"/>
+                <field name="user_ids" string="Approvers" widget="many2many_avatar_user" optional="hide"/>
+                <field name="activity_ids" widget="list_activity" optional="hide"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="date_confirmed" optional="hide"/>
+                <field name="amount" optional="hide"/>
+                <field name="reference" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field
+                    name="request_status"
+                    widget="badge"
+                    decoration-info="request_status == 'new'"
+                    decoration-warning="request_status == 'pending'"
+                    decoration-success="request_status == 'approved'"
+                    decoration-danger="request_status == 'refused'"
+                    decoration-muted="request_status == 'cancel'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="approval_request_view_form">
+        <field name="name">approval.request.form.complete</field>
+        <field name="model" eval="'approval.request'"/>
+        <field name="arch" type="xml">
+            <form string="Approval Request" class="o_approvals_request_form">
+                <header>
+                    <button
+                        name="action_confirm"
+                        string="Submit"
+                        type="object"
+                        class="btn-primary o_approvals_submit_primary"
+                        invisible="request_status != 'new' or (requirer_document == 'required' and attachment_number == 0)"
+                    />
+                    <button
+                        name="action_confirm"
+                        string="Submit"
+                        type="object"
+                        class="btn-secondary o_approvals_submit_secondary"
+                        invisible="request_status != 'new' or requirer_document != 'required' or attachment_number &gt; 0"
+                    />
+                    <button
+                        name="action_approve"
+                        string="Approve"
+                        type="object"
+                        class="btn-primary o_approvals_approve_btn"
+                        invisible="request_status in ('approved', 'refused', 'cancel') or user_status != 'pending' or request_owner_id == uid"
+                    />
+                    <button
+                        name="action_refuse"
+                        string="Refuse"
+                        type="object"
+                        class="btn-secondary o_approvals_refuse_btn"
+                        invisible="request_status in ('approved', 'refused', 'cancel') or user_status != 'pending' or request_owner_id == uid"
+                    />
+                    <button
+                        name="action_withdraw"
+                        string="Withdraw"
+                        type="object"
+                        class="btn-secondary o_approvals_withdraw_btn"
+                        invisible="request_status == 'new' or user_status not in ('approved', 'refused')"
+                    />
+                    <widget name="approvals_attach_document"/>
+                    <button
+                        name="action_cancel"
+                        string="Cancel"
+                        type="object"
+                        class="btn-secondary o_approvals_cancel_btn"
+                        invisible="request_status in ('new', 'cancel') or request_owner_id != uid"
+                    />
+                    <button
+                        name="action_draft"
+                        string="Back To Draft"
+                        type="object"
+                        class="btn-secondary o_approvals_draft_btn"
+                        invisible="request_status != 'cancel' or (user_status != 'cancel' and not has_access_to_request)"
+                    />
+                    <field
+                        name="request_status"
+                        widget="statusbar"
+                        statusbar_visible="new,pending,approved,refused"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_get_attachment_view"
+                            class="oe_stat_button o_approvals_docs_stat"
+                            type="object"
+                            invisible="attachment_number == 0"
+                        >
+                            <i class="oi o_button_icon" data-icon="description"/>
+                            <field name="attachment_number" widget="statinfo" string="Documents"/>
+                        </button>
+                    </div>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"
+                    />
+                    <field name="active" invisible="1"/>
+                    <field name="user_status" invisible="1"/>
+                    <field name="has_access_to_request" invisible="1"/>
+                    <field name="change_request_owner" invisible="1"/>
+                    <field name="has_date" invisible="1"/>
+                    <field name="has_period" invisible="1"/>
+                    <field name="has_quantity" invisible="1"/>
+                    <field name="has_amount" invisible="1"/>
+                    <field name="has_reference" invisible="1"/>
+                    <field name="has_partner" invisible="1"/>
+                    <field name="has_payment_method" invisible="1"/>
+                    <field name="has_location" invisible="1"/>
+                    <field name="has_product" invisible="1"/>
+                    <field name="requirer_document" invisible="1"/>
+                    <field name="approval_minimum" invisible="1"/>
+                    <field name="automated_sequence" invisible="1"/>
+
+                    <field
+                        name="category_image"
+                        widget="image"
+                        class="oe_avatar o_approvals_req_avatar"
+                        options="{'size': [80, 80]}"
+                    />
+                    <div class="oe_title">
+                        <label for="name" string="Approval Subject"/>
+                        <h1>
+                            <field
+                                name="name"
+                                placeholder="e.g. Conference Equipment Loan"
+                                readonly="automated_sequence or request_status != 'new'"
+                                required="not automated_sequence"
+                            />
+                        </h1>
+                    </div>
+                    <group>
+                        <group name="request_main">
+                            <field
+                                name="request_owner_id"
+                                widget="many2one_avatar_user"
+                                readonly="not change_request_owner or request_status != 'new'"
+                            />
+                            <field
+                                name="category_id"
+                                readonly="request_status != 'new'"
+                                options="{'no_create': True, 'no_open': True}"
+                            />
+                            <field
+                                name="date_confirmed"
+                                groups="base.group_no_one"
+                                invisible="not date_confirmed"
+                            />
+                            <field
+                                name="date"
+                                invisible="has_date == 'no'"
+                                required="has_date == 'required'"
+                                readonly="request_status != 'new'"
+                            />
+                            <label for="date_start" string="Period" invisible="has_period == 'no'"/>
+                            <div invisible="has_period == 'no'" class="o_row">
+                                <field
+                                    name="date_start"
+                                    widget="daterange"
+                                    options="{'end_date_field': 'date_end'}"
+                                    required="has_period == 'required'"
+                                    readonly="request_status != 'new'"
+                                />
+                                <field
+                                    name="date_end"
+                                    invisible="1"
+                                    required="has_period == 'required'"
+                                    readonly="request_status != 'new'"
+                                />
+                            </div>
+                            <field
+                                name="location"
+                                placeholder="e.g. Zurich, Switzerland"
+                                invisible="has_location == 'no'"
+                                required="has_location == 'required'"
+                                readonly="request_status != 'new'"
+                            />
+                            <field
+                                name="partner_id"
+                                invisible="has_partner == 'no'"
+                                required="has_partner == 'required'"
+                                readonly="request_status != 'new'"
+                            />
+                        </group>
+                        <group name="request_details">
+                            <field
+                                name="quantity"
+                                invisible="has_quantity == 'no' or has_product != 'no'"
+                                required="has_quantity == 'required' and has_product == 'no'"
+                                readonly="request_status != 'new'"
+                            />
+                            <field
+                                name="amount"
+                                invisible="has_amount == 'no'"
+                                required="has_amount == 'required'"
+                                readonly="request_status != 'new'"
+                            />
+                            <field
+                                name="reference"
+                                invisible="has_reference == 'no'"
+                                required="has_reference == 'required'"
+                                readonly="request_status != 'new'"
+                            />
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <field
+                        name="approval_properties"
+                        columns="2"
+                        readonly="request_status != 'new'"
+                    />
+                    <notebook>
+                        <page
+                            name="products"
+                            string="Products"
+                            invisible="has_product == 'no'"
+                        >
+                            <field name="product_line_ids" readonly="request_status != 'new'">
+                                <list editable="bottom">
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field
+                                        name="product_id"
+                                        required="parent.has_product == 'required'"
+                                    />
+                                    <field name="description"/>
+                                    <field
+                                        name="quantity"
+                                        column_invisible="parent.has_quantity == 'no'"
+                                        required="parent.has_quantity == 'required'"
+                                    />
+                                    <field
+                                        name="product_uom_id"
+                                        groups="uom.group_uom"
+                                        optional="show"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                        <page name="description" string="Description">
+                            <field
+                                name="reason"
+                                placeholder="Describe the context, business justification, and key details for reviewers..."
+                                readonly="request_status != 'new'"
+                            />
+                        </page>
+                        <page name="approvers" string="Approver(s)">
+                            <field name="approver_ids" readonly="request_status != 'new'">
+                                <list
+                                    editable="bottom"
+                                    decoration-warning="status == 'pending'"
+                                    decoration-success="status == 'approved'"
+                                    decoration-danger="status == 'refused'"
+                                >
+                                    <field name="company_id" column_invisible="1"/>
+                                    <field name="existing_request_user_ids" column_invisible="1"/>
+                                    <field name="category_approver" column_invisible="1"/>
+                                    <field name="can_edit" column_invisible="1"/>
+                                    <field name="can_edit_user_id" column_invisible="1"/>
+                                    <field
+                                        name="user_id"
+                                        string="Approver"
+                                        widget="many2one_avatar_user"
+                                        readonly="not can_edit_user_id"
+                                    />
+                                    <field name="required" readonly="not can_edit"/>
+                                    <field name="status"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="o_attachment_preview"/>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_force_approval">
+        <field name="name" eval="'Force Approval'"/>
+        <field name="model_id" ref="model_approval_request"/>
+        <field name="binding_model_id" ref="model_approval_request"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="group_ids" eval="[(4, ref('approvals.group_approval_user'))]"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'records._action_force_approval()'"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="approval_request_action">
+        <field name="name" eval="'My Requests'"/>
+        <field name="res_model" eval="'approval.request'"/>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('request_owner_id', '=', uid)]</field>
+        <field name="context">{'default_request_owner_id': uid}</field>
+        <field name="search_view_id" ref="approval_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Submit your first approval request</p>
+            <p>Track draft, pending, approved, refused, and canceled requests you created across every category.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="approval_request_action_to_review">
+        <field name="name" eval="'Approvals to Review'"/>
+        <field name="res_model" eval="'approval.request'"/>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="context">{'search_default_filter_to_review': 1}</field>
+        <field name="search_view_id" ref="approval_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Nothing waiting for your decision</p>
+            <p>Submitted requests assigned to you for sign-off appear in this queue automatically.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="approval_request_action_all">
+        <field name="name" eval="'All Approvals'"/>
+        <field name="res_model" eval="'approval.request'"/>
+        <field name="view_mode">list,form,kanban</field>
+        <field name="search_view_id" ref="approval_request_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No approval requests found</p>
+            <p>All requests accessible to your role across allowed companies are summarized here.</p>
+        </field>
+    </record>
+</odoo>

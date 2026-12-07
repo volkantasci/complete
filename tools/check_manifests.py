@@ -61,6 +61,7 @@ COMPATIBILITY_NAMES = frozenset({
     "account_direct_debit",  # slice 018-consolidation-sepa
     "account_sepa_direct_debit",  # slice 018-consolidation-sepa
     "payment_sepa_direct_debit",  # slice 018-consolidation-sepa
+    "approvals",  # slice 019-appraisal-approvals
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

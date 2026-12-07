@@ -1,0 +1,257 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Hide standard activity action buttons for Approval activities in Chatter
+.o-mail-Activity:has(.o_approvals_activity_actions) {
+    .o-mail-Activity-markDone,
+    .o-mail-Activity-edit,
+    .o-mail-Activity-cancel {
+        display: none !important;
+    }
+}
+
+.o_approvals_popover_item:has(.o_approvals_activity_actions) {
+    flex-wrap: wrap;
+
+    .o-mail-ActivityListPopoverItem-markAsDone,
+    .o-mail-ActivityListPopoverItem-editbtn {
+        display: none !important;
+    }
+}
+
+.o_approvals_activity_actions {
+    font-size: 0.875rem;
+
+    .o_approvals_act_approve,
+    .o_approvals_act_refuse {
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+// Dashboard Kanban (4-column desktop grid, crisp 80x80 illustrations)
+.o_approvals_dashboard_kanban {
+    .o_kanban_renderer.o_kanban_ungrouped {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 14px;
+        padding: 16px;
+        align-content: start;
+
+        .o_kanban_record {
+            width: 100% !important;
+            max-width: 100% !important;
+            flex: none !important;
+            margin: 0 !important;
+            min-width: 0;
+            border-radius: 6px;
+            border: 1px solid #dee2e6;
+            background-color: #ffffff;
+            min-height: 126px;
+            display: flex;
+            flex-direction: column;
+
+            .o_dropdown_kanban,
+            .o-dropdown.dropdown {
+                visibility: visible !important;
+            }
+        }
+
+        .o_kanban_ghost {
+            display: none !important;
+        }
+    }
+
+    .o_approvals_cat_card {
+        padding: 16px !important;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .o_approvals_cat_layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 14px;
+        height: 100%;
+        min-width: 0;
+    }
+
+    .o_approvals_cat_media {
+        flex: 0 0 80px;
+        width: 80px;
+        height: 80px;
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+    }
+
+    .o_approvals_cat_body {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+    }
+
+    .o_approvals_cat_title {
+        font-size: 0.98rem;
+        line-height: 1.3;
+        color: #212529;
+    }
+
+    .o_approvals_cat_desc {
+        line-height: 1.35;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .o_approvals_cat_footer {
+        .btn {
+            white-space: nowrap;
+        }
+    }
+
+    @media (max-width: 1279.98px) {
+        .o_kanban_renderer.o_kanban_ungrouped {
+            grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+    }
+
+    @media (max-width: 767.98px) {
+        .o_kanban_renderer.o_kanban_ungrouped {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 10px;
+            padding: 10px;
+        }
+
+        .o_approvals_cat_media {
+            flex: 0 0 64px;
+            width: 64px;
+            height: 64px;
+
+            img {
+                width: 64px;
+                height: 64px;
+            }
+        }
+
+        .o_approvals_cat_footer .btn {
+            min-height: 36px;
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+    }
+}
+
+// Approval Request Kanban cards (My Requests & All Approvals)
+.o_approvals_request_kanban {
+    .o_approvals_req_card {
+        padding: 12px 14px !important;
+        border-radius: 6px;
+    }
+
+    .o_approvals_req_layout {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .o_approvals_req_media {
+        flex: 0 0 64px;
+        width: 64px;
+        height: 64px;
+        border-radius: 6px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffff;
+
+        img {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+        }
+    }
+
+    .o_approvals_req_body {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .o_approvals_req_title {
+        font-size: 0.96rem;
+        line-height: 1.3;
+        word-break: break-word;
+    }
+
+    .o_approvals_req_footer {
+        border-top: none;
+        padding-bottom: 0;
+
+        .btn {
+            font-size: 0.8rem;
+            padding: 0.2rem 0.55rem;
+        }
+    }
+}
+
+// Request & Category Form avatars and radio option matrix
+.o_approvals_request_form,
+.o_approvals_category_form {
+    .o_approvals_req_avatar,
+    .o_approvals_cat_avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 6px;
+        overflow: hidden;
+        background-color: #ffffff;
+        border: 1px solid #e9ecef;
+
+        img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+    }
+}
+
+.o_approvals_category_form {
+    .o_approvals_radio_matrix {
+        .o_radio_item {
+            margin-right: 1rem;
+        }
+    }
+}
+
+// Mobile form safety: avoid horizontal page overflow at 390px
+@media (max-width: 767.98px) {
+    .o_approvals_request_form,
+    .o_approvals_category_form {
+        max-width: 100%;
+        overflow-x: hidden;
+
+        .o_form_sheet {
+            max-width: 100%;
+        }
+    }
+}
