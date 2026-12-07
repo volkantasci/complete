@@ -437,3 +437,27 @@ class TestHrAppraisalCleanRoom(TransactionCase):
         form_view = self.env.ref("hr_appraisal.view_hr_appraisal_form")
         self.assertNotIn("not assessment_note", form_view.arch_db)
         self.assertIn('placeholder="On demand"', form_view.arch_db)
+
+    def test_non_hr_employee_prefetch_respects_public_profile(self) -> None:
+        """Plain users reading hr.employee must not hit _check_private_fields AccessError."""
+        appraisal = self.env["hr.appraisal"].with_user(self.user_mgr).create({
+            "employee_id": self.emp_sub.id,
+            "date_close": fields.Date.today() + timedelta(days=20),
+        })
+        self.env.invalidate_all()
+        emp_as_plain = self.env["hr.employee"].with_user(self.user_emp).browse(self.emp_sub.id)
+        self.assertEqual(emp_as_plain.name, self.emp_sub.name)
+        pub_as_plain = (
+            self.env["hr.employee.public"].with_user(self.user_emp).browse(self.emp_sub.id)
+        )
+        self.assertTrue(pub_as_plain.can_request_appraisal)
+        self.assertEqual(pub_as_plain.last_appraisal_id, appraisal)
+        self.assertGreaterEqual(pub_as_plain.ongoing_appraisal_count, 1)
+        row = appraisal.with_user(self.user_emp).read(
+            ["employee_appraisal_count", "uncomplete_goals_count", "last_appraisal_id"]
+        )[0]
+        self.assertGreaterEqual(row["employee_appraisal_count"], 1)
+        self.assertEqual(row["last_appraisal_id"][0], appraisal.id)
+        # Verify Appraisal form view loads cleanly for non-HR employee without missing fields
+        view_info = self.env["hr.appraisal"].with_user(self.user_emp).get_view(view_type="form")
+        self.assertIn("employee_appraisal_count", view_info["arch"])
