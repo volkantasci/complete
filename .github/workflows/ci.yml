@@ -10,8 +10,52 @@ permissions:
 jobs:
   checks:
     runs-on: ubuntu-latest
+    outputs:
+      run_odoo: ${{ steps.scope.outputs.run_odoo }}
     steps:
       - uses: actions/checkout@v7
+      - name: Classify changed paths
+        id: scope
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          base=""
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            base="$PR_BASE_SHA"
+          elif [ "$EVENT_NAME" = "push" ]; then
+            base="$PUSH_BEFORE_SHA"
+          fi
+          if [ -z "$base" ] || [[ "$base" =~ ^0+$ ]]; then
+            echo "run_odoo=true" >> "$GITHUB_OUTPUT"
+            echo "No base commit ($base); running Odoo test shards."
+            exit 0
+          fi
+          if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=1 origin "$base" 2>/dev/null || true
+          fi
+          if ! git cat-file -e "${base}^{commit}" 2>/dev/null; then
+            echo "run_odoo=true" >> "$GITHUB_OUTPUT"
+            echo "Base commit $base unavailable; running Odoo test shards."
+            exit 0
+          fi
+          changed=$(git diff --name-only "$base" HEAD)
+          if [ -z "$changed" ]; then
+            echo "run_odoo=true" >> "$GITHUB_OUTPUT"
+            echo "Empty diff against $base; running Odoo test shards."
+            exit 0
+          fi
+          if grep -qvE '^(docs/.*|.*\.md)$' <<< "$changed"; then
+            echo "run_odoo=true" >> "$GITHUB_OUTPUT"
+            echo "Non-documentation changes detected; running Odoo test shards."
+          else
+            echo "run_odoo=false" >> "$GITHUB_OUTPUT"
+            echo "Documentation-only changes detected; skipping Odoo test shards:"
+            printf '%s\n' "$changed"
+          fi
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
@@ -27,6 +71,8 @@ jobs:
       - run: python -m tools.check_docs_links
 
   odoo:
+    needs: checks
+    if: needs.checks.outputs.run_odoo == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
