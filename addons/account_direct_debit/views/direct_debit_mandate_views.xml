@@ -5,28 +5,15 @@
         <field name="name">complete.direct.debit.mandate.list</field>
         <field name="model" eval="'account.direct.debit.mandate'"/>
         <field name="arch" type="xml">
-            <list
-                string="Direct Debit Mandates"
-                default_order="start_date desc, id desc"
-                decoration-info="state == 'draft'"
-                decoration-danger="state == 'revoked'"
-                decoration-muted="state in ('closed', 'cancelled')"
-            >
-                <field name="name" groups="base.group_no_one" optional="hide"/>
-                <field name="partner_id"/>
-                <field name="mandate_type"/>
-                <field name="start_date"/>
-                <field name="end_date"/>
-                <field name="pre_notification_period"/>
-                <field name="company_id" groups="base.group_multi_company" optional="show"/>
-                <field
-                    name="state"
-                    widget="badge"
-                    decoration-info="state == 'draft'"
-                    decoration-success="state == 'active'"
-                    decoration-danger="state == 'revoked'"
-                    decoration-muted="state in ('closed', 'cancelled')"
-                />
+            <list class="o_ddm_list" string="Direct Debit Mandates" default_order="start_date desc, id desc" decoration-muted="state in ('closed', 'cancelled')" decoration-danger="state == 'revoked'" decoration-info="state == 'draft'">
+                <field optional="hide" groups="base.group_no_one" string="Identifier" name="name"/>
+                <field string="Customer" name="partner_id" class="o_ddm_col_partner"/>
+                <field string="Mandate Type" name="mandate_type" class="o_ddm_col_type"/>
+                <field string="Start Date" name="start_date" class="o_ddm_col_start"/>
+                <field string="End Date" name="end_date" class="o_ddm_col_end"/>
+                <field string="Pre-notification" name="pre_notification_period" class="o_ddm_col_notice"/>
+                <field optional="show" groups="base.group_multi_company" string="Company" name="company_id"/>
+                <field widget="badge" string="State" name="state" class="o_ddm_col_state" decoration-muted="state in ('closed', 'cancelled')" decoration-danger="state == 'revoked'" decoration-success="state == 'active'" decoration-info="state == 'draft'"/>
             </list>
         </field>
     </record>
@@ -35,15 +22,15 @@
         <field name="name">complete.direct.debit.mandate.search</field>
         <field name="model" eval="'account.direct.debit.mandate'"/>
         <field name="arch" type="xml">
-            <search string="Direct Debit Mandates">
-                <field name="partner_id" string="Customer"/>
-                <field name="partner_bank_id" string="Bank Account"/>
-                <field name="name" string="Identifier"/>
-                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
-                <filter name="active" string="Active" domain="[('state', '=', 'active')]"/>
-                <filter name="closed" string="Closed" domain="[('state', 'in', ('closed', 'revoked'))]"/>
+            <search string="Search Direct Debit Mandates">
+                <field string="Customer" name="partner_id" filter_domain="[('partner_id', 'ilike', self)]"/>
+                <field string="Bank Account" name="partner_bank_id"/>
+                <field string="Identifier" name="name"/>
+                <filter string="Draft" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Active" name="active" domain="[('state', '=', 'active')]"/>
+                <filter string="Closed" name="closed" domain="[('state', 'in', ('closed', 'revoked'))]"/>
                 <group>
-                    <filter name="group_type" string="Type" context="{'group_by': 'mandate_type'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'mandate_type'}"/>
                 </group>
             </search>
         </field>
@@ -53,124 +40,51 @@
         <field name="name">complete.direct.debit.mandate.form</field>
         <field name="model" eval="'account.direct.debit.mandate'"/>
         <field name="arch" type="xml">
-            <form string="Direct Debit Mandate">
+            <form string="Direct Debit Mandate" class="o_ddm_form">
                 <header>
-                    <button
-                        name="action_send_and_print"
-                        string="Send &amp; Print"
-                        type="object"
-                        class="btn-primary"
-                        invisible="state != 'draft' or is_sent"
-                    />
-                    <button
-                        name="action_send_and_print"
-                        string="Send &amp; Print"
-                        type="object"
-                        class="btn-secondary"
-                        invisible="state != 'draft' or not is_sent"
-                    />
-                    <button
-                        name="action_validate_mandate"
-                        string="Validate"
-                        type="object"
-                        class="btn-secondary"
-                        invisible="state != 'draft' or is_sent"
-                    />
-                    <button
-                        name="action_validate_mandate"
-                        string="Validate"
-                        type="object"
-                        class="btn-primary"
-                        invisible="state != 'draft' or not is_sent"
-                    />
-                    <button
-                        name="action_cancel_mandate"
-                        string="Cancel"
-                        type="object"
-                        class="btn-secondary"
-                        invisible="state != 'draft'"
-                    />
-                    <button
-                        name="action_close_mandate"
-                        string="Close"
-                        type="object"
-                        class="btn-primary"
-                        invisible="state != 'active'"
-                    />
-                    <button
-                        name="action_revoke_mandate"
-                        string="Revoke"
-                        type="object"
-                        class="btn-secondary"
-                        invisible="state != 'active'"
-                    />
-                    <field name="state" widget="statusbar" statusbar_visible="draft,active"/>
+                    <button type="object" class="btn-primary o_ddm_send_pri" string="Send &amp; Print" name="action_send_and_print" invisible="is_sent or state != 'draft'"/>
+                    <button type="object" class="btn-secondary o_ddm_send_sec" string="Send &amp; Print" name="action_send_and_print" invisible="not is_sent or state != 'draft'"/>
+                    <button type="object" class="btn-secondary o_ddm_val_sec" string="Validate" name="action_validate_mandate" invisible="is_sent or state != 'draft'"/>
+                    <button type="object" class="btn-primary o_ddm_val_pri" string="Validate" name="action_validate_mandate" invisible="not is_sent or state != 'draft'"/>
+                    <button type="object" class="btn-secondary o_ddm_cancel" string="Cancel" name="action_cancel_mandate" invisible="state != 'draft'"/>
+                    <button type="object" class="btn-primary o_ddm_close" string="Close" name="action_close_mandate" invisible="state != 'active'"/>
+                    <button type="object" class="btn-secondary o_ddm_revoke" string="Revoke" name="action_revoke_mandate" invisible="state != 'active'"/>
+                    <field widget="statusbar" statusbar_visible="draft,active" name="state" class="o_ddm_statusbar"/>
                 </header>
-                <div class="m-0" invisible="not alerts">
-                    <field name="alerts" widget="actionable_errors"/>
+                <div class="m-0 o_ddm_alerts" invisible="not alerts">
+                    <field widget="actionable_errors" name="alerts"/>
                 </div>
-                <sheet>
-                    <field name="is_sent" invisible="1"/>
-                    <field name="mandate_type" invisible="1"/>
-                    <field name="commercial_partner_id" invisible="1"/>
+                <sheet class="o_ddm_sheet">
+                    <field invisible="1" name="is_sent"/>
+                    <field invisible="1" name="mandate_type"/>
+                    <field invisible="1" name="commercial_partner_id"/>
                     <div class="oe_button_box" name="button_box">
-                        <button
-                            name="action_view_payments_to_collect"
-                            type="object"
-                            class="oe_stat_button"
-                            icon="payments"
-                            invisible="state == 'draft'"
-                        >
-                            <field name="payments_to_collect_nber" widget="statinfo" string="Collections"/>
+                        <button type="object" class="oe_stat_button o_ddm_stat_pay" icon="payments" name="action_view_payments_to_collect" invisible="state == 'draft'">
+                            <field widget="statinfo" string="Collections" name="payments_to_collect_nber"/>
                         </button>
-                        <button
-                            name="action_view_paid_invoices"
-                            type="object"
-                            class="oe_stat_button"
-                            icon="receipt_long"
-                            invisible="state == 'draft'"
-                        >
-                            <field name="paid_invoices_nber" widget="statinfo" string="Invoices Paid"/>
+                        <button type="object" class="oe_stat_button o_ddm_stat_inv" icon="receipt_long" name="action_view_paid_invoices" invisible="state == 'draft'">
+                            <field widget="statinfo" string="Invoices Paid" name="paid_invoices_nber"/>
                         </button>
                     </div>
-                    <group>
+                    <group class="o_ddm_grid">
                         <group name="mandate_left">
-                            <field name="partner_id" readonly="state != 'draft'"/>
-                            <field
-                                name="partner_bank_id"
-                                readonly="state != 'draft'"
-                                context="{'default_partner_id': partner_id, 'default_company_id': company_id}"
-                            />
-                            <label for="pre_notification_period"/>
-                            <div class="d-flex align-items-baseline gap-1">
-                                <field
-                                    name="pre_notification_period"
-                                    readonly="state != 'draft'"
-                                    class="oe_inline"
-                                    style="max-width: 4.5rem;"
-                                />
+                            <field string="Customer" readonly="state in ('active', 'cancelled', 'revoked', 'closed')" name="partner_id"/>
+                            <field string="Bank Account" readonly="state in ('active', 'cancelled', 'revoked', 'closed')" name="partner_bank_id" context="{'default_company_id': company_id, 'default_partner_id': partner_id}"/>
+                            <label for="pre_notification_period" string="Pre-notification"/>
+                            <div class="align-items-baseline d-flex gap-1 o_ddm_notice_row">
+                                <field class="oe_inline" style="max-width: 4.5rem;" readonly="state in ('active', 'cancelled', 'revoked', 'closed')" name="pre_notification_period"/>
                                 <span>day(s)</span>
                             </div>
                         </group>
                         <group name="mandate_right">
-                            <label for="start_date" string="Validity"/>
-                            <div class="o_row">
-                                <field
-                                    name="start_date"
-                                    widget="daterange"
-                                    options="{'end_date_field': 'end_date'}"
-                                    readonly="state != 'draft'"
-                                />
-                                <field
-                                    name="end_date"
-                                    invisible="1"
-                                    placeholder="Indefinite"
-                                    readonly="state != 'draft'"
-                                />
+                            <label string="Validity" for="start_date"/>
+                            <div class="o_row o_ddm_validity_row">
+                                <field widget="daterange" name="start_date" options="{'end_date_field': 'end_date'}" readonly="state in ('active', 'cancelled', 'revoked', 'closed')"/>
+                                <field invisible="1" placeholder="Indefinite" name="end_date" readonly="state in ('active', 'cancelled', 'revoked', 'closed')"/>
                             </div>
-                            <field name="one_off" readonly="state != 'draft'" invisible="not one_off and state != 'draft'"/>
-                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
-                            <field name="name" groups="base.group_no_one" readonly="state != 'draft'"/>
+                            <field string="One-off Mandate" name="one_off" readonly="state in ('active', 'cancelled', 'revoked', 'closed')" invisible="state != 'draft' and not one_off"/>
+                            <field groups="base.group_multi_company" string="Company" name="company_id" readonly="state in ('active', 'cancelled', 'revoked', 'closed')"/>
+                            <field groups="base.group_no_one" string="Identifier" name="name" readonly="state in ('active', 'cancelled', 'revoked', 'closed')"/>
                         </group>
                     </group>
                 </sheet>
@@ -185,19 +99,12 @@
         <field name="res_model" eval="'account.direct.debit.mandate'"/>
         <field name="path">direct-debit-mandates</field>
         <field name="view_mode">list,form</field>
-        <field name="context">{'search_default_active': 1}</field>
+        <field name="context" eval="{'search_default_active': 1}"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a direct debit mandate</p>
-            <p>Record signed customer bank authorizations to collect open invoices automatically.</p>
+            <p>Store signed bank authorizations so open customer invoices can be collected smoothly.</p>
         </field>
     </record>
 
-    <menuitem
-        id="menu_direct_debit_mandates"
-        name="Direct Debit Mandates"
-        parent="account.menu_finance_receivables"
-        action="action_direct_debit_mandates"
-        sequence="50"
-        groups="account.group_account_invoice,account.group_account_readonly"
-    />
+    <menuitem id="menu_direct_debit_mandates" name="Direct Debit Mandates" action="action_direct_debit_mandates" parent="account.menu_finance_receivables" sequence="50" groups="account.group_account_invoice,account.group_account_readonly"/>
 </odoo>

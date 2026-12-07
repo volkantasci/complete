@@ -7,14 +7,8 @@
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button
-                    name="action_open_mandates"
-                    type="object"
-                    class="oe_stat_button"
-                    icon="description"
-                    groups="account.group_account_invoice"
-                >
-                    <field name="mandate_count" widget="statinfo" string="Direct Debit Mandates"/>
+                <button type="object" class="oe_stat_button o_ddm_partner_stat" icon="description" groups="account.group_account_invoice" name="action_open_mandates">
+                    <field widget="statinfo" string="Direct Debit Mandates" name="mandate_count"/>
                 </button>
             </xpath>
         </field>
@@ -26,11 +20,7 @@
         <field name="inherit_id" ref="account.view_account_invoice_filter"/>
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='myinvoices']" position="after">
-                <filter
-                    name="has_usable_mandate"
-                    string="Has Mandate"
-                    domain="[('has_usable_mandate', '=', True)]"
-                />
+                <filter string="Has Mandate" name="has_usable_mandate" domain="[('has_usable_mandate', '=', True)]"/>
             </xpath>
         </field>
     </record>
@@ -41,11 +31,7 @@
         <field name="inherit_id" ref="account.view_account_move_line_filter"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='open_on']" position="after">
-                <filter
-                    name="with_mandate"
-                    string="With mandate"
-                    domain="[('move_id.has_usable_mandate', '=', True)]"
-                />
+                <filter string="With mandate" name="with_mandate" domain="[('move_id.has_usable_mandate', '=', True)]"/>
             </xpath>
         </field>
     </record>
@@ -56,18 +42,8 @@
         <field name="inherit_id" ref="account.view_account_payment_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='payment_method_line_id']" position="after">
-                <field name="needs_mandate_of_type" invisible="1"/>
-                <field
-                    name="mandate_id"
-                    invisible="not needs_mandate_of_type"
-                    readonly="state != 'draft'"
-                    domain="[
-                        ('state', '=', 'active'),
-                        ('company_id', '=', company_id),
-                        ('commercial_partner_id', '=', partner_id),
-                        ('mandate_type', '=', needs_mandate_of_type),
-                    ]"
-                />
+                <field invisible="1" name="needs_mandate_of_type"/>
+                <field string="Originating mandate" name="mandate_id" invisible="not needs_mandate_of_type" readonly="state != 'draft'" domain="[('mandate_type', '=', needs_mandate_of_type), ('company_id', '=', company_id), ('commercial_partner_id', '=', partner_id), ('state', '=', 'active')]"/>
             </xpath>
         </field>
     </record>
@@ -78,7 +54,7 @@
         <field name="inherit_id" ref="account.view_account_payment_tree"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='payment_method_line_id']" position="after">
-                <field name="mandate_id" optional="hide"/>
+                <field optional="hide" string="Mandate" name="mandate_id"/>
             </xpath>
         </field>
     </record>
@@ -89,43 +65,19 @@
         <field name="inherit_id" ref="account.view_account_payment_register_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@role='alert'][1]" position="before">
-                <field name="needs_mandate_of_type" invisible="1"/>
-                <field name="mandate_alert_status" invisible="1"/>
-                <field name="missing_mandate_partner_ids" invisible="1"/>
-                <div
-                    role="alert"
-                    class="alert alert-success mb-2"
-                    invisible="not needs_mandate_of_type or mandate_alert_status != 'ok'"
-                >
-                    <field name="mandate_alert_text" readonly="1" class="oe_inline"/>
+                <field invisible="1" name="needs_mandate_of_type"/>
+                <field invisible="1" name="mandate_alert_status"/>
+                <field invisible="1" name="missing_mandate_partner_ids"/>
+                <div role="alert" class="alert alert-success mb-2 o_ddm_reg_ok" invisible="mandate_alert_status != 'ok' or not needs_mandate_of_type">
+                    <field readonly="1" class="oe_inline" name="mandate_alert_text"/>
                 </div>
-                <div
-                    role="alert"
-                    class="alert alert-warning mb-2"
-                    invisible="not needs_mandate_of_type or mandate_alert_status not in ('missing', 'partial')"
-                >
-                    <field name="mandate_alert_text" readonly="1" class="oe_inline me-1"/>
-                    <button
-                        type="object"
-                        name="action_open_missing_mandate_partners"
-                        class="btn btn-link p-0 align-baseline fw-semibold"
-                        string="Create it."
-                        invisible="mandate_alert_status != 'missing'"
-                    />
-                    <button
-                        type="object"
-                        name="action_open_missing_mandate_partners"
-                        class="btn btn-link p-0 align-baseline fw-semibold"
-                        string="Check partner(s)"
-                        invisible="mandate_alert_status != 'partial'"
-                    />
+                <div role="alert" class="alert alert-warning mb-2 o_ddm_reg_warn" invisible="mandate_alert_status not in ('missing', 'partial') or not needs_mandate_of_type">
+                    <field readonly="1" class="oe_inline me-1" name="mandate_alert_text"/>
+                    <button type="object" class="align-baseline btn btn-link fw-semibold p-0" string="Create it." name="action_open_missing_mandate_partners" invisible="mandate_alert_status != 'missing'"/>
+                    <button type="object" class="align-baseline btn btn-link fw-semibold p-0" string="Check partner(s)" name="action_open_missing_mandate_partners" invisible="mandate_alert_status != 'partial'"/>
                 </div>
-                <div
-                    role="alert"
-                    class="alert alert-warning mb-2"
-                    invisible="not mandate_currency_warning"
-                >
-                    <field name="mandate_currency_warning" readonly="1" class="oe_inline"/>
+                <div role="alert" class="alert alert-warning mb-2 o_ddm_reg_curr" invisible="not mandate_currency_warning">
+                    <field readonly="1" class="oe_inline" name="mandate_currency_warning"/>
                 </div>
             </xpath>
         </field>

@@ -5,24 +5,14 @@
         <field name="name">complete.batch.payment.list</field>
         <field name="model" eval="'account.batch.payment'"/>
         <field name="arch" type="xml">
-            <list
-                string="Batch Payments"
-                decoration-info="state == 'draft'"
-                decoration-muted="state == 'reconciled'"
-            >
-                <field name="name"/>
-                <field name="journal_id"/>
-                <field name="date"/>
-                <field name="amount" sum="Total"/>
-                <field name="currency_id" column_invisible="1"/>
-                <field name="activity_ids" widget="list_activity" optional="show"/>
-                <field
-                    name="state"
-                    widget="badge"
-                    decoration-info="state == 'draft'"
-                    decoration-success="state == 'sent'"
-                    decoration-muted="state == 'reconciled'"
-                />
+            <list class="o_bp_list" string="Batch Payments" decoration-muted="state == 'reconciled'" decoration-info="state == 'draft'">
+                <field string="Reference" name="name" class="o_bp_ref"/>
+                <field string="Bank" name="journal_id" class="o_bp_bank"/>
+                <field string="Date" name="date" class="o_bp_date"/>
+                <field string="Amount" name="amount" sum="Total" class="o_bp_amt"/>
+                <field column_invisible="1" name="currency_id"/>
+                <field widget="list_activity" optional="show" name="activity_ids"/>
+                <field widget="badge" string="State" name="state" class="o_bp_state" decoration-muted="state == 'reconciled'" decoration-success="state == 'sent'" decoration-info="state == 'draft'"/>
             </list>
         </field>
     </record>
@@ -31,26 +21,20 @@
         <field name="name">complete.batch.payment.kanban</field>
         <field name="model" eval="'account.batch.payment'"/>
         <field name="arch" type="xml">
-            <kanban class="o_kanban_mobile" sample="1">
+            <kanban sample="1" class="o_kanban_mobile o_bp_kanban">
                 <field name="currency_id"/>
                 <templates>
                     <t t-name="card">
-                        <div class="d-flex justify-content-between align-items-baseline mb-1">
-                            <field name="name" class="fw-bold"/>
-                            <field name="amount" widget="monetary"/>
-                        </div>
-                        <div class="d-flex justify-content-between align-items-center text-muted small">
-                            <div>
-                                <field name="journal_id"/>
-                                <span class="mx-1">·</span>
-                                <field name="date"/>
-                            </div>
-                            <field
-                                name="state"
-                                widget="label_selection"
-                                options="{'classes': {'draft': 'info', 'sent': 'success', 'reconciled': 'secondary'}}"
-                            />
-                        </div>
+                        <section class="d-flex align-items-baseline justify-content-between mb-1 o_bp_card_top">
+                            <field class="fw-bold o_bp_card_ref" name="name"/>
+                            <field widget="monetary" class="o_bp_card_amt" name="amount"/>
+                        </section>
+                        <section class="d-flex align-items-center justify-content-between small text-muted o_bp_card_meta">
+                            <span class="o_bp_card_sub">
+                                <field name="journal_id" class="me-1"/>·<field name="date" class="ms-1"/>
+                            </span>
+                            <field widget="label_selection" name="state" options="{'classes': {'sent': 'success', 'draft': 'info', 'reconciled': 'secondary'}}"/>
+                        </section>
                     </t>
                 </templates>
             </kanban>
@@ -61,22 +45,18 @@
         <field name="name">complete.batch.payment.search</field>
         <field name="model" eval="'account.batch.payment'"/>
         <field name="arch" type="xml">
-            <search string="Batch Payments">
-                <field name="journal_id" string="Bank"/>
-                <field name="name" string="Reference"/>
-                <field name="amount"/>
-                <filter
-                    name="open"
-                    string="Unreconciled"
-                    domain="[('state', '!=', 'reconciled')]"
-                />
+            <search string="Search Batch Payments">
+                <field string="Bank" name="journal_id" filter_domain="[('journal_id', 'ilike', self)]"/>
+                <field string="Reference" name="name" filter_domain="[('name', 'ilike', self)]"/>
+                <field string="Amount" name="amount"/>
+                <filter string="Unreconciled" name="open" domain="[('state', 'in', ('draft', 'sent'))]"/>
                 <separator/>
-                <filter name="state_draft" string="New" domain="[('state', '=', 'draft')]"/>
-                <filter name="state_sent" string="Sent" domain="[('state', '=', 'sent')]"/>
-                <filter name="state_reconciled" string="Reconciled" domain="[('state', '=', 'reconciled')]"/>
+                <filter string="New" name="state_draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Sent" name="state_sent" domain="[('state', '=', 'sent')]"/>
+                <filter string="Reconciled" name="state_reconciled" domain="[('state', '=', 'reconciled')]"/>
                 <group>
-                    <filter name="group_journal" string="Bank Journal" context="{'group_by': 'journal_id'}"/>
-                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter string="Bank Journal" name="group_journal" context="{'group_by': 'journal_id'}"/>
+                    <filter string="State" name="group_state" context="{'group_by': 'state'}"/>
                 </group>
             </search>
         </field>
@@ -86,93 +66,50 @@
         <field name="name">complete.batch.payment.form</field>
         <field name="model" eval="'account.batch.payment'"/>
         <field name="arch" type="xml">
-            <form string="Batch Payment">
+            <form string="Batch Payment" class="o_bp_form">
                 <header>
-                    <button
-                        name="validate_batch_button"
-                        string="Validate"
-                        type="object"
-                        class="btn-primary"
-                        invisible="state != 'draft'"
-                    />
-                    <button
-                        name="print_batch_payment"
-                        string="Print"
-                        type="object"
-                        class="btn-secondary"
-                        invisible="state == 'draft'"
-                    />
-                    <button
-                        name="export_batch_payment"
-                        string="Re-generate Export File"
-                        type="object"
-                        class="btn-secondary"
-                        invisible="state != 'sent' or not file_generation_enabled"
-                    />
-                    <field name="state" widget="statusbar" statusbar_visible="draft,sent,reconciled"/>
+                    <button type="object" class="btn-primary o_bp_btn_validate" string="Validate" name="validate_batch_button" invisible="state in ('sent', 'reconciled')"/>
+                    <button type="object" class="btn-secondary o_bp_btn_print" string="Print" name="print_batch_payment" invisible="state == 'draft'"/>
+                    <button type="object" class="btn-secondary o_bp_btn_regen" string="Re-generate Export File" name="export_batch_payment" invisible="not file_generation_enabled or state != 'sent'"/>
+                    <field widget="statusbar" statusbar_visible="draft,sent,reconciled" name="state" class="o_bp_statusbar"/>
                 </header>
-                <div name="batch_warnings"/>
-                <sheet>
-                    <field name="company_id" invisible="1"/>
-                    <field name="currency_id" invisible="1"/>
-                    <field name="company_currency_id" invisible="1"/>
-                    <field name="available_payment_method_ids" invisible="1"/>
-                    <field name="payment_method_code" invisible="1"/>
-                    <field name="file_generation_enabled" invisible="1"/>
-                    <field name="export_file_attachment_id" invisible="1"/>
-                    <group>
+                <div name="batch_warnings" class="o_bp_warnings"/>
+                <sheet class="o_bp_sheet">
+                    <field invisible="1" name="company_id"/>
+                    <field invisible="1" name="currency_id"/>
+                    <field invisible="1" name="company_currency_id"/>
+                    <field invisible="1" name="available_payment_method_ids"/>
+                    <field invisible="1" name="payment_method_code"/>
+                    <field invisible="1" name="file_generation_enabled"/>
+                    <field invisible="1" name="export_file_attachment_id"/>
+                    <group class="o_bp_meta_grid">
                         <group name="batch_left">
-                            <field name="batch_type" readonly="state != 'draft'"/>
-                            <field name="journal_id" readonly="state != 'draft'"/>
-                            <field
-                                name="payment_method_id"
-                                domain="[('id', 'in', available_payment_method_ids)]"
-                                options="{'no_create': True, 'no_open': True}"
-                                readonly="state != 'draft'"
-                            />
+                            <field string="Batch Type" readonly="state in ('sent', 'reconciled')" name="batch_type"/>
+                            <field string="Bank" readonly="state in ('sent', 'reconciled')" name="journal_id"/>
+                            <field string="Payment Method" name="payment_method_id" readonly="state in ('sent', 'reconciled')" options="{'no_open': True, 'no_create': True}" domain="[('id', 'in', available_payment_method_ids)]"/>
                         </group>
                         <group name="batch_right">
-                            <field name="date" readonly="state != 'draft'"/>
-                            <field name="name" readonly="state != 'draft'"/>
+                            <field string="Date" readonly="state in ('sent', 'reconciled')" name="date"/>
+                            <field string="Reference" readonly="state in ('sent', 'reconciled')" name="name"/>
                         </group>
                     </group>
-                    <notebook>
-                        <page name="batch_content" string="Batch Content">
-                            <field
-                                name="payment_ids"
-                                widget="many2many"
-                                nolabel="1"
-                                readonly="state != 'draft'"
-                                domain="[
-                                    ('batch_payment_id', '=', False),
-                                    ('state', 'in', ('paid', 'reconciled')),
-                                    ('is_sent', '=', False),
-                                    ('is_matched', '=', False),
-                                    ('amount', '>', 0),
-                                    ('journal_id', '=', journal_id),
-                                    ('payment_type', '=', batch_type),
-                                    ('payment_method_id', '=', payment_method_id),
-                                ]"
-                            >
-                                <list string="Payments" delete="1">
-                                    <field name="name" string="Number"/>
-                                    <field name="date"/>
-                                    <field name="partner_id" string="Customer/Vendor"/>
-                                    <field name="memo"/>
-                                    <field name="amount" widget="monetary"/>
-                                    <field name="currency_id" optional="show"/>
-                                    <button
-                                        name="action_open_payment_form"
-                                        string="View"
-                                        type="object"
-                                        class="btn-link"
-                                    />
+                    <notebook class="o_bp_tabs">
+                        <page string="Batch Content" name="batch_content">
+                            <field nolabel="1" widget="many2many" name="payment_ids" readonly="state in ('sent', 'reconciled')" domain="[('journal_id', '=', journal_id), ('payment_type', '=', batch_type), ('payment_method_id', '=', payment_method_id), ('batch_payment_id', '=', False), ('is_sent', '=', False), ('is_matched', '=', False), ('state', 'in', ('paid', 'reconciled')), ('amount', '&gt;', 0)]">
+                                <list delete="1" string="Included Payments" class="o_bp_lines">
+                                    <field string="Number" name="name" class="o_bp_ln_num"/>
+                                    <field string="Date" name="date" class="o_bp_ln_date"/>
+                                    <field string="Customer/Vendor" name="partner_id" class="o_bp_ln_partner"/>
+                                    <field string="Memo" name="memo" class="o_bp_ln_memo"/>
+                                    <field widget="monetary" string="Amount" name="amount" class="o_bp_ln_amt"/>
+                                    <field optional="show" string="Currency" name="currency_id"/>
+                                    <button type="object" class="btn-link o_bp_ln_view" string="View" name="action_open_payment_form"/>
                                 </list>
                             </field>
-                            <div class="d-flex justify-content-end mt-3">
-                                <div class="border-top pt-2 d-flex gap-4 align-items-baseline px-2">
+                            <div class="d-flex justify-content-end mt-3 o_bp_total_row">
+                                <div class="align-items-baseline border-top d-flex gap-4 pt-2 px-2 o_bp_total_box">
                                     <span class="text-muted">Total:</span>
-                                    <field name="amount_unsigned" widget="monetary" class="fw-bold"/>
+                                    <field widget="monetary" class="fw-bold" name="amount_unsigned"/>
                                 </div>
                             </div>
                         </page>
@@ -188,11 +125,11 @@
         <field name="res_model" eval="'account.batch.payment'"/>
         <field name="path">customer-batch-payments</field>
         <field name="view_mode">list,kanban,form,activity</field>
-        <field name="domain">[('batch_type', '=', 'inbound')]</field>
-        <field name="context">{'search_default_open': 1, 'default_batch_type': 'inbound'}</field>
+        <field name="domain" eval="[('batch_type', '=', 'inbound')]"/>
+        <field name="context" eval="{'default_batch_type': 'inbound', 'search_default_open': 1}"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a customer batch payment</p>
-            <p>Group confirmed customer collections from the same bank journal to simplify reconciliation and bank file export.</p>
+            <p>Bundle confirmed customer payments from one bank journal for deposit tracking and XML export.</p>
         </field>
     </record>
 
@@ -201,16 +138,9 @@
         <field name="res_model" eval="'account.batch.payment'"/>
         <field name="path">vendor-batch-payments</field>
         <field name="view_mode">list,kanban,form,activity</field>
-        <field name="domain">[('batch_type', '=', 'outbound')]</field>
-        <field name="context">{'search_default_open': 1, 'default_batch_type': 'outbound'}</field>
+        <field name="domain" eval="[('batch_type', '=', 'outbound')]"/>
+        <field name="context" eval="{'default_batch_type': 'outbound', 'search_default_open': 1}"/>
     </record>
 
-    <menuitem
-        id="menu_batch_payment_sales"
-        name="Batch Payments"
-        parent="account.menu_finance_receivables"
-        action="action_batch_payment_in"
-        sequence="18"
-        groups="account.group_account_readonly,account.group_account_invoice"
-    />
+    <menuitem id="menu_batch_payment_sales" name="Batch Payments" action="action_batch_payment_in" parent="account.menu_finance_receivables" sequence="18" groups="account.group_account_readonly,account.group_account_invoice"/>
 </odoo>

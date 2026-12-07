@@ -439,6 +439,19 @@
     color: #dc3545 !important;
 }
 
+.o_cr_mobile_nav_title {
+    display: inline-flex;
+    align-items: center;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--o-navbar-entry-color, inherit);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0 6px;
+    max-width: 58vw;
+}
+
 @media (max-width: 767.98px) {
     .o_cr_control_panel {
         flex-direction: column;

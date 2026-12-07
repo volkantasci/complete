@@ -1,58 +1,66 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+"""SEPA CORE/B2B rulebook fields, IBAN enforcement, and 36-month dormancy on mandates."""
+
 from dateutil.relativedelta import relativedelta
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.bank_account_number import validate_iban
+
+_SDD_SCHEME_LABELS = [
+    ("CORE", "CORE (For consumers, refund possible)"),
+    ("B2B", "B2B (Business only, no refund)"),
+]
+_MAX_DEBTOR_ID_LEN = 35
+_DORMANCY_MONTHS = 36
+_SEPA_MIN_NOTICE_DAYS = 2
 
 
 class AccountDirectDebitMandate(models.Model):
     _inherit = "account.direct.debit.mandate"
 
     mandate_type = fields.Selection(
-        selection_add=[("sepa", "SEPA")],
-        ondelete={"sepa": "set default"},
+        selection_add=[("sepa", "SEPA")], ondelete={"sepa": "set default"}
     )
     sdd_scheme = fields.Selection(
-        selection=[
-            ("CORE", "CORE (For consumers, refund possible)"),
-            ("B2B", "B2B (Business only, no refund)"),
-        ],
-        string="SDD Scheme",
+        _SDD_SCHEME_LABELS,
+        "SDD Scheme",
         default="CORE",
         required=True,
         tracking=True,
         help=(
-            "CORE covers consumers and businesses with an 8-week refund right; "
-            "B2B applies strictly to companies without refund rights."
+            "CORE covers consumers and businesses with an 8-week refund window; "
+            "B2B applies strictly to businesses without bank refund rights."
         ),
     )
     sdd_debtor_id_code = fields.Char(
-        string="SEPA Debtor Identifier",
-        help="Optional code written in ISO 20022 Debtor Id (max 35 characters).",
+        "SEPA Debtor Identifier",
+        help="Optional debtor code written into ISO 20022 Debtor Id (up to 35 characters).",
     )
 
-    @api.depends("company_id", "company_id.account_fiscal_country_id", "company_id.country_id")
+    @api.depends("company_id.account_fiscal_country_id", "company_id.country_id", "company_id")
     def _compute_mandate_type(self):
-        sepa_zone = self.env.ref("base.sepa_zone", raise_if_not_found=False)
-        sepa_ids = set(sepa_zone.country_ids.ids) if sepa_zone else set()
-        for mandate in self:
-            country = mandate.company_id.account_fiscal_country_id or mandate.company_id.country_id
-            if country and country.id in sepa_ids:
-                mandate.mandate_type = "sepa"
-            elif not mandate.mandate_type:
-                mandate.mandate_type = "generic"
+        zone = self.env.ref("base.sepa_zone", raise_if_not_found=False)
+        sepa_country_ids = frozenset(zone.country_ids.ids) if zone else frozenset()
+        for rec in self:
+            ref_country = rec.company_id.account_fiscal_country_id or rec.company_id.country_id
+            if ref_country and ref_country.id in sepa_country_ids:
+                rec.mandate_type = "sepa"
+            elif not rec.mandate_type:
+                rec.mandate_type = "generic"
 
     def _get_min_pre_notification_days(self):
         self.ensure_one()
-        if self.mandate_type == "sepa":
-            return 2
-        return super()._get_min_pre_notification_days()
+        return (
+            _SEPA_MIN_NOTICE_DAYS
+            if self.mandate_type == "sepa"
+            else super()._get_min_pre_notification_days()
+        )
 
     @api.constrains("sdd_debtor_id_code")
     def _check_sdd_debtor_id_code(self):
-        for mandate in self:
-            if mandate.sdd_debtor_id_code and len(mandate.sdd_debtor_id_code) > 35:
+        for rec in self:
+            if rec.sdd_debtor_id_code and len(rec.sdd_debtor_id_code) > _MAX_DEBTOR_ID_LEN:
                 raise ValidationError(
                     _("SEPA Debtor Identifier must contain at most 35 characters.")
                 )
@@ -78,17 +86,17 @@ class AccountDirectDebitMandate(models.Model):
 
     def _check_before_validation(self):
         super()._check_before_validation()
-        if self.mandate_type == "sepa":
-            bank = self.partner_bank_id
-            if bank.account_type != "iban":
-                raise UserError(
-                    _(
-                        "Customer bank account '%(acc)s' must be a valid IBAN "
-                        "for SEPA Direct Debit.",
-                        acc=bank.display_name,
-                    )
+        if self.mandate_type != "sepa":
+            return
+        acct = self.partner_bank_id
+        if acct.account_type != "iban":
+            raise UserError(
+                _(
+                    "Customer bank account '%(acc)s' must be a valid IBAN for SEPA Direct Debit.",
+                    acc=acct.display_name,
                 )
-            validate_iban(self.env, bank.account_number or "")
+            )
+        validate_iban(self.env, acct.account_number or "")
 
     def _get_default_send_template(self):
         self.ensure_one()
@@ -100,19 +108,17 @@ class AccountDirectDebitMandate(models.Model):
         return super()._get_default_send_template()
 
     def _get_expiry_date_per_mandate(self):
-        result = super()._get_expiry_date_per_mandate()
-        for mandate in self.filtered(lambda m: m.mandate_type == "sepa"):
-            reconciled_dates = [
+        deadlines = super()._get_expiry_date_per_mandate()
+        for rec in self.filtered(lambda r: r.mandate_type == "sepa"):
+            activity_dates = [
                 p.date
-                for p in mandate.payment_ids
-                if p.state == "reconciled" or (p.state == "paid" and p.is_matched)
-                if p.date
+                for p in rec.payment_ids
+                if p.date and (p.state == "reconciled" or (p.state == "paid" and p.is_matched))
             ]
-            anchor = max(reconciled_dates) if reconciled_dates else mandate.start_date
-            dormancy_limit = anchor + relativedelta(months=36) if anchor else False
-            explicit_end = result.get(mandate.id)
-            if explicit_end and dormancy_limit:
-                result[mandate.id] = min(explicit_end, dormancy_limit)
-            else:
-                result[mandate.id] = explicit_end or dormancy_limit
-        return result
+            last_used = max(activity_dates) if activity_dates else rec.start_date
+            lapsed_on = last_used + relativedelta(months=_DORMANCY_MONTHS) if last_used else False
+            stated = deadlines.get(rec.id)
+            deadlines[rec.id] = (
+                min(stated, lapsed_on) if (stated and lapsed_on) else (stated or lapsed_on)
+            )
+        return deadlines

@@ -5,42 +5,29 @@
         <field name="name">complete.mandate.send.wizard.form</field>
         <field name="model" eval="'account.mandate.send.wizard'"/>
         <field name="arch" type="xml">
-            <form string="Send">
-                <field name="mandate_id" invisible="1"/>
-                <field name="partner_id" invisible="1"/>
-                <field name="company_id" invisible="1"/>
-                <field name="render_model" invisible="1"/>
-                <field name="can_edit_body" invisible="1"/>
-                <field name="is_mail_template_editor" invisible="1"/>
-                <div invisible="not alerts" class="mb-2">
-                    <field name="alerts" widget="actionable_errors"/>
+            <form string="Send" class="o_ddm_send_dialog">
+                <field invisible="1" name="mandate_id"/>
+                <field invisible="1" name="partner_id"/>
+                <field invisible="1" name="company_id"/>
+                <field invisible="1" name="render_model"/>
+                <field invisible="1" name="can_edit_body"/>
+                <field invisible="1" name="is_mail_template_editor"/>
+                <div class="mb-2 o_ddm_send_alerts" invisible="not alerts">
+                    <field widget="actionable_errors" name="alerts"/>
                 </div>
-                <group>
-                    <field name="checkbox_download"/>
-                    <field name="checkbox_send_mail"/>
-                    <field
-                        name="template_id"
-                        invisible="not checkbox_send_mail"
-                        options="{'no_create': True}"
-                    />
-                    <field
-                        name="recipient_ids"
-                        widget="many2many_tags_email"
-                        invisible="not checkbox_send_mail"
-                    />
-                    <field name="subject" invisible="not checkbox_send_mail"/>
+                <group class="o_ddm_send_fields">
+                    <field string="Download" name="checkbox_download"/>
+                    <field string="Email" name="checkbox_send_mail"/>
+                    <field string="Email template" name="template_id" options="{'no_create': True}" invisible="not checkbox_send_mail"/>
+                    <field widget="many2many_tags_email" string="Recipients" name="recipient_ids" invisible="not checkbox_send_mail"/>
+                    <field string="Subject" name="subject" invisible="not checkbox_send_mail"/>
                 </group>
-                <div invisible="not checkbox_send_mail" class="mt-2">
-                    <field name="body" widget="html" nolabel="1" options="{'style-inline': true}"/>
-                </div>
-                <footer>
-                    <button
-                        name="action_send_and_print"
-                        string="Send &amp; Print"
-                        type="object"
-                        class="btn-primary"
-                    />
-                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                <section class="mt-2 o_ddm_send_body" invisible="not checkbox_send_mail">
+                    <field widget="html" nolabel="1" name="body" options="{'style-inline': true}"/>
+                </section>
+                <footer class="o_ddm_send_footer">
+                    <button type="object" class="btn-primary o_ddm_btn_send" string="Send &amp; Print" name="action_send_and_print"/>
+                    <button special="cancel" class="btn-secondary" string="Discard"/>
                 </footer>
             </form>
         </field>

@@ -4,19 +4,15 @@
     <record id="mail_template_sdd_mandate_validated" model="mail.template">
         <field name="name">SEPA Direct Debit: Validation Notification</field>
         <field name="model_id" ref="account_direct_debit.model_account_direct_debit_mandate"/>
-        <field name="subject">SEPA Direct Debit Mandate Confirmed ({{ object.name }})</field>
-        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="subject">Mandate Active: {{ object.name }} (SEPA Direct Debit)</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
         <field name="partner_to">{{ object.partner_id.id }}</field>
         <field name="body_html" type="html">
-<div>
-    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
-    <p>
-        Your SEPA Direct Debit mandate (<strong t-out="object.name"/>) with
-        <strong t-out="object.company_id.name"/> has been verified and activated.
-        A PDF copy of your active authorization is attached for your records.
-    </p>
-    <p>Future Euro invoices may now be settled smoothly using your saved SEPA payment method.</p>
-    <p>Kind regards,<br/><t t-out="object.company_id.name"/></p>
+<div class="o_sdd_mail_validated">
+    <p>Dear <span t-out="object.partner_id.name or ''"/>,</p>
+    <p>We have confirmed and activated your SEPA Direct Debit mandate <strong t-out="object.name"/> for <strong t-out="object.company_id.name"/>. Keep the attached PDF document for your accounting records.</p>
+    <p>Upcoming Euro invoices can now be settled automatically through your saved SEPA payment method.</p>
+    <p>Best regards,<br/><span t-out="object.company_id.name"/></p>
 </div>
         </field>
     </record>

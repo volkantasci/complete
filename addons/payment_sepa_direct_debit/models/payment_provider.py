@@ -1,5 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+"""Online SEPA Direct Debit payment provider configuration, guards, and mandate/token builders."""
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 from odoo.tools.bank_account_number import (
@@ -8,128 +10,114 @@ from odoo.tools.bank_account_number import (
     validate_iban,
 )
 
+_SDD_MODE = "sepa_direct_debit"
+
+
+def _is_sdd_rec(rec):
+    return rec.custom_mode == _SDD_MODE
+
 
 class PaymentProvider(models.Model):
     _inherit = "payment.provider"
 
     custom_mode = fields.Selection(
-        selection_add=[("sepa_direct_debit", "SEPA Direct Debit")],
-        ondelete={"sepa_direct_debit": "set null"},
+        selection_add=[(_SDD_MODE, "SEPA Direct Debit")], ondelete={_SDD_MODE: "set null"}
     )
 
     def _get_code(self):
         self.ensure_one()
-        if self.code == "custom" and self.custom_mode == "sepa_direct_debit":
-            return "sepa_direct_debit"
-        return super()._get_code()
+        return _SDD_MODE if (self.code == "custom" and _is_sdd_rec(self)) else super()._get_code()
 
     def _compute_feature_support_fields(self):
         super()._compute_feature_support_fields()
-        for provider in self.filtered(lambda p: p.custom_mode == "sepa_direct_debit"):
-            provider.support_tokenization = True
+        for rec in self.filtered(_is_sdd_rec):
+            rec.support_tokenization = True
 
     def _get_default_payment_method_codes(self):
         self.ensure_one()
-        if self.custom_mode == "sepa_direct_debit":
-            return {"sepa_direct_debit"}
-        return super()._get_default_payment_method_codes()
+        return {_SDD_MODE} if _is_sdd_rec(self) else super()._get_default_payment_method_codes()
 
     def _get_supported_currencies(self):
         self.ensure_one()
-        if self.custom_mode == "sepa_direct_debit":
-            return self.env.ref("base.EUR")
-        return super()._get_supported_currencies()
+        return (
+            self.env.ref("base.EUR") if _is_sdd_rec(self) else super()._get_supported_currencies()
+        )
 
-    def _is_tokenization_required(self, **_kwargs):
-        if len(self) == 1 and self.custom_mode == "sepa_direct_debit":
+    def _is_tokenization_required(self, **kwargs):
+        if len(self) == 1 and _is_sdd_rec(self):
             return True
-        return super()._is_tokenization_required(**_kwargs)
+        return super()._is_tokenization_required(**kwargs)
 
     def _get_custom_bank_account(self):
-        if self.custom_mode == "sepa_direct_debit":
-            return self.journal_id.bank_account_id
-        return super()._get_custom_bank_account()
+        return (
+            self.journal_id.bank_account_id
+            if _is_sdd_rec(self)
+            else super()._get_custom_bank_account()
+        )
 
     def _get_journal_domain(self):
-        domain = super()._get_journal_domain()
-        if self.custom_mode == "sepa_direct_debit":
-            used_lines = self.env["account.payment.method.line"].search(
+        base = super()._get_journal_domain()
+        if not _is_sdd_rec(self):
+            return base
+        claimed = (
+            self.env["account.payment.method.line"]
+            .search(
                 [
-                    ("payment_provider_id.custom_mode", "=", "sepa_direct_debit"),
-                    ("payment_provider_id", "!=", self._origin.id),
                     ("journal_id", "!=", False),
+                    ("payment_provider_id", "!=", self._origin.id),
+                    ("payment_provider_id.custom_mode", "=", _SDD_MODE),
                 ]
             )
-            used_ids = used_lines.mapped("journal_id").ids
-            if used_ids:
-                domain = [*domain, ("id", "not in", used_ids)]
-        return domain
+            .mapped("journal_id")
+            .ids
+        )
+        return [*base, ("id", "not in", claimed)] if claimed else base
 
     @api.model
-    def _find_available_providers(
-        self,
-        company_id,
-        partner_id,
-        amount,
-        *,
-        currency_id=None,
-        force_tokenization=False,
-        is_express_checkout=False,
-        is_validation=False,
-        report=None,
-        **kwargs,
-    ):
-        providers = super()._find_available_providers(
-            company_id,
-            partner_id,
-            amount,
-            currency_id=currency_id,
-            force_tokenization=force_tokenization,
-            is_express_checkout=is_express_checkout,
-            is_validation=is_validation,
-            report=report,
-            **kwargs,
-        )
-        if is_validation:
-            providers = providers.filtered(lambda p: p.custom_mode != "sepa_direct_debit")
-        if currency_id:
-            eur = self.env.ref("base.EUR", raise_if_not_found=False)
-            if eur and currency_id != eur.id:
-                providers = providers.filtered(lambda p: p.custom_mode != "sepa_direct_debit")
-        return providers
+    def _find_available_providers(self, *args, **kwargs):
+        found = super()._find_available_providers(*args, **kwargs)
+        req_curr = kwargs.get("currency_id")
+        if kwargs.get("is_validation"):
+            found = found.filtered(lambda r: not _is_sdd_rec(r))
+        elif req_curr:
+            euro = self.env.ref("base.EUR", raise_if_not_found=False)
+            if euro and req_curr != euro.id:
+                found = found.filtered(lambda r: not _is_sdd_rec(r))
+        return found
 
     @api.constrains("available_country_ids", "custom_mode")
     def _check_country_in_sepa_zone(self):
-        sepa_zone = self.env.ref("base.sepa_zone", raise_if_not_found=False)
-        sepa_countries = sepa_zone.country_ids if sepa_zone else self.env["res.country"]
-        for provider in self.filtered(lambda p: p.custom_mode == "sepa_direct_debit"):
-            outside = provider.available_country_ids - sepa_countries
-            if outside:
+        zone = self.env.ref("base.sepa_zone", raise_if_not_found=False)
+        allowed = zone.country_ids if zone else self.env["res.country"]
+        for rec in self.filtered(_is_sdd_rec):
+            disallowed = rec.available_country_ids - allowed
+            if disallowed:
+                joined = ", ".join(disallowed.mapped("name"))
                 raise ValidationError(
                     _(
                         "SEPA Direct Debit is restricted to SEPA-zone countries. "
                         "Remove non-SEPA entries: %(names)s.",
-                        names=", ".join(outside.mapped("name")),
+                        names=joined,
                     )
                 )
 
-    @api.constrains("is_live", "custom_mode", "company_id")
+    @api.constrains("company_id", "custom_mode", "is_live")
     def _check_has_creditor_identifier(self):
-        for provider in self.filtered(lambda p: p.custom_mode == "sepa_direct_debit" and p.is_live):
-            if not (provider.company_id.sdd_creditor_identifier or "").strip():
+        for rec in self.filtered(lambda r: _is_sdd_rec(r) and r.is_live):
+            if not (rec.company_id.sdd_creditor_identifier or "").strip():
                 raise ValidationError(
                     _(
-                        "Set a valid SEPA Creditor Identifier on company '%(company)s' "
-                        "in Accounting Settings before turning SEPA Direct Debit Live.",
-                        company=provider.company_id.display_name,
+                        "Set a valid SEPA Creditor Identifier on company '%(company)s' in "
+                        "Accounting Settings before turning SEPA Direct Debit Live.",
+                        company=rec.company_id.display_name,
                     )
                 )
 
-    @api.constrains("is_live", "custom_mode")
+    @api.constrains("custom_mode", "is_live")
     def _check_journal_iban_is_valid(self):
-        for provider in self.filtered(lambda p: p.custom_mode == "sepa_direct_debit" and p.is_live):
-            bank = provider.journal_id.bank_account_id
-            if not provider.journal_id or not bank or bank.account_type != "iban":
+        for rec in self.filtered(lambda r: _is_sdd_rec(r) and r.is_live):
+            acct = rec.journal_id.bank_account_id
+            if not (rec.journal_id and acct and acct.account_type == "iban"):
                 raise ValidationError(
                     _(
                         "Link a bank journal with a valid IBAN account before enabling Live mode "
@@ -138,30 +126,27 @@ class PaymentProvider(models.Model):
                 )
 
     def write(self, vals):
-        res = super().write(vals)
-        if "journal_id" in vals or "is_live" in vals:
+        outcome = super().write(vals)
+        if vals.keys() & {"journal_id", "is_live"}:
             self._check_journal_iban_is_valid()
-        return res
+        return outcome
 
     def _sdd_find_or_create_partner_bank(self, partner, iban, company):
         self.ensure_one()
         validate_iban(self.env, iban)
-        clean_iban = normalize_account_number(iban)
-        commercial = partner.commercial_partner_id
-        bank_model = self.env["res.partner.bank"].sudo()
-        existing = bank_model.search(
-            [
-                ("sanitized_account_number", "=", clean_iban),
-                ("partner_id", "=", commercial.id),
-            ],
-            limit=1,
+        compact = normalize_account_number(iban)
+        holder = partner.commercial_partner_id
+        bank_api = self.env["res.partner.bank"].sudo()
+        match = bank_api.search(
+            [("partner_id", "=", holder.id), ("sanitized_account_number", "=", compact)], limit=1
         )
-        if existing:
-            return existing
-        return bank_model.create(
+        if match:
+            return match
+        pretty = format_account_number(self.env, compact)
+        return bank_api.create(
             {
-                "account_number": format_account_number(self.env, clean_iban),
-                "partner_id": commercial.id,
+                "account_number": pretty,
+                "partner_id": holder.id,
                 "company_id": company.id,
                 "allow_out_payment": False,
             }
@@ -169,66 +154,65 @@ class PaymentProvider(models.Model):
 
     def _sdd_find_or_create_mandate(self, partner, iban, company):
         self.ensure_one()
-        commercial = partner.commercial_partner_id
-        partner_bank = self._sdd_find_or_create_partner_bank(commercial, iban, company)
-        mandate_model = self.env["account.direct.debit.mandate"].sudo()
-        existing = mandate_model.search(
-            [
-                ("partner_id", "=", commercial.id),
-                ("partner_bank_id", "=", partner_bank.id),
-                ("company_id", "=", company.id),
-                ("mandate_type", "=", "sepa"),
-                ("state", "in", ("active", "draft")),
-            ],
-            order="state asc, id desc",
-            limit=1,
-        )
-        if existing:
-            return existing
-        return mandate_model.create(
+        holder = partner.commercial_partner_id
+        acct = self._sdd_find_or_create_partner_bank(holder, iban, company)
+        mandate_api = self.env["account.direct.debit.mandate"].sudo()
+        crit = [
+            ("company_id", "=", company.id),
+            ("mandate_type", "=", "sepa"),
+            ("partner_bank_id", "=", acct.id),
+            ("partner_id", "=", holder.id),
+            ("state", "in", ("active", "draft")),
+        ]
+        found = mandate_api.search(crit, order="state asc, id desc", limit=1)
+        if found:
+            return found
+        return mandate_api.create(
             {
-                "partner_id": commercial.id,
-                "partner_bank_id": partner_bank.id,
                 "company_id": company.id,
                 "mandate_type": "sepa",
+                "partner_bank_id": acct.id,
+                "partner_id": holder.id,
                 "sdd_scheme": "CORE",
                 "start_date": fields.Date.context_today(self),
                 "state": "draft",
             }
         )
 
+    def _resolve_sdd_online_method(self):
+        self.ensure_one()
+        inline = self.payment_method_ids.filtered(lambda m: m.code == _SDD_MODE)[:1]
+        if inline:
+            return inline
+        return (
+            self.env["payment.method"]
+            .sudo()
+            .search([("provider_id", "=", self.id), ("code", "=", _SDD_MODE)], limit=1)
+        )
+
     def _sdd_create_token_for_mandate(self, mandate):
         self.ensure_one()
-        token_model = self.env["payment.token"].sudo()
-        existing = token_model.search(
+        tok_api = self.env["payment.token"].sudo()
+        existing = tok_api.search(
             [
+                ("active", "=", True),
                 ("provider_id", "=", self.id),
                 ("sdd_mandate_id", "=", mandate.id),
-                ("active", "=", True),
             ],
             limit=1,
         )
         if existing:
             return existing
-        pm = self.payment_method_ids.filtered(lambda m: m.code == "sepa_direct_debit")[:1]
-        if not pm:
-            pm = (
-                self.env["payment.method"]
-                .sudo()
-                .search(
-                    [("code", "=", "sepa_direct_debit"), ("provider_id", "=", self.id)],
-                    limit=1,
-                )
-            )
-        iban_label = (
+        method_rec = self._resolve_sdd_online_method()
+        details = (
             mandate.partner_bank_id.account_number if mandate.partner_bank_id else mandate.name
         )
-        return token_model.create(
+        return tok_api.create(
             {
-                "provider_id": self.id,
-                "payment_method_id": pm.id,
-                "payment_details": iban_label,
                 "partner_id": mandate.commercial_partner_id.id,
+                "payment_details": details,
+                "payment_method_id": method_rec.id,
+                "provider_id": self.id,
                 "provider_ref": mandate.name,
                 "sdd_mandate_id": mandate.id,
             }

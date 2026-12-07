@@ -1,5 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+"""Transient validation and creation feedback dialogs for batch payments."""
+
 from odoo import api, fields, models
 
 
@@ -8,22 +10,19 @@ class AccountBatchErrorWizard(models.TransientModel):
     _description = "Batch Payment Validation Summary"
 
     batch_payment_id = fields.Many2one(
-        comodel_name="account.batch.payment",
-        required=True,
-        readonly=True,
+        "account.batch.payment", "Batch", required=True, readonly=True
     )
     error_line_ids = fields.One2many(
-        comodel_name="account.batch.error.wizard.line",
-        inverse_name="wizard_id",
-        string="Findings",
-        readonly=True,
+        "account.batch.error.wizard.line", "wizard_id", "Findings", readonly=True
     )
-    has_blocking_errors = fields.Boolean(compute="_compute_has_blocking_errors")
+    has_blocking_errors = fields.Boolean(
+        "Has Blocking Errors", compute="_compute_has_blocking_errors"
+    )
 
     @api.depends("error_line_ids.is_error")
     def _compute_has_blocking_errors(self):
-        for wiz in self:
-            wiz.has_blocking_errors = any(line.is_error for line in wiz.error_line_ids)
+        for dlg in self:
+            dlg.has_blocking_errors = any(row.is_error for row in dlg.error_line_ids)
 
     def action_proceed(self):
         self.ensure_one()
@@ -35,21 +34,16 @@ class AccountBatchErrorWizardLine(models.TransientModel):
     _description = "Batch Payment Validation Finding"
 
     wizard_id = fields.Many2one(
-        comodel_name="account.batch.error.wizard",
-        required=True,
-        ondelete="cascade",
+        "account.batch.error.wizard", "Summary Dialog", required=True, ondelete="cascade"
     )
-    description = fields.Char(string="Message", required=True)
-    help_message = fields.Char(string="Guidance")
-    is_error = fields.Boolean(string="Blocking Error")
-    payment_ids = fields.Many2many(
-        comodel_name="account.payment",
-        string="Affected Payments",
-    )
+    description = fields.Char("Message", required=True)
+    help_message = fields.Char("Guidance")
+    is_error = fields.Boolean("Blocking Error")
+    payment_ids = fields.Many2many("account.payment", string="Affected Payments")
 
 
 class AccountCreateBatchErrorWizard(models.TransientModel):
     _name = "account.create.batch.error.wizard"
     _description = "Batch Creation Issue Notice"
 
-    error_message = fields.Text(string="Details", readonly=True)
+    error_message = fields.Text("Details", readonly=True)

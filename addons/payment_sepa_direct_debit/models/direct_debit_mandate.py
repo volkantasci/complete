@@ -1,129 +1,132 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+"""Online payment transaction linkage, validation emails, and token lifecycle on mandates."""
+
 import base64
 
 from odoo import _, api, fields, models
+
+_TERMINAL_STATES = frozenset({"closed", "revoked", "cancelled"})
 
 
 class AccountDirectDebitMandate(models.Model):
     _inherit = "account.direct.debit.mandate"
 
     payment_transaction_ids = fields.One2many(
-        comodel_name="payment.transaction",
-        inverse_name="mandate_id",
-        string="Payment Transactions",
-        readonly=True,
+        "payment.transaction", "mandate_id", "Payment Transactions", readonly=True
     )
     payment_transaction_count = fields.Integer(
-        string="Transactions",
-        compute="_compute_payment_transaction_stats",
+        "Transactions", compute="_compute_payment_transaction_stats"
     )
     is_online_payment = fields.Boolean(
-        compute="_compute_payment_transaction_stats",
+        "Initiated Online", compute="_compute_payment_transaction_stats"
     )
 
     @api.depends("payment_transaction_ids")
     def _compute_payment_transaction_stats(self):
-        for mandate in self:
-            cnt = len(mandate.payment_transaction_ids)
-            mandate.payment_transaction_count = cnt
-            mandate.is_online_payment = cnt > 0
+        for rec in self:
+            total = len(rec.payment_transaction_ids)
+            rec.payment_transaction_count = total
+            rec.is_online_payment = bool(total)
 
     def _archive_linked_sdd_tokens(self):
-        tokens = (
+        active_tokens = (
             self.env["payment.token"]
             .sudo()
-            .search([("sdd_mandate_id", "in", self.ids), ("active", "=", True)])
+            .search([("active", "=", True), ("sdd_mandate_id", "in", self.ids)])
         )
-        if tokens:
-            tokens.write({"active": False})
+        if active_tokens:
+            active_tokens.write({"active": False})
 
     def _ensure_sdd_provider_token(self):
-        provider_model = self.env["payment.provider"].sudo()
-        for mandate in self.filtered(lambda m: m.mandate_type == "sepa" and m.state == "active"):
-            provider = provider_model.search(
-                [
-                    ("code", "=", "custom"),
-                    ("custom_mode", "=", "sepa_direct_debit"),
-                    ("company_id", "=", mandate.company_id.id),
-                    ("is_published", "=", True),
-                ],
-                limit=1,
+        prov_api = self.env["payment.provider"].sudo()
+        for rec in self.filtered(lambda r: r.mandate_type == "sepa" and r.state == "active"):
+            dom = [
+                ("company_id", "=", rec.company_id.id),
+                ("code", "=", "custom"),
+                ("custom_mode", "=", "sepa_direct_debit"),
+                ("is_published", "=", True),
+            ]
+            prov = prov_api.search(dom, limit=1)
+            if prov:
+                prov._sdd_create_token_for_mandate(rec)
+
+    def _render_confirmation_pdf(self):
+        self.ensure_one()
+        rep = self.env.ref("account_direct_debit.mandate_form_report", raise_if_not_found=False)
+        if not rep:
+            return []
+        raw_pdf, _fmt = rep.sudo()._render_qweb_pdf(rep.report_name, res_ids=self.ids)
+        token = (self.name or f"mandate_{self.id}").replace("/", "_")
+        att = (
+            self.env["ir.attachment"]
+            .sudo()
+            .create(
+                {
+                    "name": f"Mandate_{token}.pdf",
+                    "type": "binary",
+                    "raw": raw_pdf,
+                    "res_model": self._name,
+                    "res_id": self.id,
+                    "mimetype": "application/pdf",
+                }
             )
-            if provider:
-                provider._sdd_create_token_for_mandate(mandate)
+        )
+        self.sudo().write(
+            {
+                "mandate_pdf_file": base64.b64encode(raw_pdf).decode("ascii"),
+                "message_main_attachment_id": att.id,
+            }
+        )
+        return [att.id]
 
     def _send_online_validation_email(self):
         self.ensure_one()
-        report = self.env.ref("account_direct_debit.mandate_form_report", raise_if_not_found=False)
-        attachment_ids = []
-        if report:
-            pdf_bytes, _ext = report.sudo()._render_qweb_pdf(report.report_name, res_ids=self.ids)
-            b64 = base64.b64encode(pdf_bytes).decode("ascii")
-            safe_ref = (self.name or f"mandate_{self.id}").replace("/", "_")
-            att = (
-                self.env["ir.attachment"]
-                .sudo()
-                .create(
-                    {
-                        "name": f"Mandate_{safe_ref}.pdf",
-                        "type": "binary",
-                        "raw": pdf_bytes,
-                        "res_model": self._name,
-                        "res_id": self.id,
-                        "mimetype": "application/pdf",
-                    }
-                )
-            )
-            self.sudo().write({"mandate_pdf_file": b64, "message_main_attachment_id": att.id})
-            attachment_ids.append(att.id)
-        template = self.env.ref(
+        att_ids = self._render_confirmation_pdf()
+        tpl = self.env.ref(
             "payment_sepa_direct_debit.mail_template_sdd_mandate_validated",
             raise_if_not_found=False,
         )
-        if template:
+        if tpl:
             self.sudo().message_post_with_source(
-                template,
-                attachment_ids=attachment_ids,
-                message_type="comment",
-                subtype_xmlid="mail.mt_comment",
+                tpl, attachment_ids=att_ids, message_type="comment", subtype_xmlid="mail.mt_comment"
             )
 
     def action_validate_mandate(self):
-        res = super().action_validate_mandate()
+        outcome = super().action_validate_mandate()
         self._ensure_sdd_provider_token()
-        return res
+        return outcome
 
     def _confirm(self):
-        was_draft = self.filtered(lambda m: m.state == "draft" and m.mandate_type == "sepa")
-        res = super()._confirm()
-        for mandate in was_draft.filtered(lambda m: m.state == "active"):
-            mandate._send_online_validation_email()
-        was_draft._ensure_sdd_provider_token()
-        return res
+        draft_sepa = self.filtered(lambda r: r.state == "draft" and r.mandate_type == "sepa")
+        outcome = super()._confirm()
+        for rec in draft_sepa.filtered(lambda r: r.state == "active"):
+            rec._send_online_validation_email()
+        draft_sepa._ensure_sdd_provider_token()
+        return outcome
 
     def action_close_mandate(self):
-        res = super().action_close_mandate()
+        outcome = super().action_close_mandate()
         self._archive_linked_sdd_tokens()
-        return res
+        return outcome
 
     def action_revoke_mandate(self):
-        res = super().action_revoke_mandate()
+        outcome = super().action_revoke_mandate()
         self._archive_linked_sdd_tokens()
-        return res
+        return outcome
 
     def write(self, vals):
-        res = super().write(vals)
-        if vals.get("state") in ("closed", "revoked", "cancelled"):
+        outcome = super().write(vals)
+        if vals.get("state") in _TERMINAL_STATES:
             self._archive_linked_sdd_tokens()
-        return res
+        return outcome
 
     def action_view_payment_transactions(self):
         self.ensure_one()
         return {
             "name": _("Payment Transactions"),
-            "type": "ir.actions.act_window",
             "res_model": "payment.transaction",
+            "type": "ir.actions.act_window",
             "view_mode": "list,form",
             "domain": [("mandate_id", "=", self.id)],
             "context": {"create": False},
