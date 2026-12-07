@@ -1,0 +1,26 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_sdd_inline_form {
+    .o_sdd_iban_group {
+        .input-group-text {
+            background-color: var(--o-input-bg, #ffffff);
+            color: var(--o-main-text-color, #374151);
+            border-color: #ced4da;
+            min-height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #o_sdd_iban {
+            min-height: 40px;
+            letter-spacing: 0.02em;
+
+            &:focus {
+                border-color: var(--o-brand-primary, #714b67);
+                box-shadow: 0 0 0 0.2rem rgba(113, 75, 103, 0.22);
+            }
+        }
+    }
+}

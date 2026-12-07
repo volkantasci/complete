@@ -1,0 +1,57 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="mail_template_sepa_mandate_send" model="mail.template">
+        <field name="name">SEPA Direct Debit Sending</field>
+        <field name="model_id" ref="account_direct_debit.model_account_mandate_send_wizard"/>
+        <field name="subject">{{ object.partner_id.name }} SEPA Direct Debit Mandate</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>
+        Attached is your SEPA Direct Debit Mandate form for signature. Returning the signed
+        document authorizes <t t-out="object.company_id.name or ''"/> to issue Euro collection
+        instructions to your bank under the selected SEPA Direct Debit rulebook.
+    </p>
+    <p>Please reach out if you have any questions or need adjustments.</p>
+    <p>Kind regards,<br/><t t-out="user.name or object.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_sdd_pre_notification" model="mail.template">
+        <field name="name">SEPA Direct Debit Customer Pre-Notification</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="subject">Direct Debit Payment Notification</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p style="font-size: 12px; color: #6c757d;">Direct Debit Payment Notification</p>
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>
+        A SEPA Direct Debit collection of
+        <strong><t t-out="format_amount(object.amount, object.currency_id)"/></strong>
+        has been scheduled for submission to your bank. Account ending in
+        <strong t-out="object._sdd_iban_last4()"/> is set to be debited on or shortly after
+        <strong t-out="ctx.get('sdd_collection_date') or object.date"/>.
+        Please ensure sufficient funds are available on that date.
+    </p>
+    <p>Collection details:</p>
+    <ul>
+        <li>IBAN: <span t-out="object._sdd_masked_iban()"/></li>
+        <li>SEPA Mandate Reference: <span t-out="object.mandate_id.name"/></li>
+        <li t-if="object.company_id.sdd_creditor_identifier">Creditor Identifier: <span t-out="object.company_id.sdd_creditor_identifier"/></li>
+    </ul>
+    <p>Reply to this message if anything requires clarification.</p>
+    <p style="color: #6c757d; font-size: 12px;">
+        <t t-out="object.company_id.name"/><br/>
+        <t t-if="object.company_id.phone"><t t-out="object.company_id.phone"/> | </t>
+        <t t-if="object.company_id.email"><t t-out="object.company_id.email"/></t>
+    </p>
+</div>
+        </field>
+    </record>
+</odoo>

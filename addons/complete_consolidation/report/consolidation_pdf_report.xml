@@ -1,0 +1,71 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_consolidation_pdf_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="data_payload" t-value="payload or o.get_report_information()"/>
+                <t t-call="web.external_layout">
+                    <div class="page" style="font-size: 11px;">
+                        <h3 class="mb-1" t-out="o.name"/>
+                        <p class="text-muted mb-1" t-out="data_payload['options'].get('company_names_label', '')"/>
+                        <p class="text-muted mb-3" t-out="data_payload['options'].get('date', {}).get('string', '')"/>
+                        <table class="table table-sm" style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr t-if="data_payload['column_headers']">
+                                    <th/>
+                                    <th
+                                        t-foreach="data_payload['column_headers']"
+                                        t-as="hdr"
+                                        t-att-colspan="hdr['colspan']"
+                                        class="text-center border"
+                                        style="background: #f8f9fa; padding: 4px 6px;"
+                                        t-out="hdr['label']"
+                                    />
+                                </tr>
+                                <tr>
+                                    <th style="width: 40%;"/>
+                                    <th
+                                        t-foreach="data_payload['column_subheaders']"
+                                        t-as="sh"
+                                        t-att-class="'text-start' if sh.get('align') == 'left' else 'text-end'"
+                                        style="padding: 4px 6px; border-bottom: 1px solid #dee2e6;"
+                                        t-out="sh['label']"
+                                    />
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="data_payload['lines']" t-as="ln">
+                                    <tr t-if="ln['row_type'] == 'section'" style="background: #dde1e6; font-weight: 700;">
+                                        <td t-att-colspan="len(data_payload['column_subheaders']) + 1" style="padding: 5px 8px;" t-out="ln['name']"/>
+                                    </tr>
+                                    <tr
+                                        t-else=""
+                                        t-att-style="('background: #dde1e6; font-weight: 700;' if ln['row_type'] == 'band_total' else ('font-weight: 700; border-top: 1px solid #adb5bd;' if ln['row_type'] in ('total', 'subtotal') else ('font-weight: 600;' if ln['row_type'] == 'sub_header' else '')))"
+                                    >
+                                        <td t-att-style="'padding: 3px 8px; padding-left: %dpx;' % (8 + ln.get('level', 0) * 14)" t-out="ln['name']"/>
+                                        <td
+                                            t-foreach="ln['columns']"
+                                            t-as="cell"
+                                            t-att-class="'text-start' if cell.get('is_text') else 'text-end'"
+                                            t-att-style="'padding: 3px 6px; font-variant-numeric: tabular-nums;' + (' color: #dc3545;' if cell.get('is_negative') else (' color: #adb5bd;' if cell.get('is_zero') else ''))"
+                                            t-out="cell['formatted']"
+                                        />
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_report_consolidation_pdf" model="ir.actions.report">
+        <field name="name">Consolidated Financial Statement</field>
+        <field name="model" eval="'account.report'"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">complete_consolidation.report_consolidation_pdf_template</field>
+        <field name="print_report_name">(object.name or 'Statement').replace(' ', '_')</field>
+    </record>
+</odoo>

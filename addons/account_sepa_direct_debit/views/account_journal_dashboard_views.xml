@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="account_journal_dashboard_kanban_view_sdd" model="ir.ui.view">
+        <field name="name">complete.account.journal.dashboard.kanban.sdd</field>
+        <field name="model" eval="'account.journal'"/>
+        <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='dashboard_bank_cash_right']/t[@t-call='JournalChecks']" position="before">
+                <div
+                    class="row"
+                    t-if="dashboard.sdd_payments_to_send_number &gt; 0"
+                    groups="account.group_account_invoice"
+                >
+                    <div class="col overflow-hidden text-start">
+                        <a type="object" name="open_sdd_payments">
+                            <t t-out="dashboard.sdd_payments_to_send_number"/>
+                            <t t-if="dashboard.sdd_payments_to_send_number == 1"> Direct Debit Payment to Collect</t>
+                            <t t-else=""> Direct Debit Payments to Collect</t>
+                        </a>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

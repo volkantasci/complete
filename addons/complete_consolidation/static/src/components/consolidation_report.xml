@@ -1,0 +1,437 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="complete_consolidation.ConsolidationReportAction">
+        <div class="o_cr_root">
+            <!-- Control Bar -->
+            <div class="o_cr_control_panel">
+                <div class="o_cr_cp_left">
+                    <button
+                        type="button"
+                        class="btn btn-primary o_cr_print_btn"
+                        t-on-click="() => this.exportFile('pdf')"
+                    >
+                        Print
+                    </button>
+                    <span class="o_cr_title" t-out="this.state.options.report_name || 'Financial Report'"/>
+                    <div class="o_cr_dropdown_wrap o_cr_cog_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_cog_btn"
+                            title="Export options"
+                            t-on-click.stop="() => this.toggleMenu('cog')"
+                        >
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M19.14 12.94c.04-.31.06-.63.06-.94s-.02-.63-.06-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54A.484.484 0 0 0 14 2h-4a.484.484 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.47a.48.48 0 0 0 .12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.48.48 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h4c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.49.49 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/>
+                            </svg>
+                        </button>
+                        <div t-if="this.state.openMenu === 'cog'" class="o_cr_dropdown_menu">
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.exportFile('pdf')">
+                                Export PDF
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.exportFile('xlsx')">
+                                Export XLSX
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile funnel toggle -->
+                <div class="o_cr_mobile_toggle_row">
+                    <button
+                        type="button"
+                        class="o_cr_pill o_cr_funnel_btn"
+                        t-att-class="{ 'o_cr_pill_active': this.state.mobileFiltersOpen }"
+                        title="Filters"
+                        t-on-click="() => this.toggleMobileFilters()"
+                    >
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Filter Pills Strip -->
+                <div t-attf-class="o_cr_filters {{ this.state.mobileFiltersOpen ? 'o_cr_filters_open' : '' }}">
+                    <!-- Inline Search (Trial Balance & General Ledger) -->
+                    <div t-if="this.state.options.search_bar" class="o_cr_search_wrap">
+                        <svg class="o_cr_search_icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"/>
+                            <path d="M20 20l-3.5-3.5"/>
+                        </svg>
+                        <input
+                            type="text"
+                            class="o_cr_search_input"
+                            placeholder="Search..."
+                            t-att-value="this.state.options.filter_search_bar || ''"
+                            t-on-input="(ev) => this.onSearchInput(ev)"
+                        />
+                    </div>
+
+                    <!-- Date Filter -->
+                    <div class="o_cr_dropdown_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_pill"
+                            t-att-class="{ 'o_cr_pill_active': this.state.openMenu === 'date' }"
+                            t-on-click.stop="() => this.toggleMenu('date')"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                                <path d="M16 2v4M8 2v4M3 10h18"/>
+                            </svg>
+                            <span t-out="this.state.options.date ? this.state.options.date.string : 'Date'"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'date'" class="o_cr_dropdown_menu o_cr_date_menu">
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setDateFilter('today')">
+                                <span class="o_cr_check"><t t-if="this.state.options.date and this.state.options.date.filter === 'today'">✓</t></span>
+                                Today
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setDateFilter('this_month')">
+                                <span class="o_cr_check"><t t-if="this.state.options.date and this.state.options.date.filter === 'this_month'">✓</t></span>
+                                This Month
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setDateFilter('last_month')">
+                                <span class="o_cr_check"><t t-if="this.state.options.date and this.state.options.date.filter === 'last_month'">✓</t></span>
+                                Last Month
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setDateFilter('this_quarter')">
+                                <span class="o_cr_check"><t t-if="this.state.options.date and this.state.options.date.filter === 'this_quarter'">✓</t></span>
+                                This Quarter
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setDateFilter('this_year')">
+                                <span class="o_cr_check"><t t-if="this.state.options.date and this.state.options.date.filter === 'this_year'">✓</t></span>
+                                This Financial Year
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setDateFilter('last_year')">
+                                <span class="o_cr_check"><t t-if="this.state.options.date and this.state.options.date.filter === 'last_year'">✓</t></span>
+                                Last Financial Year
+                            </button>
+                            <div class="o_cr_menu_divider"/>
+                            <div class="o_cr_custom_dates">
+                                <div t-if="this.state.options.date and this.state.options.date.mode === 'range'" class="mb-2">
+                                    <label class="form-label small mb-1">From</label>
+                                    <input
+                                        type="date"
+                                        class="form-control form-control-sm"
+                                        t-att-value="this.state.customDateFrom"
+                                        t-on-change="(ev) => this.onCustomDateFrom(ev)"
+                                    />
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label small mb-1" t-out="(this.state.options.date and this.state.options.date.mode === 'range') ? 'To' : 'As of'"/>
+                                    <input
+                                        type="date"
+                                        class="form-control form-control-sm"
+                                        t-att-value="this.state.customDateTo"
+                                        t-on-change="(ev) => this.onCustomDateTo(ev)"
+                                    />
+                                </div>
+                                <button type="button" class="btn btn-primary btn-sm w-100" t-on-click="() => this.applyCustomDate()">
+                                    Apply
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Filter -->
+                    <div t-if="this.showComparisonPill" class="o_cr_dropdown_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_pill"
+                            t-att-class="{ 'o_cr_pill_active': this.state.openMenu === 'comparison' }"
+                            t-on-click.stop="() => this.toggleMenu('comparison')"
+                        >
+                            <span t-out="this.state.options.comparison ? this.state.options.comparison.string : 'Comparison'"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'comparison'" class="o_cr_dropdown_menu">
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setComparison('no_comparison')">
+                                <span class="o_cr_check"><t t-if="this.state.options.comparison and this.state.options.comparison.filter === 'no_comparison'">✓</t></span>
+                                No Comparison
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setComparison('previous_period')">
+                                <span class="o_cr_check"><t t-if="this.state.options.comparison and this.state.options.comparison.filter === 'previous_period'">✓</t></span>
+                                Previous Period
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setComparison('same_last_year')">
+                                <span class="o_cr_check"><t t-if="this.state.options.comparison and this.state.options.comparison.filter === 'same_last_year'">✓</t></span>
+                                Same Period Last Year
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ledgers Filter -->
+                    <div class="o_cr_dropdown_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_pill"
+                            t-att-class="{ 'o_cr_pill_active': this.state.openMenu === 'ledgers' }"
+                            t-on-click.stop="() => this.toggleMenu('ledgers')"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 4h12l4 4v12H4z"/>
+                                <path d="M8 12h8M8 16h6"/>
+                            </svg>
+                            <span t-out="this.state.options.ledgers_label || 'All Ledgers'"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'ledgers'" class="o_cr_dropdown_menu">
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.toggleLedger(null)">
+                                <span class="o_cr_check"><t t-if="!(this.state.options.selected_ledger_ids || []).length">✓</t></span>
+                                All Ledgers
+                            </button>
+                            <t t-if="(this.state.options.available_ledgers || []).length">
+                                <div class="o_cr_menu_divider"/>
+                                <t t-foreach="this.state.options.available_ledgers" t-as="ldg" t-key="ldg.id">
+                                    <button type="button" class="o_cr_menu_item" t-on-click="() => this.toggleLedger(ldg.id)">
+                                        <span class="o_cr_check"><t t-if="this.isLedgerSelected(ldg.id)">✓</t></span>
+                                        <t t-out="ldg.name"/>
+                                    </button>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Groups Filter -->
+                    <div t-if="(this.state.options.available_horizontal_groups || []).length" class="o_cr_dropdown_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_pill o_cr_hg_pill"
+                            t-att-class="{ 'o_cr_pill_active': this.state.openMenu === 'hg' }"
+                            t-on-click.stop="() => this.toggleMenu('hg')"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3 4h18l-7 8.5V19l-4 2v-8.5L3 4z"/>
+                            </svg>
+                            <span>Group: <t t-out="this.state.options.selected_horizontal_group_name || 'None'"/></span>
+                        </button>
+                        <div t-if="this.state.openMenu === 'hg'" class="o_cr_dropdown_menu">
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.setHorizontalGroup(false)">
+                                <span class="o_cr_check"><t t-if="!this.state.options.selected_horizontal_group_id">✓</t></span>
+                                None
+                            </button>
+                            <div class="o_cr_menu_divider"/>
+                            <t t-foreach="this.state.options.available_horizontal_groups" t-as="hg" t-key="hg.id">
+                                <button type="button" class="o_cr_menu_item" t-on-click="() => this.setHorizontalGroup(hg.id)">
+                                    <span class="o_cr_check"><t t-if="this.state.options.selected_horizontal_group_id === hg.id">✓</t></span>
+                                    <t t-out="hg.name"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Extra Options Filter (Draft Entries, Unfold All, Consolidation, Hide lines at 0, Split Horizontally) -->
+                    <div class="o_cr_dropdown_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_pill o_cr_options_pill"
+                            t-att-class="{ 'o_cr_pill_active': this.state.openMenu === 'options' }"
+                            t-on-click.stop="() => this.toggleMenu('options')"
+                        >
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M4 6h16M4 12h16M4 18h16"/>
+                                <circle cx="9" cy="6" r="2" fill="currentColor"/>
+                                <circle cx="15" cy="12" r="2" fill="currentColor"/>
+                                <circle cx="10" cy="18" r="2" fill="currentColor"/>
+                            </svg>
+                            <span t-out="this.state.options.extra_options_label || 'Posted Entries, Accrual Basis'"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'options'" class="o_cr_dropdown_menu o_cr_options_menu">
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.toggleOption('all_entries')">
+                                <span class="o_cr_check"><t t-if="this.state.options.all_entries">✓</t></span>
+                                Draft Entries
+                            </button>
+                            <button type="button" class="o_cr_menu_item" t-on-click="() => this.toggleOption('unfold_all')">
+                                <span class="o_cr_check"><t t-if="this.state.options.unfold_all">✓</t></span>
+                                Unfold All
+                            </button>
+                            <button
+                                t-if="this.state.options.show_consolidation"
+                                type="button"
+                                class="o_cr_menu_item o_cr_opt_consolidation"
+                                t-on-click="() => this.toggleOption('consolidation')"
+                            >
+                                <span class="o_cr_check"><t t-if="this.state.options.consolidation">✓</t></span>
+                                Consolidation
+                            </button>
+                            <t t-if="this.state.options.multi_currency_consolidation">
+                                <div class="o_cr_menu_divider"/>
+                                <button type="button" class="o_cr_menu_item" t-on-click="() => this.setCurrencyTranslation('cta')">
+                                    <span class="o_cr_check"><t t-if="this.state.options.currency_translation === 'cta'">✓</t></span>
+                                    CTA Translation
+                                </button>
+                                <button type="button" class="o_cr_menu_item" t-on-click="() => this.setCurrencyTranslation('current')">
+                                    <span class="o_cr_check"><t t-if="this.state.options.currency_translation === 'current'">✓</t></span>
+                                    Closing Rate Only
+                                </button>
+                            </t>
+                            <div class="o_cr_menu_divider"/>
+                            <button type="button" class="o_cr_menu_item o_cr_opt_hide_zero" t-on-click="() => this.toggleOption('hide_0_lines')">
+                                <span class="o_cr_check"><t t-if="this.state.options.hide_0_lines">✓</t></span>
+                                Hide lines at 0
+                            </button>
+                            <button
+                                t-if="this.state.options.report_kind === 'balance_sheet'"
+                                type="button"
+                                class="o_cr_menu_item"
+                                t-on-click="() => this.toggleOption('split_horizontally')"
+                            >
+                                <span class="o_cr_check"><t t-if="this.state.options.split_horizontally">✓</t></span>
+                                Split Horizontally
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Report Variant Filter -->
+                    <div t-if="(this.state.options.available_variants || []).length" class="o_cr_dropdown_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_pill"
+                            t-att-class="{ 'o_cr_pill_active': this.state.openMenu === 'variant' }"
+                            t-on-click.stop="() => this.toggleMenu('variant')"
+                        >
+                            <span>Report: <t t-out="this.state.options.report_name"/></span>
+                        </button>
+                        <div t-if="this.state.openMenu === 'variant'" class="o_cr_dropdown_menu">
+                            <t t-foreach="this.state.options.available_variants" t-as="v" t-key="v.id">
+                                <button type="button" class="o_cr_menu_item" t-on-click="() => this.switchVariant(v.id)">
+                                    <span class="o_cr_check"><t t-if="this.state.reportId === v.id">✓</t></span>
+                                    <t t-out="v.name"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Rounding Unit Filter -->
+                    <div class="o_cr_dropdown_wrap">
+                        <button
+                            type="button"
+                            class="o_cr_pill"
+                            t-att-class="{ 'o_cr_pill_active': this.state.openMenu === 'rounding' }"
+                            t-on-click.stop="() => this.toggleMenu('rounding')"
+                        >
+                            <span t-out="this.state.options.rounding_unit_label || 'In .€'"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'rounding'" class="o_cr_dropdown_menu o_cr_dropdown_end">
+                            <t t-foreach="this.state.options.rounding_units || []" t-as="ru" t-key="ru.key">
+                                <button type="button" class="o_cr_menu_item" t-on-click="() => this.setRoundingUnit(ru.key)">
+                                    <span class="o_cr_check"><t t-if="this.state.options.rounding_unit === ru.key">✓</t></span>
+                                    <t t-out="ru.label"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas & Elevated Paper Card -->
+            <div class="o_cr_canvas">
+                <div class="o_cr_warnings" t-if="this.state.warnings.length">
+                    <t t-foreach="this.state.warnings" t-as="w" t-key="w.id">
+                        <div class="alert alert-info o_cr_warning_banner d-flex align-items-center justify-content-between" role="alert">
+                            <span t-out="w.message"/>
+                            <button
+                                type="button"
+                                class="btn-close btn-sm ms-3"
+                                aria-label="Dismiss"
+                                t-on-click="() => this.dismissWarning(w.id)"
+                            />
+                        </div>
+                    </t>
+                </div>
+
+                <div class="o_cr_paper" t-att-class="{ 'o_cr_paper_wide': this.isSplitHorizontal }">
+                    <div class="o_cr_company_header" t-if="this.state.options.company_names_label">
+                        <t t-out="this.state.options.company_names_label"/>
+                    </div>
+
+                    <div t-if="this.state.loading &amp;&amp; !this.state.lines.length" class="o_cr_loading text-center py-5 text-muted">
+                        Loading financial statement...
+                    </div>
+                    <div t-else="" t-att-class="this.isSplitHorizontal ? 'o_cr_split_grid' : ''">
+                        <t t-foreach="this.renderPanes" t-as="pane" t-key="pane.key">
+                            <div class="o_cr_table_scroll">
+                                <table class="o_cr_table">
+                                    <thead>
+                                        <tr t-if="this.state.columnHeaders.length" class="o_cr_colgroup_row">
+                                            <th class="o_cr_label_col"/>
+                                            <t t-foreach="this.state.columnHeaders" t-as="hdr" t-key="hdr_index">
+                                                <th t-att-colspan="hdr.colspan" class="o_cr_colgroup_hdr">
+                                                    <t t-out="hdr.label"/>
+                                                </th>
+                                            </t>
+                                        </tr>
+                                        <tr class="o_cr_subhdr_row">
+                                            <th class="o_cr_label_col"/>
+                                            <t t-foreach="this.state.columnSubheaders" t-as="sh" t-key="sh_index">
+                                                <th
+                                                    t-attf-class="o_cr_subhdr {{ sh.alt ? 'o_cr_col_alt' : '' }} {{ sh.align === 'left' ? 'text-start' : 'text-end' }}"
+                                                >
+                                                    <t t-out="sh.label"/>
+                                                </th>
+                                            </t>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="pane.lines" t-as="line" t-key="line.id">
+                                            <tr t-if="line.row_type === 'section'" class="o_cr_row_section">
+                                                <td t-att-colspan="this.state.columnSubheaders.length + 1" class="o_cr_section_cell">
+                                                    <t t-out="line.name"/>
+                                                </td>
+                                            </tr>
+                                            <tr
+                                                t-else=""
+                                                t-attf-class="o_cr_row o_cr_type_{{ line.row_type }} o_cr_lvl_{{ line.level }}"
+                                            >
+                                                <td class="o_cr_name_cell">
+                                                    <div class="o_cr_name_inner">
+                                                        <button
+                                                            t-if="line.unfoldable"
+                                                            type="button"
+                                                            class="o_cr_caret_btn"
+                                                            t-on-click="() => this.toggleLine(line)"
+                                                            t-att-aria-expanded="line.unfolded ? 'true' : 'false'"
+                                                        >
+                                                            <svg t-if="line.unfolded" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                                <path d="M3.5 5.5L8 10.5L12.5 5.5H3.5Z"/>
+                                                            </svg>
+                                                            <svg t-else="" width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                                                                <path d="M5.5 3.5L10.5 8L5.5 12.5V3.5Z"/>
+                                                            </svg>
+                                                        </button>
+                                                        <span t-else="" class="o_cr_caret_spacer"/>
+                                                        <span
+                                                            t-attf-class="o_cr_line_label {{ (line.unfoldable || line.auditable || line.row_type === 'link_pnl') ? 'o_cr_clickable' : '' }} {{ line.row_type === 'link_pnl' ? 'o_cr_link_teal' : '' }}"
+                                                            t-on-click="() => this.onLineClick(line)"
+                                                        >
+                                                            <t t-out="line.name"/>
+                                                        </span>
+                                                        <button
+                                                            t-if="line.auditable &amp;&amp; line.aml_ids &amp;&amp; line.aml_ids.length"
+                                                            type="button"
+                                                            class="o_cr_audit_btn"
+                                                            title="View Journal Items"
+                                                            t-on-click.stop="() => this.auditLine(line)"
+                                                        >
+                                                            Journal Items
+                                                        </button>
+                                                    </div>
+                                                </td>
+                                                <t t-foreach="line.columns" t-as="cell" t-key="cell_index">
+                                                    <td
+                                                        t-attf-class="o_cr_val_cell {{ cell.alt ? 'o_cr_col_alt' : '' }} {{ cell.is_text ? 'o_cr_text_cell' : 'o_cr_num_cell' }} {{ cell.is_zero ? 'o_cr_zero' : '' }} {{ cell.is_negative ? 'o_cr_neg' : '' }}"
+                                                    >
+                                                        <t t-out="cell.formatted"/>
+                                                    </td>
+                                                </t>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

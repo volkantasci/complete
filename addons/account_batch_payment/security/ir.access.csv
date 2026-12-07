@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_batch_payment_readonly,account.batch.payment readonly,account.batch.payment,account.group_account_readonly,r,"[('journal_id.company_id', 'parent_of', company_ids)]"
+access_batch_payment_invoice,account.batch.payment invoice,account.batch.payment,account.group_account_invoice,crud,"[('journal_id.company_id', 'parent_of', company_ids)]"
+access_batch_error_wizard_invoice,account.batch.error.wizard invoice,account.batch.error.wizard,account.group_account_invoice,crud,
+access_batch_error_wizard_line_invoice,account.batch.error.wizard.line invoice,account.batch.error.wizard.line,account.group_account_invoice,crud,
+access_create_batch_error_wizard_invoice,account.create.batch.error.wizard invoice,account.create.batch.error.wizard,account.group_account_invoice,crud,

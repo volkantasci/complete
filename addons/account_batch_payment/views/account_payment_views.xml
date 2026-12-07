@@ -1,0 +1,37 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_account_payment_form_batch" model="ir.ui.view">
+        <field name="name">complete.account.payment.form.batch</field>
+        <field name="model" eval="'account.payment'"/>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="batch_payment_id" invisible="1"/>
+                <button
+                    name="button_open_batch_payment"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="payments"
+                    invisible="not batch_payment_id"
+                >
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_text">Batch payment</span>
+                        <span class="o_stat_value small text-muted">
+                            <field name="batch_payment_count"/> payments
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_account_create_batch_payment" model="ir.actions.server">
+        <field name="name">Create batch payment</field>
+        <field name="model_id" ref="account.model_account_payment"/>
+        <field name="binding_model_id" ref="account.model_account_payment"/>
+        <field name="binding_view_types">list,kanban</field>
+        <field name="state">code</field>
+        <field name="code">action = records.with_context(open_create_batch_error_wizard=True).create_batch_payment()</field>
+    </record>
+</odoo>

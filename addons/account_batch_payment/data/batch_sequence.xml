@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="seq_inbound_batch_payment" model="ir.sequence">
+        <field name="name">Inbound Batch Payment Sequence</field>
+        <field name="code" eval="'account.inbound.batch.payment'"/>
+        <field name="prefix">BATCH/IN/%(year)s/</field>
+        <field name="padding" eval="4"/>
+        <field name="company_id" eval="False"/>
+    </record>
+    <record id="seq_outbound_batch_payment" model="ir.sequence">
+        <field name="name">Outbound Batch Payment Sequence</field>
+        <field name="code" eval="'account.outbound.batch.payment'"/>
+        <field name="prefix">BATCH/OUT/%(year)s/</field>
+        <field name="padding" eval="4"/>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

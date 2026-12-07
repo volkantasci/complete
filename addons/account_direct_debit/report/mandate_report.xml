@@ -1,0 +1,133 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="mandate_form_document">
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 13px; line-height: 1.5; color: #111827; padding: 28px 36px;">
+                <h2 name="mandate_title" class="fw-bold mb-3" style="font-size: 22px; font-weight: 700; margin: 0 0 14px 0;">
+                    Direct Debit Mandate
+                </h2>
+                <p class="mb-3" style="margin: 0 0 14px 0;">
+                    <strong style="font-weight: 700;">Mandate identifier:</strong>
+                    <span t-if="o.name" t-out="o.name"/>
+                    <span t-else="">....................................................</span>
+                </p>
+                <div name="mandate_authorization_clause" class="mb-4" style="margin: 0 0 22px 0;">
+                    <p style="margin: 0;">
+                        By signing this authorization, you permit
+                        <span t-out="o.company_id.name"/> to submit collection orders to your bank
+                        and instruct your bank to debit your account accordingly, subject to the terms
+                        of your account agreement.
+                    </p>
+                </div>
+
+                <div name="creditor_section" class="mb-4" style="margin: 0 0 22px 0; padding-top: 8px; border-top: 1px solid #d1d5db;">
+                    <p class="fw-bold mb-2" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #374151; margin: 0 0 8px 0;">Creditor</p>
+                    <div name="creditor_extra_lines"/>
+                    <p class="mb-1" style="margin: 0 0 4px 0; font-weight: 600;" t-out="o.company_id.name"/>
+                    <p class="fst-italic mb-0" style="font-style: italic; margin: 0; color: #374151;">
+                        <t t-if="o.company_id.street"><span t-out="o.company_id.street"/><br/></t>
+                        <t t-if="o.company_id.street2"><span t-out="o.company_id.street2"/><br/></t>
+                        <t t-if="o.company_id.zip or o.company_id.city">
+                            <span t-out="o.company_id.zip or ''"/> <span t-out="o.company_id.city or ''"/><br/>
+                        </t>
+                        <t t-if="o.company_id.country_id"><span t-out="o.company_id.country_id.name"/></t>
+                    </p>
+                </div>
+
+                <div name="debtor_section" class="mb-4" style="margin: 0 0 22px 0; padding-top: 8px; border-top: 1px solid #d1d5db;">
+                    <p class="fw-bold mb-2" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #374151; margin: 0 0 8px 0;">Debtor</p>
+                    <p class="mb-1" style="margin: 0 0 4px 0; font-weight: 600;">
+                        <span t-if="o.partner_id.name" t-out="o.partner_id.name"/>
+                        <span t-else="">............................................................</span>
+                    </p>
+                    <p class="fst-italic mb-2" style="font-style: italic; margin: 0 0 10px 0; color: #374151;">
+                        <t t-if="o.partner_id.street or o.partner_id.city or o.partner_id.country_id">
+                            <t t-if="o.partner_id.street"><span t-out="o.partner_id.street"/><br/></t>
+                            <t t-if="o.partner_id.street2"><span t-out="o.partner_id.street2"/><br/></t>
+                            <t t-if="o.partner_id.zip or o.partner_id.city">
+                                <span t-out="o.partner_id.zip or ''"/> <span t-out="o.partner_id.city or ''"/><br/>
+                            </t>
+                            <t t-if="o.partner_id.country_id"><span t-out="o.partner_id.country_id.name"/></t>
+                        </t>
+                        <t t-else="">
+                            Address: ............................................................<br/>
+                            Postal code / City: ..................................................<br/>
+                            Country: .............................................................
+                        </t>
+                    </p>
+                    <p class="mb-1" style="margin: 0 0 4px 0;">
+                        <strong>IBAN:</strong>
+                        <span t-if="o.partner_bank_id.account_number" t-out="o.partner_bank_id.account_number"/>
+                        <span t-else="">............................................................</span>
+                    </p>
+                    <p class="mb-1" style="margin: 0 0 4px 0;">
+                        <strong>Phone:</strong>
+                        <span t-if="o.partner_id.phone" t-out="o.partner_id.phone"/>
+                        <span t-else="">............................................................</span>
+                    </p>
+                    <p class="mb-1" style="margin: 0 0 4px 0;">
+                        <strong>Email:</strong>
+                        <span t-if="o.partner_id.email" t-out="o.partner_id.email"/>
+                        <span t-else="">............................................................</span>
+                    </p>
+                    <div name="debtor_extra_lines"/>
+                </div>
+
+                <div name="validity_section" class="mb-4" style="margin: 0 0 28px 0; padding-top: 8px; border-top: 1px solid #d1d5db;">
+                    <p class="fw-bold mb-2" style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #374151; margin: 0 0 8px 0;">Validity</p>
+                    <p class="mb-2" style="margin: 0 0 10px 0;">
+                        Collections under this authorization apply solely within the active validity dates below.
+                        When no end date is recorded, contact the creditor in writing to terminate future debits.
+                        Advance notice before each collection is at least
+                        <strong><span t-out="o.pre_notification_period"/> day(s)</strong>, delivered by email.
+                    </p>
+                    <p class="mb-1" style="margin: 0 0 4px 0;">
+                        <strong>Transaction type:</strong>
+                        <span t-if="o.one_off">one-off</span>
+                        <span t-else="">recurrent</span>
+                    </p>
+                    <p class="mb-1" style="margin: 0 0 4px 0;">
+                        <strong>Start date:</strong>
+                        <span t-if="o.start_date" t-field="o.start_date"/>
+                        <span t-else="">....................................</span>
+                    </p>
+                    <p class="mb-1" style="margin: 0 0 4px 0;">
+                        <strong>End date (optional):</strong>
+                        <span t-if="o.end_date" t-field="o.end_date"/>
+                        <span t-else="">....................................</span>
+                    </p>
+                </div>
+
+                <table name="signature_section" style="width: 100%; margin-top: 40px; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 50%; padding-right: 16px; vertical-align: top;">
+                            <strong>Date &amp; Location:</strong> ..............................
+                        </td>
+                        <td style="width: 50%; padding-left: 16px; vertical-align: top;">
+                            <strong>Signature:</strong> ....................................
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="mandate_form_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="account_direct_debit.mandate_form_document"/>
+            </t>
+        </t>
+    </template>
+
+    <record id="mandate_form_report" model="ir.actions.report">
+        <field name="name">Direct Debit Mandate</field>
+        <field name="model" eval="'account.direct.debit.mandate'"/>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">account_direct_debit.mandate_form_template</field>
+        <field name="print_report_name">'Mandate_' + (object.name or '').replace('/', '_')</field>
+        <field name="binding_model_id" ref="model_account_direct_debit_mandate"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

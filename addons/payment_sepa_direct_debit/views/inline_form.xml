@@ -1,0 +1,31 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="inline_form">
+        <div class="o_sdd_inline_form pt-2 pb-1">
+            <label for="o_sdd_iban" class="form-label small fw-semibold mb-1">IBAN</label>
+            <div class="input-group o_sdd_iban_group">
+                <span class="input-group-text" aria-hidden="true">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 10h18"/>
+                        <path d="M5 10v8"/>
+                        <path d="M9.5 10v8"/>
+                        <path d="M14.5 10v8"/>
+                        <path d="M19 10v8"/>
+                        <path d="M2 18h20"/>
+                        <path d="M12 3 2 10h20L12 3z"/>
+                    </svg>
+                </span>
+                <input
+                    id="o_sdd_iban"
+                    name="o_sdd_iban"
+                    type="text"
+                    class="form-control"
+                    required="required"
+                    autocomplete="off"
+                    placeholder="BE43 0689 9999 9501"
+                />
+            </div>
+        </div>
+    </template>
+</odoo>

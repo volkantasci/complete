@@ -1,0 +1,9 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="payment_method_sdd" model="account.payment.method">
+        <field name="name">SEPA Direct Debit</field>
+        <field name="code" eval="'sdd'"/>
+        <field name="payment_type">inbound</field>
+    </record>
+</odoo>

@@ -1,0 +1,155 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_cr_root {
+    background-color: #1f2126;
+    color: #e4e6eb;
+}
+
+.o_cr_control_panel {
+    background-color: #1f2126;
+}
+
+.o_cr_title,
+.o_cr_cog_btn {
+    color: #e4e6eb;
+}
+
+.o_cr_cog_btn:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.o_cr_search_input {
+    background-color: #262a30;
+    border-color: #3a3f47;
+    color: #e4e6eb;
+
+    &::placeholder {
+        color: #8b929d;
+    }
+}
+
+.o_cr_pill {
+    background-color: #262a30;
+    border-color: #3a3f47;
+    color: #e4e6eb;
+
+    &:hover {
+        background-color: #32373f;
+        border-color: #4b525c;
+    }
+
+    &.o_cr_pill_active {
+        background-color: #1d3638;
+        border-color: #1ea8ae;
+        box-shadow: 0 0 0 2px rgba(30, 168, 174, 0.35);
+    }
+}
+
+.o_cr_dropdown_menu {
+    background-color: #262a30;
+    border-color: #3a3f47;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.o_cr_menu_item {
+    color: #e4e6eb;
+
+    &:hover {
+        background-color: #32373f;
+    }
+}
+
+.o_cr_check {
+    color: #2dd4bf;
+}
+
+.o_cr_menu_divider {
+    background-color: #3a3f47;
+}
+
+.o_cr_canvas {
+    background-color: #1f2126;
+}
+
+.o_cr_paper {
+    background-color: #262a30;
+    border-color: #3a3f47;
+}
+
+.o_cr_company_header {
+    color: #6b7280;
+}
+
+.o_cr_colgroup_hdr {
+    background-color: #262a30;
+    border-color: #3a3f47;
+    color: #e4e6eb;
+}
+
+.o_cr_subhdr {
+    color: #cbd5e1;
+}
+
+.o_cr_col_alt {
+    background-color: #202328;
+}
+
+.o_cr_row_section td.o_cr_section_cell,
+.o_cr_row_section:first-child td.o_cr_section_cell {
+    background-color: #32373f;
+    color: #cbd5e1;
+    border-top-color: #262a30;
+}
+
+.o_cr_row {
+    border-bottom-color: #32373f;
+
+    &.o_cr_type_sub_header {
+        color: #e4e6eb;
+    }
+
+    &.o_cr_type_subtotal,
+    &.o_cr_type_total {
+        border-color: #454b54;
+    }
+
+    &.o_cr_type_band_total {
+        background-color: #32373f;
+        border-top-color: #262a30;
+
+        .o_cr_col_alt {
+            background-color: #2b3038;
+        }
+    }
+
+    &.o_cr_type_account_child {
+        color: #cbd5e1;
+    }
+}
+
+.o_cr_link_teal {
+    color: #2bb8be;
+}
+
+.o_cr_audit_btn {
+    background-color: #32373f;
+    border-color: #4b525c;
+    color: #2bb8be;
+}
+
+.o_cr_text_cell {
+    color: #cbd5e1;
+}
+
+.o_cr_zero {
+    color: #5b6270 !important;
+}
+
+.o_cr_type_band_total .o_cr_zero {
+    color: #8b929d !important;
+}
+
+.o_cr_neg {
+    color: #f87171 !important;
+}

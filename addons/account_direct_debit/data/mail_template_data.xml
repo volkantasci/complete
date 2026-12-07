@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="mail_template_mandate_send" model="mail.template">
+        <field name="name">Direct Debit Mandate Sending</field>
+        <field name="model_id" ref="model_account_mandate_send_wizard"/>
+        <field name="subject">{{ object.partner_id.name }} Direct Debit Mandate</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>Hello <t t-out="object.partner_id.name or ''"/>,</p>
+    <p>
+        Please review and sign the attached Direct Debit Mandate document so that
+        <t t-out="object.company_id.name or ''"/> can collect agreed invoice amounts
+        directly from your designated bank account.
+    </p>
+    <p>Let us know if any information on the form requires updating.</p>
+    <p>Kind regards,<br/><t t-out="user.name or object.company_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_mandate_expiry_warning" model="mail.template">
+        <field name="name">Direct Debit Mandate Expiration Warning</field>
+        <field name="model_id" ref="model_account_direct_debit_mandate"/>
+        <field name="subject">Upcoming Direct Debit Mandate Expiration: {{ object.name }}</field>
+        <field name="body_html" type="html">
+<div>
+    <p>
+        Direct debit mandate <strong t-out="object.name"/> for
+        <strong t-out="object.partner_id.display_name"/> is approaching expiration within the next 30 days.
+        Review or renew the authorization if recurring collections should continue.
+    </p>
+</div>
+        </field>
+    </record>
+</odoo>

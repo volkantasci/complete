@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_invoice_document_direct_debit" inherit_id="account.report_invoice_document">
+        <xpath expr="//p[@name='payment_communication']" position="after">
+            <p
+                name="direct_debit_notice"
+                class="mt-2"
+                t-if="o.move_type == 'out_invoice' and o.has_usable_mandate and o.payment_state in ('not_paid', 'partial')"
+            >
+                This invoice is covered by an active direct debit mandate and will be collected automatically on its due date.
+            </p>
+        </xpath>
+    </template>
+</odoo>
