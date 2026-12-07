@@ -145,3 +145,33 @@ def test_ci_matrix_shards_partition_every_module_without_overlap():
         if p.is_dir() and not p.name.startswith(".")
     }
     assert set(dedicated_from_matrix) <= addons
+
+
+def test_ci_skips_odoo_only_for_documentation_changes():
+    text = WORKFLOW.read_text()
+    assert "needs: checks\n" in text
+    assert "if: needs.checks.outputs.run_odoo == 'true'\n" in text
+    match = re.search(r"grep -qvE '([^']+)' <<< \"\$changed\"", text)
+    assert match, "no docs-only grep -qvE '<pattern>' filter in ci.yml"
+    pattern = match.group(1)
+    for docs_path in (
+        "README.md",
+        "docs/roadmap.md",
+        "docs/modules/wave_b_clean_room_apps.md",
+        "docs/assets/overview.png",
+        "addons/complete_consolidation/README.md",
+    ):
+        assert re.search(pattern, docs_path), f"docs path unexpectedly triggers odoo: {docs_path}"
+    for code_path in (
+        ".github/workflows/ci.yml",
+        "docker/versions.env",
+        "tools/check_headers.py",
+        "addons/complete_appraisal/__manifest__.py",
+        "addons/complete_appraisal/models/appraisal_review.py",
+        "addons/complete_appraisal/views/appraisal_views.xml",
+        "addons/complete_appraisal/static/description/index.html",
+        "provenance/complete_appraisal.yaml",
+        "README.md.bak",
+        "mydocs/note.txt",
+    ):
+        assert not re.search(pattern, code_path), f"code path unexpectedly skipped: {code_path}"
