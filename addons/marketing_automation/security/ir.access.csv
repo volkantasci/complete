@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_mkauto_campaign_user,Marketing campaign full access,marketing.campaign,group_marketing_automation_user,crud,
+access_mkauto_activity_user,Marketing activity full access,marketing.activity,group_marketing_automation_user,crud,
+access_mkauto_participant_user,Marketing participant full access,marketing.participant,group_marketing_automation_user,crud,
+access_mkauto_trace_user,Marketing trace full access,marketing.trace,group_marketing_automation_user,crud,
+access_mkauto_campaign_test_user,Marketing campaign test wizard access,marketing.campaign.test,group_marketing_automation_user,cru,
+access_mkauto_model_fields_read,Marketing automation model fields read,ir.model.fields,group_marketing_automation_user,r,

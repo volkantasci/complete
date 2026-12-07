@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="marketing_campaign_test_view_form" model="ir.ui.view">
+        <field name="name">complete.mkauto.campaign.test.form</field>
+        <field name="model">marketing.campaign.test</field>
+        <field type="xml" name="arch">
+            <form string="Launch a test">
+                <sheet class="p-3">
+                    <field invisible="1" name="campaign_id"/>
+                    <field invisible="1" name="model_name"/>
+                    <field invisible="1" name="res_id"/>
+                    <p class="mb-2">
+                        Choose a sample <field class="fw-semibold oe_inline" options="{'no_open': True}" readonly="1" name="model_id"/> record to create an isolated test participant:
+                    </p>
+                    <field class="fs-4 w-100" nolabel="1" options="{'hide_model': True}" required="1" widget="reference" name="resource_ref"/>
+                </sheet>
+                <footer>
+                    <button class="btn-primary" string="Launch" type="object" name="action_launch_test"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="marketing_campaign_test_action" model="ir.actions.act_window">
+        <field name="name">Launch a test</field>
+        <field name="res_model">marketing.campaign.test</field>
+        <field name="view_mode">form</field>
+        <field ref="marketing_campaign_test_view_form" name="view_id"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

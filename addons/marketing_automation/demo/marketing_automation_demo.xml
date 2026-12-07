@@ -1,0 +1,779 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Grant Marketing Automation User to default demo users -->
+        <record id="base.default_user_group" model="res.groups">
+            <field eval="[Command.link(ref('marketing_automation.group_marketing_automation_user'))]" name="implied_ids"/>
+        </record>
+
+        <!-- Clean-room demo tag, mailing lists, dynamic list, and contacts -->
+        <record id="demo_tag_engaged_prospect" model="res.partner.category">
+            <field name="name">Engaged Prospect</field>
+            <field eval="2" name="color"/>
+        </record>
+
+        <record id="demo_mailing_list_updates" model="mailing.list">
+            <field name="name">Product Updates</field>
+        </record>
+
+        <record id="demo_mailing_list_vip" model="mailing.list">
+            <field name="name">VIP Circle</field>
+        </record>
+
+        <record id="demo_dynamic_list_active" model="mailing.filter">
+            <field ref="base.model_res_partner" name="mailing_model_id"/>
+            <field name="mailing_domain">[('email', '!=', False), ('is_company', '=', False)]</field>
+            <field ref="base.user_admin" name="create_uid"/>
+            <field name="name">Active Business Contacts</field>
+        </record>
+
+        <record id="demo_partner_nora" model="res.partner">
+            <field name="name">Nora Lindholm</field>
+            <field name="email">nora.lindholm@northwind-demo.example</field>
+        </record>
+        <record id="demo_partner_devon" model="res.partner">
+            <field name="name">Devon Brooks</field>
+            <field name="email">devon.brooks@northwind-demo.example</field>
+        </record>
+        <record id="demo_partner_selin" model="res.partner">
+            <field name="name">Selin Demir</field>
+            <field name="email">selin.demir@harbor-demo.example</field>
+        </record>
+        <record id="demo_partner_mateo" model="res.partner">
+            <field name="name">Mateo Silva</field>
+            <field name="email">mateo.silva@harbor-demo.example</field>
+        </record>
+        <record id="demo_partner_hana" model="res.partner">
+            <field name="name">Hana Takahashi</field>
+            <field name="email">hana.takahashi@summit-demo.example</field>
+        </record>
+        <record id="demo_partner_liam" model="res.partner">
+            <field name="name">Liam O'Connor</field>
+            <field name="email">liam.oconnor@summit-demo.example</field>
+        </record>
+        <record id="demo_partner_amara" model="res.partner">
+            <field name="name">Amara Okafor</field>
+            <field name="email">amara.okafor@cedar-demo.example</field>
+        </record>
+        <record id="demo_partner_tomas" model="res.partner">
+            <field name="name">Tomas Novak</field>
+            <field name="email">tomas.novak@cedar-demo.example</field>
+        </record>
+
+        <!-- 1. Running Multi-Level Campaign -->
+        <record id="demo_utm_onboarding" model="utm.campaign">
+            <field name="name">Customer Onboarding Flow</field>
+            <field name="title">Customer Onboarding Flow</field>
+            <field eval="True" name="is_auto_campaign"/>
+        </record>
+
+        <record id="demo_campaign_onboarding" model="marketing.campaign">
+            <field ref="demo_utm_onboarding" name="utm_campaign_id"/>
+            <field ref="base.model_res_partner" name="model_id"/>
+            <field name="enroll_type">domain</field>
+            <field name="enroll_domain">[('email', '!=', False)]</field>
+            <field name="state">running</field>
+            <field eval="True" name="collect_reply_early_end"/>
+        </record>
+
+        <record id="demo_mail_welcome" model="mailing.mailing">
+            <field ref="demo_utm_onboarding" name="campaign_id"/>
+            <field ref="base.model_res_partner" name="mailing_model_id"/>
+            <field name="mailing_type">mail</field>
+            <field eval="True" name="use_in_marketing_automation"/>
+            <field name="state">done</field>
+            <field name="subject">Welcome to Your Workspace</field>
+            <field type="html" name="body_arch">
+                <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 24px auto; padding: 28px; background: #ffffff; border: 1px solid #dee2e6; border-radius: 8px;">
+                    <h2 style="color: #714B67; margin-top: 0;">Getting Started</h2>
+                    <p style="line-height: 1.6; color: #343a40;">We are excited to have your team on board. Review our concise setup checklist to personalize your workspace and invite colleagues.</p>
+                    <a href="https://example.org/quickstart" style="display: inline-block; padding: 10px 20px; background: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px;">Open Setup Guide</a>
+                </div>
+            </field>
+            <field type="html" name="body_html">
+                <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 24px auto; padding: 28px; background: #ffffff; border: 1px solid #dee2e6; border-radius: 8px;">
+                    <h2 style="color: #714B67; margin-top: 0;">Getting Started</h2>
+                    <p style="line-height: 1.6; color: #343a40;">We are excited to have your team on board. Review our concise setup checklist to personalize your workspace and invite colleagues.</p>
+                    <a href="https://example.org/quickstart" style="display: inline-block; padding: 10px 20px; background: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px;">Open Setup Guide</a>
+                </div>
+            </field>
+        </record>
+
+        <record id="demo_mail_playbook" model="mailing.mailing">
+            <field ref="demo_utm_onboarding" name="campaign_id"/>
+            <field ref="base.model_res_partner" name="mailing_model_id"/>
+            <field name="mailing_type">mail</field>
+            <field eval="True" name="use_in_marketing_automation"/>
+            <field name="state">done</field>
+            <field name="subject">Automation Playbook Tips</field>
+            <field type="html" name="body_arch">
+                <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 24px auto; padding: 28px; background: #ffffff; border: 1px solid #dee2e6; border-radius: 8px;">
+                    <h2 style="color: #714B67; margin-top: 0;">Workflow Best Practices</h2>
+                    <p style="line-height: 1.6; color: #343a40;">Ready for the next step? Learn how branching journeys and dynamic lists keep communications relevant.</p>
+                    <a href="https://example.org/playbook" style="display: inline-block; padding: 10px 20px; background: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px;">Read the Playbook</a>
+                </div>
+            </field>
+            <field type="html" name="body_html">
+                <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 24px auto; padding: 28px; background: #ffffff; border: 1px solid #dee2e6; border-radius: 8px;">
+                    <h2 style="color: #714B67; margin-top: 0;">Workflow Best Practices</h2>
+                    <p style="line-height: 1.6; color: #343a40;">Ready for the next step? Learn how branching journeys and dynamic lists keep communications relevant.</p>
+                    <a href="https://example.org/playbook" style="display: inline-block; padding: 10px 20px; background: #714B67; color: #ffffff; text-decoration: none; border-radius: 4px;">Read the Playbook</a>
+                </div>
+            </field>
+        </record>
+
+        <record id="demo_mail_reminder" model="mailing.mailing">
+            <field ref="demo_utm_onboarding" name="campaign_id"/>
+            <field ref="base.model_res_partner" name="mailing_model_id"/>
+            <field name="mailing_type">mail</field>
+            <field eval="True" name="use_in_marketing_automation"/>
+            <field name="state">done</field>
+            <field name="subject">Still Setting Things Up?</field>
+            <field type="html" name="body_arch">
+                <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 24px auto; padding: 28px; background: #ffffff; border: 1px solid #dee2e6; border-radius: 8px;">
+                    <h2 style="color: #714B67; margin-top: 0;">Need a Hand?</h2>
+                    <p style="line-height: 1.6; color: #343a40;">Reply directly to this email anytime and our onboarding specialists will help finish your setup.</p>
+                </div>
+            </field>
+            <field type="html" name="body_html">
+                <div style="font-family: Inter, Arial, sans-serif; max-width: 600px; margin: 24px auto; padding: 28px; background: #ffffff; border: 1px solid #dee2e6; border-radius: 8px;">
+                    <h2 style="color: #714B67; margin-top: 0;">Need a Hand?</h2>
+                    <p style="line-height: 1.6; color: #343a40;">Reply directly to this email anytime and our onboarding specialists will help finish your setup.</p>
+                </div>
+            </field>
+        </record>
+
+        <record id="demo_sa_tag_engaged" model="ir.actions.server">
+            <field name="name">Tag Engaged Prospect</field>
+            <field ref="base.model_res_partner" name="model_id"/>
+            <field name="state">object_write</field>
+            <field name="update_path">category_id</field>
+            <field ref="base.field_res_partner__category_id" name="update_field_id"/>
+            <field name="update_m2m_operation">add</field>
+            <field eval="'res.partner.category,%s' % ref('demo_tag_engaged_prospect')" name="resource_ref"/>
+        </record>
+
+        <record id="demo_sa_followup_todo" model="ir.actions.server">
+            <field name="name">Follow-Up Call on Click</field>
+            <field ref="base.model_res_partner" name="model_id"/>
+            <field name="state">next_activity</field>
+            <field ref="mail.mail_activity_data_todo" name="activity_type_id"/>
+            <field name="activity_summary">Reach out to engaged contact</field>
+            <field eval="2" name="activity_date_deadline_range"/>
+            <field name="activity_date_deadline_range_type">days</field>
+            <field ref="base.user_admin" name="activity_user_id"/>
+        </record>
+
+        <record id="demo_act_welcome" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field name="name">Send Welcome Email</field>
+            <field name="activity_type">mail</field>
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field name="trigger_type">begin</field>
+            <field eval="1" name="interval_number"/>
+            <field name="interval_type">hours</field>
+        </record>
+
+        <record id="demo_act_split_opened" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field ref="demo_act_welcome" name="parent_id"/>
+            <field name="name">Opened Welcome Check</field>
+            <field name="activity_type">split</field>
+            <field name="trigger_type">mail_open</field>
+            <field ref="demo_act_welcome" name="triggering_activity_id"/>
+            <field eval="0" name="interval_number"/>
+        </record>
+
+        <record id="demo_act_playbook" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field ref="demo_act_split_opened" name="parent_id"/>
+            <field eval="False" name="is_split_no"/>
+            <field name="name">Send Playbook Follow-Up</field>
+            <field name="activity_type">mail</field>
+            <field ref="demo_mail_playbook" name="mass_mailing_id"/>
+            <field name="trigger_type">activity</field>
+            <field eval="2" name="interval_number"/>
+            <field name="interval_type">days</field>
+        </record>
+
+        <record id="demo_act_tag_engaged" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field ref="demo_act_playbook" name="parent_id"/>
+            <field name="name">Tag Engaged Prospect</field>
+            <field name="activity_type">action</field>
+            <field ref="demo_sa_tag_engaged" name="server_action_id"/>
+            <field name="trigger_type">activity</field>
+            <field eval="0" name="interval_number"/>
+        </record>
+
+        <record id="demo_act_reminder" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field ref="demo_act_split_opened" name="parent_id"/>
+            <field eval="True" name="is_split_no"/>
+            <field name="name">Send Reminder Email</field>
+            <field name="activity_type">mail</field>
+            <field ref="demo_mail_reminder" name="mass_mailing_id"/>
+            <field name="trigger_type">activity</field>
+            <field eval="3" name="interval_number"/>
+            <field name="interval_type">days</field>
+        </record>
+
+        <record id="demo_act_log_reminder" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field ref="demo_act_reminder" name="parent_id"/>
+            <field name="name">Log Reminder Note</field>
+            <field name="activity_type">log_note</field>
+            <field name="log_note_body">Reminder message delivered after three days without open activity.</field>
+            <field name="trigger_type">activity</field>
+            <field eval="0" name="interval_number"/>
+        </record>
+
+        <record id="demo_act_click_todo" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field ref="demo_act_welcome" name="parent_id"/>
+            <field name="name">Follow-Up Call on Click</field>
+            <field name="activity_type">action</field>
+            <field ref="demo_sa_followup_todo" name="server_action_id"/>
+            <field name="trigger_type">mail_click</field>
+            <field ref="demo_act_welcome" name="triggering_activity_id"/>
+            <field eval="True" name="validity_duration"/>
+            <field eval="7" name="validity_duration_number"/>
+            <field name="validity_duration_type">days</field>
+        </record>
+
+        <record id="demo_act_reply_sub" model="marketing.activity">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field name="name">Update Subscription</field>
+            <field name="activity_type">subscribe_to_list</field>
+            <field ref="demo_mailing_list_updates" name="subscribe_to_list_id"/>
+            <field name="subscribe_to_list_action">add</field>
+            <field name="trigger_type">collect_reply</field>
+            <field eval="0" name="interval_number"/>
+        </record>
+
+        <!-- Participants & Traces for Customer Onboarding Flow (4 running, 3 completed, 1 rejected, 2 test) -->
+        <record id="demo_part_nora" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_nora')" name="res_id"/>
+            <field name="state">running</field>
+        </record>
+        <record id="demo_part_devon" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_devon')" name="res_id"/>
+            <field name="state">completed</field>
+        </record>
+        <record id="demo_part_selin" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_selin')" name="res_id"/>
+            <field name="state">completed</field>
+        </record>
+        <record id="demo_part_mateo" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_mateo')" name="res_id"/>
+            <field name="state">completed</field>
+        </record>
+        <record id="demo_part_hana" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_hana')" name="res_id"/>
+            <field name="state">running</field>
+        </record>
+        <record id="demo_part_liam" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_liam')" name="res_id"/>
+            <field name="state">running</field>
+        </record>
+        <record id="demo_part_amara" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_amara')" name="res_id"/>
+            <field name="state">running</field>
+        </record>
+        <record id="demo_part_tomas" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_tomas')" name="res_id"/>
+            <field name="state">rejected</field>
+        </record>
+        <record id="demo_part_test_1" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_nora')" name="res_id"/>
+            <field name="state">running</field>
+            <field eval="True" name="is_test"/>
+        </record>
+        <record id="demo_part_test_2" model="marketing.participant">
+            <field ref="demo_campaign_onboarding" name="campaign_id"/>
+            <field eval="ref('demo_partner_devon')" name="res_id"/>
+            <field name="state">completed</field>
+            <field eval="True" name="is_test"/>
+        </record>
+
+        <!-- Nora (running: processed welcome + split, scheduled playbook, waiting interaction click) -->
+        <record id="demo_tr_nora_welcome" model="marketing.trace">
+            <field ref="demo_part_nora" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field name="processed_triggers">mail_open</field>
+            <field eval="DateTime.now() - relativedelta(hours=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_nora_split" model="marketing.trace">
+            <field ref="demo_part_nora" name="participant_id"/>
+            <field ref="demo_act_split_opened" name="activity_id"/>
+            <field ref="demo_tr_nora_welcome" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(hours=1)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_nora_playbook" model="marketing.trace">
+            <field ref="demo_part_nora" name="participant_id"/>
+            <field ref="demo_act_playbook" name="activity_id"/>
+            <field ref="demo_tr_nora_split" name="parent_id"/>
+            <field name="state">scheduled</field>
+            <field eval="DateTime.now() + relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_nora_click" model="marketing.trace">
+            <field ref="demo_part_nora" name="participant_id"/>
+            <field ref="demo_act_click_todo" name="activity_id"/>
+            <field ref="demo_tr_nora_welcome" name="parent_id"/>
+            <field ref="demo_tr_nora_welcome" name="triggering_trace_id"/>
+            <field name="state">scheduled</field>
+        </record>
+
+        <!-- Devon (completed with canceled reminder branch — showcases green + red path!) -->
+        <record id="demo_tr_devon_welcome" model="marketing.trace">
+            <field ref="demo_part_devon" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_devon_split" model="marketing.trace">
+            <field ref="demo_part_devon" name="participant_id"/>
+            <field ref="demo_act_split_opened" name="activity_id"/>
+            <field ref="demo_tr_devon_welcome" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_devon_reminder" model="marketing.trace">
+            <field ref="demo_part_devon" name="participant_id"/>
+            <field ref="demo_act_reminder" name="activity_id"/>
+            <field ref="demo_tr_devon_split" name="parent_id"/>
+            <field name="state">canceled</field>
+            <field name="state_msg">Stopped manually after phone confirmation.</field>
+            <field eval="DateTime.now() - relativedelta(hours=18)" name="schedule_date"/>
+        </record>
+
+        <!-- Selin & Mateo (completed Yes branch + click + reply) -->
+        <record id="demo_tr_selin_welcome" model="marketing.trace">
+            <field ref="demo_part_selin" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field name="processed_triggers">mail_open,mail_click,mail_reply</field>
+            <field eval="DateTime.now() - relativedelta(days=4)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_selin_split" model="marketing.trace">
+            <field ref="demo_part_selin" name="participant_id"/>
+            <field ref="demo_act_split_opened" name="activity_id"/>
+            <field ref="demo_tr_selin_welcome" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=4)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_selin_playbook" model="marketing.trace">
+            <field ref="demo_part_selin" name="participant_id"/>
+            <field ref="demo_act_playbook" name="activity_id"/>
+            <field ref="demo_tr_selin_split" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_selin_tag" model="marketing.trace">
+            <field ref="demo_part_selin" name="participant_id"/>
+            <field ref="demo_act_tag_engaged" name="activity_id"/>
+            <field ref="demo_tr_selin_playbook" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_selin_click" model="marketing.trace">
+            <field ref="demo_part_selin" name="participant_id"/>
+            <field ref="demo_act_click_todo" name="activity_id"/>
+            <field ref="demo_tr_selin_welcome" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=3)" name="schedule_date"/>
+        </record>
+
+        <record id="demo_tr_mateo_welcome" model="marketing.trace">
+            <field ref="demo_part_mateo" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field name="processed_triggers">mail_open,mail_click</field>
+            <field eval="DateTime.now() - relativedelta(days=3)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_mateo_split" model="marketing.trace">
+            <field ref="demo_part_mateo" name="participant_id"/>
+            <field ref="demo_act_split_opened" name="activity_id"/>
+            <field ref="demo_tr_mateo_welcome" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=3)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_mateo_playbook" model="marketing.trace">
+            <field ref="demo_part_mateo" name="participant_id"/>
+            <field ref="demo_act_playbook" name="activity_id"/>
+            <field ref="demo_tr_mateo_split" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=1)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_mateo_tag" model="marketing.trace">
+            <field ref="demo_part_mateo" name="participant_id"/>
+            <field ref="demo_act_tag_engaged" name="activity_id"/>
+            <field ref="demo_tr_mateo_playbook" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(days=1)" name="schedule_date"/>
+        </record>
+
+        <!-- Hana, Liam, Amara, Tomas (mix of scheduled, processed, error, rejected, canceled) -->
+        <record id="demo_tr_hana_welcome" model="marketing.trace">
+            <field ref="demo_part_hana" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field name="processed_triggers">mail_open,mail_click</field>
+            <field eval="DateTime.now() - relativedelta(days=1)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_hana_playbook" model="marketing.trace">
+            <field ref="demo_part_hana" name="participant_id"/>
+            <field ref="demo_act_playbook" name="activity_id"/>
+            <field ref="demo_tr_hana_welcome" name="parent_id"/>
+            <field name="state">scheduled</field>
+            <field eval="DateTime.now() + relativedelta(days=1)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_hana_click_err" model="marketing.trace">
+            <field ref="demo_part_hana" name="participant_id"/>
+            <field ref="demo_act_click_todo" name="activity_id"/>
+            <field ref="demo_tr_hana_welcome" name="parent_id"/>
+            <field name="state">error</field>
+            <field name="state_msg">Assignee mailbox unavailable during automated check.</field>
+            <field eval="DateTime.now() - relativedelta(hours=6)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_liam_welcome" model="marketing.trace">
+            <field ref="demo_part_liam" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field name="processed_triggers">mail_open</field>
+            <field eval="DateTime.now() - relativedelta(hours=12)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_liam_playbook" model="marketing.trace">
+            <field ref="demo_part_liam" name="participant_id"/>
+            <field ref="demo_act_playbook" name="activity_id"/>
+            <field ref="demo_tr_liam_welcome" name="parent_id"/>
+            <field name="state">scheduled</field>
+            <field eval="DateTime.now() + relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_amara_welcome" model="marketing.trace">
+            <field ref="demo_part_amara" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(hours=10)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_amara_reminder" model="marketing.trace">
+            <field ref="demo_part_amara" name="participant_id"/>
+            <field ref="demo_act_reminder" name="activity_id"/>
+            <field ref="demo_tr_amara_welcome" name="parent_id"/>
+            <field name="state">scheduled</field>
+            <field eval="DateTime.now() + relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_tomas_rejected" model="marketing.trace">
+            <field ref="demo_part_tomas" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">rejected</field>
+            <field name="state_msg">Record no longer satisfies the enrollment criteria.</field>
+            <field eval="DateTime.now() - relativedelta(hours=8)" name="schedule_date"/>
+        </record>
+
+        <!-- Test participant traces -->
+        <record id="demo_tr_test1_welcome" model="marketing.trace">
+            <field ref="demo_part_test_1" name="participant_id"/>
+            <field ref="demo_act_welcome" name="activity_id"/>
+            <field name="state">processed</field>
+            <field name="processed_triggers">mail_open</field>
+            <field eval="DateTime.now() - relativedelta(hours=1)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_test1_split" model="marketing.trace">
+            <field ref="demo_part_test_1" name="participant_id"/>
+            <field ref="demo_act_split_opened" name="activity_id"/>
+            <field ref="demo_tr_test1_welcome" name="parent_id"/>
+            <field name="state">processed</field>
+            <field eval="DateTime.now() - relativedelta(minutes=45)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_test1_playbook" model="marketing.trace">
+            <field ref="demo_part_test_1" name="participant_id"/>
+            <field ref="demo_act_playbook" name="activity_id"/>
+            <field ref="demo_tr_test1_split" name="parent_id"/>
+            <field name="state">scheduled</field>
+            <field eval="DateTime.now() + relativedelta(days=2)" name="schedule_date"/>
+        </record>
+        <record id="demo_tr_test1_click" model="marketing.trace">
+            <field ref="demo_part_test_1" name="participant_id"/>
+            <field ref="demo_act_click_todo" name="activity_id"/>
+            <field ref="demo_tr_test1_welcome" name="parent_id"/>
+            <field name="state">scheduled</field>
+        </record>
+
+        <!-- Mailing Traces (7 sent, 5 opened, 3 clicks, 1 replied on Welcome; 2 sent on Playbook) -->
+        <record id="demo_mt_nora" model="mailing.trace">
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_tr_nora_welcome" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_nora')" name="res_id"/>
+            <field name="email">nora.lindholm@northwind-demo.example</field>
+            <field name="trace_status">open</field>
+            <field eval="DateTime.now() - relativedelta(hours=2)" name="sent_datetime"/>
+            <field eval="DateTime.now() - relativedelta(hours=1)" name="open_datetime"/>
+        </record>
+        <record id="demo_mt_devon" model="mailing.trace">
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_tr_devon_welcome" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_devon')" name="res_id"/>
+            <field name="email">devon.brooks@northwind-demo.example</field>
+            <field name="trace_status">sent</field>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="sent_datetime"/>
+        </record>
+        <record id="demo_mt_selin" model="mailing.trace">
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_tr_selin_welcome" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_selin')" name="res_id"/>
+            <field name="email">selin.demir@harbor-demo.example</field>
+            <field name="trace_status">reply</field>
+            <field eval="DateTime.now() - relativedelta(days=4)" name="sent_datetime"/>
+            <field eval="DateTime.now() - relativedelta(days=4)" name="open_datetime"/>
+            <field eval="DateTime.now() - relativedelta(days=3)" name="links_click_datetime"/>
+            <field eval="DateTime.now() - relativedelta(days=3)" name="reply_datetime"/>
+        </record>
+        <record id="demo_mt_mateo" model="mailing.trace">
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_tr_mateo_welcome" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_mateo')" name="res_id"/>
+            <field name="email">mateo.silva@harbor-demo.example</field>
+            <field name="trace_status">open</field>
+            <field eval="DateTime.now() - relativedelta(days=3)" name="sent_datetime"/>
+            <field eval="DateTime.now() - relativedelta(days=3)" name="open_datetime"/>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="links_click_datetime"/>
+        </record>
+        <record id="demo_mt_hana" model="mailing.trace">
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_tr_hana_welcome" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_hana')" name="res_id"/>
+            <field name="email">hana.takahashi@summit-demo.example</field>
+            <field name="trace_status">open</field>
+            <field eval="DateTime.now() - relativedelta(days=1)" name="sent_datetime"/>
+            <field eval="DateTime.now() - relativedelta(hours=20)" name="open_datetime"/>
+            <field eval="DateTime.now() - relativedelta(hours=18)" name="links_click_datetime"/>
+        </record>
+        <record id="demo_mt_liam" model="mailing.trace">
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_tr_liam_welcome" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_liam')" name="res_id"/>
+            <field name="email">liam.oconnor@summit-demo.example</field>
+            <field name="trace_status">open</field>
+            <field eval="DateTime.now() - relativedelta(hours=12)" name="sent_datetime"/>
+            <field eval="DateTime.now() - relativedelta(hours=9)" name="open_datetime"/>
+        </record>
+        <record id="demo_mt_amara" model="mailing.trace">
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_tr_amara_welcome" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_amara')" name="res_id"/>
+            <field name="email">amara.okafor@cedar-demo.example</field>
+            <field name="trace_status">bounce</field>
+            <field eval="DateTime.now() - relativedelta(hours=10)" name="sent_datetime"/>
+        </record>
+        <record id="demo_mt_selin_pb" model="mailing.trace">
+            <field ref="demo_mail_playbook" name="mass_mailing_id"/>
+            <field ref="demo_tr_selin_playbook" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_selin')" name="res_id"/>
+            <field name="email">selin.demir@harbor-demo.example</field>
+            <field name="trace_status">open</field>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="sent_datetime"/>
+            <field eval="DateTime.now() - relativedelta(days=2)" name="open_datetime"/>
+            <field eval="DateTime.now() - relativedelta(days=1)" name="links_click_datetime"/>
+        </record>
+        <record id="demo_mt_mateo_pb" model="mailing.trace">
+            <field ref="demo_mail_playbook" name="mass_mailing_id"/>
+            <field ref="demo_tr_mateo_playbook" name="marketing_trace_id"/>
+            <field name="model">res.partner</field>
+            <field eval="ref('demo_partner_mateo')" name="res_id"/>
+            <field name="email">mateo.silva@harbor-demo.example</field>
+            <field name="trace_status">open</field>
+            <field eval="DateTime.now() - relativedelta(days=1)" name="sent_datetime"/>
+            <field eval="DateTime.now() - relativedelta(hours=12)" name="open_datetime"/>
+        </record>
+
+        <!-- Link Trackers & Clicks -->
+        <record id="demo_link_quickstart" model="link.tracker">
+            <field name="url">https://example.org/quickstart</field>
+            <field name="title">Setup Guide</field>
+            <field ref="demo_mail_welcome" name="mass_mailing_id"/>
+            <field ref="demo_utm_onboarding" name="campaign_id"/>
+        </record>
+        <record id="demo_link_playbook" model="link.tracker">
+            <field name="url">https://example.org/playbook</field>
+            <field name="title">Automation Playbook</field>
+            <field ref="demo_mail_playbook" name="mass_mailing_id"/>
+            <field ref="demo_utm_onboarding" name="campaign_id"/>
+        </record>
+        <record id="demo_click_q1" model="link.tracker.click"><field ref="demo_link_quickstart" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.1</field></record>
+        <record id="demo_click_q2" model="link.tracker.click"><field ref="demo_link_quickstart" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.2</field></record>
+        <record id="demo_click_q3" model="link.tracker.click"><field ref="demo_link_quickstart" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.3</field></record>
+        <record id="demo_click_q4" model="link.tracker.click"><field ref="demo_link_quickstart" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.4</field></record>
+        <record id="demo_click_q5" model="link.tracker.click"><field ref="demo_link_quickstart" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.5</field></record>
+        <record id="demo_click_q6" model="link.tracker.click"><field ref="demo_link_quickstart" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.6</field></record>
+        <record id="demo_click_p1" model="link.tracker.click"><field ref="demo_link_playbook" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.11</field></record>
+        <record id="demo_click_p2" model="link.tracker.click"><field ref="demo_link_playbook" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.12</field></record>
+        <record id="demo_click_p3" model="link.tracker.click"><field ref="demo_link_playbook" name="link_id"/><field ref="demo_utm_onboarding" name="campaign_id"/><field name="ip">198.51.100.13</field></record>
+
+        <!-- 2. Running Event Campaign (VIP Subscriber Welcome) -->
+        <record id="demo_utm_vip" model="utm.campaign">
+            <field name="name">VIP Subscriber Welcome</field>
+            <field name="title">VIP Subscriber Welcome</field>
+            <field eval="True" name="is_auto_campaign"/>
+        </record>
+        <record id="demo_campaign_vip" model="marketing.campaign">
+            <field ref="demo_utm_vip" name="utm_campaign_id"/>
+            <field ref="base.model_res_partner" name="model_id"/>
+            <field name="enroll_type">action</field>
+            <field name="enroll_action_type">subscribe</field>
+            <field eval="[Command.link(ref('demo_mailing_list_vip'))]" name="mailing_list_ids"/>
+            <field name="state">running</field>
+        </record>
+        <record id="demo_mail_vip" model="mailing.mailing">
+            <field ref="demo_utm_vip" name="campaign_id"/>
+            <field ref="base.model_res_partner" name="mailing_model_id"/>
+            <field name="mailing_type">mail</field>
+            <field eval="True" name="use_in_marketing_automation"/>
+            <field name="state">done</field>
+            <field name="subject">Inside Our VIP Circle</field>
+            <field type="html" name="body_arch"><p>Thank you for joining the VIP Circle mailing list.</p></field>
+            <field type="html" name="body_html"><p>Thank you for joining the VIP Circle mailing list.</p></field>
+        </record>
+        <record id="demo_act_vip_mail" model="marketing.activity">
+            <field ref="demo_campaign_vip" name="campaign_id"/>
+            <field name="name">Send Subscriber Welcome</field>
+            <field name="activity_type">mail</field>
+            <field ref="demo_mail_vip" name="mass_mailing_id"/>
+            <field name="trigger_type">begin</field>
+            <field eval="2" name="interval_number"/>
+            <field name="interval_type">hours</field>
+        </record>
+        <record id="demo_part_vip_1" model="marketing.participant"><field ref="demo_campaign_vip" name="campaign_id"/><field eval="ref('demo_partner_selin')" name="res_id"/><field name="state">running</field></record>
+        <record id="demo_part_vip_2" model="marketing.participant"><field ref="demo_campaign_vip" name="campaign_id"/><field eval="ref('demo_partner_hana')" name="res_id"/><field name="state">running</field></record>
+        <record id="demo_part_vip_3" model="marketing.participant"><field ref="demo_campaign_vip" name="campaign_id"/><field eval="ref('demo_partner_liam')" name="res_id"/><field name="state">running</field></record>
+        <record id="demo_tr_vip_1" model="marketing.trace"><field ref="demo_part_vip_1" name="participant_id"/><field ref="demo_act_vip_mail" name="activity_id"/><field name="state">scheduled</field><field eval="DateTime.now() + relativedelta(hours=3)" name="schedule_date"/></record>
+        <record id="demo_tr_vip_2" model="marketing.trace"><field ref="demo_part_vip_2" name="participant_id"/><field ref="demo_act_vip_mail" name="activity_id"/><field name="state">scheduled</field><field eval="DateTime.now() + relativedelta(hours=3)" name="schedule_date"/></record>
+        <record id="demo_tr_vip_3" model="marketing.trace"><field ref="demo_part_vip_3" name="participant_id"/><field ref="demo_act_vip_mail" name="activity_id"/><field name="state">scheduled</field><field eval="DateTime.now() + relativedelta(hours=3)" name="schedule_date"/></record>
+
+        <!-- 3. Draft Linear Flow (Newsletter Consent Verification) -->
+        <record id="demo_utm_consent" model="utm.campaign">
+            <field name="name">Newsletter Consent Check</field>
+            <field name="title">Newsletter Consent Check</field>
+            <field eval="True" name="is_auto_campaign"/>
+        </record>
+        <record id="demo_campaign_consent" model="marketing.campaign">
+            <field ref="demo_utm_consent" name="utm_campaign_id"/>
+            <field ref="mass_mailing.model_mailing_contact" name="model_id"/>
+            <field name="enroll_type">domain</field>
+            <field name="enroll_domain">[('email', '!=', False)]</field>
+            <field name="state">draft</field>
+        </record>
+        <record id="demo_mail_consent" model="mailing.mailing">
+            <field ref="demo_utm_consent" name="campaign_id"/>
+            <field ref="mass_mailing.model_mailing_contact" name="mailing_model_id"/>
+            <field name="mailing_type">mail</field>
+            <field eval="True" name="use_in_marketing_automation"/>
+            <field name="state">done</field>
+            <field name="subject">Confirm Your Subscription</field>
+            <field type="html" name="body_arch"><p>Please verify your email address to join Product Updates.</p></field>
+            <field type="html" name="body_html"><p>Please verify your email address to join Product Updates.</p></field>
+        </record>
+        <record id="demo_act_consent_mail" model="marketing.activity">
+            <field ref="demo_campaign_consent" name="campaign_id"/>
+            <field name="name">Send Confirmation Email</field>
+            <field name="activity_type">mail</field>
+            <field ref="demo_mail_consent" name="mass_mailing_id"/>
+            <field name="trigger_type">begin</field>
+        </record>
+        <record id="demo_act_consent_sub" model="marketing.activity">
+            <field ref="demo_campaign_consent" name="campaign_id"/>
+            <field ref="demo_act_consent_mail" name="parent_id"/>
+            <field name="name">Update Subscription</field>
+            <field name="activity_type">subscribe_to_list</field>
+            <field ref="demo_mailing_list_updates" name="subscribe_to_list_id"/>
+            <field name="subscribe_to_list_action">add</field>
+            <field name="trigger_type">mail_click</field>
+            <field ref="demo_act_consent_mail" name="triggering_activity_id"/>
+        </record>
+
+        <!-- 4. Draft Webhook Campaign -->
+        <record id="demo_utm_webhook" model="utm.campaign">
+            <field name="name">Partner Signup Webhook</field>
+            <field name="title">Partner Signup Webhook</field>
+            <field eval="True" name="is_auto_campaign"/>
+        </record>
+        <record id="demo_campaign_webhook" model="marketing.campaign">
+            <field ref="demo_utm_webhook" name="utm_campaign_id"/>
+            <field ref="base.model_res_partner" name="model_id"/>
+            <field name="enroll_type">webhook</field>
+            <field eval="True" name="webhook_allow_create"/>
+            <field name="state">draft</field>
+        </record>
+
+        <!-- 5. Stopped Date Campaign -->
+        <record id="demo_utm_stopped" model="utm.campaign">
+            <field name="name">Autumn Product Showcase</field>
+            <field name="title">Autumn Product Showcase</field>
+            <field eval="True" name="is_auto_campaign"/>
+        </record>
+        <record id="demo_campaign_stopped" model="marketing.campaign">
+            <field ref="demo_utm_stopped" name="utm_campaign_id"/>
+            <field ref="base.model_res_partner" name="model_id"/>
+            <field name="enroll_type">date</field>
+            <field ref="base.field_res_partner__create_date" name="enroll_date_field_id"/>
+            <field eval="1" name="enroll_date_delay_number"/>
+            <field name="enroll_date_delay_type">days</field>
+            <field name="enroll_date_delay_order">after</field>
+            <field name="state">stopped</field>
+        </record>
+        <record id="demo_mail_stopped" model="mailing.mailing">
+            <field ref="demo_utm_stopped" name="campaign_id"/>
+            <field ref="base.model_res_partner" name="mailing_model_id"/>
+            <field name="mailing_type">mail</field>
+            <field eval="True" name="use_in_marketing_automation"/>
+            <field name="state">done</field>
+            <field name="subject">Explore Our Seasonal Collection</field>
+            <field type="html" name="body_arch"><p>Preview our newest releases curated for autumn.</p></field>
+            <field type="html" name="body_html"><p>Preview our newest releases curated for autumn.</p></field>
+        </record>
+        <record id="demo_act_stopped_mail" model="marketing.activity">
+            <field ref="demo_campaign_stopped" name="campaign_id"/>
+            <field name="name">Send Launch Announcement</field>
+            <field name="activity_type">mail</field>
+            <field ref="demo_mail_stopped" name="mass_mailing_id"/>
+            <field name="trigger_type">begin</field>
+        </record>
+        <record id="demo_part_stop_1" model="marketing.participant"><field ref="demo_campaign_stopped" name="campaign_id"/><field eval="ref('demo_partner_nora')" name="res_id"/><field name="state">completed</field></record>
+        <record id="demo_part_stop_2" model="marketing.participant"><field ref="demo_campaign_stopped" name="campaign_id"/><field eval="ref('demo_partner_devon')" name="res_id"/><field name="state">completed</field></record>
+        <record id="demo_part_stop_3" model="marketing.participant"><field ref="demo_campaign_stopped" name="campaign_id"/><field eval="ref('demo_partner_selin')" name="res_id"/><field name="state">completed</field></record>
+        <record id="demo_part_stop_4" model="marketing.participant"><field ref="demo_campaign_stopped" name="campaign_id"/><field eval="ref('demo_partner_mateo')" name="res_id"/><field name="state">completed</field></record>
+        <record id="demo_tr_stop_1" model="marketing.trace"><field ref="demo_part_stop_1" name="participant_id"/><field ref="demo_act_stopped_mail" name="activity_id"/><field name="state">processed</field><field eval="DateTime.now() - relativedelta(days=10)" name="schedule_date"/></record>
+        <record id="demo_tr_stop_2" model="marketing.trace"><field ref="demo_part_stop_2" name="participant_id"/><field ref="demo_act_stopped_mail" name="activity_id"/><field name="state">processed</field><field eval="DateTime.now() - relativedelta(days=10)" name="schedule_date"/></record>
+        <record id="demo_tr_stop_3" model="marketing.trace"><field ref="demo_part_stop_3" name="participant_id"/><field ref="demo_act_stopped_mail" name="activity_id"/><field name="state">processed</field><field eval="DateTime.now() - relativedelta(days=10)" name="schedule_date"/></record>
+        <record id="demo_tr_stop_4" model="marketing.trace"><field ref="demo_part_stop_4" name="participant_id"/><field ref="demo_act_stopped_mail" name="activity_id"/><field name="state">processed</field><field eval="DateTime.now() - relativedelta(days=10)" name="schedule_date"/></record>
+        <record id="demo_mt_stop_1" model="mailing.trace"><field ref="demo_mail_stopped" name="mass_mailing_id"/><field ref="demo_tr_stop_1" name="marketing_trace_id"/><field name="model">res.partner</field><field eval="ref('demo_partner_nora')" name="res_id"/><field name="email">nora.lindholm@northwind-demo.example</field><field name="trace_status">open</field></record>
+        <record id="demo_mt_stop_2" model="mailing.trace"><field ref="demo_mail_stopped" name="mass_mailing_id"/><field ref="demo_tr_stop_2" name="marketing_trace_id"/><field name="model">res.partner</field><field eval="ref('demo_partner_devon')" name="res_id"/><field name="email">devon.brooks@northwind-demo.example</field><field name="trace_status">open</field></record>
+        <record id="demo_mt_stop_3" model="mailing.trace"><field ref="demo_mail_stopped" name="mass_mailing_id"/><field ref="demo_tr_stop_3" name="marketing_trace_id"/><field name="model">res.partner</field><field eval="ref('demo_partner_selin')" name="res_id"/><field name="email">selin.demir@harbor-demo.example</field><field name="trace_status">open</field></record>
+        <record id="demo_mt_stop_4" model="mailing.trace"><field ref="demo_mail_stopped" name="mass_mailing_id"/><field ref="demo_tr_stop_4" name="marketing_trace_id"/><field name="model">res.partner</field><field eval="ref('demo_partner_mateo')" name="res_id"/><field name="email">mateo.silva@harbor-demo.example</field><field name="trace_status">open</field></record>
+
+        <!-- Auto-layout horizontal flow canvas for all demo campaigns -->
+        <function model="marketing.campaign" name="action_sort_steps">
+            <value eval="[ref('demo_campaign_onboarding'), ref('demo_campaign_vip'), ref('demo_campaign_consent'), ref('demo_campaign_webhook'), ref('demo_campaign_stopped')]"/>
+        </function>
+    </data>
+</odoo>

@@ -1,0 +1,362 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Send Email Step Modal -->
+    <record id="marketing_activity_view_form_mail" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form.mail</field>
+        <field name="model">marketing.activity</field>
+        <field eval="20" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Create Step">
+                <sheet class="p-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                        <span class="o_mkauto_modal_icon"><i class="oi" data-icon="mail" title="Send Email"/></span>
+                        <field class="fs-2 fw-normal flex-grow-1" placeholder="Send Email" name="name"/>
+                    </div>
+                    <group>
+                        <field invisible="1" name="campaign_id"/>
+                        <field invisible="1" name="utm_campaign_id"/>
+                        <field invisible="1" name="activity_type"/>
+                        <field invisible="1" name="model_id"/>
+                        <field invisible="1" name="mass_mailing_id_mailing_type"/>
+                        <field invisible="1" name="campaign_mass_mailing_count"/>
+                        <field context="{'default_campaign_id': utm_campaign_id, 'default_mailing_model_id': model_id, 'default_mailing_type': 'mail', 'default_use_in_marketing_automation': True, 'form_view_ref': 'marketing_automation.mailing_mailing_view_form_mkauto'}" string="Mailing" widget="mailing_many2one" name="mass_mailing_id"/>
+                    </group>
+                    <div class="mt-2">
+                        <field invisible="1" name="model_name"/>
+                        <field nolabel="1" options="{'model': 'model_name', 'foldable': True}" widget="domain" name="activity_domain"/>
+                    </div>
+                </sheet>
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" context="{'mkauto_step_type': 'activity'}" invisible="not id" string="Remove" type="object" name="action_delete_current_step"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Delay Step Modal -->
+    <record id="marketing_activity_view_form_delay" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form.delay</field>
+        <field name="model">marketing.activity</field>
+        <field eval="22" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Create Step">
+                <sheet class="p-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                        <span class="o_mkauto_modal_icon"><i class="oi" data-icon="hourglass_empty" title="Delay"/></span>
+                        <h2 class="mb-0 fw-normal">Delay</h2>
+                    </div>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="mb-0 text-nowrap" for="interval_number" string="Wait for"/>
+                        <field class="oe_inline" name="interval_number"/>
+                        <field class="oe_inline" name="interval_type"/>
+                    </div>
+                </sheet>
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" context="{'mkauto_step_type': 'delay'}" invisible="not id" string="Remove" type="object" name="action_delete_current_step"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- If/Else Split Step Modal -->
+    <record id="marketing_activity_view_form_split" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form.split</field>
+        <field name="model">marketing.activity</field>
+        <field eval="24" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Create Step">
+                <sheet class="p-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-2">
+                        <span class="o_mkauto_modal_icon"><i class="oi" data-icon="signpost" title="If/Else Split"/></span>
+                        <h2 class="mb-0 fw-normal">If/Else Split</h2>
+                    </div>
+                    <div class="mb-3">
+                        <field invisible="1" name="activity_type"/>
+                        <field nolabel="1" widget="badges_selection" name="trigger_type_category"/>
+                    </div>
+                    <group invisible="trigger_type_category != 'interaction'">
+                        <field invisible="1" name="triggering_activity_allowed_ids"/>
+                        <field invisible="1" name="allowed_trigger_type_ui"/>
+                        <field options="{'no_create': True, 'no_open': True}" required="trigger_type_category == 'interaction'" string="Triggering Activity" name="triggering_activity_id"/>
+                        <field options="{'allowed_selection_field': 'allowed_trigger_type_ui'}" string="On" widget="badges_selection" name="trigger_type_ui"/>
+                    </group>
+                    <group invisible="trigger_type_category != 'domain'">
+                        <field invisible="1" name="model_name"/>
+                        <field options="{'model': 'model_name', 'in_dialog': True}" string="Split Filter" widget="domain" name="split_domain"/>
+                    </group>
+                </sheet>
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" context="{'mkauto_step_type': 'activity'}" invisible="not id" string="Remove" type="object" name="action_delete_current_step"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Condition Delay Step Modal -->
+    <record id="marketing_activity_view_form_trigger" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form.trigger</field>
+        <field name="model">marketing.activity</field>
+        <field eval="26" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Create Step">
+                <sheet class="p-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-2">
+                        <span class="o_mkauto_modal_icon"><i class="oi" data-icon="pause_circle" title="Condition Delay"/></span>
+                        <h2 class="mb-0 fw-normal">Condition Delay</h2>
+                    </div>
+                    <div class="mb-3">
+                        <field invisible="1" name="activity_type"/>
+                        <field nolabel="1" widget="badges_selection" name="trigger_type_category"/>
+                    </div>
+                    <group invisible="trigger_type_category != 'interaction'">
+                        <field invisible="1" name="triggering_activity_allowed_ids"/>
+                        <field invisible="1" name="allowed_trigger_type_ui"/>
+                        <field options="{'no_create': True, 'no_open': True}" required="trigger_type_category == 'interaction'" string="Triggering Activity" name="triggering_activity_id"/>
+                        <field options="{'allowed_selection_field': 'allowed_trigger_type_ui'}" string="On" widget="badges_selection" name="trigger_type_ui"/>
+                    </group>
+                    <group invisible="trigger_type_category != 'domain'">
+                        <field invisible="1" name="model_name"/>
+                        <field options="{'model': 'model_name', 'in_dialog': True}" string="Wait Condition" widget="domain" name="wait_value_domain"/>
+                    </group>
+                    <group>
+                        <field string="Time limit" name="validity_duration"/>
+                        <label for="validity_duration_number" invisible="not validity_duration" string="Wait"/>
+                        <div class="d-flex align-items-center gap-2" invisible="not validity_duration">
+                            <field class="oe_inline" name="validity_duration_number"/>
+                            <field class="oe_inline" name="validity_duration_type"/>
+                            <span class="text-nowrap">before cancelling</span>
+                        </div>
+                    </group>
+                </sheet>
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" context="{'mkauto_step_type': 'trigger'}" invisible="not id" string="Remove" type="object" name="action_delete_current_step"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Log Note Step Modal -->
+    <record id="marketing_activity_view_form_log_note" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form.log.note</field>
+        <field name="model">marketing.activity</field>
+        <field eval="28" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Create Step">
+                <sheet class="p-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                        <span class="o_mkauto_modal_icon"><i class="oi" data-icon="edit_square" title="Log Note"/></span>
+                        <h2 class="mb-0 fw-normal">Log Note</h2>
+                    </div>
+                    <group>
+                        <field placeholder="Write an internal note to post on the record..." required="1" string="Note to Log" widget="text_emojis" name="log_note_body"/>
+                    </group>
+                </sheet>
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" context="{'mkauto_step_type': 'activity'}" invisible="not id" string="Remove" type="object" name="action_delete_current_step"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Update Subscription Step Modal -->
+    <record id="marketing_activity_view_form_subscribe" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form.subscribe</field>
+        <field name="model">marketing.activity</field>
+        <field eval="30" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Create Step">
+                <sheet class="p-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                        <span class="o_mkauto_modal_icon"><i class="oi" data-icon="contact_mail" title="Update Subscription"/></span>
+                        <h2 class="mb-0 fw-normal">Update Subscription</h2>
+                    </div>
+                    <group>
+                        <field required="1" string="Mailing List" name="subscribe_to_list_id"/>
+                        <field required="1" string="Behavior" widget="radio" name="subscribe_to_list_action"/>
+                    </group>
+                </sheet>
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" context="{'mkauto_step_type': 'activity'}" invisible="not id" string="Remove" type="object" name="action_delete_current_step"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Generic Server Action Step Modal -->
+    <record id="marketing_activity_view_form_action" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form.action</field>
+        <field name="model">marketing.activity</field>
+        <field eval="32" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Create Step">
+                <sheet class="p-3">
+                    <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                        <span class="o_mkauto_modal_icon"><i class="oi" data-icon="settings" title="Server Action"/></span>
+                        <h2 class="mb-0 fw-normal">Server Action</h2>
+                    </div>
+                    <group>
+                        <field invisible="1" name="model_id"/>
+                        <field context="{'default_model_id': model_id}" required="1" string="Server Action" name="server_action_id"/>
+                    </group>
+                </sheet>
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" context="{'mkauto_step_type': 'activity'}" invisible="not id" string="Remove" type="object" name="action_delete_current_step"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Streamlined Server Action Modals: Update Record & Create an Activity -->
+    <record id="ir_actions_server_view_form_update_record" model="ir.ui.view">
+        <field name="name">complete.mkauto.server.action.update.record</field>
+        <field name="model">ir.actions.server</field>
+        <field name="mode">primary</field>
+        <field eval="50" name="priority"/>
+        <field ref="mail.view_server_action_form_template" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//div[@name='button_box']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//h1[hasclass('oe_title')]" position="replace">
+                <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                    <span class="o_mkauto_modal_icon"><i class="oi" data-icon="edit" title="Update Record"/></span>
+                    <h2 class="mb-0 fw-normal">Update Record</h2>
+                    <field invisible="1" name="automated_name"/>
+                    <field invisible="1" name="name"/>
+                </div>
+            </xpath>
+            <xpath expr="//label[@for='state']/.." position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//notebook" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//chatter" position="replace"/>
+            <xpath expr="//sheet" position="after">
+                <footer class="o_mkauto_step_footer d-flex w-100 gap-2">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                    <button class="btn-secondary ms-auto o_mkauto_remove_btn" invisible="not context.get('mkauto_activity_id')" string="Remove" type="object" name="action_delete_linked_step"/>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="ir_actions_server_view_form_create_activity" model="ir.ui.view">
+        <field name="name">complete.mkauto.server.action.create.activity</field>
+        <field name="model">ir.actions.server</field>
+        <field name="mode">primary</field>
+        <field eval="52" name="priority"/>
+        <field ref="ir_actions_server_view_form_update_record" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//div[hasclass('o_mkauto_modal_header')]" position="replace">
+                <div class="o_mkauto_modal_header d-flex align-items-center gap-3 mb-3">
+                    <span class="o_mkauto_modal_icon"><i class="oi" data-icon="verified" title="Create an Activity"/></span>
+                    <h2 class="mb-0 fw-normal">Create an Activity</h2>
+                    <field invisible="1" name="automated_name"/>
+                    <field invisible="1" name="name"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Full Technical / Debug Activity Views -->
+    <record id="marketing_activity_view_search" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.search</field>
+        <field name="model">marketing.activity</field>
+        <field type="xml" name="arch">
+            <search string="Search Activities">
+                <field name="name"/>
+                <field name="campaign_id"/>
+                <field name="mass_mailing_id"/>
+                <field name="server_action_id"/>
+                <group>
+                    <filter context="{'group_by': 'campaign_id'}" string="Campaign" name="group_by_campaign"/>
+                    <filter context="{'group_by': 'utm_campaign_id'}" string="UTM Campaign" name="group_by_utm_campaign"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="marketing_activity_view_list" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.list</field>
+        <field name="model">marketing.activity</field>
+        <field type="xml" name="arch">
+            <list string="Activities">
+                <field name="name"/>
+                <field name="campaign_id"/>
+                <field name="activity_type"/>
+                <field name="trigger_type"/>
+                <field name="interval_number"/>
+                <field name="interval_type"/>
+                <field name="processed"/>
+                <field name="rejected"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="marketing_activity_view_form" model="ir.ui.view">
+        <field name="name">complete.mkauto.activity.form</field>
+        <field name="model">marketing.activity</field>
+        <field eval="10" name="priority"/>
+        <field type="xml" name="arch">
+            <form string="Marketing Activity">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="campaign_id"/>
+                            <field name="activity_type"/>
+                            <field invisible="1" name="mass_mailing_id_mailing_type"/>
+                            <field invisible="1" name="utm_campaign_id"/>
+                            <field invisible="activity_type != 'mail'" name="mass_mailing_id"/>
+                            <field invisible="1" name="model_id"/>
+                            <field invisible="activity_type != 'action'" name="server_action_id"/>
+                            <field invisible="activity_type != 'log_note'" name="log_note_body"/>
+                            <field invisible="activity_type != 'subscribe_to_list'" name="subscribe_to_list_id"/>
+                            <field invisible="activity_type != 'subscribe_to_list'" name="subscribe_to_list_action"/>
+                        </group>
+                        <group>
+                            <field invisible="1" name="allowed_parent_ids"/>
+                            <field name="parent_id"/>
+                            <field name="trigger_type"/>
+                            <field invisible="1" name="triggering_activity_allowed_ids"/>
+                            <field name="triggering_activity_id"/>
+                            <field name="interval_number"/>
+                            <field name="interval_type"/>
+                            <field name="validity_duration"/>
+                            <field invisible="not validity_duration" name="validity_duration_number"/>
+                            <field invisible="not validity_duration" name="validity_duration_type"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field invisible="1" name="model_name"/>
+                        <field options="{'model': 'model_name'}" widget="domain" name="activity_domain"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="marketing_activity_action" model="ir.actions.act_window">
+        <field name="name">Activities</field>
+        <field name="res_model">marketing.activity</field>
+        <field name="view_mode">list,form</field>
+        <field ref="marketing_activity_view_search" name="search_view_id"/>
+    </record>
+</odoo>

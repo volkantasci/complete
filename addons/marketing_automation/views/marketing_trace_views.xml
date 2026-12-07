@@ -1,0 +1,101 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="marketing_trace_view_search" model="ir.ui.view">
+        <field name="name">complete.mkauto.trace.search</field>
+        <field name="model">marketing.trace</field>
+        <field type="xml" name="arch">
+            <search string="Search Traces">
+                <field string="Activity" name="activity_id"/>
+                <field string="Participant" name="participant_id"/>
+                <filter domain="[('state', 'in', ('scheduled', 'waiting'))]" string="Running" name="filter_running"/>
+                <filter domain="[('state', '=', 'processed')]" string="Completed" name="filter_completed"/>
+                <separator/>
+                <filter date="schedule_date" string="Schedule Date" name="filter_schedule_date"/>
+                <filter domain="[('is_test', '=', False)]" string="Exclude Test" name="filter_exclude_test"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="marketing_trace_view_list" model="ir.ui.view">
+        <field name="name">complete.mkauto.trace.list</field>
+        <field name="model">marketing.trace</field>
+        <field type="xml" name="arch">
+            <list string="Traces">
+                <field string="Schedule Date" name="schedule_date"/>
+                <field string="Activity" name="activity_id"/>
+                <field string="Participant" name="participant_id"/>
+                <field string="State" name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="marketing_trace_view_form" model="ir.ui.view">
+        <field name="name">complete.mkauto.trace.form</field>
+        <field name="model">marketing.trace</field>
+        <field type="xml" name="arch">
+            <form string="Marketing Trace">
+                <header>
+                    <button class="btn-primary" invisible="state not in ('scheduled', 'waiting')" string="Run" type="object" name="action_execute"/>
+                    <button class="btn-secondary" invisible="state not in ('scheduled', 'waiting')" string="Cancel" type="object" name="action_set_canceled_manual"/>
+                    <field widget="statusbar" name="state"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field readonly="1" name="activity_id"/>
+                            <field readonly="1" name="participant_id"/>
+                            <field readonly="1" name="schedule_date"/>
+                        </group>
+                        <group>
+                            <field readonly="1" name="state"/>
+                            <field invisible="not state_msg" readonly="1" string="Message" name="state_msg"/>
+                            <field invisible="not links_click_datetime" readonly="1" name="links_click_datetime"/>
+                        </group>
+                    </group>
+                    <group invisible="not mailing_trace_ids" string="Mass Mailing Statistics">
+                        <field nolabel="1" readonly="1" name="mailing_trace_ids">
+                            <list>
+                                <field name="email"/>
+                                <field name="trace_status"/>
+                                <field name="open_datetime"/>
+                                <field name="links_click_datetime"/>
+                                <field name="reply_datetime"/>
+                                <field name="failure_reason"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="marketing_trace_view_graph" model="ir.ui.view">
+        <field name="name">complete.mkauto.trace.graph</field>
+        <field name="model">marketing.trace</field>
+        <field type="xml" name="arch">
+            <graph stacked="True" string="Traces" type="bar">
+                <field name="activity_id"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="marketing_trace_view_pivot" model="ir.ui.view">
+        <field name="name">complete.mkauto.trace.pivot</field>
+        <field name="model">marketing.trace</field>
+        <field type="xml" name="arch">
+            <pivot string="Traces">
+                <field type="row" name="state"/>
+                <field type="col" name="activity_id"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="marketing_trace_action" model="ir.actions.act_window">
+        <field name="name">Traces</field>
+        <field name="res_model">marketing.trace</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field ref="marketing_trace_view_search" name="search_view_id"/>
+    </record>
+</odoo>
