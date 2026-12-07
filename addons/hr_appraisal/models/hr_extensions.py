@@ -22,26 +22,49 @@ class CompleteAppraisalEmployee(models.Model):
         help="Next scheduled review date. Remains empty while an open appraisal is in progress.",
     )
     last_appraisal_id = fields.Many2one(
-        "hr.appraisal", "Last Appraisal", ondelete="set null"
+        "hr.appraisal",
+        "Last Appraisal",
+        groups="hr.group_hr_user",
+        ondelete="set null",
     )
     last_appraisal_state = fields.Selection(
-        related="last_appraisal_id.state", string="Last Appraisal State"
+        related="last_appraisal_id.state",
+        string="Last Appraisal State",
+        groups="hr.group_hr_user",
     )
     last_ongoing_appraisal_date = fields.Date(
-        "Ongoing Appraisal Date", compute="_eval_appraisal_summaries"
+        "Ongoing Appraisal Date",
+        compute="_eval_appraisal_summaries",
+        groups="hr.group_hr_user",
     )
     is_last_appraisal_late = fields.Boolean(
-        "Appraisal Overdue", compute="_eval_appraisal_summaries"
+        "Appraisal Overdue",
+        compute="_eval_appraisal_summaries",
+        groups="hr.group_hr_user",
     )
     related_partner_id = fields.Many2one(
-        "res.partner", "Related Partner", compute="_eval_related_partner"
+        "res.partner",
+        "Related Partner",
+        compute="_eval_related_partner",
+        groups="hr.group_hr_user",
     )
-    appraisal_ids = fields.One2many("hr.appraisal", "employee_id", string="Appraisals")
+    appraisal_ids = fields.One2many(
+        "hr.appraisal",
+        "employee_id",
+        string="Appraisals",
+        groups="hr.group_hr_user",
+    )
     appraisal_count = fields.Integer(
-        "Appraisal Count", compute="_eval_appraisal_counts", store=True
+        "Appraisal Count",
+        compute="_eval_appraisal_counts",
+        store=True,
+        groups="hr.group_hr_user",
     )
     ongoing_appraisal_count = fields.Integer(
-        "Ongoing Appraisals", compute="_eval_appraisal_counts", store=True
+        "Ongoing Appraisals",
+        compute="_eval_appraisal_counts",
+        store=True,
+        groups="hr.group_hr_user",
     )
     goals_ids = fields.Many2many(
         "hr.appraisal.goal",
@@ -49,11 +72,18 @@ class CompleteAppraisalEmployee(models.Model):
         "hr_employee_id",
         "hr_appraisal_goal_id",
         string="Goals",
+        groups="hr.group_hr_user",
     )
-    goals_count = fields.Integer("Goal Count", compute="_eval_goal_counts")
-    uncomplete_goals_count = fields.Integer("Open Goals", compute="_eval_goal_counts")
+    goals_count = fields.Integer(
+        "Goal Count", compute="_eval_goal_counts", groups="hr.group_hr_user"
+    )
+    uncomplete_goals_count = fields.Integer(
+        "Open Goals", compute="_eval_goal_counts", groups="hr.group_hr_user"
+    )
     can_request_appraisal = fields.Boolean(
-        "Can Request Appraisal", compute="_eval_can_request_appraisal"
+        "Can Request Appraisal",
+        compute="_eval_can_request_appraisal",
+        groups="hr.group_hr_user",
     )
     parent_user_id = fields.Many2one(
         "res.users", "Manager User", related="parent_id.user_id"
@@ -205,7 +235,7 @@ class CompleteAppraisalEmployeePublic(models.Model):
     _inherit = "hr.employee.public"
 
     ongoing_appraisal_count = fields.Integer(
-        "Ongoing Appraisals", related="employee_id.ongoing_appraisal_count"
+        "Ongoing Appraisals", compute="_eval_public_appraisal_info"
     )
     parent_user_id = fields.Many2one(
         "res.users", "Manager User", related="parent_id.user_id"
@@ -238,12 +268,14 @@ class CompleteAppraisalEmployeePublic(models.Model):
             is_self = emp.user_id.id == uid
             if is_mgr or is_self:
                 last = emp.last_appraisal_id
+                pub.ongoing_appraisal_count = emp.ongoing_appraisal_count
                 pub.last_appraisal_id = last
                 pub.last_appraisal_state = last.state if last else False
                 pub.last_appraisal_date = last.date_close if last else False
                 pub.next_appraisal_date = emp.next_appraisal_date if is_mgr else False
                 pub.can_request_appraisal = True
             else:
+                pub.ongoing_appraisal_count = 0
                 pub.last_appraisal_id = False
                 pub.last_appraisal_state = False
                 pub.last_appraisal_date = False

@@ -85,13 +85,20 @@ class CompleteAppraisalRecord(models.Model):
     avatar_128 = fields.Image(related="employee_id.avatar_128")
     avatar_1920 = fields.Image(related="employee_id.avatar_1920")
     last_appraisal_id = fields.Many2one(
-        "hr.appraisal", "Latest Appraisal", related="employee_id.last_appraisal_id"
+        "hr.appraisal",
+        "Latest Appraisal",
+        related="employee_id.last_appraisal_id",
+        groups="base.group_user",
     )
     employee_appraisal_count = fields.Integer(
-        "Appraisal Count", related="employee_id.appraisal_count"
+        "Appraisal Count",
+        related="employee_id.appraisal_count",
+        groups="base.group_user",
     )
     uncomplete_goals_count = fields.Integer(
-        "Open Goals", related="employee_id.uncomplete_goals_count"
+        "Open Goals",
+        related="employee_id.uncomplete_goals_count",
+        groups="base.group_user",
     )
     appraisal_template_id = fields.Many2one(
         "hr.appraisal.template",
