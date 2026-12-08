@@ -123,31 +123,31 @@
                         <field invisible="1" name="view_coordinates"/>
                         <field invisible="1" name="active"/>
                         <field nolabel="1" widget="campaign_flow_view" name="marketing_activity_ids">
-                            <list>
-                                <field name="name"/>
-                                <field name="description"/>
-                                <field name="activity_type"/>
-                                <field name="server_action_state"/>
-                                <field name="mass_mailing_id"/>
-                                <field name="parent_id"/>
-                                <field name="is_split_no"/>
-                                <field name="trigger_type"/>
-                                <field name="triggering_activity_id"/>
-                                <field name="interval_number"/>
-                                <field name="interval_type"/>
-                                <field name="validity_duration"/>
-                                <field name="validity_duration_number"/>
-                                <field name="validity_duration_type"/>
-                                <field name="split_domain"/>
-                                <field name="wait_value_domain"/>
-                                <field name="total_sent"/>
-                                <field name="total_open"/>
-                                <field name="total_click"/>
-                                <field name="total_reply"/>
-                                <field name="total_bounce"/>
-                                <field name="processed"/>
-                                <field name="rejected"/>
-                                <field name="view_coordinates"/>
+                            <list string="Workflow Nodes">
+                                <field string="Canvas Coordinates" name="view_coordinates"/>
+                                <field string="Step Label" name="name"/>
+                                <field string="Kind" name="activity_type"/>
+                                <field string="Negative Branch" name="is_split_no"/>
+                                <field string="Summary" name="description"/>
+                                <field string="Parent Step" name="parent_id"/>
+                                <field string="Action State" name="server_action_state"/>
+                                <field string="Trigger Source" name="triggering_activity_id"/>
+                                <field string="Email Template" name="mass_mailing_id"/>
+                                <field string="Trigger Mode" name="trigger_type"/>
+                                <field string="Bounces" name="total_bounce"/>
+                                <field string="Wait Filter" name="wait_value_domain"/>
+                                <field string="Replies" name="total_reply"/>
+                                <field string="Split Filter" name="split_domain"/>
+                                <field string="Clicks" name="total_click"/>
+                                <field string="Delay Unit" name="interval_type"/>
+                                <field string="Opens" name="total_open"/>
+                                <field string="Delay Count" name="interval_number"/>
+                                <field string="Sent" name="total_sent"/>
+                                <field string="Limit Unit" name="validity_duration_type"/>
+                                <field string="Rejected" name="rejected"/>
+                                <field string="Has Limit" name="validity_duration"/>
+                                <field string="Processed" name="processed"/>
+                                <field string="Limit Count" name="validity_duration_number"/>
                             </list>
                         </field>
                     </div>
@@ -308,5 +308,6 @@
         <field name="view_mode">form</field>
         <field ref="marketing_campaign_view_form_reply_trigger" name="view_id"/>
         <field name="target">new</field>
+        <field name="context">{'dialog_size': 'medium'}</field>
     </record>
 </odoo>

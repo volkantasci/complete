@@ -280,11 +280,11 @@
         <field name="name">complete.mkauto.activity.search</field>
         <field name="model">marketing.activity</field>
         <field type="xml" name="arch">
-            <search string="Search Activities">
-                <field name="name"/>
-                <field name="campaign_id"/>
-                <field name="mass_mailing_id"/>
-                <field name="server_action_id"/>
+            <search string="Search Workflow Steps">
+                <field string="Step" name="name"/>
+                <field string="Automation Campaign" name="campaign_id"/>
+                <field string="Linked Mailing" name="mass_mailing_id"/>
+                <field string="Linked Server Action" name="server_action_id"/>
                 <group>
                     <filter context="{'group_by': 'campaign_id'}" string="Campaign" name="group_by_campaign"/>
                     <filter context="{'group_by': 'utm_campaign_id'}" string="UTM Campaign" name="group_by_utm_campaign"/>
@@ -298,14 +298,14 @@
         <field name="model">marketing.activity</field>
         <field type="xml" name="arch">
             <list string="Activities">
-                <field name="name"/>
-                <field name="campaign_id"/>
-                <field name="activity_type"/>
-                <field name="trigger_type"/>
-                <field name="interval_number"/>
-                <field name="interval_type"/>
-                <field name="processed"/>
-                <field name="rejected"/>
+                <field string="Campaign" name="campaign_id"/>
+                <field string="Step Name" name="name"/>
+                <field string="Step Type" name="activity_type"/>
+                <field string="Trigger Mode" name="trigger_type"/>
+                <field string="Wait Unit" name="interval_type"/>
+                <field string="Wait Count" name="interval_number"/>
+                <field string="Rejected" name="rejected"/>
+                <field string="Processed" name="processed"/>
             </list>
         </field>
     </record>
@@ -318,35 +318,35 @@
             <form string="Marketing Activity">
                 <sheet>
                     <group>
-                        <group>
-                            <field name="name"/>
-                            <field name="campaign_id"/>
-                            <field name="activity_type"/>
-                            <field invisible="1" name="mass_mailing_id_mailing_type"/>
+                        <group string="Step Configuration">
+                            <field string="Step Name" name="name"/>
+                            <field string="Step Type" name="activity_type"/>
+                            <field string="Campaign" name="campaign_id"/>
                             <field invisible="1" name="utm_campaign_id"/>
-                            <field invisible="activity_type != 'mail'" name="mass_mailing_id"/>
+                            <field invisible="1" name="mass_mailing_id_mailing_type"/>
                             <field invisible="1" name="model_id"/>
-                            <field invisible="activity_type != 'action'" name="server_action_id"/>
-                            <field invisible="activity_type != 'log_note'" name="log_note_body"/>
-                            <field invisible="activity_type != 'subscribe_to_list'" name="subscribe_to_list_id"/>
-                            <field invisible="activity_type != 'subscribe_to_list'" name="subscribe_to_list_action"/>
+                            <field invisible="activity_type != 'mail'" string="Mailing" name="mass_mailing_id"/>
+                            <field invisible="activity_type != 'action'" string="Server Action" name="server_action_id"/>
+                            <field invisible="activity_type != 'log_note'" string="Note Text" name="log_note_body"/>
+                            <field invisible="activity_type != 'subscribe_to_list'" string="Target List" name="subscribe_to_list_id"/>
+                            <field invisible="activity_type != 'subscribe_to_list'" string="List Action" name="subscribe_to_list_action"/>
                         </group>
-                        <group>
+                        <group string="Scheduling &amp; Conditions">
                             <field invisible="1" name="allowed_parent_ids"/>
-                            <field name="parent_id"/>
-                            <field name="trigger_type"/>
                             <field invisible="1" name="triggering_activity_allowed_ids"/>
-                            <field name="triggering_activity_id"/>
-                            <field name="interval_number"/>
-                            <field name="interval_type"/>
-                            <field name="validity_duration"/>
-                            <field invisible="not validity_duration" name="validity_duration_number"/>
-                            <field invisible="not validity_duration" name="validity_duration_type"/>
+                            <field string="Parent Step" name="parent_id"/>
+                            <field string="Trigger Source" name="triggering_activity_id"/>
+                            <field string="Trigger Mode" name="trigger_type"/>
+                            <field string="Delay Count" name="interval_number"/>
+                            <field string="Delay Unit" name="interval_type"/>
+                            <field string="Use Time Limit" name="validity_duration"/>
+                            <field invisible="not validity_duration" string="Limit Count" name="validity_duration_number"/>
+                            <field invisible="not validity_duration" string="Limit Unit" name="validity_duration_type"/>
                         </group>
                     </group>
-                    <group>
+                    <group string="Audience Filter">
                         <field invisible="1" name="model_name"/>
-                        <field options="{'model': 'model_name'}" widget="domain" name="activity_domain"/>
+                        <field options="{'model': 'model_name'}" string="Filter Domain" widget="domain" name="activity_domain"/>
                     </group>
                 </sheet>
             </form>

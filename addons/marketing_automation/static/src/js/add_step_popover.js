@@ -1,21 +1,40 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Component, onMounted, onWillUnmount, t, useProps } from "@odoo/owl";
+import {
+    Component,
+    onMounted,
+    onPatched,
+    onWillUnmount,
+    proxy,
+    signal,
+    t,
+    useProps,
+} from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
+
+const VIEWPORT_MARGIN = 12;
+const ANCHOR_GAP = 8;
+const DEFAULT_MENU_WIDTH = 232;
+const DEFAULT_MENU_HEIGHT = 445;
 
 export class AddStepMenu extends Component {
     static template = "marketing_automation.AddStepMenu";
 
+    menuRef = signal.ref();
+
     props = useProps({
         left: t.number(),
         top: t.number(),
+        anchorTop: t.number().optional(0),
+        anchorBottom: t.number().optional(0),
         canCreateServerAction: t.boolean().optional(false),
         onSelect: t.function(),
         onClose: t.function(),
     });
 
     setup() {
+        this.layout = proxy(this._computeCoords(DEFAULT_MENU_WIDTH, DEFAULT_MENU_HEIGHT));
         this._handleOutsideClick = (ev) => {
             if (!ev.target.closest(".o_mkauto_add_step_menu") && !ev.target.closest(".o_mkauto_edge_btn")) {
                 this.props.onClose();
@@ -26,14 +45,66 @@ export class AddStepMenu extends Component {
                 this.props.onClose();
             }
         };
+        this._handleResize = () => {
+            this._reposition();
+        };
         onMounted(() => {
             document.addEventListener("pointerdown", this._handleOutsideClick, true);
             document.addEventListener("keydown", this._handleKeyDown);
+            window.addEventListener("resize", this._handleResize);
+            this._reposition();
+        });
+        onPatched(() => {
+            this._reposition();
         });
         onWillUnmount(() => {
             document.removeEventListener("pointerdown", this._handleOutsideClick, true);
             document.removeEventListener("keydown", this._handleKeyDown);
+            window.removeEventListener("resize", this._handleResize);
         });
+    }
+
+    _computeCoords(menuWidth, menuHeight) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const maxHeight = Math.max(160, vh - VIEWPORT_MARGIN * 2);
+        const effHeight = Math.min(menuHeight, maxHeight);
+        const anchorBottom = this.props.anchorBottom || this.props.top - ANCHOR_GAP;
+        const anchorTop = this.props.anchorTop || Math.max(0, anchorBottom - 28);
+        const spaceBelow = vh - anchorBottom - ANCHOR_GAP - VIEWPORT_MARGIN;
+        const spaceAbove = anchorTop - ANCHOR_GAP - VIEWPORT_MARGIN;
+
+        let top;
+        if (effHeight <= spaceBelow) {
+            top = anchorBottom + ANCHOR_GAP;
+        } else if (effHeight <= spaceAbove) {
+            top = anchorTop - ANCHOR_GAP - effHeight;
+        } else {
+            top = Math.max(VIEWPORT_MARGIN, vh - VIEWPORT_MARGIN - effHeight);
+        }
+        top = Math.round(Math.min(Math.max(VIEWPORT_MARGIN, top), Math.max(VIEWPORT_MARGIN, vh - VIEWPORT_MARGIN - effHeight)));
+        const maxLeft = Math.max(VIEWPORT_MARGIN, vw - menuWidth - VIEWPORT_MARGIN);
+        const left = Math.round(Math.min(Math.max(VIEWPORT_MARGIN, this.props.left), maxLeft));
+        return { left, top, maxHeight };
+    }
+
+    _reposition() {
+        const el = this.menuRef();
+        if (!el) {
+            return;
+        }
+        const width = el.offsetWidth || DEFAULT_MENU_WIDTH;
+        const height = Math.max(el.scrollHeight, el.offsetHeight) || DEFAULT_MENU_HEIGHT;
+        const next = this._computeCoords(width, height);
+        if (
+            next.left !== this.layout.left ||
+            next.top !== this.layout.top ||
+            next.maxHeight !== this.layout.maxHeight
+        ) {
+            this.layout.left = next.left;
+            this.layout.top = next.top;
+            this.layout.maxHeight = next.maxHeight;
+        }
     }
 
     get sections() {
@@ -123,10 +194,6 @@ export class AddStepMenu extends Component {
     }
 
     get menuStyle() {
-        const maxLeft = Math.max(12, window.innerWidth - 246);
-        const maxTop = Math.max(12, window.innerHeight - 390);
-        const clampedLeft = Math.min(Math.max(12, this.props.left), maxLeft);
-        const clampedTop = Math.min(Math.max(12, this.props.top), maxTop);
-        return `left: ${clampedLeft}px; top: ${clampedTop}px;`;
+        return `left: ${this.layout.left}px; top: ${this.layout.top}px; max-height: ${this.layout.maxHeight}px;`;
     }
 }

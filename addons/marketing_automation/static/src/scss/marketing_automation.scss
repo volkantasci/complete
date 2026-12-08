@@ -774,9 +774,10 @@
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 7px 14px;
+        padding: 6px 12px;
         border-radius: 5px;
-        font-size: 0.88rem;
+        font-size: 0.875rem;
+        line-height: 1.3;
         color: #212529;
         cursor: pointer;
         text-align: left;
@@ -803,19 +804,40 @@
     }
 }
 
-// Step Configuration Modal Header Icon & Footer
+// Step Configuration Modal Header Icon, Heading Scale & Footer
 .o_mkauto_modal_header {
     .o_mkauto_modal_icon {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
         border-radius: 6px;
         background-color: #e9ecef;
         color: #212529;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        font-size: 22px;
+        font-size: 24px;
+    }
+
+    h2 {
+        font-size: 1.75rem !important;
+        font-weight: 500 !important;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+        color: #111827;
+    }
+
+    .o_field_char {
+        font-size: 1.75rem !important;
+        font-weight: 500 !important;
+        line-height: 1.25;
+
+        input {
+            font-size: 1.75rem !important;
+            font-weight: 500 !important;
+            line-height: 1.25;
+            padding: 2px 0;
+        }
     }
 }
 

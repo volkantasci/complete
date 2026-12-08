@@ -108,7 +108,23 @@ class MailingMailing(models.Model):
         return super().action_retry_failed(extra_domain=extra_domain)
 
     def action_save_and_go_back(self) -> dict:
-        return {"type": "ir.actions.client", "tag": "marketing_automation.save_and_back"}
+        params: dict = {}
+        if self:
+            rec = self[0]
+            camp = rec.marketing_activity_ids[:1].campaign_id
+            if not camp and rec.campaign_id:
+                camp = (
+                    self.env["marketing.campaign"]
+                    .sudo()
+                    .search([("utm_campaign_id", "=", rec.campaign_id.id)], limit=1)
+                )
+            if camp:
+                params["campaign_id"] = camp.id
+        return {
+            "type": "ir.actions.client",
+            "tag": "marketing_automation.save_and_back",
+            "params": params,
+        }
 
 
 class MailingTrace(models.Model):

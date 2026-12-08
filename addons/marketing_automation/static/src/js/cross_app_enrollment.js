@@ -24,66 +24,94 @@ const EXCLUDED_MODELS = new Set([
 // 1. Client Action: marketing_automation.save_and_back
 // ---------------------------------------------------------------------------
 
-registry.category("actions").add("marketing_automation.save_and_back", async (env) => {
-    const actionService = env.services.action;
+async function saveAndGoBackAction(env, action) {
+    let actionService = null;
+    try {
+        actionService = useService("action");
+    } catch {
+        actionService = env?.services?.action || null;
+    }
+    const campaignId = action?.params?.campaign_id;
     if (actionService && typeof actionService.restore === "function") {
         try {
-            await actionService.restore();
-            return;
+            const currentId = actionService.currentController?.jsId;
+            const crumbs = actionService.currentController?.config?.breadcrumbs || [];
+            const lastCrumb = crumbs[crumbs.length - 1];
+            const prevCrumb =
+                crumbs.length >= 2 && lastCrumb?.jsId === currentId
+                    ? crumbs[crumbs.length - 2]
+                    : lastCrumb;
+            const targetJsId =
+                prevCrumb?.jsId && prevCrumb.jsId !== currentId ? prevCrumb.jsId : undefined;
+            await actionService.restore(targetJsId);
+            if (actionService.currentController?.jsId !== currentId) {
+                return;
+            }
         } catch {
-            // Fall through to history back
+            // Fall through to explicit campaign form or browser history fallback
         }
     }
+    if (actionService && campaignId) {
+        await actionService.doAction({
+            type: "ir.actions.act_window",
+            res_model: "marketing.campaign",
+            res_id: campaignId,
+            views: [[false, "form"]],
+            target: "current",
+        });
+        return;
+    }
     window.history.back();
-});
+}
+
+registry.category("actions").add("marketing_automation.save_and_back", saveAndGoBackAction);
 
 // ---------------------------------------------------------------------------
 // Shared Campaign Picker Helper
 // ---------------------------------------------------------------------------
 
+async function enrollRecordsInCampaign(orm, notification, campaignId, targetModel, recordIds) {
+    try {
+        const payload = await orm.call(
+            "marketing.campaign",
+            "action_add_participants_manually",
+            [[campaignId], targetModel, recordIds]
+        );
+        const enrolled = payload?.enrolled_count ?? 0;
+        const label = payload?.campaign_name || _t("campaign");
+        const summary =
+            enrolled === 1
+                ? _t("1 participant enrolled in %(name)s.", { name: label })
+                : _t("%(count)s participants enrolled in %(name)s.", {
+                      count: enrolled,
+                      name: label,
+                  });
+        notification.add(summary, { type: "success" });
+    } catch (error) {
+        const fallback = _t("Could not enroll participants.");
+        notification.add(error?.data?.message || error?.message || fallback, { type: "danger" });
+    }
+}
+
 function openSelectCampaignDialog({ dialog, orm, notification, resModel, resIds }) {
-    dialog.add(SelectCreateDialog, {
-        title: _t("Select a campaign"),
-        resModel: "marketing.campaign",
+    const runningFacet = {
+        description: _t("Running Campaigns"),
+        domain: [["state", "=", "running"]],
+    };
+    const pickerOptions = {
+        domain: [["model_name", "=", resModel]],
+        dynamicFilters: [runningFacet],
         multiSelect: false,
         noCreate: true,
-        domain: [["model_name", "=", resModel]],
-        dynamicFilters: [
-            {
-                description: _t("Running Campaigns"),
-                domain: [["state", "=", "running"]],
-            },
-        ],
-        onSelected: async (selectedIds) => {
-            if (!selectedIds || !selectedIds.length) {
-                return;
-            }
-            const campId = selectedIds[0];
-            try {
-                const res = await orm.call(
-                    "marketing.campaign",
-                    "action_add_participants_manually",
-                    [[campId], resModel, resIds]
-                );
-                const count = res?.enrolled_count ?? 0;
-                const campName = res?.campaign_name || _t("campaign");
-                notification.add(
-                    count === 1
-                        ? _t("1 participant enrolled in %(name)s.", { name: campName })
-                        : _t("%(count)s participants enrolled in %(name)s.", {
-                              count,
-                              name: campName,
-                          }),
-                    { type: "success" }
-                );
-            } catch (err) {
-                notification.add(
-                    err?.data?.message || err?.message || _t("Could not enroll participants."),
-                    { type: "danger" }
-                );
+        onSelected: (picked) => {
+            if (picked?.length) {
+                return enrollRecordsInCampaign(orm, notification, picked[0], resModel, resIds);
             }
         },
-    });
+        resModel: "marketing.campaign",
+        title: _t("Select a campaign"),
+    };
+    dialog.add(SelectCreateDialog, pickerOptions);
 }
 
 // ---------------------------------------------------------------------------

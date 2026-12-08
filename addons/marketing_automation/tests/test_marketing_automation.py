@@ -884,6 +884,64 @@ class TestMarketingAutomationBackend(TransactionCase):
         with self.assertRaises(AccessError):
             admin_wh.with_user(self.regular_user).action_rotate_webhook_uuid()
 
+    def test_live_mode_mail_execution_and_save_back_action(self) -> None:
+        """Regression test for F2 (save_and_back payload) and F3 (no commit inside savepoint)."""
+        from unittest.mock import patch
+
+        from odoo import modules
+
+        partner = self.env["res.partner"].create(
+            {"name": "Live Mail Target", "email": "live.target@example.org"}
+        )
+        camp = self._make_campaign("Live Mode Mail Regression")
+        mailing = self._make_mailing(camp, "Welcome Regression Email")
+        root = self.env["marketing.activity"].create({
+            "campaign_id": camp.id,
+            "name": "Send Welcome",
+            "activity_type": "mail",
+            "mass_mailing_id": mailing.id,
+            "trigger_type": "begin",
+        })
+        followup = self.env["marketing.activity"].create({
+            "campaign_id": camp.id,
+            "name": "Followup Note",
+            "activity_type": "log_note",
+            "log_note_body": "Queued after welcome mail",
+            "parent_id": root.id,
+            "trigger_type": "activity",
+            "interval_number": 2,
+            "interval_type": "hours",
+        })
+
+        # F2: action_save_and_go_back emits campaign_id fallback parameter
+        back_act = mailing.action_save_and_go_back()
+        self.assertEqual(back_act["tag"], "marketing_automation.save_and_back")
+        self.assertEqual(back_act["params"].get("campaign_id"), camp.id)
+
+        # F3: executing a mail trace with current_test=False must never call cr.commit()
+        wiz = self.env["marketing.campaign.test"].create(
+            {"campaign_id": camp.id, "res_id": partner.id}
+        )
+        participant = self.env["marketing.participant"].browse(wiz.action_launch_test()["res_id"])
+        root_trace = participant.trace_ids.filtered(lambda t: t.activity_id == root)
+
+        def _forbid_commit():
+            raise AssertionError("Pending savepoints not released, cannot commit!")
+
+        with (
+            patch.object(modules.module, "current_test", False),
+            patch.object(self.env.cr, "commit", side_effect=_forbid_commit),
+        ):
+            root_trace.action_execute()
+
+        self.assertEqual(root_trace.state, "processed", root_trace.state_msg)
+        self.assertTrue(root_trace.mailing_trace_ids)
+        self.assertEqual(mailing.state, "done")
+        child_trace = participant.trace_ids.filtered(lambda t: t.activity_id == followup)
+        self.assertEqual(len(child_trace), 1)
+        self.assertEqual(child_trace.state, "scheduled")
+        self.assertEqual(participant.state, "running")
+
 
 @tagged("post_install", "-at_install")
 class TestMarketingAutomationWebhookHTTP(HttpCase):

@@ -43,25 +43,25 @@
                 <sheet>
                     <group>
                         <group>
-                            <field readonly="1" name="activity_id"/>
-                            <field readonly="1" name="participant_id"/>
-                            <field readonly="1" name="schedule_date"/>
+                            <field readonly="1" string="Step" name="activity_id"/>
+                            <field readonly="1" string="Participant" name="participant_id"/>
+                            <field readonly="1" string="Scheduled On" name="schedule_date"/>
                         </group>
                         <group>
-                            <field readonly="1" name="state"/>
-                            <field invisible="not state_msg" readonly="1" string="Message" name="state_msg"/>
-                            <field invisible="not links_click_datetime" readonly="1" name="links_click_datetime"/>
+                            <field readonly="1" string="Status" name="state"/>
+                            <field invisible="not state_msg" readonly="1" string="Details" name="state_msg"/>
+                            <field invisible="not links_click_datetime" readonly="1" string="Clicked On" name="links_click_datetime"/>
                         </group>
                     </group>
-                    <group invisible="not mailing_trace_ids" string="Mass Mailing Statistics">
+                    <group invisible="not mailing_trace_ids" string="Delivery Metrics">
                         <field nolabel="1" readonly="1" name="mailing_trace_ids">
-                            <list>
-                                <field name="email"/>
-                                <field name="trace_status"/>
-                                <field name="open_datetime"/>
-                                <field name="links_click_datetime"/>
-                                <field name="reply_datetime"/>
-                                <field name="failure_reason"/>
+                            <list string="Delivery Logs">
+                                <field string="Recipient Email" name="email"/>
+                                <field string="Delivery Status" name="trace_status"/>
+                                <field string="Opened At" name="open_datetime"/>
+                                <field string="Clicked At" name="links_click_datetime"/>
+                                <field string="Replied At" name="reply_datetime"/>
+                                <field string="Failure Note" name="failure_reason"/>
                             </list>
                         </field>
                     </group>

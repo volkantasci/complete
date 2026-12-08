@@ -721,6 +721,8 @@ export class CampaignFlowView extends Component {
         this.view.menu = {
             left: rect.left,
             top: rect.bottom + 8,
+            anchorTop: rect.top,
+            anchorBottom: rect.bottom,
             edge,
         };
     }
