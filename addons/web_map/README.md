@@ -9,3 +9,13 @@ partner address and coordinate persistence (`contact_address_complete`,
 Settings, zero-config OpenStreetMap slippy-tile rendering with offline fallback,
 teardrop markers, count badges, color-coded grouping, resizable Pin List sidebar,
 CardPopover integration, dark theme parity, and mobile Locations bottom sheet.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/cohort_map/`:
+
+![Map Contacts](../../docs/assets/cohort_map/02-map-contacts.png)
+
+![Map Contacts (Dark)](../../docs/assets/cohort_map/02-map-contacts-dark.png)
+
+![Map Contacts (Mobile)](../../docs/assets/cohort_map/02-map-contacts.mobile.png)

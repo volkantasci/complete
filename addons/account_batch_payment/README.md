@@ -6,3 +6,11 @@ statement reconciliation, file export tracking, validation/warning dialogs, doub
 printable QWeb PDF batch summaries, and Odoo 20 `is_matched` settlement tracking.
 
 License: AGPL-3.0-only.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/sepa_payments/`:
+
+![Batch Payments List](../../docs/assets/sepa_payments/03-batch-payments-list.png)
+
+![Batch Payment Sent](../../docs/assets/sepa_payments/04-batch-payment-sent.png)
