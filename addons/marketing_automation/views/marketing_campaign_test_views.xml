@@ -29,5 +29,6 @@
         <field name="view_mode">form</field>
         <field ref="marketing_campaign_test_view_form" name="view_id"/>
         <field name="target">new</field>
+        <field name="context">{'dialog_size': 'medium'}</field>
     </record>
 </odoo>

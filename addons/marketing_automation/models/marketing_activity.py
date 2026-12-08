@@ -8,7 +8,7 @@ from datetime import timedelta
 
 from markupsafe import Markup, escape
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tools import SQL
 
 from .domain_guard import (
@@ -297,11 +297,11 @@ class MarketingActivity(models.Model):
         for act in self:
             if act.activity_type == "mail":
                 if not act.name or act.name == "Send Email":
-                    act.name = (
-                        f"Send {act.mass_mailing_id.subject}"
-                        if act.mass_mailing_id and act.mass_mailing_id.subject
-                        else self.env._("Send Email")
-                    )
+                    subj = (act.mass_mailing_id.subject or "").strip()
+                    if subj:
+                        act.name = subj if subj.lower().startswith("send ") else f"Send {subj}"
+                    else:
+                        act.name = self.env._("Send Email")
             elif act.activity_type == "log_note":
                 act.name = act.name or self.env._("Log Note")
             elif act.activity_type == "subscribe_to_list":
@@ -1093,6 +1093,56 @@ class MarketingActivity(models.Model):
         traces.action_set_processed(check_participant_completed=False)
         self._spawn_child_traces(traces)
 
+    def _dispatch_mailing_without_commit(self, mailing, res_ids: list[int]) -> None:
+        """Send a campaign mailing via composer with auto_commit disabled for savepoint safety."""
+        if not res_ids:
+            raise UserError(self.env._("There are no recipients selected."))
+        context_user = mailing.user_id or mailing.write_uid or self.env.user
+        scoped = mailing.with_context(
+            **self.env["res.users"].with_user(context_user).context_get()
+        )
+        root_partner = self.env.ref("base.partner_root")
+        current_partner = self.env.user.partner_id
+        author_partner = (
+            scoped.user_id.partner_id if current_partner == root_partner else current_partner
+        )
+        mail_payload = {
+            "subject": scoped.subject,
+            "body": scoped._prepend_preview(scoped.body_html or "", scoped.preview),
+            "email_from": scoped.email_from,
+            "author_id": author_partner.id,
+            "model": scoped.mailing_model_real,
+            "composition_mode": "mass_mail",
+            "force_send": False,
+            "mass_mailing_id": scoped.id,
+            "marketing_activity_id": self.id,
+            "mail_server_id": scoped.mail_server_id.id,
+            "template_id": False,
+            "auto_delete": not scoped.keep_archives,
+            "auto_delete_keep_log": scoped.reply_to_mode == "update",
+            "reply_to_force_new": scoped.reply_to_mode == "new",
+            "use_exclusion_list": scoped.use_exclusion_list,
+            "attachment_ids": [(4, att.id) for att in scoped.attachment_ids],
+            "mailing_list_ids": [(4, ml.id) for ml in scoped.contact_list_ids],
+        }
+        if scoped.reply_to_mode == "new":
+            mail_payload["reply_to"] = scoped.reply_to
+        composer = (
+            scoped.env["mail.compose.message"]
+            .with_context(
+                active_ids=res_ids,
+                default_composition_mode="mass_mail",
+                **scoped._get_mass_mailing_context(),
+            )
+            .create(mail_payload)
+        )
+        composer._action_send_mail(auto_commit=False)
+        scoped.write({
+            "state": "done",
+            "sent_date": fields.Datetime.now(),
+            "kpi_mail_required": not scoped.sent_date,
+        })
+
     def _execute_mail(self, traces) -> None:
         mailing = self.mass_mailing_id
         if not mailing:
@@ -1114,7 +1164,7 @@ class MarketingActivity(models.Model):
                     ctx_mailing.write({"mailing_model_id": self.model_id.id})
                 if self.utm_campaign_id and ctx_mailing.campaign_id != self.utm_campaign_id:
                     ctx_mailing.write({"campaign_id": self.utm_campaign_id.id})
-                ctx_mailing._action_send_mail(res_ids=res_ids)
+                self._dispatch_mailing_without_commit(ctx_mailing, res_ids)
         except Exception as exc:  # noqa: BLE001
             _logger.warning("Marketing email activity %s failed: %s", self.id, exc)
             traces.action_set_error(message=str(exc), check_participant_completed=False)

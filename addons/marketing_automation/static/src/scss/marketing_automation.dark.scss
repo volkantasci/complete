@@ -308,7 +308,15 @@
     }
 }
 
-.o_mkauto_modal_header .o_mkauto_modal_icon {
-    background-color: #343a46;
-    color: #f1f3f5;
+.o_mkauto_modal_header {
+    .o_mkauto_modal_icon {
+        background-color: #343a46;
+        color: #f1f3f5;
+    }
+
+    h2,
+    .o_field_char,
+    .o_field_char input {
+        color: #f8f9fa;
+    }
 }

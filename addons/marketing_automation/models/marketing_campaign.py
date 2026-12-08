@@ -1539,6 +1539,8 @@ class MarketingCampaign(models.Model):
             "mkauto_step_type": resolved,
             **(extra_context or {}),
         }
+        if resolved in ("delay", "log_note", "subscribe_to_list", "action"):
+            ctx.setdefault("dialog_size", "medium")
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Create Step"),
@@ -1723,4 +1725,5 @@ class MarketingCampaign(models.Model):
             "view_mode": "form",
             "views": [(view.id, "form")],
             "target": "new",
+            "context": {"dialog_size": "medium"},
         }

@@ -90,7 +90,7 @@
 
     <!-- Add Step Popover Menu -->
     <t t-name="marketing_automation.AddStepMenu">
-        <div class="o_mkauto_add_step_menu" t-att-style="this.menuStyle">
+        <div class="o_mkauto_add_step_menu" t-ref="this.menuRef" t-att-style="this.menuStyle">
             <t t-foreach="this.sections" t-as="section" t-key="section.title">
                 <div class="o_mkauto_menu_section">
                     <div class="o_mkauto_menu_heading" t-esc="section.title"/>
@@ -339,6 +339,8 @@
                     t-if="this.view.menu"
                     left="this.view.menu.left"
                     top="this.view.menu.top"
+                    anchorTop="this.view.menu.anchorTop"
+                    anchorBottom="this.view.menu.anchorBottom"
                     canCreateServerAction="this.view.canCreateServerAction"
                     onSelect="(k) => this.onSelectStepType(k)"
                     onClose="() => this.closeAddStepMenu()"
