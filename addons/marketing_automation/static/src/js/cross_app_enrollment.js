@@ -1,7 +1,7 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
-import { Component, onWillStart, signal } from "@odoo/owl";
+import { Component, signal } from "@odoo/owl";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { _t } from "@web/core/l10n/translation";
@@ -123,17 +123,11 @@ patch(ListController.prototype, {
         super.setup(...arguments);
         this._mkautoEnabled = signal(false);
         this._mkautoNotification = useService("notification");
-        onWillStart(async () => {
-            if (!EXCLUDED_MODELS.has(this.props.resModel)) {
-                try {
-                    this._mkautoEnabled.set(
-                        await user.hasGroup("marketing_automation.group_marketing_automation_user")
-                    );
-                } catch {
-                    this._mkautoEnabled.set(false);
-                }
-            }
-        });
+        if (!EXCLUDED_MODELS.has(this.props.resModel)) {
+            user.hasGroup("marketing_automation.group_marketing_automation_user")
+                .then((allowed) => this._mkautoEnabled.set(Boolean(allowed)))
+                .catch(() => this._mkautoEnabled.set(false));
+        }
     },
 
     getStaticActionMenuItems() {

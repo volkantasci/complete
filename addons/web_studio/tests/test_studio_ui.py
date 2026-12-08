@@ -226,6 +226,10 @@ class TestWebStudioUI(HttpCase):
                     tick();
                 });
 
+            await waitFor(
+                () => document.querySelector(".o_list_view, .o_kanban_view"),
+                "Contacts view mounted before entering Studio"
+            );
             const toggleSel = ".o_web_studio_navbar_item .o_studio_toggle_btn:not([disabled])";
             const toggleBtn = await waitFor(
                 () => document.querySelector(toggleSel),
