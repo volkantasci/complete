@@ -19,3 +19,42 @@ Odoo 20 Community, built on top of `mass_mailing` and `resource`.
 - **Cross-App Enrollment & Analytics:** List view **Send to Campaign**, Form cog
   menu **Marketing** submenu (**Add to Campaign** / **See Participants**),
   Templates library, Link Tracker, Traces, and Participants reporting views.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile
+touch) under `docs/assets/marketing_automation/`:
+
+- **Campaigns Kanban (Draft / Running / Stopped)**
+
+  ![Campaigns Kanban](../../docs/assets/marketing_automation/01-campaigns-kanban.png)
+
+- **New Campaign Onboarding & Built-in Template Picker**
+
+  ![Campaign Onboarding](../../docs/assets/marketing_automation/02-campaign-onboarding.png)
+
+  ![Campaign Template Picker](../../docs/assets/marketing_automation/03-campaign-template-picker.png)
+
+- **Horizontal Flow Editor (Light, Dark & Mobile)**
+
+  ![Running Campaign Flow (Light)](../../docs/assets/marketing_automation/04-campaign-flow-running.png)
+
+  ![Running Campaign Flow (Dark)](../../docs/assets/marketing_automation/04-campaign-flow-running-dark.png)
+
+  ![Running Campaign Flow (Mobile)](../../docs/assets/marketing_automation/04-campaign-flow-running.mobile.png)
+
+- **Three-Category Add Step Menu (10 Actions, Auto-Flipping Popover)**
+
+  ![Add Step Menu](../../docs/assets/marketing_automation/05-add-step-menu.png)
+
+- **Streamlined Step Modals (Send Email Light/Dark & Compact Delay)**
+
+  ![Send Email Step Modal (Light)](../../docs/assets/marketing_automation/06-step-modal-email.png)
+
+  ![Send Email Step Modal (Dark)](../../docs/assets/marketing_automation/06-step-modal-email-dark.png)
+
+  ![Delay Step Modal](../../docs/assets/marketing_automation/07-step-modal-delay.png)
+
+- **Participant Trace Flow (Live Test Execution)**
+
+  ![Participant Trace Flow](../../docs/assets/marketing_automation/08-participant-trace-flow.png)
