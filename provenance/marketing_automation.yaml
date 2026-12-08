@@ -1,20 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 module: marketing_automation
-track: original
-design_doc: docs/modules/platform/apps_store_and_compatibility.md
-public_sources:
-- Odoo 20 Community base/data/ir_module_module.xml app technical name and category
-- Complete complete_marketing_automation
+track: clean_room
+slice: 020-marketing-automation
+spec_sha256: b79f398fabb2ce6b72a8be174787630fc6975071f64be6727b1860771dd76856
+ee_build: "20261106"
 implementer_sessions:
-- 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: bbe4c1a5-aa29-455a-b894-4032e7c2db1f
 overlap:
-  ratio: 0.0
-  longest_run: 0
-  reviewed_matches: []
+  ratio: 0.0455
+  longest_run: 3
+  reviewed_matches:
+    - category: spec-mandated model, field, method, and registry identifiers (model.md)
+      summary: marketing.campaign, marketing.activity, marketing.participant, marketing.trace, marketing.campaign.test, CE model extensions (mailing.mailing, mailing.trace, mail.compose.message, mailing.list, mailing.filter, mailing.trace.report, ir.actions.server, utm.campaign), flow view & widget registry keys, client action marketing_automation.save_and_back, and security/menu/cron XML IDs
+    - category: standard Odoo ORM, OWL, and XML view/security boilerplate
+      summary: scattered framework boilerplate, XML view/action record envelopes, scheduled-job metadata, inherited super() call signatures, and OWL registry wiring with maximum contiguous run length 3 (227 matched / 4985 eligible; zero copied implementation blocks)
+audit_log_sha256: 961b861bf906c60dd98c981b3fea193c9f7d114dca0f02c93c0845c2d45425d0
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst f45db71e-a4ca-4b67-832e-59e309b600c5; Verifiers R1 1c30fb99-ee2f-4b08-921d-14716affe5fc, R2 bbe4c1a5-aa29-455a-b894-4032e7c2db1f)"
 dates:
-  implemented: '2026-11-30'
-  verified: '2026-11-30'
+  spec_approved: "2026-12-07"
+  implemented: "2026-12-08"
+  verified: "2026-12-08"
 approvals:
-- 'owner: Sprint 2 Clean Apps Store and exact technical app names approved (2026-11-30)'
-- 'odoo_tests: PASS (33/33 incl. headless Chrome Apps & Settings UI tests on Odoo 20)'
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave C Slice 2 (020-marketing-automation) authorized"
+  - "verifier_r2: PASS — 27/27 acceptance scenarios (A1-A27: 17 backend, 7 ui, 3 visual), 0 rework, 0 polish, 44/44 side-by-side screens verified across light/dark/mobile (14 refreshed at e9808b6), F1-F4 and P1 resolved (0.0491/7 -> 0.0455/3, complete-specs commit 0d40941, review.md sha256 d41fd2d7a027f59e556d3a3cc300f33476588c5e50e867b7e0bd8194a7be7081)"
+  - "odoo_tests: PASS — dual fresh-DB installs (--without-demo=True and --with-demo) with 0 failures, 0 errors, 0 demo warnings, and 0 slice-module warnings (33 tests / 51 test items incl. headless Chrome UI suite and live-mode mail regression)"
