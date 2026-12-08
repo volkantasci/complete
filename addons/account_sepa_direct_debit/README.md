@@ -9,3 +9,19 @@ automated customer pre-notification emails, bank journal pain-version selector a
 pending-collection counter, and printable CORE/B2B mandate PDF templates.
 
 License: AGPL-3.0-only.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/sepa_payments/`:
+
+![SDD Mandates List](../../docs/assets/sepa_payments/01-sdd-mandates-list.png)
+
+![SDD Mandates List (Dark)](../../docs/assets/sepa_payments/01-sdd-mandates-list-dark.png)
+
+![SDD Mandates List (Mobile)](../../docs/assets/sepa_payments/01-sdd-mandates-list.mobile.png)
+
+![SDD Mandate Form](../../docs/assets/sepa_payments/02-sdd-mandate-form.png)
+
+![SEPA Provider Form](../../docs/assets/sepa_payments/05-sepa-provider-form.png)
+
+![Portal IBAN](../../docs/assets/sepa_payments/06-portal-iban.png)

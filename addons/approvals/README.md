@@ -38,3 +38,23 @@ Clean-room AGPL-3 implementation of internal approval workflows for Odoo 20 Comm
 ## License
 
 `AGPL-3.0-only` — Copyright 2026 Complete contributors.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/approvals/`:
+
+![Approvals Dashboard (Dark)](../../docs/assets/approvals/01-approvals-dashboard-dark.png)
+
+![Approvals Dashboard (Mobile)](../../docs/assets/approvals/01-approvals-dashboard.mobile.png)
+
+![Approvals Dashboard](../../docs/assets/approvals/01-approvals-dashboard.png)
+
+![My Requests Kanban](../../docs/assets/approvals/02-my-requests-kanban.png)
+
+![Request Form Pending (Dark)](../../docs/assets/approvals/03-request-form-pending-dark.png)
+
+![Request Form Pending (Mobile)](../../docs/assets/approvals/03-request-form-pending.mobile.png)
+
+![Request Form Pending](../../docs/assets/approvals/03-request-form-pending.png)
+
+![Category Form](../../docs/assets/approvals/04-category-form.png)

@@ -9,3 +9,21 @@ exchange rates, cross-company account code merging preserving subsidiary-only ac
 automation, XLSX/PDF exports, full dark theme, and responsive mobile layout.
 
 License: AGPL-3.0-only.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/consolidation/`:
+
+![Balance Sheet (Dark)](../../docs/assets/consolidation/01-balance-sheet-dark.png)
+
+![Balance Sheet (Mobile)](../../docs/assets/consolidation/01-balance-sheet.mobile.png)
+
+![Balance Sheet](../../docs/assets/consolidation/01-balance-sheet.png)
+
+![Profit And Loss](../../docs/assets/consolidation/02-profit-and-loss.png)
+
+![Trial Balance](../../docs/assets/consolidation/03-trial-balance.png)
+
+![Consolidation Options](../../docs/assets/consolidation/04-consolidation-options.png)
+
+![Accounting Dashboard](../../docs/assets/consolidation/05-accounting-dashboard.png)

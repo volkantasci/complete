@@ -21,3 +21,21 @@ Clean-room AGPL-3.0-only Social Marketing application for Odoo 20 Community.
   KPI, and Live Chat social channel intake and Discuss routing.
 - **Built-in Sandbox Channels:** Ships self-contained local sandbox media definitions and
   demo data so every workflow runs interactively without external OAuth keys or vendor IAP.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/social/`:
+
+![Feed Streams (Dark)](../../docs/assets/social/01-feed-streams-dark.png)
+
+![Feed Streams (Mobile)](../../docs/assets/social/01-feed-streams.mobile.png)
+
+![Feed Streams](../../docs/assets/social/01-feed-streams.png)
+
+![Post Composer (Dark)](../../docs/assets/social/02-post-composer-dark.png)
+
+![Post Composer](../../docs/assets/social/02-post-composer.png)
+
+![Posts Kanban](../../docs/assets/social/03-posts-kanban.png)
+
+![Campaign Form](../../docs/assets/social/04-campaign-form.png)

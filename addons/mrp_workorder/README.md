@@ -25,3 +25,15 @@ Capabilities
   Employee Time Spent, and Workcenter Block / Unblock.
 - Hardware barcode scanner bus dispatch (`PAUS`, `NEXT`, `PRPL`, `CLWO`, `CLMO`,
   MO/WO/Employee/Workcenter/Product/Lot scans) and dynamic Code128 PDF reference sheets.
+
+## Screenshots
+
+Captured on Odoo 20 Community (`1600x900` desktop light/dark, `390x844` mobile) under `docs/assets/mrp_workorder/`:
+
+![Shop Floor (Dark)](../../docs/assets/mrp_workorder/01-shop-floor-dark.png)
+
+![Shop Floor (Mobile)](../../docs/assets/mrp_workorder/01-shop-floor.mobile.png)
+
+![Shop Floor](../../docs/assets/mrp_workorder/01-shop-floor.png)
+
+![Work Centers Overview](../../docs/assets/mrp_workorder/02-work-centers-overview.png)
