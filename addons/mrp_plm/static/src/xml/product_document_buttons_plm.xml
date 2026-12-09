@@ -1,0 +1,9 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="product.ProductDocumentKanbanView.Buttons" t-inherit-mode="extension">
+        <xpath expr="//UploadButton" position="attributes">
+            <attribute name="t-if">this.props.archInfo.activeActions.create !== false</attribute>
+        </xpath>
+    </t>
+</templates>

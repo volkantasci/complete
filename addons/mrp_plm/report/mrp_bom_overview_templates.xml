@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_mrp_bom_plm" inherit_id="mrp.report_mrp_bom">
+        <xpath expr="//th[@name='th_mrp_bom_h']" position="after">
+            <th t-if="data.get('has_ecos') and not data.get('forecast_mode')" class="text-end">BoM Version</th>
+            <th t-if="data.get('has_ecos') and not data.get('forecast_mode')" class="text-end">ECOs</th>
+        </xpath>
+        <xpath expr="//td[@name='td_mrp_bom']" position="after">
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')" class="text-end" t-out="data.get('version') or ''"/>
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')" class="text-end" t-out="data.get('ecos') or ''"/>
+        </xpath>
+        <xpath expr="//td[@name='td_mrp_bom_f']" position="before">
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')"/>
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')"/>
+        </xpath>
+        <xpath expr="//td[@name='td_mrp_bom_byproducts_f']" position="before">
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')"/>
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')"/>
+        </xpath>
+    </template>
+
+    <template id="report_mrp_bom_pdf_line_plm" inherit_id="mrp.report_mrp_bom_pdf_line">
+        <xpath expr="//td[@name='td_mrp_code']" position="after">
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')" class="text-end" t-out="l.get('version') or ''"/>
+            <td t-if="data.get('has_ecos') and not data.get('forecast_mode')" class="text-end" t-out="l.get('ecos') or ''"/>
+        </xpath>
+    </template>
+</odoo>

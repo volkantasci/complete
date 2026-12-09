@@ -1,0 +1,39 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="mrp_production_form_view_plm">
+        <field name="name">mrp.production.form.plm</field>
+        <field name="model">mrp.production</field>
+        <field ref="mrp.mrp_production_form_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    class="oe_stat_button"
+                    groups="mrp_plm.group_plm_user"
+                    icon="settings_applications"
+                    invisible="eco_count == 0"
+                    name="action_open_eco"
+                    type="object"
+                >
+                    <field name="eco_count" string="ECO(S)" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='is_outdated_bom']" position="after">
+                <field invisible="1" name="latest_bom_id"/>
+            </xpath>
+            <xpath expr="//button[@name='action_update_bom']" position="attributes">
+                <attribute name="invisible">not (is_outdated_bom or latest_bom_id) or state not in ['draft', 'confirmed', 'progress', 'to_close']</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_production_order_create_eco">
+        <field name="name">Create ECO</field>
+        <field ref="mrp.model_mrp_production" name="model_id"/>
+        <field ref="mrp.model_mrp_production" name="binding_model_id"/>
+        <field name="binding_view_types">form</field>
+        <field eval="[Command.set([ref('mrp_plm.group_plm_user')])]" name="group_ids"/>
+        <field name="state">code</field>
+        <field name="code">action = record.action_create_eco()</field>
+    </record>
+</odoo>

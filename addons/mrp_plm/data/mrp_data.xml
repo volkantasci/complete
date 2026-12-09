@@ -1,0 +1,61 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="ir.sequence" id="seq_eco">
+            <field name="code">mrp.eco</field>
+            <field name="prefix">ECO</field>
+            <field eval="4" name="padding"/>
+            <field eval="False" name="company_id"/>
+            <field name="name">Engineering Change Order</field>
+        </record>
+
+        <record model="mrp.eco.type" id="ecotype_product_revision">
+            <field eval="10" name="sequence"/>
+            <field eval="1" name="color"/>
+            <field name="name">Product Revision</field>
+        </record>
+
+        <record model="mrp.eco.type" id="ecotype_new_product_introduction">
+            <field eval="20" name="sequence"/>
+            <field eval="1" name="color"/>
+            <field name="name">New Product Introduction</field>
+        </record>
+
+        <record model="mrp.eco.stage" id="ecostage_bom_update_new">
+            <field eval="10" name="sequence"/>
+            <field eval="False" name="folded"/>
+            <field eval="False" name="allow_apply_change"/>
+            <field eval="False" name="final_stage"/>
+            <field eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]" name="type_ids"/>
+            <field name="name">New</field>
+        </record>
+
+        <record model="mrp.eco.stage" id="ecostage_bom_update_progress">
+            <field eval="20" name="sequence"/>
+            <field eval="False" name="folded"/>
+            <field eval="False" name="allow_apply_change"/>
+            <field eval="False" name="final_stage"/>
+            <field eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]" name="type_ids"/>
+            <field name="name">In Progress</field>
+        </record>
+
+        <record model="mrp.eco.stage" id="ecostage_bom_update_validated">
+            <field eval="30" name="sequence"/>
+            <field eval="False" name="folded"/>
+            <field eval="True" name="allow_apply_change"/>
+            <field eval="False" name="final_stage"/>
+            <field eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]" name="type_ids"/>
+            <field name="name">Validated</field>
+        </record>
+
+        <record model="mrp.eco.stage" id="ecostage_bom_update_effective">
+            <field eval="40" name="sequence"/>
+            <field eval="True" name="folded"/>
+            <field eval="True" name="allow_apply_change"/>
+            <field eval="True" name="final_stage"/>
+            <field eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]" name="type_ids"/>
+            <field name="name">Effective</field>
+        </record>
+    </data>
+</odoo>

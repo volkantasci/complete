@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="product_template_form_view_plm">
+        <field name="name">product.template.form.plm</field>
+        <field name="model">product.template</field>
+        <field ref="product.product_template_form_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_documents']" position="after">
+                <button
+                    class="oe_stat_button"
+                    groups="mrp_plm.group_plm_user"
+                    icon="published_with_changes"
+                    invisible="type == 'service'"
+                    name="mrp_eco_action_product_tmpl"
+                    type="object"
+                >
+                    <field name="eco_count" string="ECOs" widget="statinfo"/>
+                </button>
+                <button
+                    class="oe_stat_button"
+                    groups="mrp_plm.group_plm_user"
+                    icon="fork_right"
+                    invisible="version_count &lt;= 1"
+                    name="action_open_product_versions"
+                    type="object"
+                >
+                    <field name="version_count" string="Versions" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_template_form_view_stock_plm">
+        <field name="name">product.template.form.stock.plm</field>
+        <field name="model">product.template</field>
+        <field ref="stock.product_template_form_view_stock" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='traceability']" position="attributes">
+                <attribute name="groups">stock.group_production_lot,mrp_plm.group_plm_user</attribute>
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//group[@name='traceability']" position="inside">
+                <field groups="mrp_plm.group_plm_user" name="version" string="Version"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_template_tree_view_plm">
+        <field name="name">product.template.list.plm</field>
+        <field name="model">product.template</field>
+        <field ref="product.product_template_tree_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field
+                    groups="mrp_plm.group_plm_user"
+                    name="version"
+                    optional="show"
+                    string="Version"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_template_tree_view_used_in">
+        <field name="name">product.template.list.plm.used.in</field>
+        <field name="model">product.template</field>
+        <field ref="product.product_template_tree_view" name="inherit_id"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='list_price']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//field[@name='standard_price']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

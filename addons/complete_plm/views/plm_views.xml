@@ -142,6 +142,7 @@
         <field name="name">mrp.bom.form.complete.plm</field>
         <field name="model">mrp.bom</field>
         <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
+        <field name="active" eval="False"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button
@@ -176,6 +177,7 @@
         id="menu_complete_plm_root"
         name="PLM"
         sequence="55"
+        active="False"
         groups="complete_plm.group_plm_user"
     />
     <menuitem

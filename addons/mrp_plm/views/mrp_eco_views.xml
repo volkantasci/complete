@@ -1,0 +1,850 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- ============================================================ -->
+    <!-- Engineering Change Order (mrp.eco) Views & Actions           -->
+    <!-- ============================================================ -->
+
+    <record model="ir.ui.view" id="mrp_eco_search_view">
+        <field name="name">mrp.eco.search</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <search string="Engineering Change Orders">
+                <field
+                    filter_domain="['|', ('product_tmpl_id', 'ilike', self), ('bom_id', 'ilike', self)]"
+                    name="product_tmpl_id"
+                    string="Product"
+                />
+                <field name="tag_ids" string="Tags"/>
+                <field name="stage_id" string="Stage"/>
+                <field name="type_id" string="ECO Type"/>
+                <filter domain="[('user_id', '=', uid)]" name="mychange" string="My Change Orders"/>
+                <separator/>
+                <filter
+                    domain="[('approval_ids.awaiting_my_validation', '=', True)]"
+                    name="awaiting_my_validation"
+                    string="Awaiting My Validation"
+                />
+                <filter
+                    domain="[('approval_ids.status', '=', 'none'), ('approval_ids.is_closed', '=', False)]"
+                    name="awaiting_validation"
+                    string="Awaiting Validation"
+                />
+                <filter
+                    domain="[('stage_id.allow_apply_change', '=', True), ('state', '=', 'progress')]"
+                    name="to_apply"
+                    string="To Apply"
+                />
+                <separator/>
+                <filter domain="[('state', '=', 'confirmed')]" name="confirmed" string="To Do"/>
+                <filter domain="[('state', '=', 'progress')]" name="progress" string="In Progress"/>
+                <filter domain="[('state', '=', 'rebase')]" name="rebase" string="Rebase"/>
+                <filter domain="[('state', '=', 'conflict')]" name="conflict" string="Conflict"/>
+                <filter domain="[('state', '=', 'done')]" name="done" string="Done"/>
+                <separator/>
+                <filter date="effectivity_date" name="effectivity_date" string="Effective Date"/>
+                <separator/>
+                <filter domain="[('active', '=', False)]" name="inactive" string="Archived"/>
+                <filter
+                    domain="[('activity_user_id', '=', uid)]"
+                    invisible="1"
+                    name="activities_my"
+                    string="My Activities"
+                />
+                <separator invisible="1"/>
+                <filter
+                    domain="[('my_activity_date_deadline', '&lt;', 'today')]"
+                    invisible="1"
+                    name="activities_overdue"
+                    string="Late Activities"
+                />
+                <filter
+                    domain="[('my_activity_date_deadline', '=', 'today')]"
+                    invisible="1"
+                    name="activities_today"
+                    string="Today Activities"
+                />
+                <filter
+                    domain="[('my_activity_date_deadline', '&gt;', 'today')]"
+                    invisible="1"
+                    name="activities_upcoming_all"
+                    string="Future Activities"
+                />
+                <group>
+                    <filter context="{'group_by': 'product_tmpl_id'}" name="group_product" string="Product"/>
+                    <filter context="{'group_by': 'state'}" name="group_state" string="State"/>
+                    <filter context="{'group_by': 'stage_id'}" name="group_stage" string="Stage"/>
+                    <filter
+                        context="{'group_by': 'company_id'}"
+                        groups="base.group_multi_company"
+                        name="group_company"
+                        string="Company"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_kanban_view">
+        <field name="name">mrp.eco.kanban</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <kanban
+                default_group_by="stage_id"
+                highlight_color="color"
+                quick_create="false"
+                sample="1"
+            >
+                <field name="name"/>
+                <field name="product_tmpl_id"/>
+                <field name="bom_id"/>
+                <field name="user_id"/>
+                <field name="stage_id"/>
+                <field name="state"/>
+                <field name="color"/>
+                <field name="priority"/>
+                <field name="kanban_state"/>
+                <field name="legend_normal"/>
+                <field name="legend_blocked"/>
+                <field name="legend_done"/>
+                <field name="effectivity_date"/>
+                <field name="tag_ids"/>
+                <field name="activity_ids"/>
+                <field name="activity_state"/>
+                <field name="displayed_image_id"/>
+                <field name="displayed_image_attachment_id"/>
+                <progressbar colors='{"done": "success", "blocked": "danger"}' field="kanban_state"/>
+                <templates>
+                    <t t-name="menu">
+                        <a class="dropdown-item" t-if="widget.editable" type="open">Edit</a>
+                        <a class="dropdown-item" t-if="widget.deletable" type="delete">Delete</a>
+                        <a
+                            class="dropdown-item"
+                            data-field="displayed_image_attachment_id"
+                            t-if="widget.editable"
+                            type="set_cover"
+                        >
+                            Set Cover Image
+                        </a>
+                        <div class="dropdown-divider" role="separator"/>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card">
+                        <field class="fw-bold fs-5 mb-1" name="name"/>
+                        <field
+                            class="mb-1"
+                            name="tag_ids"
+                            options="{'color_field': 'color'}"
+                            widget="many2many_tags"
+                        />
+                        <field name="product_tmpl_id"/>
+                        <div t-if="record.bom_id.raw_value">
+                            <span>BoM: </span>
+                            <field name="bom_id"/>
+                        </div>
+                        <div
+                            t-attf-class="fst-italic #{(record.effectivity_date.raw_value.ts || Date.parse(record.effectivity_date.raw_value)) &lt; Date.now() and record.state.raw_value != 'done' ? 'text-danger fw-bold' : 'text-muted'}"
+                            t-if="record.effectivity_date.raw_value"
+                        >
+                            <field name="effectivity_date"/>
+                        </div>
+                        <footer class="pt-1">
+                            <div class="d-flex align-items-center">
+                                <field name="priority" widget="priority"/>
+                            </div>
+                            <div class="d-flex align-items-center ms-auto gap-1">
+                                <field name="activity_ids" widget="kanban_activity"/>
+                                <field name="kanban_state" widget="state_selection"/>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </footer>
+                        <div class="mt-2" t-if="record.displayed_image_attachment_id.raw_value">
+                            <field name="displayed_image_attachment_id" widget="attachment_image"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_list_view">
+        <field name="name">mrp.eco.list</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <list multi_edit="1" sample="1" string="Engineering Change Orders">
+                <header>
+                    <button name="action_apply" string="Apply Changes" type="object"/>
+                </header>
+                <field name="name" string="Reference"/>
+                <field name="product_tmpl_id" optional="hide" string="Product"/>
+                <field name="bom_id" string="Bill of Materials"/>
+                <field
+                    name="tag_ids"
+                    optional="hide"
+                    options="{'color_field': 'color'}"
+                    string="Tags"
+                    widget="many2many_tags"
+                />
+                <field name="user_id" string="Responsible" widget="many2one_avatar_user"/>
+                <field name="stage_id" string="Stage"/>
+                <field name="effectivity_date" string="Effective Date"/>
+                <field
+                    groups="base.group_multi_company"
+                    name="company_id"
+                    optional="show"
+                    string="Company"
+                />
+                <field name="activity_exception_decoration" widget="activity_exception"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_calendar_view">
+        <field name="name">mrp.eco.calendar</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <calendar
+                color="stage_id"
+                date_start="create_date"
+                date_stop="effectivity_date"
+                string="Engineering Change Orders"
+            >
+                <field avatar_field="avatar_128" filters="1" name="user_id"/>
+                <field filters="1" name="stage_id"/>
+                <field name="product_tmpl_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_pivot_view">
+        <field name="name">mrp.eco.pivot</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <pivot sample="1" string="Engineering Change Orders">
+                <field name="product_tmpl_id" type="row"/>
+                <field name="stage_id" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_graph_view">
+        <field name="name">mrp.eco.graph</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <graph sample="1" string="ECOs Analysis" type="bar">
+                <field name="stage_id"/>
+                <field name="product_tmpl_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_activity_view">
+        <field name="name">mrp.eco.activity</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <activity string="Engineering Change Orders">
+                <field name="name"/>
+                <field name="user_id"/>
+                <templates>
+                    <div t-name="activity-box">
+                        <field name="user_id" widget="many2one_avatar_user"/>
+                        <div class="flex-grow-1">
+                            <field class="o_text_block fw-bold" display="full" name="name"/>
+                            <field class="o_text_block text-muted" muted="1" name="product_tmpl_id"/>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_form_view">
+        <field name="name">mrp.eco.form</field>
+        <field name="model">mrp.eco</field>
+        <field name="arch" type="xml">
+            <form string="Engineering Change Order">
+                <header>
+                    <field invisible="1" name="state"/>
+                    <field invisible="1" name="active"/>
+                    <field invisible="1" name="user_can_approve"/>
+                    <field invisible="1" name="user_can_reject"/>
+                    <field invisible="1" name="allow_apply_change"/>
+                    <field invisible="1" name="allow_change_kanban_state"/>
+                    <field invisible="1" name="show_eco_type"/>
+                    <field invisible="1" name="bom_id_domain"/>
+                    <field invisible="1" name="new_bom_id"/>
+                    <field invisible="1" name="production_id"/>
+                    <field invisible="1" name="bom_change_ids"/>
+                    <field invisible="1" name="routing_change_ids"/>
+                    <field invisible="1" name="legend_normal"/>
+                    <field invisible="1" name="legend_blocked"/>
+                    <field invisible="1" name="legend_done"/>
+                    <button
+                        class="btn-primary"
+                        invisible="state != 'confirmed' or not active"
+                        name="action_new_revision"
+                        string="Start Revision"
+                        type="object"
+                    />
+                    <button
+                        class="btn-primary"
+                        invisible="not user_can_approve"
+                        name="approve"
+                        string="Approve"
+                        type="object"
+                    />
+                    <button
+                        class="btn-primary"
+                        invisible="not user_can_reject"
+                        name="reject"
+                        string="Reject"
+                        type="object"
+                    />
+                    <button
+                        class="btn-primary"
+                        invisible="state != 'rebase' or not active"
+                        name="apply_rebase"
+                        string="Apply Rebase"
+                        type="object"
+                    />
+                    <button
+                        class="btn-primary"
+                        confirm="Proceed by keeping your current draft revision as resolved? Pending conflict rows will be cleared."
+                        invisible="state != 'conflict' or not active"
+                        name="conflict_resolve"
+                        string="Conflict Resolved"
+                        type="object"
+                    />
+                    <button
+                        class="btn-primary"
+                        invisible="not allow_apply_change or not active"
+                        name="open_wizard"
+                        string="Apply Changes"
+                        type="object"
+                    />
+                    <field
+                        invisible="state == 'confirmed' or not active"
+                        name="stage_id"
+                        options="{'clickable': '1'}"
+                        widget="statusbar"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            class="oe_stat_button"
+                            icon="build"
+                            invisible="not production_id"
+                            name="action_open_production"
+                            type="object"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Production</span>
+                            </div>
+                        </button>
+                        <button
+                            class="oe_stat_button"
+                            icon="article"
+                            invisible="state == 'confirmed'"
+                            name="action_see_attachments"
+                            type="object"
+                        >
+                            <field name="document_count" string="Documents" widget="statinfo"/>
+                        </button>
+                        <button
+                            class="oe_stat_button"
+                            icon="subdirectory_arrow_left"
+                            invisible="state == 'confirmed' or used_in_count == 0"
+                            name="action_open_used_in_products"
+                            type="object"
+                        >
+                            <field name="used_in_count" string="Used In" widget="statinfo"/>
+                        </button>
+                        <button
+                            class="oe_stat_button"
+                            icon="experiment"
+                            invisible="not new_bom_id"
+                            name="open_new_bom"
+                            type="object"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Revision</span>
+                            </div>
+                        </button>
+                        <button
+                            class="oe_stat_button"
+                            icon="view_column"
+                            invisible="not bom_change_ids"
+                            name="action_compare_boms"
+                            type="object"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Compare BoMs</span>
+                            </div>
+                        </button>
+                        <button
+                            class="oe_stat_button"
+                            icon="swap_horiz"
+                            invisible="not bom_change_ids and not routing_change_ids"
+                            name="%(mrp_plm.action_mrp_eco_report)d"
+                            type="action"
+                        >
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Review</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget bg_color="text-bg-danger" invisible="active" name="web_ribbon" title="Archived"/>
+                    <div class="d-flex align-items-start justify-content-between gap-2">
+                        <div class="oe_title flex-grow-1">
+                            <label for="name" string="Description"/>
+                            <h1>
+                                <field
+                                    name="name"
+                                    placeholder="e.g. Reinforce chassis bracket"
+                                    readonly="state == 'done'"
+                                />
+                            </h1>
+                        </div>
+                        <field
+                            class="mt-4 o_plm_title_state"
+                            name="kanban_state"
+                            readonly="not allow_change_kanban_state or state == 'done'"
+                            widget="state_selection"
+                        />
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                invisible="not show_eco_type"
+                                name="type_id"
+                                readonly="state != 'confirmed'"
+                                string="ECO Type"
+                            />
+                            <field
+                                name="product_tmpl_id"
+                                readonly="state != 'confirmed'"
+                                string="Product"
+                            />
+                            <field
+                                domain="bom_id_domain"
+                                name="bom_id"
+                                placeholder="No BoM Change"
+                                readonly="state != 'confirmed'"
+                                string="Bill of Materials"
+                            />
+                            <field
+                                groups="base.group_multi_company"
+                                name="company_id"
+                                options="{'no_create': True}"
+                                readonly="state != 'confirmed'"
+                                string="Company"
+                            />
+                        </group>
+                        <group>
+                            <field name="user_id" string="Responsible"/>
+                            <field
+                                name="effectivity_date"
+                                placeholder="As soon as possible"
+                                readonly="state == 'done'"
+                                string="Effective Date"
+                            />
+                            <field
+                                name="tag_ids"
+                                options="{'color_field': 'color'}"
+                                string="Tags"
+                                widget="many2many_tags"
+                            />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="note" string="Note">
+                            <field
+                                name="note"
+                                placeholder="Document the engineering rationale, scope, and verification plan..."
+                            />
+                        </page>
+                        <page invisible="not bom_rebase_ids" name="bom_rebase" string="Component Rebase">
+                            <field name="bom_rebase_ids" nolabel="1" readonly="1">
+                                <list decoration-danger="conflict">
+                                    <field column_invisible="1" name="conflict"/>
+                                    <field name="change_type" string="Type"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="upd_product_qty" string="Quantity" widget="plm_upd_qty"/>
+                                    <field name="description" string="Description"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page
+                            invisible="not previous_change_ids"
+                            name="previous_changes"
+                            string="Previous Eco Component Changes"
+                        >
+                            <field name="previous_change_ids" nolabel="1" readonly="1">
+                                <list decoration-danger="conflict">
+                                    <field column_invisible="1" name="conflict"/>
+                                    <field name="change_type" string="Type"/>
+                                    <field name="product_id" string="Product"/>
+                                    <field name="upd_product_qty" string="Quantity" widget="plm_upd_qty"/>
+                                    <field name="description" string="Description"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="approvals" string="Approvals">
+                            <field name="approval_ids" nolabel="1" readonly="1">
+                                <list
+                                    decoration-danger="not is_closed and template_stage_id == eco_stage_id and status == 'rejected'"
+                                    decoration-info="not is_closed and template_stage_id == eco_stage_id and status == 'none'"
+                                    decoration-muted="is_closed or template_stage_id != eco_stage_id"
+                                    decoration-success="not is_closed and template_stage_id == eco_stage_id and status == 'approved'"
+                                >
+                                    <field column_invisible="1" name="is_closed"/>
+                                    <field column_invisible="1" name="eco_stage_id"/>
+                                    <field name="name" string="Role"/>
+                                    <field name="user_id" string="Approved by"/>
+                                    <field name="status" string="Status"/>
+                                    <field name="approval_date" string="Approval Date"/>
+                                    <field name="template_stage_id" string="Approval Stage"/>
+                                    <field
+                                        name="required_user_ids"
+                                        string="Requested Users"
+                                        widget="many2many_tags"
+                                    />
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="mrp_eco_action_main">
+        <field name="name">Engineering Change Orders</field>
+        <field name="path">ecos</field>
+        <field name="res_model">mrp.eco</field>
+        <field name="view_mode">kanban,list,calendar,pivot,graph,form,activity</field>
+        <field ref="mrp_eco_search_view" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No engineering change orders yet
+            </p>
+            <p>
+                Track product and Bill of Materials revisions, attach engineering files, and coordinate stage approvals before release.
+            </p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="mrp_eco_action_reporting">
+        <field name="name">ECOs Analysis</field>
+        <field name="path">ecos-analysis</field>
+        <field name="res_model">mrp.eco</field>
+        <field name="view_mode">graph,pivot</field>
+        <field ref="mrp_eco_search_view" name="search_view_id"/>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- ECO Type (mrp.eco.type) Dashboard & Config Views             -->
+    <!-- ============================================================ -->
+
+    <record model="ir.ui.view" id="mrp_eco_type_kanban_view">
+        <field name="name">mrp.eco.type.overview.kanban</field>
+        <field name="model">mrp.eco.type</field>
+        <field name="arch" type="xml">
+            <kanban
+                can_open="0"
+                class="o_mrp_plm_kanban"
+                create="0"
+                highlight_color="color"
+            >
+                <field name="name"/>
+                <field name="color"/>
+                <field name="alias_name"/>
+                <field name="alias_domain"/>
+                <field name="alias_email"/>
+                <field name="nb_ecos"/>
+                <field name="nb_approvals"/>
+                <field name="nb_approvals_my"/>
+                <field name="nb_validation"/>
+                <templates>
+                    <t t-name="menu">
+                        <a class="dropdown-item" type="open">Configuration</a>
+                        <div class="dropdown-divider" role="separator"/>
+                        <field name="color" widget="kanban_color_picker"/>
+                    </t>
+                    <t t-name="card">
+                        <div class="mb-2">
+                            <field class="fs-4 fw-bold d-block" name="name"/>
+                            <div
+                                class="text-muted small d-flex align-items-center gap-1 mt-1"
+                                t-if="record.alias_name.value and record.alias_domain.value"
+                            >
+                                <i class="oi oi-fw" data-icon="mail" title="Email Alias"/>
+                                <field name="alias_email"/>
+                            </div>
+                        </div>
+                        <div class="row g-2 align-items-start mt-2">
+                            <div class="col-6">
+                                <button
+                                    class="btn btn-primary"
+                                    context="{'search_default_type_id': id, 'default_type_id': id}"
+                                    name="%(mrp_eco_action_main)d"
+                                    type="action"
+                                >
+                                    <field name="nb_ecos"/>
+                                    <span> Engineering Changes</span>
+                                </button>
+                            </div>
+                            <div class="col-6 d-flex flex-column gap-1">
+                                <div
+                                    class="d-flex justify-content-between align-items-center"
+                                    t-if="record.nb_approvals_my.raw_value &gt; 0"
+                                >
+                                    <a
+                                        context="{'search_default_type_id': id, 'default_type_id': id, 'search_default_awaiting_my_validation': 1}"
+                                        name="%(mrp_eco_action_main)d"
+                                        type="action"
+                                    >
+                                        My Validations
+                                    </a>
+                                    <field name="nb_approvals_my"/>
+                                </div>
+                                <div
+                                    class="d-flex justify-content-between align-items-center"
+                                    t-if="record.nb_approvals.raw_value &gt; 0"
+                                >
+                                    <a
+                                        context="{'search_default_type_id': id, 'default_type_id': id, 'search_default_awaiting_validation': 1}"
+                                        name="%(mrp_eco_action_main)d"
+                                        type="action"
+                                    >
+                                        All Validations
+                                    </a>
+                                    <field name="nb_approvals"/>
+                                </div>
+                                <div
+                                    class="d-flex justify-content-between align-items-center"
+                                    t-if="record.nb_validation.raw_value &gt; 0"
+                                >
+                                    <a
+                                        context="{'search_default_type_id': id, 'default_type_id': id, 'search_default_to_apply': 1}"
+                                        name="%(mrp_eco_action_main)d"
+                                        type="action"
+                                    >
+                                        To Apply
+                                    </a>
+                                    <field name="nb_validation"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_type_list_view">
+        <field name="name">mrp.eco.type.list</field>
+        <field name="model">mrp.eco.type</field>
+        <field name="arch" type="xml">
+            <list string="ECO Types">
+                <field name="sequence" widget="handle"/>
+                <field name="name" string="Name"/>
+                <field name="alias_email" string="Email Alias"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_type_form_view">
+        <field name="name">mrp.eco.type.form</field>
+        <field name="model">mrp.eco.type</field>
+        <field name="arch" type="xml">
+            <form string="ECO Type">
+                <sheet>
+                    <field invisible="1" name="alias_id"/>
+                    <group>
+                        <group>
+                            <field name="name" string="Name"/>
+                        </group>
+                        <group>
+                            <label for="alias_name" string="Email Alias"/>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="d-flex align-items-center flex-grow-1 gap-1">
+                                    <field
+                                        class="o_field_highlight"
+                                        name="alias_name"
+                                        placeholder="alias"
+                                    />
+                                    <span>@</span>
+                                    <field
+                                        class="o_field_highlight"
+                                        name="alias_domain_id"
+                                        options="{'no_create': True, 'no_open': True}"
+                                        placeholder="example.com"
+                                    />
+                                </div>
+                                <div invisible="not alias_email">
+                                    <field
+                                        name="alias_email"
+                                        options="{'btn_class': 'link'}"
+                                        string=""
+                                        widget="CopyClipboardButton"
+                                    />
+                                </div>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="mrp_eco_type_action_dashboard">
+        <field name="name">PLM Overview</field>
+        <field name="path">plm</field>
+        <field name="res_model">mrp.eco.type</field>
+        <field name="view_mode">kanban,form</field>
+        <field ref="mrp_eco_type_kanban_view" name="view_id"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="mrp_eco_type_action_config">
+        <field name="name">ECO Types</field>
+        <field name="path">eco-types</field>
+        <field name="res_model">mrp.eco.type</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- ECO Stage (mrp.eco.stage) Views & Action                     -->
+    <!-- ============================================================ -->
+
+    <record model="ir.ui.view" id="mrp_eco_stage_list_view">
+        <field name="name">mrp.eco.stage.list</field>
+        <field name="model">mrp.eco.stage</field>
+        <field name="arch" type="xml">
+            <list string="ECO Stages">
+                <field name="sequence" widget="handle"/>
+                <field name="name" string="Name"/>
+                <field name="approval_roles" string="Approval Roles"/>
+                <field name="folded" string="Folded in kanban view"/>
+                <field name="type_ids" string="Types" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_stage_kanban_view">
+        <field name="name">mrp.eco.stage.kanban</field>
+        <field name="model">mrp.eco.stage</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="approval_roles"/>
+                <field name="type_ids"/>
+                <templates>
+                    <t t-name="card">
+                        <field class="fw-bold fs-5" name="name"/>
+                        <field class="text-muted small" name="approval_roles"/>
+                        <field class="mt-1" name="type_ids" widget="many2many_tags"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_stage_form_view">
+        <field name="name">mrp.eco.stage.form</field>
+        <field name="model">mrp.eco.stage</field>
+        <field name="arch" type="xml">
+            <form string="ECO Stage">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" string="Name"/>
+                            <field name="type_ids" string="Types" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="folded" string="Folded in kanban view"/>
+                            <field name="allow_apply_change" string="Allow to apply changes"/>
+                            <field name="final_stage" string="Final Stage"/>
+                        </group>
+                    </group>
+                    <separator string="Approvals"/>
+                    <field name="approval_template_ids" nolabel="1">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name" string="Role"/>
+                            <field name="user_ids" string="Users" widget="many2many_tags"/>
+                            <field name="approval_type" string="Approval Type"/>
+                        </list>
+                    </field>
+                    <separator string="Stage Description and Tooltips"/>
+                    <p class="text-muted">
+                        Customize the Kanban state tooltip labels shown on ECO cards in this stage.
+                    </p>
+                    <div class="d-flex flex-column gap-2 mb-3">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="o_status d-inline-block flex-shrink-0" title="In Progress"/>
+                            <field class="w-auto" name="legend_normal" nolabel="1"/>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="o_status o_status_red d-inline-block flex-shrink-0" title="Blocked"/>
+                            <field class="w-auto" name="legend_blocked" nolabel="1"/>
+                        </div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="o_status o_status_green d-inline-block flex-shrink-0" title="Ready"/>
+                            <field class="w-auto" name="legend_done" nolabel="1"/>
+                        </div>
+                    </div>
+                    <p class="text-muted">
+                        Provide guidance explaining when ECOs belong in this stage and what checks apply.
+                    </p>
+                    <field name="description" nolabel="1" placeholder="Write stage guidance..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="mrp_eco_stage_action">
+        <field name="name">ECO Stages</field>
+        <field name="path">eco-stages</field>
+        <field name="res_model">mrp.eco.stage</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- ECO Tag (mrp.eco.tag) Views & Action                         -->
+    <!-- ============================================================ -->
+
+    <record model="ir.ui.view" id="mrp_eco_tag_list_view">
+        <field name="name">mrp.eco.tag.list</field>
+        <field name="model">mrp.eco.tag</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" string="ECO Tags">
+                <field name="name" string="Tag Name"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_eco_tag_form_view">
+        <field name="name">mrp.eco.tag.form</field>
+        <field name="model">mrp.eco.tag</field>
+        <field name="arch" type="xml">
+            <form string="ECO Tag">
+                <sheet>
+                    <group>
+                        <field name="name" string="Tag Name"/>
+                        <field name="color" string="Color" widget="color_picker"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="mrp_eco_tag_action">
+        <field name="name">ECO Tags</field>
+        <field name="path">eco-tags</field>
+        <field name="res_model">mrp.eco.tag</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>
