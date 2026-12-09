@@ -5,6 +5,37 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
 
 
+def _sample_pdf_bytes(marker):
+    """Build a minimal valid PDF 1.4 payload carrying a distinct text marker."""
+    stream = f"BT /F1 10 Tf 36 720 Td ({marker}) Tj ET".encode("ascii")
+    objects = [
+        b"1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj\n",
+        b"2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj\n",
+        (
+            b"3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+            b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >> endobj\n"
+        ),
+        b"4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj\n",
+        (
+            f"5 0 obj << /Length {len(stream)} >> stream\n".encode("ascii")
+            + stream
+            + b"\nendstream endobj\n"
+        ),
+    ]
+    buf = bytearray(b"%PDF-1.4\n")
+    offsets = []
+    for obj in objects:
+        offsets.append(len(buf))
+        buf.extend(obj)
+    xref_pos = len(buf)
+    buf.extend(f"xref\n0 {len(objects) + 1}\n0000000000 65535 f \n".encode("ascii"))
+    for off in offsets:
+        buf.extend(f"{off:010d} 00000 n \n".encode("ascii"))
+    trailer = f"trailer << /Size {len(objects) + 1} /Root 1 0 R >>\nstartxref\n{xref_pos}\n%%EOF\n"
+    buf.extend(trailer.encode("ascii"))
+    return bytes(buf)
+
+
 @tagged("post_install", "-at_install")
 class TestMrpPlmWorkflows(TransactionCase):
     """End-to-end backend tests covering PLM acceptance scenarios A1 through A12."""
@@ -231,7 +262,7 @@ class TestMrpPlmWorkflows(TransactionCase):
                 "name": "Template_Spec.pdf",
                 "res_model": "product.template",
                 "res_id": self.sub_tmpl.id,
-                "raw": b"%PDF-1.4 template",
+                "raw": _sample_pdf_bytes("template"),
                 "mimetype": "application/pdf",
             }
         )
@@ -240,7 +271,7 @@ class TestMrpPlmWorkflows(TransactionCase):
                 "name": "Variant_Sheet.pdf",
                 "res_model": "product.product",
                 "res_id": self.sub_tmpl.product_variant_id.id,
-                "raw": b"%PDF-1.4 variant",
+                "raw": _sample_pdf_bytes("variant"),
                 "mimetype": "application/pdf",
             }
         )
@@ -710,7 +741,7 @@ class TestMrpPlmWorkflows(TransactionCase):
                 "name": "Obsolete.pdf",
                 "res_model": "product.template",
                 "res_id": tmpl.id,
-                "raw": b"%PDF-1.4 delete-me",
+                "raw": _sample_pdf_bytes("delete-me"),
                 "mimetype": "application/pdf",
             }
         )
@@ -719,7 +750,7 @@ class TestMrpPlmWorkflows(TransactionCase):
                 "name": "Manual_Old.pdf",
                 "res_model": "product.template",
                 "res_id": tmpl.id,
-                "raw": b"%PDF-1.4 keep-binary",
+                "raw": _sample_pdf_bytes("keep-binary"),
                 "mimetype": "application/pdf",
             }
         )
@@ -747,7 +778,7 @@ class TestMrpPlmWorkflows(TransactionCase):
                 "name": "Datasheet_New.pdf",
                 "res_model": "mrp.eco",
                 "res_id": eco.id,
-                "raw": b"%PDF-1.4 brand-new",
+                "raw": _sample_pdf_bytes("brand-new"),
                 "mimetype": "application/pdf",
             }
         )
