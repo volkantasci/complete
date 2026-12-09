@@ -1,0 +1,554 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <!-- Assign PLM User (non-manager) to Marc Demo and demo reviewer -->
+        <record model="res.users" id="user_plm_qa_reviewer">
+            <field name="name">Elena Park</field>
+            <field name="login">elena.park@kestrel.example</field>
+            <field name="email">elena.park@kestrel.example</field>
+            <field eval="[Command.set([ref('base.group_user'), ref('mrp_plm.group_plm_user')])]" name="group_ids"/>
+        </record>
+
+        <record model="res.groups" id="group_plm_user">
+            <field eval="[Command.link(ref('base.user_demo'))]" name="user_ids"/>
+        </record>
+
+        <!-- Enable UoM, Routings, and By-products for admin in demo to showcase full diffs -->
+        <record model="res.groups" id="uom.group_uom">
+            <field eval="[Command.link(ref('base.user_admin'))]" name="user_ids"/>
+        </record>
+        <record model="res.groups" id="mrp.group_mrp_routings">
+            <field eval="[Command.link(ref('base.user_admin'))]" name="user_ids"/>
+        </record>
+        <record model="res.groups" id="mrp.group_mrp_byproducts">
+            <field eval="[Command.link(ref('base.user_admin'))]" name="user_ids"/>
+        </record>
+
+        <!-- Demo incoming email alias domain & type styling -->
+        <record model="mail.alias.domain" id="demo_plm_alias_domain">
+            <field name="name">kestrel-mfg.example</field>
+        </record>
+
+        <record model="mrp.eco.type" id="ecotype_product_revision">
+            <field eval="4" name="color"/>
+            <field name="alias_name">eco-rev</field>
+            <field ref="demo_plm_alias_domain" name="alias_domain_id"/>
+        </record>
+
+        <record model="mrp.eco.type" id="ecotype_new_product_introduction">
+            <field eval="10" name="color"/>
+            <field name="alias_name">eco-npi</field>
+            <field ref="demo_plm_alias_domain" name="alias_domain_id"/>
+        </record>
+
+        <!-- Tags -->
+        <record model="mrp.eco.tag" id="demo_tag_cost">
+            <field name="name">Cost Reduction</field>
+            <field eval="2" name="color"/>
+        </record>
+        <record model="mrp.eco.tag" id="demo_tag_safety">
+            <field name="name">Reliability</field>
+            <field eval="1" name="color"/>
+        </record>
+        <record model="mrp.eco.tag" id="demo_tag_spec">
+            <field name="name">Spec Update</field>
+            <field eval="4" name="color"/>
+        </record>
+        <record model="mrp.eco.tag" id="demo_tag_launch">
+            <field name="name">New Release</field>
+            <field eval="10" name="color"/>
+        </record>
+
+        <!-- Multi-role approval templates -->
+        <record model="mrp.eco.approval.template" id="demo_tpl_eng_review">
+            <field name="name">Engineering Review</field>
+            <field eval="10" name="sequence"/>
+            <field name="approval_type">mandatory</field>
+            <field ref="ecostage_bom_update_progress" name="stage_id"/>
+            <field eval="[Command.set([ref('base.user_admin')])]" name="user_ids"/>
+        </record>
+        <record model="mrp.eco.approval.template" id="demo_tpl_mfg_signoff">
+            <field name="name">Manufacturing Sign-off</field>
+            <field eval="20" name="sequence"/>
+            <field name="approval_type">optional</field>
+            <field ref="ecostage_bom_update_progress" name="stage_id"/>
+            <field eval="[Command.set([ref('base.user_demo')])]" name="user_ids"/>
+        </record>
+        <record model="mrp.eco.approval.template" id="demo_tpl_qa_notes">
+            <field name="name">Quality Feedback</field>
+            <field eval="30" name="sequence"/>
+            <field name="approval_type">comment</field>
+            <field ref="ecostage_bom_update_progress" name="stage_id"/>
+            <field eval="[Command.set([ref('user_plm_qa_reviewer')])]" name="user_ids"/>
+        </record>
+        <record model="mrp.eco.approval.template" id="demo_tpl_release_auth">
+            <field name="name">Release Approval</field>
+            <field eval="10" name="sequence"/>
+            <field name="approval_type">mandatory</field>
+            <field ref="ecostage_bom_update_validated" name="stage_id"/>
+            <field eval="[Command.set([ref('base.user_admin')])]" name="user_ids"/>
+        </record>
+
+        <!-- Work Centers -->
+        <record model="mrp.workcenter" id="demo_wc_cnc">
+            <field name="name">CNC Router Bay</field>
+            <field name="code">CNC-01</field>
+            <field eval="60.0" name="costs_hour"/>
+        </record>
+        <record model="mrp.workcenter" id="demo_wc_laser">
+            <field name="name">Laser QA Station</field>
+            <field name="code">LSR-02</field>
+            <field eval="75.0" name="costs_hour"/>
+        </record>
+        <record model="mrp.workcenter" id="demo_wc_bench">
+            <field name="name">Final Calibration Bench</field>
+            <field name="code">CAL-03</field>
+            <field eval="45.0" name="costs_hour"/>
+        </record>
+
+        <!-- Products: Assemblies & Components (Kestrel Weather Station suite) -->
+        <record model="product.product" id="demo_prod_plate">
+            <field name="name">Anodized Aluminum Plate</field>
+            <field name="default_code">KWS-CMP-101</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="42.0" name="standard_price"/>
+        </record>
+        <record model="product.product" id="demo_prod_screw">
+            <field name="name">Stainless M4 Screw</field>
+            <field name="default_code">KWS-CMP-102</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="1.5" name="standard_price"/>
+        </record>
+        <record model="product.product" id="demo_prod_oring">
+            <field name="name">Silicone O-Ring</field>
+            <field name="default_code">KWS-CMP-103</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="0.8" name="standard_price"/>
+        </record>
+        <record model="product.product" id="demo_prod_collar">
+            <field name="name">Machined Bearing Collar</field>
+            <field name="default_code">KWS-CMP-104</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="18.0" name="standard_price"/>
+        </record>
+        <record model="product.product" id="demo_prod_antenna">
+            <field name="name">Dipole LoRa Whip</field>
+            <field name="default_code">KWS-CMP-105</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="14.0" name="standard_price"/>
+        </record>
+        <record model="product.product" id="demo_prod_pcb">
+            <field name="name">Telemetry Carrier Board</field>
+            <field name="default_code">KWS-CMP-106</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="55.0" name="standard_price"/>
+        </record>
+        <record model="product.product" id="demo_prod_offcut">
+            <field name="name">Aluminum Offcut</field>
+            <field name="default_code">KWS-BYP-01</field>
+            <field eval="True" name="is_storable"/>
+            <field ref="uom.product_uom_kgm" name="uom_id"/>
+            <field eval="2.0" name="standard_price"/>
+        </record>
+        <record model="product.product" id="demo_prod_shavings">
+            <field name="name">Machining Shavings</field>
+            <field name="default_code">KWS-BYP-02</field>
+            <field eval="True" name="is_storable"/>
+            <field ref="uom.product_uom_kgm" name="uom_id"/>
+            <field eval="1.0" name="standard_price"/>
+        </record>
+
+        <record model="product.template" id="demo_tmpl_housing">
+            <field name="name">Anemometer Housing</field>
+            <field name="default_code">KWS-ASM-200</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="1" name="version"/>
+        </record>
+        <record model="product.template" id="demo_tmpl_station">
+            <field name="name">Kestrel Weather Station</field>
+            <field name="default_code">KWS-KIT-500</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="1" name="version"/>
+        </record>
+        <record model="product.template" id="demo_tmpl_radio">
+            <field name="name">LoRa Telemetry Pod</field>
+            <field name="default_code">KWS-ASM-300</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="2" name="version"/>
+        </record>
+        <record model="product.template" id="demo_tmpl_sensor">
+            <field name="name">Barometric Sensor Pod</field>
+            <field name="default_code">KWS-SNS-400</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="1" name="version"/>
+        </record>
+        <record model="product.template" id="demo_tmpl_solar">
+            <field name="name">Solar Charge Hub</field>
+            <field name="default_code">KWS-ASM-350</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="1" name="version"/>
+        </record>
+
+        <!-- Active BoM: Anemometer Housing -->
+        <record model="mrp.bom" id="demo_bom_housing">
+            <field ref="demo_tmpl_housing" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-200</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="1" name="version"/>
+        </record>
+        <record model="mrp.routing.workcenter" id="demo_op_housing_mill">
+            <field name="name">Housing Milling</field>
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field ref="demo_wc_cnc" name="workcenter_id"/>
+            <field eval="30.0" name="time_cycle_manual"/>
+        </record>
+        <record model="mrp.routing.workcenter" id="demo_op_housing_fasten">
+            <field name="name">Fastener Assembly</field>
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field ref="demo_wc_bench" name="workcenter_id"/>
+            <field eval="20.0" name="time_cycle_manual"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_housing_plate">
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field ref="demo_prod_plate" name="product_id"/>
+            <field eval="2.0" name="product_qty"/>
+            <field ref="demo_op_housing_mill" name="operation_id"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_housing_screw">
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field ref="demo_prod_screw" name="product_id"/>
+            <field eval="12.0" name="product_qty"/>
+            <field ref="uom.product_uom_unit" name="uom_id"/>
+            <field ref="demo_op_housing_fasten" name="operation_id"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_housing_oring">
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field ref="demo_prod_oring" name="product_id"/>
+            <field eval="8.0" name="product_qty"/>
+        </record>
+        <record model="mrp.bom.byproduct" id="demo_byp_housing_offcut">
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field ref="demo_prod_offcut" name="product_id"/>
+            <field eval="1.0" name="product_qty"/>
+            <field ref="uom.product_uom_kgm" name="uom_id"/>
+        </record>
+
+        <!-- Draft Revision BoM for ECO0001 (rich multi-section diffs) -->
+        <record model="mrp.bom" id="demo_bom_housing_rev">
+            <field ref="demo_tmpl_housing" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-200</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="1" name="version"/>
+            <field ref="demo_bom_housing" name="previous_bom_id"/>
+            <field eval="False" name="active"/>
+        </record>
+        <record model="mrp.routing.workcenter" id="demo_op_housing_rev_mill">
+            <field name="name">Housing Milling</field>
+            <field ref="demo_bom_housing_rev" name="bom_id"/>
+            <field ref="demo_wc_laser" name="workcenter_id"/>
+            <field eval="20.0" name="time_cycle_manual"/>
+        </record>
+        <record model="mrp.routing.workcenter" id="demo_op_housing_rev_qa">
+            <field name="name">Ultrasonic Seal Check</field>
+            <field ref="demo_bom_housing_rev" name="bom_id"/>
+            <field ref="demo_wc_bench" name="workcenter_id"/>
+            <field eval="15.0" name="time_cycle_manual"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_housing_rev_plate">
+            <field ref="demo_bom_housing_rev" name="bom_id"/>
+            <field ref="demo_prod_plate" name="product_id"/>
+            <field eval="3.0" name="product_qty"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_housing_rev_screw">
+            <field ref="demo_bom_housing_rev" name="bom_id"/>
+            <field ref="demo_prod_screw" name="product_id"/>
+            <field eval="2.0" name="product_qty"/>
+            <field ref="uom.product_uom_dozen" name="uom_id"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_housing_rev_collar">
+            <field ref="demo_bom_housing_rev" name="bom_id"/>
+            <field ref="demo_prod_collar" name="product_id"/>
+            <field eval="4.0" name="product_qty"/>
+        </record>
+        <record model="mrp.bom.byproduct" id="demo_byp_housing_rev_offcut">
+            <field ref="demo_bom_housing_rev" name="bom_id"/>
+            <field ref="demo_prod_offcut" name="product_id"/>
+            <field eval="1.5" name="product_qty"/>
+            <field ref="uom.product_uom_kgm" name="uom_id"/>
+        </record>
+        <record model="mrp.bom.byproduct" id="demo_byp_housing_rev_shavings">
+            <field ref="demo_bom_housing_rev" name="bom_id"/>
+            <field ref="demo_prod_shavings" name="product_id"/>
+            <field eval="0.5" name="product_qty"/>
+            <field ref="uom.product_uom_kgm" name="uom_id"/>
+        </record>
+
+        <!-- Parent Assembly BoM: Kestrel Weather Station (consumes Anemometer Housing, Solar Hub, Barometric Sensor) -->
+        <record model="mrp.bom" id="demo_bom_station">
+            <field ref="demo_tmpl_station" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-500</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="1" name="version"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_station_housing">
+            <field ref="demo_bom_station" name="bom_id"/>
+            <field model="product.product" name="product_id" search="[('product_tmpl_id', '=', ref('demo_tmpl_housing'))]"/>
+            <field eval="1.0" name="product_qty"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_station_solar">
+            <field ref="demo_bom_station" name="bom_id"/>
+            <field model="product.product" name="product_id" search="[('product_tmpl_id', '=', ref('demo_tmpl_solar'))]"/>
+            <field eval="1.0" name="product_qty"/>
+        </record>
+        <record model="mrp.bom.line" id="demo_bl_station_sensor">
+            <field ref="demo_bom_station" name="bom_id"/>
+            <field model="product.product" name="product_id" search="[('product_tmpl_id', '=', ref('demo_tmpl_sensor'))]"/>
+            <field eval="1.0" name="product_qty"/>
+        </record>
+
+        <!-- Solar Charge Hub BoM -->
+        <record model="mrp.bom" id="demo_bom_solar">
+            <field ref="demo_tmpl_solar" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-350</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="1" name="version"/>
+            <field eval="[Command.create({'product_id': ref('demo_prod_pcb'), 'product_qty': 1.0})]" name="bom_line_ids"/>
+        </record>
+        <record model="mrp.bom" id="demo_bom_solar_rev">
+            <field ref="demo_tmpl_solar" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-350</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="1" name="version"/>
+            <field ref="demo_bom_solar" name="previous_bom_id"/>
+            <field eval="False" name="active"/>
+            <field eval="[Command.create({'product_id': ref('demo_prod_pcb'), 'product_qty': 1.0})]" name="bom_line_ids"/>
+        </record>
+
+        <!-- Telemetry Pod BoMs (v1 archived -> v2 active, for outdated MO demo!) -->
+        <record model="mrp.bom" id="demo_bom_radio_v1">
+            <field ref="demo_tmpl_radio" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-300</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="1" name="version"/>
+            <field eval="False" name="active"/>
+            <field eval="[
+                Command.create({'product_id': ref('demo_prod_pcb'), 'product_qty': 1.0}),
+                Command.create({'product_id': ref('demo_prod_antenna'), 'product_qty': 1.0}),
+            ]" name="bom_line_ids"/>
+        </record>
+        <record model="mrp.bom" id="demo_bom_radio_v2">
+            <field ref="demo_tmpl_radio" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-300</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="2" name="version"/>
+            <field ref="demo_bom_radio_v1" name="previous_bom_id"/>
+            <field eval="True" name="active"/>
+            <field eval="[
+                Command.create({'product_id': ref('demo_prod_pcb'), 'product_qty': 1.0}),
+                Command.create({'product_id': ref('demo_prod_antenna'), 'product_qty': 2.0}),
+            ]" name="bom_line_ids"/>
+        </record>
+
+        <!-- Product Template baseline document (for copy/origin demonstration) -->
+        <record model="product.document" id="demo_doc_housing_cad_orig">
+            <field name="name">Housing_CAD_Drawing_v1.pdf</field>
+            <field name="res_model">product.template</field>
+            <field eval="ref('demo_tmpl_housing')" name="res_id"/>
+            <field name="type">binary</field>
+            <field file="mrp_plm/static/demo/sample_spec.pdf" name="raw" type="bytes"/>
+            <field name="mimetype">application/pdf</field>
+        </record>
+
+        <record model="product.document" id="demo_doc_housing_variant_orig">
+            <field name="name">Variant_Torque_Spec.pdf</field>
+            <field name="res_model">product.product</field>
+            <field model="product.product" name="res_id" search="[('product_tmpl_id', '=', ref('demo_tmpl_housing'))]"/>
+            <field name="type">binary</field>
+            <field file="mrp_plm/static/demo/sample_spec.pdf" name="raw" type="bytes"/>
+            <field name="mimetype">application/pdf</field>
+        </record>
+
+        <!-- ECO 1: In Progress with rich component/byproduct/operation diffs, approvals, docs & blueprint cover -->
+        <record model="mrp.eco" id="demo_eco_housing_collar">
+            <field name="name">Reinforce Bearing Collar &amp; Milling Cycle</field>
+            <field ref="ecotype_product_revision" name="type_id"/>
+            <field ref="ecostage_bom_update_progress" name="stage_id"/>
+            <field ref="demo_tmpl_housing" name="product_tmpl_id"/>
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field ref="demo_bom_housing_rev" name="new_bom_id"/>
+            <field name="state">progress</field>
+            <field name="priority">1</field>
+            <field eval="4" name="color"/>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() + relativedelta(days=5)).strftime('%Y-%m-%d %H:%M:%S')" name="effectivity_date"/>
+            <field eval="[Command.set([ref('demo_tag_cost'), ref('demo_tag_safety')])]" name="tag_ids"/>
+            <field name="note" type="html"><p>Upgrade bearing collars for coastal wind loads, consolidate stainless fasteners to dozen packs, and transition milling to laser inspection.</p></field>
+        </record>
+
+        <!-- ECO 1 Documents: 1 archived origin, 1 copied variant, 1 new blueprint PNG (cover), 1 new PDF -->
+        <record model="product.document" id="demo_eco1_doc_archived">
+            <field name="name">Housing_CAD_Drawing_v1.pdf</field>
+            <field name="res_model">mrp.eco</field>
+            <field eval="ref('demo_eco_housing_collar')" name="res_id"/>
+            <field model="ir.attachment" name="origin_attachment_id" search="[('res_model', '=', 'product.template'), ('res_id', '=', ref('demo_tmpl_housing')), ('name', '=', 'Housing_CAD_Drawing_v1.pdf')]"/>
+            <field eval="False" name="active"/>
+            <field name="type">binary</field>
+            <field file="mrp_plm/static/demo/sample_spec.pdf" name="raw" type="bytes"/>
+            <field name="mimetype">application/pdf</field>
+        </record>
+        <record model="product.document" id="demo_eco1_doc_variant">
+            <field name="name">Variant_Torque_Spec.pdf</field>
+            <field name="res_model">mrp.eco</field>
+            <field eval="ref('demo_eco_housing_collar')" name="res_id"/>
+            <field model="ir.attachment" name="origin_attachment_id" search="[('res_model', '=', 'product.product'), ('name', '=', 'Variant_Torque_Spec.pdf')]"/>
+            <field name="type">binary</field>
+            <field file="mrp_plm/static/demo/sample_spec.pdf" name="raw" type="bytes"/>
+            <field name="mimetype">application/pdf</field>
+        </record>
+        <record model="product.document" id="demo_eco1_doc_blueprint">
+            <field name="name">Bearing_Collar_Blueprint_v2.png</field>
+            <field name="res_model">mrp.eco</field>
+            <field eval="ref('demo_eco_housing_collar')" name="res_id"/>
+            <field name="type">binary</field>
+            <field file="mrp_plm/static/demo/bearing_collar_blueprint.png" name="raw" type="bytes"/>
+            <field name="mimetype">image/png</field>
+        </record>
+        <record model="product.document" id="demo_eco1_doc_loadtest">
+            <field name="name">Wind_Tunnel_Report_v2.pdf</field>
+            <field name="res_model">mrp.eco</field>
+            <field eval="ref('demo_eco_housing_collar')" name="res_id"/>
+            <field name="type">binary</field>
+            <field file="mrp_plm/static/demo/sample_spec.pdf" name="raw" type="bytes"/>
+            <field name="mimetype">application/pdf</field>
+        </record>
+        <record model="mrp.eco" id="demo_eco_housing_collar">
+            <field ref="demo_eco1_doc_blueprint" name="displayed_image_id"/>
+        </record>
+        <function model="mrp.eco.approval" name="write">
+            <value model="mrp.eco.approval" search="[('eco_id', '=', ref('demo_eco_housing_collar')), ('approval_template_id', '=', ref('demo_tpl_mfg_signoff'))]"/>
+            <value eval="{'status': 'approved', 'user_id': ref('base.user_demo'), 'approval_date': DateTime.now().strftime('%Y-%m-%d %H:%M:%S')}"/>
+        </function>
+        <function model="mrp.eco.approval" name="write">
+            <value model="mrp.eco.approval" search="[('eco_id', '=', ref('demo_eco_housing_collar')), ('approval_template_id', '=', ref('demo_tpl_qa_notes'))]"/>
+            <value eval="{'status': 'comment', 'user_id': ref('user_plm_qa_reviewer'), 'approval_date': DateTime.now().strftime('%Y-%m-%d %H:%M:%S')}"/>
+        </function>
+
+        <!-- ECO 2: Confirmed / To Do (overdue effective date for red highlight) -->
+        <record model="mrp.eco" id="demo_eco_station_seal">
+            <field name="name">Add Weatherproof Enclosure Seal</field>
+            <field ref="ecotype_product_revision" name="type_id"/>
+            <field ref="ecostage_bom_update_new" name="stage_id"/>
+            <field ref="demo_tmpl_station" name="product_tmpl_id"/>
+            <field ref="demo_bom_station" name="bom_id"/>
+            <field name="state">confirmed</field>
+            <field ref="base.user_demo" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=2)).strftime('%Y-%m-%d %H:%M:%S')" name="effectivity_date"/>
+            <field eval="[Command.set([ref('demo_tag_spec')])]" name="tag_ids"/>
+            <field name="note" type="html"><p>Evaluate dual-lip EPDM perimeter seal to meet IP66 outdoor exposure requirements.</p></field>
+        </record>
+
+        <!-- ECO 3: In Progress, Blocked (rejected by Engineering Review) -->
+        <record model="mrp.eco" id="demo_eco_housing_alloy">
+            <field name="name">Evaluate 5052 Sheet Alloy Swap</field>
+            <field ref="ecotype_product_revision" name="type_id"/>
+            <field ref="ecostage_bom_update_progress" name="stage_id"/>
+            <field ref="demo_tmpl_housing" name="product_tmpl_id"/>
+            <field ref="demo_bom_housing" name="bom_id"/>
+            <field name="state">progress</field>
+            <field name="priority">1</field>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() + relativedelta(days=10)).strftime('%Y-%m-%d %H:%M:%S')" name="effectivity_date"/>
+            <field eval="[Command.set([ref('demo_tag_safety')])]" name="tag_ids"/>
+            <field name="note" type="html"><p>Assess alternate marine-grade alloy stock pending salt-spray validation.</p></field>
+        </record>
+        <function model="mrp.eco.approval" name="write">
+            <value model="mrp.eco.approval" search="[('eco_id', '=', ref('demo_eco_housing_alloy')), ('approval_template_id', '=', ref('demo_tpl_eng_review'))]"/>
+            <value eval="{'status': 'rejected', 'user_id': ref('base.user_admin'), 'approval_date': DateTime.now().strftime('%Y-%m-%d %H:%M:%S')}"/>
+        </function>
+
+        <!-- ECO 4: Validated & Ready (To Apply counter + Update Versions wizard showcase) -->
+        <record model="mrp.eco" id="demo_eco_solar_tolerance">
+            <field name="name">Tighten Solar Hub Connector Tolerance</field>
+            <field ref="ecotype_product_revision" name="type_id"/>
+            <field ref="ecostage_bom_update_validated" name="stage_id"/>
+            <field ref="demo_tmpl_solar" name="product_tmpl_id"/>
+            <field ref="demo_bom_solar" name="bom_id"/>
+            <field ref="demo_bom_solar_rev" name="new_bom_id"/>
+            <field name="state">progress</field>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() + relativedelta(days=3)).strftime('%Y-%m-%d %H:%M:%S')" name="effectivity_date"/>
+            <field eval="[Command.set([ref('demo_tag_cost')])]" name="tag_ids"/>
+        </record>
+        <function model="mrp.eco.approval" name="write">
+            <value model="mrp.eco.approval" search="[('eco_id', '=', ref('demo_eco_solar_tolerance')), ('approval_template_id', '=', ref('demo_tpl_release_auth'))]"/>
+            <value eval="{'status': 'approved', 'user_id': ref('base.user_admin'), 'approval_date': DateTime.now().strftime('%Y-%m-%d %H:%M:%S')}"/>
+        </function>
+
+        <!-- ECO 5: Done / Effective on Telemetry Pod (v1 -> v2) with frozen diff snapshot -->
+        <record model="mrp.eco" id="demo_eco_radio_dual">
+            <field name="name">Dual Dipole LoRa Antenna Upgrade</field>
+            <field ref="ecotype_product_revision" name="type_id"/>
+            <field ref="ecostage_bom_update_effective" name="stage_id"/>
+            <field ref="demo_tmpl_radio" name="product_tmpl_id"/>
+            <field ref="demo_bom_radio_v1" name="bom_id"/>
+            <field ref="demo_bom_radio_v2" name="new_bom_id"/>
+            <field name="state">progress</field>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() - relativedelta(days=1)).strftime('%Y-%m-%d %H:%M:%S')" name="effectivity_date"/>
+            <field eval="[Command.set([ref('demo_tag_spec')])]" name="tag_ids"/>
+        </record>
+        <function model="mrp.eco" name="_set_cost">
+            <value eval="[ref('demo_eco_radio_dual')]"/>
+        </function>
+        <record model="mrp.eco" id="demo_eco_radio_dual">
+            <field name="state">done</field>
+        </record>
+
+        <!-- ECO 6: Product-Only NPI ECO -->
+        <record model="mrp.eco" id="demo_eco_sensor_npi">
+            <field name="name">Publish Calibration Datasheet Release</field>
+            <field ref="ecotype_new_product_introduction" name="type_id"/>
+            <field ref="ecostage_bom_update_progress" name="stage_id"/>
+            <field ref="demo_tmpl_sensor" name="product_tmpl_id"/>
+            <field name="state">progress</field>
+            <field ref="base.user_admin" name="user_id"/>
+            <field eval="(DateTime.now() + relativedelta(days=12)).strftime('%Y-%m-%d %H:%M:%S')" name="effectivity_date"/>
+            <field eval="[Command.set([ref('demo_tag_spec'), ref('demo_tag_launch')])]" name="tag_ids"/>
+            <field name="note" type="html"><p>Release initial factory calibration certificate and compliance datasheet for field distribution.</p></field>
+        </record>
+
+        <!-- Confirmed Manufacturing Order pointing to archived BoM v1 (showcases Update BoM & Create ECO) -->
+        <record model="mrp.production" id="demo_mo_outdated_radio">
+            <field model="product.product" name="product_id" search="[('product_tmpl_id', '=', ref('demo_tmpl_radio'))]"/>
+            <field ref="demo_bom_radio_v1" name="bom_id"/>
+            <field eval="5.0" name="product_qty"/>
+            <field ref="uom.product_uom_unit" name="uom_id"/>
+        </record>
+        <function model="mrp.production" name="action_confirm">
+            <value eval="[ref('demo_mo_outdated_radio')]"/>
+        </function>
+        <record model="mrp.eco" id="demo_eco_radio_dual">
+            <field ref="demo_mo_outdated_radio" name="production_id"/>
+        </record>
+
+        <!-- Cross-product BoM reuse (showcases Versions smart button on Product form) -->
+        <record model="product.template" id="demo_tmpl_radio_gen2">
+            <field name="name">LoRa Telemetry Pod Gen-2</field>
+            <field name="default_code">KWS-ASM-302</field>
+            <field eval="True" name="is_storable"/>
+            <field eval="1" name="version"/>
+        </record>
+        <record model="mrp.bom" id="demo_bom_radio_gen2">
+            <field ref="demo_tmpl_radio_gen2" name="product_tmpl_id"/>
+            <field name="code">BOM-KWS-302</field>
+            <field eval="1.0" name="product_qty"/>
+            <field eval="1" name="version"/>
+            <field ref="demo_bom_radio_v2" name="previous_bom_id"/>
+            <field eval="[
+                Command.create({'product_id': ref('demo_prod_pcb'), 'product_qty': 1.0}),
+                Command.create({'product_id': ref('demo_prod_antenna'), 'product_qty': 2.0}),
+            ]" name="bom_line_ids"/>
+        </record>
+    </data>
+</odoo>

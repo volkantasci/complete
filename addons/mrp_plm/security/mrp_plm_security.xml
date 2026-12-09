@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="0">
+        <record model="res.groups.privilege" id="res_groups_privilege_plm">
+            <field eval="5" name="sequence"/>
+            <field ref="base.module_category_supply_chain" name="category_id"/>
+            <field name="name">PLM</field>
+        </record>
+
+        <record model="res.groups" id="group_plm_user">
+            <field eval="10" name="sequence"/>
+            <field ref="res_groups_privilege_plm" name="privilege_id"/>
+            <field eval="[Command.link(ref('mrp.group_mrp_user'))]" name="implied_ids"/>
+            <field name="comment">Create and execute engineering change orders, manage ECO documents, and participate in stage approvals.</field>
+            <field name="name">User</field>
+        </record>
+
+        <record model="res.groups" id="group_plm_manager">
+            <field eval="20" name="sequence"/>
+            <field ref="res_groups_privilege_plm" name="privilege_id"/>
+            <field eval="[Command.link(ref('group_plm_user'))]" name="implied_ids"/>
+            <field eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]" name="user_ids"/>
+            <field name="comment">Configure ECO types, pipeline stages, approval rules, and review PLM analytics.</field>
+            <field name="name">Administrator</field>
+        </record>
+    </data>
+</odoo>

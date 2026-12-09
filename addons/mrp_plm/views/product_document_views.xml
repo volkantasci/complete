@@ -1,0 +1,188 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="product_document_kanban_plm">
+        <field name="name">product.document.kanban.plm</field>
+        <field name="model">product.document</field>
+        <field name="arch" type="xml">
+            <kanban can_open="0" js_class="product_documents_kanban">
+                <field name="sequence" widget="handle"/>
+                <field name="ir_attachment_id"/>
+                <field name="mimetype"/>
+                <field name="type"/>
+                <field name="name"/>
+                <field name="active"/>
+                <field name="res_model"/>
+                <field name="origin_attachment_id"/>
+                <field name="origin_res_model"/>
+                <field name="origin_res_name"/>
+                <templates>
+                    <t t-name="menu">
+                        <a
+                            class="dropdown-item"
+                            t-if="widget.editable and record.active.raw_value"
+                            type="open"
+                        >
+                            Edit
+                        </a>
+                        <a
+                            class="dropdown-item"
+                            name="action_archive"
+                            t-if="record.active.raw_value"
+                            type="object"
+                        >
+                            Remove
+                        </a>
+                        <a
+                            class="dropdown-item"
+                            name="action_unarchive"
+                            t-if="!record.active.raw_value"
+                            type="object"
+                        >
+                            Undo
+                        </a>
+                        <a
+                            class="dropdown-item"
+                            download=""
+                            t-attf-href="/web/content/#{record.ir_attachment_id.raw_value}?download=true"
+                        >
+                            Download
+                        </a>
+                    </t>
+                    <t class="o_kanban_attachment flex-row" t-name="card">
+                        <span class="o_plm_doc_archived_flag d-none" t-if="!record.active.raw_value"/>
+                        <widget
+                            bg_color="text-bg-danger"
+                            invisible="active"
+                            name="web_ribbon"
+                            title="Archived"
+                        />
+                        <widget
+                            bg_color="text-bg-primary"
+                            invisible="not active or origin_attachment_id"
+                            name="web_ribbon"
+                            title="New"
+                        />
+                        <t
+                            t-set="previewable"
+                            t-value="record.type.raw_value === 'binary' and new RegExp('(image|video|application/pdf|text)').test(record.mimetype.value)"
+                        />
+                        <aside class="o_kanban_image m-2">
+                            <div
+                                t-attf-class="o_kanban_image_wrapper d-flex align-items-center justify-content-center #{previewable ? 'o_kanban_previewer' : ''}"
+                            >
+                                <div
+                                    class="oi oi-3x text-muted"
+                                    data-icon="link"
+                                    t-if="record.type.raw_value == 'url'"
+                                    title="Link"
+                                />
+                                <img
+                                    class="o_attachment_image object-fit-contain"
+                                    t-att-alt="record.name.value"
+                                    t-attf-src="/web/image/#{record.ir_attachment_id.raw_value}/80x80"
+                                    t-elif="new RegExp('image.*(gif|jpeg|jpg|png|webp)').test(record.mimetype.value)"
+                                />
+                                <div
+                                    class="o_image"
+                                    t-att-data-mimetype="record.mimetype.value"
+                                    t-else=""
+                                />
+                            </div>
+                        </aside>
+                        <main class="ms-2 p-2 o_plm_doc_body overflow-hidden">
+                            <field class="fw-bolder fs-5 text-break" name="name"/>
+                            <div
+                                class="mt-1"
+                                t-if="record.origin_res_model.raw_value == 'product.product' and record.origin_res_name.raw_value"
+                            >
+                                <field
+                                    class="fst-italic text-decoration-underline small"
+                                    name="origin_res_name"
+                                />
+                            </div>
+                            <field name="url" t-if="record.type.raw_value == 'url'" widget="url"/>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_document_kanban_plm_readonly">
+        <field name="name">product.document.kanban.plm.readonly</field>
+        <field name="model">product.document</field>
+        <field name="arch" type="xml">
+            <kanban can_open="0" create="0" delete="0" edit="0">
+                <field name="ir_attachment_id"/>
+                <field name="mimetype"/>
+                <field name="type"/>
+                <field name="name"/>
+                <field name="active"/>
+                <field name="origin_attachment_id"/>
+                <field name="origin_res_model"/>
+                <field name="origin_res_name"/>
+                <templates>
+                    <t t-name="menu">
+                        <a
+                            class="dropdown-item"
+                            download=""
+                            t-attf-href="/web/content/#{record.ir_attachment_id.raw_value}?download=true"
+                        >
+                            Download
+                        </a>
+                    </t>
+                    <t class="o_kanban_attachment flex-row" t-name="card">
+                        <span class="o_plm_doc_archived_flag d-none" t-if="!record.active.raw_value"/>
+                        <widget
+                            bg_color="text-bg-danger"
+                            invisible="active"
+                            name="web_ribbon"
+                            title="Archived"
+                        />
+                        <widget
+                            bg_color="text-bg-primary"
+                            invisible="not active or origin_attachment_id"
+                            name="web_ribbon"
+                            title="New"
+                        />
+                        <aside class="o_kanban_image m-2">
+                            <div class="o_kanban_image_wrapper d-flex align-items-center justify-content-center">
+                                <div
+                                    class="oi oi-3x text-muted"
+                                    data-icon="link"
+                                    t-if="record.type.raw_value == 'url'"
+                                    title="Link"
+                                />
+                                <img
+                                    class="o_attachment_image object-fit-contain"
+                                    t-att-alt="record.name.value"
+                                    t-attf-src="/web/image/#{record.ir_attachment_id.raw_value}/80x80"
+                                    t-elif="new RegExp('image.*(gif|jpeg|jpg|png|webp)').test(record.mimetype.value)"
+                                />
+                                <div
+                                    class="o_image"
+                                    t-att-data-mimetype="record.mimetype.value"
+                                    t-else=""
+                                />
+                            </div>
+                        </aside>
+                        <main class="ms-2 p-2 o_plm_doc_body overflow-hidden">
+                            <field class="fw-bolder fs-5 text-break" name="name"/>
+                            <div
+                                class="mt-1"
+                                t-if="record.origin_res_model.raw_value == 'product.product' and record.origin_res_name.raw_value"
+                            >
+                                <field
+                                    class="fst-italic text-decoration-underline small"
+                                    name="origin_res_name"
+                                />
+                            </div>
+                            <field name="url" t-if="record.type.raw_value == 'url'" widget="url"/>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

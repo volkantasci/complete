@@ -1,0 +1,15 @@
+id,name,model_id,group_id/id,operation,domain
+access_plm_eco_user,PLM ECO user access,mrp.eco,group_plm_user,crud,
+access_plm_eco_type_user,PLM ECO type read access,mrp.eco.type,group_plm_user,r,
+access_plm_eco_type_manager,PLM ECO type admin access,mrp.eco.type,group_plm_manager,crud,
+access_plm_eco_stage_user,PLM ECO stage read access,mrp.eco.stage,group_plm_user,r,
+access_plm_eco_stage_manager,PLM ECO stage admin access,mrp.eco.stage,group_plm_manager,crud,
+access_plm_approval_tpl_user,PLM approval template read access,mrp.eco.approval.template,group_plm_user,r,
+access_plm_approval_tpl_manager,PLM approval template admin access,mrp.eco.approval.template,group_plm_manager,crud,
+access_plm_approval_user,PLM ECO approval user access,mrp.eco.approval,group_plm_user,crud,
+access_plm_bom_change_user,PLM BoM change user access,mrp.eco.bom.change,group_plm_user,crud,
+access_plm_routing_change_user,PLM routing change user access,mrp.eco.routing.change,group_plm_user,crud,
+access_plm_eco_tag_user,PLM ECO tag user access,mrp.eco.tag,group_plm_user,crud,
+access_plm_version_wizard_user,PLM update version wizard user access,mrp.eco.update.product.version,group_plm_user,crud,
+access_plm_product_tmpl_manager,PLM product template admin read access,product.template,group_plm_manager,r,
+mrp_eco_comp_rule,PLM ECO multi-company visibility rule,mrp.eco,,crud,"[('company_id', 'in', company_ids + [False])]"

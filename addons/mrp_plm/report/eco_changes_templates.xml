@@ -1,0 +1,237 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.report" id="action_mrp_eco_report">
+        <field name="name">ECO Changes Summary</field>
+        <field name="model">mrp.eco</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">mrp_plm.eco_changes</field>
+        <field ref="model_mrp_eco" name="binding_model_id"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="eco_changes">
+        <t t-foreach="docs" t-as="o">
+            <t t-call="web.basic_layout">
+                    <div class="page o_eco_changes_report">
+                        <div class="o_eco_report_header mb-4">
+                            <h3 class="fs-5 fw-bold mb-1">ECO Changes Summary</h3>
+                            <div class="fs-6 text-muted" t-out="o.name"/>
+                        </div>
+
+                        <t t-set="comp_lines" t-value="o.bom_change_ids_on_line"/>
+                        <t t-set="byp_lines" t-value="o.bom_change_ids_on_byproduct"/>
+                        <t t-set="op_lines" t-value="o.routing_change_ids"/>
+                        <t t-set="currency" t-value="o.currency_id"/>
+
+                        <div t-if="not comp_lines and not byp_lines and not op_lines" class="text-muted py-4">
+                            No BoM or operation differences recorded for this engineering change order.
+                        </div>
+
+                        <div t-else="" class="table-responsive">
+                            <table class="table table-borderless o_eco_changes_table w-100">
+                                <t t-if="comp_lines">
+                                    <thead>
+                                        <tr class="o_eco_section_head">
+                                            <th class="o_eco_col_type">Type</th>
+                                            <th class="o_eco_col_item">Components</th>
+                                            <th t-if="display_description" class="text-center o_eco_col_desc">Description</th>
+                                            <th class="text-end o_eco_col_qty">Quantity</th>
+                                            <th class="text-end o_eco_col_cost">BoM Cost</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="comp_lines" t-as="line" class="o_eco_diff_row">
+                                            <td>
+                                                <t t-if="line.change_type == 'add'">Add</t>
+                                                <t t-elif="line.change_type == 'remove'">Remove</t>
+                                                <t t-else="">Update</t>
+                                            </td>
+                                            <td>
+                                                <a
+                                                    t-attf-href="/odoo/products/{{ line.product_id.product_tmpl_id.id }}"
+                                                    t-attf-class="text-decoration-none {{ 'text-success' if line.change_type == 'add' else ('text-danger' if line.change_type == 'remove' else 'text-info') }}"
+                                                    t-out="line.product_id.display_name"
+                                                />
+                                            </td>
+                                            <td t-if="display_description" class="text-center">
+                                                <t t-foreach="(line.description or '').split('\n')" t-as="part">
+                                                    <div t-if="part" t-out="part"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <span t-out="fmt_delta(line.upd_product_qty)"/>
+                                                <t t-if="show_uom">
+                                                    <t t-if="line.change_type == 'update' and line.old_uom_id and line.new_uom_id and line.old_uom_id != line.new_uom_id">
+                                                        <span class="ms-1" t-out="line.old_uom_id.name"/>
+                                                        <span> -&gt; </span>
+                                                        <span t-out="line.new_uom_id.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="ms-1" t-out="(line.new_uom_id or line.old_uom_id).name"/>
+                                                    </t>
+                                                </t>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <t t-if="line.cost_computed != 0">
+                                                    <span t-out="'+ ' if line.cost_computed &gt; 0 else '- '"/>
+                                                    <span
+                                                        t-out="abs(line.cost_computed)"
+                                                        t-options='{"widget": "monetary", "display_currency": currency}'
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <span
+                                                        t-out="0.0"
+                                                        t-options='{"widget": "monetary", "display_currency": currency}'
+                                                    />
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </t>
+
+                                <t t-if="byp_lines">
+                                    <tbody>
+                                        <tr class="o_eco_section_head">
+                                            <th class="o_eco_col_type"><t t-if="not comp_lines">Type</t></th>
+                                            <th class="o_eco_col_item">By-Products</th>
+                                            <th t-if="display_description" class="text-center o_eco_col_desc"><t t-if="not comp_lines">Description</t></th>
+                                            <th class="text-end o_eco_col_qty"><t t-if="not comp_lines">Quantity</t></th>
+                                            <th class="text-end o_eco_col_cost"><t t-if="not comp_lines">BoM Cost</t></th>
+                                        </tr>
+                                        <tr t-foreach="byp_lines" t-as="bline" class="o_eco_diff_row">
+                                            <td>
+                                                <t t-if="bline.change_type == 'add'">Add</t>
+                                                <t t-elif="bline.change_type == 'remove'">Remove</t>
+                                                <t t-else="">Update</t>
+                                            </td>
+                                            <td>
+                                                <a
+                                                    t-attf-href="/odoo/products/{{ bline.product_id.product_tmpl_id.id }}"
+                                                    t-attf-class="text-decoration-none {{ 'text-success' if bline.change_type == 'add' else ('text-danger' if bline.change_type == 'remove' else 'text-info') }}"
+                                                    t-out="bline.product_id.display_name"
+                                                />
+                                            </td>
+                                            <td t-if="display_description" class="text-center">
+                                                <t t-foreach="(bline.description or '').split('\n')" t-as="part">
+                                                    <div t-if="part" t-out="part"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <span t-out="fmt_delta(bline.upd_product_qty)"/>
+                                                <t t-if="show_uom">
+                                                    <t t-if="bline.change_type == 'update' and bline.old_uom_id and bline.new_uom_id and bline.old_uom_id != bline.new_uom_id">
+                                                        <span class="ms-1" t-out="bline.old_uom_id.name"/>
+                                                        <span> -&gt; </span>
+                                                        <span t-out="bline.new_uom_id.name"/>
+                                                    </t>
+                                                    <t t-else="">
+                                                        <span class="ms-1" t-out="(bline.new_uom_id or bline.old_uom_id).name"/>
+                                                    </t>
+                                                </t>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <t t-if="bline.cost_computed != 0">
+                                                    <span t-out="'+ ' if bline.cost_computed &gt; 0 else '- '"/>
+                                                    <span
+                                                        t-out="abs(bline.cost_computed)"
+                                                        t-options='{"widget": "monetary", "display_currency": currency}'
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <span
+                                                        t-out="0.0"
+                                                        t-options='{"widget": "monetary", "display_currency": currency}'
+                                                    />
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </t>
+
+                                <t t-if="op_lines">
+                                    <tbody>
+                                        <tr class="o_eco_section_head">
+                                            <th class="o_eco_col_type"><t t-if="not comp_lines and not byp_lines">Type</t></th>
+                                            <th class="o_eco_col_item">Operations</th>
+                                            <th t-if="display_description" class="text-center o_eco_col_desc"><t t-if="not comp_lines and not byp_lines">Description</t></th>
+                                            <th class="text-end o_eco_col_qty">Duration</th>
+                                            <th class="text-end o_eco_col_cost"><t t-if="not comp_lines and not byp_lines">BoM Cost</t></th>
+                                        </tr>
+                                        <tr t-foreach="op_lines" t-as="rline" class="o_eco_diff_row">
+                                            <td>
+                                                <t t-if="rline.change_type == 'add'">Add</t>
+                                                <t t-elif="rline.change_type == 'remove'">Remove</t>
+                                                <t t-else="">Update</t>
+                                            </td>
+                                            <td>
+                                                <span
+                                                    t-attf-class="{{ 'text-success' if rline.change_type == 'add' else ('text-danger' if rline.change_type == 'remove' else 'text-info') }}"
+                                                >
+                                                    <t t-out="rline.operation_name"/>
+                                                    <t t-if="rline.workcenter_id">
+                                                        <span> - </span>
+                                                        <t t-out="rline.workcenter_id.name"/>
+                                                    </t>
+                                                </span>
+                                            </td>
+                                            <td t-if="display_description" class="text-center">
+                                                <t t-foreach="(rline.description or '').split('\n')" t-as="part">
+                                                    <div t-if="part" t-out="part"/>
+                                                </t>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <t t-if="rline.change_type != 'remove' and rline.upd_time_cycle_manual">
+                                                    <span t-out="fmt_delta(rline.upd_time_cycle_manual, force_plus=(rline.change_type == 'update'), max_decimals=2)"/>
+                                                    <span class="ms-1">min</span>
+                                                </t>
+                                            </td>
+                                            <td class="text-end text-nowrap">
+                                                <t t-if="rline.cost_computed != 0">
+                                                    <span t-out="'+ ' if rline.cost_computed &gt; 0 else '- '"/>
+                                                    <span
+                                                        t-out="abs(rline.cost_computed)"
+                                                        t-options='{"widget": "monetary", "display_currency": currency}'
+                                                    />
+                                                </t>
+                                                <t t-else="">
+                                                    <span
+                                                        t-out="0.0"
+                                                        t-options='{"widget": "monetary", "display_currency": currency}'
+                                                    />
+                                                </t>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </t>
+
+                                <tfoot t-if="comp_lines or op_lines">
+                                    <tr class="o_eco_total_row">
+                                        <td t-att-colspan="4 if display_description else 3"/>
+                                        <td
+                                            t-attf-class="text-end text-nowrap fw-bold {{ 'text-danger' if o.total_cost &gt; 0 else ('text-success' if o.total_cost &lt; 0 else '') }}"
+                                        >
+                                            <t t-if="o.total_cost != 0">
+                                                <span t-out="'+ ' if o.total_cost &gt; 0 else '- '"/>
+                                                <span
+                                                    t-out="abs(o.total_cost)"
+                                                    t-options='{"widget": "monetary", "display_currency": currency}'
+                                                />
+                                            </t>
+                                            <t t-else="">
+                                                <span
+                                                    t-out="0.0"
+                                                    t-options='{"widget": "monetary", "display_currency": currency}'
+                                                />
+                                            </t>
+                                        </td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+            </t>
+        </t>
+    </template>
+</odoo>

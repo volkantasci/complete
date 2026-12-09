@@ -1,0 +1,16 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_kanban_renderer .o_kanban_record:has(.o_plm_doc_archived_flag) {
+    background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.06),
+        rgba(255, 255, 255, 0.06) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+.o_kanban_renderer .o_kanban_attachment .ribbon span {
+    color: #ffffff !important;
+}
