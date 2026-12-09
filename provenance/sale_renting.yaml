@@ -1,0 +1,28 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: sale_renting
+track: clean_room
+slice: 022-rental-room
+spec_sha256: 75c5b31dad4e7d377cc1e1b6c1ce2d57739d954893501f02f777550f6e9e6164
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 668cdd81-c0e9-4761-ba4e-1e61a04c0e8b
+overlap:
+  ratio: 0.0383
+  longest_run: 3
+  reviewed_matches:
+    - category: spec-mandated model, field, method, and registry identifiers (model.md)
+      summary: product.template rental fields (rent_periodicity, pickup_time, return_time, qty_in_rent, display_price), product.product, product.pricelist interval pricing hooks, product.pricelist.item, res.company, res.config.settings, sale.order and sale.order.line rental fields/status selection, rental.order.wizard, rental.order.wizard.line, sale.rental.report SQL view, schedule_gantt / rental_dashboard_list / rental_dashboard_kanban view registrations, report_rental_order report template, and action/menu/security XML IDs
+    - category: standard Odoo ORM, OWL, and XML view/security boilerplate
+      summary: isolated single-line framework declarations, decorator boilerplate, and one 3-line selection field signature with maximum contiguous run length 3 (62 matched / 1619 eligible; zero copied business logic)
+audit_log_sha256: 14a12f1064130f359285399e11943dcc3705012c00302e7ca182c2d3775b22ac
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 0b7e7864-f025-4f09-928e-23b983392ec8; Verifiers R1 6bddd497-577c-4a10-b19a-6c701693d8d8, R2 668cdd81-c0e9-4761-ba4e-1e61a04c0e8b)"
+dates:
+  spec_approved: "2026-12-09"
+  implemented: "2026-12-09"
+  verified: "2026-12-09"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave C Slice 4 (022-rental-room) authorized"
+  - "verifier_r2: PASS — 35/35 acceptance scenarios (A1-A35: 20 backend, 11 ui, 4 visual), 0 rework, 0 polish, 50/50 side-by-side screens passed across empty/light/dark/kiosk/mobile (20 refreshed at d0d816d), F1/F4/P2/P3 resolved (0.0590/7 -> 0.0383/3, complete-specs commit 1b2245cdcb054bb01a3f7cbb7aff055e4403cd31, review.md sha256 7aa1d306b4a50ef86622e862c9e0b8aa78deea8d2a0c56cc5dbf1d82c8dd8e6d)"
+  - "odoo_tests: PASS — dual fresh-DB installs (--without-demo=True and --with-demo) with 0 failures, 0 errors, 0 odoo.sql_db error lines, 0 demo warnings, and 0 slice-module warnings"
