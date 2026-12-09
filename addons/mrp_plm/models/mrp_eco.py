@@ -45,7 +45,7 @@ ECO_KANBAN_STATES = [
 ]
 
 
-class MrpEco(models.Model):
+class PlmEngineeringChangeOrder(models.Model):
     _name = "mrp.eco"
     _description = "Engineering Change Order (ECO)"
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -93,188 +93,177 @@ class MrpEco(models.Model):
                     break
         return stages.search(search_domain, order=stages._order)
 
-    name = fields.Char(copy=False, required=True, string="Reference")
+    name = fields.Char(
+        string="Reference", required=True, copy=False,
+    )
     user_id = fields.Many2one(
-        "res.users",
-        default=lambda self: self.env.user,
-        tracking=True,
-        check_company=True,
-        string="Responsible",
+        comodel_name="res.users", string="Responsible",
+        default=lambda self: self.env.user, tracking=True, check_company=True,
     )
     type_id = fields.Many2one(
-        "mrp.eco.type", default=_default_type_id, required=True, string="ECO Type"
+        comodel_name="mrp.eco.type", string="ECO Type",
+        default=_default_type_id, required=True,
     )
     stage_id = fields.Many2one(
-        "mrp.eco.stage",
-        default=_default_stage_id,
-        group_expand="_read_group_stage_ids",
-        domain="[('type_ids', 'in', type_id)]",
-        ondelete="restrict",
-        tracking=True,
-        copy=False,
-        string="Stage",
+        comodel_name="mrp.eco.stage", string="Stage",
+        default=_default_stage_id, group_expand="_read_group_stage_ids",
+        domain="[('type_ids', 'in', type_id)]", ondelete="restrict",
+        tracking=True, copy=False,
     )
     company_id = fields.Many2one(
-        "res.company", default=lambda self: self.env.company, string="Company"
+        comodel_name="res.company", string="Company",
+        default=lambda self: self.env.company,
     )
-    tag_ids = fields.Many2many("mrp.eco.tag", string="Tags")
+    tag_ids = fields.Many2many(
+        comodel_name="mrp.eco.tag", string="Tags",
+    )
     priority = fields.Selection(
-        ECO_PRIORITY_CHOICES, default="0", tracking=True, index=True, string="Priority"
+        selection=ECO_PRIORITY_CHOICES, string="Priority",
+        default="0", tracking=True, index=True,
     )
-    note = fields.Html(string="Engineering Note")
+    note = fields.Html(
+        string="Engineering Note", sanitize=True,
+    )
     effectivity_date = fields.Datetime(
-        tracking=True,
+        string="Effective Date", tracking=True,
         help="Target reference timestamp for planning visibility only.",
-        string="Effective Date",
     )
-    approval_ids = fields.One2many("mrp.eco.approval", "eco_id", string="Approvals")
+    approval_ids = fields.One2many(
+        comodel_name="mrp.eco.approval", inverse_name="eco_id", string="Approvals",
+    )
     state = fields.Selection(
-        ECO_STATE_CHOICES,
-        default="confirmed",
-        readonly=True,
-        required=True,
-        index=True,
-        copy=False,
-        string="State",
+        selection=ECO_STATE_CHOICES, string="State",
+        default="confirmed", readonly=True, required=True, index=True, copy=False,
     )
     user_can_approve = fields.Boolean(
-        compute="_compute_user_approval_actions", string="Can Approve"
+        string="Can Approve", compute="_compute_user_approval_actions",
     )
     user_can_reject = fields.Boolean(
-        compute="_compute_user_approval_actions", string="Can Reject"
+        string="Can Reject", compute="_compute_user_approval_actions",
     )
     kanban_state = fields.Selection(
-        ECO_KANBAN_STATES,
-        store=True,
-        readonly=False,
-        copy=False,
-        compute="_compute_kanban_state",
-        string="Kanban State",
+        selection=ECO_KANBAN_STATES, string="Kanban State",
+        compute="_compute_kanban_state", store=True, readonly=False, copy=False,
     )
     legend_normal = fields.Char(
-        related="stage_id.legend_normal",
-        related_sudo=False,
-        readonly=True,
-        string="Normal State Tooltip",
+        string="Normal State Tooltip", related="stage_id.legend_normal",
+        related_sudo=False, readonly=True,
     )
     legend_blocked = fields.Char(
-        related="stage_id.legend_blocked",
-        related_sudo=False,
-        readonly=True,
-        string="Blocked State Tooltip",
+        string="Blocked State Tooltip", related="stage_id.legend_blocked",
+        related_sudo=False, readonly=True,
     )
     legend_done = fields.Char(
-        related="stage_id.legend_done",
-        related_sudo=False,
-        readonly=True,
-        string="Ready State Tooltip",
+        string="Ready State Tooltip", related="stage_id.legend_done",
+        related_sudo=False, readonly=True,
     )
     kanban_state_label = fields.Char(
-        tracking=True, compute="_compute_kanban_state_label", string="Kanban State Label"
+        string="Kanban State Label", compute="_compute_kanban_state_label", tracking=True,
     )
     allow_change_kanban_state = fields.Boolean(
-        compute="_compute_stage_permissions", string="Manual Kanban State Allowed"
+        string="Manual Kanban State Allowed", compute="_compute_stage_permissions",
     )
     allow_change_stage = fields.Boolean(
-        compute="_compute_stage_permissions", string="Forward Stage Move Allowed"
+        string="Forward Stage Move Allowed", compute="_compute_stage_permissions",
     )
     allow_apply_change = fields.Boolean(
-        compute="_compute_stage_permissions", string="Apply Changes Allowed"
+        string="Apply Changes Allowed", compute="_compute_stage_permissions",
     )
     show_eco_type = fields.Boolean(
-        compute="_compute_show_eco_type", string="Display ECO Type"
+        string="Display ECO Type", compute="_compute_show_eco_type",
     )
     product_tmpl_id = fields.Many2one(
-        "product.template", check_company=True, index="btree_not_null", string="Product"
+        comodel_name="product.template", string="Product",
+        check_company=True, index="btree_not_null",
     )
     production_id = fields.Many2one(
-        "mrp.production",
-        readonly=True,
-        copy=False,
-        index="btree_not_null",
-        string="Manufacturing Order",
+        comodel_name="mrp.production", string="Manufacturing Order",
+        readonly=True, copy=False, index="btree_not_null",
     )
-    bom_id = fields.Many2one("mrp.bom", check_company=True, string="Bill of Materials")
-    bom_id_domain = fields.Char(compute="_compute_bom_id_domain", string="BoM Domain JSON")
+    bom_id = fields.Many2one(
+        comodel_name="mrp.bom", string="Bill of Materials", check_company=True,
+    )
+    bom_id_domain = fields.Char(
+        string="BoM Domain JSON", compute="_compute_bom_id_domain",
+    )
     new_bom_id = fields.Many2one(
-        "mrp.bom", copy=False, index="btree_not_null", string="Draft Revision BoM"
+        comodel_name="mrp.bom", string="Draft Revision BoM",
+        copy=False, index="btree_not_null",
     )
     new_bom_revision = fields.Integer(
-        related="new_bom_id.version", readonly=False, string="Draft BoM Version"
+        string="Draft BoM Version", related="new_bom_id.version", readonly=False,
     )
-    current_bom_id = fields.Many2one("mrp.bom", string="Superseding Active BoM")
+    current_bom_id = fields.Many2one(
+        comodel_name="mrp.bom", string="Superseding Active BoM",
+    )
     bom_change_ids = fields.One2many(
-        "mrp.eco.bom.change",
-        "eco_id",
-        store=True,
-        compute="_compute_bom_change_ids",
-        string="BoM Changes",
+        comodel_name="mrp.eco.bom.change", inverse_name="eco_id",
+        string="BoM Changes", compute="_compute_bom_change_ids", store=True,
     )
     bom_change_ids_on_line = fields.One2many(
-        "mrp.eco.bom.change",
-        "eco_id",
+        comodel_name="mrp.eco.bom.change", inverse_name="eco_id",
+        string="Component Changes", compute="_compute_split_bom_changes",
         domain=[("bom_line_id", "!=", False)],
-        compute="_compute_split_bom_changes",
-        string="Component Changes",
     )
     bom_change_ids_on_byproduct = fields.One2many(
-        "mrp.eco.bom.change",
-        "eco_id",
+        comodel_name="mrp.eco.bom.change", inverse_name="eco_id",
+        string="By-Product Changes", compute="_compute_split_bom_changes",
         domain=[("byproduct_id", "!=", False)],
-        compute="_compute_split_bom_changes",
-        string="By-Product Changes",
     )
     bom_rebase_ids = fields.One2many(
-        "mrp.eco.bom.change", "rebase_id", string="Component Rebase"
+        comodel_name="mrp.eco.bom.change", inverse_name="rebase_id",
+        string="Component Rebase",
     )
     previous_change_ids = fields.One2many(
-        "mrp.eco.bom.change",
-        "eco_rebase_id",
-        store=True,
-        compute="_compute_previous_change_ids",
+        comodel_name="mrp.eco.bom.change", inverse_name="eco_rebase_id",
         string="Previous Eco Component Changes",
+        compute="_compute_previous_change_ids", store=True,
     )
     routing_change_ids = fields.One2many(
-        "mrp.eco.routing.change",
-        "eco_id",
-        store=True,
-        compute="_compute_routing_change_ids",
-        string="Routing Changes",
+        comodel_name="mrp.eco.routing.change", inverse_name="eco_id",
+        string="Routing Changes", compute="_compute_routing_change_ids", store=True,
     )
     currency_id = fields.Many2one(
-        "res.currency", related="company_id.currency_id", readonly=True, string="Currency"
+        comodel_name="res.currency", string="Currency",
+        related="company_id.currency_id", readonly=True,
     )
     total_cost = fields.Monetary(
-        compute="_compute_total_cost", currency_field="currency_id", string="Total Cost"
+        string="Total Cost", compute="_compute_total_cost", currency_field="currency_id",
     )
-    used_in_count = fields.Integer(compute="_compute_used_in_count", string="Used In Count")
+    used_in_count = fields.Integer(
+        string="Used In Count", compute="_compute_used_in_count",
+    )
     document_ids = fields.One2many(
-        "product.document", "res_id", domain=[("res_model", "=", "mrp.eco")], string="Documents"
+        comodel_name="product.document", inverse_name="res_id",
+        string="Documents", domain=[("res_model", "=", "mrp.eco")],
     )
-    document_count = fields.Integer(compute="_compute_document_count", string="Documents Count")
+    document_count = fields.Integer(
+        string="Documents Count", compute="_compute_document_count",
+    )
     displayed_image_id = fields.Many2one(
-        "product.document",
+        comodel_name="product.document", string="Cover Image",
         domain=(
             "[('res_model', '=', 'mrp.eco'), ('res_id', '=', id),"
             " ('mimetype', 'ilike', 'image')]"
         ),
-        string="Cover Image",
     )
     displayed_image_attachment_id = fields.Many2one(
-        "ir.attachment",
-        related="displayed_image_id.ir_attachment_id",
-        readonly=False,
-        string="Cover Attachment",
+        comodel_name="ir.attachment", string="Cover Attachment",
+        related="displayed_image_id.ir_attachment_id", readonly=False,
     )
-    color = fields.Integer(string="Color Index")
-    active = fields.Boolean(default=True, string="Active")
+    color = fields.Integer(
+        string="Color Index", default=0,
+    )
+    active = fields.Boolean(
+        string="Active", default=True,
+    )
 
     # ------------------------------------------------------------------
     # Onchange & Compute helpers
     # ------------------------------------------------------------------
 
     @api.onchange("type_id")
-    def _onchange_type_id(self):
+    def _onchange_type_id(self) -> None:
         for eco in self:
             if eco.type_id:
                 first_stage = self.env["mrp.eco.stage"].search(
@@ -286,7 +275,7 @@ class MrpEco(models.Model):
                     eco.stage_id = first_stage
 
     @api.onchange("product_tmpl_id")
-    def _onchange_product_tmpl_id(self):
+    def _onchange_product_tmpl_id(self) -> None:
         for eco in self:
             if eco.product_tmpl_id and not eco.bom_id:
                 matching_bom = self.env["mrp.bom"].search(
@@ -300,18 +289,18 @@ class MrpEco(models.Model):
                     eco.bom_id = matching_bom
 
     @api.onchange("bom_id")
-    def _onchange_bom_id(self):
+    def _onchange_bom_id(self) -> None:
         for eco in self:
             if eco.bom_id and not eco.product_tmpl_id:
                 eco.product_tmpl_id = eco.bom_id.product_tmpl_id
 
-    def _compute_show_eco_type(self):
+    def _compute_show_eco_type(self) -> None:
         has_multiple = self.env["mrp.eco.type"].search_count([]) > 1
         for eco in self:
             eco.show_eco_type = has_multiple
 
     @api.depends("product_tmpl_id", "company_id")
-    def _compute_bom_id_domain(self):
+    def _compute_bom_id_domain(self) -> None:
         bom_model = self.env["mrp.bom"]
         for eco in self:
             domain = []
@@ -324,7 +313,7 @@ class MrpEco(models.Model):
             eco.bom_id_domain = json.dumps(domain)
 
     @api.depends("stage_id", "approval_ids.status", "approval_ids.is_closed", "state", "active")
-    def _compute_user_approval_actions(self):
+    def _compute_user_approval_actions(self) -> None:
         uid = self.env.uid
         for eco in self:
             if eco.state == "done" or not eco.active or not eco.stage_id:
@@ -353,13 +342,10 @@ class MrpEco(models.Model):
             eco.user_can_reject = can_reject
 
     @api.depends(
-        "stage_id",
-        "approval_ids.is_approved",
-        "approval_ids.is_rejected",
-        "approval_ids.is_closed",
-        "approval_ids.status",
+        "stage_id", "approval_ids.is_approved", "approval_ids.is_rejected",
+        "approval_ids.is_closed", "approval_ids.status",
     )
-    def _compute_kanban_state(self):
+    def _compute_kanban_state(self) -> None:
         for eco in self:
             open_approvals = eco.approval_ids.filtered(
                 lambda a, st=eco.stage_id: not a.is_closed and a.template_stage_id == st
@@ -373,8 +359,8 @@ class MrpEco(models.Model):
             else:
                 eco.kanban_state = "normal"
 
-    @api.depends("kanban_state", "legend_normal", "legend_blocked", "legend_done")
-    def _compute_kanban_state_label(self):
+    @api.depends("legend_normal", "legend_blocked", "legend_done", "kanban_state")
+    def _compute_kanban_state_label(self) -> None:
         for eco in self:
             if eco.kanban_state == "done":
                 eco.kanban_state_label = eco.legend_done
@@ -384,13 +370,10 @@ class MrpEco(models.Model):
                 eco.kanban_state_label = eco.legend_normal
 
     @api.depends(
-        "stage_id",
-        "stage_id.approval_template_ids",
-        "stage_id.allow_apply_change",
-        "kanban_state",
-        "state",
+        "stage_id", "stage_id.approval_template_ids",
+        "stage_id.allow_apply_change", "kanban_state", "state",
     )
-    def _compute_stage_permissions(self):
+    def _compute_stage_permissions(self) -> None:
         for eco in self:
             has_templates = bool(eco.stage_id.approval_template_ids)
             eco.allow_change_kanban_state = not has_templates
@@ -402,7 +385,7 @@ class MrpEco(models.Model):
                 eco.stage_id.allow_apply_change and eco.state in ("confirmed", "progress")
             )
 
-    def _compute_document_count(self):
+    def _compute_document_count(self) -> None:
         doc_model = self.env["product.document"].sudo()
         counts = dict(
             doc_model._read_group(
@@ -450,7 +433,7 @@ class MrpEco(models.Model):
         )
 
     @api.depends("product_tmpl_id")
-    def _compute_used_in_count(self):
+    def _compute_used_in_count(self) -> None:
         for eco in self:
             if not eco.product_tmpl_id:
                 eco.used_in_count = 0
@@ -459,17 +442,16 @@ class MrpEco(models.Model):
             eco.used_in_count = len(parent_tmpls)
 
     @api.depends("bom_change_ids", "bom_change_ids.bom_line_id", "bom_change_ids.byproduct_id")
-    def _compute_split_bom_changes(self):
+    def _compute_split_bom_changes(self) -> None:
         for eco in self:
             eco.bom_change_ids_on_line = eco.bom_change_ids.filtered("bom_line_id")
             eco.bom_change_ids_on_byproduct = eco.bom_change_ids.filtered("byproduct_id")
 
     @api.depends(
-        "bom_change_ids.cost_computed",
-        "bom_change_ids.bom_line_id",
+        "bom_change_ids.cost_computed", "bom_change_ids.bom_line_id",
         "routing_change_ids.cost_computed",
     )
-    def _compute_total_cost(self):
+    def _compute_total_cost(self) -> None:
         for eco in self:
             comp_delta = sum(eco.bom_change_ids_on_line.mapped("cost_computed"))
             op_delta = sum(eco.routing_change_ids.mapped("cost_computed"))
@@ -571,39 +553,27 @@ class MrpEco(models.Model):
         return []
 
     @api.depends(
-        "state",
-        "bom_id",
-        "new_bom_id",
-        "bom_id.bom_line_ids",
-        "bom_id.bom_line_ids.product_id",
-        "bom_id.bom_line_ids.product_qty",
-        "bom_id.bom_line_ids.uom_id",
-        "bom_id.bom_line_ids.operation_id",
-        "bom_id.bom_line_ids.operation_id.name",
-        "bom_id.bom_line_ids.bom_product_template_attribute_value_ids",
-        "new_bom_id.bom_line_ids",
-        "new_bom_id.bom_line_ids.product_id",
-        "new_bom_id.bom_line_ids.product_qty",
-        "new_bom_id.bom_line_ids.uom_id",
-        "new_bom_id.bom_line_ids.operation_id",
-        "new_bom_id.bom_line_ids.operation_id.name",
-        "new_bom_id.bom_line_ids.bom_product_template_attribute_value_ids",
-        "bom_id.byproduct_ids",
-        "bom_id.byproduct_ids.product_id",
-        "bom_id.byproduct_ids.product_qty",
-        "bom_id.byproduct_ids.uom_id",
-        "bom_id.byproduct_ids.operation_id",
-        "bom_id.byproduct_ids.operation_id.name",
-        "bom_id.byproduct_ids.bom_product_template_attribute_value_ids",
-        "new_bom_id.byproduct_ids",
-        "new_bom_id.byproduct_ids.product_id",
-        "new_bom_id.byproduct_ids.product_qty",
-        "new_bom_id.byproduct_ids.uom_id",
-        "new_bom_id.byproduct_ids.operation_id",
+        "bom_id", "bom_id.bom_line_ids", "bom_id.bom_line_ids.product_id",
+        "bom_id.bom_line_ids.product_qty", "bom_id.bom_line_ids.uom_id",
+        "bom_id.bom_line_ids.operation_id", "bom_id.bom_line_ids.operation_id.name",
+        "state", "bom_id.bom_line_ids.bom_product_template_attribute_value_ids",
+        "new_bom_id", "new_bom_id.bom_line_ids.bom_product_template_attribute_value_ids",
+        "new_bom_id.bom_line_ids", "new_bom_id.bom_line_ids.product_id",
+        "new_bom_id.bom_line_ids.product_qty", "new_bom_id.bom_line_ids.uom_id",
+        "new_bom_id.bom_line_ids.operation_id", "new_bom_id.bom_line_ids.operation_id.name",
+        "bom_id.byproduct_ids", "bom_id.byproduct_ids.product_id",
+        "bom_id.byproduct_ids.product_qty", "bom_id.byproduct_ids.uom_id",
+        "bom_id.byproduct_ids.operation_id", "bom_id.byproduct_ids.operation_id.name",
+        "new_bom_id.byproduct_ids", "bom_id.byproduct_ids.bom_product_template_attribute_value_ids",
+        "new_bom_id.byproduct_ids.product_id", "new_bom_id.byproduct_ids.uom_id",
+        "new_bom_id.byproduct_ids.product_qty", "new_bom_id.byproduct_ids.operation_id",
         "new_bom_id.byproduct_ids.operation_id.name",
-        "new_bom_id.byproduct_ids.bom_product_template_attribute_value_ids",
+        (
+            "new_bom_id.byproduct_ids."
+            "bom_product_template_attribute_value_ids"
+        ),
     )
-    def _compute_bom_change_ids(self):
+    def _compute_bom_change_ids(self) -> None:
         for eco in self:
             if eco.state == "done":
                 continue
@@ -613,24 +583,16 @@ class MrpEco(models.Model):
                 eco.bom_change_ids = [Command.clear()]
 
     @api.depends(
-        "bom_id",
-        "current_bom_id",
-        "bom_id.bom_line_ids.product_id",
-        "bom_id.bom_line_ids.product_qty",
-        "bom_id.bom_line_ids.uom_id",
-        "bom_id.bom_line_ids.operation_id",
-        "current_bom_id.bom_line_ids.product_id",
-        "current_bom_id.bom_line_ids.product_qty",
-        "current_bom_id.bom_line_ids.uom_id",
-        "current_bom_id.bom_line_ids.operation_id",
-        "bom_id.byproduct_ids.product_id",
-        "bom_id.byproduct_ids.product_qty",
-        "bom_id.byproduct_ids.uom_id",
-        "current_bom_id.byproduct_ids.product_id",
-        "current_bom_id.byproduct_ids.product_qty",
-        "current_bom_id.byproduct_ids.uom_id",
+        "bom_id", "current_bom_id",
+        "bom_id.bom_line_ids.product_id", "bom_id.bom_line_ids.product_qty",
+        "bom_id.bom_line_ids.uom_id", "bom_id.bom_line_ids.operation_id",
+        "current_bom_id.bom_line_ids.product_id", "current_bom_id.bom_line_ids.product_qty",
+        "current_bom_id.bom_line_ids.uom_id", "current_bom_id.bom_line_ids.operation_id",
+        "bom_id.byproduct_ids.product_id", "bom_id.byproduct_ids.product_qty",
+        "bom_id.byproduct_ids.uom_id", "current_bom_id.byproduct_ids.product_id",
+        "current_bom_id.byproduct_ids.product_qty", "current_bom_id.byproduct_ids.uom_id",
     )
-    def _compute_previous_change_ids(self):
+    def _compute_previous_change_ids(self) -> None:
         for eco in self:
             if eco.bom_id and eco.current_bom_id and eco.bom_id != eco.current_bom_id:
                 eco.previous_change_ids = eco._get_difference_bom_lines(
@@ -640,25 +602,17 @@ class MrpEco(models.Model):
                 eco.previous_change_ids = [Command.clear()]
 
     @api.depends(
-        "state",
-        "bom_id",
-        "new_bom_id",
-        "bom_id.operation_ids",
-        "bom_id.operation_ids.name",
-        "bom_id.operation_ids.workcenter_id",
-        "bom_id.operation_ids.time_mode",
-        "bom_id.operation_ids.time_mode_batch",
-        "bom_id.operation_ids.time_cycle_manual",
-        "bom_id.operation_ids.bom_product_template_attribute_value_ids",
-        "new_bom_id.operation_ids",
-        "new_bom_id.operation_ids.name",
-        "new_bom_id.operation_ids.workcenter_id",
-        "new_bom_id.operation_ids.time_mode",
-        "new_bom_id.operation_ids.time_mode_batch",
+        "state", "bom_id", "new_bom_id",
+        "bom_id.operation_ids", "bom_id.operation_ids.name",
+        "bom_id.operation_ids.workcenter_id", "bom_id.operation_ids.time_mode",
+        "bom_id.operation_ids.time_mode_batch", "bom_id.operation_ids.time_cycle_manual",
+        "bom_id.operation_ids.bom_product_template_attribute_value_ids", "new_bom_id.operation_ids",
+        "new_bom_id.operation_ids.name", "new_bom_id.operation_ids.workcenter_id",
+        "new_bom_id.operation_ids.time_mode", "new_bom_id.operation_ids.time_mode_batch",
         "new_bom_id.operation_ids.time_cycle_manual",
         "new_bom_id.operation_ids.bom_product_template_attribute_value_ids",
     )
-    def _compute_routing_change_ids(self):
+    def _compute_routing_change_ids(self) -> None:
         mode_labels = dict(
             self.env["mrp.routing.workcenter"]._fields["time_mode"]._description_selection(self.env)
         )
@@ -935,11 +889,11 @@ class MrpEco(models.Model):
                     subtype_xmlid="mail.mt_comment",
                 )
 
-    def approve(self):
+    def approve(self) -> bool:
         self._record_user_decision("approved")
         return True
 
-    def reject(self):
+    def reject(self) -> bool:
         self._record_user_decision("rejected")
         return True
 
@@ -1006,7 +960,7 @@ class MrpEco(models.Model):
                 }
             )
 
-    def action_new_revision(self):
+    def action_new_revision(self) -> bool:
         for eco in self:
             if not eco.product_tmpl_id:
                 raise UserError(
@@ -1163,7 +1117,7 @@ class MrpEco(models.Model):
             else:
                 target_line.with_context(plm_skip_rebase=True).write({"product_qty": remaining})
 
-    def apply_rebase(self):
+    def apply_rebase(self) -> bool:
         for eco in self:
             pending_changes = eco.bom_rebase_ids | eco.previous_change_ids
             if not eco.new_bom_id:
@@ -1202,7 +1156,7 @@ class MrpEco(models.Model):
             )
         return True
 
-    def conflict_resolve(self):
+    def conflict_resolve(self) -> bool:
         for eco in self:
             if eco.current_bom_id and eco.new_bom_id:
                 latest_bom = eco.current_bom_id
@@ -1225,7 +1179,16 @@ class MrpEco(models.Model):
             )
         return True
 
-    def open_wizard(self):
+    def _build_window_action(self, title: str, res_model: str, view_mode: str, **extra) -> dict:
+        payload = {
+            "name": title, "type": "ir.actions.act_window",
+            "res_model": res_model, "view_mode": view_mode,
+            "target": extra.pop("target", "current"),
+        }
+        payload.update(extra)
+        return payload
+
+    def open_wizard(self) -> dict:
         self.ensure_one()
         parent_tmpls, parent_boms = self._collect_parent_assemblies()
         wizard = self.env["mrp.eco.update.product.version"].create(
@@ -1237,17 +1200,16 @@ class MrpEco(models.Model):
                 "used_in_bom_ids": [Command.set(parent_boms.ids)],
             }
         )
-        return {
-            "name": self.env._("Update Versions"),
-            "type": "ir.actions.act_window",
-            "res_model": "mrp.eco.update.product.version",
-            "res_id": wizard.id,
-            "view_mode": "form",
-            "views": [(False, "form")],
-            "target": "new",
-        }
+        return self._build_window_action(
+            self.env._("Update Versions"),
+            "mrp.eco.update.product.version",
+            "form",
+            res_id=wizard.id,
+            views=[(False, "form")],
+            target="new",
+        )
 
-    def _set_cost(self):
+    def _set_cost(self) -> None:
         for eco in self:
             for line in eco.bom_change_ids:
                 line.cost = line.cost_computed
@@ -1292,7 +1254,7 @@ class MrpEco(models.Model):
                     }
                 )
 
-    def action_apply(self):
+    def action_apply(self) -> bool | dict:
         self._check_company()
         pending_attention = self.env["mrp.eco"]
 
@@ -1322,36 +1284,28 @@ class MrpEco(models.Model):
             eco.with_context(plm_skip_stage_guard=True).write(update_vals)
 
         if pending_attention:
-            action = {
-                "name": self.env._("ECOs Requiring Attention"),
-                "type": "ir.actions.act_window",
-                "res_model": "mrp.eco",
-                "target": "current",
-            }
             if len(pending_attention) == 1:
-                action.update(
-                    {
-                        "view_mode": "form",
-                        "views": [(False, "form")],
-                        "res_id": pending_attention.id,
-                    }
+                return self._build_window_action(
+                    self.env._("ECOs Requiring Attention"),
+                    "mrp.eco",
+                    "form",
+                    views=[(False, "form")],
+                    res_id=pending_attention.id,
                 )
-            else:
-                action.update(
-                    {
-                        "view_mode": "list,form",
-                        "views": [(False, "list"), (False, "form")],
-                        "domain": [("id", "in", pending_attention.ids)],
-                    }
-                )
-            return action
+            return self._build_window_action(
+                self.env._("ECOs Requiring Attention"),
+                "mrp.eco",
+                "list,form",
+                views=[(False, "list"), (False, "form")],
+                domain=[("id", "in", pending_attention.ids)],
+            )
         return True
 
     # ------------------------------------------------------------------
     # Smart-Button Window Actions
     # ------------------------------------------------------------------
 
-    def action_see_attachments(self):
+    def action_see_attachments(self) -> dict:
         self.ensure_one()
         is_readonly = self.state == "done"
         kanban_xmlid = (
@@ -1362,16 +1316,14 @@ class MrpEco(models.Model):
         kanban_view = self.env.ref(kanban_xmlid)
         form_view = self.env.ref("product.product_document_form")
         search_view = self.env.ref("product.product_document_search")
-        return {
-            "name": self.env._("Attachments"),
-            "type": "ir.actions.act_window",
-            "res_model": "product.document",
-            "domain": [("res_model", "=", "mrp.eco"), ("res_id", "=", self.id)],
-            "view_mode": "kanban,form",
-            "views": [(kanban_view.id, "kanban"), (form_view.id, "form")],
-            "search_view_id": search_view.id,
-            "target": "current",
-            "context": {
+        return self._build_window_action(
+            self.env._("Attachments"),
+            "product.document",
+            "kanban,form",
+            domain=[("res_model", "=", "mrp.eco"), ("res_id", "=", self.id)],
+            views=[(kanban_view.id, "kanban"), (form_view.id, "form")],
+            search_view_id=search_view.id,
+            context={
                 "default_res_model": "mrp.eco",
                 "default_res_id": self.id,
                 "search_default_all": 1,
@@ -1379,65 +1331,57 @@ class MrpEco(models.Model):
                 "edit": not is_readonly,
                 "delete": not is_readonly,
             },
-        }
+        )
 
-    def open_new_bom(self):
+    def open_new_bom(self) -> dict:
         self.ensure_one()
-        return {
-            "name": self.env._("Revision BoM"),
-            "type": "ir.actions.act_window",
-            "res_model": "mrp.bom",
-            "res_id": self.new_bom_id.id,
-            "view_mode": "form",
-            "views": [(False, "form")],
-            "target": "current",
-            "context": {
+        return self._build_window_action(
+            self.env._("Revision BoM"),
+            "mrp.bom",
+            "form",
+            res_id=self.new_bom_id.id,
+            views=[(False, "form")],
+            context={
                 "from_eco": True,
                 "active_test": False,
                 "create": False,
                 "edit": self.state != "done",
                 "delete": False,
             },
-        }
+        )
 
-    def action_compare_boms(self):
+    def action_compare_boms(self) -> dict:
         self.ensure_one()
         bom_ids = [b.id for b in (self.bom_id, self.new_bom_id) if b]
         pivot_view = self.env.ref("mrp.mrp_bom_line_view_pivot")
         list_view = self.env.ref("mrp.mrp_bom_line_view_list")
-        return {
-            "name": self.env._("BoM Lines"),
-            "type": "ir.actions.act_window",
-            "res_model": "mrp.bom.line",
-            "view_mode": "pivot,list",
-            "views": [(pivot_view.id, "pivot"), (list_view.id, "list")],
-            "domain": [("bom_id", "in", bom_ids)],
-            "context": {"active_test": False},
-            "target": "current",
-        }
+        return self._build_window_action(
+            self.env._("BoM Lines"),
+            "mrp.bom.line",
+            "pivot,list",
+            views=[(pivot_view.id, "pivot"), (list_view.id, "list")],
+            domain=[("bom_id", "in", bom_ids)],
+            context={"active_test": False},
+        )
 
-    def action_open_used_in_products(self):
+    def action_open_used_in_products(self) -> dict:
         self.ensure_one()
         parent_tmpls, _parent_boms = self._collect_parent_assemblies()
         used_in_list = self.env.ref("mrp_plm.product_template_tree_view_used_in")
-        return {
-            "name": self.env._("Products"),
-            "type": "ir.actions.act_window",
-            "res_model": "product.template",
-            "view_mode": "list,kanban,form",
-            "views": [(used_in_list.id, "list"), (False, "kanban"), (False, "form")],
-            "domain": [("id", "in", parent_tmpls.ids)],
-            "target": "current",
-        }
+        return self._build_window_action(
+            self.env._("Products"),
+            "product.template",
+            "list,kanban,form",
+            views=[(used_in_list.id, "list"), (False, "kanban"), (False, "form")],
+            domain=[("id", "in", parent_tmpls.ids)],
+        )
 
-    def action_open_production(self):
+    def action_open_production(self) -> dict:
         self.ensure_one()
-        return {
-            "name": self.env._("Manufacturing Order"),
-            "type": "ir.actions.act_window",
-            "res_model": "mrp.production",
-            "res_id": self.production_id.id,
-            "view_mode": "form",
-            "views": [(False, "form")],
-            "target": "current",
-        }
+        return self._build_window_action(
+            self.env._("Manufacturing Order"),
+            "mrp.production",
+            "form",
+            res_id=self.production_id.id,
+            views=[(False, "form")],
+        )

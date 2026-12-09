@@ -3,62 +3,108 @@
 <odoo>
     <data noupdate="1">
         <!-- Global sequential reference numbering for ECO records -->
-        <record id="seq_eco" model="ir.sequence">
-            <field name="padding" eval="4"/>
-            <field name="prefix">ECO</field>
-            <field name="company_id" eval="False"/>
-            <field name="name">Engineering Change Order</field>
-            <field name="code">mrp.eco</field>
+        <record
+            model="ir.sequence" id="seq_eco">
+            <field
+                eval="4" name="padding"/>
+            <field
+                name="prefix">ECO</field>
+            <field
+                eval="False" name="company_id"/>
+            <field
+                name="name">Engineering Change Order</field>
+            <field
+                name="code">mrp.eco</field>
         </record>
 
         <!-- Default ECO classification types -->
-        <record id="ecotype_product_revision" model="mrp.eco.type">
-            <field name="color" eval="1"/>
-            <field name="name">Product Revision</field>
-            <field name="sequence" eval="10"/>
+        <record
+            model="mrp.eco.type" id="ecotype_product_revision">
+            <field
+                eval="1" name="color"/>
+            <field
+                name="name">Product Revision</field>
+            <field
+                eval="10" name="sequence"/>
         </record>
 
-        <record id="ecotype_new_product_introduction" model="mrp.eco.type">
-            <field name="color" eval="1"/>
-            <field name="name">New Product Introduction</field>
-            <field name="sequence" eval="20"/>
+        <record
+            model="mrp.eco.type" id="ecotype_new_product_introduction">
+            <field
+                eval="1" name="color"/>
+            <field
+                name="name">New Product Introduction</field>
+            <field
+                eval="20" name="sequence"/>
         </record>
 
         <!-- Default four-stage engineering change pipeline shared by both types -->
-        <record id="ecostage_bom_update_new" model="mrp.eco.stage">
-            <field name="type_ids" eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"/>
-            <field name="sequence" eval="10"/>
-            <field name="name">New</field>
-            <field name="final_stage" eval="False"/>
-            <field name="allow_apply_change" eval="False"/>
-            <field name="folded" eval="False"/>
+        <record
+            model="mrp.eco.stage" id="ecostage_bom_update_new">
+            <field
+                eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"
+                name="type_ids"/>
+            <field
+                eval="10" name="sequence"/>
+            <field
+                name="name">New</field>
+            <field
+                eval="False" name="final_stage"/>
+            <field
+                eval="False" name="allow_apply_change"/>
+            <field
+                eval="False" name="folded"/>
         </record>
 
-        <record id="ecostage_bom_update_progress" model="mrp.eco.stage">
-            <field name="type_ids" eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"/>
-            <field name="sequence" eval="20"/>
-            <field name="name">In Progress</field>
-            <field name="final_stage" eval="False"/>
-            <field name="allow_apply_change" eval="False"/>
-            <field name="folded" eval="False"/>
+        <record
+            model="mrp.eco.stage" id="ecostage_bom_update_progress">
+            <field
+                eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"
+                name="type_ids"/>
+            <field
+                eval="20" name="sequence"/>
+            <field
+                name="name">In Progress</field>
+            <field
+                eval="False" name="final_stage"/>
+            <field
+                eval="False" name="allow_apply_change"/>
+            <field
+                eval="False" name="folded"/>
         </record>
 
-        <record id="ecostage_bom_update_validated" model="mrp.eco.stage">
-            <field name="type_ids" eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"/>
-            <field name="sequence" eval="30"/>
-            <field name="name">Validated</field>
-            <field name="final_stage" eval="False"/>
-            <field name="allow_apply_change" eval="True"/>
-            <field name="folded" eval="False"/>
+        <record
+            model="mrp.eco.stage" id="ecostage_bom_update_validated">
+            <field
+                eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"
+                name="type_ids"/>
+            <field
+                eval="30" name="sequence"/>
+            <field
+                name="name">Validated</field>
+            <field
+                eval="False" name="final_stage"/>
+            <field
+                eval="True" name="allow_apply_change"/>
+            <field
+                eval="False" name="folded"/>
         </record>
 
-        <record id="ecostage_bom_update_effective" model="mrp.eco.stage">
-            <field name="type_ids" eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"/>
-            <field name="sequence" eval="40"/>
-            <field name="name">Effective</field>
-            <field name="final_stage" eval="True"/>
-            <field name="allow_apply_change" eval="True"/>
-            <field name="folded" eval="True"/>
+        <record
+            model="mrp.eco.stage" id="ecostage_bom_update_effective">
+            <field
+                eval="[Command.set([ref('ecotype_product_revision'), ref('ecotype_new_product_introduction')])]"
+                name="type_ids"/>
+            <field
+                eval="40" name="sequence"/>
+            <field
+                name="name">Effective</field>
+            <field
+                eval="True" name="final_stage"/>
+            <field
+                eval="True" name="allow_apply_change"/>
+            <field
+                eval="True" name="folded"/>
         </record>
     </data>
 </odoo>

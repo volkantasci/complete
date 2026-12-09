@@ -1,13 +1,20 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.actions.report" id="action_mrp_eco_report">
-        <field name="name">ECO Changes Summary</field>
-        <field name="model">mrp.eco</field>
-        <field name="report_type">qweb-html</field>
-        <field name="report_name">mrp_plm.eco_changes</field>
-        <field ref="model_mrp_eco" name="binding_model_id"/>
-        <field name="binding_type">report</field>
+    <record
+        model="ir.actions.report" id="action_mrp_eco_report">
+        <field
+            name="name">ECO Changes Summary</field>
+        <field
+            name="model">mrp.eco</field>
+        <field
+            name="report_type">qweb-html</field>
+        <field
+            name="report_name">mrp_plm.eco_changes</field>
+        <field
+            ref="model_mrp_eco" name="binding_model_id"/>
+        <field
+            name="binding_type">report</field>
     </record>
 
     <template id="eco_changes">

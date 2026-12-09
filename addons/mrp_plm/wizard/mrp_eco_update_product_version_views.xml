@@ -1,16 +1,24 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.ui.view" id="mrp_eco_update_product_version_form">
-        <field name="name">mrp.eco.update.product.version.form</field>
-        <field name="model">mrp.eco.update.product.version</field>
+    <record
+        model="ir.ui.view" id="mrp_eco_update_product_version_form">
+        <field
+            name="name">complete.plm.eco.update.product.version.form</field>
+        <field
+            name="model">mrp.eco.update.product.version</field>
         <field name="arch" type="xml">
             <form string="Update Versions">
-                <field invisible="1" name="eco_id"/>
-                <field invisible="1" name="product_tmpl_id"/>
-                <field invisible="1" name="bom_id"/>
-                <field invisible="1" name="used_in_product_tmpl_ids"/>
-                <field invisible="1" name="used_in_bom_ids"/>
+                <field
+                    invisible="1" name="eco_id"/>
+                <field
+                    invisible="1" name="product_tmpl_id"/>
+                <field
+                    invisible="1" name="bom_id"/>
+                <field
+                    invisible="1" name="used_in_product_tmpl_ids"/>
+                <field
+                    invisible="1" name="used_in_bom_ids"/>
                 <p class="text-muted mb-3">
                     Choose which version counters should increment before activating this change order:
                 </p>

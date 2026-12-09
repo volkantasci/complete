@@ -1,21 +1,35 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.ui.view" id="product_document_kanban_plm">
-        <field name="name">product.document.kanban.plm</field>
-        <field name="model">product.document</field>
+    <record
+        model="ir.ui.view" id="product_document_kanban_plm">
+        <field
+            name="name">complete.plm.product.document.kanban</field>
+        <field
+            name="model">product.document</field>
         <field name="arch" type="xml">
-            <kanban can_open="0" js_class="product_documents_kanban">
-                <field name="sequence" widget="handle"/>
-                <field name="ir_attachment_id"/>
-                <field name="mimetype"/>
-                <field name="type"/>
-                <field name="name"/>
-                <field name="active"/>
-                <field name="res_model"/>
-                <field name="origin_attachment_id"/>
-                <field name="origin_res_model"/>
-                <field name="origin_res_name"/>
+            <kanban
+                can_open="0" js_class="product_documents_kanban">
+                <field
+                    widget="handle" name="sequence"/>
+                <field
+                    name="ir_attachment_id"/>
+                <field
+                    name="mimetype"/>
+                <field
+                    name="type"/>
+                <field
+                    name="name"/>
+                <field
+                    name="active"/>
+                <field
+                    name="res_model"/>
+                <field
+                    name="origin_attachment_id"/>
+                <field
+                    name="origin_res_model"/>
+                <field
+                    name="origin_res_name"/>
                 <templates>
                     <t t-name="menu">
                         <a
@@ -109,19 +123,31 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="product_document_kanban_plm_readonly">
-        <field name="name">product.document.kanban.plm.readonly</field>
-        <field name="model">product.document</field>
+    <record
+        model="ir.ui.view" id="product_document_kanban_plm_readonly">
+        <field
+            name="name">complete.plm.product.document.kanban.readonly</field>
+        <field
+            name="model">product.document</field>
         <field name="arch" type="xml">
-            <kanban can_open="0" create="0" delete="0" edit="0">
-                <field name="ir_attachment_id"/>
-                <field name="mimetype"/>
-                <field name="type"/>
-                <field name="name"/>
-                <field name="active"/>
-                <field name="origin_attachment_id"/>
-                <field name="origin_res_model"/>
-                <field name="origin_res_name"/>
+            <kanban
+                can_open="0" create="0" delete="0" edit="0">
+                <field
+                    name="ir_attachment_id"/>
+                <field
+                    name="mimetype"/>
+                <field
+                    name="type"/>
+                <field
+                    name="name"/>
+                <field
+                    name="active"/>
+                <field
+                    name="origin_attachment_id"/>
+                <field
+                    name="origin_res_model"/>
+                <field
+                    name="origin_res_name"/>
                 <templates>
                     <t t-name="menu">
                         <a
