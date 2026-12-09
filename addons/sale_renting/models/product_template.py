@@ -20,31 +20,35 @@ from .periodicity import (
 )
 
 
+def _strip_tz_as_utc(moment: datetime) -> datetime:
+    return moment.astimezone(UTC).replace(tzinfo=None)
+
+
 class RentingProductTemplate(models.Model):
     _inherit = "product.template"
 
     rent_periodicity = fields.Selection(
-        selection=PERIODICITY_CHOICES,
-        string="Periodicity",
         help="Enable renting on this product and pick the unit used to calculate rental rates.",
+        string="Periodicity",
+        selection=PERIODICITY_CHOICES,
     )
     pickup_time = fields.Float(
-        string="Pickup",
-        default=0.0,
         help="Default collection clock hour (24-hour scale) for non-hourly rentals.",
+        default=0.0,
+        string="Pickup",
     )
     return_time = fields.Float(
-        string="Return",
-        default=0.0,
         help="Default return clock hour (24-hour scale) for non-hourly rentals.",
+        default=0.0,
+        string="Return",
     )
     qty_in_rent = fields.Float(
-        string="In Rental",
         compute="_compute_qty_in_rent",
+        string="In Rental",
     )
     display_price = fields.Char(
-        string="Rental Rate",
         compute="_compute_display_price",
+        string="Rental Rate",
     )
 
     _check_24h_pickup_and_return_time = models.Constraint(
@@ -56,152 +60,121 @@ class RentingProductTemplate(models.Model):
         "For nightly rentals, the pickup hour cannot be earlier than the return hour.",
     )
 
-    @api.constrains("type", "rent_periodicity", "combo_ids")
+    @api.constrains("combo_ids", "rent_periodicity", "type")
     def _check_rental_combo_ids(self) -> None:
-        for tmpl in self:
-            if tmpl.type != "combo" or not tmpl.rent_periodicity:
-                continue
-            child_items = tmpl.combo_ids.mapped("combo_item_ids.product_id")
-            expected = tmpl.rent_periodicity
-            mismatch = child_items.filtered(
-                lambda prod, unit=expected: prod.rent_periodicity != unit
-            )
-            if mismatch:
+        for item in self.filtered(lambda r: r.type == "combo" and r.rent_periodicity):
+            unit = item.rent_periodicity
+            members = item.combo_ids.mapped("combo_item_ids.product_id")
+            if members.filtered(lambda prod, expected=unit: prod.rent_periodicity != expected):
                 raise ValidationError(
                     self.env._(
                         "Every item belonging to rental combo '%(combo)s' must share its "
                         "billing periodicity (%(unit)s).",
-                        combo=tmpl.display_name,
-                        unit=localized_unit_label(self.env, tmpl.rent_periodicity, plural=True),
+                        combo=item.display_name,
+                        unit=localized_unit_label(self.env, unit, plural=True),
                     )
                 )
 
     @api.onchange("rent_periodicity")
     def _onchange_rent_periodicity(self) -> None:
-        for tmpl in self:
-            unit = tmpl.rent_periodicity
-            if unit == "nights" and tmpl.pickup_time < tmpl.return_time:
-                tmpl.pickup_time, tmpl.return_time = tmpl.return_time, tmpl.pickup_time
-            elif unit in ("days", "weeks") and tmpl.pickup_time > tmpl.return_time:
-                tmpl.pickup_time, tmpl.return_time = tmpl.return_time, tmpl.pickup_time
+        for item in self:
+            unit = item.rent_periodicity
+            invert_night = unit == "nights" and item.pickup_time < item.return_time
+            invert_day = unit in ("days", "weeks") and item.pickup_time > item.return_time
+            if invert_night or invert_day:
+                item.pickup_time, item.return_time = item.return_time, item.pickup_time
 
-    @api.depends("rent_periodicity", "product_variant_ids.qty_in_rent")
+    @api.depends("product_variant_ids.qty_in_rent", "rent_periodicity")
     def _compute_qty_in_rent(self) -> None:
-        for tmpl in self:
-            if not tmpl.rent_periodicity:
-                tmpl.qty_in_rent = 0.0
-            else:
-                tmpl.qty_in_rent = sum(tmpl.product_variant_ids.mapped("qty_in_rent"))
+        for item in self:
+            item.qty_in_rent = (
+                sum(item.product_variant_ids.mapped("qty_in_rent"))
+                if item.rent_periodicity
+                else 0.0
+            )
 
-    @api.depends("list_price", "currency_id", "rent_periodicity")
+    @api.depends("rent_periodicity", "currency_id", "list_price")
     def _compute_display_price(self) -> None:
-        for tmpl in self:
-            if not tmpl.rent_periodicity:
-                tmpl.display_price = ""
+        for item in self:
+            if not item.rent_periodicity:
+                item.display_price = ""
                 continue
-            unit_text = localized_unit_label(self.env, tmpl.rent_periodicity, plural=False)
-            formatted = format_amount(self.env, tmpl.list_price, tmpl.currency_id)
-            tmpl.display_price = f"{formatted} / {unit_text}"
+            suffix = localized_unit_label(self.env, item.rent_periodicity, plural=False)
+            price_str = format_amount(self.env, item.list_price, item.currency_id)
+            item.display_price = f"{price_str} / {suffix}"
 
     @api.depends_context("show_rental_tag")
     def _compute_display_name(self) -> None:
         super()._compute_display_name()
         if not self.env.context.get("show_rental_tag"):
             return
-        tag = self.env._("Rental")
-        for tmpl in self:
-            if tmpl.rent_periodicity and tmpl.display_name:
-                tmpl.display_name = f"{tmpl.display_name} ({tag})"
+        badge = self.env._("Rental")
+        for item in self.filtered(lambda r: r.rent_periodicity and r.display_name):
+            item.display_name = f"{item.display_name} ({badge})"
 
     @api.model
     def _get_incompatible_types(self) -> list[str]:
         return ["rent_periodicity", *super()._get_incompatible_types()]
 
     def _has_multiple_uoms(self) -> bool:
-        if any(tmpl.rent_periodicity for tmpl in self):
-            return False
-        return super()._has_multiple_uoms()
+        return False if any(self.mapped("rent_periodicity")) else super()._has_multiple_uoms()
 
     def _get_rental_period_count(self, start_dt: datetime, end_dt: datetime) -> int:
         self.ensure_one()
         return count_billing_periods(self.rent_periodicity, start_dt, end_dt)
 
     def _default_span_delta(self) -> timedelta:
-        same_day = self.pickup_time < self.return_time
-        unit = self.rent_periodicity
-        if unit == "days":
-            return timedelta(days=0 if same_day else 1)
-        if unit == "nights":
-            return timedelta(days=1)
-        if unit == "weeks":
-            return timedelta(days=6 if same_day else 7)
-        return timedelta(hours=1)
+        intra_day = self.pickup_time < self.return_time
+        spans = {
+            "days": timedelta(days=0 if intra_day else 1),
+            "nights": timedelta(days=1),
+            "weeks": timedelta(days=6 if intra_day else 7),
+        }
+        return spans.get(self.rent_periodicity, timedelta(hours=1))
 
     def _get_default_rental_dates(self, tz: str | None = None) -> tuple[datetime, datetime]:
         """Compute naive UTC default pickup and return datetimes on the company calendar."""
         self.ensure_one()
         zone = resolve_zone(tz or self.env.user.tz)
-        calendar = (
-            self.env.company.rental_resource_calendar_id
-            or self.env.company.resource_calendar_id
-        )
-        base_local = (
+        company = self.env.company
+        cal = company.rental_resource_calendar_id or company.resource_calendar_id
+        anchor = (
             fields.Datetime.now()
             .replace(minute=0, second=0, microsecond=0, tzinfo=UTC)
             .astimezone(zone)
         )
-        hourly = not self.rent_periodicity or self.rent_periodicity == "hours"
-        initial_probe = base_local + (timedelta(hours=1) if hourly else timedelta(days=1))
-        snapped_start = snap_working_moment(calendar, initial_probe)
-        if hourly:
-            start_local = snapped_start
-            end_local = snap_working_moment(calendar, start_local + timedelta(hours=1))
-        else:
-            start_local = apply_clock_hour(snapped_start, self.pickup_time)
-            span = self._default_span_delta()
-            if span == timedelta(0):
-                end_local = apply_clock_hour(start_local, self.return_time)
-            else:
-                end_probe = apply_clock_hour(start_local + span, self.return_time)
-                snapped_end = snap_working_moment(calendar, end_probe)
-                end_local = apply_clock_hour(snapped_end, self.return_time)
-            if end_local <= start_local:
-                next_probe = apply_clock_hour(
-                    start_local + timedelta(days=1), self.return_time
-                )
-                end_local = apply_clock_hour(
-                    snap_working_moment(calendar, next_probe), self.return_time
-                )
-        return (
-            start_local.astimezone(UTC).replace(tzinfo=None),
-            end_local.astimezone(UTC).replace(tzinfo=None),
+        if not self.rent_periodicity or self.rent_periodicity == "hours":
+            begin_loc = snap_working_moment(cal, anchor + timedelta(hours=1))
+            end_loc = snap_working_moment(cal, begin_loc + timedelta(hours=1))
+            return _strip_tz_as_utc(begin_loc), _strip_tz_as_utc(end_loc)
+        begin_loc = apply_clock_hour(
+            snap_working_moment(cal, anchor + timedelta(days=1)), self.pickup_time
         )
+        offset = self._default_span_delta()
+        if offset == timedelta(0):
+            end_loc = apply_clock_hour(begin_loc, self.return_time)
+        else:
+            candidate = apply_clock_hour(begin_loc + offset, self.return_time)
+            end_loc = apply_clock_hour(snap_working_moment(cal, candidate), self.return_time)
+        if end_loc <= begin_loc:
+            fallback = apply_clock_hour(begin_loc + timedelta(days=1), self.return_time)
+            end_loc = apply_clock_hour(snap_working_moment(cal, fallback), self.return_time)
+        return _strip_tz_as_utc(begin_loc), _strip_tz_as_utc(end_loc)
 
     @api.model
     def _get_additional_configurator_data(
-        self,
-        product_or_template,
-        date,
-        currency,
-        pricelist,
-        *,
-        uom=None,
-        **kwargs,
+        self, product_or_template, date, currency, pricelist, *, uom=None, **extra_opts
     ) -> dict:
-        payload = super()._get_additional_configurator_data(
-            product_or_template,
-            date,
-            currency,
-            pricelist,
-            uom=uom,
-            **kwargs,
+        data = super()._get_additional_configurator_data(
+            product_or_template, date, currency, pricelist, uom=uom, **extra_opts
         )
+        ctx = self.env.context
+        begin_dt = coerce_datetime(extra_opts.get("start_date") or ctx.get("start_date"))
+        finish_dt = coerce_datetime(extra_opts.get("end_date") or ctx.get("end_date"))
         unit = product_or_template.rent_periodicity
-        start_dt = coerce_datetime(kwargs.get("start_date") or self.env.context.get("start_date"))
-        end_dt = coerce_datetime(kwargs.get("end_date") or self.env.context.get("end_date"))
-        if unit and start_dt and end_dt and start_dt < end_dt:
-            payload["price_info"] = f"/ {format_period_span(self.env, unit, start_dt, end_dt)}"
-        return payload
+        if unit and begin_dt and finish_dt and begin_dt < finish_dt:
+            data["price_info"] = f"/ {format_period_span(self.env, unit, begin_dt, finish_dt)}"
+        return data
 
     def action_view_rentals(self) -> dict:
         return self.product_variant_ids.action_view_rentals()

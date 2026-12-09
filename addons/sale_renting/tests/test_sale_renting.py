@@ -99,11 +99,11 @@ class TestSaleRenting(TransactionCase):
             form.rent_periodicity = "nights"
             self.assertEqual(form.pickup_time, 18.0)
             self.assertEqual(form.return_time, 9.0)
-        with self.assertRaises(IntegrityError), self.cr.savepoint(), mute_logger("odoo.sql_db"):
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError), self.cr.savepoint():
             tmpl.write({"rent_periodicity": "nights", "pickup_time": 9.0, "return_time": 18.0})
-        with self.assertRaises(IntegrityError), self.cr.savepoint(), mute_logger("odoo.sql_db"):
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError), self.cr.savepoint():
             tmpl.write({"pickup_time": 24.0})
-        with self.assertRaises(IntegrityError), self.cr.savepoint(), mute_logger("odoo.sql_db"):
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError), self.cr.savepoint():
             tmpl.write({"return_time": -1.0})
 
     def test_a03_rental_combo_periodicity_consistency(self):
@@ -380,6 +380,7 @@ class TestSaleRenting(TransactionCase):
         text = receipt_html.decode("utf-8")
         self.assertIn("Pickup Receipt #", text)
         self.assertIn("Cinema Lens Kit", text)
+        self.assertIn(self.partner.name, text)
 
         so_html, _ = self.env["ir.actions.report"]._render_qweb_html(
             "sale.action_report_saleorder", order.ids

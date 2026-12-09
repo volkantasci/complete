@@ -7,12 +7,21 @@
         <t
             t-call="web.external_layout"
             company="doc.company_id.sudo()">
-            <t t-set="address">
+            <div class="page">
                 <div
-                    t-field="doc.partner_id"
-                    t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
-            </t>
-            <div class="page pt-3">
+                    class="row pt-5 pb-3"
+                    name="rental_receipt_address">
+                    <div class="col-5 offset-7">
+                        <div
+                            t-if="doc.partner_shipping_id"
+                            t-field="doc.partner_shipping_id"
+                            t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                        <div
+                            t-else=""
+                            t-field="doc.partner_id"
+                            t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+                    </div>
+                </div>
                 <h2 class="mb-2 fw-normal">
                     <span>Pickup Receipt # </span>
                     <span t-field="doc.name"/>

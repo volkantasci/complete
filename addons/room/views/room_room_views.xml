@@ -28,7 +28,7 @@
                         </aside>
                         <main class="d-flex flex-column justify-content-between p-3 min-w-0 flex-grow-1 gap-2">
                             <div>
-                                <div class="fw-bold fs-6 text-truncate mb-1">
+                                <div class="o_rm_card_title fw-bold fs-6 text-truncate mb-1">
                                     <field name="name"/>
                                 </div>
                                 <field
@@ -262,7 +262,6 @@
                         string="Office"
                         icon="business"
                         select="multi"
-                        groupby="company_id"
                         enable_counters="1"
                         name="office_id"/>
                 </searchpanel>
