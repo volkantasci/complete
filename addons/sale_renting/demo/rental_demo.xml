@@ -1,0 +1,194 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="res.partner" id="demo_partner_redwood">
+        <field name="name">Redwood Film Works</field>
+        <field name="street">740 Cedar Street</field>
+        <field name="city">Seattle</field>
+        <field name="email">bookings@redwoodfilm.example</field>
+    </record>
+    <record model="res.partner" id="demo_partner_harborline">
+        <field name="name">Harborline Live Events</field>
+        <field name="street">188 Pier Avenue</field>
+        <field name="city">Tacoma</field>
+        <field name="email">ops@harborline.example</field>
+    </record>
+    <record model="res.partner" id="demo_partner_alpine">
+        <field name="name">Alpine Field Collective</field>
+        <field name="street">52 Ridgeway Blvd</field>
+        <field name="city">Eugene</field>
+        <field name="email">gear@alpinefield.example</field>
+    </record>
+
+    <record model="product.template" id="demo_prod_cinema_rig">
+        <field name="name">Mirrorless Cinema Package</field>
+        <field name="default_code">EQP-CAM-01</field>
+        <field name="type">consu</field>
+        <field eval="True" name="sale_ok"/>
+        <field eval="False" name="purchase_ok"/>
+        <field eval="135.0" name="list_price"/>
+        <field name="rent_periodicity">days</field>
+        <field eval="9.0" name="pickup_time"/>
+        <field eval="18.0" name="return_time"/>
+    </record>
+    <record model="product.template" id="demo_prod_sound_rig">
+        <field name="name">Compact PA Speaker Set</field>
+        <field name="default_code">EQP-AUD-02</field>
+        <field name="type">consu</field>
+        <field eval="True" name="sale_ok"/>
+        <field eval="False" name="purchase_ok"/>
+        <field eval="28.0" name="list_price"/>
+        <field name="rent_periodicity">hours</field>
+    </record>
+    <record model="product.template" id="demo_prod_loft_suite">
+        <field name="name">Acoustic Editing Suite</field>
+        <field name="default_code">EQP-RM-03</field>
+        <field name="type">service</field>
+        <field eval="True" name="sale_ok"/>
+        <field eval="False" name="purchase_ok"/>
+        <field eval="195.0" name="list_price"/>
+        <field name="rent_periodicity">nights</field>
+        <field eval="15.0" name="pickup_time"/>
+        <field eval="11.0" name="return_time"/>
+    </record>
+    <record model="product.template" id="demo_prod_cargo_bike">
+        <field name="name">Utility Electric Cargo Bike</field>
+        <field name="default_code">EQP-MOB-04</field>
+        <field name="type">consu</field>
+        <field eval="True" name="sale_ok"/>
+        <field eval="False" name="purchase_ok"/>
+        <field eval="90.0" name="list_price"/>
+        <field name="rent_periodicity">weeks</field>
+        <field eval="9.0" name="pickup_time"/>
+        <field eval="18.0" name="return_time"/>
+    </record>
+    <record model="product.template" id="demo_prod_protection">
+        <field name="name">Accidental Damage Coverage</field>
+        <field name="default_code">ADD-COV-01</field>
+        <field name="type">service</field>
+        <field eval="True" name="sale_ok"/>
+        <field eval="False" name="purchase_ok"/>
+        <field eval="35.0" name="list_price"/>
+    </record>
+
+    <!-- Draft quotation -->
+    <record model="sale.order" id="demo_rental_order_draft">
+        <field ref="demo_partner_redwood" name="partner_id"/>
+        <field eval="(DateTime.now() + relativedelta(days=2)).strftime('%Y-%m-%d 09:00:00')" name="rental_start_date"/>
+        <field eval="(DateTime.now() + relativedelta(days=5)).strftime('%Y-%m-%d 18:00:00')" name="rental_return_date"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_draft_cam">
+        <field ref="demo_rental_order_draft" name="order_id"/>
+        <field eval="ref('demo_prod_cinema_rig')" name="product_template_id"/>
+        <field eval="obj(ref('demo_prod_cinema_rig')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="2.0" name="product_uom_qty"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_draft_cov">
+        <field ref="demo_rental_order_draft" name="order_id"/>
+        <field eval="obj(ref('demo_prod_protection')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="1.0" name="product_uom_qty"/>
+    </record>
+
+    <!-- Quotation sent -->
+    <record model="sale.order" id="demo_rental_order_sent">
+        <field ref="demo_partner_alpine" name="partner_id"/>
+        <field name="state">sent</field>
+        <field eval="(DateTime.now() + relativedelta(days=4)).strftime('%Y-%m-%d 15:00:00')" name="rental_start_date"/>
+        <field eval="(DateTime.now() + relativedelta(days=7)).strftime('%Y-%m-%d 11:00:00')" name="rental_return_date"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_sent_suite">
+        <field ref="demo_rental_order_sent" name="order_id"/>
+        <field eval="obj(ref('demo_prod_loft_suite')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="1.0" name="product_uom_qty"/>
+    </record>
+
+    <!-- Confirmed booked (today pickup) -->
+    <record model="sale.order" id="demo_rental_order_booked">
+        <field ref="demo_partner_alpine" name="partner_id"/>
+        <field eval="(DateTime.now() + relativedelta(hours=2)).strftime('%Y-%m-%d %H:00:00')" name="rental_start_date"/>
+        <field eval="(DateTime.now() + relativedelta(days=3)).strftime('%Y-%m-%d 18:00:00')" name="rental_return_date"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_booked_cam">
+        <field ref="demo_rental_order_booked" name="order_id"/>
+        <field eval="obj(ref('demo_prod_cinema_rig')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="2.0" name="product_uom_qty"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('demo_rental_order_booked')]"/>
+    </function>
+
+    <!-- Confirmed late pickup -->
+    <record model="sale.order" id="demo_rental_order_late_pickup">
+        <field ref="demo_partner_harborline" name="partner_id"/>
+        <field eval="(DateTime.now() - relativedelta(days=1)).strftime('%Y-%m-%d 09:00:00')" name="rental_start_date"/>
+        <field eval="(DateTime.now() + relativedelta(days=2)).strftime('%Y-%m-%d 18:00:00')" name="rental_return_date"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_late_pickup_pa">
+        <field ref="demo_rental_order_late_pickup" name="order_id"/>
+        <field eval="obj(ref('demo_prod_sound_rig')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="1.0" name="product_uom_qty"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('demo_rental_order_late_pickup')]"/>
+    </function>
+
+    <!-- Confirmed picked-up on time -->
+    <record model="sale.order" id="demo_rental_order_pickedup">
+        <field ref="demo_partner_redwood" name="partner_id"/>
+        <field eval="(DateTime.now() - relativedelta(days=2)).strftime('%Y-%m-%d 09:00:00')" name="rental_start_date"/>
+        <field eval="(DateTime.now() + relativedelta(days=2)).strftime('%Y-%m-%d 18:00:00')" name="rental_return_date"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_pickedup_cam">
+        <field ref="demo_rental_order_pickedup" name="order_id"/>
+        <field eval="obj(ref('demo_prod_cinema_rig')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="2.0" name="product_uom_qty"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('demo_rental_order_pickedup')]"/>
+    </function>
+    <record model="sale.order.line" id="demo_rental_line_pickedup_cam">
+        <field eval="2.0" name="qty_delivered"/>
+    </record>
+
+    <!-- Confirmed partial pickup & late return -->
+    <record model="sale.order" id="demo_rental_order_late_return">
+        <field ref="demo_partner_harborline" name="partner_id"/>
+        <field eval="(DateTime.now() - relativedelta(days=5)).strftime('%Y-%m-%d 09:00:00')" name="rental_start_date"/>
+        <field eval="(DateTime.now() - relativedelta(days=1)).strftime('%Y-%m-%d 18:00:00')" name="rental_return_date"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_late_return_cam">
+        <field ref="demo_rental_order_late_return" name="order_id"/>
+        <field eval="obj(ref('demo_prod_cinema_rig')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="3.0" name="product_uom_qty"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_late_return_cov">
+        <field ref="demo_rental_order_late_return" name="order_id"/>
+        <field eval="obj(ref('demo_prod_protection')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="1.0" name="product_uom_qty"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('demo_rental_order_late_return')]"/>
+    </function>
+    <record model="sale.order.line" id="demo_rental_line_late_return_cam">
+        <field eval="2.0" name="qty_delivered"/>
+    </record>
+
+    <!-- Confirmed returned -->
+    <record model="sale.order" id="demo_rental_order_returned">
+        <field ref="demo_partner_alpine" name="partner_id"/>
+        <field eval="(DateTime.now() - relativedelta(days=6)).strftime('%Y-%m-%d 08:00:00')" name="rental_start_date"/>
+        <field eval="(DateTime.now() - relativedelta(days=2)).strftime('%Y-%m-%d 18:00:00')" name="rental_return_date"/>
+    </record>
+    <record model="sale.order.line" id="demo_rental_line_returned_pa">
+        <field ref="demo_rental_order_returned" name="order_id"/>
+        <field eval="obj(ref('demo_prod_sound_rig')).product_variant_id.id" model="product.template" name="product_id"/>
+        <field eval="2.0" name="product_uom_qty"/>
+    </record>
+    <function model="sale.order" name="action_confirm">
+        <value eval="[ref('demo_rental_order_returned')]"/>
+    </function>
+    <record model="sale.order.line" id="demo_rental_line_returned_pa">
+        <field eval="2.0" name="qty_delivered"/>
+        <field eval="2.0" name="qty_returned"/>
+    </record>
+</odoo>

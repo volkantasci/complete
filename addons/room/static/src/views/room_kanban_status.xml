@@ -1,0 +1,10 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="room.RoomKanbanStatus">
+        <span
+            class="o_rm_status_chip d-inline-block fw-medium px-2 py-1 rounded-1 text-white"
+            t-att-class="this.isAvailable ? 'o_rm_status_open' : 'o_rm_status_busy'"
+            t-out="this.statusText"/>
+    </t>
+</templates>

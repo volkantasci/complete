@@ -1,0 +1,19 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.o_rental_empty_state {
+    max-width: 800px;
+
+    .o_rental_empty_banner {
+        width: 100%;
+        aspect-ratio: 2 / 1;
+        object-fit: cover;
+        background-color: #eceef1;
+    }
+}
+
+.o_rental_late_icon,
+.o_rental_late_icon .oi {
+    color: var(--danger, #dc3545) !important;
+    pointer-events: none;
+    opacity: 1 !important;
+}

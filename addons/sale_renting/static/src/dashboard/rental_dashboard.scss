@@ -1,0 +1,91 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.o_rental_kpi_bar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background-color: var(--o-view-background-color, #{$o-view-background-color});
+}
+
+.o_rental_kpi_card {
+    min-width: 7rem;
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+    text-align: center;
+    transition: background-color 0.12s ease, outline-color 0.12s ease;
+
+    .o_rental_kpi_label {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--o-rental-kpi-label, #{$gray-900});
+    }
+
+    &.o_rental_kpi_zero {
+        background-color: var(--o-rental-kpi-zero-bg, #dee2e6);
+        color: var(--o-rental-kpi-zero-fg, #495057);
+
+        &:hover {
+            background-color: var(--o-rental-kpi-zero-hover, #d3d8de);
+        }
+    }
+
+    &.o_rental_kpi_tone_yellow {
+        background-color: var(--o-rental-yellow-bg, #fbf1c7);
+        .o_rental_kpi_value { color: var(--o-rental-yellow-fg, #7c5c00); }
+        &:hover, &.active { background-color: var(--o-rental-yellow-active, #f5e299); }
+        &.active { outline: 1px solid var(--o-rental-yellow-fg, #7c5c00); outline-offset: 1px; }
+    }
+
+    &.o_rental_kpi_tone_purple {
+        background-color: var(--o-rental-purple-bg, #e6dff7);
+        .o_rental_kpi_value { color: var(--o-rental-purple-fg, #4a2d8f); }
+        &:hover, &.active { background-color: var(--o-rental-purple-active, #d2c5f0); }
+        &.active { outline: 1px solid var(--o-rental-purple-fg, #4a2d8f); outline-offset: 1px; }
+    }
+
+    &.o_rental_kpi_tone_pink {
+        background-color: var(--o-rental-pink-bg, #fadce8);
+        .o_rental_kpi_value { color: var(--o-rental-pink-fg, #8f1d4e); }
+        &:hover, &.active { background-color: var(--o-rental-pink-active, #f4bdd4); }
+        &.active { outline: 1px solid var(--o-rental-pink-fg, #8f1d4e); outline-offset: 1px; }
+    }
+
+    &.o_rental_kpi_tone_red {
+        background-color: var(--o-rental-red-bg, #f8d7da);
+        .o_rental_kpi_value { color: var(--o-rental-red-fg, #842029); }
+        &:hover, &.active { background-color: var(--o-rental-red-active, #eeaeb5); }
+        &.active { outline: 1px solid var(--o-rental-red-fg, #842029); outline-offset: 1px; }
+    }
+
+    &.o_rental_kpi_tone_orange {
+        background-color: var(--o-rental-orange-bg, #fce5cd);
+        .o_rental_kpi_value { color: var(--o-rental-orange-fg, #8f4200); }
+        &:hover, &.active { background-color: var(--o-rental-orange-active, #f8cba0); }
+        &.active { outline: 1px solid var(--o-rental-orange-fg, #8f4200); outline-offset: 1px; }
+    }
+
+    &.o_rental_kpi_tone_cyan {
+        background-color: var(--o-rental-cyan-bg, #d3eef2);
+        .o_rental_kpi_value { color: var(--o-rental-cyan-fg, #0c5d6b); }
+        &:hover, &.active { background-color: var(--o-rental-cyan-active, #b3dfe6); }
+        &.active { outline: 1px solid var(--o-rental-cyan-fg, #0c5d6b); outline-offset: 1px; }
+    }
+}
+
+@media (max-width: 991.98px) {
+    .o_rental_kpi_left {
+        .o_rental_kpi_card {
+            min-width: 0;
+            flex: 1 1 calc(33.333% - 0.5rem);
+        }
+
+        .o_rental_kpi_late {
+            flex: 1 1 100%;
+        }
+    }
+
+    .o_rental_kpi_right .o_rental_kpi_card {
+        min-width: 0;
+        flex: 1 1 calc(50% - 0.5rem);
+    }
+}

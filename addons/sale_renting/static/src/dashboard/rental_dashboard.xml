@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="sale_renting.RentalDashboard">
+        <div class="o_rental_kpi_bar d-flex flex-column flex-lg-row justify-content-between align-items-stretch align-items-lg-center gap-2 px-3 pt-1 pb-3">
+            <div class="o_rental_kpi_group o_rental_kpi_left d-flex flex-wrap flex-lg-nowrap gap-2">
+                <t t-foreach="this.leftCards" t-as="card" t-key="card.key">
+                    <button
+                        type="button"
+                        class="btn o_rental_kpi_card lh-sm py-2 px-3"
+                        t-att-class="this.cardClass(card)"
+                        t-att-data-kpi="card.key"
+                        t-att-aria-pressed="this.state.activeKey === card.key ? 'true' : 'false'"
+                        t-on-click="() => this.onToggleCard(card)">
+                        <span class="o_rental_kpi_value d-block fs-5 fw-bolder" t-out="this.state.counts[card.key] || 0"/>
+                        <span class="o_rental_kpi_label d-block" t-out="card.getLabel()"/>
+                    </button>
+                </t>
+            </div>
+            <div class="o_rental_kpi_group o_rental_kpi_right d-flex flex-nowrap gap-2">
+                <t t-foreach="this.rightCards" t-as="card" t-key="card.key">
+                    <button
+                        type="button"
+                        class="btn o_rental_kpi_card lh-sm py-2 px-3"
+                        t-att-class="this.cardClass(card)"
+                        t-att-data-kpi="card.key"
+                        t-att-aria-pressed="this.state.activeKey === card.key ? 'true' : 'false'"
+                        t-on-click="() => this.onToggleCard(card)">
+                        <span class="o_rental_kpi_value d-block fs-5 fw-bolder" t-out="this.state.counts[card.key] || 0"/>
+                        <span class="o_rental_kpi_label d-block" t-out="card.getLabel()"/>
+                    </button>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

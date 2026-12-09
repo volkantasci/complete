@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="rental_menu_root" sequence="45" name="Rental" web_icon="sale_renting,static/description/icon.png" groups="sales_team.group_sale_salesman" action="rental_order_action"/>
+    <menuitem id="menu_rental_orders_section" sequence="2" parent="rental_menu_root" name="Orders"/>
+    <menuitem id="menu_rental_orders" sequence="1" parent="menu_rental_orders_section" name="Orders" action="rental_order_action"/>
+    <menuitem id="menu_rental_customers" sequence="2" parent="menu_rental_orders_section" name="Customers" action="account.res_partner_action_customer"/>
+    <menuitem id="menu_rental_schedule" sequence="3" parent="rental_menu_root" name="Schedule" action="action_rental_order_schedule"/>
+    <menuitem id="menu_rental_products_section" sequence="4" parent="rental_menu_root" name="Products"/>
+    <menuitem id="menu_rental_products" sequence="10" parent="menu_rental_products_section" name="Products" action="rental_product_template_action"/>
+    <menuitem id="menu_product_attributes" sequence="20" parent="menu_rental_products_section" name="Attributes" groups="product.group_product_variant" action="product.attribute_action"/>
+    <menuitem id="menu_rental_product_categories" sequence="30" parent="menu_rental_products_section" name="Product Categories" action="product.product_category_action_form"/>
+    <menuitem id="menu_catalog_pricelists" sequence="40" parent="menu_rental_products_section" name="Pricelists" groups="product.group_product_pricelist" action="product.product_pricelist_action2"/>
+    <menuitem id="menu_rental_reporting" sequence="6" parent="rental_menu_root" name="Reporting" groups="sales_team.group_sale_manager" action="action_rental_report"/>
+    <menuitem id="menu_rental_config" sequence="10" parent="rental_menu_root" name="Configuration" groups="sales_team.group_sale_manager"/>
+    <menuitem id="menu_rental_settings" sequence="10" parent="menu_rental_config" name="Settings" groups="base.group_system" action="action_rental_config_settings"/>
+</odoo>

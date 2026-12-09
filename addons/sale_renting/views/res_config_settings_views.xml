@@ -1,0 +1,104 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="rental_res_config_settings_view_form">
+        <field
+            name="name">complete.rental.res.config.settings.form</field>
+        <field
+            name="model">res.config.settings</field>
+        <field
+            ref="base.res_config_settings_view_form"
+            name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//form"
+                position="inside">
+                <app
+                    data-string="Rental"
+                    string="Rental"
+                    name="sale_renting"
+                    groups="sales_team.group_sale_manager">
+                    <block
+                        title="Pick up &amp; Returns"
+                        name="rental_handover_block">
+                        <setting
+                            id="rental_calendar_setting"
+                            string="Availabilities"
+                            help="Working schedule applied when defaulting pickup and return dates.">
+                            <field
+                                class="w-auto"
+                                name="rental_resource_calendar_id"/>
+                        </setting>
+                    </block>
+                    <block
+                        title="Products"
+                        name="rental_products_block">
+                        <setting
+                            id="rental_variants_setting"
+                            string="Variants"
+                            help="Offer equipment models differentiated by attributes such as size or color.">
+                            <field name="group_product_variant"/>
+                            <div
+                                class="content-group mt8"
+                                invisible="not group_product_variant">
+                                <button
+                                    type="action"
+                                    name="%(product.attribute_action)d"
+                                    string="Attributes"
+                                    icon="east"
+                                    class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting
+                            id="rental_pricelists_setting"
+                            string="Pricelists"
+                            help="Configure seasonal, tiered, or currency-specific rates for rental periods.">
+                            <field name="group_product_pricelist"/>
+                            <div
+                                class="content-group mt8"
+                                invisible="not group_product_pricelist">
+                                <button
+                                    type="action"
+                                    name="%(product.product_pricelist_action2)d"
+                                    string="Pricelists"
+                                    icon="east"
+                                    class="btn-link"/>
+                            </div>
+                        </setting>
+                        <setting
+                            id="rental_discounts_setting"
+                            string="Discounts"
+                            help="Allow line-level percentage discounts on rental order lines.">
+                            <field name="group_discount_per_so_line"/>
+                        </setting>
+                    </block>
+                    <block
+                        title="Quotations"
+                        name="rental_quotations_block">
+                        <setting
+                            id="rental_mandatory_product_setting"
+                            string="Mandatory Product"
+                            help="Require companion items whenever selected products are quoted.">
+                            <field name="sale_order_mandatory_product"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="action_rental_config_settings">
+        <field
+            name="name">Settings</field>
+        <field
+            name="res_model">res.config.settings</field>
+        <field
+            name="view_mode">form</field>
+        <field
+            name="context">{'module': 'sale_renting', 'bin_size': False}</field>
+    </record>
+</odoo>

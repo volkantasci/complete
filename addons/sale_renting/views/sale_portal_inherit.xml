@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="sale_rental_portal_details"
+        inherit_id="sale.sale_order_portal_template">
+        <xpath
+            expr="//div[@id='sidebar_loyalty_anchor']"
+            position="before">
+            <div
+                t-if="sale_order.is_rental_order"
+                id="rental_portal_sidebar_dates"
+                class="d-none d-lg-flex flex-column gap-2">
+                <hr/>
+                <div>
+                    <strong class="smaller text-uppercase text-muted d-block">Pick Up</strong>
+                    <span t-field="sale_order.rental_start_date"/>
+                </div>
+                <div>
+                    <strong class="smaller text-uppercase text-muted d-block">Return</strong>
+                    <span t-field="sale_order.rental_return_date"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath
+            expr="//div[@id='quote_content']"
+            position="inside">
+            <div
+                t-if="sale_order.is_rental_order"
+                id="rental_portal_mobile_dates"
+                class="d-lg-none mt-3 p-3 rounded-3 border d-print-none">
+                <div class="d-flex justify-content-between gap-3">
+                    <div>
+                        <strong class="smaller text-uppercase text-muted d-block">Pick Up</strong>
+                        <span t-field="sale_order.rental_start_date"/>
+                    </div>
+                    <div class="text-end">
+                        <strong class="smaller text-uppercase text-muted d-block">Return</strong>
+                        <span t-field="sale_order.rental_return_date"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

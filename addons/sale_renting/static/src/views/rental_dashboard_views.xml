@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="sale_renting.RentalListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_list_renderer')]" position="before">
+            <RentalDashboard/>
+        </xpath>
+    </t>
+
+    <t t-name="sale_renting.RentalKanbanRenderer">
+        <div class="d-flex flex-column flex-grow-1 h-100 w-100 overflow-auto">
+            <RentalDashboard/>
+            <t t-call="web.KanbanRenderer"/>
+        </div>
+    </t>
+</templates>

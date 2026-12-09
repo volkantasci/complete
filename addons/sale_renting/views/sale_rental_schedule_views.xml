@@ -1,0 +1,258 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="rental_schedule_line_view_form">
+        <field
+            name="name">complete.rental.schedule.line.form</field>
+        <field
+            name="model">sale.order.line</field>
+        <field
+            eval="30"
+            name="priority"/>
+        <field name="arch" type="xml">
+            <form
+                string="Rental Line"
+                create="0"
+                delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field
+                                readonly="1"
+                                name="order_id"/>
+                            <field
+                                readonly="1"
+                                name="order_partner_id"/>
+                            <field
+                                readonly="1"
+                                name="product_id"/>
+                        </group>
+                        <group>
+                            <field
+                                readonly="1"
+                                name="start_date"/>
+                            <field
+                                readonly="1"
+                                name="return_date"/>
+                            <field
+                                readonly="1"
+                                name="rental_status"/>
+                            <field
+                                readonly="1"
+                                name="product_uom_qty"/>
+                            <field
+                                readonly="1"
+                                name="qty_delivered"/>
+                            <field
+                                readonly="1"
+                                name="qty_returned"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_schedule_view_gantt">
+        <field
+            name="name">complete.rental.schedule.gantt</field>
+        <field
+            name="model">sale.order.line</field>
+        <field name="arch" type="xml">
+            <gantt
+                string="Rental"
+                js_class="schedule_gantt"
+                date_start="start_date"
+                date_stop="return_date"
+                default_range="quarter"
+                default_group_by="product_id"
+                scales="day,week,month,quarter,year"
+                color="rental_color"
+                groups_limit="80"
+                plan="0"
+                delete="0"
+                form_view_id="%(sale_renting.rental_schedule_line_view_form)d"
+                on_create="sale_renting.action_rental_order_new_from_gantt"
+                decoration-info="state in ['draft', 'sent']"
+                decoration-danger="is_late">
+                <field name="order_id"/>
+                <field name="order_partner_id"/>
+                <field name="product_id"/>
+                <field name="state"/>
+                <field name="rental_status"/>
+                <field name="is_late"/>
+                <field name="start_date"/>
+                <field name="return_date"/>
+                <popover>
+                    <field invisible="1" name="order_partner_id"/>
+                    <field invisible="1" name="product_id"/>
+                    <field invisible="1" name="order_id"/>
+                    <field invisible="1" name="start_date"/>
+                    <field invisible="1" name="return_date"/>
+                    <field invisible="1" name="state"/>
+                    <field invisible="1" name="rental_status"/>
+                    <field invisible="1" name="is_late"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="fw-semibold pb-2 mb-2 border-bottom">
+                                <span t-out="record.order_partner_id.value"/>,
+                                <span t-out="record.product_id.value"/>,
+                                <span t-out="record.order_id.value"/>
+                            </div>
+                            <ul class="list-unstyled mb-0 small">
+                                <li class="mb-1">
+                                    <strong>Order #</strong> — <span t-out="record.order_id.value"/>
+                                </li>
+                                <li class="mb-1">
+                                    <strong>Pickup</strong> — <span t-out="record.start_date.value"/>
+                                </li>
+                                <li class="mb-1">
+                                    <strong>Return</strong> — <span t-out="record.return_date.value"/>
+                                </li>
+                                <li>
+                                    <strong>Status</strong> —
+                                    <t t-if="record.state.raw_value === 'draft'">Quotation</t>
+                                    <t t-elif="record.state.raw_value === 'sent'">Quotation Sent</t>
+                                    <t t-elif="record.rental_status.raw_value === 'pickup' and record.is_late.raw_value">Late Pickup</t>
+                                    <t t-elif="record.rental_status.raw_value === 'pickup'">Booked</t>
+                                    <t t-elif="record.rental_status.raw_value === 'return' and record.is_late.raw_value">Late Return</t>
+                                    <t t-elif="record.rental_status.raw_value === 'return'">Picked-up</t>
+                                    <t t-else="">Returned</t>
+                                </li>
+                            </ul>
+                        </t>
+                    </templates>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_schedule_view_search">
+        <field
+            name="name">complete.rental.schedule.search</field>
+        <field
+            name="model">sale.order.line</field>
+        <field
+            eval="30"
+            name="priority"/>
+        <field name="arch" type="xml">
+            <search string="Search Scheduled Rentals">
+                <field
+                    string="Date"
+                    filter_domain="[('start_date', '&lt;=', self), ('return_date', '&gt;=', self)]"
+                    name="start_date"/>
+                <field
+                    string="Product"
+                    name="product_id"/>
+                <field
+                    string="Salesperson"
+                    name="salesman_id"/>
+                <field
+                    string="Customer"
+                    name="order_partner_id"/>
+                <field
+                    string="Company"
+                    groups="base.group_multi_company"
+                    name="company_id"/>
+                <filter
+                    string="My Orders"
+                    name="schedule_my_orders"
+                    domain="[('salesman_id', '=', uid)]"/>
+                <separator/>
+                <filter
+                    string="Quotations"
+                    name="schedule_quotations"
+                    domain="[('state', 'in', ['draft', 'sent'])]"/>
+                <filter
+                    string="Confirmed Orders"
+                    name="schedule_confirmed"
+                    domain="[('state', '=', 'sale')]"/>
+                <filter
+                    string="Booked"
+                    name="schedule_booked"
+                    domain="[('state', '=', 'sale'), ('rental_status', '=', 'pickup')]"/>
+                <filter
+                    string="Picked-up"
+                    name="schedule_pickedup"
+                    domain="[('state', '=', 'sale'), ('rental_status', '=', 'return')]"/>
+                <separator/>
+                <filter
+                    string="To Do Today"
+                    name="schedule_today"
+                    domain="[('order_id.next_action_date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('order_id.next_action_date', '&lt;', (context_today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter
+                    string="Late"
+                    name="schedule_late"
+                    domain="[('is_late', '=', True)]"/>
+                <group>
+                    <filter
+                        string="Salesperson"
+                        name="grp_salesman"
+                        context="{'group_by': 'salesman_id'}"/>
+                    <filter
+                        string="Sales Team"
+                        name="grp_team"
+                        context="{'group_by': 'team_id'}"/>
+                    <filter
+                        string="Customer"
+                        name="grp_partner"
+                        context="{'group_by': 'order_partner_id'}"/>
+                    <filter
+                        string="Customer Country"
+                        name="grp_country"
+                        context="{'group_by': 'country_id'}"/>
+                    <filter
+                        string="Product"
+                        name="grp_product"
+                        context="{'group_by': 'product_id'}"/>
+                    <filter
+                        string="Product Category"
+                        name="grp_category"
+                        context="{'group_by': 'categ_id'}"/>
+                    <filter
+                        string="Company"
+                        name="grp_company"
+                        groups="base.group_multi_company"
+                        context="{'group_by': 'company_id'}"/>
+                    <filter
+                        string="Pickup Date"
+                        name="grp_pickup"
+                        context="{'group_by': 'reservation_begin'}"/>
+                    <filter
+                        string="Return Date"
+                        name="grp_return"
+                        context="{'group_by': 'return_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="action_rental_order_schedule">
+        <field
+            name="name">Scheduled Rentals</field>
+        <field
+            name="path">rental-schedule</field>
+        <field
+            name="res_model">sale.order.line</field>
+        <field
+            name="view_mode">gantt</field>
+        <field
+            ref="rental_schedule_view_gantt"
+            name="view_id"/>
+        <field
+            ref="rental_schedule_view_search"
+            name="search_view_id"/>
+        <field
+            name="domain">[('is_rental', '=', True), ('state', '!=', 'cancel')]</field>
+        <field
+            name="context">{'search_default_grp_product': 1, 'in_rental_schedule': True, 'sale_renting_short_display_name': True, 'in_rental_app': True}</field>
+    </record>
+</odoo>

@@ -129,8 +129,9 @@
         </field>
     </record>
 
-    <!-- Product Template Rental Tab -->
+    <!-- Product Template Rental Tab (deactivated; superseded by sale_renting) -->
     <record id="view_product_template_form_rental" model="ir.ui.view">
+        <field name="active" eval="False" />
         <field name="name">product.template.form.complete.rental</field>
         <field name="model">product.template</field>
         <field name="inherit_id" ref="product.product_template_only_form_view" />
@@ -175,6 +176,7 @@
         name="Rental"
         sequence="37"
         groups="group_rental_user"
+        active="False"
     />
     <menuitem
         id="menu_complete_rental_orders"

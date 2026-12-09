@@ -1,0 +1,43 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+.o_rm_directory_kanban {
+    .o_rm_card {
+        min-height: 112px;
+    }
+
+    .o_rm_card_thumb {
+        width: 150px;
+        min-height: 112px;
+        max-height: 148px;
+        overflow: hidden;
+
+        .o_field_image,
+        img {
+            width: 150px;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+    }
+}
+
+.o_rm_status_chip {
+    font-size: 0.875rem;
+    line-height: 1.3;
+    max-width: 100%;
+
+    &.o_rm_status_open {
+        background-color: #06a74d;
+    }
+
+    &.o_rm_status_busy {
+        background-color: #e63946;
+    }
+}
+
+.o_rm_bg_preview img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 0.25rem;
+    object-fit: cover;
+}

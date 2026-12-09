@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="report_rental_order_document"
+        name="complete.rental.receipt.document">
+        <t
+            t-call="web.external_layout"
+            company="doc.company_id.sudo()">
+            <t t-set="address">
+                <div
+                    t-field="doc.partner_id"
+                    t-options='{"widget": "contact", "fields": ["address", "name"], "no_marker": True}'/>
+            </t>
+            <div class="page pt-3">
+                <h2 class="mb-2 fw-normal">
+                    <span>Pickup Receipt # </span>
+                    <span t-field="doc.name"/>
+                </h2>
+                <p
+                    t-if="doc.user_id"
+                    class="mb-3">
+                    <strong>Contact:</strong>
+                    <span class="ms-1" t-field="doc.user_id.name"/>
+                </p>
+                <t
+                    t-set="delivered_lines"
+                    t-value="doc.order_line.filtered(lambda l: l.is_rental and not l.display_type and l.product_type != 'combo' and l.qty_delivered &gt; 0)"/>
+                <table class="table table-sm o_main_table table-borderless border-top">
+                    <thead class="border-bottom">
+                        <tr>
+                            <th name="th_item_desc" class="text-start fw-normal">Description</th>
+                            <th name="th_pickup_at" class="text-start fw-normal">Pickup Date</th>
+                            <th name="th_return_at" class="text-start fw-normal">Expected Return</th>
+                            <th name="th_qty_out" class="text-end fw-normal">Pickedup</th>
+                            <th name="th_qty_back" class="text-end fw-normal">Returned</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="delivered_lines" t-as="item">
+                            <td>
+                                <span t-field="item.product_id.name"/>
+                            </td>
+                            <td>
+                                <span t-field="item.start_date"/>
+                            </td>
+                            <td>
+                                <span t-field="item.return_date"/>
+                            </td>
+                            <td class="text-end">
+                                <span t-field="item.qty_delivered"/>
+                            </td>
+                            <td class="text-end">
+                                <span t-field="item.qty_returned"/>
+                            </td>
+                        </tr>
+                        <tr t-if="not delivered_lines">
+                            <td colspan="5" class="text-muted fst-italic py-3">
+                                No rental units have been handed over for this order yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template
+        id="report_rental_order"
+        name="complete.rental.receipt">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t
+                    t-call="sale_renting.report_rental_order_document"
+                    t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

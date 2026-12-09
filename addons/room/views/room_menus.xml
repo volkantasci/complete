@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="room_menu_root" sequence="6" name="Meeting Rooms" web_icon="room,static/description/icon.png" groups="base.group_user_regular" action="room_booking_action"/>
+    <menuitem id="menu_room_bookings" sequence="1" parent="room_menu_root" name="Bookings" action="room_booking_action"/>
+    <menuitem id="menu_room_rooms" sequence="2" parent="room_menu_root" name="Rooms" action="room_room_action"/>
+</odoo>

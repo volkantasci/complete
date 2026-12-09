@@ -197,6 +197,7 @@
         name="Meeting Rooms"
         sequence="43"
         groups="group_room_user"
+        active="False"
     />
     <menuitem
         id="menu_complete_room_bookings"

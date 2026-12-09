@@ -1,0 +1,541 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="rental_sale_order_form_inherit">
+        <field
+            name="name">complete.rental.sale.order.form</field>
+        <field
+            name="model">sale.order</field>
+        <field
+            ref="sale.view_order_form"
+            name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//header/button[@id='quotation_send_primary']"
+                position="before">
+                <button
+                    type="object"
+                    name="action_open_pickup"
+                    string="Pickup"
+                    class="btn-primary"
+                    data-hotkey="p"
+                    invisible="state != 'sale' or not is_rental_order or not has_pickable_lines"/>
+                <button
+                    type="object"
+                    name="action_open_return"
+                    string="Return"
+                    class="btn-primary"
+                    data-hotkey="r"
+                    invisible="state != 'sale' or not is_rental_order or not has_returnable_lines or has_pickable_lines"/>
+                <button
+                    type="object"
+                    name="action_open_return"
+                    string="Return"
+                    class="btn-secondary"
+                    data-hotkey="r"
+                    invisible="state != 'sale' or not is_rental_order or not has_returnable_lines or not has_pickable_lines"/>
+            </xpath>
+            <xpath
+                expr="//sheet/div[@name='button_box']"
+                position="after">
+                <field
+                    invisible="1"
+                    name="is_rental_order"/>
+                <field
+                    invisible="1"
+                    name="has_rentable_lines"/>
+                <field
+                    invisible="1"
+                    name="has_returned_lines"/>
+                <field
+                    invisible="1"
+                    name="has_pickable_lines"/>
+                <field
+                    invisible="1"
+                    name="has_returnable_lines"/>
+                <field
+                    invisible="1"
+                    name="is_late"/>
+                <field
+                    invisible="1"
+                    name="rental_status"/>
+                <div
+                    class="float-end mt-1"
+                    invisible="state != 'sale' or not is_rental_order">
+                    <span
+                        class="badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1"
+                        invisible="rental_status != 'pickup' or not is_late">
+                        Late Pickup
+                    </span>
+                    <span
+                        class="badge rounded-pill text-bg-success fs-6 fw-normal px-2 py-1"
+                        invisible="rental_status != 'pickup' or is_late">
+                        Booked
+                    </span>
+                    <span
+                        class="badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1"
+                        invisible="rental_status != 'return' or not is_late">
+                        Late Return
+                    </span>
+                    <span
+                        class="badge rounded-pill text-bg-warning fs-6 fw-normal px-2 py-1"
+                        invisible="rental_status != 'return' or is_late">
+                        Picked-up
+                    </span>
+                    <span
+                        class="badge rounded-pill border border-secondary text-body bg-view fs-6 fw-normal px-2 py-1"
+                        invisible="rental_status != 'returned'">
+                        Returned
+                    </span>
+                </div>
+            </xpath>
+            <xpath
+                expr="//group[@name='order_details']/field[@name='validity_date']"
+                position="before">
+                <field
+                    widget="daterange"
+                    string="Rental period"
+                    options="{'end_date_field': 'rental_return_date'}"
+                    invisible="not is_rental_order and not has_rentable_lines and not context.get('in_rental_app')"
+                    required="rental_return_date"
+                    readonly="state == 'cancel' or locked"
+                    name="rental_start_date"/>
+                <field
+                    invisible="1"
+                    required="rental_start_date"
+                    name="rental_return_date"/>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/list"
+                position="inside">
+                <field
+                    column_invisible="1"
+                    name="is_rental"/>
+                <field
+                    column_invisible="1"
+                    name="is_product_rentable"/>
+                <field
+                    column_invisible="1"
+                    name="order_is_rental"/>
+            </xpath>
+            <xpath
+                expr="//field[@name='order_line']/list//field[@name='qty_delivered']"
+                position="after">
+                <field
+                    widget="labeled_float_field"
+                    string="Returned"
+                    readonly="1"
+                    invisible="display_type or not is_rental or not qty_returned"
+                    column_invisible="parent.state != 'sale' or not parent.has_returned_lines"
+                    name="qty_returned"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_order_view_list">
+        <field
+            name="name">complete.rental.sale.order.list</field>
+        <field
+            name="model">sale.order</field>
+        <field
+            eval="25"
+            name="priority"/>
+        <field name="arch" type="xml">
+            <list
+                string="Rental Orders"
+                js_class="rental_dashboard_list"
+                sample="1">
+                <field
+                    column_invisible="1"
+                    name="currency_id"/>
+                <field
+                    column_invisible="1"
+                    name="is_late"/>
+                <field
+                    column_invisible="1"
+                    name="state"/>
+                <field
+                    column_invisible="1"
+                    name="is_rental_order"/>
+                <field
+                    readonly="1"
+                    decoration-bf="1"
+                    string="Order Reference"
+                    name="name"/>
+                <field
+                    readonly="1"
+                    string="Customer"
+                    name="partner_id"/>
+                <field
+                    widget="badge"
+                    string="Status"
+                    decoration-info="rental_status == 'draft'"
+                    decoration-primary="rental_status == 'sent'"
+                    decoration-success="rental_status == 'pickup'"
+                    decoration-warning="rental_status == 'return'"
+                    decoration-muted="rental_status in ('returned', 'cancel')"
+                    name="rental_status"/>
+                <field
+                    string="Pick up Date"
+                    decoration-danger="is_late and rental_status == 'pickup'"
+                    name="rental_start_date"/>
+                <field
+                    string="Return Date"
+                    decoration-danger="is_late and rental_status == 'return'"
+                    name="rental_return_date"/>
+                <field
+                    widget="monetary"
+                    sum="Total"
+                    decoration-info="invoice_status == 'to invoice'"
+                    string="Total"
+                    name="amount_total"/>
+                <field
+                    widget="badge"
+                    optional="show"
+                    decoration-success="invoice_status == 'invoiced'"
+                    decoration-info="invoice_status == 'to invoice'"
+                    decoration-warning="invoice_status == 'upselling'"
+                    string="Invoice Status"
+                    name="invoice_status"/>
+                <field
+                    optional="hide"
+                    widget="many2one_avatar_user"
+                    name="user_id"/>
+                <field
+                    optional="hide"
+                    groups="base.group_multi_company"
+                    name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_order_view_kanban">
+        <field
+            name="name">complete.rental.sale.order.kanban</field>
+        <field
+            name="model">sale.order</field>
+        <field
+            eval="25"
+            name="priority"/>
+        <field name="arch" type="xml">
+            <kanban
+                class="o_kanban_mobile o_rental_order_kanban"
+                js_class="rental_dashboard_kanban"
+                sample="1">
+                <field name="currency_id"/>
+                <field name="is_late"/>
+                <field name="rental_status"/>
+                <field name="next_action_date"/>
+                <field name="partner_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-baseline justify-content-between gap-2 mb-2">
+                            <div class="d-flex align-items-center gap-2 min-w-0 fw-bold">
+                                <field
+                                    widget="many2one_avatar"
+                                    name="partner_id"/>
+                                <field
+                                    class="text-truncate"
+                                    name="partner_id"/>
+                            </div>
+                            <strong class="flex-shrink-0">
+                                <field
+                                    widget="monetary"
+                                    options="{'currency_field': 'currency_id'}"
+                                    name="amount_total"/>
+                            </strong>
+                        </div>
+                        <div class="text-muted small">
+                            <field name="name"/>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-between gap-2 mt-1">
+                            <div class="small text-muted text-truncate">
+                                <t t-if="record.rental_status.raw_value === 'pickup' and record.next_action_date.value">
+                                    <t t-if="record.is_late.raw_value">
+                                        <span class="text-danger">
+                                            <i class="oi me-1 align-text-bottom" data-icon="warning"/>
+                                            <span>Late Pickup:</span>
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span>Pickup:</span>
+                                    </t>
+                                    <span class="ms-1" t-out="record.next_action_date.value"/>
+                                </t>
+                                <t t-elif="record.rental_status.raw_value === 'return' and record.next_action_date.value">
+                                    <t t-if="record.is_late.raw_value">
+                                        <span class="text-danger">
+                                            <i class="oi me-1 align-text-bottom" data-icon="warning"/>
+                                            <span>Late Return:</span>
+                                        </span>
+                                    </t>
+                                    <t t-else="">
+                                        <span>Return:</span>
+                                    </t>
+                                    <span class="ms-1" t-out="record.next_action_date.value"/>
+                                </t>
+                            </div>
+                            <span
+                                t-if="record.rental_status.raw_value === 'returned'"
+                                class="badge rounded-pill border border-secondary text-body bg-view flex-shrink-0"
+                                t-out="record.rental_status.value"/>
+                            <field
+                                t-if="record.rental_status.raw_value !== 'returned'"
+                                widget="badge"
+                                class="flex-shrink-0"
+                                decoration-info="rental_status == 'draft'"
+                                decoration-primary="rental_status == 'sent'"
+                                decoration-success="rental_status == 'pickup'"
+                                decoration-warning="rental_status == 'return'"
+                                decoration-muted="rental_status == 'cancel'"
+                                name="rental_status"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_order_view_calendar">
+        <field
+            name="name">complete.rental.sale.order.calendar</field>
+        <field
+            name="model">sale.order</field>
+        <field
+            eval="25"
+            name="priority"/>
+        <field name="arch" type="xml">
+            <calendar
+                string="Rental Orders"
+                date_start="rental_start_date"
+                date_stop="rental_return_date"
+                color="rental_status"
+                event_open_popup="false"
+                edit="0"
+                create="0"
+                mode="month">
+                <field name="partner_id"/>
+                <field name="amount_total" widget="monetary"/>
+                <field
+                    filters="1"
+                    invisible="1"
+                    name="rental_status"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_order_view_search">
+        <field
+            name="name">complete.rental.sale.order.search</field>
+        <field
+            name="model">sale.order</field>
+        <field
+            eval="25"
+            name="priority"/>
+        <field name="arch" type="xml">
+            <search string="Search Rental Orders">
+                <field
+                    string="Order"
+                    filter_domain="['|', '|', ('name', 'ilike', self), ('client_order_ref', 'ilike', self), ('partner_id', 'child_of', self)]"
+                    name="name"/>
+                <field
+                    string="Customer"
+                    filter_domain="['|', ('partner_id', 'child_of', self), ('partner_id.child_ids.email', 'ilike', self)]"
+                    name="partner_id"/>
+                <field
+                    string="Salesperson"
+                    name="user_id"/>
+                <field
+                    string="Sales Team"
+                    name="team_id"/>
+                <field
+                    string="Product"
+                    filter_domain="[('order_line.product_id', 'ilike', self)]"
+                    name="order_line"/>
+                <filter
+                    string="My Orders"
+                    name="my_sale_orders_filter"
+                    domain="[('user_id', '=', uid)]"/>
+                <separator/>
+                <filter
+                    string="Rentals"
+                    name="filter_rentals"
+                    domain="[('is_rental_order', '=', True)]"/>
+                <separator/>
+                <filter
+                    string="Today"
+                    name="filter_today"
+                    domain="[('next_action_date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00')), ('next_action_date', '&lt;', (context_today() + datetime.timedelta(days=1)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter
+                    string="Late"
+                    name="rental_late_orders"
+                    domain="[('rental_status', 'in', ['pickup', 'return']), ('next_action_date', '&lt;', (datetime.datetime.now() + datetime.timedelta(hours=1)).strftime('%Y-%m-%d %H:%M:%S'))]"/>
+                <filter
+                    invisible="1"
+                    string="Pickups"
+                    name="rental_pickups"
+                    domain="[('rental_status', '=', 'pickup')]"/>
+                <filter
+                    invisible="1"
+                    string="Returns"
+                    name="rental_returns"
+                    domain="[('rental_status', '=', 'return')]"/>
+                <filter
+                    invisible="1"
+                    string="To Confirm"
+                    name="rental_to_confirm"
+                    domain="[('rental_status', 'in', ['draft', 'sent'])]"/>
+                <filter
+                    invisible="1"
+                    string="To Invoice"
+                    name="rental_to_invoice"
+                    domain="[('invoice_status', '=', 'to invoice')]"/>
+                <separator/>
+                <filter
+                    date="rental_start_date"
+                    string="Pickup Date"
+                    name="filter_pickup_date"/>
+                <filter
+                    date="rental_return_date"
+                    string="Return Date"
+                    name="filter_return_date"/>
+                <group>
+                    <filter
+                        string="Status"
+                        name="groupby_rental_status"
+                        context="{'group_by': 'rental_status'}"/>
+                    <filter
+                        string="Salesperson"
+                        name="groupby_salesperson"
+                        context="{'group_by': 'user_id'}"/>
+                    <filter
+                        string="Customer"
+                        name="groupby_customer"
+                        context="{'group_by': 'partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="rental_order_action">
+        <field
+            name="name">Rental Orders</field>
+        <field
+            name="path">rental</field>
+        <field
+            name="res_model">sale.order</field>
+        <field
+            name="view_mode">list,kanban,form,calendar,pivot,graph,activity</field>
+        <field
+            name="mobile_view_mode">kanban</field>
+        <field
+            ref="rental_order_view_search"
+            name="search_view_id"/>
+        <field
+            name="context">{'search_default_filter_rentals': 1, 'in_rental_app': True}</field>
+        <field name="help" type="html">
+            <div class="o_rental_empty_state mx-auto text-center">
+                <img
+                    src="/sale_renting/static/src/img/rental_empty_state.svg"
+                    alt="Rental schedule illustration"
+                    class="o_rental_empty_banner img-fluid rounded-4 shadow-sm mb-3"/>
+                <p class="fw-bold fs-4 mb-1">Start your first rental booking</p>
+                <p class="text-muted mb-0">Track equipment reservations, schedule timeline slots, and confirm handovers from one workspace.</p>
+            </div>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window.view"
+        id="rental_order_action_view_list">
+        <field
+            eval="1"
+            name="sequence"/>
+        <field
+            name="view_mode">list</field>
+        <field
+            ref="rental_order_view_list"
+            name="view_id"/>
+        <field
+            ref="rental_order_action"
+            name="act_window_id"/>
+    </record>
+
+    <record
+        model="ir.actions.act_window.view"
+        id="rental_order_action_view_kanban">
+        <field
+            eval="2"
+            name="sequence"/>
+        <field
+            name="view_mode">kanban</field>
+        <field
+            ref="rental_order_view_kanban"
+            name="view_id"/>
+        <field
+            ref="rental_order_action"
+            name="act_window_id"/>
+    </record>
+
+    <record
+        model="ir.actions.act_window.view"
+        id="rental_order_action_view_form">
+        <field
+            eval="3"
+            name="sequence"/>
+        <field
+            name="view_mode">form</field>
+        <field
+            ref="sale.view_order_form"
+            name="view_id"/>
+        <field
+            ref="rental_order_action"
+            name="act_window_id"/>
+    </record>
+
+    <record
+        model="ir.actions.act_window.view"
+        id="rental_order_action_view_calendar">
+        <field
+            eval="4"
+            name="sequence"/>
+        <field
+            name="view_mode">calendar</field>
+        <field
+            ref="rental_order_view_calendar"
+            name="view_id"/>
+        <field
+            ref="rental_order_action"
+            name="act_window_id"/>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="action_rental_order_new_from_gantt">
+        <field
+            name="name">New Rental Order</field>
+        <field
+            name="res_model">sale.order</field>
+        <field
+            name="view_mode">form</field>
+        <field
+            ref="sale.view_order_form"
+            name="view_id"/>
+        <field
+            name="target">current</field>
+        <field
+            name="context">{'in_rental_app': True, 'convert_default_order_line_values': True}</field>
+    </record>
+</odoo>

@@ -1,0 +1,82 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="rental_order_wizard_view_form">
+        <field
+            name="name">complete.rental.handover.wizard.form</field>
+        <field
+            name="model">rental.order.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Rental Handover">
+                <field
+                    invisible="1"
+                    name="order_id"/>
+                <field
+                    invisible="1"
+                    name="status"/>
+                <field
+                    invisible="1"
+                    name="is_late"/>
+                <field
+                    nolabel="1"
+                    name="rental_wizard_line_ids"
+                    mode="list">
+                    <list
+                        editable="bottom"
+                        create="0"
+                        delete="0">
+                        <field
+                            column_invisible="1"
+                            name="order_line_id"/>
+                        <field
+                            column_invisible="1"
+                            name="status"/>
+                        <field
+                            readonly="1"
+                            force_save="1"
+                            name="product_id"/>
+                        <field
+                            readonly="1"
+                            force_save="1"
+                            column_invisible="parent.status != 'pickup'"
+                            string="Reserved"
+                            name="qty_reserved"/>
+                        <field
+                            readonly="parent.status != 'pickup'"
+                            force_save="1"
+                            string="Picked-up"
+                            name="qty_delivered"/>
+                        <field
+                            column_invisible="parent.status != 'return'"
+                            string="Returned"
+                            name="qty_returned"/>
+                        <button
+                            type="object"
+                            name="read"
+                            tabindex="-1"
+                            title="Return date has passed"
+                            aria-label="Return date has passed"
+                            icon="schedule"
+                            class="btn-link text-danger p-0 o_rental_late_icon"
+                            column_invisible="parent.status != 'return' or not parent.is_late"/>
+                    </list>
+                </field>
+                <footer>
+                    <button
+                        type="object"
+                        name="apply"
+                        string="Validate"
+                        class="btn-primary"
+                        data-hotkey="q"/>
+                    <button
+                        special="cancel"
+                        string="Discard"
+                        class="btn-secondary"
+                        data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

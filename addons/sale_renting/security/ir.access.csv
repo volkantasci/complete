@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_sale_rental_report_salesman,Rental analysis salesperson read,sale.rental.report,sales_team.group_sale_salesman,r,
+access_rental_order_wizard_salesman,Rental handover wizard salesperson access,rental.order.wizard,sales_team.group_sale_salesman,cru,
+access_rental_order_wizard_line_salesman,Rental handover line salesperson access,rental.order.wizard.line,sales_team.group_sale_salesman,cru,
+rental_report_comp_rule,Rental analysis multi-company scope,sale.rental.report,,crud,"[('company_id', 'in', company_ids)]"
