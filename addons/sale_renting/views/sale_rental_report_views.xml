@@ -1,0 +1,129 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="rental_report_view_graph">
+        <field
+            name="name">complete.rental.report.graph</field>
+        <field
+            name="model">sale.rental.report</field>
+        <field name="arch" type="xml">
+            <graph
+                string="Rental Analysis"
+                type="line"
+                sample="1">
+                <field
+                    interval="day"
+                    name="date"/>
+                <field
+                    type="measure"
+                    name="quantity"/>
+            </graph>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_report_view_pivot">
+        <field
+            name="name">complete.rental.report.pivot</field>
+        <field
+            name="model">sale.rental.report</field>
+        <field name="arch" type="xml">
+            <pivot
+                string="Rental Analysis"
+                sample="1">
+                <field
+                    type="row"
+                    interval="day"
+                    name="date"/>
+                <field
+                    type="measure"
+                    name="quantity"/>
+                <field
+                    type="measure"
+                    name="qty_delivered"/>
+                <field
+                    type="measure"
+                    name="price"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_report_view_search">
+        <field
+            name="name">complete.rental.report.search</field>
+        <field
+            name="model">sale.rental.report</field>
+        <field name="arch" type="xml">
+            <search string="Rental Analysis Search">
+                <field name="order_id"/>
+                <field name="product_id"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <filter
+                    string="Quotations"
+                    name="report_quotations"
+                    domain="[('state', 'in', ['draft', 'sent'])]"/>
+                <filter
+                    string="Confirmed Orders"
+                    name="report_confirmed"
+                    domain="[('state', '=', 'sale')]"/>
+                <separator/>
+                <filter
+                    date="date"
+                    default_period="year"
+                    string="Date"
+                    name="report_date"/>
+                <group>
+                    <filter
+                        string="Salesperson"
+                        name="rgrp_user"
+                        context="{'group_by': 'user_id'}"/>
+                    <filter
+                        string="Customer"
+                        name="rgrp_partner"
+                        context="{'group_by': 'partner_id'}"/>
+                    <filter
+                        string="Product"
+                        name="rgrp_product"
+                        context="{'group_by': 'product_id'}"/>
+                    <filter
+                        string="Product Category"
+                        name="rgrp_categ"
+                        context="{'group_by': 'categ_id'}"/>
+                    <filter
+                        string="State"
+                        name="rgrp_state"
+                        context="{'group_by': 'state'}"/>
+                    <filter
+                        string="Company"
+                        name="rgrp_company"
+                        groups="base.group_multi_company"
+                        context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="action_rental_report">
+        <field
+            name="name">Rental Analysis</field>
+        <field
+            name="path">rental-reporting</field>
+        <field
+            name="res_model">sale.rental.report</field>
+        <field
+            name="view_mode">graph,pivot</field>
+        <field
+            ref="rental_report_view_search"
+            name="search_view_id"/>
+        <field
+            name="context">{'search_default_report_confirmed': 1, 'search_default_report_date': 1}</field>
+    </record>
+</odoo>

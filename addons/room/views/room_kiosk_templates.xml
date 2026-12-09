@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="room_booking"
+        name="Meeting Room Display">
+        <t t-set="head">
+            <title><t t-out="room.name"/> — Meeting Rooms</title>
+            <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+            <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+            <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+            <script type="text/javascript">
+                window.odoo = window.odoo || {};
+                window.odoo.csrf_token = "<t t-out="request.csrf_token(None)"/>";
+                window.odoo.__session_info__ = <t t-out="session_info_json"/>;
+            </script>
+            <t t-call-assets="room.assets_room_booking" t-js="false"/>
+            <t t-call-assets="room.assets_room_booking" t-css="false"/>
+        </t>
+        <t t-call="web.layout" head="head">
+            <body class="o_rm_kiosk_body m-0 p-0">
+                <owl-component
+                    id="room_booking_root"
+                    name="room.room_booking_view"
+                    t-att-props="kiosk_props_json"/>
+            </body>
+        </t>
+    </template>
+</odoo>

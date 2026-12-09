@@ -1,0 +1,289 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="room_room_view_kanban">
+        <field
+            name="name">complete.room.room.kanban</field>
+        <field
+            name="model">room.room</field>
+        <field name="arch" type="xml">
+            <kanban class="o_rm_directory_kanban">
+                <field name="id"/>
+                <field name="is_available"/>
+                <field name="next_booking_start"/>
+                <field name="active_booking_stop"/>
+                <field name="room_background_image"/>
+                <templates>
+                    <t t-name="card" class="flex-row p-0 overflow-hidden o_rm_card">
+                        <aside
+                            t-if="record.room_background_image.raw_value"
+                            class="o_rm_card_thumb flex-shrink-0">
+                            <field
+                                widget="image"
+                                alt="Room photo"
+                                options="{'img_class': 'w-100 h-100 object-fit-cover'}"
+                                name="room_background_image"/>
+                        </aside>
+                        <main class="d-flex flex-column justify-content-between p-3 min-w-0 flex-grow-1 gap-2">
+                            <div>
+                                <div class="fw-bold fs-6 text-truncate mb-1">
+                                    <field name="name"/>
+                                </div>
+                                <field
+                                    widget="properties"
+                                    name="room_properties"/>
+                            </div>
+                            <div class="mt-auto">
+                                <widget name="room_kanban_status"/>
+                            </div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_room_view_list">
+        <field
+            name="name">complete.room.room.list</field>
+        <field
+            name="model">room.room</field>
+        <field name="arch" type="xml">
+            <list string="Rooms">
+                <field name="name"/>
+                <field name="office_id"/>
+                <field name="short_code"/>
+                <field
+                    widget="badge"
+                    string="Status"
+                    decoration-success="is_available"
+                    decoration-danger="not is_available"
+                    name="is_available"/>
+                <field name="next_booking_start"/>
+                <field
+                    optional="hide"
+                    groups="base.group_multi_company"
+                    name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_room_view_form">
+        <field
+            name="name">complete.room.room.form</field>
+        <field
+            name="model">room.room</field>
+        <field name="arch" type="xml">
+            <form string="Room">
+                <header>
+                    <button
+                        type="object"
+                        name="action_open_booking_view"
+                        string="Open"
+                        class="btn-secondary"
+                        invisible="not active or not id"/>
+                </header>
+                <sheet>
+                    <field
+                        invisible="1"
+                        name="active"/>
+                    <field
+                        invisible="1"
+                        name="is_available"/>
+                    <div
+                        class="oe_button_box"
+                        name="button_box">
+                        <button
+                            type="object"
+                            name="action_view_bookings"
+                            class="oe_stat_button"
+                            icon="calendar_today">
+                            <div class="o_field_widget o_stat_info">
+                                <span
+                                    class="o_stat_text fw-semibold"
+                                    invisible="not next_booking_start">
+                                    Next Meeting
+                                </span>
+                                <span
+                                    class="o_stat_value small"
+                                    invisible="not next_booking_start">
+                                    <field name="next_booking_start"/>
+                                </span>
+                                <span
+                                    class="o_stat_text"
+                                    invisible="next_booking_start">
+                                    No Upcoming Meetings
+                                </span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget
+                        name="web_ribbon"
+                        title="Archived"
+                        bg_color="text-bg-danger"
+                        invisible="active"/>
+                    <div
+                        class="float-end mt-1"
+                        invisible="not active">
+                        <span
+                            class="badge rounded-pill text-bg-success fs-6 fw-normal px-2 py-1"
+                            invisible="not is_available">
+                            Available
+                        </span>
+                        <span
+                            class="badge rounded-pill text-bg-danger fs-6 fw-normal px-2 py-1"
+                            invisible="is_available">
+                            Busy
+                        </span>
+                    </div>
+                    <div class="oe_title mb-3">
+                        <label for="name" string="Room Name"/>
+                        <h1>
+                            <field
+                                placeholder="e.g. Maple Conference Room"
+                                name="name"/>
+                        </h1>
+                        <field
+                            nolabel="1"
+                            placeholder="Select or create an office..."
+                            name="office_id"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                string="Short Code"
+                                name="short_code"/>
+                        </group>
+                        <group>
+                            <field
+                                widget="CopyClipboardChar"
+                                readonly="1"
+                                string="Room Link"
+                                invisible="not active or not id"
+                                name="room_booking_url"/>
+                        </group>
+                    </group>
+                    <field
+                        columns="2"
+                        nolabel="1"
+                        name="room_properties"/>
+                    <notebook class="mt-3">
+                        <page
+                            string="Appearance"
+                            name="appearance_tab">
+                            <group>
+                                <group>
+                                    <field
+                                        widget="color"
+                                        string="Available Background Color"
+                                        name="bookable_background_color"/>
+                                    <field
+                                        widget="color"
+                                        string="Booked Background Color"
+                                        name="booked_background_color"/>
+                                </group>
+                                <group>
+                                    <field
+                                        widget="image"
+                                        string="Background Image"
+                                        class="o_rm_bg_preview"
+                                        name="room_background_image"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page
+                            string="Amenities"
+                            name="amenities_tab">
+                            <field
+                                placeholder="Describe seating capacity, screens, audio gear, or whiteboard availability..."
+                                name="description"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_room_view_search">
+        <field
+            name="name">complete.room.room.search</field>
+        <field
+            name="model">room.room</field>
+        <field name="arch" type="xml">
+            <search string="Search Rooms">
+                <field
+                    string="Room"
+                    name="name"/>
+                <field
+                    string="Office"
+                    name="office_id"/>
+                <field
+                    string="Properties"
+                    name="room_properties"/>
+                <field
+                    string="Company"
+                    groups="base.group_multi_company"
+                    name="company_id"/>
+                <filter
+                    string="Archived"
+                    name="filter_inactive_rooms"
+                    domain="[('active', '=', False)]"/>
+                <group>
+                    <filter
+                        string="Office"
+                        name="grp_room_office"
+                        context="{'group_by': 'office_id'}"/>
+                    <filter
+                        string="Company"
+                        name="grp_room_company"
+                        groups="base.group_multi_company"
+                        context="{'group_by': 'company_id'}"/>
+                    <filter
+                        string="Properties"
+                        name="grp_room_props"
+                        context="{'group_by': 'room_properties'}"/>
+                </group>
+                <searchpanel>
+                    <field
+                        string="Company"
+                        icon="folder"
+                        enable_counters="0"
+                        name="company_id"/>
+                    <field
+                        string="Office"
+                        icon="business"
+                        select="multi"
+                        groupby="company_id"
+                        enable_counters="1"
+                        name="office_id"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="room_room_action">
+        <field
+            name="name">Room</field>
+        <field
+            name="path">meeting-rooms</field>
+        <field
+            name="res_model">room.room</field>
+        <field
+            name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first meeting room</p>
+            <p>Set up offices, backdrop colors, and amenities to publish a dedicated booking screen for each space.</p>
+        </field>
+    </record>
+</odoo>

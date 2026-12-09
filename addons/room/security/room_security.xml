@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="res.groups.privilege"
+        id="res_groups_privilege_room">
+        <field
+            name="name">Room</field>
+        <field
+            eval="3"
+            name="sequence"/>
+        <field
+            ref="base.module_category_productivity"
+            name="category_id"/>
+    </record>
+
+    <record
+        model="res.groups"
+        id="group_room_manager">
+        <field
+            name="name">Manage Rooms</field>
+        <field
+            eval="10"
+            name="sequence"/>
+        <field
+            ref="res_groups_privilege_room"
+            name="privilege_id"/>
+        <field
+            eval="[(4, ref('base.group_user'))]"
+            name="implied_ids"/>
+        <field
+            eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"
+            name="user_ids"/>
+    </record>
+</odoo>

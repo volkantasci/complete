@@ -16,5 +16,5 @@
         "views/rental_views.xml",
     ],
     "installable": True,
-    "application": True,
+    "application": False,
 }

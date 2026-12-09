@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="rental_pricelist_item_view_search">
+        <field
+            name="name">complete.rental.pricelist.item.search</field>
+        <field
+            name="model">product.pricelist.item</field>
+        <field
+            ref="product.product_pricelist_item_view_search"
+            name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//filter[@name='filter_to_sell']"
+                position="after">
+                <filter
+                    string="Rental"
+                    name="filter_rental_rules"
+                    domain="['|', ('product_tmpl_id', '=', False), ('product_tmpl_id.rent_periodicity', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

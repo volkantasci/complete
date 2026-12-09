@@ -1,0 +1,175 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="rental_product_template_form_view">
+        <field
+            name="name">complete.rental.product.template.form</field>
+        <field
+            name="model">product.template</field>
+        <field
+            ref="sale.product_template_form_view"
+            name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//group[@name='sale']"
+                position="inside">
+                <group
+                    string="Rental"
+                    name="rental_config"
+                    invisible="not sale_ok">
+                    <field
+                        placeholder="Not for Rent"
+                        string="Periodicity"
+                        name="rent_periodicity"/>
+                    <field
+                        widget="float_time"
+                        invisible="not rent_periodicity or rent_periodicity == 'hours'"
+                        options="{'displaySeconds': False}"
+                        string="Pickup"
+                        name="pickup_time"/>
+                    <field
+                        widget="float_time"
+                        invisible="not rent_periodicity or rent_periodicity == 'hours'"
+                        options="{'displaySeconds': False}"
+                        string="Return"
+                        name="return_time"/>
+                </group>
+            </xpath>
+            <xpath
+                expr="//div[@name='button_box']"
+                position="inside">
+                <button
+                    type="object"
+                    name="action_view_rentals"
+                    class="oe_stat_button"
+                    icon="calendar_today"
+                    groups="sales_team.group_sale_salesman"
+                    invisible="not rent_periodicity">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value d-flex gap-1">
+                            <field
+                                nolabel="1"
+                                class="oe_inline"
+                                name="qty_in_rent"/>
+                            <field
+                                class="oe_inline"
+                                groups="uom.group_uom"
+                                name="uom_name"/>
+                        </span>
+                        <span class="o_stat_text">In Rental</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_product_template_kanban_view">
+        <field
+            name="name">complete.rental.product.template.kanban</field>
+        <field
+            name="model">product.template</field>
+        <field
+            ref="product.product_template_kanban_view"
+            name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='list_price']/.."
+                position="replace">
+                <field
+                    invisible="1"
+                    name="rent_periodicity"/>
+                <strong
+                    t-if="record.rent_periodicity.raw_value"
+                    invisible="not context.get('show_lst_price', True)">
+                    <field name="display_price"/>
+                </strong>
+                <strong
+                    t-else=""
+                    invisible="not context.get('show_lst_price', True)">
+                    <field
+                        widget="monetary"
+                        options="{'currency_field': 'currency_id'}"
+                        name="list_price"/>
+                </strong>
+            </xpath>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_product_template_list_view">
+        <field
+            name="name">complete.rental.product.template.list</field>
+        <field
+            name="model">product.template</field>
+        <field
+            ref="product.product_template_tree_view"
+            name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='list_price']"
+                position="after">
+                <field
+                    optional="show"
+                    string="Rental Rate"
+                    column_invisible="not context.get('search_default_filter_to_rent')"
+                    name="display_price"/>
+                <field
+                    optional="hide"
+                    string="Periodicity"
+                    name="rent_periodicity"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="rental_product_template_search_view">
+        <field
+            name="name">complete.rental.product.template.search</field>
+        <field
+            name="model">product.template</field>
+        <field
+            ref="product.product_template_search_view"
+            name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//filter[@name='filter_to_sell']"
+                position="after">
+                <filter
+                    string="Rental"
+                    name="filter_to_rent"
+                    domain="[('sale_ok', '=', True), ('rent_periodicity', '!=', False)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="rental_product_template_action">
+        <field
+            name="name">Products</field>
+        <field
+            name="path">rental-products</field>
+        <field
+            name="res_model">product.template</field>
+        <field
+            name="view_mode">kanban,list,form</field>
+        <field
+            ref="product.product_template_kanban_view"
+            name="view_id"/>
+        <field
+            ref="product.product_template_search_view"
+            name="search_view_id"/>
+        <field
+            name="context">{'search_default_filter_to_rent': 1, 'default_sale_ok': True, 'default_purchase_ok': False, 'default_type': 'consu', 'default_rent_periodicity': 'days', 'default_pickup_time': 9.0, 'default_return_time': 18.0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add a rentable product</p>
+            <p>Assign a billing periodicity and default handover hours on any catalog item to start scheduling rentals.</p>
+        </field>
+    </record>
+</odoo>

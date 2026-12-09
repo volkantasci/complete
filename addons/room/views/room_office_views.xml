@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="room_office_view_form">
+        <field
+            name="name">complete.room.office.form</field>
+        <field
+            name="model">room.office</field>
+        <field name="arch" type="xml">
+            <form string="Office">
+                <sheet>
+                    <group>
+                        <field
+                            placeholder="e.g. Harbor Building"
+                            name="name"/>
+                        <field
+                            groups="base.group_multi_company"
+                            options="{'no_create': True}"
+                            name="company_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

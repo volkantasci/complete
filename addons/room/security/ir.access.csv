@@ -1,0 +1,8 @@
+id,name,model_id,group_id/id,operation,domain
+access_room_office_user,Room office internal user read,room.office,base.group_user,r,
+access_room_office_manager,Room office manager full access,room.office,group_room_manager,crud,
+access_room_room_user,Meeting room internal user read,room.room,base.group_user,r,
+access_room_room_manager,Meeting room manager full access,room.room,group_room_manager,crud,
+access_room_booking_user,Room booking internal user full access,room.booking,base.group_user,crud,
+room_office_comp_rule,Room office multi-company visibility,room.office,,crud,"[('company_id', 'in', company_ids)]"
+room_room_comp_rule,Meeting room multi-company visibility,room.room,,crud,"[('company_id', 'in', company_ids)]"

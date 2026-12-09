@@ -1,0 +1,84 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="room.office" id="demo_office_central">
+        <field name="name">Central Tower</field>
+        <field ref="base.main_company" name="company_id"/>
+    </record>
+    <record model="room.office" id="demo_office_west">
+        <field name="name">West Annex</field>
+        <field ref="base.main_company" name="company_id"/>
+    </record>
+
+    <record model="room.room" id="demo_room_maple">
+        <field name="name">Maple Boardroom</field>
+        <field ref="demo_office_central" name="office_id"/>
+        <field name="short_code">maple-hq</field>
+        <field name="bookable_background_color">#83c5be</field>
+        <field name="booked_background_color">#dd2d4a</field>
+        <field file="room/demo/bg_slate_teal.png" type="bytes" name="room_background_image"/>
+        <field name="description">&lt;p&gt;Seats 12 &amp;bull; Dual 4K Screens &amp;bull; Magnetic Glass Board&lt;/p&gt;</field>
+    </record>
+    <record model="room.room" id="demo_room_bayview">
+        <field name="name">Bayview Studio</field>
+        <field ref="demo_office_central" name="office_id"/>
+        <field name="short_code">bayview-st</field>
+        <field name="bookable_background_color">#83c5be</field>
+        <field name="booked_background_color">#dd2d4a</field>
+        <field file="room/demo/bg_warm_plum.png" type="bytes" name="room_background_image"/>
+        <field name="description">&lt;p&gt;Seats 8 &amp;bull; Conference Array Mic &amp;bull; Presentation Wall&lt;/p&gt;</field>
+    </record>
+    <record model="room.room" id="demo_room_nook">
+        <field name="name">Quiet Focus Booth</field>
+        <field ref="demo_office_central" name="office_id"/>
+        <field name="short_code">focus-01</field>
+        <field name="bookable_background_color">#73c69d</field>
+        <field name="booked_background_color">#dd2d4a</field>
+        <field name="description">&lt;p&gt;Seats 4 &amp;bull; Soundproof Glass &amp;bull; USB-C Dock&lt;/p&gt;</field>
+    </record>
+    <record model="room.room" id="demo_room_atelier">
+        <field name="name">Prototype Lab</field>
+        <field ref="demo_office_west" name="office_id"/>
+        <field name="short_code">proto-lab</field>
+        <field name="bookable_background_color">#83c5be</field>
+        <field name="booked_background_color">#dd2d4a</field>
+        <field file="room/demo/bg_deep_indigo.png" type="bytes" name="room_background_image"/>
+        <field name="description">&lt;p&gt;Seats 16 &amp;bull; Dual Projectors &amp;bull; Modular Desks&lt;/p&gt;</field>
+    </record>
+
+    <record model="room.booking" id="demo_booking_roadmap">
+        <field name="name">Product Roadmap Check-in</field>
+        <field ref="demo_room_maple" name="room_id"/>
+        <field ref="base.user_admin" name="organizer_id"/>
+        <field eval="(DateTime.now() + relativedelta(hours=2)).strftime('%Y-%m-%d %H:00:00')" name="start_datetime"/>
+        <field eval="(DateTime.now() + relativedelta(hours=3)).strftime('%Y-%m-%d %H:00:00')" name="stop_datetime"/>
+    </record>
+    <record model="room.booking" id="demo_booking_partner">
+        <field name="name">Vendor Alignment Call</field>
+        <field ref="demo_room_maple" name="room_id"/>
+        <field ref="base.user_admin" name="organizer_id"/>
+        <field eval="(DateTime.now() + relativedelta(hours=5)).strftime('%Y-%m-%d %H:00:00')" name="start_datetime"/>
+        <field eval="(DateTime.now() + relativedelta(hours=6)).strftime('%Y-%m-%d %H:00:00')" name="stop_datetime"/>
+    </record>
+    <record model="room.booking" id="demo_booking_tomorrow">
+        <field name="name">Release Readiness Review</field>
+        <field ref="demo_room_maple" name="room_id"/>
+        <field ref="base.user_admin" name="organizer_id"/>
+        <field eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 09:30:00')" name="start_datetime"/>
+        <field eval="(DateTime.now() + relativedelta(days=1)).strftime('%Y-%m-%d 10:30:00')" name="stop_datetime"/>
+    </record>
+    <record model="room.booking" id="demo_booking_active">
+        <field name="name">Interface Critique</field>
+        <field ref="demo_room_bayview" name="room_id"/>
+        <field ref="base.user_admin" name="organizer_id"/>
+        <field eval="(DateTime.now() - relativedelta(minutes=25)).strftime('%Y-%m-%d %H:%M:00')" name="start_datetime"/>
+        <field eval="(DateTime.now() + relativedelta(minutes=55)).strftime('%Y-%m-%d %H:%M:00')" name="stop_datetime"/>
+    </record>
+    <record model="room.booking" id="demo_booking_later">
+        <field name="name">Iteration Kickoff</field>
+        <field ref="demo_room_bayview" name="room_id"/>
+        <field ref="base.user_admin" name="organizer_id"/>
+        <field eval="(DateTime.now() + relativedelta(hours=3)).strftime('%Y-%m-%d %H:30:00')" name="start_datetime"/>
+        <field eval="(DateTime.now() + relativedelta(hours=4)).strftime('%Y-%m-%d %H:30:00')" name="stop_datetime"/>
+    </record>
+</odoo>

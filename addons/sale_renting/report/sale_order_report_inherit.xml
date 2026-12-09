@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="rental_report_saleorder_document"
+        inherit_id="sale.report_saleorder_document">
+        <xpath
+            expr="//div[@id='informations']"
+            position="inside">
+            <div
+                t-if="doc.is_rental_order and doc.rental_start_date"
+                class="col"
+                name="rental_pickup_info">
+                <strong>Pick-up</strong>
+                <div t-field="doc.rental_start_date"/>
+            </div>
+            <div
+                t-if="doc.is_rental_order and doc.rental_return_date"
+                class="col"
+                name="rental_return_info">
+                <strong>Return</strong>
+                <div t-field="doc.rental_return_date"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

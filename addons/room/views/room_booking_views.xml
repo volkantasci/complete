@@ -1,0 +1,230 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record
+        model="ir.ui.view"
+        id="room_booking_view_gantt">
+        <field
+            name="name">complete.room.booking.gantt</field>
+        <field
+            name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <gantt
+                string="Bookings"
+                js_class="room_booking_gantt"
+                date_start="start_datetime"
+                date_stop="stop_datetime"
+                default_range="day"
+                default_group_by="room_id"
+                scales="day,week,month,year"
+                precision="{'day': 'hour:quarter', 'week': 'day:half', 'month': 'day:full'}"
+                color="organizer_id"
+                plan="0">
+                <field name="name"/>
+                <field name="room_id"/>
+                <field name="organizer_id"/>
+                <field name="start_datetime"/>
+                <field name="stop_datetime"/>
+            </gantt>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_booking_view_calendar">
+        <field
+            name="name">complete.room.booking.calendar</field>
+        <field
+            name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <calendar
+                string="Bookings"
+                date_start="start_datetime"
+                date_stop="stop_datetime"
+                color="room_id"
+                mode="week"
+                quick_create="0">
+                <field name="name"/>
+                <field
+                    filters="1"
+                    name="room_id"/>
+                <field
+                    widget="many2one_avatar_user"
+                    name="organizer_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_booking_view_list">
+        <field
+            name="name">complete.room.booking.list</field>
+        <field
+            name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <list string="Bookings">
+                <field name="start_datetime"/>
+                <field name="stop_datetime"/>
+                <field
+                    string="Name"
+                    name="name"/>
+                <field name="room_id"/>
+                <field
+                    widget="many2one_avatar_user"
+                    name="organizer_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_booking_view_kanban">
+        <field
+            name="name">complete.room.booking.kanban</field>
+        <field
+            name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="organizer_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="fw-bold fs-6 mb-1">
+                            <field name="name"/>
+                        </div>
+                        <div class="small mb-1">
+                            <strong>Room:</strong>
+                            <field class="ms-1" name="room_id"/>
+                        </div>
+                        <div class="small mb-2">
+                            <strong>Date:</strong>
+                            <field
+                                class="ms-1"
+                                widget="daterange"
+                                options="{'end_date_field': 'stop_datetime'}"
+                                name="start_datetime"/>
+                            <field
+                                invisible="1"
+                                name="stop_datetime"/>
+                        </div>
+                        <div class="d-flex justify-content-end mt-auto">
+                            <field
+                                widget="many2one_avatar_user"
+                                name="organizer_id"/>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_booking_view_form">
+        <field
+            name="name">complete.room.booking.form</field>
+        <field
+            name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <form
+                string="Booking"
+                duplicate="0">
+                <sheet>
+                    <div class="oe_title mb-3">
+                        <label for="name" string="Booking Name"/>
+                        <h1>
+                            <field
+                                placeholder="e.g. Weekly Planning Sync"
+                                name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field
+                                options="{'no_create': True}"
+                                name="room_id"/>
+                            <field
+                                string="Date"
+                                widget="daterange"
+                                options="{'end_date_field': 'stop_datetime'}"
+                                name="start_datetime"/>
+                            <field
+                                invisible="1"
+                                name="stop_datetime"/>
+                        </group>
+                        <group>
+                            <field
+                                widget="many2one_avatar_user"
+                                name="organizer_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record
+        model="ir.ui.view"
+        id="room_booking_view_search">
+        <field
+            name="name">complete.room.booking.search</field>
+        <field
+            name="model">room.booking</field>
+        <field name="arch" type="xml">
+            <search string="Search Bookings">
+                <field
+                    string="Meeting name"
+                    name="name"/>
+                <field
+                    string="Organizer"
+                    name="organizer_id"/>
+                <field
+                    string="Room"
+                    name="room_id"/>
+                <field
+                    string="Office"
+                    name="office_id"/>
+                <filter
+                    string="My Meetings"
+                    name="filter_my_meetings"
+                    domain="[('organizer_id', '=', uid)]"/>
+                <group>
+                    <filter
+                        string="Organizer"
+                        name="grp_booking_organizer"
+                        context="{'group_by': 'organizer_id'}"/>
+                    <filter
+                        string="Room"
+                        name="grp_booking_room"
+                        context="{'group_by': 'room_id'}"/>
+                    <filter
+                        string="Office"
+                        name="grp_booking_office"
+                        context="{'group_by': 'office_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record
+        model="ir.actions.act_window"
+        id="room_booking_action">
+        <field
+            name="name">Bookings</field>
+        <field
+            name="path">rooms</field>
+        <field
+            name="res_model">room.booking</field>
+        <field
+            name="view_mode">gantt,calendar,list,kanban,form</field>
+        <field
+            name="mobile_view_mode">kanban</field>
+        <field
+            name="context">{'search_default_grp_booking_room': 1, 'room_booking_gantt_show_all_rooms': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No room reservations scheduled yet</p>
+            <p>Coordinate shared spaces and wall-mounted tablet schedules directly from this calendar.</p>
+        </field>
+    </record>
+</odoo>

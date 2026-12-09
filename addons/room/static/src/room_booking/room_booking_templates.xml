@@ -1,0 +1,349 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="room.RoomDisplayTime">
+        <div class="o_rm_clock text-end text-white user-select-none">
+            <div class="o_rm_clock_time" t-out="this.clockText"/>
+            <div class="o_rm_clock_date" t-out="this.dateText"/>
+        </div>
+    </t>
+
+    <t t-name="room.RoomBookingRemainingTime">
+        <div class="o_rm_countdown_box mx-auto text-center text-white rounded-3 user-select-none">
+            <span class="o_rm_countdown_value display-4 fw-normal" t-out="this.countdownText"/>
+        </div>
+    </t>
+
+    <t t-name="room.RoomBookingForm">
+        <div class="o_rm_scheduler d-flex flex-column h-100 bg-white text-dark">
+            <div class="o_rm_scheduler_header border-bottom px-3 py-3 flex-shrink-0">
+                <div class="o_rm_scheduler_top d-flex flex-column-reverse flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-lg-3 mb-3">
+                    <div class="input-group flex-grow-1">
+                        <span class="input-group-text bg-white border-end-0 text-dark">
+                            <i class="oi" data-icon="sticky_note_2"/>
+                        </span>
+                        <input
+                            type="text"
+                            class="form-control o_rm_title_input"
+                            placeholder="Booking Name"
+                            t-att-value="this.state.title"
+                            t-on-input="(ev) => this.onTitleInput(ev)"/>
+                    </div>
+                    <div class="o_rm_month_label fw-medium text-center text-lg-end text-nowrap" t-out="this.monthYearLabel"/>
+                </div>
+                <div class="o_rm_week_strip d-flex align-items-stretch gap-1 gap-lg-2">
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary o_rm_week_nav flex-shrink-0"
+                        aria-label="Previous week"
+                        t-att-disabled="!this.canGoPrevWeek"
+                        t-on-click="() => this.shiftWeek(-1)">
+                        <i class="oi" data-icon="chevron_backward"/>
+                    </button>
+                    <div class="d-flex flex-grow-1 gap-1 gap-lg-2 o_rm_week_days">
+                        <t t-foreach="this.weekDays" t-as="item" t-key="item.key">
+                            <button
+                                type="button"
+                                class="btn o_rm_day_btn flex-grow-1"
+                                t-att-class="{
+                                    'o_rm_day_active': item.isActive,
+                                    'o_rm_day_past': item.isPast,
+                                    'o_rm_day_future': !item.isActive and !item.isPast
+                                }"
+                                t-att-disabled="item.isPast"
+                                t-att-data-day="item.key"
+                                t-on-click="() => this.selectDay(item.key)">
+                                <span class="o_rm_day_num" t-out="item.dayNum"/>
+                                <span class="o_rm_day_name" t-out="item.weekday"/>
+                            </button>
+                        </t>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-outline-secondary o_rm_week_nav flex-shrink-0"
+                        aria-label="Next week"
+                        t-on-click="() => this.shiftWeek(1)">
+                        <i class="oi" data-icon="chevron_forward"/>
+                    </button>
+                </div>
+            </div>
+
+            <div class="o_rm_slot_scroll flex-grow-1 overflow-auto p-3" t-ref="this.gridRef">
+                <div class="o_rm_slot_grid">
+                    <t t-foreach="this.timeSlots" t-as="slot" t-key="slot.ms">
+                        <button
+                            type="button"
+                            class="o_rm_slot_tile btn position-relative d-flex flex-column align-items-center justify-content-center"
+                            t-att-class="slot.stateClass"
+                            t-att-disabled="!slot.clickable"
+                            t-att-data-slot-ms="slot.ms"
+                            t-on-click="() => this.onSlotClick(slot)">
+                            <span class="o_rm_slot_label" t-out="slot.label"/>
+                            <span t-if="slot.isEndBadge" class="o_rm_slot_badge rounded-pill">
+                                <i class="oi" data-icon="schedule"/>
+                                <span t-out="slot.durationText"/>
+                            </span>
+                        </button>
+                    </t>
+                </div>
+            </div>
+
+            <div class="o_rm_scheduler_footer border-top bg-white px-3 py-3 d-flex gap-3 flex-shrink-0">
+                <button
+                    type="button"
+                    class="btn o_rm_btn_discard_light flex-grow-1"
+                    t-on-click="this.props.onDiscard">
+                    Discard
+                </button>
+                <button
+                    type="button"
+                    class="btn o_rm_btn_submit flex-grow-1"
+                    t-att-disabled="!this.canSubmit"
+                    t-on-click="this.onSubmit"
+                    t-out="this.submitLabel"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="room.RoomBookingView">
+        <div class="o_rm_kiosk_shell d-flex flex-column flex-lg-row w-100">
+            <!-- Primary left pane -->
+            <section class="o_rm_kiosk_main position-relative">
+                <t t-if="this.state.mode === 'schedule'">
+                    <RoomBookingForm
+                        nowMs="this.state.nowMs"
+                        bookings="this.state.bookings"
+                        editingBooking="this.state.editingBooking"
+                        submitting="this.state.submitting"
+                        onSave="(vals) => this.onSaveScheduled(vals)"
+                        onDiscard="() => this.resetToMain()"/>
+                </t>
+                <t t-else="">
+                    <div
+                        class="o_rm_stage d-flex flex-column justify-content-between h-100 w-100 position-relative"
+                        t-att-style="this.stageBackgroundStyle">
+                        <div class="d-flex justify-content-end p-3 p-lg-4">
+                            <RoomDisplayTime nowMs="this.state.nowMs"/>
+                        </div>
+
+                        <!-- Quick-book panel -->
+                        <t t-if="this.state.mode === 'quick'">
+                            <div class="o_rm_stage_center d-flex flex-column align-items-center justify-content-center text-center px-3 px-lg-5 flex-grow-1">
+                                <h2 class="o_rm_quick_heading text-white fw-normal mb-4">Booking Now</h2>
+                                <t t-set="quickOpts" t-value="this.quickDurationOptions"/>
+                                <t t-if="quickOpts.length">
+                                    <input
+                                        type="text"
+                                        class="form-control o_rm_quick_input mb-4"
+                                        placeholder="Booking Name"
+                                        t-att-value="this.state.quickTitle"
+                                        t-on-input="(ev) => this.onQuickTitleInput(ev)"/>
+                                    <div class="o_rm_quick_pills d-flex flex-wrap justify-content-center gap-3 mb-4">
+                                        <t t-foreach="quickOpts" t-as="opt" t-key="opt.minutes">
+                                            <button
+                                                type="button"
+                                                class="btn o_rm_pill_dark"
+                                                t-att-disabled="this.state.submitting"
+                                                t-att-data-minutes="opt.minutes"
+                                                t-on-click="() => this.onQuickBook(opt.minutes)"
+                                                t-out="opt.label"/>
+                                        </t>
+                                    </div>
+                                </t>
+                                <t t-else="">
+                                    <div class="o_rm_soon_notice text-white my-3">
+                                        <i class="oi o_rm_soon_icon d-block mb-2" data-icon="warning"/>
+                                        <p class="mb-0">Another meeting begins in under 15 minutes.</p>
+                                    </div>
+                                </t>
+                                <button
+                                    type="button"
+                                    class="btn o_rm_link_action mt-3"
+                                    t-on-click="() => this.openScheduler(null)">
+                                    <span>Add a Booking</span>
+                                    <i class="oi ms-2" data-icon="calendar_add_on"/>
+                                </button>
+                            </div>
+                            <div class="px-3 pb-3">
+                                <button
+                                    type="button"
+                                    class="btn o_rm_discard_bar w-100"
+                                    t-on-click="() => this.resetToMain()">
+                                    Discard
+                                </button>
+                            </div>
+                        </t>
+
+                        <!-- Active booking (Booked) panel -->
+                        <t t-elif="this.currentBooking">
+                            <t t-set="activeMeeting" t-value="this.currentBooking"/>
+                            <div class="o_rm_stage_center d-flex flex-column align-items-center justify-content-center text-center px-3 px-lg-5 flex-grow-1">
+                                <i class="oi o_rm_status_icon text-white mb-2" data-icon="event_busy"/>
+                                <h1 class="o_rm_status_title text-white text-uppercase mb-1">BOOKED</h1>
+                                <p class="o_rm_active_name text-white mb-4" t-out="activeMeeting.name"/>
+                                <RoomBookingRemainingTime nowMs="this.state.nowMs" stopMs="activeMeeting.stopMs"/>
+                                <div class="o_rm_main_actions d-flex flex-column flex-lg-row align-items-center justify-content-center gap-3 gap-lg-5 mt-4 mt-lg-5">
+                                    <button
+                                        type="button"
+                                        class="btn o_rm_pill_dark o_rm_pill_wide"
+                                        t-on-click="() => this.promptEndCurrentBooking()">
+                                        <span>End Booking</span>
+                                        <i class="oi oi-filled ms-2" data-icon="cancel"/>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn o_rm_link_action"
+                                        t-on-click="() => this.openScheduler(null)">
+                                        <span>Add a Booking</span>
+                                        <i class="oi ms-2" data-icon="calendar_add_on"/>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="py-2"/>
+                        </t>
+
+                        <!-- Free (Available) panel -->
+                        <t t-else="">
+                            <div class="o_rm_stage_center d-flex flex-column align-items-center justify-content-center text-center px-3 px-lg-5 flex-grow-1">
+                                <i class="oi oi-filled o_rm_status_icon text-white mb-2" data-icon="check_circle"/>
+                                <h1 class="o_rm_status_title text-white text-uppercase mb-4">AVAILABLE</h1>
+                                <div class="o_rm_main_actions d-flex flex-column flex-lg-row align-items-center justify-content-center gap-3 gap-lg-5 mt-3 mt-lg-4">
+                                    <button
+                                        type="button"
+                                        class="btn o_rm_pill_dark o_rm_pill_wide"
+                                        t-on-click="() => this.openQuickCreate()">
+                                        <span>Start now</span>
+                                        <i class="oi ms-2" data-icon="rocket_launch"/>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="btn o_rm_link_action"
+                                        t-on-click="() => this.openScheduler(null)">
+                                        <span>Add a Booking</span>
+                                        <i class="oi ms-2" data-icon="calendar_add_on"/>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="py-2"/>
+                        </t>
+                    </div>
+                </t>
+
+                <div t-if="this.state.toastMessage" class="o_rm_toast shadow rounded-3 px-3 py-2" role="status">
+                    <i class="oi me-2" data-icon="info"/>
+                    <span t-out="this.state.toastMessage"/>
+                </div>
+            </section>
+
+            <!-- Light schedule sidebar -->
+            <aside class="o_rm_kiosk_sidebar d-flex flex-column bg-white text-dark">
+                <div class="p-3 p-lg-4 border-bottom flex-shrink-0">
+                    <h2 class="o_rm_room_heading fw-semibold mb-1" t-out="this.props.roomName"/>
+                    <div
+                        t-if="this.renderedDescription"
+                        class="o_rm_room_amenities text-muted"
+                        t-out="this.renderedDescription"/>
+                </div>
+
+                <div class="o_rm_sidebar_list flex-grow-1 overflow-auto p-3 p-lg-4">
+                    <t t-set="groups" t-value="this.groupedBookings"/>
+                    <t t-if="groups.length">
+                        <t t-foreach="groups" t-as="group" t-key="group.key">
+                            <div class="mb-4">
+                                <div class="o_rm_date_heading fw-medium mb-2" t-out="group.heading"/>
+                                <div class="list-group o_rm_booking_group">
+                                    <t t-foreach="group.entries" t-as="entry" t-key="entry.id">
+                                        <div
+                                            role="button"
+                                            tabindex="0"
+                                            class="list-group-item list-group-item-action o_rm_booking_item d-flex align-items-center justify-content-between gap-2"
+                                            t-att-data-booking-id="entry.id"
+                                            t-on-click="() => this.openScheduler(entry.raw)">
+                                            <div class="min-w-0">
+                                                <div class="o_rm_booking_span d-flex align-items-center gap-1 fw-normal">
+                                                    <span t-out="entry.startLabel"/>
+                                                    <i class="oi o_rm_arrow_icon" data-icon="east"/>
+                                                    <span t-out="entry.stopLabel"/>
+                                                </div>
+                                                <div class="o_rm_booking_name text-truncate text-body-secondary" t-out="entry.name"/>
+                                            </div>
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm o_rm_delete_btn flex-shrink-0"
+                                                aria-label="Delete booking"
+                                                title="Delete booking"
+                                                t-on-click.stop="() => this.promptDeleteBooking(entry.raw)">
+                                                <i class="oi oi-filled" data-icon="delete"/>
+                                            </button>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                    <t t-else="">
+                        <div class="o_rm_sidebar_empty d-flex flex-column align-items-center justify-content-center text-center h-100 py-5 px-2">
+                            <div class="fw-semibold mb-1">No Bookings Planned</div>
+                            <p class="text-muted mb-0">This room is currently open for scheduling.</p>
+                        </div>
+                    </t>
+                </div>
+
+                <div
+                    t-if="!this.state.installDismissed"
+                    class="o_rm_install_bar d-flex align-items-center justify-content-center position-relative py-2 px-3 flex-shrink-0">
+                    <button
+                        type="button"
+                        class="btn o_rm_install_btn"
+                        t-on-click="() => this.onInstallApp()">
+                        Install Application
+                    </button>
+                    <button
+                        type="button"
+                        class="btn o_rm_install_close position-absolute end-0 me-2"
+                        aria-label="Dismiss install banner"
+                        t-on-click="() => this.dismissInstallBar()">
+                        <i class="oi" data-icon="close_small"/>
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Confirmation modal dialog -->
+            <div
+                t-if="this.state.confirmModal"
+                class="o_rm_modal_backdrop position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center p-3"
+                role="dialog"
+                aria-modal="true">
+                <div class="o_rm_modal_card bg-white text-dark rounded-3 shadow-lg w-100">
+                    <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+                        <h5 class="mb-0 fw-semibold" t-out="this.state.confirmModal.title"/>
+                        <button
+                            type="button"
+                            class="btn-close"
+                            aria-label="Close"
+                            t-on-click="() => this.closeConfirmModal()"/>
+                    </div>
+                    <div class="px-3 py-3">
+                        <p class="mb-0" t-out="this.state.confirmModal.body"/>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 px-3 py-2 border-top">
+                        <button
+                            type="button"
+                            class="btn o_rm_btn_submit_sm"
+                            t-att-disabled="this.state.submitting"
+                            t-on-click="() => this.executeConfirmModal()"
+                            t-out="this.state.confirmModal.confirmLabel"/>
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary btn-sm px-3 py-2"
+                            t-on-click="() => this.closeConfirmModal()">
+                            Discard
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <MainComponentsContainer/>
+        </div>
+    </t>
+</templates>
