@@ -3,31 +3,24 @@
 from odoo import fields, models
 
 
-class ProductTemplate(models.Model):
+class PlmProductTemplate(models.Model):
     _inherit = "product.template"
 
     version = fields.Integer(
-        string="Version",
-        default=1,
-        copy=False,
-        aggregator=False,
+        string="Version", default=1, copy=False, aggregator=False,
         help="Current engineering version number of this product.",
     )
     eco_ids = fields.One2many(
-        comodel_name="mrp.eco",
-        inverse_name="product_tmpl_id",
-        string="ECOs",
+        comodel_name="mrp.eco", inverse_name="product_tmpl_id", string="ECOs",
     )
     eco_count = fields.Integer(
-        string="ECO Count",
-        compute="_compute_eco_count",
+        string="ECO Count", compute="_compute_eco_count",
     )
     version_count = fields.Integer(
-        string="Versions Count",
-        compute="_compute_version_count",
+        string="Versions Count", compute="_compute_version_count",
     )
 
-    def _compute_eco_count(self):
+    def _compute_eco_count(self) -> None:
         grouped = dict(
             self.env["mrp.eco"]._read_group(
                 domain=[("product_tmpl_id", "in", self.ids)],
@@ -71,30 +64,28 @@ class ProductTemplate(models.Model):
 
         return self.env["product.template"].browse(sorted(product_tmpl_ids))
 
-    def _compute_version_count(self):
+    def _compute_version_count(self) -> None:
         for tmpl in self:
             tmpl.version_count = len(tmpl._get_version_products())
 
-    def mrp_eco_action_product_tmpl(self):
+    def mrp_eco_action_product_tmpl(self) -> dict:
         self.ensure_one()
         return {
+            "type": "ir.actions.act_window", "target": "current",
             "name": self.env._("Engineering Change Orders"),
-            "type": "ir.actions.act_window",
             "res_model": "mrp.eco",
             "view_mode": "kanban,list,calendar,pivot,graph,form,activity",
             "domain": [("product_tmpl_id", "=", self.id)],
             "context": {"default_product_tmpl_id": self.id},
-            "target": "current",
         }
 
-    def action_open_product_versions(self):
+    def action_open_product_versions(self) -> dict:
         self.ensure_one()
         version_products = self._get_version_products()
         return {
+            "type": "ir.actions.act_window", "target": "current",
             "name": self.env._("Product Versions"),
-            "type": "ir.actions.act_window",
             "res_model": "product.template",
             "view_mode": "list,kanban,form",
             "domain": [("id", "in", version_products.ids)],
-            "target": "current",
         }

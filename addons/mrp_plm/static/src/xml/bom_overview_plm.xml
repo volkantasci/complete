@@ -1,41 +1,59 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
-    <t t-inherit="mrp.BomOverviewTable" t-inherit-mode="extension">
-        <xpath expr="//th[@name='th_mrp_bom_h']" position="after">
-            <th class="text-end text-nowrap" t-if="this.showEcos">BoM Version</th>
-            <th class="text-end text-nowrap" t-if="this.showEcos">ECOs</th>
+    <t
+        t-inherit-mode="extension" t-inherit="mrp.BomOverviewTable">
+        <xpath
+            position="after" expr="//th[@name='th_mrp_bom_h']">
+            <th
+                class="text-end text-nowrap" t-if="this.showEcos">BoM Version</th>
+            <th
+                class="text-end text-nowrap" t-if="this.showEcos">ECOs</th>
         </xpath>
-        <xpath expr="//td[@name='td_mrp_bom_f']" position="before">
-            <td t-if="this.showEcos"/>
-            <td t-if="this.showEcos"/>
+        <xpath
+            position="before" expr="//td[@name='td_mrp_bom_f']">
+            <td
+                t-if="this.showEcos"/>
+            <td
+                t-if="this.showEcos"/>
         </xpath>
-        <xpath expr="//td[@name='td_mrp_bom_b']" position="before">
-            <td t-if="this.showEcos"/>
-            <td t-if="this.showEcos"/>
+        <xpath
+            position="before" expr="//td[@name='td_mrp_bom_b']">
+            <td
+                t-if="this.showEcos"/>
+            <td
+                t-if="this.showEcos"/>
         </xpath>
     </t>
 
-    <t t-inherit="mrp.BomOverviewLine" t-inherit-mode="extension">
-        <xpath expr="//td[@name='td_mrp_bom']" position="after">
-            <td class="text-end" t-if="this.showEcos">
-                <t t-if="this.data.version" t-out="this.data.version"/>
+    <t
+        t-inherit-mode="extension" t-inherit="mrp.BomOverviewLine">
+        <xpath
+            position="after" expr="//td[@name='td_mrp_bom']">
+            <td
+                class="text-end" t-if="this.showEcos">
+                <t
+                    t-out="this.data.version" t-if="this.data.version"/>
             </td>
-            <td class="text-end" t-if="this.showEcos">
+            <td
+                class="text-end" t-if="this.showEcos">
                 <a
                     href="#"
                     t-if="this.data.ecos"
                     t-on-click.prevent.stop="this.goToEcos"
-                    t-out="this.data.ecos"
-                />
+                    t-out="this.data.ecos"/>
             </td>
         </xpath>
     </t>
 
-    <t t-inherit="mrp.BomOverviewSpecialLine" t-inherit-mode="extension">
-        <xpath expr="//td[@name='td_mrp_bom']" position="after">
-            <td t-if="this.showEcos"/>
-            <td t-if="this.showEcos"/>
+    <t
+        t-inherit-mode="extension" t-inherit="mrp.BomOverviewSpecialLine">
+        <xpath
+            position="after" expr="//td[@name='td_mrp_bom']">
+            <td
+                t-if="this.showEcos"/>
+            <td
+                t-if="this.showEcos"/>
         </xpath>
     </t>
 </templates>

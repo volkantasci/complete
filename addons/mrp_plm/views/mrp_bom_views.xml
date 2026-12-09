@@ -1,44 +1,71 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="mrp_bom_form_view_plm" model="ir.ui.view">
-        <field name="inherit_id" ref="mrp.mrp_bom_form_view"/>
-        <field name="model">mrp.bom</field>
-        <field name="name">complete.plm.mrp.bom.form</field>
-        <field type="xml" name="arch">
-            <xpath position="attributes" expr="//div[@name='button_box']">
-                <attribute name="invisible">context.get('parent_production_id') or (not active and context.get('from_eco'))</attribute>
+    <record
+        model="ir.ui.view" id="mrp_bom_form_view_plm">
+        <field
+            ref="mrp.mrp_bom_form_view" name="inherit_id"/>
+        <field
+            name="model">mrp.bom</field>
+        <field
+            name="name">complete.plm.mrp.bom.form</field>
+        <field name="arch" type="xml">
+            <xpath
+                position="attributes" expr="//div[@name='button_box']">
+                <attribute
+                    name="invisible">context.get('parent_production_id') or (not active and context.get('from_eco'))</attribute>
             </xpath>
-            <xpath position="inside" expr="//div[@name='button_box']">
-                <button type="object" name="button_mrp_eco" icon="published_with_changes" groups="mrp_plm.group_plm_user" class="oe_stat_button">
-                    <field widget="statinfo" string="ECO(s)" name="eco_count"/>
+            <xpath
+                position="inside" expr="//div[@name='button_box']">
+                <button
+                    type="object" name="button_mrp_eco"
+                    icon="published_with_changes"
+                    groups="mrp_plm.group_plm_user"
+                    class="oe_stat_button">
+                    <field
+                        widget="statinfo" string="ECO(s)" name="eco_count"/>
                 </button>
             </xpath>
-            <xpath position="after" expr="//field[@name='ready_to_produce']">
-                <field string="Version" name="version" groups="mrp_plm.group_plm_user"/>
+            <xpath
+                position="after" expr="//field[@name='ready_to_produce']">
+                <field
+                    string="Version" name="version" groups="mrp_plm.group_plm_user"/>
             </xpath>
         </field>
     </record>
 
-    <record id="mrp_bom_tree_view_plm" model="ir.ui.view">
-        <field name="inherit_id" ref="mrp.mrp_bom_tree_view"/>
-        <field name="model">mrp.bom</field>
-        <field name="name">complete.plm.mrp.bom.list</field>
-        <field type="xml" name="arch">
-            <xpath position="after" expr="//field[@name='code']">
-                <field string="Version" optional="hide" name="version" groups="mrp_plm.group_plm_user"/>
+    <record
+        model="ir.ui.view" id="mrp_bom_tree_view_plm">
+        <field
+            ref="mrp.mrp_bom_tree_view" name="inherit_id"/>
+        <field
+            name="model">mrp.bom</field>
+        <field
+            name="name">complete.plm.mrp.bom.list</field>
+        <field name="arch" type="xml">
+            <xpath
+                position="after" expr="//field[@name='code']">
+                <field
+                    string="Version" optional="hide" name="version" groups="mrp_plm.group_plm_user"/>
             </xpath>
         </field>
     </record>
 
-    <record id="mrp_bom_line_view_list_plm" model="ir.ui.view">
-        <field name="inherit_id" ref="mrp.mrp_bom_line_view_list"/>
-        <field name="model">mrp.bom.line</field>
-        <field name="name">complete.plm.mrp.bom.line.list</field>
-        <field type="xml" name="arch">
-            <xpath position="after" expr="//field[@name='bom_id']">
-                <field string="Product Version" optional="hide" name="product_version" groups="mrp_plm.group_plm_user"/>
-                <field string="BoM Version" optional="hide" name="bom_version" groups="mrp_plm.group_plm_user"/>
+    <record
+        model="ir.ui.view" id="mrp_bom_line_view_list_plm">
+        <field
+            ref="mrp.mrp_bom_line_view_list" name="inherit_id"/>
+        <field
+            name="model">mrp.bom.line</field>
+        <field
+            name="name">complete.plm.mrp.bom.line.list</field>
+        <field name="arch" type="xml">
+            <xpath
+                position="after" expr="//field[@name='bom_id']">
+                <field
+                    string="Product Version" optional="hide" name="product_version" groups="mrp_plm.group_plm_user"/>
+                <field
+                    string="BoM Version" optional="hide" name="bom_version" groups="mrp_plm.group_plm_user"/>
             </xpath>
         </field>
     </record>
