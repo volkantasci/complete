@@ -1,0 +1,212 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_dm_master_highlight > td {
+    background-color: rgba(1, 126, 132, 0.1) !important;
+    transition: background-color 120ms ease-in-out;
+}
+
+.o_list_view .o_data_row button.o_dm_details_btn,
+.o_list_view .o_data_row button.btn-link.text-info {
+    color: #017e84 !important;
+    font-weight: 500;
+
+    &:hover {
+        color: #015e63 !important;
+    }
+}
+
+.o_dm_group_config_btn {
+    opacity: 0;
+    transition: opacity 120ms ease-in-out;
+
+    tr.o_group_header:hover &,
+    &:focus,
+    &[aria-expanded="true"] {
+        opacity: 1;
+    }
+}
+
+.o_merge_details_dialog {
+    .modal-body {
+        padding: 0;
+    }
+
+    .accordion-button {
+        font-weight: 600;
+        font-size: 0.95rem;
+        padding: 0.85rem 1.25rem;
+        box-shadow: none;
+
+        &:not(.collapsed) {
+            background-color: #e6f4f5;
+            color: #0f4c50;
+        }
+    }
+
+    .accordion-body {
+        padding: 0;
+    }
+
+    .o_dm_grid_scroll {
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    .o_dm_compare_grid {
+        display: grid;
+        grid-template-columns: minmax(140px, 24%) minmax(0, 38%) minmax(0, 38%);
+        width: 100%;
+    }
+
+    .o_dm_grid_head {
+        background-color: #f8f9fa;
+        border-top: 1px solid #dee2e6;
+        border-bottom: 1px solid #dee2e6;
+        padding: 0.75rem 1rem;
+    }
+
+    .o_dm_grid_label {
+        padding: 0.6rem 1rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #495057;
+        border-bottom: 1px solid #edf0f2;
+        background-color: #fcfcfd;
+        word-break: break-word;
+    }
+
+    .o_dm_grid_cell {
+        padding: 0.6rem 1rem;
+        font-size: 0.875rem;
+        border-bottom: 1px solid #edf0f2;
+        border-left: 1px solid #edf0f2;
+        word-break: break-word;
+        display: flex;
+        align-items: center;
+    }
+
+    .o_dm_cell_matched {
+        color: #017e84;
+        border-left: 2px solid #0dcaf0;
+        background-color: rgba(13, 202, 240, 0.05);
+        font-weight: 500;
+    }
+
+    .o_dm_cell_removed {
+        color: #6c757d;
+        text-decoration: line-through;
+    }
+
+    .o_dm_cell_action {
+        padding: 0;
+    }
+
+    .o_dm_rel_btn {
+        width: 100%;
+        height: 100%;
+        padding: 0.6rem 1rem;
+        text-align: left;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        font-size: 0.875rem;
+        color: inherit;
+
+        &:hover {
+            background-color: rgba(1, 126, 132, 0.08);
+        }
+    }
+
+    .o_dm_avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        object-fit: cover;
+        flex: 0 0 48px;
+        background-color: #e9ecef;
+    }
+
+    .o_dm_avatar_fallback {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        flex: 0 0 48px;
+        background-color: #dee2e6;
+        color: #495057;
+        font-size: 0.9rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .o_dm_badge_master {
+        background-color: #dceefb;
+        color: #1d4e89;
+        font-weight: 600;
+        font-size: 0.72rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+    }
+
+    .o_dm_badge_source {
+        background-color: #343a40;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.72rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 999px;
+    }
+
+    .o_dm_rec_header {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        flex-wrap: wrap;
+    }
+
+    .o_dm_empty_notice {
+        padding: 1.5rem 1rem;
+        text-align: center;
+        color: #6c757d;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_dm_group_config_btn {
+        opacity: 1;
+    }
+
+    .o_merge_details_dialog {
+        .o_dm_compare_grid {
+            min-width: 135%;
+            grid-template-columns: minmax(110px, 28%) minmax(0, 36%) minmax(0, 36%);
+        }
+
+        .o_dm_avatar,
+        .o_dm_avatar_fallback {
+            width: 32px;
+            height: 32px;
+            flex: 0 0 32px;
+            font-size: 0.78rem;
+        }
+
+        .o_dm_rec_header {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.35rem;
+
+            .min-w-0 {
+                max-width: 100%;
+            }
+        }
+
+        .o_dm_badge_master,
+        .o_dm_badge_source {
+            order: -1;
+        }
+    }
+}

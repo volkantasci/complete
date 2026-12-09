@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_worksheet_template_maintenance_user,Internal user read maintenance worksheet templates,worksheet.template,base.group_user,r,"[('res_model', '=', 'maintenance.request')]"
+access_worksheet_template_maintenance_manager,Equipment manager full maintenance worksheet templates,worksheet.template,maintenance.group_equipment_manager,crud,"[('res_model', '=', 'maintenance.request')]"

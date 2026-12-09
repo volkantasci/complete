@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="demo_quality_ws_template_incoming" model="worksheet.template">
+        <field name="name">Incoming Batch Inspection</field>
+        <field name="res_model">quality.check</field>
+        <field name="sequence">10</field>
+        <field
+            name="worksheet_properties_definition"
+            eval="[
+                {'name': 'sec_general', 'type': 'separator', 'string': 'General Review'},
+                {'name': 'inspection_date', 'type': 'date', 'string': 'Inspection Date'},
+                {'name': 'packaging_grade', 'type': 'selection', 'string': 'Packaging Grade', 'selection': [['intact', 'Intact'], ['scuffed', 'Minor Scuffs'], ['damaged', 'Damaged']]},
+                {'name': 'safety_seal_ok', 'type': 'boolean', 'string': 'Safety Seal Verified'},
+                {'name': 'sample_weight', 'type': 'float', 'string': 'Sample Weight', 'suffix': 'kg'},
+                {'name': 'sec_findings', 'type': 'separator', 'string': 'Findings &amp; Sign-Off'},
+                {'name': 'defect_tags', 'type': 'tags', 'string': 'Observations', 'tags': [['clean', 'Clean Lot', 10], ['label', 'Label Check', 4], ['rework', 'Needs Rework', 2]]},
+                {'name': 'inspector_id', 'type': 'many2one', 'string': 'Lead Inspector', 'comodel': 'res.users'},
+                {'name': 'summary_notes', 'type': 'text', 'string': 'Summary Notes'},
+                {'name': 'inspector_sign', 'type': 'signature', 'string': 'Inspector Signature'},
+            ]"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="maintenance_worksheet_template_action" model="ir.actions.act_window">
+        <field name="name">Worksheet Templates</field>
+        <field name="path">maintenance-worksheet-templates</field>
+        <field name="res_model">worksheet.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="domain">[('res_model', '=', 'maintenance.request')]</field>
+        <field name="context">{'default_res_model': 'maintenance.request'}</field>
+        <field name="search_view_id" ref="worksheet.worksheet_template_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create your first worksheet template</p>
+            <p>Build custom checklists and technician logs tailored to each maintenance request.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_maintenance_worksheet_template" name="Worksheet Templates" parent="maintenance.menu_maintenance_configuration" action="maintenance_worksheet_template_action" groups="maintenance.group_equipment_manager" sequence="30"/>
+</odoo>

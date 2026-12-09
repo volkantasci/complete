@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="worksheet.WsPropertiesDefinitionField" t-inherit="web.PropertiesField" t-inherit-mode="primary">
+        <xpath expr="//PropertyValue" position="replace">
+            <div class="o_ws_prop_type_chip d-inline-flex align-items-center gap-2 text-muted">
+                <img
+                    class="o_ws_prop_type_icon"
+                    t-att-src="this.getTypeIconSrc(propertyConfiguration.type)"
+                    t-att-alt="this.getTypeCaption(propertyConfiguration.type)"
+                />
+                <span t-out="this.getTypeCaption(propertyConfiguration.type)"/>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_inner_group')]" position="inside">
+            <div
+                t-if="propertiesListGroup_index === _groupedPropertiesList.length - 1 and this.showUnsavedAddButton"
+                class="o_field_property_add"
+                t-att-class="{'g-col-2': this.props.columns !== 1}"
+            >
+                <button
+                    type="button"
+                    class="btn btn-link text-break m-0 px-0"
+                    t-on-click="this.onCreateInitialProperty"
+                >
+                    <i class="oi me-1" data-icon="add"/>
+                    Add Property
+                </button>
+            </div>
+        </xpath>
+    </t>
+</templates>

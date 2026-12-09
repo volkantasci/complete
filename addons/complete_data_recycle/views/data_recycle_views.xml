@@ -160,6 +160,7 @@
         id="menu_complete_data_recycle_root"
         name="Data Cleaning"
         sequence="92"
+        active="False"
         groups="base.group_system"
     />
     <menuitem

@@ -1,0 +1,80 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_dm_master_highlight > td {
+    background-color: rgba(38, 198, 218, 0.16) !important;
+}
+
+.o_list_view .o_data_row button.o_dm_details_btn,
+.o_list_view .o_data_row button.btn-link.text-info {
+    color: #26c6da !important;
+
+    &:hover {
+        color: #4dd0e1 !important;
+    }
+}
+
+.o_merge_details_dialog {
+    .accordion-item,
+    .accordion-button {
+        background-color: #242731;
+        color: #e9ecef;
+        border-color: #3a3f4d;
+    }
+
+    .accordion-button:not(.collapsed) {
+        background-color: rgba(38, 198, 218, 0.14);
+        color: #f8f9fa;
+    }
+
+    .o_dm_grid_head {
+        background-color: #1e212a;
+        border-color: #3a3f4d;
+        color: #f1f3f5;
+    }
+
+    .o_dm_grid_label {
+        background-color: #22252f;
+        color: #adb5bd;
+        border-color: #343947;
+    }
+
+    .o_dm_grid_cell {
+        color: #e9ecef;
+        border-color: #343947;
+    }
+
+    .o_dm_cell_matched {
+        color: #4dd0e1;
+        border-left: 2px solid #26c6da;
+        background-color: rgba(38, 198, 218, 0.11);
+    }
+
+    .o_dm_cell_removed {
+        color: #868e96;
+    }
+
+    .o_dm_rel_btn:hover {
+        background-color: rgba(38, 198, 218, 0.14);
+    }
+
+    .o_dm_avatar,
+    .o_dm_avatar_fallback {
+        background-color: #343a46;
+        color: #dee2e6;
+    }
+
+    .o_dm_badge_master {
+        background-color: rgba(56, 152, 236, 0.25);
+        color: #90caf9;
+    }
+
+    .o_dm_badge_source {
+        background-color: #495057;
+        color: #f8f9fa;
+    }
+
+    .o_dm_empty_notice {
+        color: #9aa0ad;
+    }
+}

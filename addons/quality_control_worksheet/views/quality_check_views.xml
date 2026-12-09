@@ -1,0 +1,60 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="quality_check_view_form_inherit_worksheet" model="ir.ui.view">
+        <field name="name">complete.quality.check.form.worksheet</field>
+        <field name="model">quality.check</field>
+        <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='do_pass' and hasclass('btn-primary')]" position="attributes">
+                <attribute name="invisible">quality_state != 'none' or test_type == 'worksheet'</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='do_fail' and hasclass('btn-primary')]" position="attributes">
+                <attribute name="invisible">quality_state != 'none' or test_type == 'worksheet'</attribute>
+            </xpath>
+            <xpath expr="//header/button[1]" position="before">
+                <button
+                    name="action_worksheet_check"
+                    type="object"
+                    string="Validate"
+                    class="btn-primary"
+                    invisible="test_type != 'worksheet' or quality_state != 'none'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='test_type_id']" position="after">
+                <field
+                    name="worksheet_template_id"
+                    string="Quality Template"
+                    invisible="test_type != 'worksheet'"
+                    readonly="point_id"
+                    options="{'no_create': True}"
+                />
+                <field name="currency_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='notes']" position="before">
+                <page
+                    name="worksheet"
+                    string="Worksheet"
+                    invisible="test_type != 'worksheet' or not worksheet_template_id"
+                >
+                    <field name="worksheet_properties" widget="worksheet_properties" columns="2" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="quality_check_view_form_validate_worksheet" model="ir.ui.view">
+        <field name="name">complete.quality.check.form.validate.worksheet</field>
+        <field name="model">quality.check</field>
+        <field name="arch" type="xml">
+            <form string="Quality Check Worksheet" js_class="worksheet_validation">
+                <field name="test_type" invisible="1"/>
+                <field name="worksheet_template_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <div class="o_qc_ws_modal_body px-1">
+                    <field name="worksheet_properties" widget="worksheet_properties" columns="2" nolabel="1"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>

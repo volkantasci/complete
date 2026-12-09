@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="demo_maintenance_ws_template_preventive" model="worksheet.template">
+        <field name="name">Preventive Equipment Checklist</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="sequence">10</field>
+        <field
+            name="worksheet_properties_definition"
+            eval="[
+                {'name': 'sec_service', 'type': 'separator', 'string': 'Service Checks'},
+                {'name': 'service_date', 'type': 'date', 'string': 'Service Date'},
+                {'name': 'belt_status', 'type': 'selection', 'string': 'Belt Condition', 'selection': [['ok', 'Nominal'], ['worn', 'Shows Wear'], ['replaced', 'Replaced']]},
+                {'name': 'lubrication_done', 'type': 'boolean', 'string': 'Bearings Lubricated'},
+                {'name': 'operating_temp', 'type': 'float', 'string': 'Operating Temp', 'suffix': 'C'},
+                {'name': 'sec_closure', 'type': 'separator', 'string': 'Completion'},
+                {'name': 'parts_tags', 'type': 'tags', 'string': 'Consumables', 'tags': [['filter', 'Air Filter', 7], ['oil', 'Synthetic Oil', 3], ['gasket', 'Seal Kit', 4]]},
+                {'name': 'technician_notes', 'type': 'text', 'string': 'Technician Notes'},
+                {'name': 'technician_sign', 'type': 'signature', 'string': 'Technician Sign-Off'},
+            ]"
+        />
+    </record>
+</odoo>

@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="data_cleaning.DmListRenderer.GroupRow" t-inherit="web.ListRenderer.GroupRow" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_group_buttons')]//ViewButton" position="replace">
+            <button
+                t-if="button.clickParams.name === 'merge_records'"
+                type="button"
+                t-att-class="'btn ' + (button.className || 'btn-secondary')"
+                tabindex="-1"
+                t-on-mouseenter="() => this.toggleMasterHighlight(group, true)"
+                t-on-mouseleave="() => this.toggleMasterHighlight(group, false)"
+                t-on-click.stop.prevent="() => this.onMergeGroupClick(group)"
+                t-out="button.string"
+            />
+            <ViewButton
+                t-else=""
+                className="button.className"
+                clickParams="button.clickParams"
+                icon="button.icon"
+                iconClass="button.iconClass"
+                record="group.record"
+                string="button.string"
+                title="button.title"
+                tabindex="'-1'"
+            />
+        </xpath>
+        <xpath expr="//GroupConfigMenu" position="replace">
+            <div t-if="this.hasEditRuleAction(group)" t-on-click.stop="" class="d-flex justify-content-end pe-1">
+                <Dropdown position="'bottom-end'">
+                    <button
+                        type="button"
+                        class="btn btn-sm btn-link text-muted px-1 o_dm_group_config_btn"
+                        aria-label="Rule options"
+                    >
+                        <i class="oi" data-icon="settings"/>
+                    </button>
+                    <t t-set-slot="content">
+                        <DropdownItem onSelected="() => this.openEditRuleModal(group)">
+                            Edit Rule
+                        </DropdownItem>
+                    </t>
+                </Dropdown>
+            </div>
+        </xpath>
+    </t>
+</templates>

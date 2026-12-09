@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="quality_control_worksheet.ValidationButtons">
+        <button
+            type="button"
+            class="btn btn-primary"
+            data-hotkey="q"
+            t-on-click.stop="() => this.onValidateWorksheet()"
+        >
+            Validate
+        </button>
+        <button
+            t-if="this.canStepPrevious"
+            type="button"
+            class="btn btn-secondary"
+            t-on-click.stop="() => this.onPreviousWorksheet()"
+        >
+            Previous
+        </button>
+        <button
+            t-if="this.canStepNext"
+            type="button"
+            class="btn btn-secondary"
+            t-on-click.stop="() => this.onNextWorksheet()"
+        >
+            Next
+        </button>
+        <button
+            type="button"
+            class="btn btn-secondary"
+            data-hotkey="j"
+            t-on-click.stop="() => this.onDiscardWorksheet()"
+        >
+            Discard
+        </button>
+    </t>
+</templates>

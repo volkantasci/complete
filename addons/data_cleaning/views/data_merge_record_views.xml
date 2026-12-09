@@ -1,0 +1,133 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="data_merge_record_view_list" model="ir.ui.view">
+        <field name="name">complete.data.merge.record.list</field>
+        <field name="model">data_merge.record</field>
+        <field name="arch" type="xml">
+            <list
+                string="Duplicates"
+                js_class="data_merge_list"
+                default_group_by="group_id"
+                expand="1"
+                create="0"
+                delete="0"
+                export_xlsx="0"
+                sample="1"
+                decoration-danger="is_deleted"
+            >
+                <header>
+                    <button name="action_validate_merge" type="object" string="Merge" class="btn-secondary o_dm_bulk_merge_btn"/>
+                    <button name="action_discard_selected_records" type="object" string="Archive Suggestions" class="btn-secondary"/>
+                    <button name="action_undiscard_selected_records" type="object" string="Unarchive Suggestions" class="btn-secondary"/>
+                </header>
+                <groupby name="group_id">
+                    <field name="active" invisible="1"/>
+                    <field name="model_id" invisible="1"/>
+                    <button name="merge_records" type="object" string="Merge" class="btn-secondary o_dm_group_merge_btn" invisible="not active"/>
+                    <button name="discard_records" type="object" string="Archive Suggestion" class="btn-secondary" invisible="not active"/>
+                    <button name="undiscard_records" type="object" string="Unarchive Suggestion" class="btn-secondary" invisible="active"/>
+                </groupby>
+                <field name="active" column_invisible="1"/>
+                <field name="is_deleted" column_invisible="1"/>
+                <field name="res_model_name" column_invisible="1"/>
+                <field name="group_id" column_invisible="1"/>
+                <field name="record_write_date" string="Last updated on"/>
+                <field name="record_write_uid" string="Last Updated By"/>
+                <field name="name" string="Name"/>
+                <button
+                    name="action_merge_details"
+                    type="object"
+                    string="Merge Details"
+                    icon="visibility"
+                    class="btn-link text-info o_dm_details_btn"
+                    invisible="is_master or is_discarded or is_deleted"
+                />
+                <field name="res_id" string="ID" widget="many2one_reference_integer"/>
+                <field name="is_master" string="Is Master" widget="boolean_toggle" readonly="is_discarded or is_deleted"/>
+                <field name="record_create_date" string="Created On" optional="hide"/>
+                <field name="record_create_uid" string="Created By" optional="hide"/>
+                <field name="used_in" string="Used In" optional="hide"/>
+                <field name="is_discarded" string="Archived" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="data_merge_record_view_form" model="ir.ui.view">
+        <field name="name">complete.data.merge.record.form</field>
+        <field name="model">data_merge.record</field>
+        <field name="arch" type="xml">
+            <form string="Duplicate Candidate" create="0" edit="0">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="model_id"/>
+                        <field name="res_model_id"/>
+                        <field name="res_id" widget="many2one_reference_integer"/>
+                        <field name="is_master"/>
+                        <field name="used_in"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="data_merge_record_view_search" model="ir.ui.view">
+        <field name="name">complete.data.merge.record.search</field>
+        <field name="model">data_merge.record</field>
+        <field name="arch" type="xml">
+            <search string="Duplicates">
+                <field name="name" string="Name"/>
+                <field name="model_id" string="Model Rule"/>
+                <field name="create_uid" string="Created By"/>
+                <field name="write_uid" string="Last Updated By"/>
+                <field name="res_model_id" string="Model"/>
+                <separator/>
+                <filter name="filter_create_date" string="Create Date" date="create_date"/>
+                <filter name="filter_write_date" string="Last Updated" date="write_date"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <searchpanel>
+                    <field name="model_id" string="Model Rules" icon="menu" enable_counters="1"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record id="data_merge_record_view_search_merge_action" model="ir.ui.view">
+        <field name="name">complete.data.merge.record.search.contextual</field>
+        <field name="model">data_merge.record</field>
+        <field name="arch" type="xml">
+            <search string="Deduplicate">
+                <field name="res_model_id" string="Model"/>
+                <separator/>
+                <filter name="discarded" string="Discarded" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_data_merge_record" model="ir.actions.act_window">
+        <field name="name">Duplicates</field>
+        <field name="path">deduplication</field>
+        <field name="res_model">data_merge.record</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('model_id.is_contextual_merge_action', '=', False)]</field>
+        <field name="search_view_id" ref="data_merge_record_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No duplicate records found</p>
+            <p>Configure deduplication rules or refresh the queue to scan for matching records.</p>
+        </field>
+    </record>
+
+    <record id="action_data_merge_record_notification" model="ir.actions.act_window">
+        <field name="name">Duplicates</field>
+        <field name="res_model">data_merge.record</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'searchpanel_default_model_id': active_id}</field>
+        <field name="search_view_id" ref="data_merge_record_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No duplicate records found</p>
+            <p>Configure deduplication rules or refresh the queue to scan for matching records.</p>
+        </field>
+    </record>
+</odoo>

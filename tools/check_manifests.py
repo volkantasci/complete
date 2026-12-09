@@ -64,6 +64,10 @@ COMPATIBILITY_NAMES = frozenset({
     "approvals",  # slice 019-appraisal-approvals
     "sale_renting",  # slice 022-rental-room
     "room",  # slice 022-rental-room
+    "data_cleaning",  # slice 023-worksheet-data-recycle
+    "worksheet",  # slice 023-worksheet-data-recycle
+    "quality_control_worksheet",  # slice 023-worksheet-data-recycle
+    "maintenance_worksheet",  # slice 023-worksheet-data-recycle
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
