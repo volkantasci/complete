@@ -1,0 +1,63 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="worksheet_template_properties_display">
+        <div class="o_ws_report_block mt-4">
+            <h2 class="o_ws_report_heading mb-3">Worksheet</h2>
+            <table t-if="props_formatted" class="o_ws_report_table w-100">
+                <tbody>
+                    <t t-set="stripe_idx" t-value="0"/>
+                    <t t-foreach="props_formatted" t-as="entry">
+                        <tr t-if="entry['type'] == 'separator'" class="o_ws_separator_row">
+                            <td colspan="2" class="pt-3 pb-2 fw-bold text-uppercase">
+                                <span t-out="entry['name']"/>
+                            </td>
+                            <t t-set="stripe_idx" t-value="0"/>
+                        </tr>
+                        <tr t-else="" t-attf-class="o_worksheet_row #{'o_ws_row_shaded' if stripe_idx % 2 == 0 else ''}">
+                            <t t-set="stripe_idx" t-value="stripe_idx + 1"/>
+                            <th class="o_ws_label_col fw-semibold align-top">
+                                <span t-out="entry['name']"/>
+                            </th>
+                            <td class="o_ws_value_col align-top">
+                                <t t-if="entry['type'] == 'boolean'">
+                                    <input
+                                        type="checkbox"
+                                        class="form-check-input"
+                                        disabled="disabled"
+                                        t-att-checked="'checked' if entry['value'] else None"
+                                    />
+                                </t>
+                                <t t-elif="entry['type'] == 'signature'">
+                                    <img
+                                        t-if="entry.get('data_uri') or entry['value']"
+                                        class="o_ws_signature_img"
+                                        alt="Signature"
+                                        t-att-src="entry.get('data_uri') or image_data_uri(entry['value'])"
+                                    />
+                                </t>
+                                <t t-elif="entry['type'] == 'tags'">
+                                    <div class="d-flex flex-wrap gap-1">
+                                        <span
+                                            t-foreach="entry['value']"
+                                            t-as="badge"
+                                            class="o_ws_tag_pill"
+                                            t-att-style="badge['style']"
+                                            t-out="badge['label']"
+                                        />
+                                    </div>
+                                </t>
+                                <t t-elif="entry['type'] == 'text'">
+                                    <span class="o_ws_multiline" t-out="entry['value']"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-out="entry['value']"/>
+                                </t>
+                            </td>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </template>
+</odoo>

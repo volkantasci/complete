@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="quality_point_view_form_inherit_worksheet" model="ir.ui.view">
+        <field name="name">complete.quality.point.form.worksheet</field>
+        <field name="model">quality.point</field>
+        <field name="inherit_id" ref="quality_control.quality_point_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='test_type_id']" position="after">
+                <field
+                    name="worksheet_template_id"
+                    string="Template"
+                    invisible="test_type != 'worksheet'"
+                    required="test_type == 'worksheet'"
+                    options="{'no_create': True}"
+                />
+                <field
+                    name="worksheet_success_conditions"
+                    string="Success Conditions"
+                    widget="quality_domain_field"
+                    invisible="test_type != 'worksheet' or not worksheet_template_id"
+                    options="{'model': 'quality.check'}"
+                />
+                <field name="currency_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

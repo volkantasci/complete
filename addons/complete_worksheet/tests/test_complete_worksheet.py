@@ -44,7 +44,7 @@ class TestCompleteWorksheet(TransactionCase):
         maint = self.env["maintenance.request"].create(
             {
                 "name": "Chiller Annual Inspection",
-                "worksheet_template_id": tmpl.id,
+                "complete_worksheet_template_id": tmpl.id,
             }
         )
         entry = self.env["complete.worksheet.entry"].create(

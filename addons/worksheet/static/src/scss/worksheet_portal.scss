@@ -1,0 +1,67 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ws_report_block {
+    .o_ws_report_heading {
+        font-size: 1.35rem;
+        font-weight: 600;
+        border-bottom: 1px solid #dee2e6;
+        padding-bottom: 0.35rem;
+    }
+
+    .o_ws_report_table {
+        border-collapse: collapse;
+        font-size: 0.92rem;
+    }
+
+    .o_ws_separator_row td {
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        color: #495057;
+    }
+
+    .o_worksheet_row {
+        border-top: 1px solid #e9ecef;
+        border-bottom: 1px solid #e9ecef;
+
+        &.o_ws_row_shaded {
+            background-color: #f8f9fa;
+        }
+
+        .o_ws_label_col {
+            width: 25%;
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+            color: #212529;
+        }
+
+        .o_ws_value_col {
+            width: 75%;
+            padding: 0.55rem 0.75rem;
+            color: #212529;
+        }
+    }
+
+    .o_ws_tag_pill {
+        display: inline-block;
+        padding: 0.15rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        line-height: 1.35;
+    }
+
+    .o_ws_signature_img {
+        max-height: 96px;
+        max-width: 280px;
+        object-fit: contain;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+        background-color: #ffffff;
+        padding: 2px;
+    }
+
+    .o_ws_multiline {
+        white-space: pre-line;
+    }
+}

@@ -1,0 +1,26 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_field_worksheet_properties_definition {
+    .o_ws_prop_type_chip {
+        min-height: 1.75rem;
+        font-size: 0.875rem;
+        line-height: 1.25;
+        user-select: none;
+    }
+
+    .o_ws_prop_type_icon {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        object-fit: contain;
+    }
+
+    .o_field_property_label {
+        min-width: 150px;
+    }
+
+    .o_field_property_open_popover {
+        cursor: pointer;
+    }
+}

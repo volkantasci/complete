@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_quality_check_document_worksheet" inherit_id="quality_control.report_quality_check_document">
+        <xpath expr="//div[hasclass('page')]" position="inside">
+            <t t-if="doc.test_type == 'worksheet' and doc.worksheet_template_id">
+                <t t-set="props_formatted" t-value="doc._get_props_formatted()"/>
+                <t t-call="worksheet.worksheet_template_properties_display"/>
+            </t>
+        </xpath>
+    </template>
+</odoo>

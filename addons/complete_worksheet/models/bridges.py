@@ -41,9 +41,9 @@ class FsmOrder(models.Model):
 class MaintenanceRequest(models.Model):
     _inherit = "maintenance.request"
 
-    worksheet_template_id = fields.Many2one(
+    complete_worksheet_template_id = fields.Many2one(
         comodel_name="complete.worksheet.template",
-        string="Worksheet Template",
+        string="Legacy Worksheet Template",
         domain=[("target_domain", "in", ("maintenance", "general"))],
     )
     worksheet_entry_ids = fields.One2many(
@@ -68,7 +68,7 @@ class MaintenanceRequest(models.Model):
             "domain": [("maintenance_request_id", "=", self.id)],
             "context": {
                 "default_maintenance_request_id": self.id,
-                "default_template_id": self.worksheet_template_id.id,
+                "default_template_id": self.complete_worksheet_template_id.id,
             },
         }
 
@@ -76,9 +76,9 @@ class MaintenanceRequest(models.Model):
 class QualityCheckWorksheet(models.Model):
     _inherit = "quality.check"
 
-    worksheet_template_id = fields.Many2one(
+    complete_worksheet_template_id = fields.Many2one(
         comodel_name="complete.worksheet.template",
-        string="Worksheet Template",
+        string="Legacy Worksheet Template",
         domain=[("target_domain", "in", ("quality", "general"))],
     )
     worksheet_entry_ids = fields.One2many(
@@ -103,6 +103,6 @@ class QualityCheckWorksheet(models.Model):
             "domain": [("quality_check_id", "=", self.id)],
             "context": {
                 "default_quality_check_id": self.id,
-                "default_template_id": self.worksheet_template_id.id,
+                "default_template_id": self.complete_worksheet_template_id.id,
             },
         }

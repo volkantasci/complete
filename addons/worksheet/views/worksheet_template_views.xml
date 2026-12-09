@@ -1,0 +1,102 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="worksheet_template_view_list" model="ir.ui.view">
+        <field name="name">complete.worksheet.template.list</field>
+        <field name="model">worksheet.template</field>
+        <field name="arch" type="xml">
+            <list string="Worksheet Templates" js_class="worksheet_template_list" multi_edit="1" sample="1">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" optional="show" groups="base.group_multi_company" options="{'no_create': True}"/>
+                <field name="worksheet_count" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="worksheet_template_view_kanban" model="ir.ui.view">
+        <field name="name">complete.worksheet.template.kanban</field>
+        <field name="model">worksheet.template</field>
+        <field name="arch" type="xml">
+            <kanban js_class="worksheet_template_kanban" class="o_kanban_mobile" sample="1">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="worksheet_count"/>
+                <templates>
+                    <t t-name="menu">
+                        <t t-if="widget.editable">
+                            <a role="menuitem" type="open" class="dropdown-item">Edit</a>
+                        </t>
+                        <t t-if="widget.deletable">
+                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
+                        </t>
+                    </t>
+                    <t t-name="card">
+                        <main class="d-flex flex-column gap-1">
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="company_id" groups="base.group_multi_company" class="text-muted small"/>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="worksheet_template_view_form" model="ir.ui.view">
+        <field name="name">complete.worksheet.template.form</field>
+        <field name="model">worksheet.template</field>
+        <field name="arch" type="xml">
+            <form string="Worksheet Template" js_class="worksheet_template_form">
+                <sheet>
+                    <field name="id" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <field name="res_model" invisible="1"/>
+                    <field name="worksheet_count" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name" placeholder="e.g. Incoming Inspection Sheet"/>
+                        </group>
+                        <group>
+                            <field
+                                name="company_id"
+                                groups="base.group_multi_company"
+                                options="{'no_create': True}"
+                                placeholder="Shared across companies"
+                            />
+                        </group>
+                    </group>
+                    <div class="o_ws_fields_heading mt-3 mb-2">
+                        <separator string="Worksheet Fields"/>
+                        <p class="text-muted fst-italic small mb-3">
+                            Define sections and typed inputs below to structure worksheets using this template.
+                        </p>
+                    </div>
+                    <field name="worksheet_properties_definition" widget="worksheet_properties_definition" columns="2" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="worksheet_template_view_search" model="ir.ui.view">
+        <field name="name">complete.worksheet.template.search</field>
+        <field name="model">worksheet.template</field>
+        <field name="arch" type="xml">
+            <search string="Worksheet Templates">
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter
+                        name="group_by_company"
+                        string="Company"
+                        groups="base.group_multi_company"
+                        context="{'group_by': 'company_id'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -142,6 +142,7 @@
         id="menu_complete_worksheet_root"
         name="Worksheets"
         sequence="78"
+        active="False"
         groups="base.group_user"
     />
     <menuitem

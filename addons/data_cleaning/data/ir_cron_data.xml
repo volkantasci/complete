@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="ir_cron_find_duplicates" model="ir.cron">
+        <field name="name">Data Merge: Find Duplicate Records</field>
+        <field name="model_id" ref="model_data_merge_model"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_find_duplicates()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 01:00:00')"/>
+    </record>
+
+    <record id="ir_cron_cleanup" model="ir.cron">
+        <field name="name">Data Merge: Cleanup Records</field>
+        <field name="model_id" ref="model_data_merge_group"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_cleanup()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 01:30:00')"/>
+    </record>
+
+    <record id="ir_cron_clean_records" model="ir.cron">
+        <field name="name">Data Cleaning: Clean Records</field>
+        <field name="model_id" ref="model_data_cleaning_model"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_clean_records()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 03:00:00')"/>
+    </record>
+</odoo>

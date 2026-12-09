@@ -20,5 +20,5 @@
         "views/data_recycle_views.xml",
     ],
     "installable": True,
-    "application": True,
+    "application": False,
 }

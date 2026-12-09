@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_dc_model_admin,Data cleaning model admin,data_cleaning.model,base.group_system,crud,
+access_dc_rule_admin,Data cleaning rule admin,data_cleaning.rule,base.group_system,crud,
+access_dc_record_admin,Data cleaning record admin,data_cleaning.record,base.group_system,crud,
+access_dm_model_admin,Data merge model admin,data_merge.model,base.group_system,crud,
+access_dm_rule_admin,Data merge rule admin,data_merge.rule,base.group_system,crud,
+access_dm_group_admin,Data merge group admin,data_merge.group,base.group_system,crud,
+access_dm_record_admin,Data merge record admin,data_merge.record,base.group_system,crud,
+data_cleaning_record_multi_company,Data cleaning record multi-company rule,data_cleaning.record,,crud,"[('company_id', 'in', company_ids + [False])]"
+data_merge_record_multi_company,Data merge record multi-company rule,data_merge.record,,crud,"[('company_id', 'in', [False] + company_ids)]"

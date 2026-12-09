@@ -1,0 +1,164 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="data_cleaning.DmCompareHeader">
+        <div class="o_dm_grid_head"/>
+        <div class="o_dm_grid_head">
+            <div class="o_dm_rec_header">
+                <img
+                    t-if="preview.master_image_url"
+                    class="o_dm_avatar"
+                    t-att-src="preview.master_image_url"
+                    t-att-alt="preview.master_name"
+                />
+                <span t-else="" class="o_dm_avatar_fallback" t-out="this.initials(preview.master_name)"/>
+                <div class="d-flex flex-column min-w-0">
+                    <span class="fw-bold text-truncate" t-out="preview.master_name"/>
+                    <span t-if="preview.master_company_name" class="text-muted small text-truncate" t-out="preview.master_company_name"/>
+                </div>
+                <span class="o_dm_badge_master ms-sm-auto">Master</span>
+            </div>
+        </div>
+        <div class="o_dm_grid_head">
+            <div class="o_dm_rec_header">
+                <img
+                    t-if="preview.source_image_url"
+                    class="o_dm_avatar"
+                    t-att-src="preview.source_image_url"
+                    t-att-alt="preview.source_name"
+                />
+                <span t-else="" class="o_dm_avatar_fallback" t-out="this.initials(preview.source_name)"/>
+                <div class="d-flex flex-column min-w-0">
+                    <span class="fw-bold text-truncate" t-out="preview.source_name"/>
+                    <span t-if="preview.source_company_name" class="text-muted small text-truncate" t-out="preview.source_company_name"/>
+                </div>
+                <span class="o_dm_badge_source ms-sm-auto" t-out="sourceBadge"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="data_cleaning.DmMergeDetailsDialog">
+        <Dialog title="this.dialogTitle" size="'lg'" contentClass="'o_merge_details_dialog'" footer="false">
+            <t t-set="preview" t-value="this.state.preview"/>
+            <div t-if="preview" class="accordion accordion-flush">
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button
+                            type="button"
+                            class="accordion-button"
+                            t-att-class="{ collapsed: !this.isOpen('match') }"
+                            t-att-aria-expanded="this.isOpen('match') ? 'true' : 'false'"
+                            t-on-click="() => this.toggleSection('match')"
+                        >
+                            Duplicates Match Reasons
+                        </button>
+                    </h2>
+                    <div class="accordion-collapse collapse" t-att-class="{ show: this.isOpen('match') }">
+                        <div class="accordion-body">
+                            <div t-if="preview.deduplication_rule_mapping.length" class="o_dm_grid_scroll">
+                                <div class="o_dm_compare_grid">
+                                    <t t-set="sourceBadge" t-value="preview.matched_count + '/' + preview.total_rules + ' matching fields'"/>
+                                    <t t-call="data_cleaning.DmCompareHeader"/>
+                                    <t t-foreach="preview.deduplication_rule_mapping" t-as="row" t-key="row.field">
+                                        <div class="o_dm_grid_label" t-out="row.label"/>
+                                        <div class="o_dm_grid_cell" t-att-class="{ o_dm_cell_matched: row.matched }" t-out="row.master_value || ''"/>
+                                        <div class="o_dm_grid_cell" t-att-class="{ o_dm_cell_matched: row.matched }" t-out="row.source_value || ''"/>
+                                    </t>
+                                </div>
+                            </div>
+                            <div t-else="" class="o_dm_empty_notice">
+                                No matching rule criteria are configured for this deduplication group.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button
+                            type="button"
+                            class="accordion-button"
+                            t-att-class="{ collapsed: !this.isOpen('fields') }"
+                            t-att-aria-expanded="this.isOpen('fields') ? 'true' : 'false'"
+                            t-on-click="() => this.toggleSection('fields')"
+                        >
+                            Retained and Removed Fields
+                        </button>
+                    </h2>
+                    <div class="accordion-collapse collapse" t-att-class="{ show: this.isOpen('fields') }">
+                        <div class="accordion-body">
+                            <div t-if="preview.master_exclusive.length" class="o_dm_grid_scroll">
+                                <div class="o_dm_compare_grid">
+                                    <t t-set="sourceBadge" t-value="preview.removed_fields_count + ' fields deleted'"/>
+                                    <t t-call="data_cleaning.DmCompareHeader"/>
+                                    <t t-foreach="preview.master_exclusive" t-as="diff" t-key="diff.field">
+                                        <div class="o_dm_grid_label" t-out="diff.label"/>
+                                        <div class="o_dm_grid_cell" t-att-class="{ o_dm_cell_removed: diff.master_value and !diff.master_kept }">
+                                            <i t-if="diff.master_kept and diff.master_value" class="oi text-info me-1" data-icon="check"/>
+                                            <span t-out="diff.master_value || ''"/>
+                                        </div>
+                                        <div class="o_dm_grid_cell" t-att-class="{ o_dm_cell_removed: diff.source_value and !diff.source_kept }">
+                                            <i t-if="diff.source_kept and diff.source_value" class="oi text-info me-1" data-icon="check"/>
+                                            <span t-out="diff.source_value || ''"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div t-else="" class="o_dm_empty_notice">
+                                Both records share identical values across all comparable fields.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button
+                            type="button"
+                            class="accordion-button"
+                            t-att-class="{ collapsed: !this.isOpen('relations') }"
+                            t-att-aria-expanded="this.isOpen('relations') ? 'true' : 'false'"
+                            t-on-click="() => this.toggleSection('relations')"
+                        >
+                            Moved Related Records
+                        </button>
+                    </h2>
+                    <div class="accordion-collapse collapse" t-att-class="{ show: this.isOpen('relations') }">
+                        <div class="accordion-body">
+                            <div t-if="preview.merged_relations.length" class="o_dm_grid_scroll">
+                                <div class="o_dm_compare_grid">
+                                    <t t-set="sourceBadge" t-value="'+ ' + preview.moved_relations_count + ' records to Master'"/>
+                                    <t t-call="data_cleaning.DmCompareHeader"/>
+                                    <t t-foreach="preview.merged_relations" t-as="rel" t-key="rel.model + ':' + rel.field">
+                                        <div class="o_dm_grid_label" t-att-title="rel.field" t-out="rel.model_label"/>
+                                        <div class="o_dm_grid_cell o_dm_cell_action">
+                                            <button
+                                                type="button"
+                                                class="o_dm_rel_btn"
+                                                t-on-click="() => this.openRelatedRecords(rel, 'master')"
+                                                t-out="rel.master_count"
+                                            />
+                                        </div>
+                                        <div class="o_dm_grid_cell o_dm_cell_action">
+                                            <button
+                                                type="button"
+                                                class="o_dm_rel_btn text-info fw-semibold"
+                                                t-on-click="() => this.openRelatedRecords(rel, 'source')"
+                                            >
+                                                <t t-if="rel.source_count &gt; 0">+ <t t-out="rel.source_count"/></t>
+                                                <t t-else="">0</t>
+                                            </button>
+                                        </div>
+                                    </t>
+                                </div>
+                            </div>
+                            <div t-else="" class="o_dm_empty_notice">
+                                No indexed linked records were found for either entry.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Dialog>
+    </t>
+</templates>

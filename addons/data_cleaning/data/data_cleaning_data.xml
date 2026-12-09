@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="data_cleaning_model_res_partner" model="data_cleaning.model">
+        <field name="name">Contact</field>
+        <field name="res_model_id" ref="base.model_res_partner"/>
+    </record>
+    <record id="data_cleaning_rule_partner_name" model="data_cleaning.rule">
+        <field name="cleaning_model_id" ref="data_cleaning_model_res_partner"/>
+        <field name="field_id" ref="base.field_res_partner__name"/>
+        <field name="action">trim</field>
+        <field name="action_trim">superfluous</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="data_cleaning_rule_partner_email" model="data_cleaning.rule">
+        <field name="cleaning_model_id" ref="data_cleaning_model_res_partner"/>
+        <field name="field_id" ref="base.field_res_partner__email"/>
+        <field name="action">trim</field>
+        <field name="action_trim">all</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="data_cleaning_rule_partner_vat" model="data_cleaning.rule">
+        <field name="cleaning_model_id" ref="data_cleaning_model_res_partner"/>
+        <field name="field_id" ref="base.field_res_partner__vat"/>
+        <field name="action">trim</field>
+        <field name="action_trim">all</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="data_cleaning_rule_partner_phone" model="data_cleaning.rule">
+        <field name="cleaning_model_id" ref="data_cleaning_model_res_partner"/>
+        <field name="field_id" ref="base.field_res_partner__phone"/>
+        <field name="action">phone</field>
+        <field name="sequence">4</field>
+    </record>
+</odoo>

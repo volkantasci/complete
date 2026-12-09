@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="worksheet.WsPropertiesField" t-inherit="web.PropertiesField" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_inner_group')]" position="inside">
+            <t t-if="propertiesListGroup_index === 0 and this.isEmptyReadState">
+                <div
+                    class="o_field_property_add d-none d-sm-block"
+                    t-att-class="{'g-col-2': this.props.columns !== 1}"
+                >
+                    <button
+                        type="button"
+                        class="btn btn-link text-break m-0 px-0 o_ws_empty_add_property"
+                        t-on-click="this.onAddFirstProperty"
+                    >
+                        <i class="oi me-1" data-icon="add"/>
+                        Add Property
+                    </button>
+                </div>
+                <p
+                    class="text-muted fst-italic d-block d-sm-none mb-0 o_ws_mobile_empty_hint"
+                    t-att-class="{'g-col-2': this.props.columns !== 1}"
+                >
+                    This template has no fields yet. Open this worksheet on a desktop browser to configure its layout.
+                </p>
+            </t>
+        </xpath>
+    </t>
+</templates>

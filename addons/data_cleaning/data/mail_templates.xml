@@ -1,0 +1,61 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="notification">
+        <div>
+            <p class="mb-1">
+                Found <strong t-out="records_count"/> pending field cleaning update(s) under
+                <strong t-out="res_model_label"/>.
+            </p>
+            <p class="mb-0">
+                <a t-attf-href="/odoo/#{cleaning_model_id}/action-data_cleaning.action_data_cleaning_record_notification?menu_id=#{menu_id}">
+                    Review field cleaning suggestions
+                </a>
+            </p>
+        </div>
+    </template>
+
+    <template id="data_merge_duplicate">
+        <div>
+            <p class="mb-1">
+                Detected <strong t-out="records_count"/> candidate duplicate record(s) for rule
+                <strong t-out="res_model_label"/>.
+            </p>
+            <p class="mb-0">
+                <a t-attf-href="/odoo/#{merge_model_id}/action-data_cleaning.action_data_merge_record_notification?menu_id=#{menu_id}">
+                    Open duplicate review queue
+                </a>
+            </p>
+        </div>
+    </template>
+
+    <template id="data_merge_main">
+        <div>
+            <p class="mb-1">
+                Merged duplicate entry
+                <t t-if="is_archived">
+                    <a t-attf-href="/odoo/#{res_model}/#{source_id}" t-out="source_name"/>
+                </t>
+                <t t-else="">
+                    <strong t-out="source_name"/>
+                </t>
+                <span class="text-muted"> (ID #<t t-out="source_id"/>)</span> into this record.
+            </p>
+            <ul t-if="snapshot" class="mb-0 ps-3">
+                <li t-foreach="snapshot" t-as="pair">
+                    <span class="fw-semibold" t-out="pair[0]"/>: <span t-out="pair[1]"/>
+                </li>
+            </ul>
+        </div>
+    </template>
+
+    <template id="data_merge_merged">
+        <div>
+            <p class="mb-0">
+                This record was archived after being merged into
+                <a t-attf-href="/odoo/#{res_model}/#{master_id}" t-out="master_name"/>
+                <span class="text-muted"> (ID #<t t-out="master_id"/>)</span>.
+            </p>
+        </div>
+    </template>
+</odoo>
