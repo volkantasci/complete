@@ -10,215 +10,211 @@ from odoo.tools.float_utils import float_compare
 
 from .periodicity import format_period_span
 
-LINE_RENTAL_STATES = [
+ROW_HANDOVER_STATES = [
     ("pickup", "Reserved"),
     ("return", "Pickedup"),
     ("returned", "Returned"),
 ]
 
-GANTT_PRODUCT_EXPANSION_CAP = 80
+SCHEDULE_ROW_LIMIT = 80
+
+STATUS_SQL_PREDICATES = {
+    "pickup": SQL("(is_rental IS TRUE AND qty_delivered < product_uom_qty)"),
+    "returned": SQL(
+        "(is_rental IS TRUE AND qty_delivered >= product_uom_qty AND qty_returned >= qty_delivered)"
+    ),
+    "return": SQL(
+        "(is_rental IS TRUE AND qty_delivered >= product_uom_qty AND qty_returned < qty_delivered)"
+    ),
+}
 
 
-def _resolve_pill_color(state: str, rental_status: str | bool, is_late: bool) -> int:
-    if not rental_status:
+def _pick_bar_palette(order_state: str, handover_state: str | bool, overdue: bool) -> int:
+    if not handover_state:
         return 0
-    if state in ("draft", "sent"):
+    if order_state in ("draft", "sent"):
         return 5
-    if rental_status == "pickup":
-        return 3 if is_late else 4
-    if rental_status == "return":
-        return 6 if is_late else 2
-    if rental_status == "returned":
-        return 7
-    return 0
+    palette = {
+        "pickup": 3 if overdue else 4,
+        "return": 6 if overdue else 2,
+        "returned": 7,
+    }
+    return palette.get(handover_state, 0)
 
 
-def _domain_restricts_product(domain) -> bool:
-    for token in domain or ():
-        if isinstance(token, (list, tuple)) and len(token) == 3 and token[0] == "product_id":
-            return True
-    return False
+def _filters_by_product(raw_domain) -> bool:
+    return any(
+        isinstance(leaf, (list, tuple)) and len(leaf) == 3 and leaf[0] == "product_id"
+        for leaf in (raw_domain or ())
+    )
+
+
+def _active_group_names(ctx: dict) -> set[str]:
+    spec = ctx.get("group_by") or ()
+    items = (spec,) if isinstance(spec, str) else spec
+    return {token.split(":", 1)[0] for token in items}
+
+
+def _classify_row_handover(entry, digits: int) -> str | bool:
+    if not (entry.is_rental or entry.order_is_rental):
+        return False
+    if float_compare(entry.qty_delivered, entry.product_uom_qty, precision_digits=digits) < 0:
+        return "pickup"
+    if float_compare(entry.qty_returned, entry.qty_delivered, precision_digits=digits) >= 0:
+        return "returned"
+    return "return"
+
+
+def _order_span_seconds(rec) -> float | None:
+    if rec.rental_start_date and rec.rental_return_date:
+        return (rec.rental_return_date - rec.rental_start_date).total_seconds()
+    return None
 
 
 class RentingSaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
     product_id = fields.Many2one(
+        comodel_name="product.product",
         group_expand="_read_group_expand_product_id",
     )
     order_is_rental = fields.Boolean(
-        related="order_id.is_rental_order",
         string="Order Is Rental",
+        related="order_id.is_rental_order",
     )
     is_rental = fields.Boolean(
-        string="Is Rental Line",
-        compute="_compute_is_rental",
-        store=True,
         precompute=True,
+        store=True,
+        compute="_compute_is_rental",
+        string="Is Rental Line",
     )
     is_product_rentable = fields.Boolean(
-        string="Rentable Product",
         compute="_compute_is_product_rentable",
+        string="Rentable Product",
     )
     qty_returned = fields.Float(
-        string="Returned",
-        digits="Product Unit",
-        default=0.0,
         copy=False,
+        default=0.0,
+        digits="Product Unit",
+        string="Returned",
     )
     start_date = fields.Datetime(
-        related="order_id.rental_start_date",
-        readonly=False,
         store=True,
+        readonly=False,
+        related="order_id.rental_start_date",
         string="Pickup",
     )
     return_date = fields.Datetime(
-        related="order_id.rental_return_date",
-        readonly=False,
         store=True,
+        readonly=False,
+        related="order_id.rental_return_date",
         string="Return",
     )
     reservation_begin = fields.Datetime(
-        string="Reservation Start",
-        compute="_compute_reservation_begin",
         store=True,
+        compute="_compute_reservation_begin",
+        string="Reservation Start",
     )
     is_late = fields.Boolean(
-        related="order_id.is_late",
         string="Late",
+        related="order_id.is_late",
     )
     team_id = fields.Many2one(
-        comodel_name="crm.team",
-        related="order_id.team_id",
         store=True,
+        related="order_id.team_id",
         string="Sales Team",
+        comodel_name="crm.team",
     )
     country_id = fields.Many2one(
-        comodel_name="res.country",
-        related="order_id.partner_id.country_id",
         store=True,
+        related="order_id.partner_id.country_id",
         string="Customer Country",
+        comodel_name="res.country",
     )
     rental_status = fields.Selection(
-        selection=LINE_RENTAL_STATES,
-        string="Rental Status",
-        compute="_compute_rental_status",
         search="_search_rental_status",
+        compute="_compute_rental_status",
+        string="Rental Status",
+        selection=ROW_HANDOVER_STATES,
     )
     rental_color = fields.Integer(
-        string="Schedule Color",
         compute="_compute_rental_color",
+        string="Schedule Color",
     )
 
     @api.model
     def _read_group_expand_product_id(self, records, domain):
-        if not self.env.context.get("in_rental_schedule"):
+        if not self.env.context.get("in_rental_schedule") or _filters_by_product(domain):
             return records
-        if _domain_restricts_product(domain):
+        slots_left = SCHEDULE_ROW_LIMIT - len(records)
+        if slots_left <= 0:
             return records
-        remaining = GANTT_PRODUCT_EXPANSION_CAP - len(records)
-        if remaining <= 0:
-            return records
-        extras = self.env["product.product"].search(
+        idle_variants = self.env["product.product"].search(
             [
-                ("id", "not in", records.ids),
-                ("product_tmpl_id.sale_ok", "=", True),
-                ("rent_periodicity", "!=", False),
                 ("type", "!=", "combo"),
+                ("rent_periodicity", "!=", False),
+                ("product_tmpl_id.sale_ok", "=", True),
+                ("id", "not in", records.ids),
             ],
+            limit=slots_left,
             order="name, id",
-            limit=remaining,
         )
-        return records | extras
+        return records | idle_variants
 
     @api.depends(
-        "order_id.rental_start_date",
-        "order_id.rental_return_date",
         "product_id.rent_periodicity",
+        "order_id.rental_return_date",
+        "order_id.rental_start_date",
     )
     def _compute_is_rental(self) -> None:
-        for line in self:
-            line.is_rental = bool(
-                line.order_id.rental_start_date
-                and line.order_id.rental_return_date
-                and line.product_id.rent_periodicity
+        for entry in self:
+            hdr = entry.order_id
+            entry.is_rental = bool(
+                entry.product_id.rent_periodicity
+                and hdr.rental_start_date
+                and hdr.rental_return_date
             )
 
     @api.depends("product_id.rent_periodicity")
     def _compute_is_product_rentable(self) -> None:
-        for line in self:
-            line.is_product_rentable = bool(line.product_id.rent_periodicity)
+        for entry in self:
+            entry.is_product_rentable = bool(entry.product_id.rent_periodicity)
 
-    @api.depends("is_rental", "order_id.rental_start_date")
+    @api.depends("order_id.rental_start_date", "is_rental")
     def _compute_reservation_begin(self) -> None:
-        for line in self:
-            line.reservation_begin = line.order_id.rental_start_date if line.is_rental else False
+        for entry in self:
+            entry.reservation_begin = entry.order_id.rental_start_date if entry.is_rental else False
 
-    @api.depends("is_rental", "order_is_rental", "product_uom_qty", "qty_delivered", "qty_returned")
+    @api.depends("qty_returned", "qty_delivered", "product_uom_qty", "order_is_rental", "is_rental")
     def _compute_rental_status(self) -> None:
-        precision = self.env["decimal.precision"].precision_get("Product Unit")
-        for line in self:
-            if not line.is_rental and not line.order_is_rental:
-                line.rental_status = False
-            elif (
-                float_compare(line.qty_delivered, line.product_uom_qty, precision_digits=precision)
-                < 0
-            ):
-                line.rental_status = "pickup"
-            elif (
-                float_compare(line.qty_returned, line.qty_delivered, precision_digits=precision)
-                >= 0
-            ):
-                line.rental_status = "returned"
-            else:
-                line.rental_status = "return"
+        digits = self.env["decimal.precision"].precision_get("Product Unit")
+        for entry in self:
+            entry.rental_status = _classify_row_handover(entry, digits)
 
     @api.model
     def _search_rental_status(self, operator: str, value) -> Domain:
-        targets = value if isinstance(value, (list, tuple, set)) else [value]
-        negated = operator in ("!=", "not in")
-        clauses = []
-        for code in targets:
-            if code == "pickup":
-                clauses.append(SQL("(is_rental IS TRUE AND qty_delivered < product_uom_qty)"))
-            elif code == "returned":
-                clauses.append(
-                    SQL(
-                        "(is_rental IS TRUE AND qty_delivered >= product_uom_qty "
-                        "AND qty_returned >= qty_delivered)"
-                    )
-                )
-            elif code == "return":
-                clauses.append(
-                    SQL(
-                        "(is_rental IS TRUE AND qty_delivered >= product_uom_qty "
-                        "AND qty_returned < qty_delivered)"
-                    )
-                )
-        if not clauses:
-            return Domain(True if negated else False)
-        combined = SQL(" OR ").join(clauses)
-        subquery = SQL("SELECT id FROM sale_order_line WHERE %s", combined)
-        return Domain("id", "not in" if negated else "in", subquery)
+        wanted = value if isinstance(value, (list, tuple, set)) else (value,)
+        inverted = operator in ("!=", "not in")
+        parts = [STATUS_SQL_PREDICATES[tag] for tag in wanted if tag in STATUS_SQL_PREDICATES]
+        if not parts:
+            return Domain(inverted)
+        query = SQL("SELECT id FROM sale_order_line WHERE %s", SQL(" OR ").join(parts))
+        return Domain("id", "not in" if inverted else "in", query)
 
-    @api.depends("state", "rental_status", "is_late")
+    @api.depends("is_late", "rental_status", "state")
     def _compute_rental_color(self) -> None:
-        for line in self:
-            line.rental_color = _resolve_pill_color(line.state, line.rental_status, line.is_late)
+        for entry in self:
+            entry.rental_color = _pick_bar_palette(entry.state, entry.rental_status, entry.is_late)
 
     @api.depends("is_rental")
     def _compute_qty_delivered_method(self) -> None:
         super()._compute_qty_delivered_method()
-        for line in self:
-            if line.is_rental:
-                line.qty_delivered_method = "manual"
+        self.filtered("is_rental").qty_delivered_method = "manual"
 
     @api.depends("is_rental")
     def _compute_product_updatable(self) -> None:
         super()._compute_product_updatable()
-        for line in self:
-            if line.is_rental:
-                line.product_updatable = True
+        self.filtered("is_rental").product_updatable = True
 
     def _expected_date(self):
         self.ensure_one()
@@ -226,119 +222,103 @@ class RentingSaleOrderLine(models.Model):
             return self.order_id.rental_start_date
         return super()._expected_date()
 
-    @api.depends_context("sale_renting_short_display_name", "group_by")
+    @api.depends_context("group_by", "sale_renting_short_display_name")
     def _compute_display_name(self) -> None:
         if not self.env.context.get("sale_renting_short_display_name"):
             super()._compute_display_name()
             return
-        raw_groups = self.env.context.get("group_by") or []
-        if isinstance(raw_groups, str):
-            raw_groups = [raw_groups]
-        grouped_fields = {entry.split(":")[0] for entry in raw_groups}
-        hide_partner = "order_partner_id" in grouped_fields or "partner_id" in grouped_fields
-        hide_product = "product_id" in grouped_fields
-        for line in self:
-            tokens = []
-            if not hide_partner and line.order_partner_id:
-                tokens.append(line.order_partner_id.display_name)
-            if not hide_product and line.product_id:
-                tokens.append(line.product_id.name)
-            if line.order_id:
-                tokens.append(line.order_id.name)
-            line.display_name = ", ".join(tokens)
+        grouped = _active_group_names(self.env.context)
+        skip_customer = bool(grouped & {"order_partner_id", "partner_id"})
+        skip_item = "product_id" in grouped
+        for entry in self:
+            segments = [
+                part
+                for visible, part in (
+                    (not skip_customer, entry.order_partner_id.display_name),
+                    (not skip_item, entry.product_id.name),
+                    (True, entry.order_id.name),
+                )
+                if visible and part
+            ]
+            entry.display_name = ", ".join(segments)
 
     def _get_sale_order_line_multiline_description_sale(self) -> str:
-        base_text = super()._get_sale_order_line_multiline_description_sale()
-        order = self.order_id
+        text = super()._get_sale_order_line_multiline_description_sale()
+        hdr = self.order_id
         unit = self.product_id.rent_periodicity
-        if not (order.rental_start_date and order.rental_return_date and unit):
-            return base_text
-        span_text = format_period_span(
-            self.env, unit, order.rental_start_date, order.rental_return_date
+        if not (unit and hdr.rental_start_date and hdr.rental_return_date):
+            return text
+        duration_note = format_period_span(
+            self.env, unit, hdr.rental_start_date, hdr.rental_return_date
         )
         if "label" in self._fields:
             self.invalidate_recordset(["label"])
-        if not span_text:
-            return base_text
-        return f"{base_text}\n{span_text}" if base_text else span_text
+        return f"{text}\n{duration_note}" if (text and duration_note) else (duration_note or text)
 
     def _get_pricelist_kwargs(self) -> dict:
-        params = super()._get_pricelist_kwargs()
-        if self.order_id.rental_start_date and self.order_id.rental_return_date:
-            params["start_date"] = self.order_id.rental_start_date
-            params["end_date"] = self.order_id.rental_return_date
-        return params
+        opts = super()._get_pricelist_kwargs()
+        hdr = self.order_id
+        if hdr.rental_start_date and hdr.rental_return_date:
+            opts.update(start_date=hdr.rental_start_date, end_date=hdr.rental_return_date)
+        return opts
 
     def _get_pricelist_price(self) -> float:
         self.ensure_one()
-        if (
-            self.order_id.rental_start_date
-            and self.order_id.rental_return_date
-            and self.product_id.rent_periodicity
-        ):
-            ctx_product = self.product_id.with_context(**self._get_product_price_context())
-            return self.order_id.pricelist_id._get_product_price(
-                ctx_product, **self._get_pricelist_kwargs()
-            )
+        hdr = self.order_id
+        if self.product_id.rent_periodicity and hdr.rental_start_date and hdr.rental_return_date:
+            scoped = self.product_id.with_context(**self._get_product_price_context())
+            return hdr.pricelist_id._get_product_price(scoped, **self._get_pricelist_kwargs())
         return super()._get_pricelist_price()
 
-    def web_gantt_write(self, vals: dict) -> dict:
-        moving_start = "start_date" in vals or "reservation_begin" in vals
-        moving_stop = "return_date" in vals
-        for line in self:
-            status = line.order_id.rental_status
-            if moving_start and status in ("return", "returned"):
+    def _assert_reschedule_allowed(self, changes: dict) -> None:
+        touches_begin = bool({"start_date", "reservation_begin"} & changes.keys())
+        touches_finish = "return_date" in changes
+        for entry in self:
+            stage = entry.order_id.rental_status
+            if touches_begin and stage in ("return", "returned"):
                 raise UserError(
                     self.env._(
                         "You cannot alter the pickup date because handover has already started."
                     )
                 )
-            if moving_stop and status == "returned":
+            if touches_finish and stage == "returned":
                 raise UserError(
                     self.env._(
                         "You cannot alter the return timestamp after the rental order is returned."
                     )
                 )
-        orders = self.mapped("order_id")
-        previous_spans = {
-            order.id: (
-                (order.rental_return_date - order.rental_start_date).total_seconds()
-                if order.rental_start_date and order.rental_return_date
-                else None
-            )
-            for order in orders
-        }
-        order_patch = {}
-        line_patch = dict(vals)
-        if "start_date" in line_patch:
-            order_patch["rental_start_date"] = line_patch.pop("start_date")
-        if "reservation_begin" in line_patch:
-            order_patch.setdefault("rental_start_date", line_patch.pop("reservation_begin"))
-        if "return_date" in line_patch:
-            order_patch["rental_return_date"] = line_patch.pop("return_date")
-        if order_patch and orders:
-            orders.with_context(skip_rental_recompute=True).write(order_patch)
-        if line_patch:
-            self.write(line_patch)
 
-        repriced = False
-        for order in orders:
-            if not order.is_rental_order:
-                continue
-            new_span = (order.rental_return_date - order.rental_start_date).total_seconds()
-            if previous_spans.get(order.id) != new_span:
-                order._refresh_rental_lines_pricing()
-                repriced = True
-
-        notifications = []
-        if repriced:
-            notifications.append(
+    def web_gantt_write(self, vals: dict) -> dict:
+        self._assert_reschedule_allowed(vals)
+        headers = self.mapped("order_id")
+        prior_spans = {hdr.id: _order_span_seconds(hdr) for hdr in headers}
+        row_vals = dict(vals)
+        hdr_vals = {}
+        if "start_date" in row_vals:
+            hdr_vals["rental_start_date"] = row_vals.pop("start_date")
+        if "reservation_begin" in row_vals:
+            hdr_vals.setdefault("rental_start_date", row_vals.pop("reservation_begin"))
+        if "return_date" in row_vals:
+            hdr_vals["rental_return_date"] = row_vals.pop("return_date")
+        if hdr_vals and headers:
+            headers.with_context(skip_rental_recompute=True).write(hdr_vals)
+        if row_vals:
+            self.write(row_vals)
+        resized = headers.filtered(
+            lambda hdr: hdr.is_rental_order and _order_span_seconds(hdr) != prior_spans.get(hdr.id)
+        )
+        resized._refresh_rental_lines_pricing()
+        notices = (
+            [
                 {
+                    "code": "rental_price_update",
                     "type": "success",
                     "message": self.env._(
                         "Rental prices were recalculated to match the rescheduled period."
                     ),
-                    "code": "rental_price_update",
                 }
-            )
-        return {"notifications": notifications, "actions": []}
+            ]
+            if resized
+            else []
+        )
+        return {"actions": [], "notifications": notices}

@@ -6,18 +6,25 @@
     }
 
     .o_rm_card_thumb {
-        width: 150px;
+        flex: 0 0 38% !important;
+        width: 38% !important;
+        max-width: 160px !important;
         min-height: 112px;
         max-height: 148px;
         overflow: hidden;
 
         .o_field_image,
         img {
-            width: 150px;
+            width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
         }
+    }
+
+    .o_rm_card_title,
+    .o_rm_card_title span {
+        font-weight: 700 !important;
     }
 }
 

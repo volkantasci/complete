@@ -136,8 +136,16 @@ export class RoomBookingForm extends Component {
         const others = this._otherBookings;
         const editing = this.props.editingBooking;
 
+        const { startMs, endMs } = this.state;
         const pointSet = new Set();
-        if (isToday && nowFloorMs < dayEndMs) {
+        const pinnedLiveStart =
+            isToday &&
+            !editing &&
+            startMs !== null &&
+            DateTime.fromMillis(startMs).toISODate() === this.state.selectedDayIso &&
+            startMs <= nowFloorMs &&
+            nowFloorMs - startMs < 30 * 60000;
+        if (isToday && nowFloorMs < dayEndMs && !pinnedLiveStart) {
             pointSet.add(nowFloorMs);
         }
         for (let idx = 0; idx < 48; idx++) {
@@ -145,6 +153,12 @@ export class RoomBookingForm extends Component {
             if (!isToday || markMs > nowFloorMs) {
                 pointSet.add(markMs);
             }
+        }
+        if (startMs !== null && DateTime.fromMillis(startMs).toISODate() === this.state.selectedDayIso) {
+            pointSet.add(startMs);
+        }
+        if (endMs !== null && DateTime.fromMillis(endMs).toISODate() === this.state.selectedDayIso) {
+            pointSet.add(endMs);
         }
         if (editing) {
             if (DateTime.fromMillis(editing.startMs).toISODate() === this.state.selectedDayIso) {
@@ -158,7 +172,6 @@ export class RoomBookingForm extends Component {
             }
         }
 
-        const { startMs, endMs } = this.state;
         const blockerMs = startMs !== null ? this._nextBlocker(startMs, others, dayEndMs) : null;
         if (startMs !== null && blockerMs === dayEndMs) {
             pointSet.add(dayEndMs);

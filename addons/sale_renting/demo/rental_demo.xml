@@ -21,54 +21,46 @@
     </record>
 
     <record model="product.template" id="demo_prod_cinema_rig">
-        <field name="name">Mirrorless Cinema Package</field>
         <field name="default_code">EQP-CAM-01</field>
-        <field name="type">consu</field>
-        <field eval="True" name="sale_ok"/>
-        <field eval="False" name="purchase_ok"/>
+        <field name="name">Mirrorless Cinema Package</field>
         <field eval="135.0" name="list_price"/>
+        <field eval="False" name="purchase_ok"/>
         <field name="rent_periodicity">days</field>
         <field eval="9.0" name="pickup_time"/>
         <field eval="18.0" name="return_time"/>
     </record>
     <record model="product.template" id="demo_prod_sound_rig">
-        <field name="name">Compact PA Speaker Set</field>
         <field name="default_code">EQP-AUD-02</field>
-        <field name="type">consu</field>
-        <field eval="True" name="sale_ok"/>
-        <field eval="False" name="purchase_ok"/>
+        <field name="name">Compact PA Speaker Set</field>
         <field eval="28.0" name="list_price"/>
+        <field eval="False" name="purchase_ok"/>
         <field name="rent_periodicity">hours</field>
     </record>
     <record model="product.template" id="demo_prod_loft_suite">
-        <field name="name">Acoustic Editing Suite</field>
         <field name="default_code">EQP-RM-03</field>
+        <field name="name">Acoustic Editing Suite</field>
         <field name="type">service</field>
-        <field eval="True" name="sale_ok"/>
-        <field eval="False" name="purchase_ok"/>
         <field eval="195.0" name="list_price"/>
+        <field eval="False" name="purchase_ok"/>
         <field name="rent_periodicity">nights</field>
         <field eval="15.0" name="pickup_time"/>
         <field eval="11.0" name="return_time"/>
     </record>
     <record model="product.template" id="demo_prod_cargo_bike">
-        <field name="name">Utility Electric Cargo Bike</field>
         <field name="default_code">EQP-MOB-04</field>
-        <field name="type">consu</field>
-        <field eval="True" name="sale_ok"/>
-        <field eval="False" name="purchase_ok"/>
+        <field name="name">Utility Electric Cargo Bike</field>
         <field eval="90.0" name="list_price"/>
+        <field eval="False" name="purchase_ok"/>
         <field name="rent_periodicity">weeks</field>
         <field eval="9.0" name="pickup_time"/>
         <field eval="18.0" name="return_time"/>
     </record>
     <record model="product.template" id="demo_prod_protection">
-        <field name="name">Accidental Damage Coverage</field>
         <field name="default_code">ADD-COV-01</field>
+        <field name="name">Accidental Damage Coverage</field>
         <field name="type">service</field>
-        <field eval="True" name="sale_ok"/>
-        <field eval="False" name="purchase_ok"/>
         <field eval="35.0" name="list_price"/>
+        <field eval="False" name="purchase_ok"/>
     </record>
 
     <!-- Draft quotation -->

@@ -4,16 +4,19 @@
     <record model="room.office" id="demo_office_central">
         <field name="name">Central Tower</field>
         <field ref="base.main_company" name="company_id"/>
+        <field eval="[{'name': 'capacity', 'type': 'integer', 'string': 'Capacity', 'view_in_cards': True}, {'name': 'has_4k', 'type': 'boolean', 'string': '4K Display', 'view_in_cards': True}]" name="room_properties_definition"/>
     </record>
     <record model="room.office" id="demo_office_west">
         <field name="name">West Annex</field>
         <field ref="base.main_company" name="company_id"/>
+        <field eval="[{'name': 'capacity', 'type': 'integer', 'string': 'Capacity', 'view_in_cards': True}]" name="room_properties_definition"/>
     </record>
 
     <record model="room.room" id="demo_room_maple">
         <field name="name">Maple Boardroom</field>
         <field ref="demo_office_central" name="office_id"/>
         <field name="short_code">maple-hq</field>
+        <field eval="{'capacity': 12, 'has_4k': True}" name="room_properties"/>
         <field name="bookable_background_color">#83c5be</field>
         <field name="booked_background_color">#dd2d4a</field>
         <field file="room/demo/bg_slate_teal.png" type="bytes" name="room_background_image"/>
@@ -23,6 +26,7 @@
         <field name="name">Bayview Studio</field>
         <field ref="demo_office_central" name="office_id"/>
         <field name="short_code">bayview-st</field>
+        <field eval="{'capacity': 8, 'has_4k': True}" name="room_properties"/>
         <field name="bookable_background_color">#83c5be</field>
         <field name="booked_background_color">#dd2d4a</field>
         <field file="room/demo/bg_warm_plum.png" type="bytes" name="room_background_image"/>
@@ -32,6 +36,7 @@
         <field name="name">Quiet Focus Booth</field>
         <field ref="demo_office_central" name="office_id"/>
         <field name="short_code">focus-01</field>
+        <field eval="{'capacity': 4, 'has_4k': False}" name="room_properties"/>
         <field name="bookable_background_color">#73c69d</field>
         <field name="booked_background_color">#dd2d4a</field>
         <field name="description">&lt;p&gt;Seats 4 &amp;bull; Soundproof Glass &amp;bull; USB-C Dock&lt;/p&gt;</field>
@@ -40,6 +45,7 @@
         <field name="name">Prototype Lab</field>
         <field ref="demo_office_west" name="office_id"/>
         <field name="short_code">proto-lab</field>
+        <field eval="{'capacity': 16}" name="room_properties"/>
         <field name="bookable_background_color">#83c5be</field>
         <field name="booked_background_color">#dd2d4a</field>
         <field file="room/demo/bg_deep_indigo.png" type="bytes" name="room_background_image"/>

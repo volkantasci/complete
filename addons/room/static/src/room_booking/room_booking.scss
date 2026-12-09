@@ -41,6 +41,7 @@ html:has(.o_rm_kiosk_body) {
 .o_rm_kiosk_sidebar {
     width: 100%;
     border-top: 1px solid #e5e7eb;
+    padding-bottom: 3.25rem;
 
     @media (min-width: 992px) {
         flex: 0 0 25%;
@@ -48,6 +49,7 @@ html:has(.o_rm_kiosk_body) {
         height: 100vh;
         border-top: none;
         border-left: 1px solid #e5e7eb;
+        padding-bottom: 0;
     }
 }
 
@@ -215,6 +217,11 @@ html:has(.o_rm_kiosk_body) {
     color: #1f242d;
     padding: 0.25rem 0.45rem;
     font-size: 0.85rem;
+
+    &:disabled {
+        border-color: #e9ecef;
+        color: #adb5bd;
+    }
 }
 
 .o_rm_day_btn {
@@ -435,11 +442,26 @@ html:has(.o_rm_kiosk_body) {
     font-size: 0.78rem;
 }
 
+.o_rm_kiosk_shell:has(.o_rm_scheduler) .o_rm_install_bar {
+    @media (max-width: 991.98px) {
+        display: none !important;
+    }
+}
+
 .o_rm_install_bar {
     background-color: #e9ecef;
     border-top: 1px solid #dee2e6;
-    position: sticky;
+    position: fixed;
+    left: 0;
+    right: 0;
     bottom: 0;
+    z-index: 1030;
+
+    @media (min-width: 992px) {
+        position: sticky;
+        left: auto;
+        right: auto;
+    }
 }
 
 .o_rm_install_btn {

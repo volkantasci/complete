@@ -16,13 +16,19 @@ from .periodicity import (
 )
 
 
+def _without_window_keys(mapping: dict) -> dict:
+    return {k: v for k, v in mapping.items() if k not in ("start_date", "end_date")}
+
+
 class RentingProductPricelist(models.Model):
     _inherit = "product.pricelist"
 
-    def _extract_rental_window(self, kwargs: dict) -> tuple[datetime | None, datetime | None]:
-        raw_start = kwargs.get("start_date", self.env.context.get("start_date"))
-        raw_end = kwargs.get("end_date", self.env.context.get("end_date"))
-        return coerce_datetime(raw_start), coerce_datetime(raw_end)
+    def _extract_rental_window(self, opts: dict) -> tuple[datetime | None, datetime | None]:
+        ctx = self.env.context
+        return (
+            coerce_datetime(opts.get("start_date", ctx.get("start_date"))),
+            coerce_datetime(opts.get("end_date", ctx.get("end_date"))),
+        )
 
     def _compute_price_rule(
         self,
@@ -36,72 +42,62 @@ class RentingProductPricelist(models.Model):
         depth=0,
         **kwargs,
     ) -> dict:
-        self and self.ensure_one()
+        if self:
+            self.ensure_one()
         if not products:
             return {}
-        start_dt, end_dt = self._extract_rental_window(kwargs)
-        if depth != 0 or not start_dt or not end_dt:
-            stripped = {
-                key: val for key, val in kwargs.items() if key not in ("start_date", "end_date")
-            }
+        clean_opts = _without_window_keys(kwargs)
+        begin_dt, finish_dt = self._extract_rental_window(kwargs)
+        if depth != 0 or not (begin_dt and finish_dt):
             return super()._compute_price_rule(
                 products,
                 quantity,
-                currency=currency,
                 uom=uom,
                 date=date,
-                compute_price=compute_price,
                 depth=depth,
-                **stripped,
+                currency=currency,
+                compute_price=compute_price,
+                **clean_opts,
             )
-
-        resolved_currency = currency or self.currency_id or self.env.company.currency_id
-        resolved_currency.ensure_one()
-        rental_items = products.filtered(lambda item: bool(item.rent_periodicity))
-        regular_items = products - rental_items
-        output = {}
-        if regular_items:
-            plain_kwargs = {
-                key: val for key, val in kwargs.items() if key not in ("start_date", "end_date")
-            }
-            output.update(
-                super()._compute_price_rule(
-                    regular_items,
-                    quantity,
-                    currency=resolved_currency,
-                    uom=uom,
-                    date=date,
-                    compute_price=compute_price,
-                    depth=depth,
-                    **plain_kwargs,
-                )
+        target_ccy = currency or self.currency_id or self.env.company.currency_id
+        target_ccy.ensure_one()
+        rentables = products.filtered("rent_periodicity")
+        standards = products - rentables
+        prices = (
+            super()._compute_price_rule(
+                standards,
+                quantity,
+                uom=uom,
+                date=date,
+                depth=depth,
+                currency=target_ccy,
+                compute_price=compute_price,
+                **clean_opts,
             )
-
-        buckets = defaultdict(list)
-        for item in rental_items:
-            buckets[normalize_unit_key(item.rent_periodicity)].append(item.id)
-
-        ref_date = date or start_dt or fields.Datetime.now()
-        base_kwargs = {
-            key: val for key, val in kwargs.items() if key not in ("start_date", "end_date")
-        }
-        for unit_key, id_list in buckets.items():
-            group_records = products.browse(id_list).with_prefetch(products._prefetch_ids)
-            output.update(
+            if standards
+            else {}
+        )
+        grouped_ids = defaultdict(list)
+        for prod in rentables:
+            grouped_ids[normalize_unit_key(prod.rent_periodicity)].append(prod.id)
+        anchor_date = date or begin_dt or fields.Datetime.now()
+        for unit_key, member_ids in grouped_ids.items():
+            subset = products.browse(member_ids).with_prefetch(products._prefetch_ids)
+            prices.update(
                 self._compute_rental_price_rule(
-                    group_records,
+                    subset,
                     quantity,
-                    unit_key=unit_key,
-                    start_date=start_dt,
-                    end_date=end_dt,
-                    date=ref_date,
-                    currency=resolved_currency,
                     uom=uom,
+                    date=anchor_date,
+                    unit_key=unit_key,
+                    end_date=finish_dt,
+                    start_date=begin_dt,
+                    currency=target_ccy,
                     compute_price=compute_price,
-                    **base_kwargs,
+                    **clean_opts,
                 )
             )
-        return output
+        return prices
 
     def _compute_rental_price_rule(
         self,
@@ -118,91 +114,84 @@ class RentingProductPricelist(models.Model):
         **kwargs,
     ) -> dict:
         if not compute_price or start_date >= end_date:
-            return {item.id: (0.0, False) for item in products}
-
-        total_periods = count_billing_periods(unit_key, start_date, end_date)
-        scaled_qty = (quantity or 0.0) * total_periods
-        candidates = self._get_applicable_rules(
+            return {prod.id: (0.0, False) for prod in products}
+        total_units = count_billing_periods(unit_key, start_date, end_date)
+        effective_qty = (quantity or 0.0) * total_units
+        pool = self._get_applicable_rules(
             products,
-            scaled_qty,
-            date=date,
+            effective_qty,
             uom=uom,
-            start_date=start_date,
+            date=date,
             end_date=end_date,
+            start_date=start_date,
             **kwargs,
         )
-        segments = self._search_stable_intervals_of_applicable_rules(
-            candidates, start_date, end_date
-        )
-        accumulated = {item.id: 0.0 for item in products}
-        cursor = start_date
-        unit_delta = timedelta(seconds=PERIOD_SECONDS[unit_key])
-        for _seg_start, seg_end, active_rules in segments:
-            if seg_end <= cursor:
+        slices = self._search_stable_intervals_of_applicable_rules(pool, start_date, end_date)
+        totals = dict.fromkeys(products.ids, 0.0)
+        pointer = start_date
+        stride = timedelta(seconds=PERIOD_SECONDS[unit_key])
+        for _lo, hi, rule_slice in slices:
+            if hi <= pointer:
                 continue
-            step_periods = count_billing_periods(unit_key, cursor, seg_end)
-            if step_periods <= 0:
+            chunk_count = count_billing_periods(unit_key, pointer, hi)
+            if chunk_count <= 0:
                 continue
-            step_end = cursor + unit_delta * step_periods
-            partial = self._resolve_applicable_rule_and_price(
-                active_rules,
+            chunk_limit = pointer + stride * chunk_count
+            resolved = self._resolve_applicable_rule_and_price(
+                rule_slice,
                 products,
-                scaled_qty,
-                cursor,
-                currency=currency,
+                effective_qty,
+                pointer,
                 uom=uom,
-                compute_price=True,
                 depth=0,
-                start_date=cursor,
-                end_date=step_end,
+                currency=currency,
+                end_date=chunk_limit,
+                start_date=pointer,
+                compute_price=True,
                 **kwargs,
             )
-            for prod_id, (amount, _rule_id) in partial.items():
-                accumulated[prod_id] += amount
-            cursor = step_end
-            if cursor >= end_date:
+            for pid, (subtotal, _rid) in resolved.items():
+                totals[pid] += subtotal
+            pointer = chunk_limit
+            if pointer >= end_date:
                 break
-        return {prod_id: (total, False) for prod_id, total in accumulated.items()}
+        return {pid: (amount, False) for pid, amount in totals.items()}
 
     def _search_stable_intervals_of_applicable_rules(
-        self,
-        rules,
-        start_date: datetime,
-        end_date: datetime,
+        self, rules, start_date: datetime, end_date: datetime
     ) -> list[tuple]:
-        """Split ``[start_date, end_date]`` wherever any rule validity window begins or ends."""
-        pivots = {start_date, end_date}
+        """Partition ``[start_date, end_date]`` at each rule start/end boundary inside it."""
+        marks = {start_date, end_date}
         for rule in rules:
-            if rule.date_start and start_date < rule.date_start < end_date:
-                pivots.add(rule.date_start)
-            if rule.date_end and start_date < rule.date_end < end_date:
-                pivots.add(rule.date_end)
-        ordered = sorted(pivots)
-        intervals = []
-        for left, right in zip(ordered, ordered[1:], strict=False):
-            covering = rules.filtered(
-                lambda r, lo=left, hi=right: (not r.date_start or r.date_start <= lo)
-                and (not r.date_end or r.date_end >= hi)
+            for edge in (rule.date_start, rule.date_end):
+                if edge and start_date < edge < end_date:
+                    marks.add(edge)
+        timeline = sorted(marks)
+        return [
+            (
+                lo,
+                hi,
+                rules.filtered(
+                    lambda r, a=lo, b=hi: (not r.date_start or r.date_start <= a)
+                    and (not r.date_end or r.date_end >= b)
+                ),
             )
-            intervals.append((left, right, covering))
-        return intervals
+            for lo, hi in zip(timeline, timeline[1:], strict=False)
+        ]
 
     def _get_applicable_rules_domain(
         self, products, *, date=None, quantity=None, uom=None, **kwargs
     ):
-        start_dt = coerce_datetime(kwargs.get("start_date"))
-        end_dt = coerce_datetime(kwargs.get("end_date"))
-        if not start_dt or not end_dt:
+        begin_dt = coerce_datetime(kwargs.get("start_date"))
+        finish_dt = coerce_datetime(kwargs.get("end_date"))
+        if not (begin_dt and finish_dt):
             return super()._get_applicable_rules_domain(
-                products, date=date, quantity=quantity, uom=uom, **kwargs
+                products, uom=uom, date=date, quantity=quantity, **kwargs
             )
-        domain = super()._get_applicable_rules_domain(
-            products, date=None, quantity=quantity, uom=uom, **kwargs
+        base_dom = super()._get_applicable_rules_domain(
+            products, uom=uom, date=None, quantity=quantity, **kwargs
         )
-        overlap = Domain.AND(
-            [
-                Domain("date_start", "=", False) | Domain("date_start", "<", end_dt),
-                Domain("date_end", "=", False) | Domain("date_end", ">", start_dt),
-            ]
+        window_match = (Domain("date_start", "=", False) | Domain("date_start", "<", finish_dt)) & (
+            Domain("date_end", "=", False) | Domain("date_end", ">", begin_dt)
         )
-        return domain & overlap
+        return base_dom & window_match
