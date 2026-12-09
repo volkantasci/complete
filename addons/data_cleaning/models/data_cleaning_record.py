@@ -15,62 +15,34 @@ class DcRecord(models.Model):
     _description = "Field Cleaning Suggestion"
     _order = "id desc"
 
-    active = fields.Boolean(string="Active", default=True)
-    name = fields.Char(string="Record Name", compute="_compute_preview")
+    active = fields.Boolean("Active", default=True)
+    name = fields.Char("Record Name", compute="_compute_preview")
     cleaning_model_id = fields.Many2one(
-        comodel_name="data_cleaning.model",
-        string="Cleaning Rule",
-        required=True,
-        index=True,
-        ondelete="cascade",
+        "data_cleaning.model", "Cleaning Rule", index=True, ondelete="cascade", required=True
     )
     res_model_id = fields.Many2one(
-        comodel_name="ir.model",
-        string="Model",
-        related="cleaning_model_id.res_model_id",
-        store=True,
-        readonly=True,
+        "ir.model", "Model", readonly=True, related="cleaning_model_id.res_model_id", store=True
     )
     res_model_name = fields.Char(
-        string="Model Name",
-        related="cleaning_model_id.res_model_name",
-        store=True,
-        readonly=True,
+        "Model Name", readonly=True, related="cleaning_model_id.res_model_name", store=True
     )
-    res_id = fields.Many2oneReference(
-        string="Record ID",
-        model_field="res_model_name",
-        index=True,
-    )
+    res_id = fields.Many2oneReference("Record ID", index=True, model_field="res_model_name")
     field_id = fields.Many2one(
-        comodel_name="ir.model.fields",
-        string="Field",
-        required=True,
-        index=True,
-        ondelete="cascade",
+        "ir.model.fields", "Field", index=True, ondelete="cascade", required=True
     )
-    field_name = fields.Char(string="Field Technical Name", related="field_id.name")
+    field_name = fields.Char("Field Technical Name", related="field_id.name")
     rule_ids = fields.Many2many(
-        comodel_name="data_cleaning.rule",
-        string="Applied Rules",
-        required=True,
-        ondelete="cascade",
+        "data_cleaning.rule", string="Applied Rules", ondelete="cascade", required=True
     )
-    current_value = fields.Char(string="Current", compute="_compute_preview")
-    suggested_value = fields.Char(string="Suggested", compute="_compute_preview")
-    suggested_value_display = fields.Char(string="Suggested Display", compute="_compute_preview")
-    action = fields.Char(string="Action", compute="_compute_preview")
+    current_value = fields.Char("Current", compute="_compute_preview")
+    suggested_value = fields.Char("Suggested", compute="_compute_preview")
+    suggested_value_display = fields.Char("Suggested Display", compute="_compute_preview")
+    action = fields.Char("Action", compute="_compute_preview")
     country_id = fields.Many2one(
-        comodel_name="res.country",
-        string="Country",
-        compute="_compute_scope_fields",
-        store=True,
+        "res.country", "Country", compute="_compute_scope_fields", store=True
     )
     company_id = fields.Many2one(
-        comodel_name="res.company",
-        string="Company",
-        compute="_compute_scope_fields",
-        store=True,
+        "res.company", "Company", compute="_compute_scope_fields", store=True
     )
 
     @api.depends("res_model_name", "res_id")

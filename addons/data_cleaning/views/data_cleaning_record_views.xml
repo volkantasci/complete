@@ -1,63 +1,102 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="data_cleaning_record_view_list" model="ir.ui.view">
-        <field name="name">complete.data.cleaning.record.list</field>
-        <field name="model">data_cleaning.record</field>
+    <record model="ir.ui.view" id="data_cleaning_record_view_list">
+        <field name="name" eval="'complete.data.cleaning.record.list'"/>
+        <field name="model" eval="'data_cleaning.record'"/>
         <field name="arch" type="xml">
-            <list string="Field Cleaning Records" js_class="data_cleaning_list" sample="1" create="0" export_xlsx="0">
+            <list export_xlsx="0" create="0" sample="1" js_class="data_cleaning_list" string="Field Cleaning Records">
                 <header>
-                    <button icon="check" name="action_validate" type="object" string="Validate" class="btn-secondary"/>
-                    <button icon="close" name="action_discard" type="object" string="Archive Suggestions" class="btn-secondary"/>
-                    <button icon="undo" name="action_undiscard" type="object" string="Unarchive Suggestions" class="btn-secondary"/>
+                    <button
+                        class="btn-secondary"
+                        string="Validate"
+                        type="object"
+                        name="action_validate"
+                        icon="check"
+                    />
+                    <button
+                        class="btn-secondary"
+                        string="Archive Suggestions"
+                        type="object"
+                        name="action_discard"
+                        icon="close"
+                    />
+                    <button
+                        class="btn-secondary"
+                        string="Unarchive Suggestions"
+                        type="object"
+                        name="action_undiscard"
+                        icon="undo"
+                    />
                 </header>
-                <field name="active" column_invisible="1"/>
-                <field name="res_model_name" column_invisible="1"/>
-                <field name="res_id" string="Record ID" widget="many2one_reference_integer"/>
-                <field name="name" string="Record Name"/>
-                <field name="field_id" string="Field"/>
-                <field name="current_value" string="Current"/>
-                <field name="suggested_value_display" string="Suggested"/>
-                <field name="action" string="Action" optional="hide"/>
-                <button icon="check" name="action_validate" type="object" string="Validate" class="btn-link text-info" invisible="not active"/>
-                <button icon="close" name="action_discard" type="object" string="Archive Suggestion" class="btn-link text-info" invisible="not active"/>
-                <button icon="undo" name="action_undiscard" type="object" string="Unarchive Suggestion" class="btn-link text-info" invisible="active"/>
+                <field column_invisible="1" name="active"/>
+                <field column_invisible="1" name="res_model_name"/>
+                <field widget="many2one_reference_integer" string="Record ID" name="res_id"/>
+                <field string="Record Name" name="name"/>
+                <field string="Field" name="field_id"/>
+                <field string="Current" name="current_value"/>
+                <field string="Suggested" name="suggested_value_display"/>
+                <field optional="hide" string="Action" name="action"/>
+                <button
+                    invisible="not active"
+                    class="btn-link text-info"
+                    string="Validate"
+                    type="object"
+                    name="action_validate"
+                    icon="check"
+                />
+                <button
+                    invisible="not active"
+                    class="btn-link text-info"
+                    string="Archive Suggestion"
+                    type="object"
+                    name="action_discard"
+                    icon="close"
+                />
+                <button
+                    invisible="active"
+                    class="btn-link text-info"
+                    string="Unarchive Suggestion"
+                    type="object"
+                    name="action_undiscard"
+                    icon="undo"
+                />
             </list>
         </field>
     </record>
 
-    <record id="data_cleaning_record_view_search" model="ir.ui.view">
-        <field name="name">complete.data.cleaning.record.search</field>
-        <field name="model">data_cleaning.record</field>
+    <record model="ir.ui.view" id="data_cleaning_record_view_search">
+        <field name="name" eval="'complete.data.cleaning.record.search'"/>
+        <field name="model" eval="'data_cleaning.record'"/>
         <field name="arch" type="xml">
             <search string="Field Cleaning Records">
-                <field name="cleaning_model_id"/>
-                <field name="field_id"/>
-                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <field string="Cleaning Rule" name="cleaning_model_id"/>
+                <field string="Field" name="field_id"/>
+                <filter domain="[('active', '=', False)]" string="Archived" name="archived"/>
                 <searchpanel>
-                    <field name="cleaning_model_id" icon="menu" string="Cleaning Rules"/>
+                    <field string="Cleaning Rules" icon="menu" name="cleaning_model_id"/>
                 </searchpanel>
             </search>
         </field>
     </record>
 
-    <record id="action_data_cleaning_record" model="ir.actions.act_window">
-        <field name="name">Field Cleaning Records</field>
-        <field name="res_model">data_cleaning.record</field>
-        <field name="view_mode">list</field>
-        <field name="search_view_id" ref="data_cleaning_record_view_search"/>
+    <record model="ir.actions.act_window" id="action_data_cleaning_record">
+        <field name="res_model" eval="'data_cleaning.record'"/>
+        <field name="name" eval="'Field Cleaning Records'"/>
+        <field name="view_mode" eval="'list'"/>
+        <field ref="data_cleaning_record_view_search" name="search_view_id"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No field cleaning suggestions</p>
             <p>Set up cleaning rules or refresh this queue to inspect recommended field updates.</p>
         </field>
     </record>
 
-    <record id="action_data_cleaning_record_notification" model="ir.actions.act_window">
-        <field name="name">Field Cleaning Records</field>
-        <field name="res_model">data_cleaning.record</field>
-        <field name="view_mode">list</field>
-        <field name="context">{'searchpanel_default_cleaning_model_id': active_id}</field>
-        <field name="search_view_id" ref="data_cleaning_record_view_search"/>
+    <record model="ir.actions.act_window" id="action_data_cleaning_record_notification">
+        <field name="res_model" eval="'data_cleaning.record'"/>
+        <field name="name" eval="'Field Cleaning Records'"/>
+        <field name="view_mode" eval="'list'"/>
+        <field name="context" eval="&quot;{'searchpanel_default_cleaning_model_id': active_id}&quot;"/>
+        <field ref="data_cleaning_record_view_search" name="search_view_id"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No field cleaning suggestions</p>
             <p>Set up cleaning rules or refresh this queue to inspect recommended field updates.</p>

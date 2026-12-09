@@ -148,22 +148,26 @@
         font-size: 0.72rem;
         padding: 0.2rem 0.55rem;
         border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .o_dm_badge_source {
-        background-color: #343a40;
-        color: #ffffff;
+        background-color: #e9ecef;
+        color: #343a40;
         font-weight: 600;
         font-size: 0.72rem;
         padding: 0.2rem 0.55rem;
         border-radius: 999px;
+        white-space: nowrap;
+        flex-shrink: 0;
     }
 
     .o_dm_rec_header {
         display: flex;
         align-items: center;
         gap: 0.65rem;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
     }
 
     .o_dm_empty_notice {

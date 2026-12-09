@@ -6,10 +6,18 @@ from odoo import Command, _, api, fields, models
 from odoo.tools import SQL
 
 from .data_cleaning_rule import apply_cleaning_rules
-from .data_merge_model import _delta_for_period, _system_users_domain
+from .data_merge_model import (
+    MODE_CHOICES,
+    PERIOD_CHOICES,
+    STORED_MODEL_DOMAIN,
+    _delta_for_period,
+    _load_panel_action,
+    _system_users_domain,
+)
 
 AUTO_CLEAN_BATCH = 5000
 MANUAL_CREATE_BATCH = 50000
+CLEAN_ACTION_XMLID = "data_cleaning.action_data_cleaning_record"
 
 
 def _compose_sql_expr(base_expr, rules):
@@ -47,55 +55,28 @@ class DcModel(models.Model):
     _description = "Field Cleaning Model"
     _order = "name"
 
-    active = fields.Boolean(string="Active", default=True)
-    name = fields.Char(
-        string="Name",
-        required=True,
-        compute="_compute_name",
-        store=True,
-        readonly=False,
-    )
+    active = fields.Boolean("Active", default=True)
+    name = fields.Char("Name", compute="_compute_name", readonly=False, required=True, store=True)
     res_model_id = fields.Many2one(
-        comodel_name="ir.model",
-        string="Model",
-        required=True,
-        ondelete="cascade",
-        domain=[("transient", "=", False), ("abstract", "=", False)],
+        "ir.model", "Model", domain=STORED_MODEL_DOMAIN, ondelete="cascade", required=True
     )
     res_model_name = fields.Char(
-        string="Model Name",
-        related="res_model_id.model",
-        store=True,
-        readonly=True,
+        "Model Name", readonly=True, related="res_model_id.model", store=True
     )
-    cleaning_mode = fields.Selection(
-        selection=[("manual", "Manual"), ("automatic", "Automatic")],
-        string="Cleaning Mode",
-        required=True,
-        default="manual",
-    )
-    rule_ids = fields.One2many(
-        comodel_name="data_cleaning.rule",
-        inverse_name="cleaning_model_id",
-        string="Rules",
-    )
+    cleaning_mode = fields.Selection(MODE_CHOICES, "Cleaning Mode", default="manual", required=True)
+    rule_ids = fields.One2many("data_cleaning.rule", "cleaning_model_id", "Rules")
     records_to_clean_count = fields.Integer(
-        string="Records Count",
-        compute="_compute_records_to_clean_count",
+        "Records Count", compute="_compute_records_to_clean_count"
     )
     notify_user_ids = fields.Many2many(
-        comodel_name="res.users",
+        "res.users",
         string="Notify Users",
-        default=lambda self: self.env.user,
-        domain=lambda self: _system_users_domain(self.env),
+        default=lambda rec: rec.env.user,
+        domain=lambda rec: _system_users_domain(rec.env),
     )
-    notify_frequency = fields.Integer(string="Notify Every", default=1)
-    notify_frequency_period = fields.Selection(
-        selection=[("days", "Days"), ("weeks", "Weeks"), ("months", "Months")],
-        string="Notify Period",
-        default="weeks",
-    )
-    last_notification = fields.Datetime(string="Last Notification", readonly=True)
+    notify_frequency = fields.Integer("Notify Every", default=1)
+    notify_frequency_period = fields.Selection(PERIOD_CHOICES, "Notify Period", default="weeks")
+    last_notification = fields.Datetime("Last Notification", readonly=True)
 
     _check_notif_freq = models.Constraint(
         "CHECK(notify_frequency > 0)",
@@ -262,27 +243,24 @@ class DcModel(models.Model):
         return True
 
     def open_records(self):
-        self.ensure_one()
-        action = self.env["ir.actions.actions"]._for_xml_id(
-            "data_cleaning.action_data_cleaning_record"
+        cfg = self.ensure_one() or self
+        return _load_panel_action(
+            cfg.env, CLEAN_ACTION_XMLID, "searchpanel_default_cleaning_model_id", cfg.id
         )
-        action["context"] = {"searchpanel_default_cleaning_model_id": self.id}
-        return action
 
     def action_clean_records(self):
-        self.ensure_one()
-        self._clean_records()
-        return self.open_records()
+        cfg = self.ensure_one() or self
+        cfg._clean_records()
+        return cfg.open_records()
 
     def refresh_clean_records(self):
         self.search([("active", "=", True)])._clean_records(batch_commits=False)
-        action = self.env["ir.actions.actions"]._for_xml_id(
-            "data_cleaning.action_data_cleaning_record"
+        return _load_panel_action(
+            self.env,
+            CLEAN_ACTION_XMLID,
+            "searchpanel_default_cleaning_model_id",
+            self.env.context.get("cleaning_model_id"),
         )
-        selected = self.env.context.get("cleaning_model_id")
-        if selected:
-            action["context"] = {"searchpanel_default_cleaning_model_id": selected}
-        return action
 
     @api.model
     def _notify_records_to_clean(self):

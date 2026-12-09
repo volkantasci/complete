@@ -2,14 +2,16 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import _, api, models
 
+MAINT_HOST_MODEL = "maintenance.request"
+
 
 class MaintWsTemplate(models.Model):
     _inherit = "worksheet.template"
 
     @api.model
     def _get_models_to_check_dict(self):
-        mapping = dict(super()._get_models_to_check_dict())
-        entries = list(mapping.get("maintenance.request", ()))
-        entries.append(("maintenance.request", _("Maintenance Request")))
-        mapping["maintenance.request"] = entries
-        return mapping
+        registry = {k: list(v) for k, v in super()._get_models_to_check_dict().items()}
+        registry.setdefault(MAINT_HOST_MODEL, []).append(
+            (MAINT_HOST_MODEL, _("Maintenance Request"))
+        )
+        return registry

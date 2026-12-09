@@ -81,65 +81,52 @@ class DcRule(models.Model):
     _description = "Field Cleaning Rule Line"
     _order = "sequence, id"
 
-    name = fields.Char(string="Field Technical Name", related="field_id.name")
+    name = fields.Char("Field Technical Name", related="field_id.name")
     cleaning_model_id = fields.Many2one(
-        comodel_name="data_cleaning.model",
-        string="Cleaning Model",
-        required=True,
-        index=True,
-        ondelete="cascade",
+        "data_cleaning.model", "Cleaning Model", index=True, ondelete="cascade", required=True
     )
     res_model_id = fields.Many2one(
-        comodel_name="ir.model",
-        string="Model",
-        related="cleaning_model_id.res_model_id",
-        store=True,
-        readonly=True,
+        "ir.model", "Model", readonly=True, related="cleaning_model_id.res_model_id", store=True
     )
     res_model_name = fields.Char(
-        string="Model Name",
-        related="cleaning_model_id.res_model_name",
-        store=True,
-        readonly=True,
+        "Model Name", readonly=True, related="cleaning_model_id.res_model_name", store=True
     )
     field_id = fields.Many2one(
-        comodel_name="ir.model.fields",
-        string="Field To Clean",
-        required=True,
-        ondelete="cascade",
+        "ir.model.fields",
+        "Field To Clean",
         domain=(
             "[('model_id', '=', res_model_id), ('store', '=', True), "
             "('ttype', 'in', ('char', 'text', 'html'))]"
         ),
+        ondelete="cascade",
+        required=True,
     )
     action = fields.Selection(
-        selection=[
+        [
             ("trim", "Trim Spaces"),
             ("case", "Set Type Case"),
             ("phone", "Format Phone"),
             ("html", "Scrap HTML"),
         ],
-        string="Action",
-        required=True,
+        "Action",
         default="trim",
+        required=True,
     )
     action_trim = fields.Selection(
-        selection=[("all", "All Spaces"), ("superfluous", "Superfluous Spaces")],
-        string="Trim",
-        default="all",
+        [("all", "All Spaces"), ("superfluous", "Superfluous Spaces")], "Trim", default="all"
     )
     action_case = fields.Selection(
-        selection=[
+        [
             ("first", "First Letters to Uppercase"),
             ("upper", "All Uppercase"),
             ("lower", "All Lowercase"),
         ],
-        string="Case",
+        "Case",
         default="first",
     )
-    action_technical = fields.Char(string="Technical Action", compute="_compute_action_meta")
-    action_display = fields.Char(string="Action Label", compute="_compute_action_meta")
-    sequence = fields.Integer(string="Sequence", default=1)
+    action_technical = fields.Char("Technical Action", compute="_compute_action_meta")
+    action_display = fields.Char("Action Label", compute="_compute_action_meta")
+    sequence = fields.Integer("Sequence", default=1)
 
     @api.depends("action", "action_trim", "action_case")
     def _compute_action_meta(self):

@@ -3,31 +3,30 @@
 <odoo>
     <template id="worksheet_page">
         <t t-call="web.external_layout">
-            <div class="page">
+            <section class="page o_maint_ws_page">
                 <h2 class="mb-3">
-                    Maintenance Request: <span t-out="doc.name"/>
+                    <t>Maintenance Request: </t><span t-out="doc.name"/>
                 </h2>
-                <t t-set="props_formatted" t-value="doc._get_props_formatted()"/>
+                <t t-value="doc._get_props_formatted()" t-set="props_formatted"/>
                 <t t-call="worksheet.worksheet_template_properties_display"/>
-            </div>
+            </section>
         </t>
     </template>
 
     <template id="maintenance_worksheet">
-        <t t-call="web.html_container">
-            <t t-foreach="docs" t-as="doc">
-                <t t-call="maintenance_worksheet.worksheet_page"/>
-            </t>
-        </t>
+        <t t-call="web.html_container"><t t-as="doc" t-foreach="docs"><t t-call="maintenance_worksheet.worksheet_page"/></t></t>
     </template>
 
-    <record id="maintenance_request_report" model="ir.actions.report">
-        <field name="name">Worksheet Report</field>
-        <field name="model">maintenance.request</field>
-        <field name="report_type">qweb-pdf</field>
-        <field name="report_name">maintenance_worksheet.maintenance_worksheet</field>
-        <field name="print_report_name">'Maintenance Request Worksheet - %s%s' % (object.name, (' - ' + ', '.join(object.user_ids.mapped('name'))) if object.user_ids else '')</field>
-        <field name="binding_model_id" ref="maintenance.model_maintenance_request"/>
-        <field name="binding_type">report</field>
+    <record model="ir.actions.report" id="maintenance_request_report">
+        <field name="binding_type" eval="'report'"/>
+        <field ref="maintenance.model_maintenance_request" name="binding_model_id"/>
+        <field name="report_type" eval="'qweb-pdf'"/>
+        <field name="model" eval="'maintenance.request'"/>
+        <field name="report_name" eval="'maintenance_worksheet.maintenance_worksheet'"/>
+        <field name="name" eval="'Worksheet Report'"/>
+        <field
+            name="print_report_name"
+            eval="&quot;'Maintenance Request Worksheet - %s%s' % (object.name, (' - ' + ', '.join(object.user_ids.mapped('name'))) if object.user_ids else '')&quot;"
+        />
     </record>
 </odoo>

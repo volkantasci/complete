@@ -1,66 +1,66 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="ir_model_view_form_merge" model="ir.ui.view">
-        <field name="name">complete.ir.model.form.merge</field>
-        <field name="model">ir.model</field>
-        <field name="inherit_id" ref="base.view_model_form"/>
+    <record model="ir.ui.view" id="ir_model_view_form_merge">
+        <field name="name" eval="'complete.ir.model.form.merge'"/>
+        <field name="model" eval="'ir.model'"/>
+        <field ref="base.view_model_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <field name="hide_merge_action" invisible="1"/>
-                <field name="is_merge_enabled" invisible="1"/>
+            <xpath position="inside" expr="//header">
+                <field invisible="1" name="hide_merge_action"/>
+                <field invisible="1" name="is_merge_enabled"/>
                 <button
-                    name="action_merge_contextual_enable"
-                    type="object"
-                    string="Enable Merge"
-                    class="btn-secondary"
+                    invisible="is_merge_enabled or hide_merge_action"
                     groups="base.group_system"
-                    invisible="hide_merge_action or is_merge_enabled"
+                    class="btn-secondary"
+                    string="Enable Merge"
+                    type="object"
+                    name="action_merge_contextual_enable"
                 />
                 <button
-                    name="action_merge_contextual_disable"
-                    type="object"
-                    string="Disable Merge"
-                    class="btn-secondary"
+                    invisible="not is_merge_enabled or hide_merge_action"
                     groups="base.group_system"
-                    invisible="hide_merge_action or not is_merge_enabled"
+                    class="btn-secondary"
+                    string="Disable Merge"
+                    type="object"
+                    name="action_merge_contextual_disable"
                 />
             </xpath>
         </field>
     </record>
 
-    <record id="ir_model_view_list_merge" model="ir.ui.view">
-        <field name="name">complete.ir.model.list.merge</field>
-        <field name="model">ir.model</field>
+    <record model="ir.ui.view" id="ir_model_view_list_merge">
+        <field name="name" eval="'complete.ir.model.list.merge'"/>
+        <field name="model" eval="'ir.model'"/>
         <field name="arch" type="xml">
-            <list string="Manual Merge" action="action_merge" type="object" create="0" delete="0">
-                <field name="hide_merge_action" column_invisible="1"/>
-                <field name="model"/>
-                <field name="name"/>
-                <field name="state" optional="hide"/>
-                <field name="is_merge_enabled" string="Can Be Merged" invisible="hide_merge_action"/>
+            <list delete="0" create="0" type="object" action="action_merge" string="Manual Merge">
+                <field column_invisible="1" name="hide_merge_action"/>
+                <field string="Model" name="model"/>
+                <field string="Model Description" name="name"/>
+                <field optional="hide" name="state"/>
+                <field invisible="hide_merge_action" string="Can Be Merged" name="is_merge_enabled"/>
             </list>
         </field>
     </record>
 
-    <record id="ir_model_view_search_merge" model="ir.ui.view">
-        <field name="name">complete.ir.model.search.merge</field>
-        <field name="model">ir.model</field>
-        <field name="inherit_id" ref="base.view_model_search"/>
+    <record model="ir.ui.view" id="ir_model_view_search_merge">
+        <field name="name" eval="'complete.ir.model.search.merge'"/>
+        <field name="model" eval="'ir.model'"/>
+        <field ref="base.view_model_search" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//filter[@name='base']" position="after">
+            <xpath position="after" expr="//filter[@name='base']">
                 <separator/>
-                <filter name="can_be_merged" string="Can Be Merged" domain="[('is_merge_enabled', '=', True)]"/>
+                <filter domain="[('is_merge_enabled', '=', True)]" string="Can Be Merged" name="can_be_merged"/>
             </xpath>
         </field>
     </record>
 
-    <record id="action_ir_model_merge" model="ir.actions.act_window">
-        <field name="name">Manual Merge</field>
-        <field name="res_model">ir.model</field>
-        <field name="view_mode">list,form</field>
-        <field name="view_id" ref="ir_model_view_list_merge"/>
-        <field name="domain">[('transient', '=', False), ('abstract', '=', False)]</field>
-        <field name="search_view_id" ref="base.view_model_search"/>
+    <record model="ir.actions.act_window" id="action_ir_model_merge">
+        <field name="res_model" eval="'ir.model'"/>
+        <field name="name" eval="'Manual Merge'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field ref="ir_model_view_list_merge" name="view_id"/>
+        <field name="domain" eval="&quot;[('abstract', '=', False), ('transient', '=', False)]&quot;"/>
+        <field ref="base.view_model_search" name="search_view_id"/>
     </record>
 </odoo>

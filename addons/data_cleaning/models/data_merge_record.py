@@ -72,63 +72,32 @@ class DmRecord(models.Model):
     _description = "Deduplication Candidate Record"
     _order = "res_id desc"
 
-    active = fields.Boolean(
-        string="Active",
-        compute="_compute_active",
-        store=True,
-    )
+    active = fields.Boolean("Active", compute="_compute_active", store=True)
     group_id = fields.Many2one(
-        comodel_name="data_merge.group",
-        string="Record Group",
-        required=True,
-        index=True,
-        ondelete="cascade",
+        "data_merge.group", "Record Group", index=True, ondelete="cascade", required=True
     )
     model_id = fields.Many2one(
-        comodel_name="data_merge.model",
-        string="Model Rule",
-        related="group_id.model_id",
-        store=True,
-        index=True,
+        "data_merge.model", "Model Rule", index=True, related="group_id.model_id", store=True
     )
     res_model_id = fields.Many2one(
-        comodel_name="ir.model",
-        string="Model",
-        related="group_id.res_model_id",
-        store=True,
-        index=True,
+        "ir.model", "Model", index=True, related="group_id.res_model_id", store=True
     )
     res_model_name = fields.Char(
-        string="Model Technical Name",
-        related="group_id.res_model_name",
-        store=True,
+        "Model Technical Name", related="group_id.res_model_name", store=True
     )
-    res_id = fields.Many2oneReference(
-        string="Record ID",
-        model_field="res_model_name",
-        index=True,
-    )
-    is_master = fields.Boolean(string="Is Master", default=False)
-    is_discarded = fields.Boolean(string="Archived", default=False)
-    is_deleted = fields.Boolean(string="Deleted", compute="_compute_target_metadata")
-    name = fields.Char(string="Name", compute="_compute_target_metadata", search="_search_name")
-    record_create_date = fields.Datetime(string="Created On", compute="_compute_target_metadata")
-    record_create_uid = fields.Char(string="Created By", compute="_compute_target_metadata")
-    record_write_date = fields.Datetime(
-        string="Last updated on", compute="_compute_target_metadata"
-    )
-    record_write_uid = fields.Char(string="Last Updated By", compute="_compute_target_metadata")
+    res_id = fields.Many2oneReference("Record ID", index=True, model_field="res_model_name")
+    is_master = fields.Boolean("Is Master", default=False)
+    is_discarded = fields.Boolean("Archived", default=False)
+    is_deleted = fields.Boolean("Deleted", compute="_compute_target_metadata")
+    name = fields.Char("Name", compute="_compute_target_metadata", search="_search_name")
+    record_create_date = fields.Datetime("Created On", compute="_compute_target_metadata")
+    record_create_uid = fields.Char("Created By", compute="_compute_target_metadata")
+    record_write_date = fields.Datetime("Last updated on", compute="_compute_target_metadata")
+    record_write_uid = fields.Char("Last Updated By", compute="_compute_target_metadata")
     company_id = fields.Many2one(
-        comodel_name="res.company",
-        string="Company",
-        compute="_compute_target_metadata",
-        search="_search_company_id",
+        "res.company", "Company", compute="_compute_target_metadata", search="_search_company_id"
     )
-    used_in = fields.Char(
-        string="Used In",
-        compute="_compute_used_in",
-        store=True,
-    )
+    used_in = fields.Char("Used In", compute="_compute_used_in", store=True)
 
     @api.depends("is_discarded", "res_id", "res_model_name")
     def _compute_active(self):
@@ -593,24 +562,21 @@ class DmRecord(models.Model):
                 flw.unlink()
 
     def open_record(self):
-        self.ensure_one()
+        row = self.ensure_one() or self
         return {
-            "type": "ir.actions.act_window",
-            "res_model": self.res_model_name,
-            "res_id": self.res_id,
-            "views": [(False, "form")],
             "context": {"create": False, "edit": False},
+            "res_id": row.res_id,
+            "res_model": row.res_model_name,
+            "type": "ir.actions.act_window",
+            "views": [(False, "form")],
         }
 
     def action_merge_details(self):
-        self.ensure_one()
+        row = self.ensure_one() or self
         return {
-            "type": "ir.actions.client",
+            "params": {"group_id": row.group_id.id, "record_id": row.id},
             "tag": "data_merge_details_dialog",
-            "params": {
-                "group_id": self.group_id.id,
-                "record_id": self.id,
-            },
+            "type": "ir.actions.client",
         }
 
     @api.model

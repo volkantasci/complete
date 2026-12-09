@@ -6,20 +6,12 @@ from odoo import Command, _, api, fields, models
 class DmIrModel(models.Model):
     _inherit = "ir.model"
 
-    hide_merge_action = fields.Boolean(
-        string="Hide Merge Action",
-        compute="_compute_merge_flags",
-    )
+    hide_merge_action = fields.Boolean("Hide Merge Action", compute="_compute_merge_flags")
     ref_merge_ir_act_server_id = fields.Many2one(
-        comodel_name="ir.actions.server",
-        string="Contextual Merge Action",
-        readonly=True,
-        copy=False,
+        "ir.actions.server", "Contextual Merge Action", copy=False, readonly=True
     )
     is_merge_enabled = fields.Boolean(
-        string="Can Be Merged",
-        compute="_compute_merge_flags",
-        search="_search_is_merge_enabled",
+        "Can Be Merged", compute="_compute_merge_flags", search="_search_is_merge_enabled"
     )
 
     @api.depends("model", "ref_merge_ir_act_server_id")

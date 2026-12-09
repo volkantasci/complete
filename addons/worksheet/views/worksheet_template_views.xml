@@ -1,40 +1,39 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="worksheet_template_view_list" model="ir.ui.view">
-        <field name="name">complete.worksheet.template.list</field>
-        <field name="model">worksheet.template</field>
+    <record model="ir.ui.view" id="worksheet_template_view_list">
+        <field name="name" eval="'complete.worksheet.template.list'"/>
+        <field name="model" eval="'worksheet.template'"/>
         <field name="arch" type="xml">
-            <list string="Worksheet Templates" js_class="worksheet_template_list" multi_edit="1" sample="1">
-                <field name="sequence" widget="handle"/>
-                <field name="name"/>
-                <field name="company_id" optional="show" groups="base.group_multi_company" options="{'no_create': True}"/>
-                <field name="worksheet_count" column_invisible="1"/>
+            <list sample="1" multi_edit="1" js_class="worksheet_template_list" string="Worksheet Templates">
+                <field widget="handle" name="sequence"/>
+                <field string="Name" name="name"/>
+                <field
+                    options="{'no_create': True}"
+                    groups="base.group_multi_company"
+                    optional="show"
+                    name="company_id"
+                />
+                <field column_invisible="1" name="worksheet_count"/>
             </list>
         </field>
     </record>
 
-    <record id="worksheet_template_view_kanban" model="ir.ui.view">
-        <field name="name">complete.worksheet.template.kanban</field>
-        <field name="model">worksheet.template</field>
+    <record model="ir.ui.view" id="worksheet_template_view_kanban">
+        <field name="name" eval="'complete.worksheet.template.kanban'"/>
+        <field name="model" eval="'worksheet.template'"/>
         <field name="arch" type="xml">
-            <kanban js_class="worksheet_template_kanban" class="o_kanban_mobile" sample="1">
-                <field name="name"/>
-                <field name="company_id"/>
+            <kanban sample="1" class="o_kanban_mobile" js_class="worksheet_template_kanban">
                 <field name="worksheet_count"/>
                 <templates>
                     <t t-name="menu">
-                        <t t-if="widget.editable">
-                            <a role="menuitem" type="open" class="dropdown-item">Edit</a>
-                        </t>
-                        <t t-if="widget.deletable">
-                            <a role="menuitem" type="delete" class="dropdown-item">Delete</a>
-                        </t>
+                        <a t-if="widget.editable" class="dropdown-item" type="open" role="menuitem">Edit</a>
+                        <a t-if="widget.deletable" class="dropdown-item" type="delete" role="menuitem">Delete</a>
                     </t>
                     <t t-name="card">
                         <main class="d-flex flex-column gap-1">
-                            <field name="name" class="fw-bold fs-5"/>
-                            <field name="company_id" groups="base.group_multi_company" class="text-muted small"/>
+                            <field class="fw-bold fs-5" name="name"/>
+                            <field class="text-muted small" groups="base.group_multi_company" name="company_id"/>
                         </main>
                     </t>
                 </templates>
@@ -42,28 +41,28 @@
         </field>
     </record>
 
-    <record id="worksheet_template_view_form" model="ir.ui.view">
-        <field name="name">complete.worksheet.template.form</field>
-        <field name="model">worksheet.template</field>
+    <record model="ir.ui.view" id="worksheet_template_view_form">
+        <field name="name" eval="'complete.worksheet.template.form'"/>
+        <field name="model" eval="'worksheet.template'"/>
         <field name="arch" type="xml">
-            <form string="Worksheet Template" js_class="worksheet_template_form">
+            <form js_class="worksheet_template_form" string="Worksheet Template">
                 <sheet>
-                    <field name="id" invisible="1"/>
-                    <field name="active" invisible="1"/>
-                    <field name="res_model" invisible="1"/>
-                    <field name="worksheet_count" invisible="1"/>
-                    <field name="currency_id" invisible="1"/>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget invisible="active" bg_color="text-bg-danger" title="Archived" name="web_ribbon"/>
                     <group>
                         <group>
-                            <field name="name" placeholder="e.g. Incoming Inspection Sheet"/>
+                            <field invisible="1" name="id"/>
+                            <field invisible="1" name="active"/>
+                            <field placeholder="e.g. Incoming Inspection Sheet" name="name"/>
                         </group>
                         <group>
+                            <field invisible="1" name="res_model"/>
+                            <field invisible="1" name="worksheet_count"/>
+                            <field invisible="1" name="currency_id"/>
                             <field
-                                name="company_id"
-                                groups="base.group_multi_company"
-                                options="{'no_create': True}"
                                 placeholder="Shared across companies"
+                                options="{'no_create': True}"
+                                groups="base.group_multi_company"
+                                name="company_id"
                             />
                         </group>
                     </group>
@@ -73,27 +72,32 @@
                             Define sections and typed inputs below to structure worksheets using this template.
                         </p>
                     </div>
-                    <field name="worksheet_properties_definition" widget="worksheet_properties_definition" columns="2" nolabel="1"/>
+                    <field
+                        nolabel="1"
+                        columns="2"
+                        widget="worksheet_properties_definition"
+                        name="worksheet_properties_definition"
+                    />
                 </sheet>
             </form>
         </field>
     </record>
 
-    <record id="worksheet_template_view_search" model="ir.ui.view">
-        <field name="name">complete.worksheet.template.search</field>
-        <field name="model">worksheet.template</field>
+    <record model="ir.ui.view" id="worksheet_template_view_search">
+        <field name="name" eval="'complete.worksheet.template.search'"/>
+        <field name="model" eval="'worksheet.template'"/>
         <field name="arch" type="xml">
             <search string="Worksheet Templates">
-                <field name="name"/>
-                <field name="company_id" groups="base.group_multi_company"/>
+                <field string="Template" name="name"/>
+                <field groups="base.group_multi_company" name="company_id"/>
                 <separator/>
-                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter domain="[('active', '=', False)]" string="Archived" name="archived"/>
                 <group>
                     <filter
-                        name="group_by_company"
-                        string="Company"
-                        groups="base.group_multi_company"
                         context="{'group_by': 'company_id'}"
+                        groups="base.group_multi_company"
+                        string="Company"
+                        name="group_by_company"
                     />
                 </group>
             </search>

@@ -137,32 +137,27 @@ class WsTemplate(models.Model):
     _description = "Worksheet Template"
     _order = "sequence, name"
 
-    name = fields.Char(required=True, string="Name")
-    sequence = fields.Integer(default=10, string="Sequence")
-    active = fields.Boolean(default=True, string="Active")
-    res_model = fields.Char(string="Host Model")
-    worksheet_properties_definition = fields.PropertiesDefinition(string="Worksheet Fields")
+    name = fields.Char("Name", required=True)
+    sequence = fields.Integer("Sequence", default=10)
+    active = fields.Boolean("Active", default=True)
+    res_model = fields.Char("Host Model")
+    worksheet_properties_definition = fields.PropertiesDefinition("Worksheet Fields")
     company_id = fields.Many2one(
-        comodel_name="res.company",
-        string="Company",
-        domain=lambda self: [("id", "in", self.env.companies.ids)],
+        "res.company", "Company", domain=lambda rec: [("id", "in", rec.env.companies.ids)]
     )
-    worksheet_count = fields.Integer(
-        string="Worksheet Count",
-        compute="_compute_worksheet_count",
-    )
+    worksheet_count = fields.Integer("Worksheet Count", compute="_compute_worksheet_count")
     currency_id = fields.Many2one(
-        comodel_name="res.currency",
-        string="Currency",
+        "res.currency",
+        "Currency",
         compute="_compute_currency_id",
         compute_sudo=True,
+        default=lambda rec: rec.env.company.currency_id,
         store=True,
-        default=lambda self: self.env.company.currency_id,
     )
 
     @api.model
     def _get_models_to_check_dict(self):
-        return {}
+        return dict()
 
     @api.constrains("res_model")
     def _check_res_model_exists(self):
@@ -237,28 +232,33 @@ class WsTemplate(models.Model):
                         )
                     )
 
-    def write(self, vals):
-        if "company_id" in vals:
-            self._assert_company_compatibility(vals["company_id"])
-        return super().write(vals)
-
-    def _read_formatted_properties(self, record):
-        self.ensure_one()
-        field = record._fields["worksheet_properties"]
-        raw_val = record.worksheet_properties
-        entries = field.convert_to_read(raw_val, record) or []
-        if not entries and self.sudo().worksheet_properties_definition:
-            val_map = dict(raw_val._values if hasattr(raw_val, "_values") else (raw_val or {}))
+    def _read_formatted_properties(self, host_record):
+        tpl = self.ensure_one() or self
+        prop_field = host_record._fields["worksheet_properties"]
+        stored = host_record.worksheet_properties
+        entries = prop_field.convert_to_read(stored, host_record) or []
+        defn_list = tpl.sudo().worksheet_properties_definition
+        if not entries and defn_list:
+            val_map = dict(stored._values if hasattr(stored, "_values") else (stored or {}))
             entries = [
-                {**defn, "value": val_map.get(defn.get("name"), defn.get("default"))}
-                for defn in self.sudo().worksheet_properties_definition
+                {**item, "value": val_map.get(item.get("name"), item.get("default"))}
+                for item in defn_list
             ]
-        curr = record.currency_id or record.company_id.currency_id or record.env.company.currency_id
+        curr = (
+            host_record.currency_id
+            or host_record.company_id.currency_id
+            or host_record.env.company.currency_id
+        )
         enriched = [
             {**entry, "currency": curr} if entry.get("type") == "monetary" else dict(entry)
             for entry in entries
         ]
-        return self.format_props(enriched)
+        return tpl.format_props(enriched)
+
+    def write(self, values):
+        if "company_id" in values:
+            self._assert_company_compatibility(values["company_id"])
+        return super().write(values)
 
     @api.model
     def format_props(self, property_values):

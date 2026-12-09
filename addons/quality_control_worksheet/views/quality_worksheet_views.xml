@@ -1,19 +1,26 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="quality_worksheet_template_action" model="ir.actions.act_window">
-        <field name="name">Quality Worksheet Templates</field>
-        <field name="path">quality-worksheet-templates</field>
-        <field name="res_model">worksheet.template</field>
-        <field name="view_mode">list,kanban,graph,pivot,form</field>
-        <field name="domain">[('res_model', '=', 'quality.check')]</field>
-        <field name="context">{'default_res_model': 'quality.check'}</field>
-        <field name="search_view_id" ref="worksheet.worksheet_template_view_search"/>
+    <record model="ir.actions.act_window" id="quality_worksheet_template_action">
+        <field name="res_model" eval="'worksheet.template'"/>
+        <field name="name" eval="'Quality Worksheet Templates'"/>
+        <field name="path" eval="'quality-worksheet-templates'"/>
+        <field name="view_mode" eval="'list,kanban,graph,pivot,form'"/>
+        <field name="domain" eval="&quot;[('res_model', '=', 'quality.check')]&quot;"/>
+        <field name="context" eval="&quot;{'default_res_model': 'quality.check'}&quot;"/>
+        <field ref="worksheet.worksheet_template_view_search" name="search_view_id"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a quality worksheet template</p>
             <p>Design structured checklists and inspection inputs for your quality control checks.</p>
         </field>
     </record>
 
-    <menuitem id="menu_quality_worksheet_template" name="Quality Worksheet Templates" parent="quality_control.menu_quality_config" action="quality_worksheet_template_action" groups="quality.group_quality_manager" sequence="20"/>
+    <menuitem
+        sequence="20"
+        groups="quality.group_quality_manager"
+        action="quality_worksheet_template_action"
+        parent="quality_control.menu_quality_config"
+        name="Quality Worksheet Templates"
+        id="menu_quality_worksheet_template"
+    />
 </odoo>

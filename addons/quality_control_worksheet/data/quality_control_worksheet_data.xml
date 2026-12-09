@@ -1,8 +1,8 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo noupdate="1">
-    <record id="test_type_worksheet" model="quality.point.test_type">
-        <field name="name">Worksheet</field>
-        <field name="technical_name">worksheet</field>
+    <record model="quality.point.test_type" id="test_type_worksheet">
+        <field name="technical_name" eval="'worksheet'"/>
+        <field name="name" eval="'Worksheet'"/>
     </record>
 </odoo>
