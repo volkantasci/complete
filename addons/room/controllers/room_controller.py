@@ -5,6 +5,7 @@ from __future__ import annotations
 from datetime import UTC, datetime
 
 from odoo import fields, http
+from odoo.addons.web.models.ir_http import IrHttp as WebIrHttp
 from odoo.http import Response, request
 from odoo.tools import consteq
 from odoo.tools.json import json_default, scriptsafe
@@ -72,7 +73,13 @@ class RoomController(http.Controller):
         if not room or not room.active:
             raise NotFound()
         ir_http = request.env["ir.http"]
-        session_data = ir_http.get_frontend_session_info()
+        session_data = WebIrHttp.get_frontend_session_info(ir_http)
+        if hasattr(ir_http, "_get_cached_frontend_translations_hash"):
+            active_lang = session_data["bundle_params"]["lang"]
+            session_data["translationURL"] = "/website/translations"
+            session_data["translation_hash"] = ir_http._get_cached_frontend_translations_hash(
+                active_lang
+            )
         session_data["bus_info"] = ir_http._get_bus_session_info(with_last_id=True)
         kiosk_props = {
             "roomId": room.id,
