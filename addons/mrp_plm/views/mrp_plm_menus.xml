@@ -1,100 +1,17 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <menuitem
-        groups="mrp_plm.group_plm_user"
-        id="menu_mrp_plm_root"
-        name="PLM"
-        sequence="170"
-        web_icon="base,static/img/icons/mrp_plm.png"
-    />
-
-    <menuitem
-        action="mrp_eco_type_action_dashboard"
-        id="menu_mrp_plm_overview"
-        name="Overview"
-        parent="menu_mrp_plm_root"
-        sequence="5"
-    />
-
-    <menuitem
-        action="mrp_eco_action_main"
-        id="menu_mrp_plm_changes"
-        name="Changes"
-        parent="menu_mrp_plm_root"
-        sequence="10"
-    />
-
-    <menuitem
-        id="menu_mrp_plm_master_data"
-        name="Master Data"
-        parent="menu_mrp_plm_root"
-        sequence="15"
-    />
-    <menuitem
-        action="mrp.product_template_action"
-        id="menu_mrp_plm_products"
-        name="Products"
-        parent="menu_mrp_plm_master_data"
-        sequence="5"
-    />
-    <menuitem
-        action="mrp.mrp_bom_form_action"
-        id="menu_mrp_plm_boms"
-        name="Bill of Materials"
-        parent="menu_mrp_plm_master_data"
-        sequence="10"
-    />
-    <menuitem
-        action="mrp.mrp_workcenter_action"
-        groups="mrp.group_mrp_routings"
-        id="menu_mrp_plm_workcenters"
-        name="Work Centers"
-        parent="menu_mrp_plm_master_data"
-        sequence="20"
-    />
-
-    <menuitem
-        groups="mrp_plm.group_plm_manager"
-        id="menu_mrp_plm_reporting"
-        name="Reporting"
-        parent="menu_mrp_plm_root"
-        sequence="25"
-    />
-    <menuitem
-        action="mrp_eco_action_reporting"
-        id="menu_mrp_plm_reporting_ecos"
-        name="ECOs"
-        parent="menu_mrp_plm_reporting"
-        sequence="1"
-    />
-
-    <menuitem
-        groups="mrp_plm.group_plm_manager"
-        id="menu_mrp_plm_configuration"
-        name="Configuration"
-        parent="menu_mrp_plm_root"
-        sequence="30"
-    />
-    <menuitem
-        action="mrp_eco_stage_action"
-        id="menu_mrp_plm_eco_stages"
-        name="ECO Stages"
-        parent="menu_mrp_plm_configuration"
-        sequence="5"
-    />
-    <menuitem
-        action="mrp_eco_type_action_config"
-        id="menu_mrp_plm_eco_types"
-        name="ECO Types"
-        parent="menu_mrp_plm_configuration"
-        sequence="10"
-    />
-    <menuitem
-        action="mrp_eco_tag_action"
-        id="menu_mrp_plm_eco_tags"
-        name="ECO Tags"
-        parent="menu_mrp_plm_configuration"
-        sequence="11"
-    />
+    <menuitem id="menu_mrp_plm_root" sequence="170" name="PLM" groups="mrp_plm.group_plm_user" web_icon="base,static/img/icons/mrp_plm.png"/>
+    <menuitem id="menu_mrp_plm_overview" sequence="5" parent="menu_mrp_plm_root" name="Overview" action="mrp_eco_type_action_dashboard"/>
+    <menuitem id="menu_mrp_plm_changes" sequence="10" parent="menu_mrp_plm_root" name="Changes" action="mrp_eco_action_main"/>
+    <menuitem id="menu_mrp_plm_master_data" sequence="15" parent="menu_mrp_plm_root" name="Master Data"/>
+    <menuitem id="menu_mrp_plm_products" sequence="5" parent="menu_mrp_plm_master_data" name="Products" action="mrp.product_template_action"/>
+    <menuitem id="menu_mrp_plm_boms" sequence="10" parent="menu_mrp_plm_master_data" name="Bill of Materials" action="mrp.mrp_bom_form_action"/>
+    <menuitem id="menu_mrp_plm_workcenters" sequence="20" parent="menu_mrp_plm_master_data" name="Work Centers" groups="mrp.group_mrp_routings" action="mrp.mrp_workcenter_action"/>
+    <menuitem id="menu_mrp_plm_reporting" sequence="25" parent="menu_mrp_plm_root" name="Reporting" groups="mrp_plm.group_plm_manager"/>
+    <menuitem id="menu_mrp_plm_reporting_ecos" sequence="1" parent="menu_mrp_plm_reporting" name="ECOs" action="mrp_eco_action_reporting"/>
+    <menuitem id="menu_mrp_plm_configuration" sequence="30" parent="menu_mrp_plm_root" name="Configuration" groups="mrp_plm.group_plm_manager"/>
+    <menuitem id="menu_mrp_plm_eco_stages" sequence="5" parent="menu_mrp_plm_configuration" name="ECO Stages" action="mrp_eco_stage_action"/>
+    <menuitem id="menu_mrp_plm_eco_types" sequence="10" parent="menu_mrp_plm_configuration" name="ECO Types" action="mrp_eco_type_action_config"/>
+    <menuitem id="menu_mrp_plm_eco_tags" sequence="11" parent="menu_mrp_plm_configuration" name="ECO Tags" action="mrp_eco_tag_action"/>
 </odoo>

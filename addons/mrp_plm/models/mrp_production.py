@@ -7,145 +7,124 @@ from odoo.exceptions import UserError
 class MrpProduction(models.Model):
     _inherit = "mrp.production"
 
-    eco_ids = fields.One2many(
-        comodel_name="mrp.eco",
-        inverse_name="production_id",
-        string="ECOs",
-        readonly=True,
-    )
-    eco_count = fields.Integer(
-        string="ECO Count",
-        compute="_compute_eco_count",
-    )
+    eco_ids = fields.One2many("mrp.eco", "production_id", readonly=True, string="ECOs")
+    eco_count = fields.Integer(compute="_compute_linked_eco_count", string="Linked ECO Count")
     latest_bom_id = fields.Many2one(
-        comodel_name="mrp.bom",
-        string="Latest Active BoM",
-        compute="_compute_latest_bom_id",
+        "mrp.bom", compute="_compute_latest_active_bom", string="Latest Active BoM"
     )
 
     @api.depends("eco_ids")
-    def _compute_eco_count(self):
-        for mo in self:
-            mo.eco_count = len(mo.eco_ids)
+    def _compute_linked_eco_count(self):
+        for order in self:
+            order.eco_count = len(order.eco_ids)
 
     @api.depends("bom_id", "bom_id.active", "move_raw_ids.bom_line_id.bom_id.active")
-    def _compute_latest_bom_id(self):
-        for mo in self:
-            if not mo.bom_id:
-                mo.latest_bom_id = False
+    def _compute_latest_active_bom(self):
+        for order in self:
+            cur_bom = order.bom_id
+            if not cur_bom:
+                order.latest_bom_id = False
                 continue
-            if not mo.bom_id.active:
-                newer = mo.bom_id._get_active_version()
-                mo.latest_bom_id = newer if newer and newer != mo.bom_id else False
+            if not cur_bom.active:
+                successor = cur_bom._get_active_version()
+                order.latest_bom_id = successor if (successor and successor != cur_bom) else False
                 continue
-            has_archived_kit = any(
-                move.bom_line_id
-                and move.bom_line_id.bom_id
-                and not move.bom_line_id.bom_id.active
-                and move.bom_line_id.bom_id._get_active_version()
-                for move in mo.move_raw_ids
+            stale_kit = any(
+                mv.bom_line_id.bom_id
+                and not mv.bom_line_id.bom_id.active
+                and mv.bom_line_id.bom_id._get_active_version()
+                for mv in order.move_raw_ids
             )
-            mo.latest_bom_id = mo.bom_id if has_archived_kit else False
+            order.latest_bom_id = cur_bom if stale_kit else False
 
     def action_create_eco(self):
+        """Return a pre-populated ECO form window linked to this manufacturing order."""
         self.ensure_one()
         if not self.bom_id:
             raise UserError(
-                self.env._(
-                    "Cannot create an ECO: this Manufacturing Order has no Bill of Materials."
-                )
+                self.env._("Select a Bill of Materials before generating an ECO from this order.")
             )
-        eco_type = self.env.ref(
+        default_type = self.env.ref(
             "mrp_plm.ecotype_product_revision", raise_if_not_found=False
         ) or self.env["mrp.eco.type"].search([], limit=1)
+        defaults = {
+            "default_product_tmpl_id": self.product_tmpl_id.id,
+            "default_bom_id": self.bom_id.id,
+            "default_production_id": self.id,
+            "default_type_id": default_type.id if default_type else False,
+            "default_company_id": self.company_id.id,
+        }
         return {
-            "name": self.env._("Engineering Change Order"),
             "type": "ir.actions.act_window",
+            "target": "current",
+            "name": self.env._("Engineering Change Order"),
             "res_model": "mrp.eco",
             "view_mode": "form",
             "views": [(False, "form")],
-            "target": "current",
-            "context": {
-                "default_product_tmpl_id": self.product_tmpl_id.id,
-                "default_bom_id": self.bom_id.id,
-                "default_production_id": self.id,
-                "default_type_id": eco_type.id if eco_type else False,
-                "default_company_id": self.company_id.id,
-            },
+            "context": defaults,
         }
 
     def action_open_eco(self):
+        """Open linked ECO directly when singular, otherwise list all ECOs for this MO."""
         self.ensure_one()
-        action = {
-            "name": self.env._("Engineering Change Orders"),
+        linked = self.eco_ids
+        payload = {
             "type": "ir.actions.act_window",
+            "target": "current",
+            "name": self.env._("Engineering Change Orders"),
             "res_model": "mrp.eco",
             "domain": [("production_id", "=", self.id)],
-            "target": "current",
         }
-        if len(self.eco_ids) == 1:
-            action.update(
-                {
-                    "view_mode": "form",
-                    "views": [(False, "form")],
-                    "res_id": self.eco_ids.id,
-                }
-            )
+        if len(linked) == 1:
+            payload.update(view_mode="form", views=[(False, "form")], res_id=linked.id)
         else:
-            action.update(
-                {
-                    "view_mode": "list,kanban,form",
-                    "views": [(False, "list"), (False, "kanban"), (False, "form")],
-                }
+            payload.update(
+                view_mode="list,kanban,form",
+                views=[(False, "list"), (False, "kanban"), (False, "form")],
             )
-        return action
+        return payload
 
     def action_update_bom(self):
-        for production in self:
+        for order in self:
             if (
-                production.state in ("draft", "confirmed")
-                and production.latest_bom_id
-                and production.latest_bom_id != production.bom_id
+                order.state in ("draft", "confirmed")
+                and order.latest_bom_id
+                and order.latest_bom_id != order.bom_id
             ):
-                production._link_bom(production.latest_bom_id)
+                order._link_bom(order.latest_bom_id)
         return super().action_update_bom()
 
     def _create_revision_bom(self):
+        """Build an inactive draft BoM from this MO scaled by the MO-to-BoM quantity ratio."""
         self.ensure_one()
-        base_bom = self.bom_id
-        if not base_bom:
+        origin = self.bom_id
+        if not origin:
             raise UserError(
-                self.env._(
-                    "Cannot build a revision BoM: Manufacturing Order has no Bill of Materials."
-                )
+                self.env._("Cannot generate a revision BoM without a baseline BoM on this order.")
             )
-        ratio = self._get_ratio_between_mo_and_bom_quantities(base_bom)
-        bom_line_cmds, byproduct_cmds, operation_cmds = self._get_bom_values(ratio=ratio)
-        draft_bom = self.env["mrp.bom"].with_context(plm_skip_rebase=True).create(
-            {
-                "product_tmpl_id": base_bom.product_tmpl_id.id,
-                "product_id": base_bom.product_id.id or False,
-                "product_qty": base_bom.product_qty,
-                "uom_id": base_bom.uom_id.id,
-                "code": base_bom.code or self.env._("Revision from %(mo)s", mo=self.name),
-                "type": base_bom.type,
-                "company_id": (base_bom.company_id or self.company_id).id,
-                "ready_to_produce": base_bom.ready_to_produce,
-                "version": base_bom.version,
-                "previous_bom_id": base_bom.id,
-                "active": False,
-                "bom_line_ids": bom_line_cmds,
-                "byproduct_ids": byproduct_cmds,
-                "operation_ids": operation_cmds,
-            }
-        )
-        if draft_bom.operation_ids:
-            op_by_name = {op.name: op for op in draft_bom.operation_ids}
-            for move_raw, line in zip(
-                self.move_raw_ids, draft_bom.bom_line_ids, strict=False
-            ):
-                if move_raw.operation_id and move_raw.operation_id.name in op_by_name:
-                    line.with_context(plm_skip_rebase=True).operation_id = op_by_name[
-                        move_raw.operation_id.name
-                    ]
-        return draft_bom
+        scale = self._get_ratio_between_mo_and_bom_quantities(origin)
+        line_cmds, byp_cmds, op_cmds = self._get_bom_values(ratio=scale)
+        vals = {
+            "active": False,
+            "version": origin.version,
+            "previous_bom_id": origin.id,
+            "product_tmpl_id": origin.product_tmpl_id.id,
+            "product_id": origin.product_id.id or False,
+            "product_qty": origin.product_qty,
+            "uom_id": origin.uom_id.id,
+            "code": origin.code or self.env._("Revision from %(mo)s", mo=self.name),
+            "type": origin.type,
+            "company_id": (origin.company_id or self.company_id).id,
+            "ready_to_produce": origin.ready_to_produce,
+            "bom_line_ids": line_cmds,
+            "byproduct_ids": byp_cmds,
+            "operation_ids": op_cmds,
+        }
+        revision = self.env["mrp.bom"].with_context(plm_skip_rebase=True).create(vals)
+        if revision.operation_ids:
+            op_lookup = {op.name: op for op in revision.operation_ids}
+            for raw_mv, bom_ln in zip(self.move_raw_ids, revision.bom_line_ids, strict=False):
+                op_name = raw_mv.operation_id.name if raw_mv.operation_id else False
+                if op_name and op_name in op_lookup:
+                    bom_ln.with_context(plm_skip_rebase=True).operation_id = op_lookup[op_name]
+        return revision

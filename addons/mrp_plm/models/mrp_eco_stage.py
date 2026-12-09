@@ -3,249 +3,193 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
+APPROVAL_RULE_CHOICES = [
+    ("optional", "Approves, but the approval is optional"),
+    ("mandatory", "Is required to approve"),
+    ("comment", "Comments only"),
+]
+
+APPROVAL_OUTCOME_CHOICES = [
+    ("none", "Not Yet"),
+    ("comment", "Commented"),
+    ("approved", "Approved"),
+    ("rejected", "Rejected"),
+]
+
 
 class MrpEcoStage(models.Model):
     _name = "mrp.eco.stage"
-    _description = "ECO Stage"
+    _description = "Engineering Change Stage"
     _order = "sequence, id"
     _fold_name = "folded"
 
     @api.model
-    def _default_stage_sequence(self):
-        last_stage = self.search([], order="sequence desc, id desc", limit=1)
-        return (last_stage.sequence + 1) if last_stage else 1
+    def _next_stage_sequence(self):
+        trailing = self.search([], order="sequence desc, id desc", limit=1)
+        return (trailing.sequence + 1) if trailing else 1
 
-    name = fields.Char(string="Name", required=True, translate=True)
-    sequence = fields.Integer(string="Sequence", default=_default_stage_sequence)
-    folded = fields.Boolean(string="Folded in kanban view", default=False)
+    name = fields.Char(translate=True, required=True, string="Name")
+    sequence = fields.Integer(default=_next_stage_sequence, string="Sequence")
+    folded = fields.Boolean(default=False, string="Folded in kanban view")
     allow_apply_change = fields.Boolean(
-        string="Allow to apply changes",
         default=False,
-        help="Enables applying revision changes while an ECO is in this stage.",
+        help="Permits activating revision updates when an ECO sits in this stage.",
+        string="Allow to apply changes",
     )
     final_stage = fields.Boolean(
-        string="Final Stage",
         default=False,
-        help="ECOs automatically move to this stage once their changes have been applied.",
+        help="Destination stage assigned automatically once an ECO is applied.",
+        string="Final Stage",
     )
     type_ids = fields.Many2many(
-        comodel_name="mrp.eco.type",
-        relation="mrp_eco_stage_type_rel",
-        column1="stage_id",
-        column2="type_id",
-        string="Types",
+        "mrp.eco.type",
+        "mrp_eco_stage_type_rel",
+        "stage_id",
+        "type_id",
         required=True,
+        string="Types",
     )
     approval_template_ids = fields.One2many(
-        comodel_name="mrp.eco.approval.template",
-        inverse_name="stage_id",
-        string="Approvals",
+        "mrp.eco.approval.template", "stage_id", string="Approvals"
     )
     approval_roles = fields.Char(
-        string="Approval Roles",
-        compute="_compute_approval_summary",
-        store=True,
+        store=True, compute="_compute_stage_approval_meta", string="Approval Roles"
     )
     is_blocking = fields.Boolean(
-        string="Blocking Stage",
-        compute="_compute_approval_summary",
-        store=True,
+        store=True, compute="_compute_stage_approval_meta", string="Blocking Stage"
     )
     legend_normal = fields.Char(
-        string="Grey Kanban Label",
-        required=True,
-        translate=True,
-        default="In Progress",
+        default="In Progress", translate=True, required=True, string="Grey Kanban Label"
     )
     legend_blocked = fields.Char(
-        string="Red Kanban Label",
-        required=True,
-        translate=True,
-        default="Blocked",
+        default="Blocked", translate=True, required=True, string="Red Kanban Label"
     )
     legend_done = fields.Char(
-        string="Green Kanban Label",
-        required=True,
-        translate=True,
-        default="Ready",
+        default="Ready", translate=True, required=True, string="Green Kanban Label"
     )
-    description = fields.Text(string="Description")
+    description = fields.Text(string="Stage Guidance")
 
     @api.depends("approval_template_ids.name", "approval_template_ids.approval_type")
-    def _compute_approval_summary(self):
-        for stage in self:
-            role_names = [tpl.name for tpl in stage.approval_template_ids if tpl.name]
-            stage.approval_roles = ", ".join(role_names)
-            stage.is_blocking = any(
-                tpl.approval_type == "mandatory" for tpl in stage.approval_template_ids
+    def _compute_stage_approval_meta(self):
+        for stg in self:
+            titles = [row.name for row in stg.approval_template_ids if row.name]
+            stg.approval_roles = ", ".join(titles)
+            stg.is_blocking = any(
+                row.approval_type == "mandatory" for row in stg.approval_template_ids
             )
 
 
 class MrpEcoApprovalTemplate(models.Model):
     _name = "mrp.eco.approval.template"
-    _description = "ECO Approval Template"
+    _description = "Engineering Change Approval Rule"
     _order = "sequence, id"
 
-    def _plm_user_domain(self):
-        group = self.env.ref("mrp_plm.group_plm_user", raise_if_not_found=False)
-        if not group:
-            return []
-        return [("all_group_ids", "in", [group.id])]
+    def _eligible_reviewer_domain(self):
+        plm_grp = self.env.ref("mrp_plm.group_plm_user", raise_if_not_found=False)
+        return [("all_group_ids", "in", [plm_grp.id])] if plm_grp else []
 
-    name = fields.Char(string="Role", required=True)
-    sequence = fields.Integer(string="Sequence", default=10)
+    name = fields.Char(required=True, string="Role")
+    sequence = fields.Integer(default=10, string="Sequence")
     approval_type = fields.Selection(
-        selection=[
-            ("optional", "Approves, but the approval is optional"),
-            ("mandatory", "Is required to approve"),
-            ("comment", "Comments only"),
-        ],
-        string="Approval Type",
-        required=True,
-        default="mandatory",
-        index=True,
+        APPROVAL_RULE_CHOICES, default="mandatory", required=True, index=True, string="Rule"
     )
     user_ids = fields.Many2many(
-        comodel_name="res.users",
-        string="Users",
-        required=True,
-        domain=_plm_user_domain,
+        "res.users", domain=_eligible_reviewer_domain, required=True, string="Users"
     )
     stage_id = fields.Many2one(
-        comodel_name="mrp.eco.stage",
-        string="Stage",
-        required=True,
-        index=True,
-        ondelete="cascade",
+        "mrp.eco.stage", ondelete="cascade", required=True, index=True, string="Stage"
     )
 
     @api.constrains("user_ids", "stage_id")
     def _check_unique_user_stage(self):
-        for stage in self.mapped("stage_id"):
-            assigned_users = set()
-            for template in stage.approval_template_ids:
-                overlap = assigned_users.intersection(template.user_ids.ids)
-                if overlap:
-                    dup_user = self.env["res.users"].browse(next(iter(overlap)))
+        for stg in self.mapped("stage_id"):
+            seen_ids = set()
+            for rule in stg.approval_template_ids:
+                clashes = seen_ids.intersection(rule.user_ids.ids)
+                if clashes:
+                    person = self.env["res.users"].browse(next(iter(clashes)))
                     raise ValidationError(
                         self.env._(
-                            "Reviewer %(user)s can only be assigned once on stage %(stage)s.",
-                            user=dup_user.name,
-                            stage=stage.name,
+                            "Reviewer %(person)s can only hold one approval role in %(stg)s.",
+                            person=person.name,
+                            stg=stg.name,
                         )
                     )
-                assigned_users.update(template.user_ids.ids)
+                seen_ids.update(rule.user_ids.ids)
 
 
 class MrpEcoApproval(models.Model):
     _name = "mrp.eco.approval"
-    _description = "ECO Approval"
+    _description = "Engineering Change Approval Record"
     _order = "approval_date desc, id desc"
 
     eco_id = fields.Many2one(
-        comodel_name="mrp.eco",
-        string="ECO",
-        required=True,
-        index=True,
-        ondelete="cascade",
+        "mrp.eco", ondelete="cascade", required=True, index=True, string="ECO"
     )
     approval_template_id = fields.Many2one(
-        comodel_name="mrp.eco.approval.template",
-        string="Approval Template",
-        required=True,
-        ondelete="cascade",
+        "mrp.eco.approval.template", ondelete="cascade", required=True, string="Rule Template"
     )
-    name = fields.Char(
-        string="Role",
-        related="approval_template_id.name",
-        readonly=True,
-    )
-    user_id = fields.Many2one(
-        comodel_name="res.users",
-        string="Approved by",
-    )
+    name = fields.Char(related="approval_template_id.name", readonly=True, string="Role")
+    user_id = fields.Many2one("res.users", string="Approved by")
     required_user_ids = fields.Many2many(
-        comodel_name="res.users",
-        string="Requested Users",
+        "res.users",
         related="approval_template_id.user_ids",
         readonly=False,
+        string="Requested Users",
     )
     template_stage_id = fields.Many2one(
-        comodel_name="mrp.eco.stage",
-        string="Approval Stage",
+        "mrp.eco.stage",
         related="approval_template_id.stage_id",
         readonly=True,
+        string="Approval Stage",
     )
     eco_stage_id = fields.Many2one(
-        comodel_name="mrp.eco.stage",
-        string="Current ECO Stage",
-        related="eco_id.stage_id",
-        readonly=True,
+        "mrp.eco.stage", related="eco_id.stage_id", readonly=True, string="Current ECO Stage"
     )
     status = fields.Selection(
-        selection=[
-            ("none", "Not Yet"),
-            ("comment", "Commented"),
-            ("approved", "Approved"),
-            ("rejected", "Rejected"),
-        ],
-        string="Status",
-        required=True,
-        default="none",
-        index=True,
+        APPROVAL_OUTCOME_CHOICES, default="none", required=True, index=True, string="Status"
     )
     approval_date = fields.Datetime(string="Approval Date")
-    is_closed = fields.Boolean(string="Closed", default=False)
+    is_closed = fields.Boolean(default=False, string="Closed")
     is_approved = fields.Boolean(
-        string="Approved Flag",
-        compute="_compute_approval_flags",
-        store=True,
+        store=True, compute="_compute_outcome_booleans", string="Approved Flag"
     )
     is_rejected = fields.Boolean(
-        string="Rejected Flag",
-        compute="_compute_approval_flags",
-        store=True,
+        store=True, compute="_compute_outcome_booleans", string="Rejected Flag"
     )
     awaiting_my_validation = fields.Boolean(
-        string="Awaiting My Validation",
-        compute="_compute_awaiting_my_validation",
         search="_search_awaiting_my_validation",
+        compute="_compute_awaiting_my_validation",
+        string="Awaiting My Validation",
     )
 
     @api.depends("status", "approval_template_id.approval_type")
-    def _compute_approval_flags(self):
-        for approval in self:
-            rule = approval.approval_template_id.approval_type
-            if rule == "mandatory":
-                approval.is_approved = approval.status == "approved"
-                approval.is_rejected = approval.status == "rejected"
-            else:
-                approval.is_approved = True
-                approval.is_rejected = False
+    def _compute_outcome_booleans(self):
+        for entry in self:
+            kind = entry.approval_template_id.approval_type
+            entry.is_approved = True if kind != "mandatory" else entry.status == "approved"
+            entry.is_rejected = kind == "mandatory" and entry.status == "rejected"
 
     def _compute_awaiting_my_validation(self):
-        uid = self.env.uid
-        for approval in self:
-            rule = approval.approval_template_id.approval_type
-            approval.awaiting_my_validation = (
-                not approval.is_closed
-                and rule in ("mandatory", "optional")
-                and approval.status != "approved"
-                and uid in approval.required_user_ids.ids
+        actor = self.env.uid
+        for entry in self:
+            kind = entry.approval_template_id.approval_type
+            entry.awaiting_my_validation = (
+                not entry.is_closed
+                and kind in ("mandatory", "optional")
+                and entry.status != "approved"
+                and actor in entry.required_user_ids.ids
             )
 
     @api.model
     def _search_awaiting_my_validation(self, operator, value):
         if operator not in ("=", "!="):
-            raise NotImplementedError("Unsupported operator for awaiting_my_validation")
-        want_true = bool(value) if operator == "=" else not bool(value)
-        base_domain = [
+            raise NotImplementedError("Only equality operators are supported")
+        positive = bool(value) if operator == "=" else not bool(value)
+        clause = [
             ("is_closed", "=", False),
             ("approval_template_id.approval_type", "in", ["mandatory", "optional"]),
             ("status", "!=", "approved"),
             ("required_user_ids", "in", [self.env.uid]),
         ]
-        if want_true:
-            return base_domain
-        matching_ids = self.search(base_domain).ids
-        return [("id", "not in", matching_ids)]
+        return clause if positive else [("id", "not in", self.search(clause).ids)]
