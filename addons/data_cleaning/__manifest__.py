@@ -14,9 +14,6 @@
     "data": [
         "security/ir.access.csv",
         "data/mail_templates.xml",
-        "data/data_merge_data.xml",
-        "data/data_cleaning_data.xml",
-        "data/ir_cron_data.xml",
         "views/data_merge_model_views.xml",
         "views/data_merge_record_views.xml",
         "views/data_cleaning_model_views.xml",

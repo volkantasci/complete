@@ -11,6 +11,18 @@ from odoo.tools.safe_eval import safe_eval
 
 _logger = logging.getLogger(__name__)
 AUTO_MERGE_CHUNK = 1000
+STORED_MODEL_DOMAIN = [("abstract", "=", False), ("transient", "=", False)]
+REMOVAL_CHOICES = [("archive", "Archive"), ("delete", "Delete")]
+MODE_CHOICES = [("manual", "Manual"), ("automatic", "Automatic")]
+PERIOD_CHOICES = [("days", "Days"), ("weeks", "Weeks"), ("months", "Months")]
+ACTIVE_MERGE_ACTION_XMLID = "data_cleaning.action_data_merge_record"
+
+
+def _load_panel_action(env, xmlid, ctx_key, ctx_val):
+    action = env["ir.actions.actions"]._for_xml_id(xmlid)
+    if ctx_val:
+        action["context"] = {ctx_key: ctx_val}
+    return action
 
 
 def _read_bool_param(env, key, default=True):
@@ -78,67 +90,37 @@ class DmModel(models.Model):
     _order = "name"
 
     name = fields.Char(
-        string="Name",
-        required=True,
-        compute="_compute_name",
-        store=True,
-        readonly=False,
-        copy=False,
+        "Name", compute="_compute_name", copy=False, readonly=False, required=True, store=True
     )
-    active = fields.Boolean(string="Active", default=True)
+    active = fields.Boolean("Active", default=True)
     res_model_id = fields.Many2one(
-        comodel_name="ir.model",
-        string="Model",
-        required=True,
-        ondelete="cascade",
-        domain=[("transient", "=", False), ("abstract", "=", False)],
+        "ir.model", "Model", domain=STORED_MODEL_DOMAIN, ondelete="cascade", required=True
     )
     res_model_name = fields.Char(
-        string="Model Name",
-        related="res_model_id.model",
-        store=True,
-        readonly=True,
+        "Model Name", readonly=True, related="res_model_id.model", store=True
     )
-    domain = fields.Char(string="Domain")
-    removal_mode = fields.Selection(
-        selection=[("archive", "Archive"), ("delete", "Delete")],
-        string="Duplicate Removal",
-        default="archive",
-    )
-    merge_mode = fields.Selection(
-        selection=[("manual", "Manual"), ("automatic", "Automatic")],
-        string="Merge Mode",
-        default="manual",
-    )
+    domain = fields.Char("Domain")
+    removal_mode = fields.Selection(REMOVAL_CHOICES, "Duplicate Removal", default="archive")
+    merge_mode = fields.Selection(MODE_CHOICES, "Merge Mode", default="manual")
     custom_merge_method = fields.Boolean(
-        string="Uses Custom Merge",
-        compute="_compute_custom_merge_method",
+        "Uses Custom Merge", compute="_compute_custom_merge_method"
     )
-    rule_ids = fields.One2many(
-        comodel_name="data_merge.rule",
-        inverse_name="model_id",
-        string="Deduplication Rules",
-    )
+    rule_ids = fields.One2many("data_merge.rule", "model_id", "Deduplication Rules")
     records_to_merge_count = fields.Integer(
-        string="Duplicates Count",
-        compute="_compute_records_to_merge_count",
+        "Duplicates Count", compute="_compute_records_to_merge_count"
     )
-    mix_by_company = fields.Boolean(string="Cross-Company", default=False)
+    mix_by_company = fields.Boolean("Cross-Company", default=False)
     notify_user_ids = fields.Many2many(
-        comodel_name="res.users",
+        "res.users",
         string="Notify Users",
-        default=lambda self: self.env.user,
-        domain=lambda self: _system_users_domain(self.env),
+        default=lambda rec: rec.env.user,
+        domain=lambda rec: _system_users_domain(rec.env),
     )
-    notify_frequency = fields.Integer(string="Notify Every", default=1)
-    notify_frequency_period = fields.Selection(
-        selection=[("days", "Days"), ("weeks", "Weeks"), ("months", "Months")],
-        string="Notify Period",
-        default="weeks",
-    )
-    last_notification = fields.Datetime(string="Last Notification", readonly=True)
-    similarity_threshold = fields.Integer(string="Similarity Threshold", default=75)
-    is_contextual_merge_action = fields.Boolean(string="Contextual Action Rule", default=False)
+    notify_frequency = fields.Integer("Notify Every", default=1)
+    notify_frequency_period = fields.Selection(PERIOD_CHOICES, "Notify Period", default="weeks")
+    last_notification = fields.Datetime("Last Notification", readonly=True)
+    similarity_threshold = fields.Integer("Similarity Threshold", default=75)
+    is_contextual_merge_action = fields.Boolean("Contextual Action Rule", default=False)
 
     _uniq_name = models.Constraint(
         "UNIQUE(name)",
@@ -417,32 +399,29 @@ class DmModel(models.Model):
         return True
 
     def open_records(self):
-        self.ensure_one()
-        action = self.env["ir.actions.actions"]._for_xml_id(
-            "data_cleaning.action_data_merge_record"
+        cfg = self.ensure_one() or self
+        return _load_panel_action(
+            cfg.env, ACTIVE_MERGE_ACTION_XMLID, "searchpanel_default_model_id", cfg.id
         )
-        action["context"] = {"searchpanel_default_model_id": self.id}
-        return action
 
     def action_find_duplicates(self):
-        self.ensure_one()
-        self.with_context(manual_find_duplicates_trigger=True).find_duplicates()
-        return self.open_records()
+        cfg = self.ensure_one() or self
+        cfg.with_context(manual_find_duplicates_trigger=True).find_duplicates()
+        return cfg.open_records()
 
     def refresh_duplicates_records(self):
         active_rules = self.search(
-            [("active", "=", True), ("is_contextual_merge_action", "=", False)]
+            [("is_contextual_merge_action", "=", False), ("active", "=", True)]
         )
         active_rules.with_context(manual_find_duplicates_trigger=True).find_duplicates(
             batch_commits=False
         )
-        action = self.env["ir.actions.actions"]._for_xml_id(
-            "data_cleaning.action_data_merge_record"
+        return _load_panel_action(
+            self.env,
+            ACTIVE_MERGE_ACTION_XMLID,
+            "searchpanel_default_model_id",
+            self.env.context.get("model_id"),
         )
-        selected = self.env.context.get("model_id")
-        if selected:
-            action["context"] = {"searchpanel_default_model_id": selected}
-        return action
 
     def _send_notification(self, delta):
         now = fields.Datetime.now()

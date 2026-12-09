@@ -15,56 +15,54 @@ const CASCADE_WARNING = _t(
         "Removing a template will also remove the worksheet data tied to it. Continue?"
 );
 
-function withUsageWarning(baseProps, records) {
-    const inUse = (records || []).some((rec) => Number(rec?.data?.worksheet_count || 0) > 0);
-    return inUse ? { ...baseProps, body: CASCADE_WARNING } : baseProps;
+function patchWarningBody(props, records) {
+    const referenced = (records || []).some((item) => Number(item?.data?.worksheet_count || 0) > 0);
+    return referenced ? { ...props, body: CASCADE_WARNING } : props;
 }
 
-export class WsTemplateFormController extends FormController {
+function selectedRootRecords(root) {
+    return root.isDomainSelected ? root.records : root.selection;
+}
+
+function makeGuardedController(Base, pickRecords) {
+    return class extends Base {
+        get deleteConfirmationDialogProps() {
+            return patchWarningBody(super.deleteConfirmationDialogProps, pickRecords(this));
+        }
+    };
+}
+
+export class WsTemplateFormController extends makeGuardedController(FormController, (ctrl) => [
+    ctrl.model.root,
+]) {
     setup() {
         super.setup();
         this.propertiesState.editable = true;
     }
 
-    onWillLoadRoot(...args) {
-        super.onWillLoadRoot(...args);
+    onWillLoadRoot(...rest) {
+        super.onWillLoadRoot(...rest);
         this.propertiesState.editable = true;
     }
-
-    get deleteConfirmationDialogProps() {
-        return withUsageWarning(super.deleteConfirmationDialogProps, [this.model.root]);
-    }
 }
 
-export class WsTemplateListController extends ListController {
-    get deleteConfirmationDialogProps() {
-        const root = this.model.root;
-        const targets = root.isDomainSelected ? root.records : root.selection;
-        return withUsageWarning(super.deleteConfirmationDialogProps, targets);
-    }
-}
+export class WsTemplateListController extends makeGuardedController(ListController, (ctrl) =>
+    selectedRootRecords(ctrl.model.root)
+) {}
 
-export class WsTemplateKanbanController extends KanbanController {
+export class WsTemplateKanbanController extends makeGuardedController(KanbanController, (ctrl) =>
+    selectedRootRecords(ctrl.model.root)
+) {
     async deleteRecord(record) {
-        const dialogProps = withUsageWarning(
-            {
-                confirm: async () => {
-                    await this.model.root.deleteRecords([record]);
-                },
-            },
-            [record]
-        );
-        this.deleteRecordsWithConfirmation(dialogProps, [record]);
-    }
-
-    get deleteConfirmationDialogProps() {
-        const root = this.model.root;
-        const targets = root.isDomainSelected ? root.records : root.selection;
-        return withUsageWarning(super.deleteConfirmationDialogProps, targets);
+        const confirm = async () => this.model.root.deleteRecords([record]);
+        this.deleteRecordsWithConfirmation(patchWarningBody({ confirm }, [record]), [record]);
     }
 }
 
-const views = registry.category("views");
-views.add("worksheet_template_form", { ...formView, Controller: WsTemplateFormController });
-views.add("worksheet_template_list", { ...listView, Controller: WsTemplateListController });
-views.add("worksheet_template_kanban", { ...kanbanView, Controller: WsTemplateKanbanController });
+for (const [key, baseView, Controller] of [
+    ["worksheet_template_form", formView, WsTemplateFormController],
+    ["worksheet_template_list", listView, WsTemplateListController],
+    ["worksheet_template_kanban", kanbanView, WsTemplateKanbanController],
+]) {
+    registry.category("views").add(key, { ...baseView, Controller });
+}

@@ -77,6 +77,15 @@ export class DmListRenderer extends ListRenderer {
     }
 }
 
+class DmListModel extends listView.Model {
+    async load(params = {}) {
+        const activeGroupBy = params.groupBy !== undefined ? params.groupBy : this.root?.groupBy;
+        const nextParams =
+            activeGroupBy && activeGroupBy.length ? params : { ...params, groupBy: ["group_id"] };
+        return super.load(nextParams);
+    }
+}
+
 export class DmListController extends DataCleaningCommonListController {
     setup() {
         super.setup();
@@ -107,6 +116,10 @@ export class DmListController extends DataCleaningCommonListController {
 
     get modelParams() {
         const params = super.modelParams;
+        params.config = {
+            ...params.config,
+            openGroupsByDefault: true,
+        };
         const prevSaved = params.hooks?.onRecordSaved;
         params.hooks = {
             ...params.hooks,
@@ -203,6 +216,7 @@ export class DmListController extends DataCleaningCommonListController {
 
 registry.category("views").add("data_merge_list", {
     ...listView,
+    Model: DmListModel,
     Controller: DmListController,
     Renderer: DmListRenderer,
 });

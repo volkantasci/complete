@@ -1,19 +1,26 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="maintenance_worksheet_template_action" model="ir.actions.act_window">
-        <field name="name">Worksheet Templates</field>
-        <field name="path">maintenance-worksheet-templates</field>
-        <field name="res_model">worksheet.template</field>
-        <field name="view_mode">list,kanban,form</field>
-        <field name="domain">[('res_model', '=', 'maintenance.request')]</field>
-        <field name="context">{'default_res_model': 'maintenance.request'}</field>
-        <field name="search_view_id" ref="worksheet.worksheet_template_view_search"/>
+    <record model="ir.actions.act_window" id="maintenance_worksheet_template_action">
+        <field name="res_model" eval="'worksheet.template'"/>
+        <field name="name" eval="'Worksheet Templates'"/>
+        <field name="path" eval="'maintenance-worksheet-templates'"/>
+        <field name="view_mode" eval="'list,kanban,form'"/>
+        <field name="domain" eval="&quot;[('res_model', '=', 'maintenance.request')]&quot;"/>
+        <field name="context" eval="&quot;{'default_res_model': 'maintenance.request'}&quot;"/>
+        <field ref="worksheet.worksheet_template_view_search" name="search_view_id"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create your first worksheet template</p>
             <p>Build custom checklists and technician logs tailored to each maintenance request.</p>
         </field>
     </record>
 
-    <menuitem id="menu_maintenance_worksheet_template" name="Worksheet Templates" parent="maintenance.menu_maintenance_configuration" action="maintenance_worksheet_template_action" groups="maintenance.group_equipment_manager" sequence="30"/>
+    <menuitem
+        sequence="30"
+        groups="maintenance.group_equipment_manager"
+        action="maintenance_worksheet_template_action"
+        parent="maintenance.menu_maintenance_configuration"
+        name="Worksheet Templates"
+        id="menu_maintenance_worksheet_template"
+    />
 </odoo>

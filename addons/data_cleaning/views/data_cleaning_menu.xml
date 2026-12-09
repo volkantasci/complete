@@ -1,9 +1,39 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <menuitem id="menu_data_merge_record" name="Deduplication" parent="data_recycle.menu_data_cleaning_root" action="action_data_merge_record" sequence="1"/>
-    <menuitem id="menu_data_cleaning_record" name="Field Cleaning" parent="data_recycle.menu_data_cleaning_root" action="action_data_cleaning_record" sequence="10"/>
-    <menuitem id="menu_data_merge_config_manual" name="Manual Merge" parent="data_recycle.menu_data_cleaning_config" action="action_ir_model_merge" sequence="1"/>
-    <menuitem id="menu_data_merge_config_rules" name="Deduplication" parent="data_recycle.menu_data_cleaning_config_rules" action="action_data_merge_config" sequence="1"/>
-    <menuitem id="menu_data_cleaning_config_rules_cleaning" name="Field Cleaning" parent="data_recycle.menu_data_cleaning_config_rules" action="action_data_cleaning_config" sequence="10"/>
+    <menuitem
+        sequence="1"
+        action="action_data_merge_record"
+        parent="data_recycle.menu_data_cleaning_root"
+        name="Deduplication"
+        id="menu_data_merge_record"
+    />
+    <menuitem
+        sequence="10"
+        action="action_data_cleaning_record"
+        parent="data_recycle.menu_data_cleaning_root"
+        name="Field Cleaning"
+        id="menu_data_cleaning_record"
+    />
+    <menuitem
+        sequence="1"
+        action="action_ir_model_merge"
+        parent="data_recycle.menu_data_cleaning_config"
+        name="Manual Merge"
+        id="menu_data_merge_config_manual"
+    />
+    <menuitem
+        sequence="1"
+        action="action_data_merge_config"
+        parent="data_recycle.menu_data_cleaning_config_rules"
+        name="Deduplication"
+        id="menu_data_merge_config_rules"
+    />
+    <menuitem
+        sequence="10"
+        action="action_data_cleaning_config"
+        parent="data_recycle.menu_data_cleaning_config_rules"
+        name="Field Cleaning"
+        id="menu_data_cleaning_config_rules_cleaning"
+    />
 </odoo>

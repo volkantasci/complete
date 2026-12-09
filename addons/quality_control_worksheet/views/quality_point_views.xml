@@ -1,27 +1,27 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="quality_point_view_form_inherit_worksheet" model="ir.ui.view">
-        <field name="name">complete.quality.point.form.worksheet</field>
-        <field name="model">quality.point</field>
-        <field name="inherit_id" ref="quality_control.quality_point_view_form"/>
+    <record model="ir.ui.view" id="quality_point_view_form_inherit_worksheet">
+        <field name="name" eval="'complete.quality.point.form.worksheet'"/>
+        <field name="model" eval="'quality.point'"/>
+        <field ref="quality_control.quality_point_view_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='test_type_id']" position="after">
+            <xpath position="after" expr="//field[@name='test_type_id']">
+                <field invisible="1" name="currency_id"/>
                 <field
-                    name="worksheet_template_id"
-                    string="Template"
-                    invisible="test_type != 'worksheet'"
-                    required="test_type == 'worksheet'"
                     options="{'no_create': True}"
+                    required="test_type == 'worksheet'"
+                    invisible="test_type != 'worksheet'"
+                    string="Template"
+                    name="worksheet_template_id"
                 />
                 <field
-                    name="worksheet_success_conditions"
-                    string="Success Conditions"
-                    widget="quality_domain_field"
-                    invisible="test_type != 'worksheet' or not worksheet_template_id"
                     options="{'model': 'quality.check'}"
+                    invisible="not worksheet_template_id or test_type != 'worksheet'"
+                    widget="quality_domain_field"
+                    string="Success Conditions"
+                    name="worksheet_success_conditions"
                 />
-                <field name="currency_id" invisible="1"/>
             </xpath>
         </field>
     </record>

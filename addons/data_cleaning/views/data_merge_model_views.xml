@@ -1,109 +1,109 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="data_merge_model_view_list" model="ir.ui.view">
-        <field name="name">complete.data.merge.model.list</field>
-        <field name="model">data_merge.model</field>
+    <record model="ir.ui.view" id="data_merge_model_view_list">
+        <field name="name" eval="'complete.data.merge.model.list'"/>
+        <field name="model" eval="'data_merge.model'"/>
         <field name="arch" type="xml">
-            <list string="Deduplication Rules" decoration-muted="not active">
-                <field name="name"/>
-                <field name="res_model_id"/>
-                <field name="merge_mode" groups="base.group_no_one" optional="show"/>
-                <field name="active" widget="boolean_toggle"/>
+            <list decoration-muted="not active" string="Deduplication Rules">
+                <field string="Name" name="name"/>
+                <field string="Model" name="res_model_id"/>
+                <field optional="show" groups="base.group_no_one" name="merge_mode"/>
+                <field widget="boolean_toggle" name="active"/>
             </list>
         </field>
     </record>
 
-    <record id="data_merge_model_view_form" model="ir.ui.view">
-        <field name="name">complete.data.merge.model.form</field>
-        <field name="model">data_merge.model</field>
+    <record model="ir.ui.view" id="data_merge_model_view_form">
+        <field name="name" eval="'complete.data.merge.model.form'"/>
+        <field name="model" eval="'data_merge.model'"/>
         <field name="arch" type="xml">
             <form string="Deduplication Rule">
                 <header>
                     <button
-                        name="action_find_duplicates"
-                        type="object"
-                        string="Deduplicate"
+                        invisible="not active or not id"
                         class="btn-primary"
-                        invisible="not id or not active"
+                        string="Deduplicate"
+                        type="object"
+                        name="action_find_duplicates"
                     />
                 </header>
                 <sheet>
-                    <field name="custom_merge_method" invisible="1"/>
-                    <field name="res_model_name" invisible="1"/>
-                    <field name="is_contextual_merge_action" invisible="1"/>
-                    <div class="oe_button_box" name="button_box">
+                    <div name="button_box" class="oe_button_box">
                         <button
-                            name="open_records"
-                            type="object"
-                            class="oe_stat_button"
-                            icon="content_copy"
                             invisible="not id"
+                            icon="content_copy"
+                            class="oe_stat_button"
+                            type="object"
+                            name="open_records"
                         >
-                            <field name="records_to_merge_count" widget="statinfo" string="Duplicates"/>
+                            <field string="Duplicates" widget="statinfo" name="records_to_merge_count"/>
                         </button>
                     </div>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget invisible="active" bg_color="text-bg-danger" title="Archived" name="web_ribbon"/>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
-                            <field name="name" placeholder="e.g. Contact Duplicates"/>
+                            <field placeholder="e.g. Contact Duplicates" name="name"/>
                         </h1>
                     </div>
                     <group>
                         <group>
-                            <field name="res_model_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field invisible="1" name="custom_merge_method"/>
+                            <field invisible="1" name="res_model_name"/>
+                            <field invisible="1" name="is_contextual_merge_action"/>
+                            <field options="{'no_create': True, 'no_open': True}" name="res_model_id"/>
                             <field
-                                name="domain"
-                                widget="domain"
-                                invisible="not res_model_name"
                                 options="{'model': 'res_model_name', 'in_dialog': True}"
+                                invisible="not res_model_name"
+                                widget="domain"
+                                name="domain"
                             />
-                            <field name="mix_by_company" groups="base.group_multi_company" widget="boolean_toggle"/>
+                            <field widget="boolean_toggle" groups="base.group_multi_company" name="mix_by_company"/>
                             <field
-                                name="removal_mode"
-                                widget="radio"
-                                options="{'horizontal': True}"
                                 invisible="custom_merge_method"
+                                options="{'horizontal': True}"
+                                widget="radio"
+                                name="removal_mode"
                             />
-                            <label for="removal_mode" string="Duplicate Removal" invisible="not custom_merge_method"/>
-                            <div invisible="not custom_merge_method" class="o_form_label text-muted fw-normal">
+                            <label invisible="not custom_merge_method" string="Duplicate Removal" for="removal_mode"/>
+                            <div class="o_form_label text-muted fw-normal" invisible="not custom_merge_method">
                                 Model specific
                             </div>
                         </group>
                         <group>
-                            <field name="merge_mode" widget="radio" options="{'horizontal': True}"/>
+                            <field options="{'horizontal': True}" widget="radio" name="merge_mode"/>
                             <field
-                                name="notify_user_ids"
-                                widget="many2many_tags"
-                                invisible="merge_mode != 'manual'"
                                 options="{'no_create': True}"
+                                invisible="merge_mode != 'manual'"
+                                widget="many2many_tags"
+                                name="notify_user_ids"
                             />
-                            <label for="notify_frequency" string="Notify Every" invisible="merge_mode != 'manual'"/>
-                            <div class="d-inline-flex align-items-baseline gap-2" invisible="merge_mode != 'manual'">
+                            <label invisible="merge_mode != 'manual'" string="Notify Every" for="notify_frequency"/>
+                            <div invisible="merge_mode != 'manual'" class="d-inline-flex align-items-baseline gap-2">
                                 <span>Every</span>
-                                <field name="notify_frequency" class="oe_inline" style="width: 3rem;"/>
-                                <field name="notify_frequency_period" class="oe_inline" style="width: auto;"/>
+                                <field style="width: 3rem;" class="oe_inline" name="notify_frequency"/>
+                                <field style="width: auto;" class="oe_inline" name="notify_frequency_period"/>
                             </div>
-                            <label for="similarity_threshold" string="Similarity Threshold"/>
+                            <label string="Similarity Threshold" for="similarity_threshold"/>
                             <div class="d-inline-flex align-items-baseline gap-1">
-                                <field name="similarity_threshold" class="oe_inline" style="width: 3.5rem;"/>
+                                <field style="width: 3.5rem;" class="oe_inline" name="similarity_threshold"/>
                                 <span>%</span>
                             </div>
-                            <field name="active" widget="boolean_toggle"/>
+                            <field widget="boolean_toggle" name="active"/>
                         </group>
                     </group>
                     <div class="mt-3">
                         <separator string="Deduplication Rules"/>
-                        <div class="alert alert-info mb-0" role="alert" invisible="res_model_id">
+                        <div invisible="res_model_id" role="alert" class="alert alert-info mb-0">
                             Choose a target model above to define duplicate matching criteria.
                         </div>
-                        <field name="rule_ids" invisible="not res_model_id" nolabel="1">
+                        <field nolabel="1" invisible="not res_model_id" name="rule_ids">
                             <list editable="bottom">
-                                <field name="sequence" widget="handle"/>
-                                <field name="res_model_id" column_invisible="1"/>
-                                <field name="field_id" options="{'no_create': True, 'no_open': True}"/>
-                                <field name="match_mode"/>
+                                <field widget="handle" name="sequence"/>
+                                <field column_invisible="1" name="res_model_id"/>
+                                <field options="{'no_create': True, 'no_open': True}" name="field_id"/>
+                                <field string="Merge If" name="match_mode"/>
                             </list>
                         </field>
                     </div>
@@ -112,26 +112,26 @@
         </field>
     </record>
 
-    <record id="data_merge_model_view_search" model="ir.ui.view">
-        <field name="name">complete.data.merge.model.search</field>
-        <field name="model">data_merge.model</field>
+    <record model="ir.ui.view" id="data_merge_model_view_search">
+        <field name="name" eval="'complete.data.merge.model.search'"/>
+        <field name="model" eval="'data_merge.model'"/>
         <field name="arch" type="xml">
             <search string="Deduplication Rules">
-                <field name="name"/>
-                <field name="res_model_id"/>
+                <field string="Name" name="name"/>
+                <field string="Model" name="res_model_id"/>
                 <separator/>
-                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter domain="[('active', '=', False)]" string="Archived" name="archived"/>
             </search>
         </field>
     </record>
 
-    <record id="action_data_merge_config" model="ir.actions.act_window">
-        <field name="name">Deduplication Rules</field>
-        <field name="res_model">data_merge.model</field>
-        <field name="view_mode">list,form</field>
-        <field name="domain">[('is_contextual_merge_action', '=', False)]</field>
-        <field name="context">{'active_test': False}</field>
-        <field name="search_view_id" ref="data_merge_model_view_search"/>
+    <record model="ir.actions.act_window" id="action_data_merge_config">
+        <field name="res_model" eval="'data_merge.model'"/>
+        <field name="name" eval="'Deduplication Rules'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="domain" eval="&quot;[('is_contextual_merge_action', '=', False)]&quot;"/>
+        <field name="context" eval="&quot;{'active_test': False}&quot;"/>
+        <field ref="data_merge_model_view_search" name="search_view_id"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a deduplication rule</p>
             <p>Select a model and matching criteria to locate and consolidate duplicate entries.</p>

@@ -67,7 +67,7 @@ def _merge_company_dependent_jsonb(env, destination, sources):
     from odoo.tools import SQL
 
     for fname, field in destination._fields.items():
-        if not field.company_dependent:
+        if not (field.company_dependent and field.store):
             continue
         env.cr.execute(
             SQL(
@@ -105,42 +105,21 @@ class DmGroup(models.Model):
     _description = "Deduplication Group"
     _order = "similarity desc, id desc"
 
-    active = fields.Boolean(string="Active", default=True)
+    active = fields.Boolean("Active", default=True)
     model_id = fields.Many2one(
-        comodel_name="data_merge.model",
-        string="Deduplication Rule",
-        required=True,
-        ondelete="cascade",
+        "data_merge.model", "Deduplication Rule", ondelete="cascade", required=True
     )
     res_model_id = fields.Many2one(
-        comodel_name="ir.model",
-        string="Model",
-        related="model_id.res_model_id",
-        store=True,
-        readonly=True,
+        "ir.model", "Model", readonly=True, related="model_id.res_model_id", store=True
     )
     res_model_name = fields.Char(
-        string="Model Name",
-        related="model_id.res_model_name",
-        store=True,
-        readonly=True,
+        "Model Name", readonly=True, related="model_id.res_model_name", store=True
     )
     similarity = fields.Float(
-        string="Similarity",
-        compute="_compute_similarity",
-        store=True,
-        readonly=True,
+        "Similarity", compute="_compute_similarity", readonly=True, store=True
     )
-    divergent_fields = fields.Char(
-        string="Divergent Fields",
-        compute="_compute_similarity",
-        store=True,
-    )
-    record_ids = fields.One2many(
-        comodel_name="data_merge.record",
-        inverse_name="group_id",
-        string="Records",
-    )
+    divergent_fields = fields.Char("Divergent Fields", compute="_compute_similarity", store=True)
+    record_ids = fields.One2many("data_merge.record", "group_id", "Records")
 
     @api.depends("model_id.name", "similarity")
     def _compute_display_name(self):
@@ -182,11 +161,9 @@ class DmGroup(models.Model):
         return records.sorted(key=lambda r: (r.create_date or datetime.max, r.id))[:1]
 
     def _get_elect_master_method(self):
-        self.ensure_one()
-        target = self.env[self.res_model_name]
-        if hasattr(target, "_elect_method"):
-            return target._elect_method
-        return self._elect_method
+        grp = self.ensure_one() or self
+        target = grp.env[grp.res_model_name]
+        return getattr(target, "_elect_method", grp._elect_method)
 
     def _elect_master_record(self):
         for grp in self:
@@ -233,13 +210,10 @@ class DmGroup(models.Model):
                 src.message_post(body=src_body, subtype_xmlid="mail.mt_note")
 
     def _post_merge(self, sources):
-        self.ensure_one()
-        target = self.env[self.res_model_name]
-        should_archive = self.model_id.removal_mode == "archive" and "active" in target._fields
-        if should_archive:
-            sources.sudo().write({"active": False})
-        else:
-            sources.sudo().unlink()
+        grp = self.ensure_one() or self
+        target = grp.env[grp.res_model_name]
+        archive_ok = grp.model_id.removal_mode == "archive" and "active" in target._fields
+        sources.sudo().write({"active": False}) if archive_ok else sources.sudo().unlink()
 
     def _merge_method(self, destination, sources, master_row):
         master_row._update_foreign_keys(destination, sources)
@@ -376,15 +350,16 @@ class DmGroup(models.Model):
                 self.env.cr.commit()
 
     def get_merge_preview(self, record_id):
-        self.ensure_one()
-        rec_model = self.env["data_merge.record"].with_context(active_test=False)
+        grp = self.ensure_one() or self
+        rec_model = grp.env["data_merge.record"].with_context(active_test=False)
         source_row = rec_model.browse(int(record_id)).exists()
-        if not source_row or source_row.group_id != self:
+        if not source_row or source_row.group_id != grp:
             raise UserError(_("Selected duplicate record could not be located in this group."))
-        master_row = self.record_ids.filtered(lambda r: r.is_master and r != source_row)[:1]
-        if not master_row:
-            master_row = (self.record_ids - source_row)[:1]
-        target = self.env[self.res_model_name].with_context(active_test=False)
+        master_row = (
+            grp.record_ids.filtered(lambda r: r.is_master and r != source_row)[:1]
+            or (grp.record_ids - source_row)[:1]
+        )
+        target = grp.env[grp.res_model_name].with_context(active_test=False)
         master = target.browse(master_row.res_id).exists()
         source = target.browse(source_row.res_id).exists()
         if not master or not source:
@@ -469,13 +444,20 @@ class DmGroup(models.Model):
         s_company = (
             source.parent_id.name if "parent_id" in target._fields and source.parent_id else False
         )
+        has_bare_name = "name" in target._fields
+        m_title = (
+            master.name if (m_company and has_bare_name and master.name) else master.display_name
+        ) or str(master.id)
+        s_title = (
+            source.name if (s_company and has_bare_name and source.name) else source.display_name
+        ) or str(source.id)
         return {
-            "group_id": self.id,
-            "res_model": self.res_model_name,
+            "group_id": grp.id,
+            "res_model": grp.res_model_name,
             "master_id": master.id,
             "source_id": source.id,
-            "master_name": master.display_name or str(master.id),
-            "source_name": source.display_name or str(source.id),
+            "master_name": m_title,
+            "source_name": s_title,
             "master_company_name": m_company,
             "source_company_name": s_company,
             "master_image_url": _avatar_endpoint(master),

@@ -1,36 +1,40 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="data_cleaning_model_view_list" model="ir.ui.view">
-        <field name="name">complete.data.cleaning.model.list</field>
-        <field name="model">data_cleaning.model</field>
+    <record model="ir.ui.view" id="data_cleaning_model_view_list">
+        <field name="name" eval="'complete.data.cleaning.model.list'"/>
+        <field name="model" eval="'data_cleaning.model'"/>
         <field name="arch" type="xml">
-            <list string="Field Cleaning Rules" decoration-muted="not active">
-                <field name="name"/>
-                <field name="res_model_id"/>
-                <field name="cleaning_mode" groups="base.group_no_one" optional="show"/>
-                <field name="active" widget="boolean_toggle"/>
+            <list decoration-muted="not active" string="Field Cleaning Rules">
+                <field string="Name" name="name"/>
+                <field string="Model" name="res_model_id"/>
+                <field optional="show" groups="base.group_no_one" name="cleaning_mode"/>
+                <field widget="boolean_toggle" name="active"/>
             </list>
         </field>
     </record>
 
-    <record id="data_cleaning_rule_view_form" model="ir.ui.view">
-        <field name="name">complete.data.cleaning.rule.form</field>
-        <field name="model">data_cleaning.rule</field>
+    <record model="ir.ui.view" id="data_cleaning_rule_view_form">
+        <field name="name" eval="'complete.data.cleaning.rule.form'"/>
+        <field name="model" eval="'data_cleaning.rule'"/>
         <field name="arch" type="xml">
             <form string="Field Cleaning Action">
                 <sheet>
-                    <field name="res_model_id" invisible="1"/>
                     <group>
-                        <field name="field_id" string="Field To Clean" options="{'no_create': True, 'no_open': True}"/>
+                        <field invisible="1" name="res_model_id"/>
+                        <field
+                            options="{'no_create': True, 'no_open': True}"
+                            string="Field To Clean"
+                            name="field_id"
+                        />
                     </group>
                     <group>
                         <group>
-                            <field name="action" widget="radio"/>
+                            <field widget="radio" name="action"/>
                         </group>
                         <group>
-                            <field name="action_trim" widget="radio" invisible="action != 'trim'"/>
-                            <field name="action_case" widget="radio" invisible="action != 'case'"/>
+                            <field invisible="action != 'trim'" widget="radio" name="action_trim"/>
+                            <field invisible="action != 'case'" widget="radio" name="action_case"/>
                         </group>
                     </group>
                 </sheet>
@@ -38,70 +42,70 @@
         </field>
     </record>
 
-    <record id="data_cleaning_model_view_form" model="ir.ui.view">
-        <field name="name">complete.data.cleaning.model.form</field>
-        <field name="model">data_cleaning.model</field>
+    <record model="ir.ui.view" id="data_cleaning_model_view_form">
+        <field name="name" eval="'complete.data.cleaning.model.form'"/>
+        <field name="model" eval="'data_cleaning.model'"/>
         <field name="arch" type="xml">
             <form string="Field Cleaning Rule">
                 <header>
                     <button
-                        name="action_clean_records"
-                        type="object"
-                        string="Clean"
+                        invisible="not active or not id"
                         class="btn-primary"
-                        invisible="not id or not active"
+                        string="Clean"
+                        type="object"
+                        name="action_clean_records"
                     />
                 </header>
                 <sheet>
-                    <div class="oe_button_box" name="button_box">
+                    <div name="button_box" class="oe_button_box">
                         <button
-                            name="open_records"
-                            type="object"
-                            class="oe_stat_button"
-                            icon="menu"
                             invisible="not id"
+                            icon="menu"
+                            class="oe_stat_button"
+                            type="object"
+                            name="open_records"
                         >
-                            <field name="records_to_clean_count" widget="statinfo" string="Records"/>
+                            <field string="Records" widget="statinfo" name="records_to_clean_count"/>
                         </button>
                     </div>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget invisible="active" bg_color="text-bg-danger" title="Archived" name="web_ribbon"/>
                     <div class="oe_title">
                         <label for="name"/>
                         <h1>
-                            <field name="name" placeholder="e.g. Contact Field Formatting"/>
+                            <field placeholder="e.g. Contact Field Formatting" name="name"/>
                         </h1>
                     </div>
                     <group>
                         <group>
-                            <field name="res_model_id" options="{'no_create': True, 'no_open': True}"/>
-                            <field name="active" widget="boolean_toggle"/>
+                            <field options="{'no_create': True, 'no_open': True}" name="res_model_id"/>
+                            <field widget="boolean_toggle" name="active"/>
                         </group>
                         <group>
-                            <field name="cleaning_mode" widget="radio" options="{'horizontal': True}"/>
+                            <field options="{'horizontal': True}" widget="radio" name="cleaning_mode"/>
                             <field
-                                name="notify_user_ids"
-                                widget="many2many_tags"
-                                invisible="cleaning_mode != 'manual'"
                                 options="{'no_create': True}"
+                                invisible="cleaning_mode != 'manual'"
+                                widget="many2many_tags"
+                                name="notify_user_ids"
                             />
-                            <label for="notify_frequency" string="Notify Every" invisible="cleaning_mode != 'manual'"/>
-                            <div class="d-inline-flex align-items-baseline gap-2" invisible="cleaning_mode != 'manual'">
+                            <label invisible="cleaning_mode != 'manual'" string="Notify Every" for="notify_frequency"/>
+                            <div invisible="cleaning_mode != 'manual'" class="d-inline-flex align-items-baseline gap-2">
                                 <span>Every</span>
-                                <field name="notify_frequency" class="oe_inline" style="width: 3rem;"/>
-                                <field name="notify_frequency_period" class="oe_inline" style="width: auto;"/>
+                                <field style="width: 3rem;" class="oe_inline" name="notify_frequency"/>
+                                <field style="width: auto;" class="oe_inline" name="notify_frequency_period"/>
                             </div>
                         </group>
                     </group>
                     <div class="mt-3">
                         <separator string="Rules"/>
-                        <div class="alert alert-info mb-0" role="alert" invisible="res_model_id">
+                        <div invisible="res_model_id" role="alert" class="alert alert-info mb-0">
                             Pick a target model above before adding field normalization rules.
                         </div>
-                        <field name="rule_ids" invisible="not res_model_id" nolabel="1">
+                        <field nolabel="1" invisible="not res_model_id" name="rule_ids">
                             <list>
-                                <field name="sequence" widget="handle"/>
-                                <field name="field_id" string="Field"/>
-                                <field name="action_display" string="Action"/>
+                                <field widget="handle" name="sequence"/>
+                                <field string="Field" name="field_id"/>
+                                <field string="Action" name="action_display"/>
                             </list>
                         </field>
                     </div>
@@ -110,25 +114,25 @@
         </field>
     </record>
 
-    <record id="data_cleaning_model_view_search" model="ir.ui.view">
-        <field name="name">complete.data.cleaning.model.search</field>
-        <field name="model">data_cleaning.model</field>
+    <record model="ir.ui.view" id="data_cleaning_model_view_search">
+        <field name="name" eval="'complete.data.cleaning.model.search'"/>
+        <field name="model" eval="'data_cleaning.model'"/>
         <field name="arch" type="xml">
             <search string="Field Cleaning Rules">
-                <field name="name"/>
-                <field name="res_model_id"/>
+                <field string="Name" name="name"/>
+                <field string="Model" name="res_model_id"/>
                 <separator/>
-                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter domain="[('active', '=', False)]" string="Archived" name="archived"/>
             </search>
         </field>
     </record>
 
-    <record id="action_data_cleaning_config" model="ir.actions.act_window">
-        <field name="name">Field Cleaning Rules</field>
-        <field name="res_model">data_cleaning.model</field>
-        <field name="view_mode">list,form</field>
-        <field name="context">{'active_test': False}</field>
-        <field name="search_view_id" ref="data_cleaning_model_view_search"/>
+    <record model="ir.actions.act_window" id="action_data_cleaning_config">
+        <field name="res_model" eval="'data_cleaning.model'"/>
+        <field name="name" eval="'Field Cleaning Rules'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="context" eval="&quot;{'active_test': False}&quot;"/>
+        <field ref="data_cleaning_model_view_search" name="search_view_id"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Create a field cleaning rule</p>
             <p>Standardize whitespace, letter casing, HTML markup, and phone numbers across records.</p>

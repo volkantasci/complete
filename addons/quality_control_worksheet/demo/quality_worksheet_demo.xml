@@ -1,10 +1,10 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo noupdate="1">
-    <record id="demo_quality_ws_template_incoming" model="worksheet.template">
-        <field name="name">Incoming Batch Inspection</field>
-        <field name="res_model">quality.check</field>
-        <field name="sequence">10</field>
+    <record model="worksheet.template" id="demo_quality_ws_template_incoming">
+        <field name="res_model" eval="'quality.check'"/>
+        <field name="sequence" eval="10"/>
+        <field name="name" eval="'Incoming Batch Inspection'"/>
         <field
             name="worksheet_properties_definition"
             eval="[
