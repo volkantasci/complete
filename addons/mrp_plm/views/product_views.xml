@@ -1,77 +1,58 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.ui.view" id="product_template_form_view_plm">
-        <field name="name">product.template.form.plm</field>
+    <record id="product_template_form_view_plm" model="ir.ui.view">
+        <field name="inherit_id" ref="product.product_template_form_view"/>
         <field name="model">product.template</field>
-        <field ref="product.product_template_form_view" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//button[@name='action_open_documents']" position="after">
-                <button
-                    class="oe_stat_button"
-                    groups="mrp_plm.group_plm_user"
-                    icon="published_with_changes"
-                    invisible="type == 'service'"
-                    name="mrp_eco_action_product_tmpl"
-                    type="object"
-                >
-                    <field name="eco_count" string="ECOs" widget="statinfo"/>
+        <field name="name">complete.plm.product.template.form</field>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//button[@name='action_open_documents']">
+                <button type="object" name="mrp_eco_action_product_tmpl" invisible="type == 'service'" icon="published_with_changes" groups="mrp_plm.group_plm_user" class="oe_stat_button">
+                    <field widget="statinfo" string="ECOs" name="eco_count"/>
                 </button>
-                <button
-                    class="oe_stat_button"
-                    groups="mrp_plm.group_plm_user"
-                    icon="fork_right"
-                    invisible="version_count &lt;= 1"
-                    name="action_open_product_versions"
-                    type="object"
-                >
-                    <field name="version_count" string="Versions" widget="statinfo"/>
+                <button type="object" name="action_open_product_versions" invisible="version_count &lt;= 1" icon="fork_right" groups="mrp_plm.group_plm_user" class="oe_stat_button">
+                    <field widget="statinfo" string="Versions" name="version_count"/>
                 </button>
             </xpath>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="product_template_form_view_stock_plm">
-        <field name="name">product.template.form.stock.plm</field>
+    <record id="product_template_form_view_stock_plm" model="ir.ui.view">
+        <field name="inherit_id" ref="stock.product_template_form_view_stock"/>
         <field name="model">product.template</field>
-        <field ref="stock.product_template_form_view_stock" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//group[@name='traceability']" position="attributes">
+        <field name="name">complete.plm.product.template.stock.form</field>
+        <field type="xml" name="arch">
+            <xpath position="attributes" expr="//group[@name='traceability']">
                 <attribute name="groups">stock.group_production_lot,mrp_plm.group_plm_user</attribute>
                 <attribute name="invisible">0</attribute>
             </xpath>
-            <xpath expr="//group[@name='traceability']" position="inside">
-                <field groups="mrp_plm.group_plm_user" name="version" string="Version"/>
+            <xpath position="inside" expr="//group[@name='traceability']">
+                <field string="Version" name="version" groups="mrp_plm.group_plm_user"/>
             </xpath>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="product_template_tree_view_plm">
-        <field name="name">product.template.list.plm</field>
+    <record id="product_template_tree_view_plm" model="ir.ui.view">
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
         <field name="model">product.template</field>
-        <field ref="product.product_template_tree_view" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='default_code']" position="after">
-                <field
-                    groups="mrp_plm.group_plm_user"
-                    name="version"
-                    optional="show"
-                    string="Version"
-                />
+        <field name="name">complete.plm.product.template.list</field>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//field[@name='default_code']">
+                <field string="Version" optional="show" name="version" groups="mrp_plm.group_plm_user"/>
             </xpath>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="product_template_tree_view_used_in">
-        <field name="name">product.template.list.plm.used.in</field>
-        <field name="model">product.template</field>
-        <field ref="product.product_template_tree_view" name="inherit_id"/>
+    <record id="product_template_tree_view_used_in" model="ir.ui.view">
         <field name="mode">primary</field>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='list_price']" position="attributes">
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="model">product.template</field>
+        <field name="name">complete.plm.product.template.used.in.list</field>
+        <field type="xml" name="arch">
+            <xpath position="attributes" expr="//field[@name='list_price']">
                 <attribute name="optional">hide</attribute>
             </xpath>
-            <xpath expr="//field[@name='standard_price']" position="attributes">
+            <xpath position="attributes" expr="//field[@name='standard_price']">
                 <attribute name="optional">hide</attribute>
             </xpath>
         </field>

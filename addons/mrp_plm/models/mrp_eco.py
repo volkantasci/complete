@@ -30,6 +30,21 @@ def _pair_sequences_fifo(baseline_records, revision_records, key_fn):
     return matched, added, removed
 
 
+ECO_PRIORITY_CHOICES = [("0", "Normal"), ("1", "High")]
+ECO_STATE_CHOICES = [
+    ("confirmed", "To Do"),
+    ("progress", "In Progress"),
+    ("rebase", "Rebase"),
+    ("conflict", "Conflict"),
+    ("done", "Done"),
+]
+ECO_KANBAN_STATES = [
+    ("normal", "In Progress"),
+    ("done", "Ready"),
+    ("blocked", "Blocked"),
+]
+
+
 class MrpEco(models.Model):
     _name = "mrp.eco"
     _description = "Engineering Change Order (ECO)"
@@ -78,249 +93,181 @@ class MrpEco(models.Model):
                     break
         return stages.search(search_domain, order=stages._order)
 
-    name = fields.Char(string="Reference", required=True, copy=False)
+    name = fields.Char(copy=False, required=True, string="Reference")
     user_id = fields.Many2one(
-        comodel_name="res.users",
-        string="Responsible",
+        "res.users",
         default=lambda self: self.env.user,
         tracking=True,
         check_company=True,
+        string="Responsible",
     )
     type_id = fields.Many2one(
-        comodel_name="mrp.eco.type",
-        string="ECO Type",
-        required=True,
-        default=_default_type_id,
+        "mrp.eco.type", default=_default_type_id, required=True, string="ECO Type"
     )
     stage_id = fields.Many2one(
-        comodel_name="mrp.eco.stage",
-        string="Stage",
-        ondelete="restrict",
-        copy=False,
-        tracking=True,
-        domain="[('type_ids', 'in', type_id)]",
-        group_expand="_read_group_stage_ids",
+        "mrp.eco.stage",
         default=_default_stage_id,
+        group_expand="_read_group_stage_ids",
+        domain="[('type_ids', 'in', type_id)]",
+        ondelete="restrict",
+        tracking=True,
+        copy=False,
+        string="Stage",
     )
     company_id = fields.Many2one(
-        comodel_name="res.company",
-        string="Company",
-        default=lambda self: self.env.company,
+        "res.company", default=lambda self: self.env.company, string="Company"
     )
-    tag_ids = fields.Many2many(
-        comodel_name="mrp.eco.tag",
-        string="Tags",
-    )
+    tag_ids = fields.Many2many("mrp.eco.tag", string="Tags")
     priority = fields.Selection(
-        selection=[("0", "Normal"), ("1", "High")],
-        string="Priority",
-        default="0",
-        tracking=True,
-        index=True,
+        ECO_PRIORITY_CHOICES, default="0", tracking=True, index=True, string="Priority"
     )
-    note = fields.Html(string="Note")
+    note = fields.Html(string="Engineering Note")
     effectivity_date = fields.Datetime(
-        string="Effective Date",
         tracking=True,
-        help="Planned target timestamp for this ECO, used for scheduling visibility only.",
+        help="Target reference timestamp for planning visibility only.",
+        string="Effective Date",
     )
-    approval_ids = fields.One2many(
-        comodel_name="mrp.eco.approval",
-        inverse_name="eco_id",
-        string="Approvals",
-    )
+    approval_ids = fields.One2many("mrp.eco.approval", "eco_id", string="Approvals")
     state = fields.Selection(
-        selection=[
-            ("confirmed", "To Do"),
-            ("progress", "In Progress"),
-            ("rebase", "Rebase"),
-            ("conflict", "Conflict"),
-            ("done", "Done"),
-        ],
-        string="State",
-        required=True,
-        readonly=True,
-        copy=False,
-        index=True,
+        ECO_STATE_CHOICES,
         default="confirmed",
+        readonly=True,
+        required=True,
+        index=True,
+        copy=False,
+        string="State",
     )
     user_can_approve = fields.Boolean(
-        string="Current User Can Approve",
-        compute="_compute_user_approval_actions",
+        compute="_compute_user_approval_actions", string="Can Approve"
     )
     user_can_reject = fields.Boolean(
-        string="Current User Can Reject",
-        compute="_compute_user_approval_actions",
+        compute="_compute_user_approval_actions", string="Can Reject"
     )
     kanban_state = fields.Selection(
-        selection=[
-            ("normal", "In Progress"),
-            ("done", "Ready"),
-            ("blocked", "Blocked"),
-        ],
-        string="Kanban State",
-        copy=False,
-        compute="_compute_kanban_state",
+        ECO_KANBAN_STATES,
         store=True,
         readonly=False,
+        copy=False,
+        compute="_compute_kanban_state",
+        string="Kanban State",
     )
     legend_normal = fields.Char(
-        string="Stage Normal Tooltip",
         related="stage_id.legend_normal",
         related_sudo=False,
         readonly=True,
+        string="Normal State Tooltip",
     )
     legend_blocked = fields.Char(
-        string="Stage Blocked Tooltip",
         related="stage_id.legend_blocked",
         related_sudo=False,
         readonly=True,
+        string="Blocked State Tooltip",
     )
     legend_done = fields.Char(
-        string="Stage Done Tooltip",
         related="stage_id.legend_done",
         related_sudo=False,
         readonly=True,
+        string="Ready State Tooltip",
     )
     kanban_state_label = fields.Char(
-        string="Kanban State Label",
-        compute="_compute_kanban_state_label",
-        tracking=True,
+        tracking=True, compute="_compute_kanban_state_label", string="Kanban State Label"
     )
     allow_change_kanban_state = fields.Boolean(
-        string="Allow Manual State Toggle",
-        compute="_compute_stage_permissions",
+        compute="_compute_stage_permissions", string="Manual Kanban State Allowed"
     )
     allow_change_stage = fields.Boolean(
-        string="Allow Forward Stage Move",
-        compute="_compute_stage_permissions",
+        compute="_compute_stage_permissions", string="Forward Stage Move Allowed"
     )
     allow_apply_change = fields.Boolean(
-        string="Allow Apply Changes",
-        compute="_compute_stage_permissions",
+        compute="_compute_stage_permissions", string="Apply Changes Allowed"
     )
     show_eco_type = fields.Boolean(
-        string="Show ECO Type Selector",
-        compute="_compute_show_eco_type",
+        compute="_compute_show_eco_type", string="Display ECO Type"
     )
     product_tmpl_id = fields.Many2one(
-        comodel_name="product.template",
-        string="Product",
-        check_company=True,
-        index="btree_not_null",
+        "product.template", check_company=True, index="btree_not_null", string="Product"
     )
     production_id = fields.Many2one(
-        comodel_name="mrp.production",
-        string="Manufacturing Order",
+        "mrp.production",
         readonly=True,
         copy=False,
         index="btree_not_null",
+        string="Manufacturing Order",
     )
-    bom_id = fields.Many2one(
-        comodel_name="mrp.bom",
-        string="Bill of Materials",
-        check_company=True,
-    )
-    bom_id_domain = fields.Char(
-        string="BoM Selection Domain",
-        compute="_compute_bom_id_domain",
-    )
+    bom_id = fields.Many2one("mrp.bom", check_company=True, string="Bill of Materials")
+    bom_id_domain = fields.Char(compute="_compute_bom_id_domain", string="BoM Domain JSON")
     new_bom_id = fields.Many2one(
-        comodel_name="mrp.bom",
-        string="Draft Revision BoM",
-        copy=False,
-        index="btree_not_null",
+        "mrp.bom", copy=False, index="btree_not_null", string="Draft Revision BoM"
     )
     new_bom_revision = fields.Integer(
-        string="Revision Version",
-        related="new_bom_id.version",
-        readonly=False,
+        related="new_bom_id.version", readonly=False, string="Draft BoM Version"
     )
-    current_bom_id = fields.Many2one(
-        comodel_name="mrp.bom",
-        string="Latest Active BoM",
-    )
+    current_bom_id = fields.Many2one("mrp.bom", string="Superseding Active BoM")
     bom_change_ids = fields.One2many(
-        comodel_name="mrp.eco.bom.change",
-        inverse_name="eco_id",
-        string="BoM Changes",
-        compute="_compute_bom_change_ids",
+        "mrp.eco.bom.change",
+        "eco_id",
         store=True,
+        compute="_compute_bom_change_ids",
+        string="BoM Changes",
     )
     bom_change_ids_on_line = fields.One2many(
-        comodel_name="mrp.eco.bom.change",
-        inverse_name="eco_id",
-        string="Component Changes",
-        compute="_compute_split_bom_changes",
+        "mrp.eco.bom.change",
+        "eco_id",
         domain=[("bom_line_id", "!=", False)],
+        compute="_compute_split_bom_changes",
+        string="Component Changes",
     )
     bom_change_ids_on_byproduct = fields.One2many(
-        comodel_name="mrp.eco.bom.change",
-        inverse_name="eco_id",
-        string="By-Product Changes",
-        compute="_compute_split_bom_changes",
+        "mrp.eco.bom.change",
+        "eco_id",
         domain=[("byproduct_id", "!=", False)],
+        compute="_compute_split_bom_changes",
+        string="By-Product Changes",
     )
     bom_rebase_ids = fields.One2many(
-        comodel_name="mrp.eco.bom.change",
-        inverse_name="rebase_id",
-        string="Component Rebase",
+        "mrp.eco.bom.change", "rebase_id", string="Component Rebase"
     )
     previous_change_ids = fields.One2many(
-        comodel_name="mrp.eco.bom.change",
-        inverse_name="eco_rebase_id",
-        string="Previous Eco Component Changes",
-        compute="_compute_previous_change_ids",
+        "mrp.eco.bom.change",
+        "eco_rebase_id",
         store=True,
+        compute="_compute_previous_change_ids",
+        string="Previous Eco Component Changes",
     )
     routing_change_ids = fields.One2many(
-        comodel_name="mrp.eco.routing.change",
-        inverse_name="eco_id",
-        string="Routing Changes",
-        compute="_compute_routing_change_ids",
+        "mrp.eco.routing.change",
+        "eco_id",
         store=True,
+        compute="_compute_routing_change_ids",
+        string="Routing Changes",
     )
     currency_id = fields.Many2one(
-        comodel_name="res.currency",
-        string="Currency",
-        related="company_id.currency_id",
-        readonly=True,
+        "res.currency", related="company_id.currency_id", readonly=True, string="Currency"
     )
     total_cost = fields.Monetary(
-        string="Total Cost",
-        currency_field="currency_id",
-        compute="_compute_total_cost",
+        compute="_compute_total_cost", currency_field="currency_id", string="Total Cost"
     )
-    used_in_count = fields.Integer(
-        string="Used In Count",
-        compute="_compute_used_in_count",
-    )
+    used_in_count = fields.Integer(compute="_compute_used_in_count", string="Used In Count")
     document_ids = fields.One2many(
-        comodel_name="product.document",
-        inverse_name="res_id",
-        string="Documents",
-        domain=[("res_model", "=", "mrp.eco")],
+        "product.document", "res_id", domain=[("res_model", "=", "mrp.eco")], string="Documents"
     )
-    document_count = fields.Integer(
-        string="Documents Count",
-        compute="_compute_document_count",
-    )
+    document_count = fields.Integer(compute="_compute_document_count", string="Documents Count")
     displayed_image_id = fields.Many2one(
-        comodel_name="product.document",
-        string="Cover Image",
+        "product.document",
         domain=(
             "[('res_model', '=', 'mrp.eco'), ('res_id', '=', id),"
             " ('mimetype', 'ilike', 'image')]"
         ),
+        string="Cover Image",
     )
     displayed_image_attachment_id = fields.Many2one(
-        comodel_name="ir.attachment",
-        string="Cover Attachment",
+        "ir.attachment",
         related="displayed_image_id.ir_attachment_id",
         readonly=False,
+        string="Cover Attachment",
     )
     color = fields.Integer(string="Color Index")
-    active = fields.Boolean(string="Active", default=True)
+    active = fields.Boolean(default=True, string="Active")
 
     # ------------------------------------------------------------------
     # Onchange & Compute helpers
