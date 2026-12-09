@@ -1,0 +1,28 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: maintenance_worksheet
+track: clean_room
+slice: 023-worksheet-data-recycle
+spec_sha256: 1fefc36bf4fc60665f6ee160caefc08c8f0a0e93498007ee78471eb5947a3eee
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: b8d21bb0-99d3-4f6c-b3bb-24af5c40dc22
+overlap:
+  ratio: 0.0424
+  longest_run: 2
+  reviewed_matches:
+    - category: spec-mandated model, field, method, and registry identifiers (model.md)
+      summary: maintenance.request worksheet_template_id, worksheet_properties, currency_id, and _get_props_formatted() fields/hooks, worksheet.template consumer map, maintenance_worksheet_template_action window action and menu XML IDs, and report.maintenance_worksheet.maintenance_worksheet PDF report binding
+    - category: standard Odoo ORM and XML view/report boilerplate
+      summary: isolated single-line framework declarations with maximum contiguous run length 2 (7 matched / 165 eligible; zero copied business logic)
+audit_log_sha256: fd9f4a887967589b6c586b84194abf9fb36e255d1cfeb067a9a2698765bd4a68
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 85b40a25-4f27-4e88-95ea-c4db7a324927; Verifiers R1 22043109-9b93-4eb6-9435-42d0b2d56484, R2 14d6eaa0-7011-4db8-adef-44c9ffbe80ca, R3 b8d21bb0-99d3-4f6c-b3bb-24af5c40dc22)"
+dates:
+  spec_approved: "2026-12-09"
+  implemented: "2026-12-09"
+  verified: "2026-12-09"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave C Slice 5 (023-worksheet-data-recycle) authorized"
+  - "verifier_r3: PASS — 31/31 acceptance scenarios (A1-A31: 20 backend, 6 ui, 5 visual), 0 rework, 0 polish, 45/45 side-by-side screens passed across empty/light/dark/mobile, F4 resolved (0.1104/5 -> 0.0424/2 at 597099a, unchanged at 8d2046d, complete-specs commit 78b89be910dcbea57d75a3c343548eef2168953c, review.md sha256 9bb63a058a4f4866eabf8f7ca7de1155bdee29cc6a0e6f5c8bdf4389857e785a)"
+  - "odoo_tests: PASS — dual fresh-DB installs (--without-demo=True and --with-demo) with 27/27 tests passing, 0 failures, 0 errors, 0 odoo.sql_db error lines, 0 demo warnings, and 0 slice-module warnings"
