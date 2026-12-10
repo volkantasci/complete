@@ -484,6 +484,21 @@ class HelpdeskTeam(models.Model):
                 user_group.sudo().write({"implied_ids": [(3, auto_group.id)]})
                 auto_group.sudo().write({"user_ids": [(5, 0, 0)]})
 
+    def _get_helpdesk_user_group(self):
+        return self.env.ref("helpdesk.group_helpdesk_user", raise_if_not_found=False)
+
+    def _get_field_check_method(self) -> dict:
+        """Extension map returning {team_field: checker_method_name} for dynamic feature groups."""
+        return {}
+
+    @api.constrains("use_website_helpdesk_form", "privacy_visibility")
+    def _check_website_form_portal_visibility(self):
+        for team in self:
+            if team.use_website_helpdesk_form and team.privacy_visibility != "portal":
+                raise ValidationError(
+                    _("Teams accepting tickets from a website form must use portal visibility.")
+                )
+
     def _update_cron(self):
         cron = self.env.ref("helpdesk.ir_cron_auto_close_ticket", raise_if_not_found=False)
         if not cron:
@@ -548,6 +563,12 @@ class HelpdeskTeam(models.Model):
         teams = super().create(vals_list)
         teams._sync_feature_groups()
         teams._update_cron()
+        extra_checks = self._get_field_check_method()
+        if extra_checks:
+            for checker_name in extra_checks.values():
+                checker = getattr(self, checker_name, None)
+                if checker:
+                    checker()
         return teams
 
     def write(self, vals):
@@ -580,8 +601,15 @@ class HelpdeskTeam(models.Model):
                     if team.use_sla:
                         team.ticket_ids.sudo()._sla_apply(keep_reached=True)
 
-        if {"use_sla", "auto_assignment", "active"}.intersection(vals):
+        extra_checks = self._get_field_check_method()
+        watched = {"use_sla", "auto_assignment", "active"} | set(extra_checks)
+        if watched.intersection(vals):
             self._sync_feature_groups()
+            for field_name, checker_name in extra_checks.items():
+                if field_name in vals or "active" in vals:
+                    checker = getattr(self, checker_name, None)
+                    if checker:
+                        checker()
         if {"auto_close_ticket", "auto_close_day", "active"}.intersection(vals):
             self._update_cron()
         return res

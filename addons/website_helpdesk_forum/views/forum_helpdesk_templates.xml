@@ -1,0 +1,129 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="knowledge_base_forum_card"
+        name="Help Center Community Card"
+        inherit_id="website_helpdesk.knowledge_base"
+        priority="20"
+    >
+        <xpath expr="//div[@id='o_wh_cards_grid']" position="inside">
+            <div t-if="team.show_knowledge_base_forum" class="col-12 col-lg-4 d-flex">
+                <div class="o_wh_kb_card w-100">
+                    <svg class="o_wh_kb_badge_svg" viewBox="0 0 68 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M12 20 C12 12, 22 6, 44 6 C54 6, 58 11, 58 21 L58 31 C58 39, 49 44, 34 44 L23 50 L23 44 C15 43, 12 37, 12 30 Z" fill="#F9E1CC" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M18 18 C18 12, 26 9, 46 9 C53 9, 56 12, 56 20 L56 29 C56 36, 48 41, 35 41" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.65"/>
+                    </svg>
+                    <h2 class="h4 fw-bold text-dark mb-2">Community</h2>
+                    <p class="text-muted small mb-4">
+                        Browse member questions and swap practical tips with peers.
+                    </p>
+                    <div t-if="team.top_forum_posts" class="mb-4 flex-grow-1">
+                        <div
+                            class="o_wh_kb_section_label"
+                            t-out="'Most voted' if len(team.top_forum_posts) &gt;= 5 else 'Quick Links'"
+                        />
+                        <t t-foreach="team.top_forum_posts" t-as="post">
+                            <a
+                                t-attf-href="/forum/#{slug(post.forum_id)}/#{slug(post)}"
+                                class="o_wh_quick_link"
+                                t-out="post.name"
+                            />
+                        </t>
+                    </div>
+                    <div t-else="" class="flex-grow-1"/>
+                    <a t-attf-href="#{team.website_url}/forums" class="btn o_wh_btn_sand w-100 py-2">
+                        Ask the community
+                    </a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="footer"
+        name="Help Center Forum Footer CTA"
+        inherit_id="website_helpdesk.footer"
+    >
+        <xpath expr="//div[hasclass('o_wh_cta_buttons')]" position="inside">
+            <a
+                t-if="not is_landing and team.show_knowledge_base_forum"
+                t-attf-href="#{team.website_url}/forums"
+                class="btn btn-lg rounded-pill px-4 o_wh_btn_white"
+            >
+                Ask the Community
+            </a>
+        </xpath>
+    </template>
+
+    <template id="search_result" name="Forum Search Result Row">
+        <div class="d-flex align-items-start gap-3">
+            <span class="o_wh_result_glyph">
+                <i class="oi" data-icon="forum" aria-hidden="true"/>
+            </span>
+            <div class="min-w-0 flex-grow-1">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                    <a t-att-href="url" class="h5 mb-0 text-decoration-none o_wh_result_title" t-out="post.name"/>
+                    <span t-if="post.has_validated_answer" class="badge text-bg-success d-inline-flex align-items-center gap-1">
+                        <i class="oi oi-filled" data-icon="check_circle" aria-hidden="true"/>
+                        <span>Solved</span>
+                    </span>
+                </div>
+                <div class="small text-muted d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span t-field="post.create_date" t-options="{'widget': 'date'}"/>
+                    <span>by <strong t-out="post.create_uid.name"/></span>
+                    <span>|</span>
+                    <span><t t-out="post.vote_count"/> Votes</span>
+                    <span>|</span>
+                    <span><t t-out="post.child_count"/> Answers</span>
+                    <span>|</span>
+                    <span><t t-out="post.views"/> Views</span>
+                </div>
+                <p t-if="excerpt" class="text-muted small mb-2 o_wh_result_excerpt" t-out="excerpt"/>
+                <div t-if="post.tag_ids" class="d-flex flex-wrap gap-1">
+                    <span
+                        t-foreach="post.tag_ids"
+                        t-as="ftag"
+                        class="o_wh_ac_tag"
+                        t-out="ftag.name"
+                    />
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template
+        id="question_dropdown"
+        name="Forum Question Helpdesk Action"
+        inherit_id="website_forum.post_dropdown"
+    >
+        <xpath expr="//div[hasclass('dropdown-menu')]" position="inside">
+            <t t-if="post_id == question and request.env.user.has_group('helpdesk.group_helpdesk_user')">
+                <t t-set="site_id" t-value="request.env.website.id"/>
+                <t
+                    t-set="has_eligible_team"
+                    t-value="bool(request.env['helpdesk.team'].sudo().search_count([('active', '=', True), ('use_website_helpdesk_forum', '=', True), '|', ('website_forum_ids', '=', False), ('website_forum_ids', 'in', [forum.id]), '|', ('website_id', '=', site_id), ('website_id', '=', False)], limit=1))"
+                />
+                <a
+                    t-if="post_id.show_ticket"
+                    t-attf-href="/odoo/all-tickets/#{post_id.ticket_id.id}"
+                    class="dropdown-item d-flex align-items-center gap-2"
+                >
+                    <i class="oi oi-fw" data-icon="support" aria-hidden="true"/>
+                    <span>View Ticket</span>
+                </a>
+                <a
+                    t-elif="has_eligible_team"
+                    href="#"
+                    class="dropdown-item d-flex align-items-center gap-2 create_ticket_forum"
+                    t-att-data-forum-id="forum.id"
+                    t-att-data-post-id="post_id.id"
+                    t-att-data-fetch-url="'/forum/%s/%s/get-forum-data' % (slug(forum), slug(post_id))"
+                >
+                    <i class="oi oi-fw" data-icon="support" aria-hidden="true"/>
+                    <span>Create Ticket</span>
+                </a>
+            </t>
+        </xpath>
+    </template>
+</odoo>

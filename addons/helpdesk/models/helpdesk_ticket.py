@@ -173,6 +173,32 @@ class HelpdeskTicket(models.Model):
         store=True,
         readonly=False,
     )
+    utm_reference = fields.Char(string="UTM Origin Reference", index="btree_not_null")
+
+    def _get_html_link(self, title=None):
+        self.ensure_one()
+        from markupsafe import Markup
+
+        label = title or self.display_name
+        href = f"/odoo/all-tickets/{self.id}"
+        return Markup('<a href="%s" data-oe-model="helpdesk.ticket" data-oe-id="%s">%s</a>') % (
+            href,
+            self.id,
+            label,
+        )
+
+    def _get_html_link_with_href(self, title=None):
+        self.ensure_one()
+        from markupsafe import Markup
+
+        base = self.get_base_url() if hasattr(self, "get_base_url") else ""
+        label = title or self.display_name
+        href = f"{base}/odoo/all-tickets/{self.id}"
+        return Markup('<a href="%s" data-oe-model="helpdesk.ticket" data-oe-id="%s">%s</a>') % (
+            href,
+            self.id,
+            label,
+        )
     is_partner_email_update = fields.Boolean(
         string="Partner Email Will Update",
         compute="_compute_is_partner_update",

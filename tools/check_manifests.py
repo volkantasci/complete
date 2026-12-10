@@ -73,6 +73,15 @@ COMPATIBILITY_NAMES = frozenset({
     "account_reports",  # slice 024-account-reports
     "account_reports_cash_basis",  # slice 024-account-reports
     "account_reports_spreadsheet",  # slice 024-account-reports
+    "website_helpdesk",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_helpdesk_forum",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_helpdesk_knowledge",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_helpdesk_livechat",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_helpdesk_slides",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_helpdesk_slides_forum",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_knowledge",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_documents",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_studio",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

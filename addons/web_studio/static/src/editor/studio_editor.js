@@ -4,6 +4,7 @@
 
 import { Component, onWillStart, proxy } from "@odoo/owl";
 import { rpc } from "@web/core/network/rpc";
+import { registry } from "@web/core/registry";
 import { useBus, useService } from "@web/core/utils/hooks";
 
 import { VIEW_TYPE_META } from "@web_studio/client_action/studio_icons";
@@ -34,6 +35,7 @@ export class StudioEditor extends Component {
             activeViewType: this.studio.editedViewType || null,
             activeReport: this.studio.editedReport || null,
             recordCount: 1,
+            modelMeta: { model: "res.partner", transient: false, is_abstract: false, is_concrete: true },
             canUndo: false,
             canRedo: false,
             saveStatus: "",
@@ -82,6 +84,35 @@ export class StudioEditor extends Component {
     }
 
     async _refreshModelCount() {
+        let info = {};
+        try {
+            const rows = await this.orm.searchRead(
+                "ir.model",
+                [["model", "=", this.resModel]],
+                ["model", "transient"],
+                { limit: 1 }
+            );
+            info = rows[0] || {};
+        } catch {
+            info = {};
+        }
+        const meta = {
+            model: this.resModel,
+            transient: Boolean(info.transient),
+            is_abstract: false,
+            is_auto: true,
+            is_concrete: !info.transient,
+        };
+        for (const tab of registry.category("web_studio.editor_tabs").getAll()) {
+            if (typeof tab.enrichModelMeta === "function") {
+                try {
+                    Object.assign(meta, (await tab.enrichModelMeta(this.env, this.resModel)) || {});
+                } catch {
+                    // keep default metadata
+                }
+            }
+        }
+        this.state.modelMeta = meta;
         try {
             this.state.recordCount = await this.orm.searchCount(this.resModel, []);
         } catch {
@@ -133,6 +164,21 @@ export class StudioEditor extends Component {
         }
         if (tabId === "reports") {
             this.state.activeReport = null;
+            return;
+        }
+        const tabDef = registry.category("web_studio.editor_tabs").get(tabId, null);
+        if (tabDef && typeof tabDef.action === "function") {
+            const customAct = await tabDef.action(this.env, {
+                resModel: this.resModel,
+                modelMeta: this.state.modelMeta,
+                action: this.action,
+                orm: this.orm,
+            });
+            if (customAct) {
+                this.state.sectionAction = customAct;
+                this.state.sectionActionName = customAct.name || tabDef.label || tabId;
+                await this.action.doAction(customAct);
+            }
             return;
         }
         const act = await rpc("/web_studio/get_studio_action", {

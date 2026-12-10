@@ -87,7 +87,7 @@
 
                     <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
 
-                    <div class="oe_title">
+                    <div class="oe_title" id="title">
                         <label for="name" string="Helpdesk Team"/>
                         <h1>
                             <field name="name" placeholder="e.g. Customer Care"/>
@@ -204,6 +204,56 @@
                                         <field name="alias_contact"/>
                                     </div>
                                 </div>
+                            </setting>
+                            <setting
+                                class="col-12 col-lg-6"
+                                id="livechat_channel_setting"
+                                string="Live Chat"
+                                help="Chat with site visitors directly and turn conversations into tickets"
+                            >
+                                <field name="use_website_helpdesk_livechat"/>
+                                <div class="content-group mt-2" id="livechat_channel_links" invisible="not use_website_helpdesk_livechat"/>
+                            </setting>
+                        </div>
+                    </div>
+
+                    <!-- Help Center -->
+                    <div class="o_helpdesk_settings_section" id="help_center_section">
+                        <h2 class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small">
+                            Help Center
+                        </h2>
+                        <div class="row mt16 o_settings_container" id="website_form_channel">
+                            <setting
+                                class="col-12 col-lg-6"
+                                id="website_form_setting"
+                                string="Website Form"
+                                help="Let customers open support tickets through an online web form"
+                            >
+                                <field name="use_website_helpdesk_form"/>
+                            </setting>
+                            <setting
+                                class="col-12 col-lg-6"
+                                id="website_knowledge_setting"
+                                string="Knowledge"
+                                help="Publish help articles and allow visitors to search them from your Help Center"
+                            >
+                                <field name="use_website_helpdesk_knowledge"/>
+                            </setting>
+                            <setting
+                                class="col-12 col-lg-6"
+                                id="website_forum_setting"
+                                string="Community Forum"
+                                help="Give customers a discussion forum and share ticket answers directly as posts"
+                            >
+                                <field name="use_website_helpdesk_forum"/>
+                            </setting>
+                            <setting
+                                class="col-12 col-lg-6"
+                                id="website_slides_setting"
+                                string="eLearning"
+                                help="Surface training courses and tutorial lessons inside your Help Center"
+                            >
+                                <field name="use_website_helpdesk_slides"/>
                             </setting>
                         </div>
                     </div>

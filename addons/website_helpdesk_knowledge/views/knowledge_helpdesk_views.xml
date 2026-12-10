@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_team_view_form_knowledge_bridge">
+        <field name="name" eval="'helpdesk.team.form.knowledge.bridge'"/>
+        <field name="model" eval="'helpdesk.team'"/>
+        <field ref="helpdesk.helpdesk_team_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='use_website_helpdesk_knowledge']" position="after">
+                <div class="content-group mt-2" invisible="not use_website_helpdesk_knowledge">
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="website_article_id" string="Article" class="fw-semibold"/>
+                        <field
+                            name="website_article_id"
+                            options="{'no_create': True}"
+                            domain="[('website_published', '=', True), ('is_template', '=', False)]"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

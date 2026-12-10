@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="knowledge.article" id="helpdesk_knwoledge_article_help" forcecreate="0">
+            <field name="name" eval="'Help Center Guide'"/>
+            <field name="icon" eval="'📚'"/>
+            <field name="internal_permission" eval="'write'"/>
+            <field name="is_article_visible_by_everyone" eval="True"/>
+            <field name="website_published" eval="True"/>
+            <field name="body" type="html">
+                <h1>Help Center Guide</h1>
+                <p>Organize customer-facing guides, troubleshooting steps, and policy answers under this root page.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

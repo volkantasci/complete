@@ -1,0 +1,74 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_team_view_form_forum_bridge">
+        <field name="name" eval="'helpdesk.team.form.forum.bridge'"/>
+        <field name="model" eval="'helpdesk.team'"/>
+        <field ref="helpdesk.helpdesk_team_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='use_website_helpdesk_forum']" position="after">
+                <div class="content-group mt-2" invisible="not use_website_helpdesk_forum">
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="website_forum_ids" string="Forums" class="fw-semibold"/>
+                        <field
+                            name="website_forum_ids"
+                            widget="many2many_tags"
+                            options="{'on_tag_click': 'open_form'}"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="helpdesk_ticket_view_form_forum_bridge">
+        <field name="name" eval="'helpdesk.ticket.form.forum.bridge'"/>
+        <field name="model" eval="'helpdesk.ticket'"/>
+        <field ref="helpdesk.helpdesk_ticket_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="use_website_helpdesk_forum" invisible="1"/>
+                <field name="can_share_forum" invisible="1"/>
+                <button
+                    type="object"
+                    name="action_share_ticket_on_forum"
+                    string="Share on Forum"
+                    hotkey="f"
+                    class="btn-secondary"
+                    invisible="not can_share_forum"
+                />
+            </xpath>
+            <xpath expr="//button[@name='action_open_helpdesk_ticket']" position="before">
+                <button
+                    type="object"
+                    name="action_open_forum_posts"
+                    class="oe_stat_button"
+                    icon="forum"
+                    invisible="forum_post_count == 0"
+                >
+                    <field name="forum_post_count" widget="statinfo" string="Forum Posts"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="forum_forum_view_form_helpdesk_bridge">
+        <field name="name" eval="'forum.forum.form.helpdesk.bridge'"/>
+        <field name="model" eval="'forum.forum'"/>
+        <field ref="website_forum.forum_forum_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    type="object"
+                    name="action_open_helpdesk_team"
+                    class="oe_stat_button"
+                    icon="support"
+                    groups="helpdesk.group_helpdesk_user"
+                    invisible="helpdesk_team_count == 0"
+                >
+                    <field name="helpdesk_team_count" widget="statinfo" string="Helpdesk Teams"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

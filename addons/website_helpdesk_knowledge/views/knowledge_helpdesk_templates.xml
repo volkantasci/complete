@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="knowledge_base_articles_card"
+        name="Help Center Articles Card"
+        inherit_id="website_helpdesk.knowledge_base"
+        priority="10"
+    >
+        <xpath expr="//div[@id='o_wh_cards_grid']" position="inside">
+            <div t-if="team.show_knowledge_base_article" class="col-12 col-lg-4 d-flex">
+                <div class="o_wh_kb_card w-100">
+                    <svg class="o_wh_kb_badge_svg" viewBox="0 0 68 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <polygon points="10,27 32,14 58,28 36,44" fill="#B5C4E8" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+                        <polygon points="10,27 36,44 36,49 10,32" fill="#90A4D4" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+                        <polygon points="36,44 58,28 58,33 36,49" fill="#F8FAFC" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+                        <polygon points="11,19 33,6 57,20 35,34" fill="#F5F7FA" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+                        <polygon points="11,19 35,34 35,39 11,24" fill="#E8B9A6" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+                        <polygon points="35,34 57,20 57,25 35,39" fill="#FFFFFF" stroke="#475569" stroke-width="1.4" stroke-linejoin="round"/>
+                    </svg>
+                    <h2 class="h4 fw-bold text-dark mb-2">Articles</h2>
+                    <p class="text-muted small mb-4">
+                        Explore step-by-step documentation for quick answers.
+                    </p>
+                    <div t-if="team.website_latest_articles" class="mb-4 flex-grow-1">
+                        <div
+                            class="o_wh_kb_section_label"
+                            t-out="'Favorites' if len(team.website_latest_articles) &gt;= 5 else 'Quick Links'"
+                        />
+                        <t t-foreach="team.website_latest_articles" t-as="art">
+                            <a
+                                t-att-href="art.website_url or ('/knowledge/article/%s' % art.id)"
+                                class="o_wh_quick_link"
+                                t-out="art.name"
+                            />
+                        </t>
+                    </div>
+                    <div t-else="" class="flex-grow-1"/>
+                    <a t-attf-href="#{team.website_url}/knowledge/home" class="btn o_wh_btn_sand w-100 py-2">
+                        Browse articles
+                    </a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="search_result" name="Knowledge Article Search Result Row">
+        <div class="d-flex align-items-start gap-3">
+            <span class="o_wh_result_glyph">
+                <i class="oi" data-icon="book" aria-hidden="true"/>
+            </span>
+            <div class="min-w-0 flex-grow-1">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+                    <a t-att-href="url" class="h5 mb-0 text-decoration-none o_wh_result_title">
+                        <span t-if="article.icon" class="me-1" t-out="article.icon"/>
+                        <t t-out="article.name"/>
+                    </a>
+                    <i
+                        t-if="article.is_user_favorite"
+                        class="oi oi-filled text-warning"
+                        data-icon="star"
+                        title="Favorite"
+                    />
+                </div>
+                <div class="small text-muted d-flex flex-wrap align-items-center gap-2">
+                    <span t-field="article.create_date" t-options="{'widget': 'date'}"/>
+                    <span>by <strong t-out="article.create_uid.name"/></span>
+                    <t t-if="article.parent_id">
+                        <span>|</span>
+                        <span>
+                            <span t-if="article.parent_id.icon" class="me-1" t-out="article.parent_id.icon"/>
+                            <t t-out="article.parent_id.name"/>
+                        </span>
+                    </t>
+                </div>
+            </div>
+        </div>
+    </template>
+</odoo>

@@ -1,0 +1,114 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="chatbot.script" id="chatbot_script_helpdesk_bot">
+            <field name="title" eval="'Helpdesk Bot'"/>
+        </record>
+
+        <record model="chatbot.script.step" id="hb_step_01_welcome">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="10"/>
+            <field name="step_type" eval="'text'"/>
+            <field name="message" eval="'Hello! I can route your question to the right support desk.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_02_topic">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="20"/>
+            <field name="step_type" eval="'question_selection'"/>
+            <field name="message" eval="'What type of help do you need today?'"/>
+        </record>
+        <record model="chatbot.script.answer" id="hb_ans_technical">
+            <field ref="hb_step_02_topic" name="script_step_id"/>
+            <field name="sequence" eval="1"/>
+            <field name="name" eval="'Technical question'"/>
+        </record>
+        <record model="chatbot.script.answer" id="hb_ans_billing">
+            <field ref="hb_step_02_topic" name="script_step_id"/>
+            <field name="sequence" eval="2"/>
+            <field name="name" eval="'Billing or account inquiry'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_03_tech_ack">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="30"/>
+            <field name="step_type" eval="'text'"/>
+            <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_technical')])]"/>
+            <field name="message" eval="'Got it — let us collect a couple of quick product details.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_04_serial">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="40"/>
+            <field name="step_type" eval="'free_input_single'"/>
+            <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_technical')])]"/>
+            <field name="message" eval="'Please share the product or serial number involved.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_05_serial_thanks">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="50"/>
+            <field name="step_type" eval="'text'"/>
+            <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_technical')])]"/>
+            <field name="message" eval="'Thanks — that helps our engineers diagnose faster.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_06_billing_ack">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="60"/>
+            <field name="step_type" eval="'text'"/>
+            <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_billing')])]"/>
+            <field name="message" eval="'Happy to assist with billing and account questions.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_07_has_ref">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="70"/>
+            <field name="step_type" eval="'question_selection'"/>
+            <field name="message" eval="'Do you have an existing customer reference code?'"/>
+        </record>
+        <record model="chatbot.script.answer" id="hb_ans_ref_yes">
+            <field ref="hb_step_07_has_ref" name="script_step_id"/>
+            <field name="sequence" eval="1"/>
+            <field name="name" eval="'Yes'"/>
+        </record>
+        <record model="chatbot.script.answer" id="hb_ans_ref_no">
+            <field ref="hb_step_07_has_ref" name="script_step_id"/>
+            <field name="sequence" eval="2"/>
+            <field name="name" eval="'No'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_08_ref_no_msg">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="80"/>
+            <field name="step_type" eval="'text'"/>
+            <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_ref_no')])]"/>
+            <field name="message" eval="'No problem — we can look up your account using your email.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_09_ref_input">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="90"/>
+            <field name="step_type" eval="'free_input_single'"/>
+            <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_ref_yes')])]"/>
+            <field name="message" eval="'Enter your customer reference code below.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_10_issue">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="100"/>
+            <field name="step_type" eval="'free_input_multi'"/>
+            <field name="message" eval="'Please briefly describe the issue you are experiencing.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_11_summary">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="110"/>
+            <field name="step_type" eval="'text'"/>
+            <field name="message" eval="'Great, I have noted your details for the support queue.'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_12_email">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="120"/>
+            <field name="step_type" eval="'question_email'"/>
+            <field name="message" eval="'What email address should we send updates to?'"/>
+        </record>
+        <record model="chatbot.script.step" id="hb_step_13_create_ticket">
+            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
+            <field name="sequence" eval="130"/>
+            <field name="step_type" eval="'create_ticket'"/>
+            <field name="message" eval="'All done — a ticket has been logged and confirmation is on its way.'"/>
+        </record>
+    </data>
+</odoo>
