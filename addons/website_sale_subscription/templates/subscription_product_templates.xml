@@ -76,9 +76,7 @@
             class="o_wsale_subscription_pricing_wrapper w-100"
             t-att-data-product-type="combination_info.get('product_type') or 'service'"
         >
-            <t t-if="allow_one_time">
-                <t t-call="website_sale_subscription.subscription_one_time_sale"/>
-            </t>
+            <t t-if="allow_one_time" t-call="website_sale_subscription.subscription_one_time_sale"/>
             <t t-if="allow_recurring and len(pricings) == 1 and not allow_one_time">
                 <t t-set="only_plan" t-value="pricings[0]"/>
                 <input
@@ -159,7 +157,7 @@
             <attribute name="t-attf-class">product_price {{'d-none' if combination_info['hide_price'] else ('d-block w-100' if combination_info.get('is_subscription') else 'd-inline-block')}}</attribute>
         </xpath>
         <xpath expr="//div[@name='product_price_container']" position="attributes">
-            <attribute name="t-if">not combination_info.get('is_subscription')</attribute>
+            <attribute name="t-if">not bool(combination_info.get('is_subscription'))</attribute>
         </xpath>
         <xpath expr="//div[@name='product_price_container']" position="after">
             <t
@@ -169,13 +167,9 @@
         </xpath>
     </template>
 
-    <template
-        id="subscription_product_price_boxed"
-        inherit_id="website_sale.cta_wrapper_boxed"
-        name="Hide Boxed Price Label for Subscriptions"
-    >
+    <template name="Hide Boxed Price Label for Subscriptions" inherit_id="website_sale.cta_wrapper_boxed" id="subscription_product_price_boxed">
         <xpath expr="//span[@name='o_wsale_cta_wrapper_boxed_price_label']" position="attributes">
-            <attribute name="t-if">not combination_info.get('is_subscription')</attribute>
+            <attribute name="t-if">not bool(combination_info.get('is_subscription'))</attribute>
         </xpath>
     </template>
 

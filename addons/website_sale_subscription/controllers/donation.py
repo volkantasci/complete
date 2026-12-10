@@ -1,12 +1,12 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo.addons.website_sale.controllers.donation import WebsiteSaleDonation
+from odoo.addons.website_sale.controllers import donation as ws_donation
 from odoo.http import request
 
 from ..models.product_template import DONATION_XMLID
 
 
-class WebsiteSaleSubscriptionDonation(WebsiteSaleDonation):
+class SubscriptionDonationController(ws_donation.WebsiteSaleDonation):
     def _get_extra_donation_info(self):
         extra = super()._get_extra_donation_info()
         donation_ref = self.env.ref(DONATION_XMLID, raise_if_not_found=False)

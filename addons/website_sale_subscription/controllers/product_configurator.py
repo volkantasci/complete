@@ -6,11 +6,14 @@ from odoo.addons.website_sale.controllers.product_configurator import (
 from odoo.http import request, route
 
 
-class WebsiteSaleSubscriptionProductConfigurator(WebsiteSaleProductConfiguratorController):
+class SubscriptionProductConfiguratorController(WebsiteSaleProductConfiguratorController):
     @route()
-    def website_sale_product_configurator_get_values(self, *args, **kwargs):
-        result = super().website_sale_product_configurator_get_values(*args, **kwargs)
-        if isinstance(result, dict):
-            cart = request.cart
-            result["locked_plan_id"] = cart.plan_id.id if (cart and cart.plan_id) else False
-        return result
+    def website_sale_product_configurator_get_values(self, *args, **extra_params):
+        parent_get_values = super().website_sale_product_configurator_get_values
+        payload = parent_get_values(*args, **extra_params)
+        if isinstance(payload, dict):
+            active_cart = request.cart
+            payload["locked_plan_id"] = (
+                active_cart.plan_id.id if (active_cart and active_cart.plan_id) else False
+            )
+        return payload

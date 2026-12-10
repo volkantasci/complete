@@ -4,6 +4,8 @@ from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests.common import HttpCase, tagged
 
+from ..models.product_template import _coerce_plan_id
+
 
 @tagged("post_install", "-at_install")
 class TestWebsiteSaleSubscription(HttpCase):
@@ -173,7 +175,7 @@ class TestWebsiteSaleSubscription(HttpCase):
 
         self.assertFalse(cart.order_line[0]._is_reorder_allowed())
         cart.order_line.unlink()
-        cart._verify_cart_after_update()
+        cart.with_context(skip_recheck=False)._verify_cart_after_update()
         self.assertFalse(cart.plan_id)
 
         # Buy Once isolation blocks recurring-only items
@@ -298,3 +300,123 @@ class TestWebsiteSaleSubscription(HttpCase):
         ecom_arch = self.env["sale.order"].get_view(view_id=ecom_list_id, view_type="list")["arch"]
         for fname in ("subscription_state", "recurring_total", "plan_id", "recurring_monthly"):
             self.assertIn(f'name="{fname}"', ecom_arch)
+
+    def test_consumable_max_price_formula_discount_and_locked_shop(self):
+        self.assertEqual(_coerce_plan_id(None), 0)
+        self.assertEqual(_coerce_plan_id("invalid"), 0)
+        self.assertEqual(_coerce_plan_id(str(self.plan_monthly.id)), self.plan_monthly.id)
+        self.assertEqual(_coerce_plan_id(self.plan_yearly), self.plan_yearly.id)
+
+        consu_sub_only = self.env["product.template"].create(
+            {
+                "name": "Tea Refill Crate",
+                "type": "consu",
+                "sale_ok": True,
+                "recurring_invoice": True,
+                "allow_one_time_sale": False,
+                "list_price": 40.0,
+                "website_published": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        self.env["product.pricelist.item"].create(
+            [
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": consu_sub_only.id,
+                    "plan_id": self.plan_monthly.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 40.0,
+                },
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": consu_sub_only.id,
+                    "plan_id": self.plan_yearly.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 30.0,
+                },
+            ]
+        )
+        consu_info = self.make_jsonrpc_request(
+            "/website_sale/get_combination_info",
+            {
+                "product_template_id": consu_sub_only.id,
+                "product_id": consu_sub_only.product_variant_id.id,
+                "combination": [],
+                "add_qty": 1,
+            },
+        )
+        consu_rows = {row["plan_id"]: row for row in consu_info["pricings"]}
+        self.assertFalse(consu_info["allow_one_time_sale"])
+        self.assertEqual(consu_rows[self.plan_yearly.id]["discounted_price"], 25)
+        self.assertEqual(consu_rows[self.plan_monthly.id]["discounted_price"], 0)
+
+        promo_sub = self.env["product.template"].create(
+            {
+                "name": "Promo Cloud Node",
+                "type": "service",
+                "sale_ok": True,
+                "recurring_invoice": True,
+                "list_price": 100.0,
+                "website_published": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        self.env["product.pricelist.item"].create(
+            {
+                "pricelist_id": False,
+                "applied_on": "1_product",
+                "product_tmpl_id": promo_sub.id,
+                "plan_id": self.plan_monthly.id,
+                "compute_price": "discount",
+                "base": "list_price",
+                "price_discount": 20.0,
+            }
+        )
+        promo_info = self.make_jsonrpc_request(
+            "/website_sale/get_combination_info",
+            {
+                "product_template_id": promo_sub.id,
+                "product_id": promo_sub.product_variant_id.id,
+                "combination": [],
+                "add_qty": 1,
+            },
+        )
+        self.assertEqual(len(promo_info["pricings"]), 1)
+        self.assertAlmostEqual(promo_info["pricings"][0]["price"], 80.0, places=2)
+        self.assertEqual(promo_info["pricings"][0]["discounted_price"], 20)
+
+        single_resp = self.url_open(f"/shop/{self.quarterly_sub.id}")
+        self.assertEqual(single_resp.status_code, 200)
+        self.assertIn("o_sub_single_plan_heading", single_resp.text)
+
+        self.make_jsonrpc_request(
+            "/shop/cart/add",
+            {
+                "product_template_id": self.service_sub.id,
+                "product_id": self.service_sub.product_variant_id.id,
+                "quantity": 1,
+                "plan_id": self.plan_monthly.id,
+            },
+        )
+        shop_resp = self.url_open("/shop")
+        self.assertEqual(shop_resp.status_code, 200)
+        incompat_resp = self.url_open(f"/shop/{self.quarterly_sub.id}")
+        self.assertEqual(incompat_resp.status_code, 200)
+        self.assertIn("o_sub_incompatible_alert", incompat_resp.text)
+
+        rec_tmpl = self.env.ref("website_sale_subscription.product_recurring_donation")
+        donation_order = self.env["sale.order"].create(
+            {"partner_id": self.partner.id, "website_id": self.website.id}
+        )
+        donation_line = self.env["sale.order.line"].create(
+            {
+                "order_id": donation_order.id,
+                "product_id": rec_tmpl.product_variant_id.id,
+                "product_uom_qty": 1.0,
+                "price_unit": 25.0,
+            }
+        )
+        self.assertAlmostEqual(donation_line._get_pricelist_price(), 25.0, places=2)

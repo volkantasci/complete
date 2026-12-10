@@ -8,8 +8,8 @@
             aria-label="Donation frequency"
         >
             <option value="">Once</option>
-            <t t-foreach="plans" t-as="plan" t-key="plan.id">
-                <option t-att-value="plan.id" t-out="plan.name"/>
+            <t t-foreach="plans" t-as="cycle" t-key="cycle.id">
+                <option t-out="cycle.name" t-att-value="cycle.id"/>
             </t>
         </select>
     </t>
