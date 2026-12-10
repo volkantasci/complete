@@ -89,3 +89,15 @@ class PlmProductTemplate(models.Model):
             "view_mode": "list,kanban,form",
             "domain": [("id", "in", version_products.ids)],
         }
+
+
+class ProductProduct(models.Model):
+    _inherit = "product.product"
+
+    def mrp_eco_action_product_tmpl(self) -> dict:
+        self.ensure_one()
+        return self.product_tmpl_id.mrp_eco_action_product_tmpl()
+
+    def action_open_product_versions(self) -> dict:
+        self.ensure_one()
+        return self.product_tmpl_id.action_open_product_versions()
