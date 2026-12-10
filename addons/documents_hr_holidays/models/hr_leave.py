@@ -27,10 +27,10 @@ class HubHrLeave(models.Model):
             emp._generate_employee_documents_folders()
         return bool(emp.hr_employee_folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         return self.sudo().employee_id.hr_employee_folder_id
 
-    def _get_document_partner(self):
+    def _get_document_partner(self) -> object:
         return self.sudo().employee_id.work_contact_id
 
     def _get_document_vals_access_rights(self) -> dict:

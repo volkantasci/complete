@@ -40,13 +40,15 @@ class TestDocumentsSign(TransactionCase):
         with self.assertRaises(ValidationError):
             self.sign_folder.write({"company_id": self.env.company.id})
 
-        for xmlid in (
-            "documents.document_admin_folder",
-            "documents.document_inbox_folder",
-            "documents_sign.document_sign_folder",
-            "documents.document_legal_folder",
-            "documents.document_finance_folder",
-        ):
+        expected_roots = (
+            ("documents", "document_admin_folder"),
+            ("documents", "document_inbox_folder"),
+            ("documents_sign", "document_sign_folder"),
+            ("documents", "document_legal_folder"),
+            ("documents", "document_finance_folder"),
+        )
+        for mod_name, rec_name in expected_roots:
+            xmlid = f"{mod_name}.{rec_name}"
             folder = self.env.ref(xmlid, raise_if_not_found=False)
             if folder:
                 self.assertIn(self.sign_action, folder.pinned_action_ids, msg=xmlid)

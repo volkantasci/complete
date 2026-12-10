@@ -1,28 +1,31 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 
 class HubProductCompany(models.Model):
     _inherit = "res.company"
 
-    documents_product_settings = fields.Boolean(
+    documents_product_settings = of.Boolean(
         string="Centralize Product Files",
         default=False,
     )
-    product_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    product_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Products Workspace",
         check_company=True,
         compute="_compute_product_folder_id",
         store=True,
         readonly=False,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
         default=lambda self: self.env.ref(
             "documents.document_products_folder", raise_if_not_found=False
         ),
     )
-    product_tag_ids = fields.Many2many(
+    product_tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="product_tags_table",
         column1="company_id",
@@ -52,17 +55,17 @@ class HubProductCompany(models.Model):
 class HubProductConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    documents_product_settings = fields.Boolean(
+    documents_product_settings = of.Boolean(
         related="company_id.documents_product_settings",
         readonly=False,
         string="Product",
     )
-    product_folder_id = fields.Many2one(
+    product_folder_id = of.Many2one(
         related="company_id.product_folder_id",
         readonly=False,
         string="Product Documents Folder",
     )
-    product_tag_ids = fields.Many2many(
+    product_tag_ids = of.Many2many(
         related="company_id.product_tag_ids",
         readonly=False,
         string="Product Documents Tags",

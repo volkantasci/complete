@@ -1,7 +1,10 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import Command, api, fields, models
+from odoo import Command, api, models
+from odoo import fields as of
 from odoo.exceptions import ValidationError
+
+_DOC_MODEL = "documents.document"
 
 
 def _internal_access_for_visibility(privacy: str | bool) -> str:
@@ -10,7 +13,7 @@ def _internal_access_for_visibility(privacy: str | bool) -> str:
 
 def _clone_folder_tree(env, src_folder, dest_parent, src_project, dest_project):
     """Deep-copy a project folder subtree and re-link files referencing src_project."""
-    Doc = env["documents.document"].sudo().with_context(no_document=True, documents_skip_audit=True)
+    Doc = env[_DOC_MODEL].sudo().with_context(no_document=True, documents_skip_audit=True)
     Att = env["ir.attachment"].sudo().with_context(no_document=True)
     cloned_root = Doc.create(
         {
@@ -87,8 +90,8 @@ class HubProject(models.Model):
 
     _documents_record_folder_field_name = "documents_folder_id"
 
-    documents_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    documents_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Documents Folder",
         copy=False,
         index="btree_not_null",
@@ -98,13 +101,13 @@ class HubProject(models.Model):
         ),
         help="Workspace folder used to organize files for this project and all of its tasks.",
     )
-    document_count = fields.Integer(string="Documents", compute="_compute_document_count")
-    document_ids = fields.One2many(
-        comodel_name="documents.document",
+    document_count = of.Integer(string="Documents", compute="_compute_document_count")
+    document_ids = of.One2many(
+        comodel_name=_DOC_MODEL,
         string="Project Documents",
         compute="_compute_document_ids",
     )
-    documents_folder_user_permission = fields.Selection(
+    documents_folder_user_permission = of.Selection(
         related="documents_folder_id.user_permission",
         string="Folder Permission",
     )
@@ -138,12 +141,12 @@ class HubProject(models.Model):
         return [("type", "!=", "folder"), ("active", "=", True)] + branches
 
     def _compute_document_ids(self) -> None:
-        Doc = self.env["documents.document"]
+        Doc = self.env[_DOC_MODEL]
         for proj in self:
             proj.document_ids = Doc.search(proj._get_documents_domain()) if proj.id else Doc
 
     def _compute_document_count(self) -> None:
-        Doc = self.env["documents.document"]
+        Doc = self.env[_DOC_MODEL]
         for proj in self:
             proj.document_count = Doc.search_count(proj._get_documents_domain()) if proj.id else 0
 
@@ -151,10 +154,10 @@ class HubProject(models.Model):
         self.ensure_one()
         return bool(self.sudo().documents_folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         return self.sudo().documents_folder_id
 
-    def _get_document_partner(self):
+    def _get_document_partner(self) -> object:
         return self.partner_id
 
     def _get_document_vals_access_rights(self) -> dict:
@@ -167,7 +170,7 @@ class HubProject(models.Model):
         }
 
     def _sync_project_folder_permissions(self, removed_partner_ids: set[int] | None = None) -> None:
-        Doc = self.env["documents.document"].sudo().with_context(no_document=True)
+        Doc = self.env[_DOC_MODEL].sudo().with_context(no_document=True)
         Access = self.env["documents.access"].sudo()
         for proj in self.sudo():
             folder = proj.documents_folder_id
@@ -197,15 +200,18 @@ class HubProject(models.Model):
                         ).unlink()
 
     def _create_missing_folders(self) -> None:
-        Doc = (
-            self.env["documents.document"]
-            .sudo()
-            .with_context(documents_skip_audit=True, no_document=True)
-        )
+        Doc = self.env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True, no_document=True)
         root_default = self.env.ref(
             "documents_project.document_project_folder", raise_if_not_found=False
         )
-        for proj in self.sudo().filtered(lambda p: not p.documents_folder_id):
+        targets = (
+            self.sudo().filtered(lambda p: not p.documents_folder_id)
+            if self
+            else self.sudo()
+            .with_context(active_test=False)
+            .search([("documents_folder_id", "=", False)])
+        )
+        for proj in targets:
             parent = (
                 proj.company_id.documents_project_folder_id
                 if proj.company_id and proj.company_id.documents_project_folder_id
@@ -277,7 +283,7 @@ class HubProject(models.Model):
             if folder and len(folder.project_ids.with_context(active_test=False)) == 1:
                 folder.with_context(no_document=True).write({"name": vals["name"]})
         if "documents_folder_id" in vals:
-            Doc = self.env["documents.document"].sudo().with_context(no_document=True)
+            Doc = self.env[_DOC_MODEL].sudo().with_context(no_document=True)
             for proj in self.sudo():
                 old_f = prev_folders.get(proj.id)
                 new_f = proj.documents_folder_id
@@ -359,10 +365,10 @@ class HubProjectTask(models.Model):
         self.ensure_one()
         return bool(self.sudo().project_id.documents_folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         return self.sudo().project_id.documents_folder_id
 
-    def _get_document_partner(self):
+    def _get_document_partner(self) -> object:
         return self.partner_id or self.project_id.partner_id
 
     def _get_document_vals_access_rights(self) -> dict:

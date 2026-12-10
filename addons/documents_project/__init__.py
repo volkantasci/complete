@@ -11,4 +11,11 @@ def _documents_project_post_init(env) -> None:
         if companies:
             companies.write({"documents_project_folder_id": root.id})
     env["documents.tag"].sudo()._ensure_documents_project_tags_exist()
-    env["project.project"].sudo().with_context(active_test=False)._create_missing_folders()
+    unassigned = (
+        env["project.project"]
+        .sudo()
+        .with_context(active_test=False)
+        .search([("documents_folder_id", "=", False)])
+    )
+    if unassigned:
+        unassigned._create_missing_folders()

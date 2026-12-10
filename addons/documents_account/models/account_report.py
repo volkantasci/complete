@@ -1,7 +1,10 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import Command, fields, models
+from odoo import Command, models
+from odoo import fields as of
 from odoo.exceptions import UserError
+
+_DOC_MODEL = "documents.document"
 
 
 class HubAccountReport(models.Model):
@@ -62,18 +65,18 @@ class HubAccountReport(models.Model):
 class HubAccountReportExportWizard(models.TransientModel):
     _inherit = "account_reports.export.wizard"
 
-    folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Folder",
         required=True,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
         default=lambda self: (
             self.env.company.account_folder_id
             or self.env.ref("documents.document_finance_folder", raise_if_not_found=False)
         ),
         help="Destination workspace folder where the generated report files will be stored.",
     )
-    tag_ids = fields.Many2many(
+    tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="export_wiz_document_tag_rel",
         column1="wizard_id",
@@ -90,7 +93,7 @@ class HubAccountReportExportWizard(models.TransientModel):
             raise UserError(self.env._("Select at least one format to export into Documents."))
         payloads = self._get_attachments_to_save()
         Attachment = self.env["ir.attachment"].with_context(no_document=True)
-        Document = self.env["documents.document"].with_context(no_document=True)
+        Document = self.env[_DOC_MODEL].with_context(no_document=True)
         created_docs = Document
         for item in payloads:
             folder_id = item.pop("folder_id", self.folder_id.id)
@@ -112,7 +115,7 @@ class HubAccountReportExportWizard(models.TransientModel):
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Documents"),
-            "res_model": "documents.document",
+            "res_model": _DOC_MODEL,
             "view_mode": "kanban,list,activity",
             "views": [(False, "kanban"), (False, "list"), (False, "activity")],
             "domain": domain,

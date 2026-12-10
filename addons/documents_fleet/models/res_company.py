@@ -1,25 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 
 class HubFleetCompany(models.Model):
     _inherit = "res.company"
 
-    documents_fleet_settings = fields.Boolean(
+    documents_fleet_settings = of.Boolean(
         string="Centralize Fleet Files",
         default=True,
     )
-    documents_fleet_folder = fields.Many2one(
-        comodel_name="documents.document",
+    documents_fleet_folder = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Fleet Workspace",
         check_company=True,
         compute="_compute_documents_fleet_folder",
         store=True,
         readonly=False,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
     )
-    documents_fleet_tags = fields.Many2many(
+    documents_fleet_tags = of.Many2many(
         comodel_name="documents.tag",
         relation="documents_fleet_tags_table",
         column1="company_id",
@@ -47,17 +50,17 @@ class HubFleetCompany(models.Model):
 class HubFleetConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    documents_fleet_settings = fields.Boolean(
+    documents_fleet_settings = of.Boolean(
         related="company_id.documents_fleet_settings",
         readonly=False,
         string="Fleet",
     )
-    documents_fleet_folder = fields.Many2one(
+    documents_fleet_folder = of.Many2one(
         related="company_id.documents_fleet_folder",
         readonly=False,
         string="Fleet Documents Folder",
     )
-    documents_fleet_tags = fields.Many2many(
+    documents_fleet_tags = of.Many2many(
         related="company_id.documents_fleet_tags",
         readonly=False,
         string="Fleet Documents Tags",

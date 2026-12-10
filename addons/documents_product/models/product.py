@@ -16,7 +16,7 @@ class HubProductTemplate(models.Model):
         company = _effective_product_company(self)
         return bool(company.documents_product_settings and company.product_folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         return _effective_product_company(self).product_folder_id
 
     def _get_document_tags(self):
@@ -35,7 +35,7 @@ class HubProductProduct(models.Model):
         company = _effective_product_company(self)
         return bool(company.documents_product_settings and company.product_folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         return _effective_product_company(self).product_folder_id
 
     def _get_document_tags(self):

@@ -46,7 +46,7 @@ class TestHubDocumentsApprovals(TransactionCase):
         doc = self.env["documents.document"].search([("attachment_id", "=", att.id)], limit=1)
         self.assertTrue(doc)
         self.assertEqual(doc.folder_id, folder)
-        self.assertEqual(doc.access_internal, "none")
+        self.assertEqual((doc.access_internal, doc.access_via_link), ("none", "view"))
         self.assertEqual(doc.access_via_link, "view")
         self.assertFalse(doc.is_access_via_link_hidden)
         owner_grant = doc.access_ids.filtered(lambda a: a.partner_id == requester.partner_id)

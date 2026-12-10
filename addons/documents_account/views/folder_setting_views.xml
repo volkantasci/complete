@@ -3,7 +3,7 @@
 <odoo>
     <record model="ir.ui.view" id="documents_folder_setting_view_list">
         <field name="name">complete.documents.account.folder.setting.list</field>
-        <field name="model">documents.account.folder.setting</field>
+        <field eval="'documents.account.folder.setting'" name="model"/>
         <field name="arch" type="xml">
             <list editable="bottom" string="Journals to synchronize">
                 <field name="company_account_folder_id" column_invisible="1"/>
@@ -17,7 +17,7 @@
 
     <record model="ir.ui.view" id="documents_folder_setting_view_form">
         <field name="name">complete.documents.account.folder.setting.form</field>
-        <field name="model">documents.account.folder.setting</field>
+        <field eval="'documents.account.folder.setting'" name="model"/>
         <field name="arch" type="xml">
             <form string="Journal Sync Mapping">
                 <sheet>
@@ -26,7 +26,7 @@
                         <field name="company_id" groups="base.group_multi_company"/>
                         <field name="journal_id" options="{'no_create': True}"/>
                         <field name="folder_id"/>
-                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        <field options="{'color_field': 'color'}" widget="many2many_tags" name="tag_ids"/>
                     </group>
                 </sheet>
             </form>

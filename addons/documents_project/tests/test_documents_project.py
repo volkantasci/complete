@@ -167,3 +167,41 @@ class TestDocumentsProject(TransactionCase):
             self.env["documents.document"].with_context(active_test=False).browse(old_folder_id)
         )
         self.assertFalse(archived.active)
+
+    def test_post_init_provisions_folders_for_preexisting_projects(self) -> None:
+        from odoo.addons.documents_project import _documents_project_post_init
+
+        proj_env = self.env["project.project"].with_context(no_create_folder=True)
+        legacy_active = proj_env.create({"name": "Legacy Grid Migration"})
+        legacy_archived = proj_env.create({"name": "Legacy Substation Audit", "active": False})
+        self.assertFalse(legacy_active.documents_folder_id)
+        self.assertFalse(legacy_archived.documents_folder_id)
+
+        _documents_project_post_init(self.env)
+        legacy_active.invalidate_recordset(["documents_folder_id"])
+        legacy_archived.invalidate_recordset(["documents_folder_id"])
+        expected_parent = self.env.company.documents_project_folder_id
+        self.assertEqual(legacy_active.documents_folder_id.folder_id, expected_parent)
+        self.assertEqual(legacy_archived.documents_folder_id.folder_id, expected_parent)
+        for pinned in self.root_folder.pinned_action_ids:
+            self.assertIn(pinned, legacy_active.documents_folder_id.pinned_action_ids)
+
+        att = self.env["ir.attachment"].create(
+            {
+                "name": "legacy_blueprint.pdf",
+                "raw": PLAN_PDF,
+                "mimetype": "application/pdf",
+                "res_model": "project.project",
+                "res_id": legacy_active.id,
+            }
+        )
+        synced = self.env["documents.document"].search([("attachment_id", "=", att.id)])
+        self.assertEqual(synced.folder_id, legacy_active.documents_folder_id)
+        legacy_active.invalidate_recordset(["document_count"])
+        self.assertEqual(legacy_active.document_count, 1)
+
+        second_legacy = proj_env.create({"name": "Legacy Pipeline Retrofit"})
+        self.assertFalse(second_legacy.documents_folder_id)
+        self.env["project.project"]._create_missing_folders()
+        second_legacy.invalidate_recordset(["documents_folder_id"])
+        self.assertEqual(second_legacy.documents_folder_id.folder_id, expected_parent)

@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import Command, models
 
+_DOC_MODEL = "documents.document"
+
 
 class HubPeppolEdiProxyUser(models.Model):
     _inherit = "account_edi_proxy_client.user"
@@ -31,7 +33,7 @@ class HubPeppolEdiProxyUser(models.Model):
             "tag_ids": [Command.set(company.documents_account_peppol_tag_ids.ids)],
         }
         created_doc = (
-            self.env["documents.document"]
+            self.env[_DOC_MODEL]
             .sudo()
             .with_context(no_document=True, documents_skip_audit=True)
             .create(doc_vals)

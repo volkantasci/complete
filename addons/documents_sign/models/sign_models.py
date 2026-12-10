@@ -1,11 +1,14 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 
 def _grant_completed_sign_access(sign_request, primary_partner=None) -> None:
     """Archive access rights without downgrading existing edit grants and assign signer contact."""
-    Doc = sign_request.env["documents.document"].sudo().with_context(no_document=True)
+    Doc = sign_request.env[_DOC_MODEL].sudo().with_context(no_document=True)
     Access = sign_request.env["documents.access"].sudo()
     docs = Doc.search(
         [
@@ -34,24 +37,24 @@ def _grant_completed_sign_access(sign_request, primary_partner=None) -> None:
 class HubSignTemplate(models.Model):
     _inherit = "sign.template"
 
-    folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Documents folder",
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
         default=lambda self: self.env.ref(
             "documents_sign.document_sign_folder", raise_if_not_found=False
         ),
         help="Workspace folder where completed signed copies and certificates will be archived.",
     )
-    documents_tag_ids = fields.Many2many(
+    documents_tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="sign_template_documents_tag_rel",
         column1="template_id",
         column2="tag_id",
         string="Documents tags",
     )
-    source_document_ids = fields.Many2many(
-        comodel_name="documents.document",
+    source_document_ids = of.Many2many(
+        comodel_name=_DOC_MODEL,
         relation="sign_template_source_doc_rel",
         column1="template_id",
         column2="document_id",
@@ -98,8 +101,8 @@ class HubSignRequest(models.Model):
     @api.model
     def _selection_reference_doc(self):
         choices = list(super()._selection_reference_doc())
-        if not any(pair[0] == "documents.document" for pair in choices):
-            choices.append(("documents.document", self.env._("Document")))
+        if not any(pair[0] == _DOC_MODEL for pair in choices):
+            choices.append((_DOC_MODEL, self.env._("Document")))
         return choices
 
     @api.model_create_multi
@@ -126,13 +129,13 @@ class HubSignRequest(models.Model):
         self.ensure_one()
         return bool(self.sudo().template_id.folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         return self.sudo().template_id.folder_id
 
     def _get_document_tags(self):
         return self.sudo().template_id.documents_tag_ids
 
-    def _get_document_partner(self):
+    def _get_document_partner(self) -> object:
         return self.sudo().request_item_ids[:1].partner_id
 
     def _get_document_members(self) -> dict:
@@ -148,7 +151,7 @@ class HubSignRequest(models.Model):
     def _get_linked_record_action(self):
         self.ensure_one()
         ref = self.reference_doc
-        if ref and ref.exists() and ref._name == "documents.document":
+        if ref and ref.exists() and ref._name == _DOC_MODEL:
             return {
                 "type": "ir.actions.act_url",
                 "url": f"/odoo/documents/{ref.access_token}",
@@ -157,7 +160,7 @@ class HubSignRequest(models.Model):
         parent_action = super()._get_linked_record_action()
         return parent_action
 
-    def _generate_completed_documents(self):
+    def _generate_completed_documents(self) -> object:
         self.ensure_one()
         attachments = super(
             HubSignRequest, self.with_context(no_document=False)
@@ -176,7 +179,8 @@ class HubSignRequest(models.Model):
 
 
 class HubSignRequestItem(models.Model):
-    _inherit = "sign.request.item"
+    _SIGN_ITEM_MODEL = "sign.request.item"
+    _inherit = _SIGN_ITEM_MODEL
 
     def _sign(self, signature_values, frame_values=None):
         outcome = super()._sign(signature_values, frame_values=frame_values)
@@ -187,10 +191,11 @@ class HubSignRequestItem(models.Model):
 
 
 class HubSignSendRequestWizard(models.TransientModel):
-    _inherit = "sign.send.request"
+    _SIGN_SEND_MODEL = "sign.send.request"
+    _inherit = _SIGN_SEND_MODEL
 
-    document_attachment_ids = fields.Many2many(
-        comodel_name="documents.document",
+    document_attachment_ids = of.Many2many(
+        comodel_name=_DOC_MODEL,
         relation="sign_send_request_document_rel",
         column1="wizard_id",
         column2="document_id",

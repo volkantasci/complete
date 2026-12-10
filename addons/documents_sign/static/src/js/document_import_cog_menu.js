@@ -8,41 +8,44 @@ import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 import { STATIC_ACTIONS_GROUP_NUMBER } from "@web/search/action_menus/action_menus";
 
-const ELIGIBLE_SIGN_MODELS = new Set(["sign.request", "sign.template"]);
+const SIGN_TARGET_MODELS = new Set(["sign.request", "sign.template"]);
+const IMPORT_WIZARD_MODEL = "sign.import.documents";
 
-export class DocumentImportCogMenu extends Component {
-    static template = "documents_sign.DocumentImportCogMenu";
+export class DocumentsPdfImportMenu extends Component {
+    static template = "documents_sign.DocumentsPdfImportMenu";
     static components = { DropdownItem };
 
     setup() {
-        this.actionService = useService("action");
+        this.action = useService("action");
     }
 
-    async onSelectImport() {
-        await this.actionService.doAction({
+    async triggerImportDialog() {
+        const modalTitle = _t("Import from Documents");
+        await this.action.doAction({
             type: "ir.actions.act_window",
-            name: _t("Import from Documents"),
-            res_model: "sign.import.documents",
             view_mode: "form",
-            views: [[false, "form"]],
             target: "new",
+            name: modalTitle,
+            res_model: IMPORT_WIZARD_MODEL,
+            views: [[false, "form"]],
         });
     }
 }
 
-const importCogEntry = {
-    Component: DocumentImportCogMenu,
+const pdfImportCogDescriptor = {
+    Component: DocumentsPdfImportMenu,
     groupNumber: STATIC_ACTIONS_GROUP_NUMBER,
-    isDisplayed: async ({ config, searchModel }) => {
-        const ui = useService("ui");
-        if (ui.isSmall || config.viewType === "form") {
+    isDisplayed: async (env) => {
+        const uiState = useService("ui");
+        const modelName = env.searchModel?.resModel;
+        if (uiState.isSmall || env.config.viewType === "form" || !SIGN_TARGET_MODELS.has(modelName)) {
             return false;
         }
-        if (!searchModel || !ELIGIBLE_SIGN_MODELS.has(searchModel.resModel)) {
-            return false;
-        }
-        return await user.hasGroup("documents.group_documents_user");
+        const allowed = await user.hasGroup("documents.group_documents_user");
+        return Boolean(allowed);
     },
 };
 
-registry.category("cogMenu").add("document-import-cog-menu", importCogEntry, { sequence: 15 });
+registry
+    .category("cogMenu")
+    .add("document-import-cog-menu", pdfImportCogDescriptor, { sequence: 15 });

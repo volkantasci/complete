@@ -1,8 +1,11 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import Command, api, fields, models
+from odoo import Command, api, models
+from odoo import fields as of
 
 from .documents_document import extract_embedded_pdf_bytes
+
+_DOC_MODEL = "documents.document"
 
 
 def _is_bank_statement_syncable(attachment) -> bool:
@@ -24,13 +27,13 @@ def _is_xml_attachment(attachment) -> bool:
 class HubAccountMove(models.Model):
     _inherit = "account.move"
 
-    suspense_statement_line_id = fields.Many2one(
+    suspense_statement_line_id = of.Many2one(
         comodel_name="account.bank.statement.line",
         string="Suspense Statement Line",
         index="btree_not_null",
         copy=False,
     )
-    has_documents = fields.Boolean(
+    has_documents = of.Boolean(
         string="Has Linked Documents",
         compute="_compute_has_documents",
     )
@@ -39,7 +42,7 @@ class HubAccountMove(models.Model):
         if not self.ids:
             self.has_documents = False
             return
-        grouped = self.env["documents.document"]._read_group(
+        grouped = self.env[_DOC_MODEL]._read_group(
             domain=[
                 ("res_model", "=", "account.move"),
                 ("res_id", "in", self.ids),
@@ -52,13 +55,13 @@ class HubAccountMove(models.Model):
         for move in self:
             move.has_documents = move.id in present_ids
 
-    def _get_document_for_attachments(self, attachment_ids):
+    def _get_document_for_attachments(self, attachment_ids) -> object:
         self.ensure_one()
         ids = attachment_ids.ids if hasattr(attachment_ids, "ids") else list(attachment_ids or [])
         if not ids:
-            return self.env["documents.document"]
+            return self.env[_DOC_MODEL]
         return (
-            self.env["documents.document"]
+            self.env[_DOC_MODEL]
             .sudo()
             .search(
                 [
@@ -69,9 +72,7 @@ class HubAccountMove(models.Model):
         )
 
     def _sync_partner_on_document(self) -> None:
-        Doc = (
-            self.env["documents.document"].sudo().with_context(documents_account_bypass_guard=True)
-        )
+        Doc = self.env[_DOC_MODEL].sudo().with_context(documents_account_bypass_guard=True)
         for move in self:
             linked = Doc.search(
                 [
@@ -95,9 +96,7 @@ class HubAccountMove(models.Model):
         outcome = super().write(vals)
         if not should_sync:
             return outcome
-        Doc = (
-            self.env["documents.document"].sudo().with_context(documents_account_bypass_guard=True)
-        )
+        Doc = self.env[_DOC_MODEL].sudo().with_context(documents_account_bypass_guard=True)
         for move in self:
             if "message_main_attachment_id" in vals and move.message_main_attachment_id:
                 old_att = prev_main_atts.get(move.id)
@@ -189,7 +188,7 @@ class HubAccountMove(models.Model):
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Documents"),
-            "res_model": "documents.document",
+            "res_model": _DOC_MODEL,
             "view_mode": "kanban,list,activity",
             "views": [(False, "kanban"), (False, "list"), (False, "activity")],
             "domain": [
@@ -258,10 +257,10 @@ class HubAccountAttachment(models.Model):
             write_vals
         )
 
-    def _account_update_or_create_documents(self, record, old_journal=None):
+    def _account_update_or_create_documents(self, record, old_journal=None) -> object:
         """Link, move, and tag Documents matching self for an account.move or bank statement."""
         Doc = (
-            self.env["documents.document"]
+            self.env[_DOC_MODEL]
             .sudo()
             .with_context(documents_account_bypass_guard=True, no_document=True)
         )

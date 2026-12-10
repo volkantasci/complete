@@ -36,6 +36,6 @@ class TestHubDocumentsHrHolidays(TransactionCase):
         doc = self.env["documents.document"].search([("attachment_id", "=", att.id)], limit=1)
         self.assertTrue(doc)
         self.assertEqual(doc.folder_id, emp.hr_employee_folder_id)
-        self.assertEqual(doc.access_internal, "none")
+        self.assertEqual((doc.access_internal, doc.access_via_link), ("none", "none"))
         self.assertIn(leave.id, emp._get_linked_records().get("hr.leave", set()))
         self.assertEqual(emp._get_document_counts()[emp.id], base_count + 1)

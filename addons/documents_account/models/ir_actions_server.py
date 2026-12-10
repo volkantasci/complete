@@ -2,8 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import ast
 
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
 from odoo.exceptions import ValidationError
+
+_DOC_MODEL = "documents.document"
 
 _ACCOUNT_CREATE_CHOICES = [
     ("account.move.in_invoice", "Vendor Bill"),
@@ -47,25 +50,25 @@ def _parse_id_list(raw_val) -> list[int]:
 class HubAccountServerAction(models.Model):
     _inherit = "ir.actions.server"
 
-    state = fields.Selection(
+    state = of.Selection(
         selection_add=[("documents_account_record_create", "New Journal Entry")],
         ondelete={"documents_account_record_create": "cascade"},
     )
-    documents_account_create_model = fields.Selection(
+    documents_account_create_model = of.Selection(
         selection=_ACCOUNT_CREATE_CHOICES,
         string="Create Record",
         default="account.move.in_invoice",
     )
-    documents_account_move_type = fields.Char(
+    documents_account_move_type = of.Char(
         string="Derived Move Type",
         compute="_compute_documents_account_move_type",
     )
-    documents_account_suitable_journal_ids = fields.Many2many(
+    documents_account_suitable_journal_ids = of.Many2many(
         comodel_name="account.journal",
         string="Eligible Journals",
         compute="_compute_documents_account_suitable_journal_ids",
     )
-    documents_account_journal_id = fields.Many2one(
+    documents_account_journal_id = of.Many2one(
         comodel_name="account.journal",
         string="Journal",
         compute="_compute_documents_account_journal_id",
@@ -74,14 +77,14 @@ class HubAccountServerAction(models.Model):
         domain="[('id', 'in', documents_account_suitable_journal_ids)]",
         ondelete="set null",
     )
-    documents_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    documents_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Move to Folder",
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
         compute="_compute_documents_child_helpers",
         inverse="_inverse_documents_folder_id",
     )
-    documents_add_tag_ids = fields.Many2many(
+    documents_add_tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="documents_srv_act_add_tag_rel",
         column1="action_id",
@@ -90,7 +93,7 @@ class HubAccountServerAction(models.Model):
         compute="_compute_documents_child_helpers",
         inverse="_inverse_documents_tag_updates",
     )
-    documents_remove_tag_ids = fields.Many2many(
+    documents_remove_tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="documents_srv_act_remove_tag_rel",
         column1="action_id",
@@ -139,7 +142,7 @@ class HubAccountServerAction(models.Model):
         "child_ids.update_m2m_operation",
     )
     def _compute_documents_child_helpers(self) -> None:
-        Doc = self.env["documents.document"]
+        Doc = self.env[_DOC_MODEL]
         Tag = self.env["documents.tag"]
         for act in self:
             target_folder = Doc
@@ -148,7 +151,7 @@ class HubAccountServerAction(models.Model):
             for child in act.child_ids.filtered(lambda c: c.state == "object_write"):
                 fname = child.update_field_id.name
                 if fname == "folder_id":
-                    if child.resource_ref and child.resource_ref._name == "documents.document":
+                    if child.resource_ref and child.resource_ref._name == _DOC_MODEL:
                         target_folder = child.resource_ref
                     else:
                         parsed = _parse_id_list(child.value)
@@ -167,7 +170,7 @@ class HubAccountServerAction(models.Model):
         return (
             self.env["ir.model.fields"]
             .sudo()
-            .search([("model", "=", "documents.document"), ("name", "=", field_name)], limit=1)
+            .search([("model", "=", _DOC_MODEL), ("name", "=", field_name)], limit=1)
         )
 
     def _inverse_documents_folder_id(self) -> None:
@@ -244,7 +247,7 @@ class HubAccountServerAction(models.Model):
     @api.constrains("state", "model_id", "child_ids")
     def _check_documents_account_action_config(self) -> None:
         for act in self.filtered(lambda a: a.state == "documents_account_record_create"):
-            if act.model_id.model != "documents.document":
+            if act.model_id.model != _DOC_MODEL:
                 raise ValidationError(
                     self.env._("The 'New Journal Entry' server action can only target Documents.")
                 )
@@ -277,14 +280,14 @@ class HubAccountServerAction(models.Model):
                     self.env._("The same tag cannot appear in both Add Tags and Remove Tags.")
                 )
 
-    def _run_action_documents_account_record_create_multi(self, eval_context=None):
+    def _run_action_documents_account_record_create_multi(self, eval_context=None) -> object:
         self.ensure_one()
         records = (eval_context or {}).get("records")
         if not records:
             active_ids = self.env.context.get("active_ids") or (
                 [self.env.context["active_id"]] if self.env.context.get("active_id") else []
             )
-            records = self.env["documents.document"].browse(active_ids).exists()
+            records = self.env[_DOC_MODEL].browse(active_ids).exists()
         if not records:
             return False
         journal = self.documents_account_journal_id or None

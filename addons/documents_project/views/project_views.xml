@@ -3,7 +3,7 @@
 <odoo>
     <record model="ir.ui.view" id="edit_project_inherit_documents">
         <field name="name">complete.project.project.form.documents</field>
-        <field name="model">project.project</field>
+        <field eval="'project.project'" name="model"/>
         <field ref="project.edit_project" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="after" expr="//button[@name='project_update_all_action']">
@@ -11,19 +11,17 @@
                 <button
                     type="object"
                     name="action_open_documents"
+                    icon="article" groups="documents.group_documents_user"
                     class="oe_stat_button"
-                    icon="article"
-                    groups="documents.group_documents_user"
                     invisible="not id or documents_folder_user_permission == 'none'"
                 >
-                    <field name="document_count" widget="statinfo" string="Documents"/>
+                    <field string="Documents" widget="statinfo" name="document_count"/>
                 </button>
             </xpath>
             <xpath position="before" expr="//page[@name='settings']//field[@name='company_id']">
                 <field
                     name="documents_folder_id"
-                    string="Documents Folder"
-                    groups="documents.group_documents_user"
+                    string="Documents Folder" groups="documents.group_documents_user"
                     options="{'no_create_edit': True}"
                 />
             </xpath>
@@ -32,7 +30,7 @@
 
     <record model="ir.ui.view" id="view_project_card_inherit_documents">
         <field name="name">complete.project.project.card.documents</field>
-        <field name="model">project.project</field>
+        <field eval="'project.project'" name="model"/>
         <field ref="project.view_project_card" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="before" expr="//templates">
@@ -40,8 +38,7 @@
             </xpath>
             <xpath position="inside" expr="//div[@name='card_menu_view']">
                 <div
-                    role="menuitem"
-                    groups="documents.group_documents_user"
+                    groups="documents.group_documents_user" role="menuitem"
                     t-if="record.documents_folder_user_permission.raw_value != 'none'"
                 >
                     <a type="object" name="action_open_documents">Documents</a>
@@ -52,19 +49,18 @@
 
     <record model="ir.ui.view" id="view_task_form2_inherit_documents">
         <field name="name">complete.project.task.form.documents</field>
-        <field name="model">project.task</field>
+        <field eval="'project.task'" name="model"/>
         <field ref="project.view_task_form2" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="inside" expr="//div[@name='button_box']">
                 <button
                     type="object"
                     name="action_open_documents"
+                    icon="article" groups="documents.group_documents_user"
                     class="oe_stat_button"
-                    icon="article"
-                    groups="documents.group_documents_user"
                     invisible="not project_id"
                 >
-                    <field name="document_count" widget="statinfo" string="Documents"/>
+                    <field string="Documents" widget="statinfo" name="document_count"/>
                 </button>
             </xpath>
         </field>

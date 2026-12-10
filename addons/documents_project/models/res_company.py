@@ -1,14 +1,17 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
 from odoo.exceptions import ValidationError
+
+_DOC_MODEL = "documents.document"
 
 
 class HubProjectCompany(models.Model):
     _inherit = "res.company"
 
-    documents_project_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    documents_project_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Default Project Folder",
         domain=(
             "[('type', '=', 'folder'), ('shortcut_document_id', '=', False), "
@@ -42,7 +45,7 @@ class HubProjectCompany(models.Model):
 class HubProjectConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    documents_project_folder_id = fields.Many2one(
+    documents_project_folder_id = of.Many2one(
         related="company_id.documents_project_folder_id",
         readonly=False,
         string="Default Project Folder",

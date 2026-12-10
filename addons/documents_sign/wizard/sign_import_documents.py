@@ -1,15 +1,18 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import fields as of
+from odoo import models
 from odoo.exceptions import UserError
+
+_DOC_MODEL = "documents.document"
 
 
 class HubSignImportDocuments(models.TransientModel):
     _name = "sign.import.documents"
     _description = "Select a Document to Import and Sign"
 
-    selected_document = fields.Many2one(
-        comodel_name="documents.document",
+    selected_document = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Select a Document",
         required=True,
         domain=(

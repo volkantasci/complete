@@ -3,12 +3,14 @@
 from odoo import api, models
 from odoo.exceptions import AccessError, UserError
 
+_DOC_MODEL = "documents.document"
+
 
 class HubHrDocument(models.Model):
-    _inherit = "documents.document"
+    _inherit = _DOC_MODEL
 
     @api.model
-    def _get_unauthorized_root_document_owners_sudo(self):
+    def _get_unauthorized_root_document_owners_sudo(self) -> object:
         disallowed = super()._get_unauthorized_root_document_owners_sudo()
         if not disallowed:
             return disallowed

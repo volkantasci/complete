@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, models
 
+_DOC_MODEL = "documents.document"
+
 
 class HubFleetVehicle(models.Model):
     _name = "fleet.vehicle"
@@ -12,11 +14,11 @@ class HubFleetVehicle(models.Model):
         company = self.company_id or self.env.company
         return bool(company.documents_fleet_settings and company.documents_fleet_folder)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         company = self.company_id or self.env.company
         return company.documents_fleet_folder
 
-    def _get_document_owner(self):
+    def _get_document_owner(self) -> object:
         return self.env.user
 
     def _get_document_tags(self):
@@ -25,10 +27,10 @@ class HubFleetVehicle(models.Model):
 
 
 class HubFleetDocument(models.Model):
-    _inherit = "documents.document"
+    _inherit = _DOC_MODEL
 
     @api.model
-    def get_details_panel_res_models(self):
+    def get_details_panel_res_models(self) -> list:
         models_list = list(super().get_details_panel_res_models())
         if not any(row.get("model") == "fleet.vehicle" for row in models_list):
             rec = self.env["ir.model"].sudo().search([("model", "=", "fleet.vehicle")], limit=1)

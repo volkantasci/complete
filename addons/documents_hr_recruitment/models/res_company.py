@@ -1,25 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 
 class HubRecruitmentCompany(models.Model):
     _inherit = "res.company"
 
-    documents_recruitment_settings = fields.Boolean(
+    documents_recruitment_settings = of.Boolean(
         string="Centralize Recruitment Files",
         default=True,
     )
-    recruitment_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    recruitment_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Recruitment Workspace",
         check_company=True,
         compute="_compute_recruitment_folder_id",
         store=True,
         readonly=False,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
     )
-    recruitment_tag_ids = fields.Many2many(
+    recruitment_tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="recruitment_tags_rel",
         column1="company_id",
@@ -49,17 +52,17 @@ class HubRecruitmentCompany(models.Model):
 class HubRecruitmentConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    documents_recruitment_settings = fields.Boolean(
+    documents_recruitment_settings = of.Boolean(
         related="company_id.documents_recruitment_settings",
         readonly=False,
         string="Recruitment",
     )
-    recruitment_folder_id = fields.Many2one(
+    recruitment_folder_id = of.Many2one(
         related="company_id.recruitment_folder_id",
         readonly=False,
         string="Recruitment Documents Folder",
     )
-    recruitment_tag_ids = fields.Many2many(
+    recruitment_tag_ids = of.Many2many(
         related="company_id.recruitment_tag_ids",
         readonly=False,
         string="Recruitment Documents Tags",

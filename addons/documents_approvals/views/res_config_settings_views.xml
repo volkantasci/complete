@@ -3,7 +3,7 @@
 <odoo>
     <record model="ir.ui.view" id="res_config_settings_view_form_documents_approvals">
         <field name="name">complete.res.config.settings.documents.approvals</field>
-        <field name="model">res.config.settings</field>
+        <field eval="'res.config.settings'" name="model"/>
         <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
         <field eval="35" name="priority"/>
         <field name="arch" type="xml">
@@ -14,8 +14,8 @@
                     company_dependent="1"
                     help="Automatically route attachments uploaded on approval requests into Documents."
                 >
-                    <field name="documents_approvals_settings"/>
-                    <div class="content-group" invisible="not documents_approvals_settings">
+                    <field widget="boolean" name="documents_approvals_settings"/>
+                    <div invisible="not documents_approvals_settings" class="content-group">
                         <div class="row mt8">
                             <label string="Folder" for="approvals_folder_id" class="col-lg-3 o_light_label"/>
                             <field name="approvals_folder_id" required="documents_approvals_settings"/>

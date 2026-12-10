@@ -1,6 +1,9 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import fields as of
+from odoo import models
+
+_DOC_MODEL = "documents.document"
 
 
 class HubAccountFolderSetting(models.Model):
@@ -8,7 +11,7 @@ class HubAccountFolderSetting(models.Model):
     _description = "Accounting Journal Documents Sync Mapping"
     _order = "journal_id, id"
 
-    company_id = fields.Many2one(
+    company_id = of.Many2one(
         comodel_name="res.company",
         string="Company",
         required=True,
@@ -16,12 +19,12 @@ class HubAccountFolderSetting(models.Model):
         ondelete="cascade",
         index=True,
     )
-    company_account_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    company_account_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         related="company_id.account_folder_id",
         string="Company Accounting Root",
     )
-    journal_id = fields.Many2one(
+    journal_id = of.Many2one(
         comodel_name="account.journal",
         string="Journal",
         required=True,
@@ -29,8 +32,8 @@ class HubAccountFolderSetting(models.Model):
         check_company=True,
         domain="[('company_id', '=', company_id)]",
     )
-    folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Folder",
         required=True,
         index=True,
@@ -40,7 +43,7 @@ class HubAccountFolderSetting(models.Model):
             "('company_id', 'in', (company_id, False))]"
         ),
     )
-    tag_ids = fields.Many2many(
+    tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="documents_account_folder_setting_tag_rel",
         column1="setting_id",
