@@ -10,6 +10,16 @@ Clean-room Odoo 20.0 AGPL-3 auto-install bridge connecting `l10n_tr_nilvera_edis
 - Generates 16-character GİB response serial numbers in `Europe/Istanbul` time, builds full-acceptance (`AcceptAll`) or detailed `DespatchAnswerLines` JSON payloads, registers missing 3-letter series automatically on Nilvera code `3009` with one retry, handles HTTP `409` idempotently, and archives JSON/XML/PDF response documents on the transfer and chatter.
 - Includes two 12-hour scheduled jobs polling Nilvera status for incoming receipts and succeeded outgoing deliveries.
 
+## Screenshots
+
+| View | Capture |
+| --- | --- |
+| Quality Control Point (**e-Response - Unit Count**) | ![Quality Control Point](../../docs/assets/l10n_tr_nilvera_edispatch_quality/01-quality-point-unit-count.png) |
+| Quality Check (**e-Response - Unit Count** tab) | ![Quality Check Unit Count Tab](../../docs/assets/l10n_tr_nilvera_edispatch_quality/02-quality-check-unit-count-tab.png) |
+| Quality Check Wizard modal | ![Quality Check Wizard](../../docs/assets/l10n_tr_nilvera_edispatch_quality/03-quality-check-wizard-unit-count.png) |
+| Incoming receipt ready for **Send Dispatch Response** | ![Receipt Ready to Send Response](../../docs/assets/l10n_tr_nilvera_edispatch_quality/04-picking-ready-send-response.png) |
+| **Nilvera Response Status**, sync button, and **e-Response Number** | ![Receipt Response Status and Serial](../../docs/assets/l10n_tr_nilvera_edispatch_quality/05-picking-response-status-and-serial.png) |
+
 ## License
 
 `AGPL-3.0-only`
