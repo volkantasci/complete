@@ -209,6 +209,34 @@ class ShopFloorController(http.Controller):
             "move_lines": lines_data,
         }
 
+    def _serialize_step(self, chk, wo, mv_data):
+        has_note = bool(chk.note and re.sub(r"<[^>]+>", "", chk.note).strip())
+        has_pdf = bool(chk.worksheet_document)
+        return {
+            "id": chk.id,
+            "name": chk.name,
+            "title": chk.title or chk.name,
+            "test_type": chk.test_type or "instructions",
+            "quality_state": chk.quality_state,
+            "is_current": wo.current_quality_check_id.id == chk.id,
+            "note": chk.note or "",
+            "has_info": has_note or has_pdf,
+            "has_worksheet": has_pdf,
+            "worksheet_url": f"/web/content/quality.check/{chk.id}/worksheet_document"
+            if has_pdf
+            else "",
+            "has_picture": bool(chk.picture),
+            "picture_url": f"/web/image/quality.check/{chk.id}/picture" if chk.picture else "",
+            "result": chk.result or "",
+            "measure": float(chk.measure or 0.0),
+            "norm_unit": chk.norm_unit or "",
+            "measure_success": chk.measure_success or "none",
+            "lot_names": chk.lot_ids.mapped("name"),
+            "component_id": chk.component_id.id if chk.component_id else False,
+            "component_barcode": chk.component_barcode or "",
+            "move": mv_data,
+        }
+
     def _serialize_wo_card(self, wo, owner_id, now, has_uom=True):
         mo = wo.production_id
         ordered_checks = wo.check_ids.ordered_checks()
@@ -219,33 +247,7 @@ class ShopFloorController(http.Controller):
             if chk.move_id and chk.move_id.state != "cancel":
                 linked_move_ids.add(chk.move_id.id)
                 mv_data = self._serialize_move(chk.move_id, now)
-            has_note = bool(chk.note and re.sub(r"<[^>]+>", "", chk.note).strip())
-            has_pdf = bool(chk.worksheet_document)
-            steps_data.append(
-                {
-                    "id": chk.id,
-                    "name": chk.name,
-                    "title": chk.title or chk.name,
-                    "test_type": chk.test_type or "instructions",
-                    "quality_state": chk.quality_state,
-                    "is_current": wo.current_quality_check_id.id == chk.id,
-                    "note": chk.note or "",
-                    "has_info": has_note or has_pdf,
-                    "has_worksheet": has_pdf,
-                    "worksheet_url": f"/web/content/quality.check/{chk.id}/worksheet_document"
-                    if has_pdf
-                    else "",
-                    "has_picture": bool(chk.picture),
-                    "picture_url": f"/web/image/quality.check/{chk.id}/picture"
-                    if chk.picture
-                    else "",
-                    "result": chk.result or "",
-                    "lot_names": chk.lot_ids.mapped("name"),
-                    "component_id": chk.component_id.id if chk.component_id else False,
-                    "component_barcode": chk.component_barcode or "",
-                    "move": mv_data,
-                }
-            )
+            steps_data.append(self._serialize_step(chk, wo, mv_data))
 
         # Unlinked raw moves and by-products on this WO / MO
         unlinked_raw = []
@@ -409,6 +411,8 @@ class ShopFloorController(http.Controller):
             "workorders": wo_rows,
             "adhoc_raw_moves": adhoc_raw,
             "byproduct_moves": byproducts,
+            "quality_check_todo": bool(getattr(mo, "quality_check_todo", False)),
+            "quality_check_fail": bool(getattr(mo, "quality_check_fail", False)),
         }
 
     @http.route("/mrp_workorder/shop_floor/state", type="jsonrpc", auth="user")
@@ -972,7 +976,7 @@ class ShopFloorController(http.Controller):
             if not code:
                 return {"match": "none"}
             upper = code.upper()
-            if upper in ("PAUS", "NEXT", "PRPL", "CLWO", "CLMO"):
+            if upper in self._supported_barcode_commands():
                 return {"match": "command", "command": upper}
             if upper.startswith(("OBT", "OCD")):
                 return {"match": "command", "command": upper}
@@ -1003,4 +1007,10 @@ class ShopFloorController(http.Controller):
                 return {"match": "product", "product_id": prod.id, "name": prod.display_name}
             return {"match": "none"}
 
-        raise UserError(env._("Unknown Shop Floor action: %s", action_name))
+        return self._dispatch_extra_action(action_name, data)
+
+    def _supported_barcode_commands(self):
+        return ("PAUS", "NEXT", "PRPL", "CLWO", "CLMO")
+
+    def _dispatch_extra_action(self, action_name, data):
+        raise UserError(request.env._("Unknown Shop Floor action: %s", action_name))

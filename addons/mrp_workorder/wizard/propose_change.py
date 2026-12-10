@@ -42,14 +42,25 @@ class ProposeChange(models.TransientModel):
             self.title = self.step_id.title or self.step_id.name
             self.note = self.step_id.note or ""
 
-    def process(self):
-        self.ensure_one()
+    def _post_bom_feedback(self, summary, attachments=None):
         wo = self.workorder_id
-        step = self.step_id
         bom = wo.production_id.bom_id if wo.production_id else False
-        attachments = []
+        if not bom:
+            return
+        body = Markup("<p><strong>Shop Floor feedback</strong> (%s — %s): %s</p>") % (
+            wo.production_id.name,
+            wo.name,
+            summary,
+        )
+        if self.comment:
+            body += Markup("<p><em>Reason:</em> %s</p>") % self.comment
+        if self.change_type == "update_step" and self.note:
+            body += Markup("<div>%s</div>") % Markup(self.note)
+        bom.message_post(body=body, attachments=attachments or [])
 
-        if self.change_type == "update_step" and step:
+    def _do_update_step(self, notify_bom=True):
+        step = self.step_id
+        if step:
             vals = {}
             if self.title:
                 vals["title"] = self.title
@@ -57,44 +68,51 @@ class ProposeChange(models.TransientModel):
                 vals["note"] = self.note
             if vals:
                 step.write(vals)
+        if notify_bom and step:
             summary = self.env._(
                 "Updated instructions for step '%s'",
                 self.title or step.title or step.name,
             )
-        elif self.change_type == "remove_step" and step:
-            step_label = step.title or step.name
-            if not step.point_id:
-                step.unlink()
-            else:
-                step.unlink()
-            summary = self.env._("Proposed removing step '%s'", step_label)
-        elif self.change_type == "set_picture":
-            if step and self.picture:
-                step.write({"picture": self.picture})
-            if self.picture:
-                raw = (
-                    self.picture.raw
-                    if hasattr(self.picture, "raw")
-                    else base64.b64decode(self.picture)
-                )
-                attachments.append(("shop_floor_picture.png", raw))
+            self._post_bom_feedback(summary)
+
+    def _do_remove_step(self, notify_bom=True):
+        step = self.step_id
+        if not step:
+            return
+        step_label = step.title or step.name
+        step.unlink()
+        if notify_bom:
+            self._post_bom_feedback(self.env._("Proposed removing step '%s'", step_label))
+
+    def _do_set_picture(self, notify_bom=True):
+        step = self.step_id
+        attachments = []
+        if step and self.picture:
+            step.write({"picture": self.picture})
+        if self.picture:
+            raw = (
+                self.picture.content
+                if hasattr(self.picture, "content")
+                else base64.b64decode(self.picture)
+            )
+            attachments.append(("shop_floor_picture.png", raw))
+        if notify_bom:
             summary = self.env._(
                 "Proposed attaching a new picture to step '%s'",
-                (step.title or step.name) if step else (self.title or wo.name),
+                (step.title or step.name) if step else (self.title or self.workorder_id.name),
             )
+            self._post_bom_feedback(summary, attachments=attachments)
+
+    def process(self):
+        self.ensure_one()
+        if self.change_type == "update_step" and self.step_id:
+            self._do_update_step()
+        elif self.change_type == "remove_step" and self.step_id:
+            self._do_remove_step()
+        elif self.change_type == "set_picture":
+            self._do_set_picture()
         else:
-            summary = self.env._("Submitted instruction feedback for %s", wo.name)
-
-        if bom:
-            body = Markup("<p><strong>Shop Floor feedback</strong> (%s — %s): %s</p>") % (
-                wo.production_id.name,
-                wo.name,
-                summary,
+            self._post_bom_feedback(
+                self.env._("Submitted instruction feedback for %s", self.workorder_id.name)
             )
-            if self.comment:
-                body += Markup("<p><em>Reason:</em> %s</p>") % self.comment
-            if self.change_type == "update_step" and self.note:
-                body += Markup("<div>%s</div>") % Markup(self.note)
-            bom.message_post(body=body, attachments=attachments)
-
         return {"type": "ir.actions.act_window_close"}

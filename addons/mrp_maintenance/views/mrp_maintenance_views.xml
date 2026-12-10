@@ -1,0 +1,378 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Maintenance Stage: Request Confirmed toggle -->
+    <record id="hr_equipment_stage_view_tree_inherit_mrp" model="ir.ui.view">
+        <field name="name">complete.maintenance.stage.list.mrp</field>
+        <field eval="'maintenance.stage'" name="model"/>
+        <field ref="maintenance.hr_equipment_stage_view_tree" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='fold']" position="after">
+                <field name="create_leaves"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Equipment Form: Work Center link and smart button -->
+    <record id="maintenance_equipment_view_form_inherit_mrp" model="ir.ui.view">
+        <field name="name">complete.maintenance.equipment.form.mrp</field>
+        <field eval="'maintenance.equipment'" name="model"/>
+        <field ref="stock_maintenance.maintenance_stock_equipment_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='%(maintenance.hr_equipment_request_action_from_equipment)d']" position="after">
+                <button
+                    name="button_mrp_workcenter"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="settings_applications"
+                    groups="mrp.group_mrp_routings"
+                    invisible="not workcenter_id"
+                >
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Work Center</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='location_id']" position="after">
+                <field name="workcenter_id" groups="mrp.group_mrp_routings"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action: Work Center requests filtered from a specific work center -->
+    <record id="mrp_workcenter_request_action_from_workcenter" model="ir.actions.act_window">
+        <field name="name">Maintenance Requests</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">kanban,list,form,gantt,pivot,graph,calendar</field>
+        <field name="domain">[('workcenter_id', '=', active_id), ('maintenance_for', '=', 'workcenter')]</field>
+        <field name="context">{'default_workcenter_id': active_id, 'default_maintenance_for': 'workcenter'}</field>
+    </record>
+
+    <!-- Work Center Gantt Action: Planning by Workcenter -->
+    <record id="maintenance_request_view_gantt_workcenter" model="ir.ui.view">
+        <field name="name">complete.maintenance.request.gantt.workcenter</field>
+        <field eval="'maintenance.request'" name="model"/>
+        <field name="priority" eval="20"/>
+        <field name="arch" type="xml">
+            <gantt
+                string="Planning by Workcenter"
+                date_start="schedule_date"
+                date_stop="schedule_end"
+                color="workcenter_id"
+                default_scale="month"
+                total_row="1"
+                display_unavailability="1"
+                cell_create="1"
+                plan="0"
+                sample="1"
+            >
+                <field name="name"/>
+                <field name="workcenter_id"/>
+                <field name="state"/>
+                <popover card_id="maintenance.hr_equipment_request_view_card"/>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="maintenance_request_action_view_gantt_workcenter" model="ir.actions.act_window">
+        <field name="name">Planning by Workcenter</field>
+        <field name="path">maintenance-requests-planning-by-workcenter</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">gantt,kanban,list,pivot,graph,calendar,activity,form</field>
+        <field ref="mrp_maintenance.maintenance_request_view_gantt_workcenter" name="view_id"/>
+        <field name="domain">[('maintenance_for', '=', 'workcenter')]</field>
+        <field name="context">{'default_maintenance_for': 'workcenter', 'search_default_todo': 1, 'search_default_groupby_workcenter_id': 1}</field>
+    </record>
+
+    <!-- Restrict Planning by Equipment to equipment-targeted requests -->
+    <record id="maintenance_enterprise.maintenance_request_action_view_gantt_equipment" model="ir.actions.act_window">
+        <field name="domain">[('maintenance_for', '=', 'equipment')]</field>
+        <field name="context">{'default_maintenance_for': 'equipment', 'search_default_todo': 1, 'search_default_groupby_equipment_id': 1}</field>
+    </record>
+
+    <!-- Maintenance Work Centers Primary Kanban View -->
+    <record id="mrp_workcenter_view_kanban_maintenance" model="ir.ui.view">
+        <field name="name">complete.mrp.workcenter.kanban.maintenance</field>
+        <field eval="'mrp.workcenter'" name="model"/>
+        <field name="mode">primary</field>
+        <field name="priority" eval="30"/>
+        <field ref="mrp.mrp_workcenter_view_kanban" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="maintenance_open_count"/>
+                <field name="technician_user_id"/>
+                <field name="activity_ids"/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']" position="inside">
+                <footer class="mt-auto pt-3 d-flex justify-content-between align-items-center">
+                    <div>
+                        <a
+                            t-if="record.maintenance_open_count.raw_value &gt; 0"
+                            name="%(mrp_maintenance.mrp_workcenter_request_action_from_workcenter)d"
+                            type="action"
+                            class="badge rounded-pill text-bg-danger bg-opacity-25 text-danger text-decoration-none fw-medium px-2 py-1"
+                        >
+                            <t t-out="record.maintenance_open_count.raw_value"/>
+                            <t t-if="record.maintenance_open_count.raw_value == 1"> Request</t>
+                            <t t-else=""> Requests</t>
+                        </a>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 ms-auto">
+                        <field name="activity_ids" widget="kanban_activity"/>
+                        <field name="technician_user_id" widget="many2one_avatar_user"/>
+                    </div>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_workcenter_action" model="ir.actions.act_window">
+        <field name="name">Work Centers</field>
+        <field name="path">maintenance-workcenters</field>
+        <field name="res_model">mrp.workcenter</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'kanban', 'view_id': ref('mrp_maintenance.mrp_workcenter_view_kanban_maintenance')}), (0, 0, {'view_mode': 'list'}), (0, 0, {'view_mode': 'form'})]"/>
+    </record>
+
+    <!-- Work Center Form: Maintenance stat button, Equipment tab, Maintenance tab -->
+    <record id="mrp_workcenter_view_form_inherit_maintenance" model="ir.ui.view">
+        <field name="name">complete.mrp.workcenter.form.maintenance</field>
+        <field eval="'mrp.workcenter'" name="model"/>
+        <field ref="mrp.mrp_workcenter_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="%(mrp_maintenance.mrp_workcenter_request_action_from_workcenter)d"
+                    type="action"
+                    class="oe_stat_button"
+                    icon="build"
+                >
+                    <field name="maintenance_count" widget="statinfo" string="Maintenance"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Equipment" name="equipment">
+                    <field name="equipment_ids" readonly="1">
+                        <list string="Equipment">
+                            <field name="name"/>
+                            <field name="technician_user_id"/>
+                            <field name="category_id"/>
+                            <field name="mtbf"/>
+                            <field name="mttr"/>
+                            <field name="estimated_next_failure"/>
+                        </list>
+                    </field>
+                </page>
+                <page string="Maintenance" name="maintenance">
+                    <group>
+                        <group>
+                            <field name="effective_date"/>
+                            <field name="maintenance_team_id"/>
+                            <field name="technician_user_id"/>
+                        </group>
+                        <group>
+                            <label for="expected_mtbf" string="Expected Mean Time Between Failure"/>
+                            <div class="o_row d-flex align-items-baseline gap-2">
+                                <field class="oe_inline" name="expected_mtbf"/>
+                                <span>days</span>
+                            </div>
+                            <label for="mtbf" string="Mean Time Between Failure"/>
+                            <div class="o_row d-flex align-items-baseline gap-2">
+                                <field class="oe_inline" name="mtbf"/>
+                                <span>days</span>
+                            </div>
+                            <field name="estimated_next_failure" string="Estimated Next Failure"/>
+                            <field name="latest_failure_date" string="Latest Failure"/>
+                            <label for="mttr" string="Mean Time To Repair"/>
+                            <div class="o_row d-flex align-items-baseline gap-2">
+                                <field class="oe_inline" name="mttr"/>
+                                <span>days</span>
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Work Center Overview Kanban: dropdown shortcut to Planning by Workcenter -->
+    <record id="mrp_workcenter_kanban_inherit_maintenance" model="ir.ui.view">
+        <field name="name">complete.mrp.workcenter.overview.kanban.maintenance</field>
+        <field eval="'mrp.workcenter'" name="model"/>
+        <field ref="mrp.mrp_workcenter_kanban" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='planning']" position="after">
+                <div role="menuitem" name="workcenter_maintenance">
+                    <a
+                        name="%(mrp_maintenance.maintenance_request_action_view_gantt_workcenter)d"
+                        type="action"
+                        context="{'search_default_workcenter_id': id}"
+                    >
+                        Maintenance
+                    </a>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Manufacturing Order Form: Maintenance smart button & Action menu item -->
+    <record id="mrp_production_view_form_inherit_maintenance" model="ir.ui.view">
+        <field name="name">complete.mrp.production.form.maintenance</field>
+        <field eval="'mrp.production'" name="model"/>
+        <field ref="mrp.mrp_production_form_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="open_maintenance_request_mo"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="build"
+                    invisible="maintenance_count == 0"
+                >
+                    <field name="maintenance_count" widget="statinfo" string="Maintenance"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_production_maintenance_request" model="ir.actions.server">
+        <field name="name">Maintenance Request</field>
+        <field ref="mrp.model_mrp_production" name="model_id"/>
+        <field ref="mrp.model_mrp_production" name="binding_model_id"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">action = record.button_maintenance_req()</field>
+    </record>
+
+    <!-- Maintenance Request Form, Card, Search, Graph extensions -->
+    <record id="hr_equipment_request_view_form_inherit_mrp" model="ir.ui.view">
+        <field name="name">complete.maintenance.request.form.mrp</field>
+        <field eval="'maintenance.request'" name="model"/>
+        <field ref="maintenance.hr_equipment_request_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id'][1]" position="after">
+                <field invisible="True" name="production_company_id"/>
+            </xpath>
+            <xpath expr="//field[@name='equipment_id']" position="before">
+                <field name="maintenance_for"/>
+            </xpath>
+            <xpath expr="//field[@name='equipment_id']" position="attributes">
+                <attribute name="required">maintenance_for == 'equipment'</attribute>
+                <attribute name="invisible">maintenance_for != 'equipment'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='equipment_id']" position="after">
+                <field
+                    name="workcenter_id"
+                    required="maintenance_for == 'workcenter'"
+                    invisible="maintenance_for != 'workcenter'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='maintenance_type']" position="after">
+                <field name="production_id" readonly="1" invisible="not production_id"/>
+                <field
+                    name="workorder_id"
+                    readonly="1"
+                    groups="mrp.group_mrp_routings"
+                    invisible="not workorder_id"
+                />
+            </xpath>
+            <xpath expr="//field[@name='company_id'][not(@invisible)]" position="before">
+                <field name="block_workcenter" invisible="maintenance_for != 'workcenter'"/>
+                <field
+                    name="recurring_leaves_count"
+                    groups="base.group_no_one"
+                    invisible="maintenance_for != 'workcenter' or maintenance_type != 'preventive' or not recurring_maintenance or not block_workcenter"
+                />
+            </xpath>
+            <xpath expr="//field[@name='company_id'][not(@invisible)]" position="attributes">
+                <attribute name="domain">production_company_id and [('id', '=', production_company_id)] or []</attribute>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <footer invisible="not context.get('discard_on_footer_button')">
+                    <button special="save" string="Save" class="btn-primary"/>
+                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_request_view_card_inherit_mrp" model="ir.ui.view">
+        <field name="name">complete.maintenance.request.card.mrp</field>
+        <field eval="'maintenance.request'" name="model"/>
+        <field ref="maintenance.hr_equipment_request_view_card" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//span[@t-if='record.equipment_id.raw_value']" position="after">
+                <span t-if="record.workcenter_id.raw_value">
+                    <field name="workcenter_id"/>
+                </span>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_request_view_search_inherit_mrp" model="ir.ui.view">
+        <field name="name">complete.maintenance.request.search.mrp</field>
+        <field eval="'maintenance.request'" name="model"/>
+        <field ref="maintenance.hr_equipment_request_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='equipment_id']" position="after">
+                <field name="workcenter_id" string="Workcenter"/>
+                <field
+                    name="production_id"
+                    string="Operation"
+                    filter_domain="['|', ('production_id', 'ilike', self), ('workorder_id', 'ilike', self)]"
+                />
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter
+                    string="Workcenter"
+                    name="groupby_workcenter_id"
+                    domain="[]"
+                    context="{'group_by': 'workcenter_id'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_equipment_request_view_graph_inherit_mrp" model="ir.ui.view">
+        <field name="name">complete.maintenance.request.graph.mrp</field>
+        <field eval="'maintenance.request'" name="model"/>
+        <field ref="maintenance.hr_equipment_request_view_graph" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='repeat_interval']" position="after">
+                <field name="recurring_leaves_count" type="measure" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Menus -->
+    <record id="maintenance.menu_equipment_form" model="ir.ui.menu">
+        <field name="action" eval="False"/>
+    </record>
+
+    <menuitem
+        id="menu_workcenter_tree"
+        name="Work Centers"
+        parent="maintenance.menu_equipment_form"
+        action="mrp_maintenance.maintenance_workcenter_action"
+        groups="mrp.group_mrp_routings"
+        sequence="1"
+    />
+
+    <menuitem
+        id="menu_equipment_dashboard"
+        name="Machines &amp; Tools"
+        parent="maintenance.menu_equipment_form"
+        action="maintenance.hr_equipment_action"
+        groups="maintenance.group_equipment_manager,base.group_user"
+        sequence="2"
+    />
+
+    <menuitem
+        id="maintenance_request_menu_planning_by_workcenter"
+        name="Planning by Workcenter"
+        parent="maintenance.menu_m_request"
+        action="mrp_maintenance.maintenance_request_action_view_gantt_workcenter"
+        groups="mrp.group_mrp_routings"
+        sequence="3"
+    />
+</odoo>

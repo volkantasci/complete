@@ -367,7 +367,10 @@ export class TimelineEditor {
         }
         const { model, services } = this;
         const { orm } = services;
-        const context = model.context;
+        const context =
+            typeof model.getWriteContext === "function"
+                ? model.getWriteContext(resId, values, kind)
+                : model.context;
         const isCopy = kind === "copy";
         let newId = resId;
         return this._queueChange({
@@ -566,6 +569,27 @@ export class TimelineEditor {
         }
         const { model, archInfo, services } = this;
         const { dialog, orm } = services;
+        if (typeof model.openRecordAction === "function") {
+            try {
+                const actionDef = await model.openRecordAction(resId);
+                if (actionDef) {
+                    return await new Promise((resolve) => {
+                        services.action.doAction(actionDef, {
+                            onClose: async () => {
+                                this._recordOpen = false;
+                                if (!model.disposed) {
+                                    await model.reload();
+                                }
+                                resolve(true);
+                            },
+                        });
+                    });
+                }
+            } catch (error) {
+                this._recordOpen = false;
+                throw error;
+            }
+        }
         const { canEdit, canDelete, formViewId } = archInfo;
         const context = model.context;
         const removeRecord = async () => {

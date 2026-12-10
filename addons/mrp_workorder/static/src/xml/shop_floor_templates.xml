@@ -784,7 +784,15 @@
 
             <div class="o_sf_card_footer" t-if="!this.isMoCardDisabled(mo)">
                 <button
-                    t-if="mo.auto_close"
+                    t-if="this.showMoQualityCheckButton(mo)"
+                    type="button"
+                    class="o_sf_btn_produce o_sf_btn_primary_solid"
+                    t-on-click="() => this.onMoQualityChecks(mo)"
+                >
+                    Quality Checks
+                </button>
+                <button
+                    t-elif="mo.auto_close"
                     type="button"
                     t-attf-class="o_sf_btn_produce {{ mo.produce_primary ? 'o_sf_btn_primary_solid' : '' }}"
                     t-on-click="() => this.onProduceMo(mo)"
@@ -920,6 +928,14 @@
                             </div>
 
                             <div class="o_sf_step_actions">
+                                <!-- Formatted QA outcome pill (pass/fail/measure) -->
+                                <t t-set="qaResult" t-value="this.getStepResultLabel(step)"/>
+                                <span
+                                    t-if="qaResult"
+                                    t-attf-class="o_sf_step_qa_result {{ step.quality_state === 'pass' ? 'text-success' : (step.quality_state === 'fail' ? 'text-danger' : 'text-muted') }}"
+                                    t-out="qaResult"
+                                />
+
                                 <!-- Instruction info button 'i' -->
                                 <button
                                     t-if="step.has_info"
@@ -932,14 +948,53 @@
                                     <i class="oi" data-icon="info"/>
                                 </button>
 
+                                <!-- Dual Pass / Fail controls contributed by quality_mrp_workorder -->
+                                <t t-if="this.isDualPassFailStep(step)">
+                                    <t t-if="step.quality_state === 'none'">
+                                        <button
+                                            type="button"
+                                            t-attf-class="o_sf_sq_btn o_sf_btn_qa_fail {{ isPrimaryStep ? 'o_sf_sq_btn_fail_active' : '' }}"
+                                            title="Fail"
+                                            aria-label="Fail"
+                                            t-on-click="() => !cardDisabled &amp;&amp; this.onStepPassFail(wo, step, 'fail')"
+                                        >
+                                            <i class="oi" data-icon="close"/>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            t-attf-class="o_sf_sq_btn o_sf_btn_qa_pass {{ isPrimaryStep ? 'o_sf_sq_btn_pass_active' : '' }}"
+                                            title="Pass"
+                                            aria-label="Pass"
+                                            t-on-click="() => !cardDisabled &amp;&amp; this.onStepPassFail(wo, step, 'pass')"
+                                        >
+                                            <i class="oi" data-icon="check"/>
+                                        </button>
+                                    </t>
+                                    <button
+                                        t-else=""
+                                        type="button"
+                                        class="o_sf_sq_btn"
+                                        title="Undo"
+                                        aria-label="Undo"
+                                        t-on-click="() => !cardDisabled &amp;&amp; this.onStepUndo(step)"
+                                    >
+                                        <i class="oi" data-icon="undo"/>
+                                    </button>
+                                </t>
+
                                 <!-- Step-type-specific Action Button -->
                                 <button
+                                    t-else=""
                                     type="button"
                                     t-attf-class="o_sf_sq_btn {{ isPrimaryStep ? 'o_sf_sq_btn_primary' : '' }}"
                                     t-att-title="step.title"
                                     t-on-click="() => !cardDisabled &amp;&amp; this.onStepAction(wo, step)"
                                 >
-                                    <t t-if="step.test_type === 'picture'">
+                                    <t t-set="customIcon" t-value="this.getStepCustomIcon(step)"/>
+                                    <t t-if="customIcon">
+                                        <i t-att-class="customIcon.cls" t-att-data-icon="customIcon.icon"/>
+                                    </t>
+                                    <t t-elif="step.test_type === 'picture'">
                                         <img
                                             t-if="step.has_picture"
                                             class="o_sf_step_thumb"
@@ -1400,6 +1455,18 @@
                                 <i class="oi" data-icon="schedule"/>
                                 <span>Update Time Spent</span>
                             </button>
+                            <t t-if="this.state.optionsTargetKind === 'wo'">
+                                <t t-foreach="this.getWoWarningOptionTiles(this.state.optionsTarget)" t-as="wtile" t-key="wtile.key">
+                                    <button
+                                        type="button"
+                                        class="o_sf_option_tile o_sf_option_tile_warning"
+                                        t-on-click="() => wtile.onClick()"
+                                    >
+                                        <i class="oi" t-att-data-icon="wtile.icon"/>
+                                        <span t-out="wtile.label"/>
+                                    </button>
+                                </t>
+                            </t>
                         </div>
 
                         <button

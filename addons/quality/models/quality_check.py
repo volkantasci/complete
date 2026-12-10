@@ -131,6 +131,66 @@ class CompleteQualityCheck(models.Model):
     spreadsheet_id = fields.Many2one(
         "quality.check.spreadsheet", string="Quality Spreadsheet", copy=False
     )
+    hide_picking_id = fields.Boolean(compute="_compute_hide_origin_fields")
+    hide_production_id = fields.Boolean(compute="_compute_hide_origin_fields")
+    hide_repair_id = fields.Boolean(compute="_compute_hide_origin_fields")
+    allowed_product_ids = fields.Many2many(
+        "product.product",
+        compute="_compute_allowed_product_ids",
+        string="Allowed Products",
+    )
+    warning_message = fields.Text(compute="_compute_feedback_messages", string="Warning")
+    failure_message = fields.Html(
+        related="point_id.failure_message", readonly=True, string="Failure Message"
+    )
+
+    def _should_hide_picking_id(self):
+        self.ensure_one()
+        return False
+
+    def _should_hide_production_id(self):
+        self.ensure_one()
+        return True
+
+    def _should_hide_repair_id(self):
+        self.ensure_one()
+        return True
+
+    def _compute_hide_origin_fields(self):
+        for chk in self:
+            chk.hide_picking_id = chk._should_hide_picking_id()
+            chk.hide_production_id = chk._should_hide_production_id()
+            chk.hide_repair_id = chk._should_hide_repair_id()
+
+    def _compute_allowed_product_ids(self):
+        for chk in self:
+            if chk.picking_id:
+                chk.allowed_product_ids = chk.picking_id.move_ids.mapped("product_id")
+            else:
+                chk.allowed_product_ids = False
+
+    @api.depends(
+        "test_type",
+        "measure",
+        "point_id.tolerance_min",
+        "point_id.tolerance_max",
+        "point_id.norm_unit",
+    )
+    def _compute_feedback_messages(self):
+        for chk in self:
+            pt = chk.point_id
+            if pt and chk.test_type == "measure":
+                unit = f" {pt.norm_unit}" if pt.norm_unit else ""
+                chk.warning_message = _(
+                    "Measured value %(val).2f%(unit)s is outside the permitted interval "
+                    "(%(lo).2f%(unit)s to %(hi).2f%(unit)s).",
+                    val=chk.measure,
+                    unit=unit,
+                    lo=pt.tolerance_min,
+                    hi=pt.tolerance_max,
+                )
+            else:
+                chk.warning_message = False
 
     @api.depends("lot_ids", "move_line_id.lot_id", "move_line_id.lot_name")
     def _calc_lot_name(self):
@@ -142,15 +202,20 @@ class CompleteQualityCheck(models.Model):
             else:
                 chk.lot_name = ""
 
+    def _compute_qty_line(self):
+        for chk in self:
+            if chk.move_line_id:
+                chk.qty_line = chk.move_line_id.quantity
+            elif chk.move_id:
+                chk.qty_line = chk.move_id.quantity or chk.move_id.product_uom_qty
+            else:
+                chk.qty_line = 0.0
+
     @api.depends("move_line_id", "move_id", "point_id")
     def _calc_quantities(self):
+        self._compute_qty_line()
         for chk in self:
-            base_qty = 0.0
-            if chk.move_line_id:
-                base_qty = chk.move_line_id.quantity
-            elif chk.move_id:
-                base_qty = chk.move_id.quantity or chk.move_id.product_uom_qty
-            chk.qty_line = base_qty
+            base_qty = chk.qty_line
             if (
                 chk.point_id
                 and chk.point_id.is_lot_tested_fractionally
@@ -325,11 +390,28 @@ class CompleteQualityCheck(models.Model):
             self.spreadsheet_id = ss
         return self.spreadsheet_id.action_open_spreadsheet()
 
+    def _can_move_to_failure_location(self):
+        self.ensure_one()
+        return bool(self.move_line_id or self.move_id)
+
+    def _move_to_failure_location_operation(self, failure_location_id):
+        self.ensure_one()
+        return False
+
+    def _move_to_failure_location_product(self, failure_location_id, qty_failed=0.0):
+        self.ensure_one()
+        return False
+
     def _move_to_failure_location(self, failure_location_id, qty_failed=0.0):
         self.ensure_one()
         if not failure_location_id:
             return False
         self.failure_location_id = failure_location_id
+        if self.measure_on == "operation":
+            if self._move_to_failure_location_operation(failure_location_id):
+                return True
+        elif self._move_to_failure_location_product(failure_location_id, qty_failed=qty_failed):
+            return True
         line = self.move_line_id
         if not line and self.move_id:
             line = self.move_id.move_line_ids[:1]

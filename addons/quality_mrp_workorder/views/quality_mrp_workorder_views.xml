@@ -1,0 +1,212 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.act_window" id="quality_check_action_wo">
+        <field eval="'Work Order Quality Checks'" name="name"/>
+        <field eval="'quality.check'" name="res_model"/>
+        <field eval="'list,kanban,form,pivot,graph,calendar'" name="view_mode"/>
+        <field name="domain">[('workorder_id', '=', active_id)]</field>
+        <field name="context">{'default_workorder_id': active_id}</field>
+    </record>
+
+    <record model="ir.ui.view" id="mrp_production_workorder_tree_inherit_quality">
+        <field name="name">complete.mrp.workorder.list.quality</field>
+        <field eval="'mrp.workorder'" name="model"/>
+        <field ref="mrp.mrp_production_workorder_tree_editable_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field column_invisible="True" name="quality_state"/>
+                <field column_invisible="True" name="test_type"/>
+                <field column_invisible="True" name="quality_check_todo"/>
+            </xpath>
+            <xpath expr="//button[@name='button_finish']" position="attributes">
+                <attribute name="invisible">state != 'progress' or quality_check_todo</attribute>
+            </xpath>
+            <xpath expr="//button[@name='button_finish']" position="after">
+                <button
+                    class="btn-success"
+                    icon="check"
+                    invisible="state != 'progress' or not quality_check_todo"
+                    name="button_finish"
+                    string="Done"
+                    type="object"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_alert_view_form_inherit_wo">
+        <field name="name">complete.quality.alert.form.wo</field>
+        <field eval="'quality.alert'" name="model"/>
+        <field ref="quality_control.quality_alert_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='picking_id']" position="after">
+                <field invisible="not workorder_id" name="workorder_id"/>
+                <field name="workcenter_id"/>
+            </xpath>
+            <xpath expr="//sheet" position="after">
+                <footer invisible="not context.get('discard_on_footer_button')">
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
+                </footer>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_alert_view_search_inherit_wo">
+        <field name="name">complete.quality.alert.search.wo</field>
+        <field eval="'quality.alert'" name="model"/>
+        <field ref="quality_control.quality_alert_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_id']" position="after">
+                <field
+                    filter_domain="['|', '|', ('picking_id', 'ilike', self), ('production_id', 'ilike', self), ('workorder_id', 'ilike', self)]"
+                    name="workorder_id"
+                    string="Operation"
+                />
+                <field name="workcenter_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_form_inherit_wo">
+        <field name="name">complete.quality.check.form.wo</field>
+        <field eval="'quality.check'" name="model"/>
+        <field ref="quality_control.quality_check_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='measure_on']" position="after">
+                <field invisible="not operation_id" name="operation_id" string="Work Order Operation"/>
+            </xpath>
+            <xpath expr="//field[@name='point_id']" position="attributes">
+                <attribute name="domain">[('operation_id', '=', False)]</attribute>
+            </xpath>
+            <xpath expr="//field[@name='point_id']" position="after">
+                <field invisible="not workorder_id" name="workorder_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page invisible="not worksheet_document" name="attachment_pdf" string="Attachment">
+                    <field name="worksheet_document" widget="pdf_viewer"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_list_inherit_wo">
+        <field name="name">complete.quality.check.list.wo</field>
+        <field eval="'quality.check'" name="model"/>
+        <field ref="quality_control.quality_check_view_list" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='picking_id']" position="after">
+                <field name="production_id" optional="hide"/>
+                <field name="workorder_id" optional="hide"/>
+                <field name="operation_id" optional="hide" string="Work Order Operation"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_search_inherit_wo">
+        <field name="name">complete.quality.check.search.wo</field>
+        <field eval="'quality.check'" name="model"/>
+        <field ref="quality_control.quality_check_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='failed']" position="after">
+                <separator/>
+                <filter
+                    domain="[('workorder_id', '=', False), ('point_id.operation_id', '=', False)]"
+                    name="quality_checks"
+                    string="Quality Checks"
+                />
+                <filter
+                    domain="['|', ('workorder_id', '!=', False), ('point_id.operation_id', '!=', False)]"
+                    name="manufacturing_steps"
+                    string="Manufacturing Steps"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_pivot_inherit_wo">
+        <field name="name">complete.quality.check.pivot.wo</field>
+        <field eval="'quality.check'" name="model"/>
+        <field ref="quality_control.quality_check_view_pivot" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//pivot" position="inside">
+                <field invisible="1" name="finished_product_sequence"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_check_view_graph_inherit_wo">
+        <field name="name">complete.quality.check.graph.wo</field>
+        <field eval="'quality.check'" name="model"/>
+        <field ref="quality_control.quality_check_view_graph" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//graph" position="inside">
+                <field invisible="1" name="finished_product_sequence"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="quality_point_view_search_inherit_wo">
+        <field name="name">complete.quality.point.search.wo</field>
+        <field eval="'quality.point'" name="model"/>
+        <field ref="quality_control.quality_point_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='archived']" position="after">
+                <separator/>
+                <filter
+                    domain="[('operation_id', '=', False)]"
+                    name="quality_points"
+                    string="Quality Points"
+                />
+                <filter
+                    domain="[('operation_id', '!=', False)]"
+                    name="manufacturing_steps"
+                    string="Manufacturing Steps"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_sf_quality_point_form_inherit_quality">
+        <field name="name">complete.sf.quality.point.form.quality</field>
+        <field eval="'quality.point'" name="model"/>
+        <field ref="mrp_workorder.view_sf_quality_point_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='test_type_id']" position="after">
+                <field invisible="True" name="measure_on"/>
+                <field invisible="True" name="measure_frequency_type"/>
+                <label for="norm" invisible="test_type != 'measure'" string="Norm"/>
+                <div class="o_row d-flex align-items-center gap-2" invisible="test_type != 'measure'">
+                    <field class="oe_inline" name="norm"/>
+                    <field class="oe_inline o_input_5ch" name="norm_unit" placeholder="mm"/>
+                </div>
+                <label for="tolerance_min" invisible="test_type != 'measure'" string="Tolerance"/>
+                <div class="o_row d-flex align-items-center gap-2" invisible="test_type != 'measure'">
+                    <span class="text-muted">from</span>
+                    <field class="oe_inline" name="tolerance_min"/>
+                    <span class="text-muted">to</span>
+                    <field class="oe_inline" name="tolerance_max"/>
+                </div>
+                <field invisible="test_type != 'spreadsheet'" name="spreadsheet_template_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page invisible="test_type not in ('passfail', 'measure', 'worksheet', 'spreadsheet')" name="failure_guidance" string="Message If Failure">
+                    <field name="failure_message" nolabel="1" placeholder="Instructions displayed when this step fails..."/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_control.quality_point_action">
+        <field name="context">{'search_default_quality_points': 1}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_control.quality_check_action_main">
+        <field name="context">{'search_default_quality_checks': 1}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="quality_mrp.quality_check_action_mo">
+        <field name="context">{'default_production_id': active_id, 'search_default_quality_checks': 1}</field>
+    </record>
+</odoo>

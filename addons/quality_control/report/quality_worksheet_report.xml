@@ -18,6 +18,21 @@
                         <th>Team</th>
                         <td t-out="doc.team_id.name"/>
                     </tr>
+                    <t name="qc_origin_block">
+                        <tr t-if="doc.picking_id" name="qc_origin_transfer">
+                            <th>Transfer</th>
+                            <td t-out="doc.picking_id.name"/>
+                            <th/>
+                            <td/>
+                        </tr>
+                    </t>
+                    <t name="qc_lots_block">
+                        <t t-set="display_lots" t-value="doc.lot_ids"/>
+                        <tr t-if="display_lots" name="qc_lots_row">
+                            <th>Lot/Serial Number</th>
+                            <td colspan="3" t-out="', '.join(display_lots.mapped('name'))"/>
+                        </tr>
+                    </t>
                     <tr t-if="doc.test_type == 'measure'">
                         <th>Measured Value</th>
                         <td><span t-out="doc.measure"/> <span t-out="doc.norm_unit or ''"/></td>

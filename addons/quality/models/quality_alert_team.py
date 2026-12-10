@@ -24,6 +24,9 @@ class CompleteQualityAlertTeam(models.Model):
     alert_count = fields.Integer(string="Quality Alerts", compute="_calc_team_counters")
     check_count = fields.Integer(string="Checks In Progress", compute="_calc_team_counters")
 
+    def _get_domain_for_check_count(self):
+        return [("team_id", "in", self.ids), ("quality_state", "=", "none")]
+
     def _calc_team_counters(self):
         if not self.ids:
             for rec in self:
@@ -36,7 +39,7 @@ class CompleteQualityAlertTeam(models.Model):
             ["__count"],
         )
         pending_checks = self.env["quality.check"]._read_group(
-            [("team_id", "in", self.ids), ("quality_state", "=", "none")],
+            self._get_domain_for_check_count(),
             ["team_id"],
             ["__count"],
         )

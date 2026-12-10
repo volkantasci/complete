@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups" id="mrp.group_mrp_user">
+        <field eval="[(4, ref('quality.group_quality_user'))]" name="implied_ids"/>
+    </record>
+</odoo>

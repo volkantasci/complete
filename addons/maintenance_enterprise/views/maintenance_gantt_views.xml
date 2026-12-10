@@ -1,0 +1,60 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="maintenance_request_view_gantt" model="ir.ui.view">
+        <field name="name">complete.maintenance.request.gantt</field>
+        <field eval="'maintenance.request'" name="model"/>
+        <field name="arch" type="xml">
+            <gantt
+                js_class="maintenance_request_gantt"
+                string="Maintenance Planning"
+                date_start="schedule_date"
+                date_stop="schedule_end"
+                color="equipment_id"
+                default_scale="month"
+                total_row="1"
+                cell_create="1"
+                plan="0"
+                sample="1"
+            >
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="state"/>
+                <popover card_id="maintenance.hr_equipment_request_view_card"/>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="maintenance_request_view_search_inherit_enterprise" model="ir.ui.view">
+        <field name="name">complete.maintenance.request.search.enterprise</field>
+        <field eval="'maintenance.request'" name="model"/>
+        <field ref="maintenance.hr_equipment_request_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="inside">
+                <filter
+                    string="Equipment"
+                    name="groupby_equipment_id"
+                    domain="[]"
+                    context="{'group_by': 'equipment_id'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="maintenance_request_action_view_gantt_equipment" model="ir.actions.act_window">
+        <field name="name">Maintenance Planning</field>
+        <field name="path">maintenance-requests-planning-by-equipment</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">gantt,kanban,list,pivot,graph,calendar,activity,form</field>
+        <field name="context">{'search_default_todo': 1, 'search_default_groupby_equipment_id': 1}</field>
+    </record>
+
+    <menuitem
+        id="maintenance_request_menu_planning_by_equipment"
+        name="Planning by Equipment"
+        parent="maintenance.menu_m_request"
+        action="maintenance_request_action_view_gantt_equipment"
+        groups="maintenance.group_equipment_manager,base.group_user"
+        sequence="2"
+    />
+</odoo>

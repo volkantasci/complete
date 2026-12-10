@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_quality_check_document_inherit_mrp" inherit_id="quality_control.report_quality_check_document">
+        <xpath expr="//t[@name='qc_origin_block']" position="inside">
+            <tr t-if="doc.production_id and ('workorder_id' not in doc._fields or not doc.workorder_id)" name="qc_origin_mo">
+                <th>Manufacturing Order</th>
+                <td t-out="doc.production_id.name"/>
+                <th/>
+                <td/>
+            </tr>
+        </xpath>
+    </template>
+</odoo>
