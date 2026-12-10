@@ -1,0 +1,172 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="rental_products_price" inherit_id="website_sale.product_price" name="Rental Product Price Suffix">
+        <xpath expr="//span[hasclass('oe_price')]" position="after">
+            <span
+                t-if="combination_info.get('is_rental')"
+                class="o_wsale_rental_price_suffix text-muted fw-normal fs-6 text-nowrap"
+            >
+                <span>/ </span>
+                <span
+                    class="o_rental_duration"
+                    t-out="(str(combination_info['rental_duration']) + ' ') if combination_info.get('rental_duration', 1) &gt; 1 else ''"
+                />
+                <span class="o_rental_unit" t-out="combination_info.get('rental_unit', '')"/>
+            </span>
+        </xpath>
+    </template>
+
+    <template id="base_unit_price" inherit_id="website_sale.base_unit_price" name="Hide Base Unit Price for Rentals">
+        <xpath expr="//small[hasclass('o_product_price_unit')]" position="attributes">
+            <attribute name="t-if">not product.rent_periodicity</attribute>
+        </xpath>
+    </template>
+
+    <template id="rental_product" inherit_id="website_sale.product" name="Rental Period Selector">
+        <xpath expr="//div[@id='o_wsale_product_cta_section']" position="before">
+            <t t-if="combination_info.get('is_rental')">
+                <t t-set="active_cart" t-value="request.cart"/>
+                <t t-set="is_period_locked" t-value="bool(active_cart and active_cart.is_rental_order)"/>
+                <t t-set="lock_tooltip" t-value="'All rented items in one cart share a single schedule. Adjust dates from your cart page.' if is_period_locked else ''"/>
+                <t t-set="def_start" t-value="combination_info.get('default_start_date')"/>
+                <t t-set="def_end" t-value="combination_info.get('default_end_date')"/>
+                <t t-set="start_utc_str" t-value="def_start.strftime('%Y-%m-%d %H:%M:%S') if def_start else ''"/>
+                <t t-set="end_utc_str" t-value="def_end.strftime('%Y-%m-%d %H:%M:%S') if def_end else ''"/>
+                <t t-set="is_hourly" t-value="product.rent_periodicity == 'hours'"/>
+                <t t-set="same_tz" t-value="website._is_customer_in_the_same_timezone()"/>
+                <div class="o_wsale_product_details_content_section o_wsale_product_rental_section pt-3 mb-4 border-top">
+                    <div
+                        class="o_website_sale_daterange_picker"
+                        data-picker-mode="product"
+                        t-att-data-rent-periodicity="product.rent_periodicity"
+                        t-att-data-pickup-time="product.pickup_time or 0.0"
+                        t-att-data-return-time="product.return_time or 0.0"
+                        t-att-data-min-qty="product.minimum_quantity or 0"
+                        t-att-data-website-tz="website.tz or 'UTC'"
+                        t-att-data-start-utc="start_utc_str"
+                        t-att-data-end-utc="end_utc_str"
+                        t-att-data-locked="'1' if is_period_locked else '0'"
+                        t-att-title="lock_tooltip"
+                    >
+                        <div class="d-flex align-items-baseline flex-wrap gap-2 mb-2">
+                            <span class="fw-semibold">Rental Period</span>
+                            <span
+                                t-attf-class="o_rental_tz_hint text-body-secondary small {{'d-none' if same_tz else ''}}"
+                                t-att-data-website-tz="website.tz or 'UTC'"
+                                t-out="website._get_utc_offset()"
+                            />
+                        </div>
+                        <input type="hidden" name="rental_start_date" t-att-value="start_utc_str"/>
+                        <input type="hidden" name="rental_return_date" t-att-value="end_utc_str"/>
+                        <div class="o_rental_date_row">
+                            <div class="input-group o_rental_date_input_group">
+                                <input
+                                    type="text"
+                                    class="form-control o_rental_start_input"
+                                    placeholder="Start date"
+                                    aria-label="Rental start date"
+                                    autocomplete="off"
+                                    t-att-value="website._format_date(def_start, dt_format='MM/dd/yyyy') if def_start else ''"
+                                    t-att-disabled="'disabled' if is_period_locked else None"
+                                />
+                                <button
+                                    type="button"
+                                    class="input-group-text o_rental_calendar_trigger"
+                                    aria-label="Open pickup calendar"
+                                    t-att-disabled="'disabled' if is_period_locked else None"
+                                >
+                                    <i class="oi oi-filled" data-icon="calendar_today" aria-hidden="true"/>
+                                </button>
+                            </div>
+                            <i
+                                class="oi o_rental_range_arrow text-body"
+                                data-icon="east"
+                                title="To"
+                                aria-hidden="true"
+                            />
+                            <div class="input-group o_rental_date_input_group">
+                                <input
+                                    type="text"
+                                    class="form-control o_rental_end_input"
+                                    placeholder="End date"
+                                    aria-label="Rental end date"
+                                    autocomplete="off"
+                                    t-att-value="website._format_date(def_end, dt_format='MM/dd/yyyy') if def_end else ''"
+                                    t-att-disabled="'disabled' if is_period_locked else None"
+                                />
+                                <button
+                                    type="button"
+                                    class="input-group-text o_rental_calendar_trigger"
+                                    aria-label="Open return calendar"
+                                    t-att-disabled="'disabled' if is_period_locked else None"
+                                >
+                                    <i class="oi oi-filled" data-icon="calendar_today" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </div>
+                        <div
+                            id="rental_time_selectors"
+                            t-if="is_hourly"
+                            class="o_rental_time_row mt-2"
+                        >
+                            <label class="o_rental_time_pair">
+                                <span class="text-nowrap">Pickup time</span>
+                                <select
+                                    name="rental_start_hour"
+                                    class="form-select o_rental_start_hour"
+                                    aria-label="Pickup time"
+                                    t-att-disabled="'disabled' if is_period_locked else None"
+                                />
+                            </label>
+                            <i
+                                class="oi o_rental_range_arrow text-body"
+                                data-icon="east"
+                                title="To"
+                                aria-hidden="true"
+                            />
+                            <label class="o_rental_time_pair">
+                                <span class="text-nowrap">Return time</span>
+                                <select
+                                    name="rental_end_hour"
+                                    class="form-select o_rental_end_hour"
+                                    aria-label="Return time"
+                                    t-att-disabled="'disabled' if is_period_locked else None"
+                                />
+                            </label>
+                        </div>
+                        <div class="o_rental_warning alert alert-warning small py-2 px-3 mt-2 mb-0 d-none" role="alert"/>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="rental_search_result_price" name="Rental Search Result Price">
+        <span class="text-nowrap">
+            <span
+                t-out="combination_info['price']"
+                t-options="{'widget': 'monetary', 'display_currency': currency}"
+            />
+            <span
+                class="text-muted small"
+                t-out="' / %s %s' % (combination_info['rental_duration'], combination_info['rental_unit']) if combination_info.get('rental_duration', 1) &gt; 1 else ' / %s' % combination_info.get('rental_unit', '')"
+            />
+        </span>
+    </template>
+
+    <template
+        id="price_dynamic_filter_template_product_product"
+        inherit_id="website_sale.price_dynamic_filter_template_product_product"
+        name="Dynamic Product Filter Rental Price"
+    >
+        <xpath expr="//span[@name='product_price']" position="before">
+            <span t-if="record and record.rent_periodicity" class="text-muted small me-1">From</span>
+        </xpath>
+        <xpath expr="//span[@name='product_price']" position="after">
+            <span t-if="record and record.rent_periodicity" class="text-muted small ms-1 text-nowrap">
+                / <t t-out="record.product_tmpl_id._get_rent_periodicity_label(plural=False)"/>
+            </span>
+        </xpath>
+    </template>
+</odoo>

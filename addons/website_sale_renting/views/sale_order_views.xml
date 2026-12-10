@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="rental_order_view_list_inherit_website">
+        <field name="name">complete.rental.order.list.website</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale_renting.rental_order_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="before">
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

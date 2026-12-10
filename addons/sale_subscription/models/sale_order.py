@@ -17,6 +17,7 @@ ST_RENEWED = "5_renewed"
 ST_CHURN = "6_churn"
 ST_UPSELL = "7_upsell"
 OPEN_SUB_STATES = (ST_PROGRESS, ST_PAUSED)
+SUBSCRIPTION_PROGRESS_STATE = [ST_PROGRESS, ST_PAUSED]
 
 EV_NEW = "0_creation"
 EV_EXP = "1_expansion"

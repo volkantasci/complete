@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="event_social.mailTemplateReferenceFieldIcon" t-inherit="event.mailTemplateReferenceField" t-inherit-mode="extension">
+        <xpath expr="//*[hasclass('event_template_reference_mail')]" position="after">
+            <i
+                t-elif="relation === 'social.post.template'"
+                class="oi oi-filled event_template_reference_social"
+                data-icon="thumb_up"
+                title="Social Post"
+                aria-hidden="true"
+            />
+        </xpath>
+    </t>
+</templates>

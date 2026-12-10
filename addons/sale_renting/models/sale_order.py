@@ -262,6 +262,19 @@ class RentingSaleOrder(models.Model):
         )
         return predicate if _match_bool_criterion(operator, value) else ~predicate
 
+    def _get_tzinfo(self):
+        return resolve_zone(self.env.user.tz)
+
+    def _to_order_tz(self, moment):
+        if not moment:
+            return None
+        zone = self._get_tzinfo()
+        aware = moment.replace(tzinfo=UTC) if moment.tzinfo is None else moment
+        return aware.astimezone(zone)
+
+    def _recompute_rental_prices(self) -> None:
+        self._refresh_rental_lines_pricing()
+
     def _refresh_rental_lines_pricing(self) -> None:
         for rec in self.filtered("is_rental_order"):
             targets = rec.order_line.filtered(
@@ -307,9 +320,11 @@ class RentingSaleOrder(models.Model):
         saved = super().write(vals)
         if watch:
             stale = self.filtered(
-                lambda rec: rec.is_rental_order
-                and rec.state in ("draft", "sent")
-                and (rec.rental_start_date, rec.rental_return_date) != snapshots.get(rec.id)
+                lambda rec: (
+                    rec.is_rental_order
+                    and rec.state in ("draft", "sent")
+                    and (rec.rental_start_date, rec.rental_return_date) != snapshots.get(rec.id)
+                )
             )
             stale._refresh_rental_lines_pricing()
         return saved
@@ -323,17 +338,21 @@ class RentingSaleOrder(models.Model):
     def action_open_pickup(self) -> dict:
         self.ensure_one()
         digits = _unit_digits(self.env)
-        ids = self._active_handover_lines().filtered(
-            lambda row: _strictly_below(row.qty_delivered, row.product_uom_qty, digits)
-        ).ids
+        ids = (
+            self._active_handover_lines()
+            .filtered(lambda row: _strictly_below(row.qty_delivered, row.product_uom_qty, digits))
+            .ids
+        )
         return _handover_modal_descriptor(self.env._("Validate a pickup"), self.id, "pickup", ids)
 
     def action_open_return(self) -> dict:
         self.ensure_one()
         digits = _unit_digits(self.env)
-        ids = self._active_handover_lines().filtered(
-            lambda row: _strictly_below(row.qty_returned, row.qty_delivered, digits)
-        ).ids
+        ids = (
+            self._active_handover_lines()
+            .filtered(lambda row: _strictly_below(row.qty_returned, row.qty_delivered, digits))
+            .ids
+        )
         return _handover_modal_descriptor(self.env._("Validate a return"), self.id, "return", ids)
 
     @api.model

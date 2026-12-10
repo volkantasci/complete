@@ -1,0 +1,92 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="website_sale_subscription.SubscriptionPricingTableSelect">
+        <div
+            class="o_wsale_subscription_pricing_wrapper w-100"
+            t-att-data-product-type="combination.product_type || 'service'"
+        >
+            <div t-if="combination.allow_one_time_sale" class="o_sub_one_time_card rounded border mb-3">
+                <label class="o_sub_plan_row o_sub_one_time_row mb-0">
+                    <span class="o_sub_plan_choice">
+                        <input
+                            type="radio"
+                            class="form-check-input on_change_plan_table mt-0"
+                            name="subscription_one_time"
+                            value="one_time"
+                            data-plan-id=""
+                            t-att-data-price="combination.original_list_price"
+                            t-att-checked="!activePlanId"
+                        />
+                        <span class="o_sub_plan_name">Buy Once</span>
+                    </span>
+                    <strong class="o_sub_plan_price text-nowrap" t-out="combination.formatted_original_list_price"/>
+                </label>
+            </div>
+            <t t-if="combination.allow_recurring and combination.pricings.length === 1 and !combination.allow_one_time_sale">
+                <t t-set="singlePlan" t-value="combination.pricings[0]"/>
+                <input type="hidden" name="subscription_plan_id" t-att-value="singlePlan.plan_id"/>
+                <div class="o_sub_single_plan_heading d-flex align-items-baseline flex-wrap gap-2 h5 mb-0">
+                    <span class="fw-normal" t-out="singlePlan.table_name + ':'"/>
+                    <span class="oe_price fw-bold text-nowrap" t-out="singlePlan.formatted_price"/>
+                    <del
+                        t-if="singlePlan.formatted_original_price"
+                        class="text-muted h6 mb-0 text-nowrap"
+                        t-out="singlePlan.formatted_original_price"
+                    />
+                    <span
+                        t-if="singlePlan.discounted_price &gt;= 1"
+                        class="o_sub_savings_badge"
+                        t-out="'-' + singlePlan.discounted_price + '%'"
+                    />
+                </div>
+            </t>
+            <div
+                t-elif="combination.allow_recurring and combination.pricings.length"
+                t-attf-class="o_sub_plan_table rounded border {{combination.product_type === 'service' ? 'o_sub_plan_table_service' : 'o_sub_plan_table_delivery'}}"
+                role="radiogroup"
+                aria-label="Subscription billing plans"
+            >
+                <t t-foreach="combination.pricings" t-as="row" t-key="row.plan_id">
+                    <label
+                        t-attf-class="o_sub_plan_row mb-0 {{activePlanId === row.plan_id ? 'is-selected' : ''}} {{!row_last ? 'border-bottom' : ''}}"
+                    >
+                        <span class="o_sub_plan_choice">
+                            <input
+                                type="radio"
+                                class="form-check-input on_change_plan_table mt-0"
+                                name="subscription_plan_id"
+                                t-att-value="row.plan_id"
+                                t-att-data-plan-id="row.plan_id"
+                                t-att-data-price="row.price"
+                                t-att-checked="activePlanId === row.plan_id"
+                                t-att-disabled="!row.can_be_added"
+                            />
+                            <span class="o_sub_plan_name" t-out="row.table_name"/>
+                        </span>
+                        <span class="o_sub_plan_amount_col">
+                            <strong class="o_sub_plan_price text-nowrap" t-out="row.formatted_price"/>
+                            <del
+                                t-if="row.formatted_original_price"
+                                class="text-muted small d-block text-nowrap"
+                                t-out="row.formatted_original_price"
+                            />
+                        </span>
+                        <span class="o_sub_plan_meta_col">
+                            <span
+                                t-if="combination.product_type === 'service'"
+                                class="o_sub_plan_unit_rate"
+                                t-out="row.formatted_minimum_rate"
+                            />
+                            <span
+                                t-if="row.discounted_price &gt;= 1"
+                                class="o_sub_savings_badge"
+                                t-out="'-' + row.discounted_price + '%'"
+                            />
+                        </span>
+                    </label>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

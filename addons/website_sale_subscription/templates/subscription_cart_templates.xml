@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="cart_lines_subscription"
+        inherit_id="website_sale.cart_lines"
+        name="Subscription Billing Cycle on Cart Lines"
+    >
+        <xpath expr="//t[@t-call='website_sale.cart_line_description_following_lines']" position="before">
+            <div
+                t-if="line.recurring_invoice and line.order_id.plan_id"
+                class="o_sub_cart_line_cycle text-muted small"
+            >
+                <span
+                    t-out="line._get_cart_display_price() / (line.product_uom_qty or 1.0)"
+                    t-options="{'widget': 'monetary', 'display_currency': website_sale_order.currency_id}"
+                />
+                <span class="ms-1" t-out="line.order_id.plan_id.billing_period_display_sentence"/>
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="cart_summary_inherit_website_sale_subscription"
+        inherit_id="website_sale.cart_summary_content"
+        name="Subscription Billing Cycle on Checkout Summary"
+    >
+        <xpath expr="//td[@name='website_sale_cart_summary_line_price']" position="inside">
+            <small
+                t-if="line.recurring_invoice and line.order_id.plan_id"
+                class="o_sub_summary_cycle d-block text-muted text-nowrap"
+                t-out="line.order_id.plan_id.billing_period_display_sentence"
+            />
+        </xpath>
+    </template>
+</odoo>

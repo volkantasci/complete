@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="donation.recurrenceSelect">
+        <select
+            name="donation_recurrence_plan_id"
+            class="form-select o_donation_recurrence_select w-auto"
+            aria-label="Donation frequency"
+        >
+            <option value="">Once</option>
+            <t t-foreach="plans" t-as="plan" t-key="plan.id">
+                <option t-att-value="plan.id" t-out="plan.name"/>
+            </t>
+        </select>
+    </t>
+</templates>

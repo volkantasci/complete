@@ -123,6 +123,13 @@ class RentingProductTemplate(models.Model):
         self.ensure_one()
         return count_billing_periods(self.rent_periodicity, start_dt, end_dt)
 
+    def _get_number_of_periods(self, start_dt: datetime, end_dt: datetime) -> int:
+        return self._get_rental_period_count(start_dt, end_dt)
+
+    def _get_rent_periodicity_label(self, plural: bool = False) -> str:
+        self.ensure_one()
+        return localized_unit_label(self.env, self.rent_periodicity, plural=plural)
+
     def _default_span_delta(self) -> timedelta:
         intra_day = self.pickup_time < self.return_time
         spans = {
@@ -132,25 +139,29 @@ class RentingProductTemplate(models.Model):
         }
         return spans.get(self.rent_periodicity, timedelta(hours=1))
 
+    def _get_default_end_delta(self) -> timedelta:
+        self.ensure_one()
+        return self._default_span_delta()
+
     def _get_default_rental_dates(self, tz: str | None = None) -> tuple[datetime, datetime]:
         """Compute naive UTC default pickup and return datetimes on the company calendar."""
         self.ensure_one()
         zone = resolve_zone(tz or self.env.user.tz)
-        company = self.env.company
+        company = self.env.company.sudo()
         cal = company.rental_resource_calendar_id or company.resource_calendar_id
         anchor = (
             fields.Datetime.now()
             .replace(minute=0, second=0, microsecond=0, tzinfo=UTC)
             .astimezone(zone)
         )
+        offset = self._get_default_end_delta()
         if not self.rent_periodicity or self.rent_periodicity == "hours":
             begin_loc = snap_working_moment(cal, anchor + timedelta(hours=1))
-            end_loc = snap_working_moment(cal, begin_loc + timedelta(hours=1))
+            end_loc = snap_working_moment(cal, begin_loc + offset)
             return _strip_tz_as_utc(begin_loc), _strip_tz_as_utc(end_loc)
         begin_loc = apply_clock_hour(
             snap_working_moment(cal, anchor + timedelta(days=1)), self.pickup_time
         )
-        offset = self._default_span_delta()
         if offset == timedelta(0):
             end_loc = apply_clock_hour(begin_loc, self.return_time)
         else:

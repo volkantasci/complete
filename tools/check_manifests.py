@@ -82,6 +82,10 @@ COMPATIBILITY_NAMES = frozenset({
     "website_knowledge",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
     "website_documents",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
     "website_studio",  # slice 025-wave-e1a-website-helpdesk-knowledge-docs
+    "website_sale_renting",  # slice 026-wave-e1b-website-appointment-renting-sub-events
+    "website_sale_subscription",  # slice 026-wave-e1b-website-appointment-renting-sub-events
+    "event_enterprise",  # slice 026-wave-e1b-website-appointment-renting-sub-events
+    "event_social",  # slice 026-wave-e1b-website-appointment-renting-sub-events
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
