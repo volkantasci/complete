@@ -73,21 +73,26 @@ class RepairQualityCheck(models.Model):
         self.ensure_one()
         return bool(self.repair_id) or super()._can_move_to_failure_location()
 
+    def _assign_repair_dest(self, dest_id: int) -> None:
+        self.repair_id.write({"product_location_dest_id": dest_id})
+
     def _move_to_failure_location_operation(self, failure_location_id: int) -> bool:
         self.ensure_one()
-        if self.repair_id:
-            self.repair_id.product_location_dest_id = failure_location_id
-            return True
-        return super()._move_to_failure_location_operation(failure_location_id)
+        if not self.repair_id:
+            return super()._move_to_failure_location_operation(failure_location_id)
+        self._assign_repair_dest(failure_location_id)
+        return True
 
     def _move_to_failure_location_product(
         self, failure_location_id: int, qty_failed: float = 0.0
     ) -> bool:
         self.ensure_one()
-        if self.repair_id:
-            self.repair_id.product_location_dest_id = failure_location_id
-            return True
-        return super()._move_to_failure_location_product(failure_location_id, qty_failed=qty_failed)
+        if not self.repair_id:
+            return super()._move_to_failure_location_product(
+                failure_location_id, qty_failed=qty_failed
+            )
+        self._assign_repair_dest(failure_location_id)
+        return True
 
     def do_alert(self) -> dict:
         action = super().do_alert()

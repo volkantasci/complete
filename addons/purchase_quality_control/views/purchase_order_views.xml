@@ -1,25 +1,22 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="purchase_order_view_form_inherit_quality_control" model="ir.ui.view">
-        <field name="name">complete.purchase.order.form.quality</field>
+    <record model="ir.ui.view" id="purchase_order_view_form_inherit_quality_control">
+        <field eval="'complete.purchase.order.form.quality'" name="name"/>
         <field eval="'purchase.order'" name="model"/>
-        <field ref="purchase.purchase_order_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//div[@name='button_box']" position="inside">
-                <field invisible="True" name="quality_check_count" groups="quality.group_quality_user"/>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//div[@name='button_box']">
+                <field groups="quality.group_quality_user" invisible="True" name="quality_check_count"/>
                 <button
-                    name="action_see_quality_rate"
-                    type="object"
-                    class="oe_stat_button"
-                    icon="check"
-                    groups="quality.group_quality_user"
-                    invisible="quality_check_count == 0"
+                    class="oe_stat_button" groups="quality.group_quality_user"
+                    icon="check" invisible="quality_check_count == 0"
+                    name="action_see_quality_rate" type="object"
                 >
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Quality Rate</span>
+                        <span class="o_stat_text o_po_quality_rate_label">Quality Rate</span>
                         <span class="o_stat_value">
-                            <field name="quality_rate" digits="[3, 0]" nolabel="1"/>%
+                            <field digits="[3, 0]" name="quality_rate" nolabel="1"/>%
                         </span>
                     </div>
                 </button>

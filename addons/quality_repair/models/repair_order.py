@@ -43,7 +43,8 @@ class QualityRepairOrder(models.Model):
 
     @api.depends("quality_check_todo")
     def _compute_validate_button_style(self) -> None:
-        super()._compute_validate_button_style()
+        base_fn = super()._compute_validate_button_style
+        base_fn()
         for order in self:
             if order.quality_check_todo and order.validate_button_style == "primary":
                 order.validate_button_style = "secondary"
@@ -122,10 +123,22 @@ class QualityRepairOrder(models.Model):
             return check_env.sudo().create(batch_vals)
         return check_env
 
+    def _repair_default_context(self, include_lot: bool = False) -> dict:
+        company_pk = self.company_id.id
+        ctx = {
+            "default_company_id": company_pk,
+            "default_product_id": self.product_id.id,
+            "default_repair_id": self.id,
+        }
+        if include_lot:
+            ctx["default_lot_ids"] = [Command.set(self.lot_id.ids)]
+        return ctx
+
     def _action_repair_confirm(self):
-        res = super()._action_repair_confirm()
+        parent_confirm = super()._action_repair_confirm
+        outcome = parent_confirm()
         self._create_quality_checks_for_repair(("product", "operation"))
-        return res
+        return outcome
 
     def action_repair_done(self):
         if not self.env.su and not self.env.user.has_group(_QA_MGR_GROUP):
@@ -137,65 +150,54 @@ class QualityRepairOrder(models.Model):
                         ", ".join(incomplete.mapped("name")),
                     )
                 )
-        return super().action_repair_done()
+        parent_done = super().action_repair_done
+        return parent_done()
 
     def action_repair_cancel(self):
         pending = self.mapped("quality_check_ids").filtered(lambda c: c.quality_state == "none")
         if pending:
             pending.sudo().unlink()
-        return super().action_repair_cancel()
+        parent_cancel = super().action_repair_cancel
+        return parent_cancel()
 
-    def action_check_quality(self):
+    def action_check_quality(self) -> dict | bool:
         self.ensure_one()
-        pending = self.quality_check_ids.filtered(lambda c: c.quality_state == "none")
-        return pending.action_open_quality_check_wizard() if pending else False
+        todo_items = self.quality_check_ids.filtered(lambda c: c.quality_state == "none")
+        return todo_items.action_open_quality_check_wizard() if todo_items else False
 
     def action_open_quality_checks(self) -> dict:
         self.ensure_one()
         return {
-            "type": "ir.actions.act_window",
+            "context": self._repair_default_context(),
+            "domain": [("repair_id", "=", self.id)],
             "name": _("Quality Checks"),
             "res_model": _CHECK_MODEL,
+            "type": "ir.actions.act_window",
             "view_mode": "list,kanban,form,pivot,graph",
-            "domain": [("repair_id", "=", self.id)],
-            "context": {
-                "default_repair_id": self.id,
-                "default_product_id": self.product_id.id,
-                "default_company_id": self.company_id.id,
-            },
         }
 
     def action_open_quality_alerts(self) -> dict:
         self.ensure_one()
         alerts = self.quality_alert_ids
-        action = {
-            "type": "ir.actions.act_window",
+        payload = {
+            "context": self._repair_default_context(),
             "name": _("Quality Alerts"),
             "res_model": _ALERT_MODEL,
-            "context": {
-                "default_repair_id": self.id,
-                "default_product_id": self.product_id.id,
-                "default_company_id": self.company_id.id,
-            },
+            "type": "ir.actions.act_window",
         }
         if len(alerts) == 1:
-            action.update({"view_mode": "form", "res_id": alerts.id})
+            payload.update(res_id=alerts.id, view_mode="form")
         else:
-            action.update({"view_mode": "kanban,list,form", "domain": [("id", "in", alerts.ids)]})
-        return action
+            payload.update(domain=[("id", "in", alerts.ids)], view_mode="kanban,list,form")
+        return payload
 
     def button_quality_alert(self) -> dict:
         self.ensure_one()
         return {
-            "type": "ir.actions.act_window",
+            "context": self._repair_default_context(include_lot=True),
             "name": _("Quality Alert"),
             "res_model": _ALERT_MODEL,
-            "view_mode": "form",
             "target": "current",
-            "context": {
-                "default_repair_id": self.id,
-                "default_product_id": self.product_id.id,
-                "default_lot_ids": [Command.set(self.lot_id.ids)],
-                "default_company_id": self.company_id.id,
-            },
+            "type": "ir.actions.act_window",
+            "view_mode": "form",
         }

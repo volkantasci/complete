@@ -183,37 +183,35 @@ class MaintenanceProduction(models.Model):
         for mo in self:
             mo.maintenance_count = len(mo.request_ids)
 
+    def _mo_maint_ctx(self) -> dict:
+        co_pk = self.company_id.id
+        return {"default_company_id": co_pk, "default_production_id": self.id}
+
     def button_maintenance_req(self) -> dict:
         self.ensure_one()
         return {
-            "type": "ir.actions.act_window",
+            "context": self._mo_maint_ctx(),
             "name": _("New Maintenance Request"),
             "res_model": _REQ_MODEL,
-            "view_mode": "form",
             "target": "current",
-            "context": {
-                "default_production_id": self.id,
-                "default_company_id": self.company_id.id,
-            },
+            "type": "ir.actions.act_window",
+            "view_mode": "form",
         }
 
     def open_maintenance_request_mo(self) -> dict:
         self.ensure_one()
-        reqs = self.request_ids
-        action = {
-            "type": "ir.actions.act_window",
+        linked = self.request_ids
+        payload = {
+            "context": self._mo_maint_ctx(),
             "name": _("Maintenance Requests"),
             "res_model": _REQ_MODEL,
-            "context": {
-                "default_production_id": self.id,
-                "default_company_id": self.company_id.id,
-            },
+            "type": "ir.actions.act_window",
         }
-        if len(reqs) == 1:
-            action.update({"view_mode": "form", "res_id": reqs.id})
+        if len(linked) == 1:
+            payload.update(res_id=linked.id, view_mode="form")
         else:
-            action.update({"view_mode": "kanban,list,form", "domain": [("id", "in", reqs.ids)]})
-        return action
+            payload.update(domain=[("id", "in", linked.ids)], view_mode="kanban,list,form")
+        return payload
 
 
 class MaintenanceWorkorder(models.Model):
@@ -221,22 +219,24 @@ class MaintenanceWorkorder(models.Model):
 
     def button_maintenance_req(self) -> dict:
         self.ensure_one()
-        form_view = self.env.ref("maintenance.hr_equipment_request_view_form")
+        dialog_view = self.env.ref("maintenance.hr_equipment_request_view_form")
+        co_pk = self.company_id.id
+        defaults = {
+            "default_company_id": co_pk,
+            "default_maintenance_for": "workcenter",
+            "default_production_id": self.production_id.id,
+            "default_workcenter_id": self.workcenter_id.id,
+            "default_workorder_id": self.id,
+            "discard_on_footer_button": True,
+        }
         return {
-            "type": "ir.actions.act_window",
+            "context": defaults,
             "name": _("New Maintenance Request"),
             "res_model": _REQ_MODEL,
-            "view_mode": "form",
-            "views": [(form_view.id, "form")],
             "target": "new",
-            "context": {
-                "default_maintenance_for": "workcenter",
-                "default_workcenter_id": self.workcenter_id.id,
-                "default_workorder_id": self.id,
-                "default_production_id": self.production_id.id,
-                "default_company_id": self.company_id.id,
-                "discard_on_footer_button": True,
-            },
+            "type": "ir.actions.act_window",
+            "view_mode": "form",
+            "views": [(dialog_view.id, "form")],
         }
 
     @api.model

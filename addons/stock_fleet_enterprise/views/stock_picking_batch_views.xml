@@ -1,145 +1,125 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="view_stock_picking_batch_gantt" model="ir.ui.view">
-        <field name="name">complete.stock.picking.batch.gantt</field>
+    <record model="ir.ui.view" id="view_stock_picking_batch_gantt">
+        <field eval="'complete.stock.picking.batch.gantt'" name="name"/>
         <field eval="'stock.picking.batch'" name="model"/>
-        <field name="arch" type="xml">
+        <field type="xml" name="arch">
             <gantt
-                js_class="stock_picking_batch_gantt"
-                string="Dispatches"
-                date_start="scheduled_date"
-                date_stop="end_date"
-                default_scale="week"
-                default_group_by="dock_id,user_id"
-                color="vehicle_id"
-                decoration-info="state == 'draft'"
-                total_row="1"
-                pill_label="True"
-                create="0"
-                delete="0"
-                sample="1"
+                color="vehicle_id" create="0"
+                date_start="scheduled_date" date_stop="end_date"
+                decoration-info="state == 'draft'" default_group_by="dock_id,user_id"
+                default_scale="week" delete="0"
+                js_class="stock_picking_batch_gantt" pill_label="True"
+                sample="1" string="Dispatches" total_row="1"
             >
-                <field name="name"/>
-                <field name="state"/>
-                <field name="vehicle_id"/>
-                <field name="dock_id"/>
-                <field name="user_id"/>
+                <field string="Batch" name="name"/>
+                <field string="Status" name="state"/>
+                <field string="Vehicle" name="vehicle_id"/>
+                <field string="Dock" name="dock_id"/>
+                <field string="Responsible" name="user_id"/>
                 <popover card_id="stock.stock_picking_batch_card"/>
             </gantt>
         </field>
     </record>
 
-    <record id="stock.stock_picking_batch_action" model="ir.actions.act_window">
-        <field name="view_mode">list,kanban,form,gantt,graph,pivot,calendar</field>
+    <record model="ir.actions.act_window" id="stock.stock_picking_batch_action">
+        <field eval="'list,kanban,form,gantt,graph,pivot,calendar'" name="view_mode"/>
     </record>
 
-    <record id="stock_picking_batch_form" model="ir.ui.view">
-        <field name="name">complete.stock.picking.batch.form.fleet.enterprise</field>
+    <record model="ir.ui.view" id="stock_picking_batch_form">
+        <field eval="'complete.stock.picking.batch.form.fleet.enterprise'" name="name"/>
         <field eval="'stock.picking.batch'" name="model"/>
-        <field ref="stock.stock_picking_batch_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header/button[@name='action_cancel']" position="before">
+        <field name="inherit_id" ref="stock.stock_picking_batch_form"/>
+        <field type="xml" name="arch">
+            <xpath position="before" expr="//header/button[@name='action_cancel']">
                 <button
-                    name="action_picking_map_view"
-                    type="object"
-                    string="Map"
-                    data-hotkey="g"
-                    invisible="state != 'in_progress'"
+                    data-hotkey="g" invisible="state != 'in_progress'"
+                    name="action_picking_map_view" string="Map" type="object"
                 />
             </xpath>
         </field>
     </record>
 
-    <record id="stock_picking_batch_view_form_plan_batch" model="ir.ui.view">
-        <field name="name">complete.stock.picking.batch.form.plan.batch</field>
+    <record model="ir.ui.view" id="stock_picking_batch_view_form_plan_batch">
+        <field eval="'complete.stock.picking.batch.form.plan.batch'" name="name"/>
         <field eval="'stock.picking.batch'" name="model"/>
-        <field name="mode">primary</field>
-        <field name="priority" eval="90"/>
-        <field ref="stock_fleet.stock_picking_batch_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header" position="replace">
+        <field eval="'primary'" name="mode"/>
+        <field eval="90" name="priority"/>
+        <field name="inherit_id" ref="stock_fleet.stock_picking_batch_form"/>
+        <field type="xml" name="arch">
+            <xpath position="replace" expr="//header">
                 <header>
                     <button
-                        name="action_picking_map_view"
-                        type="object"
-                        string="Map"
-                        data-hotkey="g"
-                        invisible="state != 'in_progress'"
+                        data-hotkey="g" invisible="state != 'in_progress'"
+                        name="action_picking_map_view" string="Map" type="object"
                     />
-                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                    <field statusbar_visible="draft,in_progress,done" widget="statusbar" name="state"/>
                 </header>
             </xpath>
-            <xpath expr="//div[@name='button_box']" position="replace"/>
-            <xpath expr="//field[@name='scheduled_date']" position="replace">
+            <xpath position="replace" expr="//div[@name='button_box']"/>
+            <xpath position="replace" expr="//field[@name='scheduled_date']">
                 <field
-                    name="scheduled_date"
-                    widget="daterange"
                     options="{'end_date_field': 'end_date', 'always_range': True}"
                     readonly="state in ['cancel', 'done']"
+                    widget="daterange" name="scheduled_date"
                 />
             </xpath>
-            <xpath expr="//field[@name='vehicle_category_id']" position="attributes">
-                <attribute name="readonly">1</attribute>
+            <xpath position="attributes" expr="//field[@name='vehicle_category_id']">
+                <attribute name="readonly">True</attribute>
             </xpath>
-            <xpath expr="//notebook/page[@name='page_operations']" position="before">
-                <page string="Detailed Operations" name="page_detailed_operations">
+            <xpath position="before" expr="//notebook/page[@name='page_operations']">
+                <page name="page_detailed_operations" string="Detailed Operations">
                     <field
-                        name="move_line_ids"
-                        readonly="1"
                         context="{'list_view_ref': 'stock.view_move_line_tree'}"
+                        readonly="True" name="move_line_ids"
                     />
                 </page>
             </xpath>
-            <xpath expr="//field[@name='move_ids']" position="attributes">
-                <attribute name="readonly">1</attribute>
+            <xpath position="attributes" expr="//field[@name='move_ids']">
+                <attribute name="readonly">True</attribute>
             </xpath>
-            <xpath expr="//button[@name='action_put_in_pack']" position="attributes">
-                <attribute name="invisible">1</attribute>
+            <xpath position="attributes" expr="//button[@name='action_put_in_pack']">
+                <attribute name="invisible">True</attribute>
             </xpath>
-            <xpath expr="//chatter" position="replace">
+            <xpath position="replace" expr="//chatter">
                 <footer>
-                    <button special="save" string="Save" class="btn-primary"/>
-                    <button special="cancel" string="Discard" class="btn-secondary"/>
+                    <button class="btn-primary" special="save" string="Save"/>
+                    <button class="btn-secondary" special="cancel" string="Discard"/>
                 </footer>
             </xpath>
         </field>
     </record>
 
-    <record id="stock_picking_batch_card" model="ir.ui.view">
-        <field name="name">complete.stock.picking.batch.card.fleet.enterprise</field>
+    <record model="ir.ui.view" id="stock_picking_batch_card">
+        <field eval="'complete.stock.picking.batch.card.fleet.enterprise'" name="name"/>
         <field eval="'stock.picking.batch'" name="model"/>
-        <field ref="stock.stock_picking_batch_card" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//footer//field[@name='activity_ids']" position="after">
+        <field name="inherit_id" ref="stock.stock_picking_batch_card"/>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//footer//field[@name='activity_ids']">
                 <a
-                    t-if="record.state.raw_value === 'in_progress'"
-                    name="action_picking_map_view"
-                    type="object"
-                    class="ms-2 text-muted"
-                    title="View route on map"
-                    aria-label="View route on map"
+                    aria-label="View route on map" class="ms-2 text-muted"
+                    name="action_picking_map_view" t-if="record.state.raw_value === 'in_progress'"
+                    title="View route on map" type="object"
                 >
-                    <i class="oi" data-icon="location_on"/>
+                    <i data-icon="location_on" class="oi"/>
                 </a>
             </xpath>
         </field>
     </record>
 
-    <record id="stock_picking_view_map" model="ir.ui.view">
-        <field name="name">complete.stock.picking.map.dispatch</field>
+    <record model="ir.ui.view" id="stock_picking_view_map">
+        <field eval="'complete.stock.picking.map.dispatch'" name="name"/>
         <field eval="'stock.picking'" name="model"/>
-        <field name="arch" type="xml">
+        <field type="xml" name="arch">
             <map
-                res_partner="partner_id"
-                default_order="batch_sequence"
-                routing="optimized"
-                panel_title="Batch Transfers"
+                default_order="batch_sequence" panel_title="Batch Transfers"
+                res_partner="partner_id" routing="optimized"
             >
-                <field name="name" string="Transfer"/>
-                <field name="partner_id" string="Contact"/>
-                <field name="scheduled_date" string="Scheduled Date"/>
-                <field name="batch_sequence" string="Sequence"/>
+                <field string="Transfer" name="name"/>
+                <field string="Contact" name="partner_id"/>
+                <field string="Scheduled Date" name="scheduled_date"/>
+                <field string="Sequence" name="batch_sequence"/>
             </map>
         </field>
     </record>

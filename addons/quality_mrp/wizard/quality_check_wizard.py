@@ -19,7 +19,10 @@ class QualityMrpCheckWizard(models.TransientModel):
             parent()
         chk = self.current_check_id
         if chk and chk.production_id and chk.product_id == chk.production_id.product_id:
-            self.qty_failed = self.qty_line
+            full_qty = self.qty_line
+            self.write({"qty_failed": full_qty}) if self.id else setattr(
+                self, "qty_failed", full_qty
+            )
 
     def do_fail(self) -> Any:
         chk = self.current_check_id

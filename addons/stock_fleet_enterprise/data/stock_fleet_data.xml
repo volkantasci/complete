@@ -1,10 +1,10 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo noupdate="1">
-    <record id="stock_picking_action_view_map" model="ir.actions.act_window">
-        <field name="name">Map</field>
-        <field name="res_model">stock.picking</field>
-        <field name="view_mode">map,list,form</field>
-        <field ref="stock_fleet_enterprise.stock_picking_view_map" name="view_id"/>
+    <record model="ir.actions.act_window" id="stock_picking_action_view_map">
+        <field eval="'Map'" name="name"/>
+        <field eval="'stock.picking'" name="res_model"/>
+        <field eval="'map,list,form'" name="view_mode"/>
+        <field name="view_id" ref="stock_fleet_enterprise.stock_picking_view_map"/>
     </record>
 </odoo>
