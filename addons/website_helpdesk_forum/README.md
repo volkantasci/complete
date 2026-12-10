@@ -9,3 +9,9 @@ and cross-navigation smart buttons.
 ## License
 
 `AGPL-3.0-only`
+
+## Screenshots
+
+![Share on Forum wizard pre-filled from a Helpdesk ticket](../../docs/assets/website_helpdesk_forum/09-share-on-forum-wizard.png)
+
+![Public forum question Create Ticket dialog for Helpdesk agents](../../docs/assets/website_helpdesk_forum/10-forum-create-ticket-dialog.png)

@@ -9,3 +9,7 @@ Auto-installed bridge linking **Documents** and **Website**.
 - Blocks non-superuser assignment of a website belonging to an unrelated, inaccessible company with an `AccessError`.
 - Exposes an optional inline-editable **Website** column in the multi-website Documents list view for internal users.
 - Escapes `/my/documents` routes to the top browser window inside the Website preview iframe.
+
+## Screenshots
+
+![Documents list view with optional inline-editable Website column](../../docs/assets/website_documents/15-documents-website-list-column.png)
