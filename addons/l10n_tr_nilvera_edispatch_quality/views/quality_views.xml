@@ -10,7 +10,7 @@
                 <field invisible="1" name="l10n_tr_show_unit_count"/>
             </xpath>
             <xpath position="attributes" expr="//field[@name='test_type_id']">
-                <attribute name="domain">[] if l10n_tr_show_unit_count else [('technical_name', '!=', 'unit_count')]</attribute>
+                <attribute name="domain">[('technical_name', '!=', 'unit_count')] if not l10n_tr_show_unit_count else []</attribute>
             </xpath>
         </field>
     </record>

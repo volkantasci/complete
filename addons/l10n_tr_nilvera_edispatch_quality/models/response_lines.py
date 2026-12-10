@@ -44,19 +44,19 @@ class TrEdispatchCountMixin(models.AbstractModel):
     rejection_reason = fields.Text("Rejection Reason")
 
     @api.depends("received_qty", "rejected_qty", "excess_qty")
-    def _compute_accepted_qty(self):
+    def _compute_accepted_qty(self) -> None:
         for row in self:
             row.accepted_qty = row.received_qty - row.rejected_qty - row.excess_qty
 
     @api.depends("received_qty", "product_uom_qty")
-    def _compute_missing_excess_qty(self):
+    def _compute_missing_excess_qty(self) -> None:
         for row in self:
             delta = row.received_qty - row.product_uom_qty
             row.missing_qty = -delta if delta < 0.0 else 0.0
             row.excess_qty = delta if delta > 0.0 else 0.0
 
     @api.constrains("received_qty", "rejected_qty", "excess_qty")
-    def _check_rejected_qty(self):
+    def _check_rejected_qty(self) -> None:
         for row in self:
             deducted = row.rejected_qty + row.excess_qty
             if _qty_exceeds(row.uom_id, deducted, row.received_qty):
@@ -70,7 +70,7 @@ class TrEdispatchCountMixin(models.AbstractModel):
                 )
 
     @api.constrains("rejected_qty", "rejection_reason")
-    def _check_rejection_reason(self):
+    def _check_rejection_reason(self) -> None:
         for row in self:
             if _qty_nonzero(row.uom_id, row.rejected_qty) and not (
                 row.rejection_reason or ""
@@ -83,7 +83,7 @@ class TrEdispatchCountMixin(models.AbstractModel):
                     )
                 )
 
-    def _l10n_tr_get_counted_values(self):
+    def _l10n_tr_get_counted_values(self) -> dict:
         row = self.ensure_one() or self
         return {key: row[key] for key in COUNTED_KEYS}
 
@@ -125,7 +125,7 @@ class TrEdispatchResponseLine(models.Model):
         unit_code = row.uom_id._get_unece_code() if row.uom_id else ""
         return {"UnitCode": unit_code, "Value": amount}
 
-    def _l10n_tr_get_unit_price(self):
+    def _l10n_tr_get_unit_price(self) -> float | None:
         row = self.ensure_one() or self
         mv = row.move_id
         if "purchase_line_id" in mv._fields and mv.purchase_line_id:

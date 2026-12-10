@@ -7,13 +7,8 @@
         <field ref="l10n_tr_nilvera_edispatch.view_picking_form_inherit_l10n_tr_nilvera_edispatch" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="inside" expr="//header">
-                <button
-                    invisible="not l10n_tr_nilvera_response_ready"
-                    string="Send Dispatch Response"
-                    class="btn-primary"
-                    type="object"
-                    name="action_l10n_tr_send_dispatch_response"
-                />
+                <button name="action_l10n_tr_send_dispatch_response" type="object" class="btn-primary"
+                    string="Send Dispatch Response" invisible="not l10n_tr_nilvera_response_ready"/>
             </xpath>
             <xpath position="after" expr="//div[@name='nilvera_div']">
                 <field invisible="1" name="l10n_tr_nilvera_response_ready"/>
@@ -28,14 +23,9 @@
                 >
                     <div class="d-flex align-items-center gap-2">
                         <field class="w-auto" name="l10n_tr_nilvera_response_status"/>
-                        <button
-                            icon="refresh"
-                            title="Synchronize with Nilvera"
-                            invisible="l10n_tr_nilvera_response_status in ('accepted', 'accepted_automatically', 'rejected')"
-                            class="o_icon_button text-primary"
-                            type="object"
-                            name="action_l10n_tr_nilvera_get_response_status"
-                        />
+                        <button name="action_l10n_tr_nilvera_get_response_status" type="object"
+                            class="o_icon_button text-primary" icon="refresh" title="Synchronize with Nilvera"
+                            invisible="l10n_tr_nilvera_response_status in ('accepted', 'accepted_automatically', 'rejected')"/>
                     </div>
                 </div>
             </xpath>
