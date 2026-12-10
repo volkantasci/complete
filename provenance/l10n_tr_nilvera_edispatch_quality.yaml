@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: l10n_tr_nilvera_edispatch_quality
+track: clean_room
+slice: 023b-l10n-tr-nilvera-bridges
+spec_sha256: 07ceb4cc93a3fe61fc7e627a34dcfbc9e6c4c043c82eee459f955a99b31e6790
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 3696f16a-3ea5-4df6-ac4e-0122263575c6
+overlap:
+  ratio: 0.0051
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated manifest, model, and test identifiers (model.md)
+      summary: four isolated single-line framework and model declarations with maximum contiguous run length 1 (4 matched / 778 eligible; zero copied business logic)
+audit_log_sha256: bde53c6b9372d95039fb06a9a0f85eb0e3cd072a49ccb27304dac6913a14cb4a
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 93518e6c-144c-4966-8d16-2a99ccb7954c; Verifiers R1 2a799aa4-0019-46df-94c4-6e1b9ded6d79, R2 3696f16a-3ea5-4df6-ac4e-0122263575c6)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-10"
+  verified: "2026-12-10"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase A Quick Win + 023b Türkiye Nilvera bridges authorized (2026-12-10)"
+  - "verifier_r2: PASS — 15/15 acceptance scenarios (A1-A15: 13 backend, 1 ui, 1 visual), 0 rework, 0 polish, 6/6 Desktop Light comparison screens passed, F1 closed (0.0636/3 -> 0.0051/1 at dfba6e3, complete-specs commit 3a72dd6f28d356a36b567cf99ec4d8120ab023e5, review.md sha256 8c845775de7ef914c5a24cf3e271dda7afe2d6f1ec15dc8e7376a981cbe1e3c8)"
+  - "odoo_tests: PASS — dual fresh-DB installs (--without-demo=True and --with-demo) with 36/36 tests passing (incl. complete_productivity_ai on canonical sign, complete_apps_store, and data_cleaning with phonenumbers 9.0.45) plus 10/10 on dfba6e3 after formatting refactor and 1/1 TestThemeInputs.test_A116_focus_ring_slider_switch; 0 failures, 0 errors, 0 odoo.sql_db error lines, 0 unexpected slice warnings"
