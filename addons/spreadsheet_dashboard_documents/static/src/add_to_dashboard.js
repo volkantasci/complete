@@ -8,8 +8,10 @@ import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
 
 const { topbarMenuRegistry } = oSpreadsheet.registries;
+const DASHBOARD_PROMPT_TITLE = _t("Name your dashboard and select its section");
+const PROMOTE_WIZARD_MODEL = "spreadsheet.document.to.dashboard";
 
-patch(SpreadsheetAction.prototype, {
+const dashboardPromotionMethods = {
     canAddToDashboard() {
         return Boolean(
             this.serverData &&
@@ -26,8 +28,8 @@ patch(SpreadsheetAction.prototype, {
         const exported = JSON.stringify(this.model.exportData());
         await this.actionService.doAction({
             type: "ir.actions.act_window",
-            name: _t("Name your dashboard and select its section"),
-            res_model: "spreadsheet.document.to.dashboard",
+            name: DASHBOARD_PROMPT_TITLE,
+            res_model: PROMOTE_WIZARD_MODEL,
             view_mode: "form",
             views: [[false, "form"]],
             target: "new",
@@ -38,7 +40,9 @@ patch(SpreadsheetAction.prototype, {
             },
         });
     },
-});
+};
+
+patch(SpreadsheetAction.prototype, dashboardPromotionMethods);
 
 topbarMenuRegistry.addChild(
     "add_document_to_dashboard",

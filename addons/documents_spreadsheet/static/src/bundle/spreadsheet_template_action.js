@@ -7,6 +7,8 @@ import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 
 export class SpreadsheetTemplateAction extends AbstractSpreadsheetAction {
+    static path = "spreadsheet-template";
+    static displayName = _t("Spreadsheet Template");
     resModel = "spreadsheet.template";
     threadField = "template_id";
     breadcrumbLabel = _t("Templates");

@@ -110,12 +110,27 @@ export class AbstractSpreadsheetAction extends Component {
 
     _resolveSpreadsheetId() {
         const params = (this.props.action && this.props.action.params) || {};
-        const fromParams = params.spreadsheet_id || params.active_id;
-        if (fromParams) {
-            return Number(fromParams);
+        const current = router.current || {};
+        const stack = Array.isArray(current.actionStack) ? current.actionStack : [];
+        const stackTail = stack.length ? stack[stack.length - 1] : null;
+        const candidates = [
+            params.spreadsheet_id,
+            params.resId,
+            params.active_id,
+            this.props.resId,
+            current.spreadsheet_id,
+            current.resId,
+            stackTail && stackTail.resId,
+        ];
+        for (const raw of candidates) {
+            const parsed = Number(raw);
+            if (Number.isInteger(parsed) && parsed > 0) {
+                return parsed;
+            }
         }
-        const fromRouter = router.current && router.current.spreadsheet_id;
-        return fromRouter ? Number(fromRouter) : 0;
+        const pathname = (window.location && window.location.pathname) || "";
+        const seg = pathname.match(/\/spreadsheet(?:-template)?\/(\d+)(?:\/|$)/);
+        return seg ? Number(seg[1]) : 0;
     }
 
     _patchMobileViewportMeta() {
@@ -282,7 +297,7 @@ export class AbstractSpreadsheetAction extends Component {
         }
         const activeSid = this.model.getters.getActiveSheetId();
         if (activeSid && router.current && router.current.sid !== activeSid) {
-            router.pushState({ sid: activeSid }, { replace: true });
+            router.replaceState({ sid: activeSid });
         }
     }
 

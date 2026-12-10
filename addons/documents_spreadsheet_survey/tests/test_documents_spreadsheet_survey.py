@@ -217,3 +217,25 @@ class TestDocumentsSpreadsheetSurvey(HttpCase):
             f"/odoo/surveys/{self.survey.id}/spreadsheet/{linked.id}",
             resp.headers.get("Location", ""),
         )
+        # Verify nested survey spreadsheet redirect path mounts the editor in the browser
+        nested_path = f"/odoo/surveys/{self.survey.id}/spreadsheet/{linked.id}"
+        script = """
+        (async () => {
+            const deadline = Date.now() + 25000;
+            while (Date.now() < deadline) {
+                const canvas = document.querySelector(".o-spreadsheet .o-grid canvas");
+                if (canvas && window.location.pathname.includes("/spreadsheet/")) {
+                    console.log("test successful");
+                    return;
+                }
+                await new Promise((r) => setTimeout(r, 200));
+            }
+            console.error("SURVEY_ROUTE_TIMEOUT:", window.location.href);
+        })();
+        """
+        self.browser_js(
+            nested_path,
+            script,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )
