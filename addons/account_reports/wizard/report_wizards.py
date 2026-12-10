@@ -167,6 +167,7 @@ class MulticurrencyRevaluationWizard(models.TransientModel):
             "name": self.env._("Revaluation Entries"),
             "res_model": "account.move",
             "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", [entry.id, reversal.id])],
         }
 

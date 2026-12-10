@@ -614,3 +614,225 @@ class TestAccountReportsCore(HttpCase):
             data={"options": json.dumps({"report_id": bs.id}), "file_generator": "not_allowed"},
         )
         self.assertEqual(bad.status_code, 400)
+
+    def test_round1_regressions(self) -> None:
+        # F3(a): account_codes D/C qualifiers are not swallowed into prefix
+        exp_dr = self.co_env["account.account"].create(
+            {
+                "name": "Debit Check 6091",
+                "code": "609100",
+                "account_type": "expense",
+                "company_ids": [Command.set([self.company.id])],
+            }
+        )
+        exp_cr = self.co_env["account.account"].create(
+            {
+                "name": "Credit Check 6092",
+                "code": "609200",
+                "account_type": "expense",
+                "company_ids": [Command.set([self.company.id])],
+            }
+        )
+        rev_cr = self.co_env["account.account"].create(
+            {
+                "name": "Credit Rev 4091",
+                "code": "409100",
+                "account_type": "income",
+                "company_ids": [Command.set([self.company.id])],
+            }
+        )
+        self._post_entry(
+            self.company,
+            self.misc_j,
+            date(2026, 4, 10),
+            [
+                (exp_dr, 210.0, 0.0, None),
+                (exp_cr, 0.0, 50.0, None),
+                (rev_cr, 0.0, 160.0, None),
+            ],
+        )
+        partner_model = self.env.ref("base.model_res_partner")
+        custom_rep = self.co_env["account.report"].create(
+            {
+                "name": "Engine Regression Report",
+                "column_ids": [
+                    Command.create(
+                        {"name": "Balance", "expression_label": "balance", "sequence": 1}
+                    )
+                ],
+                "line_ids": [
+                    Command.create(
+                        {
+                            "name": "DC Algebra",
+                            "code": "DC_ALG",
+                            "sequence": 1,
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "account_codes",
+                                        "formula": "+609D - 409C",
+                                    }
+                                )
+                            ],
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "name": "Latest External",
+                            "code": "EXT_LAST",
+                            "sequence": 2,
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "external",
+                                        "formula": "most_recent",
+                                    }
+                                )
+                            ],
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "name": "Ref Direct",
+                            "code": "REF_DIR",
+                            "sequence": 3,
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "reference",
+                                        "model_id": partner_model.id,
+                                        "formula": str(self.partner_cust.id),
+                                        "figure_type": "many2one",
+                                    }
+                                )
+                            ],
+                        }
+                    ),
+                    Command.create(
+                        {
+                            "name": "Ref External",
+                            "code": "REF_EXT",
+                            "sequence": 4,
+                            "expression_ids": [
+                                Command.create(
+                                    {
+                                        "label": "balance",
+                                        "engine": "reference",
+                                        "formula": "res.partner",
+                                        "figure_type": "many2one",
+                                    }
+                                )
+                            ],
+                        }
+                    ),
+                ],
+            }
+        )
+        ext_expr = custom_rep.line_ids.filtered(lambda ln: ln.code == "EXT_LAST").expression_ids
+        self.co_env["account.report.external.value"].create(
+            [
+                {
+                    "name": "Jan Snapshot",
+                    "value": 100.0,
+                    "date": date(2026, 1, 15),
+                    "company_id": self.company.id,
+                    "target_report_expression_id": ext_expr.id,
+                },
+                {
+                    "name": "Apr Snapshot",
+                    "value": 275.0,
+                    "date": date(2026, 4, 15),
+                    "company_id": self.company.id,
+                    "target_report_expression_id": ext_expr.id,
+                },
+            ]
+        )
+        ref_ext_expr = custom_rep.line_ids.filtered(lambda ln: ln.code == "REF_EXT").expression_ids
+        self.co_env["account.report.external.value"].create(
+            {
+                "name": "Linked Vendor",
+                "text_value": str(self.partner_vend.id),
+                "date": date(2026, 4, 1),
+                "company_id": self.company.id,
+                "target_report_expression_id": ref_ext_expr.id,
+            }
+        )
+        reg_opts = custom_rep.get_options(
+            {
+                "date": {
+                    "mode": "range",
+                    "filter": "custom",
+                    "date_from": "2026-01-01",
+                    "date_to": "2026-04-30",
+                }
+            }
+        )
+        reg_vals = {
+            ln["name"]: ln["columns"][0]["no_format"]
+            for ln in custom_rep.get_report_information(reg_opts)["lines"]
+        }
+        self.assertAlmostEqual(reg_vals["DC Algebra"], 370.0, places=2)
+        self.assertAlmostEqual(reg_vals["Latest External"], 275.0, places=2)
+        self.assertEqual(reg_vals["Ref Direct"], self.partner_cust.display_name)
+        self.assertEqual(reg_vals["Ref External"], self.partner_vend.display_name)
+
+        # F2: dynamic audit action carries explicit views pairs
+        bs = self.co_env.ref("account_reports.balance_sheet")
+        audit_act = bs.action_audit_cell(
+            reg_opts, {"domain": [("account_id", "=", self.cash_acc.id)], "name": "Cash"}
+        )
+        self.assertEqual(audit_act["views"], [(False, "list"), (False, "form")])
+
+        # F4(a): Basic Accounting User opens Profit and Loss and Balance Sheet cleanly
+        basic_grp = self.env.ref("account.group_account_basic")
+        usr_basic = (
+            self.env["res.users"]
+            .with_context(no_reset_password=True)
+            .create(
+                {
+                    "name": "Basic Bookkeeper",
+                    "login": "ar_basic_bookkeeper",
+                    "password": "ar_basic_bookkeeper",
+                    "company_id": self.company.id,
+                    "company_ids": [Command.set([self.company.id])],
+                    "group_ids": [Command.set([self.env.ref("base.group_user").id, basic_grp.id])],
+                }
+            )
+        )
+        pnl = self.co_env.ref("account_reports.profit_and_loss")
+        self.assertTrue(pnl.with_user(usr_basic).get_report_information()["lines"])
+        self.assertTrue(bs.with_user(usr_basic).get_report_information()["lines"])
+
+        # F5 & F6: resolve_report_for_client returns sorted company_ids and skips empty skeletons
+        us_country = self.env.ref("base.us")
+        self.company.sudo().write({"country_id": us_country.id})
+        tax_root = self.co_env.ref("account.generic_tax_report")
+        skeleton = self.co_env["account.report"].create(
+            {
+                "name": "Empty US Skeleton Tax",
+                "root_report_id": tax_root.id,
+                "availability_condition": "country",
+                "country_id": us_country.id,
+                "sequence": 1,
+            }
+        )
+        resolved = self.co_env["account.report"].resolve_report_for_client(
+            report_xmlid="account.generic_tax_report"
+        )
+        self.assertEqual(resolved["company_ids"], [self.company.id])
+        self.assertNotEqual(resolved["report_id"], skeleton.id)
+        self.assertIsNotNone(skeleton._get_custom_handler())
+
+        # P3: print context provides inline data URI logo when company logo exists
+        print_ctx = bs._prepare_print_context(reg_opts)
+        if print_ctx["company"].logo:
+            self.assertTrue(print_ctx["company_logo_uri"].startswith("data:image/"))
+
+        # P4: CSV export handles legacy consolidation column_subheaders cleanly
+        self.assertEqual(
+            bs.generate_csv_export(reg_opts)["file_type"],
+            "csv",
+        )

@@ -85,7 +85,7 @@
                 <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
                     <tr>
                         <td style="width:55%; vertical-align:top;">
-                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                            <img t-if="company_logo_uri" t-att-src="company_logo_uri"
                                  style="max-height:46px; max-width:160px; margin-bottom:6px; display:block;" alt="Logo"/>
                             <div style="font-weight:700; font-size:10pt;" t-out="company.name"/>
                             <div style="font-size:8.5pt; color:#6B7280;" t-if="company.street" t-out="company.street"/>

@@ -1025,6 +1025,7 @@ class PartnerLedgerHandler(models.AbstractModel):
             "name": self.env._("Send %s", report.name),
             "res_model": "account.report.send",
             "view_mode": "form",
+            "views": [(False, "form")],
             "target": "new",
             "context": {
                 "default_account_report_id": report.id,

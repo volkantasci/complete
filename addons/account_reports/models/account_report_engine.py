@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 import ast
+import base64
 import csv
 import io
 import itertools
@@ -13,6 +14,7 @@ import xlsxwriter
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import format_date
+from PIL import Image
 
 from .account_return import compute_return_period
 
@@ -39,8 +41,36 @@ SUBFORMULA_OTHER_RE = re.compile(
 )
 SUBFORMULA_CROSS_RE = re.compile(r"^cross_report\(\s*([A-Za-z0-9_.]+)(?:\s*,\s*([a-z_]+))?\s*\)$")
 SUBFORMULA_ROUND_RE = re.compile(r"rounding\s*=\s*(\d+)")
-ACCT_PART_RE = re.compile(r"^([+-])?([A-Za-z0-9._]+)?(?:\(([^()]+)\))?([DC])?$")
+ACCT_PART_RE = re.compile(r"^([+-])?([A-Za-z0-9._]+?)?(?:\(([^()]+)\))?([DC])?$")
 HTML_TAG_RE = re.compile(r"<[^>]+>")
+IMAGE_MAGIC_PREFIXES = (b"\x89PNG", b"\xff\xd8\xff", b"GIF8", b"RIFF", b"<svg", b"<?xml")
+
+
+def _build_company_logo_uri(company) -> str:
+    raw_logo = company.logo if company else False
+    if not raw_logo:
+        return ""
+    raw_bytes = raw_logo.encode("ascii") if isinstance(raw_logo, str) else bytes(raw_logo)
+    try:
+        payload = (
+            raw_bytes
+            if raw_bytes.lstrip().startswith(IMAGE_MAGIC_PREFIXES)
+            else base64.b64decode(raw_bytes)
+        )
+    except ValueError:
+        return ""
+    if payload.lstrip().startswith((b"<svg", b"<?xml")):
+        encoded_svg = base64.b64encode(payload).decode("ascii")
+        return f"data:image/svg+xml;base64,{encoded_svg}"
+    try:
+        with Image.open(io.BytesIO(payload)) as picture:
+            png_buf = io.BytesIO()
+            picture.convert("RGBA").save(png_buf, format="PNG")
+            encoded_png = base64.b64encode(png_buf.getvalue()).decode("ascii")
+            return f"data:image/png;base64,{encoded_png}"
+    except (OSError, ValueError):
+        encoded_raw = base64.b64encode(payload).decode("ascii")
+        return f"data:image/png;base64,{encoded_raw}"
 
 
 def _shift_months(anchor: date, delta_months: int) -> date:
@@ -232,7 +262,9 @@ def format_figure(
     """Return (formatted_text, is_zero, is_negative)."""
     if value is None:
         return "", False, False
-    if figure_type in ("string", "text", "reference"):
+    if figure_type in ("string", "text", "reference", "many2one", "datetime") or isinstance(
+        value, str
+    ):
         return str(value), False, False
     if figure_type == "date":
         return str(value), False, False
@@ -394,6 +426,15 @@ class AccountReportEngine(models.Model):
         mname = self.custom_handler_model_name
         if mname and mname in self.env:
             return self.env[mname]
+        parent = self.root_report_id
+        if (
+            parent
+            and not self.line_ids
+            and not self.section_report_ids
+            and parent.custom_handler_model_name
+            and parent.custom_handler_model_name in self.env
+        ):
+            return self.env[parent.custom_handler_model_name]
         return None
 
     def _check_report_read_access(self) -> None:
@@ -445,12 +486,17 @@ class AccountReportEngine(models.Model):
         rep._check_report_read_access()
         if not no_reroute and not rep.root_report_id:
             _root, eligible = rep._get_variants_for_company()
-            preferred = eligible.filtered(lambda v: v.availability_condition in ("coa", "country"))[
-                :1
-            ]
+            preferred = eligible.filtered(
+                lambda v: v.availability_condition in ("coa", "country")
+                and (v.line_ids or v.custom_handler_model_name or v.section_report_ids)
+            )[:1]
             if preferred:
                 rep = preferred
-        return {"report_id": rep.id, "name": rep.name}
+        return {
+            "report_id": rep.id,
+            "name": rep.name,
+            "company_ids": sorted(self.env.companies.ids),
+        }
 
     # ------------------------------------------------------------------
     # Options initialization pipeline
@@ -684,7 +730,11 @@ class AccountReportEngine(models.Model):
             if "company_id" in jg_model._fields
             else []
         )
-        groups = jg_model.search(jg_dom, order="sequence, id")
+        groups = (
+            jg_model.search(jg_dom, order="sequence, id")
+            if jg_model.has_access("read")
+            else jg_model
+        )
         sel_grp = int(prev.get("selected_journal_group_id") or 0) or False
         options["journals"] = j_list
         options["journal_groups"] = [
@@ -811,29 +861,32 @@ class AccountReportEngine(models.Model):
             options["available_analytic_plans"] = []
 
     def _init_options_horizontal_groups(self, options: dict, prev: dict) -> None:
-        grps = self.horizontal_group_ids or self.root_report_id.horizontal_group_ids
+        hg_env = self.env["account.report.horizontal.group"]
+        grps = (
+            self.horizontal_group_ids or self.root_report_id.horizontal_group_ids
+            if hg_env.has_access("read")
+            else hg_env
+        )
         options["available_horizontal_groups"] = [{"id": g.id, "name": g.name} for g in grps]
         raw_hg = prev.get("selected_horizontal_group_id")
         sel_id = int(raw_hg) if raw_hg and int(raw_hg) in grps.ids else False
         options["selected_horizontal_group_id"] = sel_id
-        grp = (
-            grps.filtered(lambda g: g.id == sel_id)[:1]
-            if sel_id
-            else self.env["account.report.horizontal.group"]
-        )
+        grp = grps.filtered(lambda g: g.id == sel_id)[:1] if sel_id else hg_env
         options["selected_horizontal_group_name"] = grp.name if grp else self.env._("None")
 
     def _init_options_budgets(self, options: dict, prev: dict) -> None:
-        enabled_bud = bool(self.filter_budgets or self.root_report_id.filter_budgets)
+        bud_env = self.env["account.report.budget"]
+        can_read_budgets = bud_env.has_access("read")
+        enabled_bud = bool(
+            can_read_budgets and (self.filter_budgets or self.root_report_id.filter_budgets)
+        )
         options["filter_budgets"] = enabled_bud
         if not enabled_bud:
             options["budgets"] = []
             options["selected_budget_ids"] = []
             options["budget_show_all_accounts"] = False
             return
-        budgets = self.env["account.report.budget"].search(
-            [("company_id", "in", options["company_ids"])]
-        )
+        budgets = bud_env.search([("company_id", "in", options["company_ids"])])
         sel = [int(x) for x in (prev.get("selected_budget_ids") or []) if int(x) in budgets.ids]
         options["budgets"] = [
             {"id": b.id, "name": b.name, "selected": b.id in sel} for b in budgets
@@ -851,10 +904,11 @@ class AccountReportEngine(models.Model):
             [("root_report_id", "=", root.id), ("active_fallback", "=", False)]
         )
         options["has_inactive_variants"] = bool(inactive_count)
+        tu_env = self.env["account.tax.unit"]
         units = (
-            self.env["account.tax.unit"].search([("company_ids", "in", options["company_ids"])])
-            if self.filter_multi_company == "tax_units"
-            else self.env["account.tax.unit"]
+            tu_env.search([("company_ids", "in", options["company_ids"])])
+            if self.filter_multi_company == "tax_units" and tu_env.has_access("read")
+            else tu_env
         )
         options["available_tax_units"] = (
             [
@@ -1577,10 +1631,17 @@ class AccountReportEngine(models.Model):
             ("company_id", "in", options["company_ids"]),
             ("date", "<=", d_to),
         ]
-        sub = (expr.subformula or "sum").strip()
-        if "most_recent" not in sub and d_from:
+        formula_mode = (expr.formula or "").strip()
+        sub = (expr.subformula or "").strip()
+        use_latest = "most_recent" in formula_mode or "most_recent" in sub
+        if not use_latest and d_from:
             dom.append(("date", ">=", d_from))
-        recs = self.env["account.report.external.value"].search(dom, order="date desc, id desc")
+        ext_env = self.env["account.report.external.value"]
+        recs = (
+            ext_env.search(dom, order="date desc, id desc")
+            if ext_env.has_access("read")
+            else ext_env
+        )
         main_comp = self.env["res.company"].browse(options["main_company_id"])
         carry_info = [
             {
@@ -1599,7 +1660,7 @@ class AccountReportEngine(models.Model):
         ]
         if not recs:
             val = 0.0
-        elif "most_recent" in sub:
+        elif use_latest:
             top = recs[0]
             val = self._convert_amount(
                 top.value, top.company_id.currency_id, main_comp.currency_id, d_to, main_comp
@@ -1618,12 +1679,54 @@ class AccountReportEngine(models.Model):
     def _report_engine_text(self, expr, options: dict, col_group: dict) -> str:
         return (expr.formula or "").strip()
 
+    def _resolve_reference_token(self, model_name: str, token: str) -> str | None:
+        text = (token or "").strip()
+        if not text:
+            return None
+        if "," in text:
+            left, right = [part.strip() for part in text.split(",", 1)]
+            if left in self.env and right.isdigit():
+                found = self.env[left].browse(int(right)).exists()
+                return found.display_name if found else ""
+        if model_name and model_name in self.env and text.isdigit():
+            found = self.env[model_name].browse(int(text)).exists()
+            return found.display_name if found else ""
+        if "." in text and text not in self.env:
+            found = self.env.ref(text, raise_if_not_found=False)
+            if found:
+                return found.display_name
+        return None
+
     def _report_engine_reference(self, expr, options: dict, col_group: dict) -> str:
         raw = (expr.formula or "").strip()
-        if expr.model_id and raw.isdigit() and expr.model_id.model in self.env:
-            rec = self.env[expr.model_id.model].browse(int(raw)).exists()
-            return rec.display_name if rec else ""
-        return raw
+        sub = (expr.subformula or "").strip()
+        model_name = expr.model_id.model if expr.model_id else (raw if raw in self.env else "")
+        resolved = self._resolve_reference_token(model_name, sub)
+        if resolved is not None:
+            return resolved
+        _d_from, d_to = self._resolve_date_scope(col_group["date"], expr.date_scope)
+        ext_env = self.env["account.report.external.value"]
+        if ext_env.has_access("read"):
+            latest = ext_env.search(
+                [
+                    ("target_report_expression_id", "=", expr.id),
+                    ("company_id", "in", options["company_ids"]),
+                    ("date", "<=", d_to),
+                ],
+                order="date desc, id desc",
+                limit=1,
+            )
+            if latest:
+                from_text = self._resolve_reference_token(model_name, latest.text_value or "")
+                if from_text is not None:
+                    return from_text
+                if latest.value and model_name in self.env:
+                    found = self.env[model_name].browse(int(latest.value)).exists()
+                    return found.display_name if found else ""
+        from_raw = self._resolve_reference_token(model_name, raw)
+        if from_raw is not None:
+            return from_raw
+        return "" if model_name and raw == model_name else raw
 
     def _aggregation_compute_formula_result(
         self, expr, options: dict, col_group: dict, namespace: dict, children_values: list[float]
@@ -2409,6 +2512,7 @@ class AccountReportEngine(models.Model):
                         "name": self.env._("Draft Journal Entries"),
                         "res_model": "account.move",
                         "view_mode": "list,form",
+                        "views": [(False, "list"), (False, "form")],
                         "domain": [
                             ("company_id", "in", options["company_ids"]),
                             ("state", "=", "draft"),
@@ -2629,6 +2733,7 @@ class AccountReportEngine(models.Model):
                 "name": self.env._("Journal Items"),
                 "res_model": "account.move.line",
                 "view_mode": "list,form",
+                "views": [(False, "list"), (False, "form")],
                 "domain": [
                     (
                         f"{action_param.get('model', 'account.account').split('.')[1]}_id",
@@ -2643,6 +2748,7 @@ class AccountReportEngine(models.Model):
                 "res_model": "account.move",
                 "res_id": int(action_param["move_id"]),
                 "view_mode": "form",
+                "views": [(False, "form")],
             }
         return {"type": "ir.actions.act_window_close"}
 
@@ -2657,6 +2763,7 @@ class AccountReportEngine(models.Model):
                 "name": params.get("name") or self.env._("Journal Items"),
                 "res_model": "account.move.line",
                 "view_mode": "list,form",
+                "views": [(False, "list"), (False, "form")],
                 "domain": dom,
             }
         gkey = params.get("column_group_key")
@@ -2689,6 +2796,7 @@ class AccountReportEngine(models.Model):
             "name": params.get("name") or (expr.report_line_id.name if expr else self.name),
             "res_model": "account.move.line",
             "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
             "domain": dom,
         }
 
@@ -2825,6 +2933,7 @@ class AccountReportEngine(models.Model):
             "res_model": "account.report",
             "res_id": rep.id,
             "view_mode": "form",
+            "views": [(False, "form")],
         }
 
     def action_view_all_variants(self, options=None) -> dict:
@@ -2835,6 +2944,7 @@ class AccountReportEngine(models.Model):
             "name": self.env._("%s Variants", root.name),
             "res_model": "account.report",
             "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
             "context": {"active_test": False},
             "domain": [("root_report_id", "=", root.id)],
         }
@@ -2908,9 +3018,11 @@ class AccountReportEngine(models.Model):
             if handler is not None and hasattr(handler, "_get_export_extra_sections")
             else []
         )
+        company = self.env["res.company"].browse(info["options"]["main_company_id"])
         return {
             "report": self,
-            "company": self.env["res.company"].browse(info["options"]["main_company_id"]),
+            "company": company,
+            "company_logo_uri": _build_company_logo_uri(company),
             "options": info["options"],
             "report_title": title,
             "header_rows": info["column_headers_render_data"]["header_rows"],
@@ -3059,12 +3171,13 @@ class AccountReportEngine(models.Model):
         info = self.get_report_information({**options, "unfold_all": True})
         buf = io.StringIO()
         writer = csv.writer(buf)
+        raw_cols = (info.get("options") or {}).get("columns") or info.get("column_subheaders") or []
         writer.writerow(
             [
                 "Line",
                 *[
-                    c.get("name") or c.get("expression_label") or ""
-                    for c in info["options"]["columns"]
+                    c.get("name") or c.get("label") or c.get("expression_label") or ""
+                    for c in raw_cols
                 ],
             ]
         )
@@ -3185,6 +3298,7 @@ class ReportAccountPdf(models.AbstractModel):
         reports = self.env["account.report"].browse(docids)
         payload.setdefault("report", reports[:1])
         payload.setdefault("company", self.env.company)
+        payload.setdefault("company_logo_uri", _build_company_logo_uri(payload["company"]))
         return {
             **payload,
             "doc_ids": docids,

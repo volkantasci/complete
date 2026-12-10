@@ -409,6 +409,7 @@ class AccountingReturn(models.Model):
                             "name": tpl.name,
                             "res_model": tpl.model,
                             "view_mode": "list,form",
+                            "views": [(False, "list"), (False, "form")],
                             "domain": search_dom,
                         }
                 vals = {
@@ -606,6 +607,7 @@ class AccountingReturn(models.Model):
             "name": self.env._("Submit Return"),
             "res_model": "account.return.submission.wizard",
             "view_mode": "form",
+            "views": [(False, "form")],
             "target": "new",
             "context": {"default_return_id": rec.id},
         }
@@ -621,6 +623,7 @@ class AccountingReturn(models.Model):
             "name": self.env._("Pay Return"),
             "res_model": "account.return.payment.wizard",
             "view_mode": "form",
+            "views": [(False, "form")],
             "target": "new",
             "context": {
                 "default_return_id": rec.id,
@@ -672,6 +675,7 @@ class AccountingReturn(models.Model):
             "name": self.env._("Closing Entries"),
             "res_model": "account.move",
             "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
             "domain": [("id", "in", rec.closing_move_ids.ids)],
         }
 
@@ -711,13 +715,16 @@ class AccountingReturn(models.Model):
             "res_model": "account.return",
             "res_id": rec.id,
             "view_mode": "form",
+            "views": [(False, "form")],
         }
 
     def action_open_audit_return(self) -> dict:
         rec = self.ensure_one() or self
         rec.refresh_checks()
-        act = self.env["ir.actions.actions"]._for_xml_id(
-            "account_reports.action_view_account_audit_checks"
+        act = (
+            self.env["ir.actions.actions"]
+            .with_context(active_id=rec.id, active_model="account.return")
+            ._for_xml_id("account_reports.action_view_account_audit_checks")
         )
         act["domain"] = [("return_id", "=", rec.id)]
         act["context"] = {

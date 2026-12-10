@@ -4,9 +4,13 @@ import json
 
 from odoo import api, fields, models
 
+WORKBOOK_MODEL = "account.working.file.sheet"
+WORKBOOK_ACTION_TAG = "action_open_working_file_sheet"
+ACCOUNTANT_GROUP = "account.group_account_user"
 
-class AccountWorkingFileSheet(models.Model):
-    _name = "account.working.file.sheet"
+
+class AuditWorkbookSheet(models.Model):
+    _name = WORKBOOK_MODEL
     _description = "Audit Working File Spreadsheet"
     _inherit = ["spreadsheet.mixin"]
     _order = "id desc"
@@ -80,7 +84,10 @@ class AccountReturnSpreadsheet(models.Model):
     )
 
     working_file_sheet_id = fields.Many2one(
-        "account.working.file.sheet", "Working File Spreadsheet", ondelete="set null", copy=False
+        comodel_name=WORKBOOK_MODEL,
+        string="Workbook",
+        ondelete="set null",
+        copy=False,
     )
 
     def action_open_working_file_sheet(self) -> dict:
@@ -104,8 +111,11 @@ class IrHttpSpreadsheetFlag(models.AbstractModel):
     def session_info(self) -> dict:
         info = super().session_info()
         if not info.get("can_insert_in_spreadsheet"):
-            user = self.env.user
-            info["can_insert_in_spreadsheet"] = bool(
-                user and not user._is_public() and user.has_group("account.group_account_readonly")
+            current_user = self.env.user
+            allowed = bool(
+                current_user
+                and not current_user._is_public()
+                and current_user.has_group(ACCOUNTANT_GROUP)
             )
+            info["can_insert_in_spreadsheet"] = allowed
         return info

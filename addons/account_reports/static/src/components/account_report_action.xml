@@ -335,11 +335,11 @@
                             </button>
                             <div class="o_ar_pop_row">
                                 <button type="button" class="o_ar_pop_item p-0" t-on-click="() => this.applyComparison('previous_period')">Previous Period</button>
-                                <input type="number" min="1" max="12" style="max-width: 56px;" t-att-value="this.state.cmpPeriods" t-on-input="(ev) => (this.state.cmpPeriods = +ev.target.value)"/>
+                                <input type="number" min="1" max="12" class="o_ar_cmp_count" t-att-value="this.state.cmpPeriods" t-on-input="(ev) => (this.state.cmpPeriods = +ev.target.value)"/>
                             </div>
                             <div class="o_ar_pop_row">
                                 <button type="button" class="o_ar_pop_item p-0" t-on-click="() => this.applyComparison('same_last_year')">Same Period Last Year</button>
-                                <input type="number" min="1" max="12" style="max-width: 56px;" t-att-value="this.state.cmpPeriods" t-on-input="(ev) => (this.state.cmpPeriods = +ev.target.value)"/>
+                                <input type="number" min="1" max="12" class="o_ar_cmp_count" t-att-value="this.state.cmpPeriods" t-on-input="(ev) => (this.state.cmpPeriods = +ev.target.value)"/>
                             </div>
                             <t t-if="!this.state.isLegacyConsolidation">
                                 <div class="o_ar_pop_divider"/>

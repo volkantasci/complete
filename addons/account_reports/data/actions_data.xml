@@ -201,8 +201,9 @@
     <record model="ir.embedded.actions" id="embedded_audit_balances_action">
         <field name="name" eval="'Balances'"/>
         <field ref="action_view_account_audit_checks" name="parent_action_id"/>
-        <field name="parent_res_model" eval="'account.return.check'"/>
+        <field name="parent_res_model" eval="'account.return'"/>
         <field ref="action_view_account_balances" name="action_id"/>
+        <field name="context" eval="&quot;{'active_audit_id': active_id, 'active_id': active_id, 'active_model': 'account.return'}&quot;"/>
         <field name="sequence" eval="20"/>
     </record>
 

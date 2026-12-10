@@ -17,16 +17,17 @@
     <record model="ir.embedded.actions" id="account_audit_spreadsheet_embedded_action">
         <field name="name" eval="'Spreadsheet'"/>
         <field ref="account_reports.action_view_account_audit_checks" name="parent_action_id"/>
-        <field name="parent_res_model" eval="'account.return.check'"/>
+        <field name="parent_res_model" eval="'account.return'"/>
         <field ref="action_server_open_working_file_sheet" name="action_id"/>
+        <field name="context" eval="&quot;{'active_audit_id': active_id, 'active_id': active_id, 'active_model': 'account.return'}&quot;"/>
         <field name="sequence" eval="30"/>
     </record>
     <record model="ir.ui.view" id="view_account_audit_kanban_spreadsheet_btn">
-        <field name="name">account.audit.kanban.spreadsheet.complete</field>
-        <field name="model">account.return</field>
-        <field name="inherit_id" ref="account_reports.view_account_audit_kanban"/>
+        <field name="name" eval="'account.audit.kanban.spreadsheet.complete'"/>
+        <field name="model" eval="'account.return'"/>
+        <field ref="account_reports.view_account_audit_kanban" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//div[contains(@class, 'o_ar_audit_card_foot')]" position="inside">
+            <xpath expr="//div[hasclass('o_ar_audit_card_foot')]" position="inside">
                 <button type="object" name="action_open_working_file_sheet" class="btn btn-secondary btn-sm">Spreadsheet</button>
             </xpath>
         </field>
