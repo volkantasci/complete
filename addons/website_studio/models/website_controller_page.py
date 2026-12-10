@@ -148,6 +148,9 @@ def _build_slot_element(placeholder, slots):
     return None
 
 
+CREATE_PAGE_CTX = "website_studio.create_page"
+
+
 class StudioWebsiteControllerPage(models.Model):
     _name = "website.controller.page"
     _inherit = ["website.controller.page", "studio.mixin"]
@@ -302,7 +305,7 @@ class StudioWebsiteControllerPage(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if not self.env.context.get("website_studio.create_page"):
+        if not self.env.context.get(CREATE_PAGE_CTX):
             return super().create(vals_list)
 
         menu_requests = []

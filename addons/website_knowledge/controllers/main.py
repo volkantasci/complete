@@ -281,9 +281,16 @@ class KnowledgePortalWebsite(KnowledgePortal):
             .ids
         )
         if request.env.user.share:
-            return domain + [("id", "child_of", member_articles or [0])]
+            if not member_articles:
+                return [(0, "=", 1)]
+            return domain + [
+                ("id", "child_of", member_articles),
+                ("user_has_access", "=", True),
+            ]
+        if not member_articles:
+            return domain + [("internal_permission", "!=", "none")]
         return domain + [
             "|",
             ("internal_permission", "!=", "none"),
-            ("id", "child_of", member_articles or [0]),
+            ("id", "child_of", member_articles),
         ]

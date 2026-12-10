@@ -6,9 +6,12 @@ import { Message } from "@mail/core/common/message_model";
 import { rpc } from "@web/core/network/rpc";
 import { patch } from "@web/core/utils/patch";
 
+const CREATE_TICKET_NOTIF = "create-ticket";
+
 patch(Message.prototype, {
     get notificationHidden() {
-        if (this.notificationType === "create-ticket" && this.store.self_user?.share !== false) {
+        const isInternal = this.store.self_user?.share === false;
+        if (!isInternal && this.notificationType === CREATE_TICKET_NOTIF) {
             return true;
         }
         return super.notificationHidden;

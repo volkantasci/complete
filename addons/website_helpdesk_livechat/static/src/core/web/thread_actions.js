@@ -7,14 +7,19 @@ import { registerThreadAction } from "@mail/core/common/thread_actions";
 import { _t } from "@web/core/l10n/translation";
 import { usePopover } from "@web/core/popover/popover_hook";
 
-registerThreadAction("create-ticket", {
-    condition: ({ channel, owner, store }) =>
-        Boolean(
-            channel?.channel_type === "livechat" &&
-                store.has_access_create_ticket &&
-                store.helpdesk_livechat_active &&
-                !owner.isDiscussSidebarChannelActions
-        ),
+const TICKET_ACTION_ID = "create-ticket";
+
+function shouldOfferTicketButton(envCtx) {
+    const liveChannel = envCtx.channel?.channel_type === "livechat";
+    const outsideSidebar = !envCtx.owner.isDiscussSidebarChannelActions;
+    const deskAvailable =
+        Boolean(envCtx.store.helpdesk_livechat_active) &&
+        Boolean(envCtx.store.has_access_create_ticket);
+    return liveChannel && outsideSidebar && deskAvailable;
+}
+
+registerThreadAction(TICKET_ACTION_ID, {
+    condition: shouldOfferTicketButton,
     icon: "support",
     name: _t("Create Ticket"),
     sequence: 20,
@@ -25,18 +30,19 @@ registerThreadAction("create-ticket", {
             position: "bottom-end",
         });
     },
-    onSelected({ action, rootRef, thread }, ev) {
+    onSelected(payload, ev) {
         if (this.ticketPopover.isOpen) {
             this.ticketPopover.close();
             return;
         }
-        const anchor =
+        const selector = `[name="${payload.action.id}"]`;
+        const triggerEl =
             ev?.currentTarget ||
-            rootRef?.()?.querySelector?.(`[name="${action.id}"]`) ||
-            document.querySelector(`[name="${action.id}"]`);
-        if (anchor) {
-            this.ticketPopover.open(anchor, {
-                thread,
+            payload.rootRef?.()?.querySelector?.(selector) ||
+            document.querySelector(selector);
+        if (triggerEl) {
+            this.ticketPopover.open(triggerEl, {
+                thread: payload.thread,
                 close: () => this.ticketPopover.close(),
                 commandName: "ticket",
                 icon: "support",

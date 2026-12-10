@@ -49,10 +49,10 @@
             <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_technical')])]"/>
             <field name="message" eval="'Thanks — that helps our engineers diagnose faster.'"/>
         </record>
-        <record model="chatbot.script.step" id="hb_step_06_billing_ack">
-            <field ref="chatbot_script_helpdesk_bot" name="chatbot_script_id"/>
-            <field name="sequence" eval="60"/>
-            <field name="step_type" eval="'text'"/>
+        <record id="hb_step_06_billing_ack" model="chatbot.script.step">
+            <field name="chatbot_script_id" ref="chatbot_script_helpdesk_bot"/>
+            <field name="sequence">60</field>
+            <field name="step_type">text</field>
             <field name="triggering_answer_ids" eval="[(6, 0, [ref('hb_ans_billing')])]"/>
             <field name="message" eval="'Happy to assist with billing and account questions.'"/>
         </record>

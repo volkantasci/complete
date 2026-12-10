@@ -1,26 +1,26 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="website_controller_page_form_dialog" model="ir.ui.view">
-        <field name="name">website.controller.page.form.studio.dialog</field>
-        <field name="model">website.controller.page</field>
-        <field name="priority">10</field>
+    <record model="ir.ui.view" id="website_controller_page_form_dialog">
+        <field name="name" eval="'website.controller.page.form.studio.dialog'"/>
+        <field name="model" eval="'website.controller.page'"/>
+        <field name="priority" eval="10"/>
         <field name="arch" type="xml">
             <form string="Website Model Page">
                 <sheet>
-                    <div class="oe_button_box" name="button_box" invisible="not id">
-                        <button class="oe_stat_button" type="object" name="open_website_url">
-                            <i class="oi o_button_icon" data-icon="public"/>
+                    <div class="oe_button_box" invisible="not id" name="button_box">
+                        <button class="oe_stat_button" name="open_website_url" type="object">
+                            <i class="oi o_button_icon" data-icon="public" title="Open published page on website"/>
                             <div class="o_stat_info">
                                 <span class="o_stat_text">Go to</span>
                                 <span class="o_stat_text">Website</span>
                             </div>
                         </button>
                     </div>
-                    <widget name="web_ribbon" text="Published" bg_color="text-bg-success" invisible="not website_published"/>
-                    <widget name="web_ribbon" text="Unpublished" bg_color="text-bg-secondary" invisible="website_published or not id"/>
-                    <field name="is_published" invisible="1"/>
-                    <field name="website_published" invisible="1"/>
+                    <widget bg_color="text-bg-success" invisible="not website_published" name="web_ribbon" text="Published"/>
+                    <widget bg_color="text-bg-secondary" invisible="website_published or not id" name="web_ribbon" text="Unpublished"/>
+                    <field invisible="1" name="is_published"/>
+                    <field invisible="1" name="website_published"/>
                     <div class="oe_title">
                         <label for="name" string="Page Title"/>
                         <h1>
@@ -30,17 +30,17 @@
                     <group>
                         <group name="page_identity" string="Page">
                             <label for="name_slugified" string="URL"/>
-                            <div class="d-flex align-items-center gap-1">
+                            <div class="o_wstudio_slug_row d-flex align-items-center gap-1">
                                 <span class="text-muted">/model/</span>
-                                <field name="name_slugified" nolabel="1" class="oe_inline" force_save="1" placeholder="auto-generated"/>
+                                <field class="oe_inline" force_save="1" name="name_slugified" nolabel="1" placeholder="auto-generated"/>
                             </div>
-                            <field name="model_id" string="Exposed model" readonly="id" required="1" options="{'no_create': True}"/>
-                            <field name="website_id" options="{'no_create': True}" groups="website.group_multi_website"/>
+                            <field name="model_id" options="{'no_create': True}" readonly="id" required="1" string="Exposed model"/>
+                            <field groups="website.group_multi_website" name="website_id" options="{'no_create': True}"/>
                             <field name="default_layout"/>
                         </group>
                         <group name="page_options" string="Records &amp; Options">
-                            <field name="model" invisible="1"/>
-                            <field name="record_domain" string="Domain" widget="domain" options="{'in_dialog': True, 'model': 'model'}"/>
+                            <field invisible="1" name="model"/>
+                            <field name="record_domain" options="{'in_dialog': True, 'model': 'model'}" string="Domain" widget="domain"/>
                             <field name="website_published" string="Published" widget="boolean_toggle"/>
                         </group>
                     </group>
@@ -49,25 +49,25 @@
         </field>
     </record>
 
-    <record id="website_controller_page_form_dialog_new" model="ir.ui.view">
-        <field name="name">website.controller.page.form.studio.dialog.new</field>
-        <field name="model">website.controller.page</field>
-        <field name="mode">primary</field>
+    <record model="ir.ui.view" id="website_controller_page_form_dialog_new">
+        <field name="name" eval="'website.controller.page.form.studio.dialog.new'"/>
+        <field name="model" eval="'website.controller.page'"/>
+        <field name="mode" eval="'primary'"/>
         <field name="inherit_id" ref="website_studio.website_controller_page_form_dialog"/>
         <field name="arch" type="xml">
             <xpath expr="//group[@name='page_options']/field[@name='website_published']" position="after">
-                <field name="use_menu" widget="boolean_toggle" invisible="id"/>
-                <field name="auto_single_page" widget="boolean_toggle" invisible="id"/>
+                <field invisible="id" name="use_menu" widget="boolean_toggle"/>
+                <field invisible="id" name="auto_single_page" widget="boolean_toggle"/>
             </xpath>
         </field>
     </record>
 
-    <record id="select_simple_ir_model" model="ir.ui.view">
-        <field name="name">ir.model.list.website.studio.picker</field>
-        <field name="model">ir.model</field>
-        <field name="priority">99</field>
+    <record model="ir.ui.view" id="select_simple_ir_model">
+        <field name="name" eval="'ir.model.list.website.studio.picker'"/>
+        <field name="model" eval="'ir.model'"/>
+        <field name="priority" eval="99"/>
         <field name="arch" type="xml">
-            <list string="Select Model" create="false" edit="false" delete="false">
+            <list create="false" delete="false" edit="false" string="Select Model">
                 <field name="name" string="Model Name"/>
                 <field name="model" string="Technical Name"/>
             </list>

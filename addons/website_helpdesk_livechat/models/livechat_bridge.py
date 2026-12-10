@@ -6,6 +6,8 @@ from odoo.addons.mail.tools.discuss import Store
 from odoo.exceptions import ValidationError
 from odoo.tools import html2plaintext
 
+HELPDESK_USER_GROUP = "helpdesk.group_helpdesk_user"
+LIVECHAT_FLAG_FIELD = "use_website_helpdesk_livechat"
 LIVECHAT_GROUP_XMLID = "website_helpdesk_livechat.group_use_website_helpdesk_livechat"
 HELPDESK_TEAM_MODEL = "helpdesk.team"
 HELPDESK_TICKET_MODEL = "helpdesk.ticket"
@@ -33,16 +35,22 @@ class HelpdeskTeamLivechatBridge(models.Model):
     _inherit = HELPDESK_TEAM_MODEL
 
     use_website_helpdesk_livechat = fields.Boolean(
-        inverse="_inverse_use_website_helpdesk_livechat",
+        inverse="_inverse_livechat_toggle",
     )
 
-    def _inverse_use_website_helpdesk_livechat(self):
-        enabled = self.filtered("use_website_helpdesk_livechat")
-        if enabled:
-            enabled._create_livechat_channel()
-        self._check_website_helpdesk_livechat_group()
+    def _inverse_livechat_toggle(self) -> None:
+        self._inverse_use_website_helpdesk_livechat()
 
-    def _create_livechat_channel(self):
+    def _inverse_use_website_helpdesk_livechat(self) -> None:
+        enabled = self.filtered(LIVECHAT_FLAG_FIELD)
+        if enabled:
+            enabled._ensure_livechat_channels()
+        self._sync_livechat_feature_group()
+
+    def _create_livechat_channel(self) -> None:
+        self._ensure_livechat_channels()
+
+    def _ensure_livechat_channels(self) -> None:
         lc_env = self.env[LIVECHAT_CHANNEL_MODEL].sudo()
         for team in self.sudo():
             if not team.name:
@@ -65,7 +73,11 @@ class HelpdeskTeamLivechatBridge(models.Model):
         )
 
     @api.model
-    def _check_website_helpdesk_livechat_group(self):
+    def _check_website_helpdesk_livechat_group(self) -> None:
+        self._sync_livechat_feature_group()
+
+    @api.model
+    def _sync_livechat_feature_group(self) -> None:
         feature_grp = self.env.ref(LIVECHAT_GROUP_XMLID, raise_if_not_found=False)
         user_grp = self._get_helpdesk_user_group()
         if not feature_grp or not user_grp:
@@ -156,17 +168,17 @@ class DiscussChannelHelpdeskBridge(models.Model):
         comodel_name=HELPDESK_TICKET_MODEL,
         inverse_name="origin_channel_id",
         string="Tickets",
-        groups="helpdesk.group_helpdesk_user",
+        groups=HELPDESK_USER_GROUP,
     )
     has_helpdesk_ticket = fields.Boolean(
         string="Has Helpdesk Ticket",
-        compute="_compute_has_helpdesk_ticket",
+        compute="_calc_has_helpdesk_ticket",
         store=True,
         index=True,
     )
 
     @api.depends("ticket_ids")
-    def _compute_has_helpdesk_ticket(self):
+    def _calc_has_helpdesk_ticket(self) -> None:
         for ch in self.sudo():
             ch.has_helpdesk_ticket = bool(ch.ticket_ids)
 
@@ -203,9 +215,10 @@ class DiscussChannelHelpdeskBridge(models.Model):
         for att in source_atts:
             att.copy({"res_model": HELPDESK_TICKET_MODEL, "res_id": ticket.id})
 
-    def execute_command_helpdesk(self, **kwargs):
+    def execute_command_helpdesk(self, **params):
+        """Slash handler for `/ticket <subject>` inside Live Chat threads."""
         self.ensure_one()
-        raw = html2plaintext(kwargs.get("body") or "").strip()
+        raw = html2plaintext(params.get("body") or "").strip()
         parts = raw.split(None, 1)
         title = (
             parts[1].strip()
@@ -315,9 +328,10 @@ class DiscussChannelHelpdeskBridge(models.Model):
             "next_offset": start + len(page_ids),
         }
 
-    def execute_command_helpdesk_search(self, **kwargs):
+    def execute_command_helpdesk_search(self, **params):
+        """Slash handler for `/search_tickets <query>` inside Live Chat threads."""
         self.ensure_one()
-        raw = html2plaintext(kwargs.get("body") or "").strip()
+        raw = html2plaintext(params.get("body") or "").strip()
         parts = raw.split(None, 1)
         keyword = (
             parts[1].strip()
@@ -396,10 +410,10 @@ class ChatbotScriptHelpdeskBridge(models.Model):
 
     ticket_count = fields.Integer(
         string="Tickets",
-        compute="_compute_ticket_count",
+        compute="_calc_ticket_count",
     )
 
-    def _compute_ticket_count(self):
+    def _calc_ticket_count(self) -> None:
         refs = [f"{rec._name},{rec.id}" for rec in self if rec.id]
         counts = {}
         if refs:
@@ -414,7 +428,7 @@ class ChatbotScriptHelpdeskBridge(models.Model):
             rec.ticket_count = counts.get(f"{rec._name},{rec.id}", 0)
 
     @api.constrains("script_step_ids")
-    def _validate_script_steps(self):
+    def _ensure_email_precedes_ticket(self) -> None:
         for script in self:
             seen_email = False
             for step in script.script_step_ids.sorted(key=lambda s: (s.sequence, s.id)):
@@ -457,7 +471,7 @@ class ChatbotScriptStepHelpdeskBridge(models.Model):
 
     @api.constrains("step_type", "sequence", "chatbot_script_id")
     def _check_create_ticket_after_email(self):
-        self.mapped("chatbot_script_id")._validate_script_steps()
+        self.mapped("chatbot_script_id")._ensure_email_precedes_ticket()
 
     def _prepare_ticket_values(self, discuss_channel, description) -> dict:
         self.ensure_one()
@@ -515,7 +529,7 @@ class ChatbotScriptStepHelpdeskBridge(models.Model):
             vals["medium_id"] = medium.id
         return vals
 
-    def _process_step_create_ticket(self, discuss_channel):
+    def _run_create_ticket_step(self, discuss_channel) -> dict:
         self.ensure_one()
         description = _render_channel_transcript(discuss_channel)
         vals = self._prepare_ticket_values(discuss_channel, description)
@@ -530,7 +544,7 @@ class ChatbotScriptStepHelpdeskBridge(models.Model):
     def _process_step(self, discuss_channel):
         self.ensure_one()
         if self.step_type == "create_ticket":
-            return self._process_step_create_ticket(discuss_channel)
+            return self._run_create_ticket_step(discuss_channel)
         return super()._process_step(discuss_channel)
 
 
@@ -540,17 +554,12 @@ class ResUsersHelpdeskLivechatStore(models.Model):
     def _store_init_global_fields(self, res: Store.FieldList):
         super()._store_init_global_fields(res)
         cids = self.env.companies.ids
-        active = bool(
-            self.env[HELPDESK_TEAM_MODEL]
-            .sudo()
-            .search_count(
-                [
-                    ("active", "=", True),
-                    ("use_website_helpdesk_livechat", "=", True),
-                    ("company_id", "in", cids),
-                ],
-                limit=1,
-            )
-        )
+        flag_domain = [
+            ("active", "=", True),
+            (LIVECHAT_FLAG_FIELD, "=", True),
+            ("company_id", "in", cids),
+        ]
+        active = bool(self.env[HELPDESK_TEAM_MODEL].sudo().search_count(flag_domain, limit=1))
+        can_create = self.has_group(HELPDESK_USER_GROUP)
         res.attr("helpdesk_livechat_active", active)
-        res.attr("has_access_create_ticket", self.has_group("helpdesk.group_helpdesk_user"))
+        res.attr("has_access_create_ticket", can_create)

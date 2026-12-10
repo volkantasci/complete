@@ -13,7 +13,7 @@
                t-attf-class="btn btn-outline-secondary d-inline-flex align-items-center gap-1 {{ 'active' if layout_mode == 'list' else '' }}"
                title="List view">
                 <i class="oi" data-icon="view_list"/>
-                <span class="d-none d-sm-inline">List</span>
+                <span class="o_wstudio_layout_lbl d-none d-sm-inline">List</span>
             </a>
         </div>
     </template>
@@ -30,7 +30,7 @@
                             </p>
                         </div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
-                            <form method="get" class="d-flex align-items-center" role="search">
+                            <form class="o_wstudio_search_form d-flex align-items-center" method="get" role="search">
                                 <input type="hidden" name="layout_mode" t-att-value="layout_mode or 'grid'"/>
                                 <div class="input-group input-group-sm">
                                     <input type="search" name="search" class="form-control" placeholder="Search..." t-att-value="search or ''"/>
@@ -43,8 +43,8 @@
                         </div>
                     </div>
 
-                    <div t-if="not records" class="alert alert-light border text-center py-5 text-muted">
-                        No matching records are published yet.
+                    <div class="alert alert-light border text-center py-5 text-muted" t-if="not records">
+                        No matching records are available yet.
                     </div>
 
                     <div t-elif="layout_mode == 'list'" class="list-group shadow-sm">
