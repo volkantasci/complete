@@ -60,6 +60,7 @@ class TaxReportBaseHandler(models.AbstractModel):
                         "name": self.env._("Items with Archived Tax Tags"),
                         "res_model": "account.move.line",
                         "view_mode": "list,form",
+                        "views": [(False, "list"), (False, "form")],
                         "domain": [("id", "in", affected.ids)],
                     },
                 }
@@ -511,6 +512,7 @@ class MulticurrencyRevaluationHandler(models.AbstractModel):
             "name": self.env._("Foreign Currency Revaluation Entry"),
             "res_model": "account.multicurrency.revaluation.wizard",
             "view_mode": "form",
+            "views": [(False, "form")],
             "target": "new",
             "context": {
                 "default_company_id": comp.id,
@@ -845,6 +847,7 @@ class DeferredReportBaseHandler(models.AbstractModel):
             "res_model": "account.move",
             "res_id": mv.id,
             "view_mode": "form",
+            "views": [(False, "form")],
         }
 
 

@@ -29,7 +29,7 @@ AUDIT_STATE_CHOICES = [
     ("anomaly", "Anomaly"),
 ]
 
-ACCT_CODE_TOKEN_RE = re.compile(r"^[+-]?(?:tag\([^()]+\)|[A-Za-z0-9._]+(?:\([^()]+\))?[DC]?)$")
+ACCT_CODE_TOKEN_RE = re.compile(r"^[+-]?(?:tag\([^()]+\)|[A-Za-z0-9._]+?(?:\([^()]+\))?[DC]?)$")
 CROSS_REPORT_RE = re.compile(r"^cross_report\(\s*([A-Za-z0-9_.]+)(?:\s*,\s*([a-z_]+))?\s*\)$")
 ALLOWED_DOMAIN_SUBFORMULAS = {
     "",
@@ -300,6 +300,7 @@ class AccountAuditExtension(models.Model):
             "name": acc.display_name,
             "res_model": "account.move.line",
             "view_mode": "list,form",
+            "views": [(False, "list"), (False, "form")],
             "domain": [("account_id", "=", acc.id), ("parent_state", "=", "posted")],
         }
 
@@ -579,6 +580,27 @@ class ExternalValueLockExtension(models.Model):
 
 class ReportExpressionValidationExtension(models.Model):
     _inherit = "account.report.expression"
+
+    def _preserve_reference_target(self, vals: dict) -> dict:
+        if vals.get("model_id") and vals.get("formula") and not vals.get("subformula"):
+            raw_formula = str(vals["formula"]).strip()
+            if raw_formula and raw_formula not in self.env:
+                return {**vals, "subformula": raw_formula}
+        return vals
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        prepared = [
+            self._preserve_reference_target(v) if v.get("engine") == "reference" else v
+            for v in vals_list
+        ]
+        return super().create(prepared)
+
+    def write(self, vals):
+        if "model_id" in vals and "formula" in vals and "subformula" not in vals:
+            if vals.get("engine") == "reference" or any(r.engine == "reference" for r in self):
+                vals = self._preserve_reference_target(vals)
+        return super().write(vals)
 
     @api.constrains("engine", "formula", "subformula")
     def _check_ar_expression_syntax(self) -> None:

@@ -190,16 +190,16 @@
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    min-width: 225px;
-    max-width: 320px;
-    max-height: 390px;
+    min-width: 255px;
+    max-width: 340px;
+    max-height: 540px;
     overflow-y: auto;
     background: var(--ar-sheet);
     color: var(--ar-ink);
     border: 1px solid var(--ar-border);
     border-radius: 6px;
     box-shadow: var(--ar-popover-shadow);
-    padding: 6px 0;
+    padding: 6px 0 10px;
     z-index: 60;
     &.align-right {
         left: auto;
@@ -262,6 +262,13 @@
         color: var(--ar-ink);
         min-width: 0;
         flex: 1;
+    }
+    input[type="number"].o_ar_cmp_count {
+        width: 72px;
+        min-width: 72px;
+        flex: 0 0 72px;
+        text-align: center;
+        padding: 3px 8px;
     }
 }
 

@@ -4,13 +4,18 @@
 
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
-import { AbstractSpreadsheetAction } from "@spreadsheet_edition/bundle/actions/abstract_spreadsheet_action";
+import { AbstractSpreadsheetAction as BaseWorkbookAction } from "@spreadsheet_edition/bundle/actions/abstract_spreadsheet_action";
 
-export class WorkingFileSpreadsheetAction extends AbstractSpreadsheetAction {
+const TARGET_MODEL = "account.working.file.sheet";
+
+export class WorkingFileSpreadsheetAction extends BaseWorkbookAction {
     static path = "working-file-sheet";
 
-    resModel = "account.working.file.sheet";
-    breadcrumbLabel = _t("Working Files");
+    setup() {
+        this.resModel = TARGET_MODEL;
+        this.breadcrumbLabel = _t("Working Files");
+        super.setup();
+    }
 }
 
 registry

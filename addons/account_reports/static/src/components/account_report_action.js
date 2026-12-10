@@ -242,8 +242,13 @@ export class AccountReportAction extends Component {
         return this.visibleLines.filter((ln) => ln.horizontal_split_side === "right");
     }
 
-    _storageKey(reportId) {
-        const cids = (this.state.options.company_ids || []).join(",") || "default";
+    _storageKey(reportId, opts = null) {
+        const rawIds = opts?.company_ids?.length
+            ? opts.company_ids
+            : this.state.options.company_ids?.length
+              ? this.state.options.company_ids
+              : this.activeCompanyIds || [];
+        const cids = [...rawIds].sort((a, b) => a - b).join(",") || "default";
         return `complete_ar_opts:${reportId}:${cids}`;
     }
 
@@ -284,7 +289,10 @@ export class AccountReportAction extends Component {
                 order_column: opts.order_column,
                 dismissed_warnings: opts.dismissed_warnings,
             };
-            sessionStorage.setItem(this._storageKey(this.state.reportId), JSON.stringify(slim));
+            if (opts.company_ids?.length) {
+                this.activeCompanyIds = [...opts.company_ids];
+            }
+            sessionStorage.setItem(this._storageKey(this.state.reportId, opts), JSON.stringify(slim));
         } catch {
             // ignore sessionStorage quota errors
         }
@@ -304,6 +312,7 @@ export class AccountReportAction extends Component {
             return;
         }
         this.state.reportId = resolved.report_id;
+        this.activeCompanyIds = resolved.company_ids || [];
         let initialOpts = params.options || null;
         if (!initialOpts) {
             try {
@@ -614,6 +623,7 @@ export class AccountReportAction extends Component {
             res_model: "account.report.budget",
             res_id: budgetId,
             view_mode: "form",
+            views: [[false, "form"]],
         });
     }
 
@@ -933,6 +943,7 @@ async function handleReportDownloadAction({ env, action }) {
             res_model: "account.report.file.download.error.wizard",
             res_id: wizId[0],
             view_mode: "form",
+            views: [[false, "form"]],
             target: "new",
         });
         return;
