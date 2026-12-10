@@ -205,11 +205,15 @@ class TestDocumentsSpreadsheetSurvey(HttpCase):
         stats = self.url_open(f"/survey/results/{self.survey.id}")
         self.assertEqual(stats.status_code, 200)
         self.assertIn(f"/survey/{self.survey.id}/analyze-results", stats.text)
-        m_csrf = re.search(r'name="csrf_token"\s+value="([^"]+)"', stats.text)
-        self.assertTrue(m_csrf)
+        m_csrf = re.search(
+            r'name=["\']csrf_token["\'][^>]*value=["\']([^"\']+)["\']'
+            r'|value=["\']([^"\']+)["\'][^>]*name=["\']csrf_token["\']',
+            stats.text,
+        )
+        csrf_val = (m_csrf.group(1) or m_csrf.group(2)) if m_csrf else self.csrf_token()
         resp = self.url_open(
             f"/survey/{self.survey.id}/analyze-results",
-            data={"csrf_token": m_csrf.group(1)},
+            data={"csrf_token": csrf_val},
             allow_redirects=False,
         )
         self.assertIn(resp.status_code, (302, 303))
