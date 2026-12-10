@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: account_reports_cash_basis
+track: clean_room
+slice: 024-account-reports
+spec_sha256: 86a5814f5aee7a9d0d1c2381a10152b7499dcb961b8e864298082cfafb6e9ec8
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 5601af07-bd61-466a-9f7c-7148972abd4b
+overlap:
+  ratio: 0.0339
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated manifest, model inheritance, and field names (model.md)
+      summary: eight isolated single-line framework and model declarations with maximum contiguous run length 1 (8 matched / 236 eligible; ratio 0.0339 <= 0.05; zero copied business logic)
+audit_log_sha256: 29ebbb356cdbaac78932abe894fe75371a036581f037bdce9d3d169ca0a5eddc
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst fec0cbbe-828e-4b50-9422-e3711207f895; Verifiers R1 5c689734-c317-4b2f-a5e8-ddfaed8dd9aa, R2 5601af07-bd61-466a-9f7c-7148972abd4b)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-10"
+  verified: "2026-12-10"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase B Wave D1 024-account-reports authorized (2026-12-10)"
+  - "verifier_r2: PASS — 34/34 acceptance scenarios (A18 cash basis accrual/settlement proration, impacting_cash_basis drill-down, analytic groupby + cash basis verified), 40/40 comparison screens passed at bda1a225f0dd186cf546955921e2d2bc83cbde80 (complete-specs commit 6ce354f942fcba18b36235109276e476fd984eba, review.md sha256 84e7867ad164084f10bc2959705d637736e3e8956f50cfe2155023cd12a59034)"
+  - "odoo_tests: PASS — dual fresh-DB co-installs (--without-demo=True and --with-demo): 20/20 tests passing in both DBs, 0 errors, 0 odoo.sql_db errors, 0 slice warnings"
