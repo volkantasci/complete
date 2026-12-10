@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: documents_project_sign
+track: clean_room
+slice: 027-wave-e2-documents-hubs
+spec_sha256: d7c6205edd8e916455d6cd75b757bebd90d08a2719b9b9c21c6a848fcb37cfb3
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 3a45e3e9-c277-46dd-b1d2-e091a569f938
+overlap:
+  ratio: 0.0435
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated manifest, ORM schema, XML-ID, and framework boilerplate lines (model.md)
+      summary: routine Odoo 20 manifest/model/import lines, canonical hook overrides, and spec-required technical identifiers with maximum contiguous run length 1 (3 matched / 69 eligible; ratio 0.0435 <= 0.05; zero copied business logic)
+audit_log_sha256: 35d4c1d631c01eeb998342875edc5c78eb4cc9865a79866047e64f2ce8997a6a
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 0bd5ae99-c91e-4f16-ae10-23a22f220850; Verifiers R1 ab6b3af1-c39d-4c78-b62e-4a168e36e718, R2 3a45e3e9-c277-46dd-b1d2-e091a569f938)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-10"
+  verified: "2026-12-10"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase C Wave E2 027-wave-e2-documents-hubs authorized and merge checkpoint approved via Option A incl. 14 COMPATIBILITY_NAMES, surgical base-addon alignments (documents, account_reports, sign), 4 deferred Spreadsheet-Documents candidates scheduled for 027b-wave-e2b-documents-spreadsheet, omitting legacy documents.redirect, and parking optional self-hosted complete_documents_hr_expense (2026-12-10)"
+  - "verifier_r2: PASS — 23/23 acceptance scenarios (A1-A23: 18 backend, 2 ui, 3 visual), 0 rework, 26/26 comparison screens passed (01-26 across desktop light, dark, and mobile touch 390x844 with 0px overflow), F1-F11 closed at 04b963dfad42e4bce6980dd33aabf257b34d9ecc (complete-specs commit b8dc7831aa1c75918dd9c73266f02891a2b1bef7, review.md sha256 2e2ee8fb59a750efb1c857873c5bf33d07032c937b2eaec4008c10f1de00c161)"
+  - "odoo_tests: PASS — dual fresh-DB auto-installs (--without-demo=True and --with-demo via parent apps without naming bridges, co-installed with complete_*_ocr, dms, and hr_dms_field) of all 14 scoped bridges: 35/35 tests passing in both DBs, 0/8 demo projects without folder, 0 errors, 0 slice ir_ui_view warnings, 0 JS page errors"
