@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import Command, api, models
+from odoo import SUPERUSER_ID, Command, api, models
 from odoo import fields as of
 from odoo.exceptions import ValidationError
 
@@ -13,7 +13,12 @@ def _internal_access_for_visibility(privacy: str | bool) -> str:
 
 def _clone_folder_tree(env, src_folder, dest_parent, src_project, dest_project):
     """Deep-copy a project folder subtree and re-link files referencing src_project."""
-    Doc = env[_DOC_MODEL].sudo().with_context(no_document=True, documents_skip_audit=True)
+    Doc = (
+        env[_DOC_MODEL]
+        .with_user(SUPERUSER_ID)
+        .sudo()
+        .with_context(no_document=True, documents_skip_audit=True)
+    )
     Att = env["ir.attachment"].sudo().with_context(no_document=True)
     cloned_root = Doc.create(
         {
@@ -200,7 +205,12 @@ class HubProject(models.Model):
                         ).unlink()
 
     def _create_missing_folders(self) -> None:
-        Doc = self.env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True, no_document=True)
+        Doc = (
+            self.env[_DOC_MODEL]
+            .with_user(SUPERUSER_ID)
+            .sudo()
+            .with_context(documents_skip_audit=True, no_document=True)
+        )
         root_default = self.env.ref(
             "documents_project.document_project_folder", raise_if_not_found=False
         )
@@ -219,9 +229,9 @@ class HubProject(models.Model):
             )
             inherited_actions = self.env["ir.actions.server"].sudo()
             if parent:
-                inherited_actions |= parent.pinned_action_ids
+                inherited_actions |= parent.sudo().pinned_action_ids
             if root_default:
-                inherited_actions |= root_default.pinned_action_ids
+                inherited_actions |= root_default.sudo().pinned_action_ids
             internal_role = _internal_access_for_visibility(proj.privacy_visibility)
             folder = Doc.create(
                 {

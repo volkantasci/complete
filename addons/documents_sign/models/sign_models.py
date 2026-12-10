@@ -203,8 +203,8 @@ class HubSignSendRequestWizard(models.TransientModel):
         domain="[('type', '=', 'binary'), ('shortcut_document_id', '=', False)]",
     )
 
-    def create_request(self):
-        request_rec = super().create_request()
+    def create_request(self, *args, **kwargs):
+        request_rec = super().create_request(*args, **kwargs)
         if self.document_attachment_ids and isinstance(request_rec, models.BaseModel):
             for doc in self.document_attachment_ids:
                 if doc.attachment_id:

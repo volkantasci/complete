@@ -548,7 +548,14 @@ class TestApprovalsWorkflow(TransactionCase):
         # Helper window actions return well-formed dicts
         self.assertEqual(category.create_request()["res_model"], "approval.request")
         self.assertEqual(category.action_open_to_review()["res_model"], "approval.request")
-        self.assertEqual(req.action_get_attachment_view()["res_model"], "ir.attachment")
+        expected_att_model = (
+            "documents.document"
+            if self.env["ir.module.module"]
+            .sudo()
+            .search_count([("name", "=", "documents_approvals"), ("state", "=", "installed")])
+            else "ir.attachment"
+        )
+        self.assertEqual(req.action_get_attachment_view()["res_model"], expected_att_model)
 
     def test_a12_pdf_report_rendering(self) -> None:
         category = self.env["approval.category"].create(
