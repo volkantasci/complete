@@ -6,14 +6,17 @@ from odoo.http import request
 
 
 class KnowledgePortal(CustomerPortal):
+    def _prepare_knowledge_article_domain(self):
+        return [
+            ("active", "=", True),
+            ("is_template", "=", False),
+            ("is_article_item", "=", False),
+        ]
+
     def _prepare_home_portal_values(self, counters):
         values = super()._prepare_home_portal_values(counters)
         if "knowledge_count" in counters:
             values["knowledge_count"] = request.env["knowledge.article"].search_count(
-                [
-                    ("active", "=", True),
-                    ("is_template", "=", False),
-                    ("is_article_item", "=", False),
-                ]
+                self._prepare_knowledge_article_domain()
             )
         return values

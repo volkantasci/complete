@@ -33,6 +33,7 @@ export class EditorMenu extends Component {
         subBreadcrumb: t.any().optional(),
         viewModes: t.array().optional(),
         reportsDisabled: t.boolean().optional(),
+        modelMeta: t.any().optional(),
         showSnackbar: t.boolean().optional(),
         canUndo: t.boolean().optional(),
         canRedo: t.boolean().optional(),
@@ -50,14 +51,22 @@ export class EditorMenu extends Component {
     }
 
     get sectionTabs() {
-        return tabsReg.getAll().map((tab) => ({
-            ...tab,
-            disabled: tab.id === "reports" && Boolean(this.props.reportsDisabled),
-            tooltip:
+        const meta = this.props.modelMeta || {};
+        return tabsReg.getAll().map((tab) => {
+            let disabled = tab.id === "reports" && Boolean(this.props.reportsDisabled);
+            let tooltip =
                 tab.id === "reports" && this.props.reportsDisabled
                     ? "At least one record is required to preview and edit reports."
-                    : tab.label,
-        }));
+                    : tab.label;
+            if (typeof tab.isDisabled === "function") {
+                const state = tab.isDisabled(meta);
+                if (state) {
+                    disabled = true;
+                    tooltip = typeof state === "string" ? state : tab.disabledTooltip || tooltip;
+                }
+            }
+            return { ...tab, disabled, tooltip };
+        });
     }
 
     get activeViewTypes() {

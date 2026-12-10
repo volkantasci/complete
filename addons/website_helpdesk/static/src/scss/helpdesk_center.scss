@@ -1,0 +1,369 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+$wh-plum: #714b67;
+$wh-plum-hover: #5e3d56;
+$wh-sand-btn: #f3cfa8;
+$wh-sand-btn-hover: #e9be90;
+$wh-sand-strip: #ebc8a4;
+$wh-surface: #ffffff;
+$wh-muted-bg: #f8f9fa;
+$wh-border: #dee2e6;
+$wh-ink: #212529;
+
+.o_wh_dir_heading {
+    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    font-weight: 500;
+    color: $wh-ink;
+}
+
+.o_wh_team_card {
+    border: 1px solid $wh-border;
+    border-radius: 8px;
+    overflow: hidden;
+    background: $wh-surface;
+    transition: box-shadow 0.16s ease, transform 0.16s ease;
+    &:hover {
+        box-shadow: 0 8px 22px rgba(33, 37, 41, 0.08);
+        transform: translateY(-2px);
+    }
+}
+
+.o_wh_team_cta,
+.o_wh_back_link,
+.o_wh_home_link,
+.o_wh_result_title {
+    color: $wh-plum;
+    font-weight: 600;
+    &:hover {
+        color: $wh-plum-hover;
+    }
+}
+
+.o_wh_team_cta {
+    font-size: 0.85rem;
+    letter-spacing: 0.03em;
+}
+
+.o_wh_hero_title {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    color: $wh-ink;
+    letter-spacing: -0.02em;
+}
+
+.o_wh_hero_search {
+    width: 100%;
+    max-width: 640px;
+    z-index: 25;
+}
+
+.o_wh_hero_group {
+    border: 1px solid $wh-border;
+    border-radius: 8px;
+    background: $wh-surface;
+    overflow: hidden;
+    &:focus-within {
+        border-color: #adb5bd;
+        box-shadow: 0 0 0 0.18rem rgba(113, 75, 103, 0.14);
+    }
+    .o_wh_hero_input {
+        border: 0;
+        box-shadow: none;
+        padding: 0.78rem 1rem;
+        font-size: 1rem;
+    }
+    .o_wh_search_submit {
+        background: $wh-muted-bg;
+        border: 0;
+        border-left: 1px solid $wh-border;
+        color: $wh-ink;
+        padding: 0 1.05rem;
+    }
+    .o_wh_clear_btn {
+        border: 0;
+        background: transparent;
+        color: #6c757d;
+        padding: 0 0.55rem;
+    }
+}
+
+.o_wh_ac_menu {
+    position: absolute;
+    top: calc(100% + 2px);
+    left: 0;
+    right: 0;
+    background: $wh-surface;
+    border: 1px solid $wh-border;
+    border-radius: 8px;
+    box-shadow: 0 10px 26px rgba(33, 37, 41, 0.12);
+    z-index: 40;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 0.35rem 0;
+}
+
+.o_wh_ac_item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.6rem 0.95rem;
+    color: $wh-ink;
+    text-decoration: none;
+    font-size: 0.94rem;
+    &:hover,
+    &.is-active {
+        background: $wh-muted-bg;
+        color: $wh-ink;
+    }
+}
+
+.o_wh_ac_icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    background: #eef0f2;
+    color: #495057;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    overflow: hidden;
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.o_wh_ac_tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0.08rem 0.5rem;
+    border-radius: 999px;
+    border: 1px solid $wh-border;
+    background: $wh-muted-bg;
+    color: #495057;
+    margin-right: 0.3rem;
+    margin-top: 0.25rem;
+}
+
+.o_wh_kb_card {
+    position: relative;
+    border: 1px solid $wh-border;
+    border-radius: 8px;
+    background: $wh-surface;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    margin-top: 1.25rem;
+}
+
+.o_wh_kb_badge_svg {
+    position: absolute;
+    top: -26px;
+    right: 22px;
+    width: 68px;
+    height: 54px;
+    pointer-events: none;
+}
+
+.o_wh_kb_section_label {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: #6c757d;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+}
+
+.o_wh_quick_link {
+    display: block;
+    padding: 0.55rem 0.85rem;
+    border-radius: 6px;
+    background: $wh-muted-bg;
+    color: $wh-ink;
+    text-decoration: none;
+    font-size: 0.92rem;
+    margin-bottom: 0.45rem;
+    transition: background-color 0.14s ease;
+    &:hover {
+        background: #eceff2;
+        color: $wh-ink;
+    }
+}
+
+.o_wh_btn_sand {
+    background: $wh-sand-btn;
+    border-color: $wh-sand-btn;
+    color: $wh-ink;
+    font-weight: 500;
+    border-radius: 6px;
+    &:hover {
+        background: $wh-sand-btn-hover;
+        border-color: $wh-sand-btn-hover;
+        color: $wh-ink;
+    }
+}
+
+.o_wh_btn_plum {
+    background-color: $wh-plum;
+    border-color: $wh-plum;
+    color: #ffffff;
+    &:hover,
+    &:focus {
+        background-color: $wh-plum-hover;
+        border-color: $wh-plum-hover;
+        color: #ffffff;
+    }
+}
+
+.o_wh_btn_white {
+    background: #ffffff;
+    border: 1px solid #ffffff;
+    color: $wh-ink;
+    font-weight: 500;
+    &:hover {
+        background: $wh-muted-bg;
+        color: $wh-ink;
+    }
+}
+
+.o_wh_cta_strip {
+    background: $wh-sand-strip;
+}
+
+.o_wh_filter_pill {
+    background: $wh-muted-bg;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    color: $wh-ink;
+    font-size: 0.88rem;
+    padding: 0.42rem 0.85rem;
+    white-space: nowrap;
+    &:hover {
+        background: #eceff2;
+        border-color: $wh-border;
+    }
+}
+
+.o_wh_inline_search {
+    min-width: 240px;
+    max-width: 100%;
+    .o_wh_inline_input {
+        background: $wh-muted-bg;
+        border-color: transparent;
+        font-size: 0.9rem;
+        &:focus {
+            background: $wh-surface;
+            border-color: $wh-border;
+            box-shadow: none;
+        }
+    }
+}
+
+.o_wh_count_badge {
+    background: $wh-muted-bg;
+    border: 0;
+    font-size: 0.8rem;
+    color: #495057;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.o_wh_result_glyph {
+    font-size: 1.9rem;
+    color: #adb5bd;
+    line-height: 1;
+    width: 38px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+.o_wh_result_excerpt {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.o_wh_tag_menu {
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.o_wh_form_title {
+    font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+    color: $wh-ink;
+}
+
+.o_wh_form_label {
+    width: 100%;
+    @media (min-width: 768px) {
+        width: 200px;
+        flex: 0 0 200px;
+    }
+}
+
+.o_wh_submit_offset {
+    @media (min-width: 768px) {
+        margin-left: 200px;
+        padding-left: 0.75rem;
+    }
+}
+
+.o_wh_about_card {
+    border: 1px solid $wh-border;
+    border-radius: 8px;
+}
+
+.o_wh_confirm_badge {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: #28a745;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+}
+
+.o_wh_ticket_ref_box {
+    display: inline-block;
+    border: 1px solid $wh-border;
+    border-radius: 8px;
+    padding: 0.85rem 1.75rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: $wh-ink;
+    background: $wh-surface;
+}
+
+@media (max-width: 767.98px) {
+    .o_wh_toolbar_right {
+        width: 100%;
+    }
+    .o_wh_filter_scroll {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 2px;
+    }
+    .o_wh_inline_search {
+        width: 100%;
+        min-width: 0;
+    }
+    .s_website_form,
+    .o_wh_team_page,
+    #helpdesk_ticket_form,
+    main {
+        overflow-x: clip;
+        max-width: 100%;
+    }
+    .s_website_form .row {
+        --bs-gutter-x: 0;
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

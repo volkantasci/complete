@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="website_documents.DocumentsWorkspaceViewWebsite" t-inherit="documents.DocumentsWorkspaceView" t-inherit-mode="extension">
+        <xpath expr="//th[@t-if='this.ws.showExtraCols']" position="before">
+            <th t-if="this.ws.showExtraCols and this.ws.multiWebsite and this.ws.isInternal" style="width: 148px;">
+                Website
+            </th>
+        </xpath>
+        <xpath expr="//td[@t-if='this.ws.showExtraCols']" position="before">
+            <td t-if="this.ws.showExtraCols and this.ws.multiWebsite and this.ws.isInternal"
+                t-on-click.stop="">
+                <select class="form-select form-select-sm o_wdoc_website_select"
+                        aria-label="Document website"
+                        t-att-disabled="item.user_permission !== 'edit'"
+                        t-on-change="(ev) => this.onChangeDocumentWebsite(item, ev)">
+                    <option value="" t-att-selected="!item.website_id"/>
+                    <t t-foreach="this.getAllowedWebsites(item)" t-as="site" t-key="site.id">
+                        <option t-att-value="site.id"
+                                t-att-selected="item.website_id === site.id"
+                                t-out="site.name"/>
+                    </t>
+                </select>
+            </td>
+        </xpath>
+    </t>
+</templates>

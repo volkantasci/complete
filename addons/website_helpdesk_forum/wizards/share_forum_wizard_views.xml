@@ -1,0 +1,42 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_ticket_select_forum_wizard_view_form">
+        <field name="name" eval="'helpdesk.ticket.select.forum.wizard.form.view'"/>
+        <field name="model" eval="'helpdesk.ticket.select.forum.wizard'"/>
+        <field name="arch" type="xml">
+            <form string="Share on Forum">
+                <field name="ticket_id" invisible="1"/>
+                <group>
+                    <field name="forum_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="title"/>
+                    <field name="description"/>
+                    <field name="answer_content"/>
+                    <field name="tag_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button
+                        type="object"
+                        name="action_create_view_post"
+                        string="Create and View Post"
+                        class="btn-primary"
+                    />
+                    <button
+                        type="object"
+                        name="action_create_post"
+                        string="Create Post"
+                        class="btn-secondary"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="helpdesk_ticket_select_forum_wizard_action">
+        <field name="name" eval="'Share on Forum'"/>
+        <field name="res_model" eval="'helpdesk.ticket.select.forum.wizard'"/>
+        <field name="view_mode" eval="'form'"/>
+        <field name="target" eval="'new'"/>
+    </record>
+</odoo>

@@ -387,10 +387,28 @@ class CompleteDocumentsDocument(models.Model):
 
     @api.depends("access_token")
     def _calc_access_url(self):
-        base_url = self.env["ir.config_parameter"].sudo().get_str("web.base.url", "")
         for rec in self:
+            base_url = rec.sudo().get_base_url()
             token = rec.access_token or rec.document_token or ""
             rec.access_url = f"{base_url}/odoo/documents/{token}" if token else ""
+
+    def _update_company(self, company_id):
+        """Propagate company assignment to records and all child descendants."""
+        target_ids = set(self.ids)
+        frontier = self
+        while frontier:
+            children = (
+                self.env["documents.document"]
+                .with_context(active_test=False)
+                .search([("folder_id", "in", frontier.ids), ("id", "not in", list(target_ids))])
+            )
+            target_ids.update(children.ids)
+            frontier = children
+        affected = (
+            self.env["documents.document"].with_context(active_test=False).browse(list(target_ids))
+        )
+        affected.write({"company_id": company_id})
+        return affected
 
     @api.depends("name", "attachment_id.name")
     def _calc_file_extension(self):

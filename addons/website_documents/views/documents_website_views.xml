@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="documents_document_view_list_website" model="ir.ui.view">
+        <field name="name">documents.document.list.inherit.website.documents</field>
+        <field name="model">documents.document</field>
+        <field name="inherit_id" ref="documents.documents_document_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='write_date']" position="after">
+                <field name="website_id" optional="hide" groups="website.group_multi_website"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

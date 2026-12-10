@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="helpdesk_forums"
+        name="Helpdesk Multi-Forum Listing Without Courses Link"
+        inherit_id="website_forum.forum_all"
+        primary="True"
+    >
+        <xpath expr="//t[@t-call='website.layout']" position="inside">
+            <t t-set="hide_forum_slides_link" t-value="True"/>
+        </xpath>
+    </template>
+
+    <template
+        id="forum_all_all_entries"
+        name="Conditionally Omit Course Link in Forum Entries"
+        inherit_id="website_slides_forum.forum_all_all_entries"
+    >
+        <xpath expr="//div[.//a[@href='/slides']]" position="attributes">
+            <attribute name="t-if">_forums == courses_discussions and not hide_forum_slides_link</attribute>
+        </xpath>
+    </template>
+</odoo>

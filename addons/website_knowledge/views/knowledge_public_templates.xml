@@ -1,0 +1,128 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="layout" name="Public Knowledge Layout">
+        <html t-att-lang="lang and lang.replace('_', '-')" data-website-knowledge="1">
+            <head>
+                <meta charset="utf-8"/>
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <title t-out="page_title or 'Knowledge'"/>
+                <meta t-if="meta_description" name="description" t-att-content="meta_description"/>
+                <t t-call-assets="website_knowledge.assets_public_knowledge" t-js="false"/>
+                <t t-call-assets="website_knowledge.assets_knowledge_print" t-js="false" media="print"/>
+                <script type="text/javascript" src="/website_knowledge/static/src/js/public_knowledge_reader.js" defer="defer"/>
+            </head>
+            <body class="o_wk_public_body">
+                <t t-out="0"/>
+            </body>
+        </html>
+    </template>
+
+    <template id="article_public_content" name="Public Knowledge Article Sheet Content">
+        <div class="o_wk_article_inner" t-att-data-article-id="article.id" t-att-data-article-title="article.name or 'Untitled'">
+            <div t-if="article.cover_image_url" class="o_wk_article_cover">
+                <img t-att-src="article.cover_image_url"
+                     t-att-alt="article.name or ''"
+                     t-attf-style="object-position: 50% {{ article.cover_image_position or 50 }}%;"/>
+            </div>
+            <div t-attf-class="o_wk_article_body_wrap {{ 'has-cover' if article.cover_image_url else '' }}">
+                <div t-if="article.icon" class="o_wk_article_icon" t-out="article.icon"/>
+                <h1 t-if="not (article.body or '').lstrip().lower().startswith('&lt;h1')" class="o_wk_article_title" t-out="article.name or 'Untitled'"/>
+                <div class="o_wk_article_html" t-att-data-login-url="login_url">
+                    <t t-out="rendered_body"/>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="article_view_public" name="Public Knowledge Article Page">
+        <t t-call="website_knowledge.layout">
+            <div t-attf-class="o_wk_shell {{ 'has-sidebar' if show_sidebar else 'no-sidebar' }}"
+                 t-att-data-article-id="article.id"
+                 t-att-data-subsite-root-id="subsite_root.id"
+                 t-att-data-ancestor-ids="json.dumps(ancestor_ids or [])">
+                <aside t-if="show_sidebar" class="o_wk_sidebar" aria-label="Knowledge articles navigation">
+                    <div class="o_wk_sidebar_top">
+                        <button type="button" class="o_wk_search_trigger btn btn-light border w-100 d-flex align-items-center justify-content-between">
+                            <span class="d-inline-flex align-items-center gap-2 text-muted">
+                                <i class="oi" data-icon="search"/>
+                                <span>Search</span>
+                            </span>
+                            <kbd class="o_wk_kbd d-none d-md-inline">Ctrl+K</kbd>
+                        </button>
+                        <button type="button" class="o_wk_mobile_hide_btn btn btn-sm btn-outline-secondary d-md-none flex-shrink-0">
+                            Hide Sidebar
+                        </button>
+                    </div>
+                    <nav class="o_wk_tree_container" aria-label="Article hierarchy">
+                        <ul class="o_wk_tree_list list-unstyled mb-0">
+                            <t t-foreach="root_nodes" t-as="rnode">
+                                <li class="o_wk_tree_item is-expanded" t-att-data-node-id="rnode['id']">
+                                    <div t-attf-class="o_wk_tree_row {{ 'is-active' if rnode['id'] == article.id else '' }}">
+                                        <button type="button" class="o_wk_caret_btn" t-if="rnode['has_children']" aria-label="Toggle children" aria-expanded="true">
+                                            <i class="oi" data-icon="expand_more"/>
+                                        </button>
+                                        <span class="o_wk_caret_spacer" t-else=""/>
+                                        <a t-att-href="rnode['url']" class="o_wk_tree_link" t-att-data-article-id="rnode['id']">
+                                            <span t-if="rnode['icon']" class="o_wk_node_icon" t-out="rnode['icon']"/>
+                                            <span class="o_wk_node_label" t-out="rnode['name']"/>
+                                        </a>
+                                    </div>
+                                    <ul t-if="root_children" class="o_wk_tree_children list-unstyled mb-0">
+                                        <t t-foreach="root_children" t-as="cnode">
+                                            <li class="o_wk_tree_item" t-att-data-node-id="cnode['id']">
+                                                <div t-attf-class="o_wk_tree_row {{ 'is-active' if cnode['id'] == article.id else '' }}">
+                                                    <button type="button" class="o_wk_caret_btn" t-if="cnode['has_children']" aria-label="Toggle children" aria-expanded="false">
+                                                        <i class="oi" data-icon="chevron_right"/>
+                                                    </button>
+                                                    <span class="o_wk_caret_spacer" t-else=""/>
+                                                    <a t-att-href="cnode['url']" class="o_wk_tree_link" t-att-data-article-id="cnode['id']">
+                                                        <span t-if="cnode['icon']" class="o_wk_node_icon" t-out="cnode['icon']"/>
+                                                        <span class="o_wk_node_label" t-out="cnode['name']"/>
+                                                    </a>
+                                                </div>
+                                            </li>
+                                        </t>
+                                    </ul>
+                                </li>
+                            </t>
+                        </ul>
+                    </nav>
+                </aside>
+
+                <div t-if="show_sidebar" class="o_wk_resize_handle d-none d-md-block" role="separator" aria-orientation="vertical" aria-label="Resize navigation panel"/>
+
+                <main class="o_wk_main">
+                    <div class="o_wk_sheet">
+                        <header class="o_wk_sheet_header">
+                            <div class="d-flex align-items-center gap-2">
+                                <button t-if="show_sidebar" type="button" class="o_wk_mobile_show_btn btn btn-sm btn-outline-secondary d-md-none d-inline-flex align-items-center gap-1">
+                                    <i class="oi" data-icon="menu"/>
+                                    <span>Show Sidebar</span>
+                                </button>
+                            </div>
+                            <a t-att-href="login_url" class="o_wk_signin_btn btn btn-sm btn-outline-secondary">Sign in</a>
+                        </header>
+                        <article class="o_wk_article_host">
+                            <t t-call="website_knowledge.article_public_content"/>
+                        </article>
+                    </div>
+                </main>
+            </div>
+
+            <div class="o_wk_search_modal d-none" role="dialog" aria-modal="true" aria-label="Search published articles">
+                <div class="o_wk_search_backdrop"/>
+                <div class="o_wk_search_dialog">
+                    <div class="o_wk_search_bar">
+                        <i class="oi text-muted" data-icon="search"/>
+                        <input type="search" class="o_wk_search_input form-control border-0 shadow-none" placeholder="Search articles in this guide..."/>
+                        <button type="button" class="o_wk_search_close btn btn-sm btn-link text-muted" aria-label="Close search">
+                            <i class="oi" data-icon="close"/>
+                        </button>
+                    </div>
+                    <div class="o_wk_search_results"/>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

@@ -9,6 +9,7 @@
                 subBreadcrumb="this.subBreadcrumbLabel"
                 viewModes="this.viewModes"
                 reportsDisabled="this.state.recordCount === 0"
+                modelMeta="this.state.modelMeta"
                 showSnackbar="this.state.activeTab === 'views' and !!this.state.activeViewType"
                 canUndo="this.state.canUndo"
                 canRedo="this.state.canRedo"

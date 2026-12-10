@@ -1,0 +1,42 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="helpdesk_team_view_form_inherit_website_helpdesk">
+        <field name="name" eval="'helpdesk.team.form.website.portal'"/>
+        <field name="model" eval="'helpdesk.team'"/>
+        <field ref="helpdesk.helpdesk_team_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_view_sla_policy']" position="after">
+                <field name="website_url" invisible="1"/>
+                <field name="show_knowledge_base" invisible="1"/>
+                <field
+                    name="is_published"
+                    widget="website_redirect_button"
+                    invisible="not use_website_helpdesk_form or not website_id"
+                />
+            </xpath>
+            <xpath expr="//div[@id='title']" position="before">
+                <field
+                    name="image_1920"
+                    widget="image"
+                    class="oe_avatar"
+                    options="{'preview_image': 'image_128'}"
+                    invisible="not use_website_helpdesk_form"
+                />
+            </xpath>
+            <xpath expr="//field[@name='use_website_helpdesk_form']" position="after">
+                <div class="content-group mt-2" invisible="not use_website_helpdesk_form">
+                    <div class="d-flex align-items-center gap-2">
+                        <label for="website_id" string="Website" class="fw-semibold"/>
+                        <field
+                            name="website_id"
+                            required="use_website_helpdesk_form"
+                            options="{'no_create': True}"
+                            domain="[('company_id', '=', company_id)]"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

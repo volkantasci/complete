@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="website_knowledge.SharePopoverPatch" t-inherit="knowledge.SharePopover" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_knowledge_desync_banner')]" position="after">
+            <div t-if="this.state.panel.is_internal_user" class="o_wk_share_web_box mb-3 pb-3 border-bottom">
+                <div class="d-flex align-items-start justify-content-between gap-2">
+                    <div class="d-flex align-items-start gap-2 min-w-0">
+                        <i class="oi mt-1 text-muted flex-shrink-0" data-icon="public"/>
+                        <div class="min-w-0">
+                            <div class="fw-medium" t-out="this.webShareHeading"/>
+                            <div class="text-muted small" t-out="this.webShareSubtext"/>
+                        </div>
+                    </div>
+                    <div class="form-check form-switch m-0 flex-shrink-0">
+                        <input type="checkbox"
+                               class="form-check-input o_wk_web_switch"
+                               role="switch"
+                               aria-label="Share to web"
+                               t-att-checked="!!this.state.panel.website_published"
+                               t-att-disabled="!this.canEditPermissions || this.state.webSaving"
+                               t-on-change="this.onToggleWebPublish"/>
+                    </div>
+                </div>
+                <div t-if="this.state.panel.website_published" class="mt-2 ps-4">
+                    <button type="button"
+                            class="btn btn-sm btn-link p-0 d-inline-flex align-items-center gap-1 fw-semibold o_wk_copy_link_btn"
+                            t-on-click="this.onCopyPublicLink">
+                        <i class="oi" data-icon="link"/>
+                        <span>Copy Link</span>
+                    </button>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

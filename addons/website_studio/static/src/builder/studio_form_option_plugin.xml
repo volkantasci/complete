@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="website_studio.FormOptionExtension" t-inherit="website.s_website_form_form_option" t-inherit-mode="extension">
+        <xpath expr="//BuilderRow[1]//BuilderSelect" position="inside">
+            <BuilderSelectItem action="'studioMoreModels'">More models...</BuilderSelectItem>
+        </xpath>
+        <xpath expr="//BuilderRow[1]" position="after">
+            <BuilderRow t-if="this.state.activeForm and (!this.state.activeForm.website_form_key or this.state.activeForm.website_form_key.startsWith('website_studio.'))"
+                        label.translate="Form Access"
+                        preview="false">
+                <BuilderCheckbox action="'studioToggleFormAccess'" preview="false"/>
+            </BuilderRow>
+        </xpath>
+    </t>
+</templates>

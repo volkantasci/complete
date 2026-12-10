@@ -1,0 +1,149 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template
+        id="knowledge_base_slides_card"
+        name="Help Center Courses Card"
+        inherit_id="website_helpdesk.knowledge_base"
+        priority="30"
+    >
+        <xpath expr="//div[@id='o_wh_cards_grid']" position="inside">
+            <div t-if="team.show_knowledge_base_slide_channel" class="col-12 col-lg-4 d-flex">
+                <div class="o_wh_kb_card w-100">
+                    <svg class="o_wh_kb_badge_svg" viewBox="0 0 68 54" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <polygon points="8,24 35,10 61,25 34,39" fill="#F4F6FA" stroke="#475569" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M19,31 L19,41 C26,46 42,46 49,41 L49,31" fill="#DDE5F4" stroke="#475569" stroke-width="1.5" stroke-linejoin="round"/>
+                        <line x1="51" y1="30" x2="51" y2="44" stroke="#475569" stroke-width="1.5"/>
+                        <circle cx="51" cy="45" r="2.6" fill="#90A4D4" stroke="#475569" stroke-width="1.2"/>
+                    </svg>
+                    <h2 class="h4 fw-bold text-dark mb-2">Courses</h2>
+                    <p class="text-muted small mb-4">
+                        Build product fluency with structured lessons and tutorials.
+                    </p>
+                    <div t-if="team.website_top_channels" class="mb-4 flex-grow-1">
+                        <div
+                            class="o_wh_kb_section_label"
+                            t-out="'Most popular' if len(team.website_top_channels) &gt;= 5 else 'Quick Links'"
+                        />
+                        <t t-foreach="team.website_top_channels" t-as="course">
+                            <a
+                                t-att-href="course.website_url or ('/slides/%s' % slug(course))"
+                                class="o_wh_quick_link"
+                                t-out="course.name"
+                            />
+                        </t>
+                    </div>
+                    <div t-else="" class="flex-grow-1"/>
+                    <a t-attf-href="#{team.website_url}/slides" class="btn o_wh_btn_sand w-100 py-2">
+                        Take courses
+                    </a>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="helpdesk_courses" name="Helpdesk Team Courses Directory">
+        <t t-call="website.layout">
+            <t t-set="title"><t t-out="team.name"/> - Courses</t>
+            <div id="wrap" class="oe_structure py-5">
+                <div class="container">
+                    <a
+                        t-att-href="team.get_knowledge_base_url()"
+                        class="o_wh_back_link d-inline-flex align-items-center gap-1 mb-2 text-decoration-none"
+                    >
+                        <i class="oi" data-icon="chevron_backward" aria-hidden="true"/>
+                        <span>Back to help</span>
+                    </a>
+                    <h1 class="h2 fw-bold mb-4"><t t-out="team.name"/> Courses</h1>
+                    <div class="row g-4">
+                        <div t-foreach="channels" t-as="course" class="col-12 col-md-6 col-lg-4">
+                            <a
+                                t-att-href="course.website_url or ('/slides/%s' % slug(course))"
+                                class="card h-100 text-decoration-none o_wh_team_card"
+                            >
+                                <div class="ratio ratio-16x9 bg-light overflow-hidden">
+                                    <img
+                                        t-if="course.image_512"
+                                        t-att-src="image_data_uri(course.image_512)"
+                                        t-att-alt="course.name"
+                                        class="w-100 h-100 object-fit-cover"
+                                    />
+                                    <div t-else="" class="d-flex align-items-center justify-content-center text-muted">
+                                        <i class="oi fs-1" data-icon="school" aria-hidden="true"/>
+                                    </div>
+                                </div>
+                                <div class="card-body p-4 d-flex flex-column">
+                                    <h3 class="h5 fw-bold text-dark mb-2" t-out="course.name"/>
+                                    <div class="small text-muted mt-auto d-flex align-items-center gap-2">
+                                        <span><t t-out="course.total_slides"/> Lessons</span>
+                                        <span>|</span>
+                                        <span><t t-out="course.total_views"/> Views</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="search_result" name="Slide Lesson Search Result Row">
+        <div class="d-flex align-items-start gap-3">
+            <span class="o_wh_result_glyph">
+                <i class="oi" data-icon="school" aria-hidden="true"/>
+            </span>
+            <div class="min-w-0 flex-grow-1">
+                <a t-att-href="url" class="h5 d-block mb-1 text-decoration-none o_wh_result_title" t-out="slide.name"/>
+                <div class="small text-muted d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span t-if="slide.date_published" t-field="slide.date_published" t-options="{'widget': 'date'}"/>
+                    <span class="d-inline-flex align-items-center gap-1">
+                        by <strong t-out="slide.user_id.name or slide.create_uid.name"/>
+                        <img
+                            t-if="slide.user_id.partner_id"
+                            t-attf-src="/web/image/res.partner/#{slide.user_id.partner_id.id}/avatar_128"
+                            alt=""
+                            class="rounded-circle"
+                            style="width: 18px; height: 18px; object-fit: cover;"
+                        />
+                    </span>
+                    <span>|</span>
+                    <span><t t-out="slide.total_views"/> Views</span>
+                    <span>|</span>
+                    <span><t t-out="slide.likes"/> Likes</span>
+                    <span>|</span>
+                    <span><t t-out="slide.comments_count"/> Comments</span>
+                    <t t-if="slide.channel_id">
+                        <span>|</span>
+                        <span class="d-inline-flex align-items-center gap-1 fw-medium">
+                            <i class="oi" data-icon="folder" aria-hidden="true"/>
+                            <t t-out="slide.channel_id.name"/>
+                        </span>
+                    </t>
+                </div>
+                <p t-if="excerpt" class="text-muted small mb-0 o_wh_result_excerpt" t-out="excerpt"/>
+            </div>
+        </div>
+    </template>
+
+    <template id="channel_search_result" name="Slide Course Search Result Row">
+        <div class="d-flex align-items-start gap-3">
+            <span class="o_wh_result_glyph">
+                <i class="oi" data-icon="school" aria-hidden="true"/>
+            </span>
+            <div class="min-w-0 flex-grow-1">
+                <a t-att-href="url" class="h5 d-block mb-1 text-decoration-none o_wh_result_title" t-out="channel.name"/>
+                <div class="small text-muted d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span><t t-out="channel.total_slides"/> Lessons</span>
+                    <span>|</span>
+                    <span><t t-out="'%.1f h' % (channel.total_time or 0.0)"/></span>
+                    <span>|</span>
+                    <span><t t-out="channel.members_count"/> Members</span>
+                    <span>|</span>
+                    <span><t t-out="channel.total_views"/> Views</span>
+                </div>
+                <p t-if="excerpt" class="text-muted small mb-0 o_wh_result_excerpt" t-out="excerpt"/>
+            </div>
+        </div>
+    </template>
+</odoo>

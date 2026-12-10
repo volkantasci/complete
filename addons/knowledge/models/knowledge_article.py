@@ -1145,6 +1145,7 @@ class KnowledgeArticle(models.Model):
         is_admin = self.env.su or self.env.user.has_group("base.group_system")
         now = fields.Datetime.now()
 
+        vals_list = [self._prepare_article_create_values(dict(v)) for v in vals_list]
         for vals in vals_list:
             if vals.get("is_template") and not is_admin:
                 raise AccessError(_("Only system administrators can create built-in templates."))
@@ -1394,6 +1395,37 @@ class KnowledgeArticle(models.Model):
     # ------------------------------------------------------------------
 
     @api.model
+    def _prepare_article_create_values(self, vals):
+        return vals
+
+    @api.model
+    def _get_read_domain(self):
+        return [("active", "=", True)]
+
+    @api.model
+    def _get_first_accessible_article(self):
+        return self.search(
+            self._get_read_domain()
+            + [("is_template", "=", False), ("is_article_item", "=", False)],
+            order="parent_id nulls first, sequence asc, id asc",
+            limit=1,
+        )
+
+    def _get_accessible_root_ancestors(self):
+        roots = self.env["knowledge.article"]
+        for rec in self:
+            top = rec
+            seen = set()
+            while top.parent_id and top.parent_id.id not in seen:
+                seen.add(top.id)
+                if not top.parent_id.sudo().active:
+                    break
+                if not self.search_count([("id", "=", top.parent_id.id)]):
+                    break
+                top = top.parent_id
+            roots |= top
+        return roots
+
     def action_home_page(self):
         """Resolve landing article: first active Favorite -> first visible root -> empty form."""
         user = self.env.user

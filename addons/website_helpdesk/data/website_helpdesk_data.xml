@@ -1,0 +1,65 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.model" id="helpdesk.model_helpdesk_ticket">
+        <field name="website_form_access" eval="True"/>
+        <field name="website_form_key" eval="'create_ticket'"/>
+        <field name="website_form_label" eval="'Create a Ticket'"/>
+        <field ref="helpdesk.field_helpdesk_ticket__description" name="website_form_default_field_id"/>
+    </record>
+
+    <function model="ir.model.fields" name="formbuilder_whitelist">
+        <value eval="'helpdesk.ticket'"/>
+        <value eval="[
+            'partner_name',
+            'partner_phone',
+            'partner_email',
+            'partner_company_name',
+            'name',
+            'description',
+            'team_id',
+            'partner_id',
+            'properties',
+        ]"/>
+    </function>
+
+    <template id="ticket_submited" name="Ticket Confirmation">
+        <t t-call="website.layout">
+            <t t-set="title">Ticket Submitted</t>
+            <t t-set="submitted_id" t-value="request.session.get('form_builder_id') if request.session.get('form_builder_model_model') == 'helpdesk.ticket' else False"/>
+            <t t-set="submitted_ticket" t-value="request.env['helpdesk.ticket'].sudo().browse(int(submitted_id)).exists() if submitted_id else False"/>
+            <div id="wrap" class="oe_structure o_wh_confirm_wrap py-5">
+                <div class="container py-5 text-center">
+                    <div class="o_wh_confirm_badge mx-auto mb-4">
+                        <i class="oi oi-filled" data-icon="send" role="img" aria-label="Submitted"/>
+                    </div>
+                    <h1 class="display-5 fw-bold mb-3">Thank you!</h1>
+                    <p class="lead text-muted mb-1">We received your support request.</p>
+                    <p class="lead text-muted mb-4">A team specialist will follow up shortly.</p>
+                    <div t-if="submitted_ticket" class="mb-4">
+                        <a
+                            t-if="not request.env.user._is_public()"
+                            t-attf-href="/helpdesk/ticket/#{submitted_ticket.id}"
+                            class="o_wh_ticket_ref_box text-decoration-none"
+                        >
+                            Ticket #<t t-out="submitted_ticket.ticket_ref or submitted_ticket.id"/>
+                        </a>
+                        <span t-else="" class="o_wh_ticket_ref_box">
+                            Ticket #<t t-out="submitted_ticket.ticket_ref or submitted_ticket.id"/>
+                        </span>
+                    </div>
+                    <div>
+                        <a href="/" class="o_wh_home_link">Go to Homepage</a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <record model="website.page" id="aboutus_page">
+        <field name="is_published" eval="True"/>
+        <field name="website_indexed" eval="False"/>
+        <field name="url" eval="'/your-ticket-has-been-submitted'"/>
+        <field ref="ticket_submited" name="view_id"/>
+    </record>
+</odoo>

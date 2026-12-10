@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups" id="group_use_website_helpdesk_livechat">
+        <field name="name" eval="'Use Live Chat'"/>
+    </record>
+</odoo>
