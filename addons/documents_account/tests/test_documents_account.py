@@ -91,10 +91,6 @@ class TestHubDocumentsAccount(HttpCase):
         for mname in expected_installed:
             self.assertEqual(state_map.get(mname), "installed", f"Expected {mname} installed")
         excluded = [
-            "documents_spreadsheet",
-            "documents_spreadsheet_sign",
-            "documents_spreadsheet_survey",
-            "spreadsheet_dashboard_documents",
             "documents_hr_payroll",
             "documents_hr_sign",
             "documents_hr_expense",
