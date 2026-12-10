@@ -4,7 +4,7 @@
     <record model="ir.ui.view" id="view_stock_picking_batch_gantt">
         <field eval="'complete.stock.picking.batch.gantt'" name="name"/>
         <field eval="'stock.picking.batch'" name="model"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <gantt
                 color="vehicle_id" create="0"
                 date_start="scheduled_date" date_stop="end_date"
@@ -31,7 +31,7 @@
         <field eval="'complete.stock.picking.batch.form.fleet.enterprise'" name="name"/>
         <field eval="'stock.picking.batch'" name="model"/>
         <field name="inherit_id" ref="stock.stock_picking_batch_form"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath position="before" expr="//header/button[@name='action_cancel']">
                 <button
                     data-hotkey="g" invisible="state != 'in_progress'"
@@ -47,7 +47,7 @@
         <field eval="'primary'" name="mode"/>
         <field eval="90" name="priority"/>
         <field name="inherit_id" ref="stock_fleet.stock_picking_batch_form"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath position="replace" expr="//header">
                 <header>
                     <button
@@ -66,7 +66,7 @@
                 />
             </xpath>
             <xpath position="attributes" expr="//field[@name='vehicle_category_id']">
-                <attribute name="readonly">True</attribute>
+                <attribute name="readonly">1</attribute>
             </xpath>
             <xpath position="before" expr="//notebook/page[@name='page_operations']">
                 <page name="page_detailed_operations" string="Detailed Operations">
@@ -77,7 +77,7 @@
                 </page>
             </xpath>
             <xpath position="attributes" expr="//field[@name='move_ids']">
-                <attribute name="readonly">True</attribute>
+                <attribute name="readonly">1</attribute>
             </xpath>
             <xpath position="attributes" expr="//button[@name='action_put_in_pack']">
                 <attribute name="invisible">True</attribute>
@@ -95,7 +95,7 @@
         <field eval="'complete.stock.picking.batch.card.fleet.enterprise'" name="name"/>
         <field eval="'stock.picking.batch'" name="model"/>
         <field name="inherit_id" ref="stock.stock_picking_batch_card"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath position="after" expr="//footer//field[@name='activity_ids']">
                 <a
                     aria-label="View route on map" class="ms-2 text-muted"
@@ -111,7 +111,7 @@
     <record model="ir.ui.view" id="stock_picking_view_map">
         <field eval="'complete.stock.picking.map.dispatch'" name="name"/>
         <field eval="'stock.picking'" name="model"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <map
                 default_order="batch_sequence" panel_title="Batch Transfers"
                 res_partner="partner_id" routing="optimized"
