@@ -668,6 +668,7 @@ class SignTemplate(models.Model):
             "active": self.active,
             "is_one_time_request": self.is_one_time_request,
             "has_sign_requests": self.has_sign_requests,
+            "signed_count": self.signed_count,
             "is_sharing": self.is_sharing,
             "responsible_count": len(roles),
             "manage_template_access": self.env.user.has_group("sign.manage_template_access"),

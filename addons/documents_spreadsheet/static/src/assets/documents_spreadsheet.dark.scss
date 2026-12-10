@@ -1,0 +1,70 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ds_template_dialog {
+    background-color: #262a36;
+    color: #e4e6eb;
+
+    .o_ds_folder_label,
+    .o_ds_folder_select,
+    .o_ds_search_field,
+    .o_ds_template_tile .o_ds_tile_caption {
+        color: #e4e6eb;
+    }
+
+    .o_ds_folder_select {
+        border-bottom-color: #383d4d;
+        background-color: #262a36;
+
+        option {
+            background-color: #262a36;
+            color: #e4e6eb;
+        }
+    }
+
+    .o_ds_search_pill {
+        background-color: #1b1d26;
+        border-color: #383d4d;
+    }
+
+    .o_ds_template_tile {
+        .o_ds_tile_frame {
+            border-color: #383d4d;
+            background-color: #1f2330;
+        }
+
+        &.o_ds_selected .o_ds_tile_frame {
+            border-color: #9a6b8d;
+            box-shadow: 0 0 0 1px rgba(154, 107, 141, 0.35);
+        }
+    }
+}
+
+.o_ds_topbar_share_wrap {
+    .o_ds_external_globe {
+        color: #60a5fa;
+    }
+
+    .o_ds_share_btn {
+        color: #e4e6eb;
+
+        &:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+        }
+    }
+}
+
+.o_ds_trash_banner {
+    background-color: #1c3d47;
+    border-bottom-color: #285665;
+    color: #d1f2f9;
+
+    .o_ds_restore_link {
+        color: #4dd0e1;
+    }
+}
+
+.o_docs_csv_preview {
+    background-color: #1f2330;
+    color: #d1d5db;
+}

@@ -67,6 +67,13 @@
                 </div>
             </div>
 
+            <div
+                t-if="this.validationError"
+                class="alert alert-danger py-2 small mb-3 o_docs_share_error"
+                role="alert"
+                t-out="this.validationError"
+            />
+
             <!-- Invite Mode -->
             <t t-if="this.state.mode === 'invite'">
                 <div class="mb-3">
@@ -186,9 +193,10 @@
             <t t-set-slot="footer">
                 <t t-if="this.state.mode === 'invite'">
                     <button
+                        t-if="!this.validationError"
                         type="button"
                         class="btn btn-primary"
-                        t-att-disabled="this.state.saving"
+                        t-att-disabled="!this.canSubmit"
                         t-on-click="() => this.submitInvites()"
                     >
                         Share
@@ -203,9 +211,10 @@
                 </t>
                 <t t-elif="this.state.dirty">
                     <button
+                        t-if="!this.validationError"
                         type="button"
                         class="btn btn-primary"
-                        t-att-disabled="this.state.saving"
+                        t-att-disabled="!this.canSubmit"
                         t-on-click="() => this.saveChanges()"
                     >
                         Save

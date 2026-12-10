@@ -117,7 +117,9 @@ export class CellCommentPopover extends Component {
             if (!threadId) {
                 const custom = this.env.model.config.custom || {};
                 const createVals = {};
-                if (custom.resModel === "spreadsheet.dashboard" && custom.resId) {
+                if (custom.threadField && custom.resId) {
+                    createVals[custom.threadField] = custom.resId;
+                } else if (custom.resModel === "spreadsheet.dashboard" && custom.resId) {
                     createVals.dashboard_id = custom.resId;
                 }
                 const created = await this.orm.create("spreadsheet.cell.thread", [createVals]);

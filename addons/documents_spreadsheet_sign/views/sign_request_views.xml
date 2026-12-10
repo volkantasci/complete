@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sign_request_view_inherit_tree">
+        <field name="name">sign.request.list.export.spreadsheet</field>
+        <field eval="'sign.request'" name="model"/>
+        <field ref="sign.view_sign_request_list" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_open_selected_requests_spreadsheet"
+                    type="object"
+                    string="Export Answers"
+                    class="btn-secondary"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -35,14 +35,24 @@ export class SpreadsheetCogMenu extends Component {
             orm: this.orm,
             type: "LINK",
             name: displayName,
-            buildInitParams: ({ name }) => ({
-                name,
-                actionId: cfg.actionId || false,
-                resModel: (sm && sm.resModel) || "",
-                viewType: cfg.viewType || "list",
-                domain: (sm && sm.domain) || [],
-                context: (sm && sm.context) || {},
-            }),
+            buildInitParams: ({ name }) => {
+                const ctx = { ...((sm && sm.context) || {}) };
+                if (
+                    sm &&
+                    sm.resModel === "documents.document" &&
+                    cfg.documentsActiveFolderKey !== undefined
+                ) {
+                    ctx.searchpanel_default_user_folder_id = cfg.documentsActiveFolderKey;
+                }
+                return {
+                    name,
+                    actionId: cfg.actionId || false,
+                    resModel: (sm && sm.resModel) || "",
+                    viewType: cfg.viewType || "list",
+                    domain: (sm && sm.domain) || [],
+                    context: ctx,
+                };
+            },
         });
     }
 

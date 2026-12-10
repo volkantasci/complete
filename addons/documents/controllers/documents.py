@@ -194,6 +194,19 @@ class CompleteDocumentsController(http.Controller):
             grant.sudo().write({"last_access_date": fields.Datetime.now()})
         return {"touched": True}
 
+    def _prepare_upload_document_vals(self, fname, raw, mime, target_folder):
+        att = (
+            request.env["ir.attachment"]
+            .sudo()
+            .create({"name": fname, "type": "binary", "raw": raw, "mimetype": mime})
+        )
+        return {
+            "name": fname,
+            "type": "binary",
+            "attachment_id": att.id,
+            "folder_id": target_folder.id if target_folder else False,
+        }
+
     @http.route(
         ["/documents/upload/", "/documents/upload/<string:access_token>"],
         type="http",
@@ -240,19 +253,8 @@ class CompleteDocumentsController(http.Controller):
                 target_doc.replace_attachment(fname, raw, mimetype=mime)
                 created_ids.append(target_doc.id)
             else:
-                att = (
-                    request.env["ir.attachment"]
-                    .sudo()
-                    .create({"name": fname, "type": "binary", "raw": raw, "mimetype": mime})
-                )
-                doc = env_doc.create(
-                    {
-                        "name": fname,
-                        "type": "binary",
-                        "attachment_id": att.id,
-                        "folder_id": target_folder.id if target_folder else False,
-                    }
-                )
+                doc_vals = self._prepare_upload_document_vals(fname, raw, mime, target_folder)
+                doc = env_doc.create(doc_vals)
                 created_ids.append(doc.id)
 
         return request.make_response(

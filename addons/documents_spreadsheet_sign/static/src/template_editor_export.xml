@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="documents_spreadsheet_sign.TemplateEditorExport"
+        t-inherit="sign.TemplateEditor"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//DropdownItem[contains(@onSelected, 'onOpenConfiguration')][last()]" position="after">
+            <DropdownItem
+                t-if="this.state.tpl.signed_count &gt; 0"
+                onSelected="() => this.onExportAnswers()"
+            >
+                <i class="oi me-2" data-icon="table_chart"/>Export Answers
+            </DropdownItem>
+        </xpath>
+    </t>
+</templates>

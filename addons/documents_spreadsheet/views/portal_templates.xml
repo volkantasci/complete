@@ -1,0 +1,48 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="public_share_page_spreadsheet" inherit_id="documents.public_share_page" name="Shared Folder Spreadsheet Cards">
+        <xpath expr="//li[@t-foreach='children']" position="replace">
+            <li t-foreach="children" t-as="child" class="list-group-item d-flex justify-content-between align-items-center gap-3">
+                <div class="d-flex align-items-center gap-2 text-truncate">
+                    <t t-if="child.handler in ('spreadsheet', 'frozen_spreadsheet')">
+                        <img
+                            t-if="child.spreadsheet_thumbnail_checksum"
+                            t-attf-src="/documents/display_thumbnail/#{child.access_token}?unique=#{child.spreadsheet_thumbnail_checksum}"
+                            t-att-alt="child.name"
+                            style="width: 36px; height: 36px; object-fit: cover; border-radius: 4px;"
+                        />
+                        <img
+                            t-else=""
+                            src="/spreadsheet/static/img/spreadsheet.svg"
+                            t-att-alt="child.name"
+                            style="width: 28px; height: 28px;"
+                        />
+                        <a t-attf-href="/documents/#{child.access_token}" class="fw-medium text-decoration-none text-truncate" t-esc="child.name"/>
+                    </t>
+                    <t t-else="">
+                        <span t-esc="child.name"/>
+                    </t>
+                </div>
+                <div class="d-flex align-items-center gap-1 flex-shrink-0">
+                    <a
+                        t-if="child.handler in ('spreadsheet', 'frozen_spreadsheet')"
+                        t-attf-href="/documents/#{child.access_token}"
+                        class="btn btn-sm btn-outline-primary"
+                    >Open</a>
+                    <a
+                        t-if="child.type == 'binary' and child.handler != 'spreadsheet'"
+                        t-attf-href="/documents/content/#{child.access_token}?download=1"
+                        class="btn btn-sm btn-outline-primary"
+                    >Download</a>
+                </div>
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_documents_page_spreadsheet" inherit_id="documents.portal_documents_page" name="Portal Documents Spreadsheet Row">
+        <xpath expr="//a[@t-if=&quot;doc.type == 'binary'&quot;]" position="attributes">
+            <attribute name="t-if">doc.type == 'binary' and doc.handler != 'spreadsheet'</attribute>
+        </xpath>
+    </template>
+</odoo>

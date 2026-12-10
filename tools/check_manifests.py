@@ -100,6 +100,10 @@ COMPATIBILITY_NAMES = frozenset({
     "documents_project_sale",  # slice 027-wave-e2-documents-hubs
     "documents_project_sign",  # slice 027-wave-e2-documents-hubs
     "documents_sign",  # slice 027-wave-e2-documents-hubs
+    "documents_spreadsheet",  # slice 027b-wave-e2b-documents-spreadsheet
+    "documents_spreadsheet_sign",  # slice 027b-wave-e2b-documents-spreadsheet
+    "documents_spreadsheet_survey",  # slice 027b-wave-e2b-documents-spreadsheet
+    "spreadsheet_dashboard_documents",  # slice 027b-wave-e2b-documents-spreadsheet
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

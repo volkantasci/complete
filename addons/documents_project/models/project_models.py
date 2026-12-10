@@ -67,23 +67,24 @@ def _clone_folder_tree(env, src_folder, dest_parent, src_project, dest_project):
                         {"res_model": new_model or False, "res_id": new_res_id or 0}
                     )
                     new_att_id = dup_att.id
-                Doc.create(
-                    {
-                        "name": child.name,
-                        "type": child.type,
-                        "url": child.url,
-                        "folder_id": target_folder.id,
-                        "attachment_id": new_att_id,
-                        "res_model": new_model or False,
-                        "res_id": new_res_id or 0,
-                        "company_id": dest_project.company_id.id or False,
-                        "partner_id": dest_project.partner_id.id or child.partner_id.id or False,
-                        "access_internal": target_folder.access_internal,
-                        "access_via_link": child.access_via_link,
-                        "tag_ids": [Command.set(child.tag_ids.ids)],
-                        "owner_id": False,
-                    }
-                )
+                child_vals = {
+                    "name": child.name,
+                    "type": child.type,
+                    "url": child.url,
+                    "folder_id": target_folder.id,
+                    "attachment_id": new_att_id,
+                    "res_model": new_model or False,
+                    "res_id": new_res_id or 0,
+                    "company_id": dest_project.company_id.id or False,
+                    "partner_id": dest_project.partner_id.id or child.partner_id.id or False,
+                    "access_internal": target_folder.access_internal,
+                    "access_via_link": child.access_via_link,
+                    "tag_ids": [Command.set(child.tag_ids.ids)],
+                    "owner_id": False,
+                }
+                if "handler" in Doc._fields and child.handler:
+                    child_vals["handler"] = child.handler
+                Doc.create(child_vals)
 
     _copy_children(src_folder, cloned_root)
     return cloned_root

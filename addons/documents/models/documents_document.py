@@ -323,7 +323,7 @@ class CompleteDocumentsDocument(models.Model):
     document_token = fields.Char(
         string="Internal Token",
         copy=False,
-        default=lambda self: secrets.token_urlsafe(16),
+        default=lambda self: secrets.token_urlsafe(24),
         index=True,
     )
     access_token = fields.Char(
@@ -422,12 +422,36 @@ class CompleteDocumentsDocument(models.Model):
 
     @api.depends("name", "attachment_id.name")
     def _calc_file_extension(self):
+        self._compute_file_extension()
+
+    def _compute_file_extension(self):
         for rec in self:
             fname = rec.attachment_id.name or rec.name or ""
             if "." in fname and rec.type == "binary":
                 rec.file_extension = fname.rsplit(".", 1)[-1].lower()[:12]
             else:
                 rec.file_extension = False
+
+    def _compute_thumbnail(self):
+        return False
+
+    def _has_versioning(self):
+        return True
+
+    def _get_shortcuts_copy_fields(self):
+        return [
+            "name",
+            "type",
+            "attachment_id",
+            "url",
+            "thumbnail",
+            "thumbnail_status",
+            "partner_id",
+            "company_id",
+        ]
+
+    def _get_access_update_domain(self):
+        return []
 
     @api.depends("res_model", "res_id")
     def _calc_res_display(self):
@@ -680,7 +704,7 @@ class CompleteDocumentsDocument(models.Model):
     def create(self, vals_list):
         for vals in vals_list:
             if not vals.get("document_token"):
-                vals["document_token"] = secrets.token_urlsafe(16)
+                vals["document_token"] = secrets.token_urlsafe(24)
             if vals.get("type") == "binary" and not vals.get("attachment_id") and vals.get("raw"):
                 att = self.env["ir.attachment"].create(
                     {
@@ -863,25 +887,23 @@ class CompleteDocumentsDocument(models.Model):
 
     def action_create_shortcut(self, target_folder_id=False):
         created = self.env["documents.document"]
+        copy_fields = self._get_shortcuts_copy_fields()
         for rec in self:
             target = rec.shortcut_document_id or rec
             folder = target_folder_id or rec.folder_id.id
-            created |= self.create(
-                {
-                    "name": rec.name,
-                    "type": target.type,
-                    "folder_id": folder,
-                    "shortcut_document_id": target.id,
-                    "attachment_id": target.attachment_id.id if target.attachment_id else False,
-                    "url": target.url,
-                    "thumbnail": target.thumbnail,
-                    "thumbnail_status": target.thumbnail_status,
-                    "partner_id": target.partner_id.id,
-                    "company_id": target.company_id.id,
-                    "owner_id": self.env.uid,
-                    "tag_ids": [(6, 0, target.tag_ids.ids)],
-                }
-            )
+            vals = {
+                "folder_id": folder,
+                "shortcut_document_id": target.id,
+                "owner_id": self.env.uid,
+                "tag_ids": [(6, 0, target.tag_ids.ids)],
+            }
+            for fname in copy_fields:
+                if fname == "name":
+                    vals["name"] = rec.name
+                elif fname in self._fields:
+                    fval = target[fname]
+                    vals[fname] = fval.id if hasattr(fval, "id") else fval
+            created |= self.create(vals)
         return created
 
     def action_change_owner(self, new_owner_id):
@@ -909,6 +931,15 @@ class CompleteDocumentsDocument(models.Model):
             vals["is_access_via_link_hidden"] = bool(is_access_via_link_hidden)
         if vals:
             self.write(vals)
+            folders = self.filtered(lambda d: d.type == "folder")
+            if folders:
+                desc_domain = [
+                    ("id", "child_of", folders.ids),
+                    ("id", "not in", self.ids),
+                ] + self._get_access_update_domain()
+                descendants = self.with_context(active_test=False).search(desc_domain)
+                if descendants:
+                    descendants.write(vals)
 
         access_model = self.env["documents.access"]
         for rec in self:
@@ -1180,6 +1211,7 @@ class CompleteDocumentsDocument(models.Model):
             "file_extension": rec.file_extension or "",
             "is_multipage": rec.is_multipage,
             "has_thumbnail": bool(rec.thumbnail),
+            "has_versioning": bool(rec._has_versioning()),
             "access_token": rec.access_token,
             "access_url": rec.access_url,
             "access_internal": rec.access_internal,
@@ -1268,6 +1300,10 @@ class CompleteDocumentsDocument(models.Model):
         return items
 
     @api.model
+    def _apply_workspace_filters(self, domain, quick_filter=None, spreadsheets_only=False):
+        return domain
+
+    @api.model
     def get_workspace_data(
         self,
         folder_key="COMPANY",
@@ -1276,6 +1312,8 @@ class CompleteDocumentsDocument(models.Model):
         token=None,
         search_field=None,
         no_shortcuts=False,
+        quick_filter=None,
+        spreadsheets_only=False,
     ):
         """Return complete 3-pane Documents workspace state in a single RPC."""
         uid = self.env.uid
@@ -1375,6 +1413,9 @@ class CompleteDocumentsDocument(models.Model):
             domain.append(("shortcut_document_id", "=", False))
         if tag_ids:
             domain.append(("tag_ids", "in", tag_ids))
+        domain = self._apply_workspace_filters(
+            domain, quick_filter=quick_filter, spreadsheets_only=spreadsheets_only
+        )
 
         records = self.with_context(**ctx).search(
             domain, order="type desc, sequence asc, id desc", limit=200
@@ -1412,6 +1453,10 @@ class CompleteDocumentsDocument(models.Model):
             "groups": [{"id": g.id, "name": g.name} for g in groups],
             "companies": [{"id": c.id, "name": c.name} for c in companies],
             "linkable_models": self.get_details_panel_res_models(),
+            "is_internal_user": bool(
+                not self.env.user.share and self.env.user.has_group("base.group_user")
+            ),
+            "spreadsheet_enabled": bool("handler" in self._fields),
         }
 
     # ------------------------------------------------------------------

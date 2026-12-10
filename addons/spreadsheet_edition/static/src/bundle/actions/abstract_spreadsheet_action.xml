@@ -9,9 +9,13 @@
                 isSynced="this.state.isSynced"
                 showSyncStatus="!this.state.isReadonly"
                 breadcrumbLabel="this.breadcrumbLabel"
+                showFavorite="this.showFavoriteToggle"
+                isFavorited="this.state.isFavorited"
+                onToggleFavorite.bind="this.toggleFavoriteSpreadsheet"
                 onBreadcrumbClick.bind="this.onBreadcrumbBack"
                 onRename.bind="this.onRenameSpreadsheet"
             />
+            <div class="o_sp_above_grid_slot"/>
             <div class="o_spreadsheet_editor_body">
                 <SpreadsheetComponent
                     t-if="this.model"

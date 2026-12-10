@@ -1,0 +1,43 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="documents_document_view_search_spreadsheet">
+        <field name="name">documents.document.search.spreadsheet.bridge</field>
+        <field eval="'documents.document'" name="model"/>
+        <field ref="documents.documents_document_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='pdf_files']" position="after">
+                <filter
+                    string="Spreadsheets"
+                    name="spreadsheets"
+                    domain="[('handler', 'in', ('spreadsheet', 'frozen_spreadsheet'))]"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_document_view_kanban_spreadsheet">
+        <field name="name">documents.document.kanban.spreadsheet.bridge</field>
+        <field eval="'documents.document'" name="model"/>
+        <field ref="documents.documents_document_view_kanban" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='access_token']" position="after">
+                <field name="handler"/>
+                <field name="spreadsheet_thumbnail_checksum"/>
+                <field name="is_shared_externally"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_document_view_list_spreadsheet">
+        <field name="name">documents.document.list.spreadsheet.bridge</field>
+        <field eval="'documents.document'" name="model"/>
+        <field ref="documents.documents_document_view_list" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="handler" column_invisible="1"/>
+                <field name="is_shared_externally" column_invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

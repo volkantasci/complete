@@ -9,6 +9,16 @@
     }
 }
 
+.o_spreadsheet_dashboard_action {
+    background-color: var(--o-view-background-color, #ffffff);
+
+    .o-spreadsheet,
+    .o-grid,
+    .o-grid canvas {
+        background-color: var(--o-view-background-color, #ffffff);
+    }
+}
+
 .o_dashboard_sidebar_edit_btn {
     border: 0;
     background: transparent;

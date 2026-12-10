@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="spreadsheet_dashboard_documents.Icon.DASHBOARD">
+        <i class="oi" data-icon="grid_view"/>
+    </t>
+</templates>

@@ -18,6 +18,9 @@ export class SpreadsheetNavbar extends NavBar {
         onBreadcrumbClick: t.function().optional(),
         onRename: t.function().optional(),
         showSyncStatus: t.boolean().optional(true),
+        showFavorite: t.boolean().optional(false),
+        isFavorited: t.boolean().optional(false),
+        onToggleFavorite: t.function().optional(),
     });
 
     setup() {

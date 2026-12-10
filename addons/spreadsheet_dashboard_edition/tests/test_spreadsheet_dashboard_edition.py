@@ -873,6 +873,11 @@ class TestSpreadsheetDashboardEditionUI(HttpCase):
             );
             spBtn.click();
             await waitFor(() => document.querySelector(".o_spreadsheet_selector_dialog"));
+            const tabs = [...document.querySelectorAll(".o_spreadsheet_selector_dialog .nav-link")];
+            const dashTab = tabs.find((el) => el.textContent.trim() === "Dashboards");
+            if (dashTab && !dashTab.classList.contains("active")) {
+                dashTab.click();
+            }
             const cards = await waitFor(() => {
                 const n = document.querySelectorAll(".o_sp_selector_card").length;
                 return n >= 2 ? n : 0;

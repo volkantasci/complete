@@ -294,9 +294,8 @@ class SpreadsheetMixin(models.AbstractModel):
                 att.unlink()
 
     def write(self, vals):
-        reset_history = (
-            "spreadsheet_binary_data" in vals
-            and not self.env.context.get("preserve_spreadsheet_revisions")
+        reset_history = "spreadsheet_binary_data" in vals and not self.env.context.get(
+            "preserve_spreadsheet_revisions"
         )
         old_images = self.env["ir.attachment"]
         if reset_history:
@@ -326,11 +325,7 @@ class SpreadsheetMixin(models.AbstractModel):
             # Link shared uploaded image attachments by reference
             if src.sudo().spreadsheet_image_ids:
                 dst.sudo().write(
-                    {
-                        "spreadsheet_image_ids": [
-                            Command.set(src.sudo().spreadsheet_image_ids.ids)
-                        ]
-                    }
+                    {"spreadsheet_image_ids": [Command.set(src.sudo().spreadsheet_image_ids.ids)]}
                 )
             # Strip comments from copied workbook JSON
             if not override_data:
@@ -348,11 +343,7 @@ class SpreadsheetMixin(models.AbstractModel):
                     try:
                         cleaned_snap = _strip_comments_from_json_data(json.loads(snap_text))
                         dst.with_context(preserve_spreadsheet_revisions=True).write(
-                            {
-                                "spreadsheet_snapshot": BinaryBytes(
-                                    json.dumps(cleaned_snap).encode()
-                                )
-                            }
+                            {"spreadsheet_snapshot": BinaryBytes(json.dumps(cleaned_snap).encode())}
                         )
                     except Exception:
                         pass
@@ -591,6 +582,36 @@ class SpreadsheetMixin(models.AbstractModel):
             return rec_name
         return False
 
+    def _get_writable_record_name_field(self):
+        return self._get_writable_rec_name_field()
+
+    def _delete_comments_from_data(self):
+        """Remove spreadsheet comment threads from stored workbook payloads and revisions."""
+        rev_model = self.env["spreadsheet.revision"].sudo().with_context(active_test=False)
+        for workbook in self:
+            updates = {}
+            for bin_field in ("spreadsheet_binary_data", "spreadsheet_snapshot"):
+                decoded = _decode_binary_text(workbook.sudo()[bin_field])
+                if not decoded:
+                    continue
+                try:
+                    parsed = json.loads(decoded)
+                except Exception:
+                    continue
+                sanitized = _strip_comments_from_json_data(parsed)
+                if sanitized != parsed:
+                    updates[bin_field] = BinaryBytes(json.dumps(sanitized).encode("utf-8"))
+            if updates:
+                workbook.sudo().with_context(preserve_spreadsheet_revisions=True).write(updates)
+            revisions = rev_model.search(
+                [("res_model", "=", workbook._name), ("res_id", "=", workbook.id)]
+            )
+            for rev in revisions:
+                cleaned_cmds = _strip_comments_from_commands_json(rev.commands)
+                if cleaned_cmds != rev.commands:
+                    rev.write({"commands": cleaned_cmds})
+        return True
+
     def _get_spreadsheet_metadata(self, access_token=None):
         self.ensure_one()
         is_internal = self._is_internal_user()
@@ -604,23 +625,25 @@ class SpreadsheetMixin(models.AbstractModel):
         # R3: Snapshot requested when latest active revision is older than 2 hours
         snapshot_requested = False
         if has_write and is_internal:
-            latest_active = self.env["spreadsheet.revision"].sudo().search(
-                [
-                    ("res_model", "=", self._name),
-                    ("res_id", "=", self.id),
-                    ("active", "=", True),
-                ],
-                order="id desc",
-                limit=1,
+            latest_active = (
+                self.env["spreadsheet.revision"]
+                .sudo()
+                .search(
+                    [
+                        ("res_model", "=", self._name),
+                        ("res_id", "=", self.id),
+                        ("active", "=", True),
+                    ],
+                    order="id desc",
+                    limit=1,
+                )
             )
             if latest_active and latest_active.create_date:
                 if fields.Datetime.now() - latest_active.create_date > timedelta(hours=2):
                     snapshot_requested = True
 
         company = self.env.company
-        company_colors = [
-            c for c in (company.primary_color, company.secondary_color) if c
-        ]
+        company_colors = [c for c in (company.primary_color, company.secondary_color) if c]
         meta = {
             "id": self.id,
             "name": self.display_name or "",
@@ -644,13 +667,17 @@ class SpreadsheetMixin(models.AbstractModel):
         if not raw_data:
             raw_data = json.dumps(self._empty_spreadsheet_data())
 
-        active_revs = self.env["spreadsheet.revision"].sudo().search(
-            [
-                ("res_model", "=", self._name),
-                ("res_id", "=", self.id),
-                ("active", "=", True),
-            ],
-            order="id asc",
+        active_revs = (
+            self.env["spreadsheet.revision"]
+            .sudo()
+            .search(
+                [
+                    ("res_model", "=", self._name),
+                    ("res_id", "=", self.id),
+                    ("active", "=", True),
+                ],
+                order="id asc",
+            )
         )
         rev_strings = ",".join(r.commands for r in active_revs if r.commands)
         parts = [f"{json.dumps(k)}:{json.dumps(v)}" for k, v in meta.items()]
@@ -756,13 +783,18 @@ class SpreadsheetMixin(models.AbstractModel):
     def rename_revision(self, revision_id, name):
         self.ensure_one()
         self.check_access("write")
-        rev = self.env["spreadsheet.revision"].sudo().with_context(active_test=False).search(
-            [
-                ("id", "=", revision_id),
-                ("res_model", "=", self._name),
-                ("res_id", "=", self.id),
-            ],
-            limit=1,
+        rev = (
+            self.env["spreadsheet.revision"]
+            .sudo()
+            .with_context(active_test=False)
+            .search(
+                [
+                    ("id", "=", revision_id),
+                    ("res_model", "=", self._name),
+                    ("res_id", "=", self.id),
+                ],
+                limit=1,
+            )
         )
         if not rev:
             raise UserError(_("Revision could not be found for this spreadsheet."))

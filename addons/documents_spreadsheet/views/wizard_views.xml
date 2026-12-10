@@ -1,0 +1,77 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="save_spreadsheet_template_view_form">
+        <field name="name">save.spreadsheet.template.dialog</field>
+        <field eval="'save.spreadsheet.template'" name="model"/>
+        <field name="arch" type="xml">
+            <form string="Save as template">
+                <group class="mb-3">
+                    <field name="template_name" required="1" placeholder="Enter a template name"/>
+                </group>
+                <div class="alert alert-info mb-0 d-flex align-items-start gap-2" role="status">
+                    <i class="oi mt-1 flex-shrink-0" data-icon="info"/>
+                    <span>
+                        Saved templates let teammates in the assigned access groups launch fresh
+                        workbooks preloaded with this layout and its formulas. Existing comment
+                        discussions are excluded automatically.
+                    </span>
+                </div>
+                <footer>
+                    <button name="save_template" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="save_spreadsheet_template_action">
+        <field name="name">Save as template</field>
+        <field name="res_model">save.spreadsheet.template</field>
+        <field name="view_mode">form</field>
+        <field ref="save_spreadsheet_template_view_form" name="view_id"/>
+        <field name="target">new</field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_import_to_spreadsheet_view_form">
+        <field name="name">documents.import.to.spreadsheet.dialog</field>
+        <field eval="'documents.import.to.spreadsheet'" name="model"/>
+        <field name="arch" type="xml">
+            <form string="File preview">
+                <field name="document_id" invisible="1"/>
+                <field name="is_csv" invisible="1"/>
+                <p class="text-muted mb-3">
+                    Direct preview is unavailable for this tabular file. Convert it into an
+                    editable workbook to inspect, calculate, and collaborate directly inside
+                    Documents.
+                </p>
+                <group>
+                    <field name="csv_separator_type" invisible="not is_csv"/>
+                    <field
+                        name="csv_separator"
+                        invisible="not is_csv or csv_separator_type != 'custom'"
+                        required="is_csv and csv_separator_type == 'custom'"
+                    />
+                    <field name="archive_document"/>
+                </group>
+                <footer>
+                    <button
+                        name="import_to_spreadsheet"
+                        type="object"
+                        string="Open with Odoo Spreadsheet"
+                        class="btn-primary"
+                    />
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="import_to_spreadsheet_action">
+        <field name="name">File preview</field>
+        <field name="res_model">documents.import.to.spreadsheet</field>
+        <field name="view_mode">form</field>
+        <field ref="documents_import_to_spreadsheet_view_form" name="view_id"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

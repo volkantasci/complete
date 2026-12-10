@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="survey_survey_view_form">
+        <field name="name">survey.survey.form.spreadsheet.export</field>
+        <field eval="'survey.survey'" name="model"/>
+        <field ref="survey.survey_survey_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_test_survey']" position="after">
+                <button
+                    name="action_survey_open_linked_spreadsheet"
+                    string="Export"
+                    type="object"
+                    class="btn-secondary"
+                    invisible="answer_done_count &lt;= 0"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <template
+        id="survey_page_statistics_header_spreadsheet"
+        inherit_id="survey.survey_page_statistics_header"
+        name="Survey Statistics Open in Spreadsheet Button"
+    >
+        <xpath expr="//button[hasclass('o_survey_results_print')]" position="before">
+            <form
+                t-if="survey and not request.env.user._is_public() and request.env.user.has_group('documents.group_documents_user')"
+                t-attf-action="/survey/#{survey.id}/analyze-results"
+                method="post"
+                class="d-inline-flex d-print-none"
+            >
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <button
+                    type="submit"
+                    class="o_survey_results_spreadsheet btn btn-light"
+                    title="Open in Spreadsheet"
+                    aria-label="Open in Spreadsheet"
+                >
+                    <i class="oi" data-icon="table_chart" aria-hidden="true"/>
+                </button>
+            </form>
+        </xpath>
+    </template>
+</odoo>

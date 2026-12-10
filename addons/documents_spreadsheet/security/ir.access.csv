@@ -1,0 +1,12 @@
+id,name,model_id,group_id/id,operation,domain
+access_sheet_contributor_internal,spreadsheet.contributor internal cru,spreadsheet.contributor,base.group_user,cru,
+access_sheet_template_doc_user_create,spreadsheet.template doc user create,spreadsheet.template,documents.group_documents_user,c,
+access_sheet_template_doc_user_own,spreadsheet.template doc user own crud,spreadsheet.template,documents.group_documents_user,crud,"[('create_uid', '=', user.id)]"
+access_sheet_template_internal_group_read,spreadsheet.template internal group read,spreadsheet.template,base.group_user,r,"[('group_ids', 'in', user.all_group_ids.ids)]"
+access_sheet_template_internal_own_ud,spreadsheet.template internal own ud,spreadsheet.template,base.group_user,ud,"[('create_uid', '=', user.id)]"
+access_sheet_template_doc_manager,spreadsheet.template doc manager crud,spreadsheet.template,documents.group_documents_manager,crud,
+access_save_sheet_template_doc_user,save.spreadsheet.template doc user cru,save.spreadsheet.template,documents.group_documents_user,cru,
+access_import_to_sheet_doc_user,documents.import.to.spreadsheet doc user cru,documents.import.to.spreadsheet,documents.group_documents_user,cru,
+access_sheet_thread_internal_doc,spreadsheet.cell.thread internal doc edit,spreadsheet.cell.thread,base.group_user,cru,"[('document_id', '!=', False)]"
+access_sheet_thread_doc_manager,spreadsheet.cell.thread doc manager cru,spreadsheet.cell.thread,documents.group_documents_manager,cru,"['|', ('document_id', '!=', False), ('template_id', '!=', False)]"
+access_sheet_thread_doc_user_own_tpl,spreadsheet.cell.thread doc user own tpl cu,spreadsheet.cell.thread,documents.group_documents_user,cu,"[('template_id.create_uid', '=', user.id)]"
