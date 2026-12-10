@@ -7,7 +7,7 @@ import secrets
 from datetime import timedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 try:
     from PIL import Image, ImageDraw, ImageFont
@@ -366,8 +366,6 @@ class CompleteDocumentsDocument(models.Model):
         "folder_id",
         "action_id",
         string="Pinned Folder Actions",
-        domain=[("usage", "=", "documents_embedded")],
-        bypass_search_access=True,
     )
     available_embedded_actions_ids = fields.Many2many(
         "ir.actions.server",
@@ -604,6 +602,17 @@ class CompleteDocumentsDocument(models.Model):
         if no_unlink:
             names = ", ".join(no_unlink.mapped("name"))
             raise UserError(_("Protected folder(s) cannot be deleted: %s.", names))
+
+    @api.constrains("pinned_action_ids")
+    def _check_pinned_action_usage(self):
+        for rec in self:
+            invalid = rec.sudo().pinned_action_ids.filtered(
+                lambda act: act.usage != "documents_embedded"
+            )
+            if invalid:
+                raise ValidationError(
+                    _("Only server actions marked for Documents embedding can be pinned.")
+                )
 
     def _embed_action(self, action_id):
         aid = action_id.id if hasattr(action_id, "id") else int(action_id)

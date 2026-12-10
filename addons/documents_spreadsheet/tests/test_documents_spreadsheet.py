@@ -720,3 +720,70 @@ class TestDocumentsSpreadsheetSuite(HttpCase):
             acct_sel = self.env["account.working.file.sheet"]._get_spreadsheet_selector()
             doc_sel = self.env[_DOC_MODEL].with_user(self.doc_user_a)._get_spreadsheet_selector()
             self.assertLess(doc_sel["sequence"], acct_sel["sequence"])
+
+    def test_workspace_spreadsheets_only_coinstall_fetch(self) -> None:
+        sheet = self.env[_DOC_MODEL].create(
+            {
+                "name": "Coinstall Workspace Grid",
+                "type": "binary",
+                "handler": "spreadsheet",
+                "folder_id": self.work_folder.id,
+                "access_internal": "edit",
+                "owner_id": False,
+            }
+        )
+        plain = self.env[_DOC_MODEL].create(
+            {
+                "name": "Coinstall Plain Memo.txt",
+                "type": "binary",
+                "raw": b"plain-memo",
+                "folder_id": self.work_folder.id,
+                "access_internal": "edit",
+                "owner_id": False,
+            }
+        )
+        rpc_payload = (
+            self.env[_DOC_MODEL]
+            .with_user(self.doc_user_a)
+            .get_workspace_data(folder_key=self.work_folder.id, spreadsheets_only=True)
+        )
+        returned_ids = {row["id"] for row in rpc_payload.get("files", [])}
+        self.assertIn(sheet.id, returned_ids)
+        self.assertNotIn(plain.id, returned_ids)
+        self.assertTrue(rpc_payload.get("spreadsheet_enabled"))
+
+    def test_browser_token_route_mounts_editor_preserving_url(self) -> None:
+        sheet = self.env[_DOC_MODEL].create(
+            {
+                "name": "Direct Token Route Grid",
+                "type": "binary",
+                "handler": "spreadsheet",
+                "folder_id": self.work_folder.id,
+                "access_internal": "edit",
+                "access_via_link": "view",
+                "owner_id": False,
+                "spreadsheet_data": json.dumps(_sample_workbook("Route")),
+            }
+        )
+        token = sheet.sudo().access_token
+        script = f"""
+        (async () => {{
+            const expectedToken = {json.dumps(token)};
+            const deadline = Date.now() + 25000;
+            while (Date.now() < deadline) {{
+                const canvas = document.querySelector(".o-spreadsheet .o-grid canvas");
+                if (canvas && window.location.pathname.includes(expectedToken)) {{
+                    console.log("test successful");
+                    return;
+                }}
+                await new Promise((r) => setTimeout(r, 200));
+            }}
+            console.error("TOKEN_ROUTE_TIMEOUT:", window.location.href);
+        }})();
+        """
+        self.browser_js(
+            f"/odoo/spreadsheet/{token}",
+            script,
+            login="admin",
+            ready="document.readyState === 'complete'",
+        )

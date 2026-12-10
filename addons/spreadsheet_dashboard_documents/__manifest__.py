@@ -7,7 +7,10 @@
     "summary": "Promote Documents spreadsheets into managed Dashboards with thread transfer",
     "license": "AGPL-3",
     "author": "Complete contributors",
-    "depends": ["spreadsheet_dashboard_edition", "documents_spreadsheet"],
+    "depends": [
+        "documents_spreadsheet",
+        "spreadsheet_dashboard_edition",
+    ],
     "installable": True,
     "auto_install": True,
     "application": False,

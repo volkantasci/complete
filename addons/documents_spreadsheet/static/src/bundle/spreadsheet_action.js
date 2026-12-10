@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
+import { onMounted } from "@odoo/owl";
 import { DocumentsShareDialog } from "@documents/components/documents_share_dialog";
 import { freezeOdooData, waitForDataLoaded } from "@spreadsheet/helpers/model";
 import { AbstractSpreadsheetAction } from "@spreadsheet_edition/bundle/actions/abstract_spreadsheet_action";
@@ -11,6 +12,8 @@ import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 
 export class SpreadsheetAction extends AbstractSpreadsheetAction {
+    static path = "spreadsheet";
+    static displayName = _t("Spreadsheet");
     resModel = "documents.document";
     threadField = "document_id";
     breadcrumbLabel = _t("Documents");
@@ -23,6 +26,21 @@ export class SpreadsheetAction extends AbstractSpreadsheetAction {
         this.state.isSharedExternally = false;
         this.state.deletionDelay = 30;
         this.state.canUnarchive = false;
+        onMounted(() => {
+            this._syncTokenAddressBar();
+        });
+    }
+
+    _syncTokenAddressBar() {
+        const token = this.serverData && this.serverData.access_token;
+        if (!this.spreadsheetId || !token || String(token).length < 24) {
+            return;
+        }
+        const routePatch = { resId: this.spreadsheetId, access_token: token };
+        if (typeof this.props.updateActionState === "function") {
+            this.props.updateActionState(routePatch);
+        }
+        router.replaceState(routePatch);
     }
 
     async _loadAndInitModel() {
@@ -37,14 +55,7 @@ export class SpreadsheetAction extends AbstractSpreadsheetAction {
         this.state.isSharedExternally = Boolean(this.serverData.is_shared_externally);
         this.state.deletionDelay = this.serverData.deletion_delay || 30;
         this.state.canUnarchive = Boolean(this.serverData.can_unarchive);
-
-        const token = this.serverData.access_token;
-        if (token && String(token).length >= 24) {
-            router.pushState(
-                { spreadsheet_id: this.spreadsheetId, access_token: token },
-                { replace: true }
-            );
-        }
+        this._syncTokenAddressBar();
     }
 
     getModelConfig(serverData) {

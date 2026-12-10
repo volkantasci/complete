@@ -10,6 +10,7 @@ _DOC_MODEL = "documents.document"
 _BOARD_MODEL = "spreadsheet.dashboard"
 _GROUP_MODEL = "spreadsheet.dashboard.group"
 _THREAD_MODEL = "spreadsheet.cell.thread"
+_LIVE_HANDLER = "spreadsheet"
 
 
 class PromoteDocumentToDashboardWizard(models.TransientModel):
@@ -30,7 +31,7 @@ class PromoteDocumentToDashboardWizard(models.TransientModel):
         string="Source Spreadsheet",
         required=True,
         readonly=True,
-        domain=[("handler", "=", "spreadsheet")],
+        domain=lambda self: [("handler", "=", _LIVE_HANDLER)],
         ondelete="cascade",
     )
     dashboard_group_id = of.Many2one(
@@ -69,10 +70,11 @@ class PromoteDocumentToDashboardWizard(models.TransientModel):
             or _decode_binary_text(source.sudo().spreadsheet_snapshot)
             or "{}"
         )
+        target_group_id = self.dashboard_group_id.id
         dashboard = self.env[_BOARD_MODEL].create(
             {
                 "name": (self.name or source.name or _("Dashboard")).strip(),
-                "dashboard_group_id": self.dashboard_group_id.id,
+                "dashboard_group_id": target_group_id,
                 "group_ids": [Command.set(self.group_ids.ids)],
                 "spreadsheet_binary_data": BinaryBytes(payload_text.encode("utf-8")),
             }

@@ -81,6 +81,7 @@ class HubHrDocument(models.Model):
         token=None,
         search_field=None,
         no_shortcuts=False,
+        **kwargs,
     ):
         if isinstance(folder_key, int) or (isinstance(folder_key, str) and folder_key.isdigit()):
             target = self.sudo().browse(int(folder_key)).exists()
@@ -95,5 +96,6 @@ class HubHrDocument(models.Model):
             token=token,
             search_field=search_field,
             no_shortcuts=no_shortcuts,
+            **kwargs,
         )
         return payload

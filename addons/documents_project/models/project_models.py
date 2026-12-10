@@ -28,7 +28,7 @@ def _clone_folder_tree(env, src_folder, dest_parent, src_project, dest_project):
             "company_id": dest_project.company_id.id or False,
             "access_internal": _internal_access_for_visibility(dest_project.privacy_visibility),
             "access_via_link": src_folder.access_via_link,
-            "pinned_action_ids": [Command.set(src_folder.pinned_action_ids.ids)],
+            "pinned_action_ids": [Command.set(src_folder.sudo().pinned_action_ids.ids)],
             "owner_id": False,
             "res_model": "project.project" if dest_parent else False,
             "res_id": dest_project.id if dest_parent else 0,
@@ -47,7 +47,7 @@ def _clone_folder_tree(env, src_folder, dest_parent, src_project, dest_project):
                         "company_id": dest_project.company_id.id or False,
                         "access_internal": target_folder.access_internal,
                         "access_via_link": child.access_via_link,
-                        "pinned_action_ids": [Command.set(child.pinned_action_ids.ids)],
+                        "pinned_action_ids": [Command.set(child.sudo().pinned_action_ids.ids)],
                         "owner_id": False,
                     }
                 )

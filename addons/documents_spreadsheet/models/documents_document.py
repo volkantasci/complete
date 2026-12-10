@@ -591,6 +591,7 @@ class DocumentSpreadsheetBridge(models.Model):
             "type": "ir.actions.client",
             "name": self.name or _("Spreadsheet"),
             "tag": "action_open_spreadsheet",
+            "path": "spreadsheet",
             "target": "fullscreen",
             "params": {
                 "spreadsheet_id": self.id,
