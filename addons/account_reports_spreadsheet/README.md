@@ -5,3 +5,11 @@ Attaches a dedicated 1-to-1 `spreadsheet.mixin` workbook
 (`account.return`) with an embedded **Spreadsheet** action in the working file
 header. Works directly on `spreadsheet` and `spreadsheet_edition` without
 requiring `documents_spreadsheet`.
+
+## Screenshots
+
+- ![Working File Spreadsheet](../../docs/assets/account_reports_spreadsheet/01-working-file-spreadsheet.png)
+
+## License
+
+`AGPL-3.0-only`

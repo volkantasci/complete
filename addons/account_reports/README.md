@@ -11,6 +11,26 @@ Clean-room Odoo 20.0 AGPL-3 dynamic financial reporting, Tax Returns, and Audit 
 - Tax Returns lifecycle (`New -> Reviewed -> Submitted -> Paid` plus Manager Reset) with automated checks, balanced Tax Closing Entries, carryover external values, and Audit Working Files with cycle-grouped check cards and Balances review list.
 - Styled A4 QWeb PDF (portrait/landscape auto-fit) and `xlsxwriter` XLSX exports via `POST /account_reports` plus statement download bundling via `GET /account_reports/download_attachments/<attachments>`.
 
+## Screenshots
+
+- ![Balance Sheet](../../docs/assets/account_reports/01-balance-sheet.png)
+- ![Balance Sheet with Period Comparison](../../docs/assets/account_reports/02-balance-sheet-comparison.png)
+- ![Balance Sheet Horizontal Split](../../docs/assets/account_reports/03-balance-sheet-split.png)
+- ![Profit and Loss with Financial Budgets](../../docs/assets/account_reports/04-profit-and-loss-budgets.png)
+- ![Cash Flow Statement (Indirect)](../../docs/assets/account_reports/05-cash-flow-indirect.png)
+- ![Executive Summary](../../docs/assets/account_reports/06-executive-summary.png)
+- ![General Ledger with Chatter Annotation Panel](../../docs/assets/account_reports/07-general-ledger-chatter.png)
+- ![Trial Balance](../../docs/assets/account_reports/08-trial-balance.png)
+- ![Aged Receivable](../../docs/assets/account_reports/09-aged-receivable.png)
+- ![Generic Tax Report](../../docs/assets/account_reports/10-tax-report.png)
+- ![Tax Returns Kanban](../../docs/assets/account_reports/11-tax-returns-kanban.png)
+- ![Audit Working Files](../../docs/assets/account_reports/12-audit-working-files.png)
+- ![Audit Working File Checks by Cycle](../../docs/assets/account_reports/13-audit-checks-cycles.png)
+- ![Audit Balances List](../../docs/assets/account_reports/14-audit-balances.png)
+- ![Balance Sheet (Dark Mode)](../../docs/assets/account_reports/15-balance-sheet-dark.png)
+- ![Balance Sheet (Mobile)](../../docs/assets/account_reports/16-balance-sheet-mobile.png)
+- ![Generic Tax Report (Mobile)](../../docs/assets/account_reports/17-tax-report-mobile.png)
+
 ## License
 
 `AGPL-3.0-only`
