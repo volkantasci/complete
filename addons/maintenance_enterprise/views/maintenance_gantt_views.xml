@@ -1,60 +1,50 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="maintenance_request_view_gantt" model="ir.ui.view">
-        <field name="name">complete.maintenance.request.gantt</field>
+    <record model="ir.ui.view" id="maintenance_request_view_gantt">
+        <field eval="'complete.maintenance.request.gantt'" name="name"/>
         <field eval="'maintenance.request'" name="model"/>
-        <field name="arch" type="xml">
+        <field type="xml" name="arch">
             <gantt
-                js_class="maintenance_request_gantt"
-                string="Maintenance Planning"
-                date_start="schedule_date"
-                date_stop="schedule_end"
-                color="equipment_id"
-                default_scale="month"
-                total_row="1"
-                cell_create="1"
-                plan="0"
-                sample="1"
+                cell_create="1" color="equipment_id"
+                date_start="schedule_date" date_stop="schedule_end"
+                default_scale="month" js_class="maintenance_request_gantt"
+                plan="0" sample="1"
+                string="Maintenance Planning" total_row="1"
             >
-                <field name="name"/>
-                <field name="equipment_id"/>
-                <field name="state"/>
+                <field string="Request" name="name"/>
+                <field string="Equipment" name="equipment_id"/>
+                <field string="State" name="state"/>
                 <popover card_id="maintenance.hr_equipment_request_view_card"/>
             </gantt>
         </field>
     </record>
 
-    <record id="maintenance_request_view_search_inherit_enterprise" model="ir.ui.view">
-        <field name="name">complete.maintenance.request.search.enterprise</field>
+    <record model="ir.ui.view" id="maintenance_request_view_search_inherit_enterprise">
+        <field eval="'complete.maintenance.request.search.enterprise'" name="name"/>
         <field eval="'maintenance.request'" name="model"/>
-        <field ref="maintenance.hr_equipment_request_view_search" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//group" position="inside">
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_search"/>
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//group">
                 <filter
-                    string="Equipment"
-                    name="groupby_equipment_id"
-                    domain="[]"
-                    context="{'group_by': 'equipment_id'}"
+                    context="{'group_by': 'equipment_id'}" domain="[]"
+                    name="groupby_equipment_id" string="Equipment"
                 />
             </xpath>
         </field>
     </record>
 
-    <record id="maintenance_request_action_view_gantt_equipment" model="ir.actions.act_window">
-        <field name="name">Maintenance Planning</field>
-        <field name="path">maintenance-requests-planning-by-equipment</field>
-        <field name="res_model">maintenance.request</field>
-        <field name="view_mode">gantt,kanban,list,pivot,graph,calendar,activity,form</field>
-        <field name="context">{'search_default_todo': 1, 'search_default_groupby_equipment_id': 1}</field>
+    <record model="ir.actions.act_window" id="maintenance_request_action_view_gantt_equipment">
+        <field eval="'Maintenance Planning'" name="name"/>
+        <field eval="'maintenance-requests-planning-by-equipment'" name="path"/>
+        <field eval="'maintenance.request'" name="res_model"/>
+        <field eval="'gantt,kanban,list,pivot,graph,calendar,activity,form'" name="view_mode"/>
+        <field eval="&quot;{'search_default_todo': 1, 'search_default_groupby_equipment_id': 1}&quot;" name="context"/>
     </record>
 
     <menuitem
-        id="maintenance_request_menu_planning_by_equipment"
-        name="Planning by Equipment"
-        parent="maintenance.menu_m_request"
-        action="maintenance_request_action_view_gantt_equipment"
-        groups="maintenance.group_equipment_manager,base.group_user"
-        sequence="2"
+        action="maintenance_request_action_view_gantt_equipment" groups="maintenance.group_equipment_manager,base.group_user"
+        id="maintenance_request_menu_planning_by_equipment" name="Planning by Equipment"
+        parent="maintenance.menu_m_request" sequence="2"
     />
 </odoo>

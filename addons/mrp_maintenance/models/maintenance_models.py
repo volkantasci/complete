@@ -180,8 +180,9 @@ class MrpMaintenanceRequest(models.Model):
                 req.user_ids = [Command.set(req.workcenter_id.technician_user_id.ids)]
 
     @api.model
-    def _read_group_workcenter_id(self, records, domain):
-        return self.env[_WC_MODEL].search([("company_id", "in", self.env.companies.ids + [False])])
+    def _read_group_workcenter_id(self, stages_or_recs, search_domain):
+        allowed_cos = [*self.env.companies.ids, False]
+        return self.env[_WC_MODEL].search([("company_id", "in", allowed_cos)])
 
     @api.model_create_multi
     def create(self, vals_list: list[dict]):

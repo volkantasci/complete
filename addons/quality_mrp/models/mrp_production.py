@@ -114,38 +114,41 @@ class QualityMrpProduction(models.Model):
             return True
         return pending.action_open_quality_check_wizard()
 
+    def _mo_quality_context(self, extra: dict[str, Any] | None = None) -> dict[str, Any]:
+        company_pk = self.company_id.id
+        ctx: dict[str, Any] = {
+            "default_company_id": company_pk,
+            "default_product_id": self.product_id.id,
+            "default_production_id": self.id,
+        }
+        if extra:
+            ctx.update(extra)
+        return ctx
+
     def button_quality_alert(self) -> dict[str, Any]:
         self.ensure_one()
         return {
-            "type": "ir.actions.act_window",
+            "context": self._mo_quality_context(),
             "name": _("Quality Alert"),
             "res_model": _MODEL_QA,
+            "target": "current",
+            "type": "ir.actions.act_window",
             "view_mode": "form",
             "views": [(False, "form")],
-            "target": "current",
-            "context": {
-                "default_company_id": self.company_id.id,
-                "default_product_id": self.product_id.id,
-                "default_production_id": self.id,
-            },
         }
 
     def open_quality_alert_mo(self) -> dict[str, Any]:
         self.ensure_one()
         alerts = self.quality_alert_ids
         payload: dict[str, Any] = {
-            "type": "ir.actions.act_window",
+            "context": self._mo_quality_context(),
+            "domain": [("production_id", "=", self.id)],
             "name": _("Quality Alerts"),
             "res_model": _MODEL_QA,
-            "domain": [("production_id", "=", self.id)],
-            "context": {
-                "default_company_id": self.company_id.id,
-                "default_product_id": self.product_id.id,
-                "default_production_id": self.id,
-            },
+            "type": "ir.actions.act_window",
         }
         if len(alerts) == 1:
-            payload.update(view_mode="form", views=[(False, "form")], res_id=alerts.id)
+            payload.update(res_id=alerts.id, view_mode="form", views=[(False, "form")])
         else:
             payload.update(
                 view_mode="kanban,list,form",
@@ -156,36 +159,25 @@ class QualityMrpProduction(models.Model):
     def open_quality_check_mo(self) -> dict[str, Any]:
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id(_MO_CHECK_ACTION_XMLID)
-        ctx = dict(self.env.context)
-        ctx.update(
-            {
-                "default_company_id": self.company_id.id,
-                "default_product_id": self.product_id.id,
-                "default_production_id": self.id,
-                "active_id": self.id,
-                "active_ids": [self.id],
-                "active_model": _MODEL_MO,
-            }
+        merged_ctx = dict(self.env.context)
+        merged_ctx.update(
+            self._mo_quality_context(
+                {"active_id": self.id, "active_ids": [self.id], "active_model": _MODEL_MO}
+            )
         )
-        action["domain"] = [("production_id", "=", self.id)]
-        action["context"] = ctx
+        action.update(context=merged_ctx, domain=[("production_id", "=", self.id)])
         return action
 
     def action_open_on_demand_quality_check(self) -> dict[str, Any]:
         self.ensure_one()
         return {
-            "type": "ir.actions.act_window",
+            "context": self._mo_quality_context({"default_measure_on": "product"}),
             "name": _("Quality Check"),
             "res_model": _MODEL_QC,
+            "target": "current",
+            "type": "ir.actions.act_window",
             "view_mode": "form",
             "views": [(False, "form")],
-            "target": "current",
-            "context": {
-                "default_company_id": self.company_id.id,
-                "default_product_id": self.product_id.id,
-                "default_production_id": self.id,
-                "default_measure_on": "product",
-            },
         }
 
     def action_cancel(self) -> Any:

@@ -1,129 +1,113 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="quality_check_view_form_inherit_repair" model="ir.ui.view">
-        <field name="name">complete.quality.check.form.repair</field>
+    <record model="ir.ui.view" id="quality_check_view_form_inherit_repair">
+        <field eval="'complete.quality.check.form.repair'" name="name"/>
         <field eval="'quality.check'" name="model"/>
-        <field ref="quality_control.quality_check_view_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='picking_id']" position="after">
-                <field name="repair_id" invisible="hide_repair_id"/>
+        <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//field[@name='picking_id']">
+                <field invisible="hide_repair_id" name="repair_id"/>
             </xpath>
         </field>
     </record>
 
-    <record id="quality_alert_view_form_inherit_repairp" model="ir.ui.view">
-        <field name="name">complete.quality.alert.form.repair</field>
+    <record model="ir.ui.view" id="quality_alert_view_form_inherit_repairp">
+        <field eval="'complete.quality.alert.form.repair'" name="name"/>
         <field eval="'quality.alert'" name="model"/>
-        <field ref="quality_control.quality_alert_view_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='picking_id']" position="after">
-                <field name="repair_id" invisible="not repair_id"/>
+        <field name="inherit_id" ref="quality_control.quality_alert_view_form"/>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//field[@name='picking_id']">
+                <field invisible="not repair_id" string="Repair Order" name="repair_id"/>
             </xpath>
         </field>
     </record>
 
-    <record id="view_repair_order_form_inherit_quality" model="ir.ui.view">
-        <field name="name">complete.repair.order.form.quality</field>
+    <record model="ir.ui.view" id="view_repair_order_form_inherit_quality">
+        <field eval="'complete.repair.order.form.quality'" name="name"/>
         <field eval="'repair.order'" name="model"/>
-        <field ref="repair.view_repair_order_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header/button[@name='action_repair_cancel']" position="before">
+        <field name="inherit_id" ref="repair.view_repair_order_form"/>
+        <field type="xml" name="arch">
+            <xpath position="before" expr="//header/button[@name='action_repair_cancel']">
                 <button
-                    name="action_check_quality"
-                    type="object"
-                    string="Quality Checks"
-                    class="oe_highlight"
-                    data-hotkey="shift+z"
+                    class="oe_highlight" data-hotkey="shift+z"
                     invisible="not quality_check_todo or state in ('draft', 'done', 'cancel')"
+                    name="action_check_quality" string="Quality Checks" type="object"
                 />
                 <button
-                    name="button_quality_alert"
-                    type="object"
-                    string="Quality Alert"
-                    class="oe_highlight"
-                    invisible="not quality_check_fail or quality_alert_count != 0"
+                    class="oe_highlight" invisible="not quality_check_fail or quality_alert_count != 0"
+                    name="button_quality_alert" string="Quality Alert" type="object"
                 />
                 <button
-                    name="button_quality_alert"
-                    type="object"
-                    string="Quality Alert"
                     class="btn-secondary"
                     invisible="not quality_check_ids or (quality_check_fail and quality_alert_count == 0)"
+                    name="button_quality_alert" string="Quality Alert" type="object"
                 />
             </xpath>
-            <xpath expr="//sheet" position="inside">
+            <xpath position="inside" expr="//sheet">
                 <field invisible="True" name="quality_check_todo"/>
                 <field invisible="True" name="quality_check_fail"/>
                 <field invisible="True" name="quality_check_ids"/>
                 <field invisible="True" name="quality_alert_count"/>
             </xpath>
-            <xpath expr="//div[@name='button_box']" position="inside">
+            <xpath position="inside" expr="//div[@name='button_box']">
                 <button
-                    name="action_open_quality_alerts"
-                    type="object"
-                    class="oe_stat_button"
-                    icon="notifications"
-                    icon_class="oi-filled"
+                    class="oe_stat_button" icon="notifications" icon_class="oi-filled"
                     invisible="quality_alert_count == 0"
+                    name="action_open_quality_alerts" type="object"
                 >
-                    <field name="quality_alert_count" widget="statinfo" string="Quality Alerts"/>
+                    <field string="Quality Alerts" widget="statinfo" name="quality_alert_count"/>
                 </button>
                 <button
-                    name="action_open_quality_checks"
-                    type="object"
-                    class="oe_stat_button text-danger"
-                    icon="check"
+                    class="oe_stat_button text-danger" icon="check"
                     invisible="not quality_check_ids or not quality_check_fail"
+                    name="action_open_quality_checks" type="object"
                 >
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Quality Checks</span>
+                        <span class="o_stat_text o_repair_qc_lbl">Quality Checks</span>
                     </div>
                 </button>
                 <button
-                    name="action_open_quality_checks"
-                    type="object"
-                    class="oe_stat_button text-success"
-                    icon="check"
+                    class="oe_stat_button text-success" icon="check"
                     invisible="not quality_check_ids or quality_check_todo or quality_check_fail"
+                    name="action_open_quality_checks" type="object"
                 >
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Quality Checks</span>
+                        <span class="o_stat_text o_repair_qc_lbl">Quality Checks</span>
                     </div>
                 </button>
                 <button
-                    name="action_open_quality_checks"
-                    type="object"
-                    class="oe_stat_button"
-                    icon="check"
+                    class="oe_stat_button" icon="check"
                     invisible="not quality_check_ids or not quality_check_todo or quality_check_fail"
+                    name="action_open_quality_checks" type="object"
                 >
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Quality Checks</span>
+                        <span class="o_stat_text o_repair_qc_lbl">Quality Checks</span>
                     </div>
                 </button>
             </xpath>
         </field>
     </record>
 
-    <record id="action_create_quality_check_on_demand" model="ir.actions.server">
-        <field name="name">Quality Check</field>
-        <field ref="repair.model_repair_order" name="model_id"/>
-        <field ref="repair.model_repair_order" name="binding_model_id"/>
-        <field name="binding_view_types">form</field>
-        <field name="state">code</field>
+    <record model="ir.actions.server" id="action_create_quality_check_on_demand">
+        <field eval="'Quality Check'" name="name"/>
+        <field name="model_id" ref="repair.model_repair_order"/>
+        <field name="binding_model_id" ref="repair.model_repair_order"/>
+        <field eval="'form'" name="binding_view_types"/>
+        <field eval="'code'" name="state"/>
         <field name="code">
+ctx = {
+    "default_company_id": record.company_id.id,
+    "default_product_id": record.product_id.id,
+    "default_repair_id": record.id,
+}
 action = {
-    "type": "ir.actions.act_window",
+    "context": ctx,
     "name": "Quality Check",
     "res_model": "quality.check",
-    "view_mode": "form",
     "target": "current",
-    "context": {
-        "default_repair_id": record.id,
-        "default_product_id": record.product_id.id,
-        "default_company_id": record.company_id.id,
-    },
+    "type": "ir.actions.act_window",
+    "view_mode": "form",
 }
         </field>
     </record>

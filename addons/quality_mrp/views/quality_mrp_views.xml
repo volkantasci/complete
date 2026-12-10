@@ -5,94 +5,73 @@
         <field eval="'Quality Checks'" name="name"/>
         <field eval="'quality.check'" name="res_model"/>
         <field eval="'list,kanban,form,pivot,graph,calendar'" name="view_mode"/>
-        <field name="domain">[('production_id', '=', active_id)]</field>
-        <field name="context">{'default_production_id': active_id}</field>
+        <field eval="&quot;[('production_id', '=', active_id)]&quot;" name="domain"/>
+        <field eval="&quot;{'default_production_id': active_id}&quot;" name="context"/>
     </record>
 
     <record model="ir.ui.view" id="mrp_production_view_form_inherit_quality">
-        <field name="name">complete.mrp.production.form.quality</field>
+        <field eval="'complete.mrp.production.form.quality'" name="name"/>
         <field eval="'mrp.production'" name="model"/>
-        <field ref="mrp.mrp_production_form_view" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header/button[@name='action_cancel']" position="before">
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field type="xml" name="arch">
+            <xpath position="before" expr="//header/button[@name='action_cancel']">
                 <button
-                    class="oe_highlight"
-                    data-hotkey="shift+z"
+                    class="oe_highlight" data-hotkey="shift+z"
                     groups="quality.group_quality_user"
                     invisible="not quality_check_todo or state in ('draft', 'done', 'cancel')"
-                    name="check_quality"
-                    string="Quality Checks"
-                    type="object"
+                    name="check_quality" string="Quality Checks" type="object"
                 />
                 <button
-                    class="oe_highlight"
-                    groups="quality.group_quality_user"
+                    class="oe_highlight" groups="quality.group_quality_user"
                     invisible="not quality_check_fail or quality_alert_count != 0"
-                    name="button_quality_alert"
-                    string="Quality Alert"
-                    type="object"
+                    name="button_quality_alert" string="Quality Alert" type="object"
                 />
                 <button
-                    class="btn-secondary"
-                    groups="quality.group_quality_user"
+                    class="btn-secondary" groups="quality.group_quality_user"
                     invisible="not check_ids or (quality_check_fail and quality_alert_count == 0)"
-                    name="button_quality_alert"
-                    string="Quality Alert"
-                    type="object"
+                    name="button_quality_alert" string="Quality Alert" type="object"
                 />
             </xpath>
-            <xpath expr="//sheet" position="inside">
+            <xpath position="inside" expr="//sheet">
                 <field invisible="True" name="check_ids"/>
                 <field invisible="True" name="quality_check_todo"/>
                 <field invisible="True" name="quality_check_fail"/>
                 <field invisible="True" name="quality_alert_count"/>
             </xpath>
-            <xpath expr="//div[@name='button_box']" position="inside">
+            <xpath position="inside" expr="//div[@name='button_box']">
                 <button
-                    class="oe_stat_button"
-                    groups="quality.group_quality_user"
-                    icon="notifications"
-                    icon_class="oi-filled"
+                    class="oe_stat_button" groups="quality.group_quality_user"
+                    icon="notifications" icon_class="oi-filled"
                     invisible="quality_alert_count == 0"
-                    name="open_quality_alert_mo"
-                    type="object"
+                    name="open_quality_alert_mo" type="object"
                 >
-                    <field name="quality_alert_count" string="Quality Alerts" widget="statinfo"/>
+                    <field string="Quality Alerts" widget="statinfo" name="quality_alert_count"/>
                 </button>
                 <button
-                    class="oe_stat_button text-danger"
-                    groups="quality.group_quality_user"
-                    icon="check"
-                    invisible="not check_ids or not quality_check_fail"
-                    name="open_quality_check_mo"
-                    type="object"
+                    class="oe_stat_button text-danger" groups="quality.group_quality_user"
+                    icon="check" invisible="not check_ids or not quality_check_fail"
+                    name="open_quality_check_mo" type="object"
                 >
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Quality Checks</span>
+                        <span class="o_stat_text o_mo_qc_lbl">Quality Checks</span>
                     </div>
                 </button>
                 <button
-                    class="oe_stat_button text-success"
-                    groups="quality.group_quality_user"
-                    icon="check"
-                    invisible="not check_ids or quality_check_todo or quality_check_fail"
-                    name="open_quality_check_mo"
-                    type="object"
+                    class="oe_stat_button text-success" groups="quality.group_quality_user"
+                    icon="check" invisible="not check_ids or quality_check_todo or quality_check_fail"
+                    name="open_quality_check_mo" type="object"
                 >
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Quality Checks</span>
+                        <span class="o_stat_text o_mo_qc_lbl">Quality Checks</span>
                     </div>
                 </button>
                 <button
-                    class="oe_stat_button"
-                    groups="quality.group_quality_user"
-                    icon="check"
-                    invisible="not check_ids or not quality_check_todo or quality_check_fail"
-                    name="open_quality_check_mo"
-                    type="object"
+                    class="oe_stat_button" groups="quality.group_quality_user"
+                    icon="check" invisible="not check_ids or not quality_check_todo or quality_check_fail"
+                    name="open_quality_check_mo" type="object"
                 >
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Quality Checks</span>
+                        <span class="o_stat_text o_mo_qc_lbl">Quality Checks</span>
                     </div>
                 </button>
             </xpath>
@@ -100,44 +79,44 @@
     </record>
 
     <record model="ir.ui.view" id="quality_alert_view_form_inherit_mrp">
-        <field name="name">complete.quality.alert.form.mrp</field>
+        <field eval="'complete.quality.alert.form.mrp'" name="name"/>
         <field eval="'quality.alert'" name="model"/>
-        <field ref="quality_control.quality_alert_view_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='picking_id']" position="after">
-                <field name="production_id" string="Production Order"/>
+        <field name="inherit_id" ref="quality_control.quality_alert_view_form"/>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//field[@name='picking_id']">
+                <field string="Production Order" name="production_id"/>
             </xpath>
         </field>
     </record>
 
     <record model="ir.ui.view" id="quality_check_view_form_inherit_mrp">
-        <field name="name">complete.quality.check.form.mrp</field>
+        <field eval="'complete.quality.check.form.mrp'" name="name"/>
         <field eval="'quality.check'" name="model"/>
-        <field ref="quality_control.quality_check_view_form" name="inherit_id"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='picking_id']" position="after">
-                <field invisible="hide_production_id" name="production_id" string="Production Order"/>
+        <field name="inherit_id" ref="quality_control.quality_check_view_form"/>
+        <field type="xml" name="arch">
+            <xpath position="after" expr="//field[@name='picking_id']">
+                <field invisible="hide_production_id" string="Production Order" name="production_id"/>
             </xpath>
         </field>
     </record>
 
     <record model="ir.actions.server" id="mrp_production_action_create_quality_alert">
-        <field name="name">Quality Alert</field>
-        <field ref="mrp.model_mrp_production" name="model_id"/>
-        <field ref="mrp.model_mrp_production" name="binding_model_id"/>
-        <field name="binding_view_types">form</field>
+        <field eval="'Quality Alert'" name="name"/>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field eval="'form'" name="binding_view_types"/>
         <field eval="[(4, ref('quality.group_quality_user'))]" name="group_ids"/>
-        <field name="state">code</field>
-        <field name="code">action = record.button_quality_alert()</field>
+        <field eval="'code'" name="state"/>
+        <field name="code">action = record.sudo(False).button_quality_alert()</field>
     </record>
 
     <record model="ir.actions.server" id="mrp_production_action_quality_check_on_demand">
-        <field name="name">Quality Check</field>
-        <field ref="mrp.model_mrp_production" name="model_id"/>
-        <field ref="mrp.model_mrp_production" name="binding_model_id"/>
-        <field name="binding_view_types">form</field>
+        <field eval="'Quality Check'" name="name"/>
+        <field name="model_id" ref="mrp.model_mrp_production"/>
+        <field name="binding_model_id" ref="mrp.model_mrp_production"/>
+        <field eval="'form'" name="binding_view_types"/>
         <field eval="[(4, ref('quality.group_quality_user'))]" name="group_ids"/>
-        <field name="state">code</field>
-        <field name="code">action = record.action_open_on_demand_quality_check()</field>
+        <field eval="'code'" name="state"/>
+        <field name="code">action = record.sudo(False).action_open_on_demand_quality_check()</field>
     </record>
 </odoo>

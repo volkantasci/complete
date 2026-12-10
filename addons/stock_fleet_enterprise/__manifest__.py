@@ -3,7 +3,7 @@
 {
     "name": "Stock Transport Enterprise",
     "version": "20.0.1.0.0",
-    "category": "Supply Chain/Inventory",
+    "category": "Inventory/Delivery",
     "summary": "Dispatches Gantt timeline, Plan Batch modal, and Map view for Batches",
     "author": "Complete contributors",
     "license": "AGPL-3",

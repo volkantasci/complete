@@ -55,18 +55,16 @@ class DispatchPickingBatch(models.Model):
         stop_date=None,
         scale=None,
     ) -> dict:
-        payload = super().get_gantt_data(
-            domain,
-            groupby,
-            read_specification,
-            limit=limit,
-            offset=offset,
-            unavailability_fields=unavailability_fields,
-            progress_bar_fields=progress_bar_fields,
-            start_date=start_date,
-            stop_date=stop_date,
-            scale=scale,
-        )
+        fwd_kwargs = {
+            "limit": limit,
+            "offset": offset,
+            "unavailability_fields": unavailability_fields,
+            "progress_bar_fields": progress_bar_fields,
+            "start_date": start_date,
+            "stop_date": stop_date,
+            "scale": scale,
+        }
+        payload = super().get_gantt_data(domain, groupby, read_specification, **fwd_kwargs)
         group_cols = list(groupby or [])
         if len(group_cols) != 1 or group_cols[0] not in _RETAINED_SINGLE_GROUPS:
             return payload

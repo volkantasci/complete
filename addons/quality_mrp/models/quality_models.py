@@ -98,16 +98,17 @@ class QualityMrpCheck(models.Model):
 
     @api.depends("production_id.qty_producing")
     def _compute_qty_line(self) -> None:
-        super()._compute_qty_line()
-        for chk in self:
-            if chk.production_id and not chk.move_line_id:
-                chk.qty_line = chk.production_id.qty_producing
+        base_compute = super()._compute_qty_line
+        base_compute()
+        for row in self:
+            mo = row.production_id
+            if mo and not row.move_line_id:
+                row.qty_line = mo.qty_producing
 
     def _can_move_to_failure_location(self) -> bool:
         self.ensure_one()
-        if self.production_id and self.production_id.move_finished_ids.filtered(
-            lambda m: m.state != "cancel"
-        ):
+        mo = self.production_id
+        if mo and mo.move_finished_ids.filtered(lambda m: m.state != "cancel"):
             return True
         return super()._can_move_to_failure_location()
 
@@ -126,21 +127,21 @@ class QualityMrpCheck(models.Model):
 
     def _move_to_failure_location_operation(self, failure_location_id: int) -> bool:
         self.ensure_one()
-        if not self.production_id:
-            return super()._move_to_failure_location_operation(failure_location_id)
-        return self._redirect_moves_destination(
-            self.production_id.move_finished_ids, failure_location_id
-        )
+        mo = self.production_id
+        if not mo:
+            parent_op = super()._move_to_failure_location_operation
+            return parent_op(failure_location_id)
+        return self._redirect_moves_destination(mo.move_finished_ids, failure_location_id)
 
     def _move_to_failure_location_product(
         self, failure_location_id: int, qty_failed: float = 0.0
     ) -> bool:
         self.ensure_one()
-        if not self.production_id:
-            return super()._move_to_failure_location_product(
-                failure_location_id, qty_failed=qty_failed
-            )
-        targets = self.move_id or self.production_id.move_finished_ids.filtered(
+        mo = self.production_id
+        if not mo:
+            parent_prod = super()._move_to_failure_location_product
+            return parent_prod(failure_location_id, qty_failed=qty_failed)
+        targets = self.move_id or mo.move_finished_ids.filtered(
             lambda m: m.product_id == self.product_id
         )
         return self._redirect_moves_destination(targets, failure_location_id)

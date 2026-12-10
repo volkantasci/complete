@@ -1,3 +1,5 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from . import test_mrp_maintenance
+from .test_mrp_maintenance import TestMrpMaintenanceBridge
+
+__all__ = ["TestMrpMaintenanceBridge"]
