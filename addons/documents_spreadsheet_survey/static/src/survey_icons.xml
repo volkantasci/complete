@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="documents_spreadsheet_survey.Icon.EYE">
+        <i class="oi" data-icon="visibility"/>
+    </t>
+</templates>

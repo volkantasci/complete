@@ -70,6 +70,12 @@ export class PublicCollaborativeSpreadsheet extends Component {
                     mode: payload.has_write_access ? "normal" : "readonly",
                     transportService,
                     client: { id: makeGuestUuid(), name: "Guest" },
+                    custom: {
+                        isSharedExternally:
+                            payload.is_shared_externally !== undefined
+                                ? Boolean(payload.is_shared_externally)
+                                : true,
+                    },
                 },
                 payload.revisions || []
             );

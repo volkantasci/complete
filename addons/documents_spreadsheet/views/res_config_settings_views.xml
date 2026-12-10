@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_doc_sheet">
+        <field name="name">res.config.settings.view.form.documents.spreadsheet</field>
+        <field eval="'res.config.settings'" name="model"/>
+        <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='documents']" position="attributes">
+                <attribute name="notApp">0</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -90,6 +90,9 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
                 searchFieldLabel: "",
                 searchDropdownOpen: false,
                 noShortcuts: Boolean(actionCtx.search_default_no_shortcuts || facetNoShortcuts),
+                spreadsheetsOnly: Boolean(actionCtx.search_default_spreadsheets),
+                isInternalUser: false,
+                spreadsheetEnabled: false,
                 expandedFolderIds: [],
                 activeTagIds: Array.isArray(actionCtx.searchpanel_default_tag_ids)
                     ? [...actionCtx.searchpanel_default_tag_ids]
@@ -235,6 +238,7 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
                 search_query: this.ws.searchQuery || "",
                 search_field: this.ws.searchField || null,
                 no_shortcuts: Boolean(this.ws.noShortcuts),
+                spreadsheets_only: Boolean(this.ws.spreadsheetsOnly),
                 tag_ids: this.ws.activeTagIds.length ? this.ws.activeTagIds : null,
                 token,
             });
@@ -250,6 +254,11 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             }
 
             this.ws.folderKey = data.folder_key;
+            if (this.env.config) {
+                this.env.config.documentsActiveFolderKey = data.folder_key;
+            }
+            this.ws.isInternalUser = Boolean(data.is_internal_user);
+            this.ws.spreadsheetEnabled = Boolean(data.spreadsheet_enabled);
             this.ws.activeFolder = data.active_folder || null;
             this.ws.breadcrumbs = data.breadcrumbs || [];
             this.ws.folderTree = data.folder_tree || [];
@@ -753,6 +762,50 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
         async clearNoShortcuts() {
             this.ws.noShortcuts = false;
             await this.loadWorkspace();
+        }
+
+        async toggleSpreadsheetsFilter() {
+            this.ws.spreadsheetsOnly = !this.ws.spreadsheetsOnly;
+            await this.loadWorkspace();
+        }
+
+        get canDownloadSelection() {
+            const docs = this.selectedDocs;
+            return Boolean(docs.length && !docs.some((d) => d.handler === "spreadsheet"));
+        }
+
+        get canReplaceSelection() {
+            const docs = this.selectedDocs;
+            return Boolean(docs.length === 1 && docs[0].has_versioning !== false);
+        }
+
+        get singleLiveSpreadsheet() {
+            const docs = this.selectedDocs;
+            if (docs.length === 1 && docs[0].handler === "spreadsheet" && docs[0].active) {
+                return docs[0];
+            }
+            return null;
+        }
+
+        get canCreateSpreadsheet() {
+            if (!this.ws.spreadsheetEnabled || !this.ws.isInternalUser) {
+                return false;
+            }
+            if (this.ws.folderKey === "TRASH" || this.ws.folderKey === "SHARED") {
+                return false;
+            }
+            if (this.ws.activeFolder) {
+                return this.ws.activeFolder.user_permission === "edit";
+            }
+            return true;
+        }
+
+        async openNewSpreadsheetModal() {
+            // Overridden by documents_spreadsheet workspace patch
+        }
+
+        async freezeAndShareSelected() {
+            // Overridden by documents_spreadsheet workspace patch
         }
     };
 }

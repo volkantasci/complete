@@ -74,6 +74,19 @@
                         />
                     </div>
 
+                    <!-- Optional Favorite Star Toggle -->
+                    <button
+                        t-if="this.props.showFavorite"
+                        type="button"
+                        class="o_sp_fav_btn btn btn-link btn-sm p-0 border-0 flex-shrink-0"
+                        t-att-class="this.props.isFavorited ? 'text-warning o_sp_favorited' : 'text-muted'"
+                        t-att-title="this.props.isFavorited ? 'Remove favorite' : 'Add favorite'"
+                        t-att-aria-label="this.props.isFavorited ? 'Remove favorite' : 'Add favorite'"
+                        t-on-click="() => this.props.onToggleFavorite and this.props.onToggleFavorite()"
+                    >
+                        <i class="oi" t-att-data-icon="this.props.isFavorited ? 'star' : 'star_border'"/>
+                    </button>
+
                     <!-- Sync Status Indicator -->
                     <span
                         t-if="this.props.showSyncStatus and !this.props.isReadonly"

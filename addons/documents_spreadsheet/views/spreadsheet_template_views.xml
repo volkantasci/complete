@@ -1,0 +1,93 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="spreadsheet_template_view_list">
+        <field name="name">spreadsheet.template.editable.list</field>
+        <field eval="'spreadsheet.template'" name="model"/>
+        <field name="arch" type="xml">
+            <list string="Spreadsheet Templates" editable="top" create="0" open_form_view="0">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="group_ids" widget="many2many_tags"/>
+                <field name="create_uid" readonly="1" widget="many2one_avatar_user"/>
+                <field name="create_date" readonly="1"/>
+                <field name="file_name" column_invisible="1"/>
+                <field name="spreadsheet_binary_data" widget="binary" filename="file_name" readonly="1" string="Spreadsheet file"/>
+                <field name="thumbnail" widget="image" optional="hide" options="{'size': [40, 40]}"/>
+                <button
+                    name="copy"
+                    type="object"
+                    string="Make a copy"
+                    icon="content_copy"
+                    class="btn-link"
+                />
+                <button
+                    name="action_edit_template"
+                    type="object"
+                    string="Edit"
+                    icon="edit"
+                    class="btn-link"
+                />
+                <button
+                    name="action_create_spreadsheet"
+                    type="object"
+                    string="New spreadsheet"
+                    icon="add"
+                    class="btn-link"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="spreadsheet_template_view_search">
+        <field name="name">spreadsheet.template.search.view</field>
+        <field eval="'spreadsheet.template'" name="model"/>
+        <field name="arch" type="xml">
+            <search string="Spreadsheet Templates">
+                <field name="name"/>
+                <field name="group_ids"/>
+                <field name="create_uid"/>
+                <filter string="My Templates" name="my_templates" domain="[('create_uid', '=', uid)]"/>
+                <group>
+                    <filter string="Created by" name="group_by_creator" context="{'group_by': 'create_uid'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="spreadsheet_template_action">
+        <field name="name">Spreadsheet Templates</field>
+        <field name="res_model">spreadsheet.template</field>
+        <field name="view_mode">list</field>
+        <field ref="spreadsheet_template_view_list" name="view_id"/>
+        <field ref="spreadsheet_template_view_search" name="search_view_id"/>
+        <field name="context">{'search_default_my_templates': 1}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="spreadsheet_my_template_action">
+        <field name="name">My Spreadsheet Templates</field>
+        <field name="res_model">spreadsheet.template</field>
+        <field name="view_mode">list</field>
+        <field ref="spreadsheet_template_view_list" name="view_id"/>
+        <field ref="spreadsheet_template_view_search" name="search_view_id"/>
+        <field name="domain">[('create_uid', '=', uid)]</field>
+    </record>
+
+    <menuitem
+        id="menu_technical_my_spreadsheet_template"
+        name="My Spreadsheet Templates"
+        parent="documents.Config"
+        action="spreadsheet_my_template_action"
+        sequence="19"
+        groups="documents.group_documents_user"
+    />
+
+    <menuitem
+        id="menu_technical_spreadsheet_template"
+        name="Spreadsheet Templates"
+        parent="documents.Config"
+        action="spreadsheet_template_action"
+        sequence="20"
+        groups="documents.group_documents_manager"
+    />
+</odoo>

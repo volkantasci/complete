@@ -27,6 +27,26 @@
                             <DropdownItem onSelected="() => this.openNewLinkModal()">
                                 <i class="oi me-2" data-icon="link"/>Link
                             </DropdownItem>
+                            <DropdownItem
+                                t-if="this.canCreateSpreadsheet"
+                                class="'o_docs_new_spreadsheet_item'"
+                                attrs="{ 'data-hotkey': 'x' }"
+                                onSelected="() => this.openNewSpreadsheetModal()"
+                            >
+                                <svg class="me-2" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#3d8b40" stroke-width="2"/>
+                                    <rect x="6" y="6" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="10.5" y="6" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="15" y="6" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="6" y="10.5" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="10.5" y="10.5" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="15" y="10.5" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="6" y="15" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="10.5" y="15" width="3" height="3" fill="#3d8b40"/>
+                                    <rect x="15" y="15" width="3" height="3" fill="#3d8b40"/>
+                                </svg>
+                                <span>Spreadsheet</span>
+                            </DropdownItem>
                             <div class="dropdown-divider"/>
                             <DropdownItem onSelected="() => this.openNewFolderModal()">
                                 <i class="oi me-2" data-icon="create_new_folder"/>Folder
@@ -111,7 +131,7 @@
                                     <DropdownItem onSelected="() => this.runQuickAction('star')">Star / Unstar</DropdownItem>
                                     <DropdownItem onSelected="() => this.runQuickAction('shortcut')">Create Shortcut</DropdownItem>
                                     <DropdownItem onSelected="() => this.runQuickAction('copy_link')">Copy Links</DropdownItem>
-                                    <DropdownItem onSelected="() => this.runQuickAction('replace')">Replace / New Version</DropdownItem>
+                                    <DropdownItem t-if="this.canReplaceSelection" onSelected="() => this.runQuickAction('replace')">Replace / New Version</DropdownItem>
                                     <DropdownItem onSelected="() => this.runQuickAction('lock')">Lock / Unlock</DropdownItem>
                                     <div class="dropdown-divider"/>
                                     <t t-if="this.ws.folderKey === 'TRASH'">
@@ -122,11 +142,19 @@
                                 </t>
                             </Dropdown>
 
-                            <button type="button" class="btn" t-on-click="() => this.downloadSelected()">
+                            <button t-if="this.canDownloadSelection" type="button" class="btn" t-on-click="() => this.downloadSelected()">
                                 Download
                             </button>
                             <button type="button" class="btn" t-on-click="() => this.openShareDialog()">
                                 Share
+                            </button>
+                            <button
+                                t-if="this.ws.isInternalUser and this.singleLiveSpreadsheet"
+                                type="button"
+                                class="btn o_docs_freeze_share_btn"
+                                t-on-click="() => this.freezeAndShareSelected()"
+                            >
+                                Freeze and Share
                             </button>
                             <t t-foreach="this.primaryPinnedActions" t-as="pact" t-key="pact.id">
                                 <button
@@ -172,6 +200,21 @@
                             </button>
                         </span>
                         <span
+                            t-if="this.ws.spreadsheetsOnly"
+                            class="o_docs_search_facet badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-1"
+                        >
+                            <i class="oi text-success" data-icon="table_chart" style="font-size: 13px;"/>
+                            <span>Spreadsheets</span>
+                            <button
+                                type="button"
+                                class="btn p-0 border-0 bg-transparent lh-1"
+                                title="Remove Spreadsheets filter"
+                                t-on-click="() => this.toggleSpreadsheetsFilter()"
+                            >
+                                <i class="oi" data-icon="close"/>
+                            </button>
+                        </span>
+                        <span
                             t-if="this.ws.searchFieldLabel"
                             class="o_docs_search_facet badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-1"
                         >
@@ -192,6 +235,29 @@
                             t-on-input="(ev) => this.onSearchInput(ev)"
                             t-on-focus="() => (this.ws.searchDropdownOpen = !!((this.ws.searchQuery || '').trim()))"
                         />
+                        <Dropdown t-if="this.ws.spreadsheetEnabled" position="'bottom-end'">
+                            <button
+                                type="button"
+                                class="btn btn-sm p-0 px-1 border-0 bg-transparent text-muted o_docs_search_filter_btn"
+                                title="Filters"
+                                aria-label="Filters"
+                            >
+                                <i class="oi" data-icon="arrow_drop_down"/>
+                            </button>
+                            <t t-set-slot="content">
+                                <div class="dropdown-header small d-flex align-items-center gap-1">
+                                    <i class="oi" data-icon="filter_alt"/>Filters
+                                </div>
+                                <DropdownItem onSelected="() => this.toggleSpreadsheetsFilter()">
+                                    <i t-if="this.ws.spreadsheetsOnly" class="oi me-1 text-success" data-icon="check"/>
+                                    <span>Spreadsheets</span>
+                                </DropdownItem>
+                                <DropdownItem onSelected="() => { this.ws.noShortcuts = !this.ws.noShortcuts; this.loadWorkspace(); }">
+                                    <i t-if="this.ws.noShortcuts" class="oi me-1 text-success" data-icon="check"/>
+                                    <span>No shortcuts</span>
+                                </DropdownItem>
+                            </t>
+                        </Dropdown>
                         <ul
                             t-if="this.ws.searchDropdownOpen and this.ws.searchQuery.trim() and this.ws.searchFields.length"
                             class="o_docs_search_autocomplete dropdown-menu show w-100 mt-1 shadow-sm"
@@ -221,7 +287,7 @@
                                 <i class="oi" data-icon="more_vert"/>
                             </button>
                             <t t-set-slot="content">
-                                <DropdownItem onSelected="() => this.downloadSelected()">Download</DropdownItem>
+                                <DropdownItem t-if="this.canDownloadSelection" onSelected="() => this.downloadSelected()">Download</DropdownItem>
                                 <DropdownItem onSelected="() => this.openShareDialog()">Share</DropdownItem>
                                 <DropdownItem
                                     t-foreach="this.activePinnedActions"
@@ -473,6 +539,32 @@
                                         <t t-if="doc.type === 'request'">
                                             <i class="oi o_docs_req_upload_icon" data-icon="upload"/>
                                         </t>
+                                        <t t-elif="doc.handler === 'spreadsheet' or doc.handler === 'frozen_spreadsheet'">
+                                            <img
+                                                t-if="doc.spreadsheet_thumbnail_checksum"
+                                                class="o_docs_thumb_img o_docs_sheet_thumb"
+                                                t-attf-src="/documents/display_thumbnail/#{doc.access_token}?unique=#{doc.spreadsheet_thumbnail_checksum}"
+                                                t-att-alt="doc.name"
+                                            />
+                                            <img
+                                                t-elif="doc.has_thumbnail"
+                                                class="o_docs_thumb_img o_docs_sheet_thumb"
+                                                t-attf-src="/documents/thumbnail/#{doc.access_token}"
+                                                t-att-alt="doc.name"
+                                            />
+                                            <img
+                                                t-else=""
+                                                class="o_docs_sheet_svg_icon"
+                                                src="/spreadsheet/static/img/spreadsheet.svg"
+                                                t-att-alt="doc.name"
+                                            />
+                                        </t>
+                                        <t t-elif="doc.file_extension === 'xlsx'">
+                                            <div class="o_docs_xlsx_badge" aria-hidden="true">X</div>
+                                        </t>
+                                        <t t-elif="doc.file_extension === 'csv' and doc.csv_preview_text">
+                                            <pre class="o_docs_csv_preview mb-0" t-out="doc.csv_preview_text"/>
+                                        </t>
                                         <t t-elif="doc.has_thumbnail">
                                             <img
                                                 class="o_docs_thumb_img"
@@ -644,6 +736,21 @@
                                                     t-elif="item.type === 'request'"
                                                     class="oi text-secondary"
                                                     data-icon="upload"
+                                                />
+                                                <i
+                                                    t-elif="item.handler === 'spreadsheet' or item.handler === 'frozen_spreadsheet'"
+                                                    class="oi text-success"
+                                                    data-icon="table_chart"
+                                                />
+                                                <i
+                                                    t-elif="item.file_extension === 'xlsx'"
+                                                    class="oi text-success"
+                                                    data-icon="grid_on"
+                                                />
+                                                <i
+                                                    t-elif="item.file_extension === 'csv'"
+                                                    class="oi text-secondary"
+                                                    data-icon="description"
                                                 />
                                                 <i
                                                     t-else=""

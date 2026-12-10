@@ -1,0 +1,310 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_docs_sheet_svg_icon {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    display: block;
+}
+
+.o_docs_sheet_thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+}
+
+.o_docs_xlsx_badge {
+    width: 58px;
+    height: 64px;
+    border-radius: 6px;
+    background-color: #1f7244;
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(31, 114, 68, 0.25);
+}
+
+.o_docs_csv_preview {
+    width: 100%;
+    height: 100%;
+    padding: 10px 12px;
+    font-size: 9.5px;
+    line-height: 1.45;
+    color: #374151;
+    background-color: #ffffff;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: pre;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.o_ds_new_spreadsheet_item {
+    display: inline-flex;
+    align-items: center;
+}
+
+// Template Gallery Dialog (S3 light, S17 dark, S21 mobile)
+.o_ds_template_dialog {
+    .o_ds_gallery_body {
+        outline: none;
+    }
+
+    .o_ds_gallery_toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .o_ds_folder_picker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .o_ds_folder_label {
+        font-weight: 500;
+        font-size: 13.5px;
+        margin-bottom: 0;
+        color: var(--o-sp-text, #212529);
+    }
+
+    .o_ds_folder_select {
+        min-width: 150px;
+        border: none;
+        border-bottom: 1px solid var(--o-sp-border, #dee2e6);
+        border-radius: 0;
+        padding: 4px 24px 4px 2px;
+        background-color: transparent;
+        color: var(--o-sp-text, #212529);
+    }
+
+    .o_ds_gallery_search_cluster {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-left: auto;
+    }
+
+    .o_ds_search_pill {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--o-sp-border, #dee2e6);
+        border-radius: 999px;
+        padding: 5px 14px 5px 34px;
+        min-width: 220px;
+        background-color: var(--o-sp-card-bg, #ffffff);
+    }
+
+    .o_ds_search_glyph {
+        position: absolute;
+        left: 11px;
+        font-size: 16px;
+        color: var(--o-sp-muted, #6c757d);
+        pointer-events: none;
+    }
+
+    .o_ds_search_field {
+        border: none;
+        outline: none;
+        background: transparent;
+        width: 100%;
+        font-size: 13.5px;
+        color: var(--o-sp-text, #212529);
+    }
+
+    .o_ds_template_grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .o_ds_template_tile {
+        cursor: pointer;
+        user-select: none;
+        outline: none;
+
+        .o_ds_tile_frame {
+            aspect-ratio: 4 / 3;
+            border: 1px solid var(--o-sp-border, #dee2e6);
+            border-radius: 6px;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        &:hover .o_ds_tile_frame {
+            border-color: #9a6b8d;
+        }
+
+        &.o_ds_selected .o_ds_tile_frame {
+            border: 2px solid var(--o-sp-plum, #714b67);
+            box-shadow: 0 0 0 1px rgba(113, 75, 103, 0.18);
+        }
+
+        .o_ds_blank_svg {
+            width: 64px;
+            height: 64px;
+            object-fit: contain;
+        }
+
+        .o_ds_tile_img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top left;
+        }
+
+        .o_ds_tile_caption {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--o-sp-text, #212529);
+        }
+    }
+
+    .o_ds_gallery_footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+    }
+}
+
+// Editor Share control & Trash banner (S4, S9)
+.o_ds_topbar_share_wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 4px;
+
+    .o_ds_external_globe {
+        color: #017e84;
+        font-size: 17px;
+        display: inline-flex;
+        align-items: center;
+        cursor: default;
+    }
+
+    .o_ds_share_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 9px;
+        border: none;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--o-sp-text, #212529);
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:hover {
+            background-color: rgba(0, 0, 0, 0.06);
+        }
+    }
+}
+
+.o_ds_trash_banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background-color: #d1ecf1;
+    border-bottom: 1px solid #bee5eb;
+    color: #0c5460;
+    font-size: 13px;
+    flex-shrink: 0;
+
+    .o_ds_trash_left {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .o_ds_trash_msg {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+
+    .o_ds_restore_link {
+        color: #017e84;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        padding: 0;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+}
+
+.o_sp_fav_btn {
+    font-size: 18px;
+    line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+    .o_ds_template_dialog {
+        .o_ds_gallery_toolbar {
+            align-items: stretch;
+        }
+
+        .o_ds_gallery_search_cluster {
+            flex-direction: column;
+            align-items: flex-end;
+            width: 100%;
+            margin-left: 0;
+        }
+
+        .o_ds_search_pill {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .o_ds_template_grid {
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .o_ds_template_tile .o_ds_tile_frame {
+            aspect-ratio: 16 / 9;
+        }
+
+        .o_ds_gallery_footer {
+            flex-direction: column;
+
+            .btn {
+                width: 100%;
+            }
+        }
+    }
+
+    .o_ds_trash_banner {
+        flex-wrap: wrap;
+        text-align: left;
+
+        .o_ds_trash_msg {
+            text-align: left;
+            order: 3;
+            width: 100%;
+        }
+    }
+}

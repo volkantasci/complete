@@ -23,6 +23,12 @@
                                 data-icon="link"
                             />
                             <i
+                                t-elif="this.props.doc.handler === 'spreadsheet' or this.props.doc.handler === 'frozen_spreadsheet' or this.props.doc.file_extension === 'xlsx'"
+                                class="oi"
+                                style="color: #3d8b40;"
+                                data-icon="table_chart"
+                            />
+                            <i
                                 t-else=""
                                 class="oi"
                                 style="color: #c94040;"

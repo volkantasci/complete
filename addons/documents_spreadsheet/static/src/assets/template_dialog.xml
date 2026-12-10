@@ -1,0 +1,120 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="documents_spreadsheet.TemplateDialog">
+        <Dialog
+            title="this.dialogTitle"
+            size="'xl'"
+            contentClass="'o_ds_template_dialog'"
+            footer="true"
+        >
+            <div class="o_ds_gallery_body" t-on-keydown="this.onDialogKeyDown" tabindex="-1">
+                <div class="o_ds_gallery_toolbar">
+                    <div t-if="!this.hasConcreteFolder" class="o_ds_folder_picker">
+                        <label for="o_ds_dest_folder" class="o_ds_folder_label">Folder</label>
+                        <select
+                            id="o_ds_dest_folder"
+                            class="o_input o_ds_folder_select"
+                            t-att-value="this.state.chosenFolder"
+                            t-on-change="this.onFolderSelect"
+                        >
+                            <option value="MY">My Drive</option>
+                            <option value="COMPANY">Company</option>
+                            <option
+                                t-foreach="this.state.folders"
+                                t-as="fld"
+                                t-key="fld.id"
+                                t-att-value="fld.id"
+                                t-out="fld.name"
+                            />
+                        </select>
+                    </div>
+                    <div class="o_ds_gallery_search_cluster">
+                        <div class="o_ds_search_pill">
+                            <i class="oi o_ds_search_glyph" data-icon="search"/>
+                            <input
+                                type="text"
+                                class="o_ds_search_field"
+                                placeholder="Search..."
+                                aria-label="Search templates"
+                                t-att-value="this.state.query"
+                                t-on-input="this.onQueryChange"
+                            />
+                        </div>
+                        <div class="o_ds_pager_slot">
+                            <Pager t-if="this.state.total &gt; 0" t-props="this.pagerConfig"/>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_ds_template_grid">
+                    <div
+                        t-if="this.state.offset === 0"
+                        class="o_ds_template_tile"
+                        t-att-class="{ o_ds_selected: this.state.selectedTemplateId === false }"
+                        role="button"
+                        tabindex="0"
+                        t-on-click="() => this.pickTemplate(false)"
+                        t-on-dblclick="() => this.activateTemplate(false)"
+                    >
+                        <div class="o_ds_tile_frame o_ds_blank_frame">
+                            <img
+                                class="o_ds_blank_svg"
+                                src="/spreadsheet/static/img/spreadsheet.svg"
+                                alt="Blank spreadsheet"
+                            />
+                        </div>
+                        <div class="o_ds_tile_caption text-truncate">Blank spreadsheet</div>
+                    </div>
+
+                    <t t-foreach="this.state.templates" t-as="tpl" t-key="tpl.id">
+                        <div
+                            class="o_ds_template_tile"
+                            t-att-class="{ o_ds_selected: this.state.selectedTemplateId === tpl.id }"
+                            role="button"
+                            tabindex="0"
+                            t-on-click="() => this.pickTemplate(tpl.id)"
+                            t-on-dblclick="() => this.activateTemplate(tpl.id)"
+                        >
+                            <div class="o_ds_tile_frame">
+                                <img
+                                    t-if="this.thumbnailUrl(tpl)"
+                                    class="o_ds_tile_img"
+                                    t-att-src="this.thumbnailUrl(tpl)"
+                                    t-att-alt="tpl.display_name"
+                                />
+                                <img
+                                    t-else=""
+                                    class="o_ds_blank_svg"
+                                    src="/spreadsheet/static/img/spreadsheet.svg"
+                                    t-att-alt="tpl.display_name"
+                                />
+                            </div>
+                            <div class="o_ds_tile_caption text-truncate" t-out="tpl.display_name"/>
+                        </div>
+                    </t>
+                </div>
+            </div>
+
+            <t t-set-slot="footer">
+                <div class="o_ds_gallery_footer">
+                    <button
+                        type="button"
+                        class="btn btn-primary o_ds_create_btn"
+                        t-att-disabled="this.state.busy"
+                        t-on-click="this.confirmCreation"
+                    >
+                        Create
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_ds_discard_btn"
+                        t-on-click="this.props.close"
+                    >
+                        Discard
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+</templates>

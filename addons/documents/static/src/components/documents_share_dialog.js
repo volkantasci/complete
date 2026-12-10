@@ -44,6 +44,14 @@ export class DocumentsShareDialog extends Component {
         return _t("Share: %s", this.props.doc.name || "");
     }
 
+    get validationError() {
+        return "";
+    }
+
+    get canSubmit() {
+        return !this.state.saving && !this.validationError;
+    }
+
     get internalHint() {
         if (this.state.accessInternal === "edit") {
             return _t("Can modify, delete, and rename.");
@@ -152,6 +160,9 @@ export class DocumentsShareDialog extends Component {
     }
 
     async submitInvites() {
+        if (this.validationError) {
+            return;
+        }
         if (!this.state.selectedInviteIds.length) {
             this.state.mode = "manage";
             return;
@@ -179,6 +190,9 @@ export class DocumentsShareDialog extends Component {
     }
 
     async saveChanges() {
+        if (this.validationError) {
+            return;
+        }
         this.state.saving = true;
         const partners = {};
         const groups = {};

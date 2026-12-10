@@ -38,6 +38,7 @@ export class AbstractSpreadsheetAction extends Component {
 
     // Subclasses override resModel and optional capability flags
     resModel = "";
+    threadField = "";
     breadcrumbLabel = _t("Spreadsheets");
 
     setup() {
@@ -55,6 +56,7 @@ export class AbstractSpreadsheetAction extends Component {
             isSynced: true,
             loadFailed: false,
             isPublished: true,
+            isFavorited: false,
         });
 
         this.spreadsheetId = this._resolveSpreadsheetId();
@@ -172,6 +174,7 @@ export class AbstractSpreadsheetAction extends Component {
                 spreadsheetAction: this,
                 resModel: this.resModel,
                 resId: this.spreadsheetId,
+                threadField: this.threadField || "",
                 userLocale: serverData.user_locale,
             },
         };
@@ -361,6 +364,14 @@ export class AbstractSpreadsheetAction extends Component {
 
     get supportsShare() {
         return false;
+    }
+
+    get showFavoriteToggle() {
+        return false;
+    }
+
+    async toggleFavoriteSpreadsheet() {
+        // Hook overridden by workbook hubs supporting starred records
     }
 
     async onRenameSpreadsheet(newName) {

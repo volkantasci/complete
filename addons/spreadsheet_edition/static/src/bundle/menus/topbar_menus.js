@@ -94,7 +94,7 @@ menuBarRegistry
     })
     .addChild("version_history", ["file"], {
         name: _t("See version history"),
-        sequence: 60,
+        sequence: 90,
         separator: true,
         isVisible: (env) => isInternalEditor(env) && !env.isSmall,
         execute: (env) => getHost(env).openVersionHistory(),
@@ -102,7 +102,7 @@ menuBarRegistry
     })
     .addChild("take_snapshot", ["file"], {
         name: _t("Snapshot"),
-        sequence: 65,
+        sequence: 95,
         isVisible(env) {
             return (
                 isInternalEditor(env) &&

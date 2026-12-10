@@ -1,0 +1,31 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="spreadsheet_contributor_view_list">
+        <field name="name">spreadsheet.contributor.list.view</field>
+        <field eval="'spreadsheet.contributor'" name="model"/>
+        <field name="arch" type="xml">
+            <list string="Spreadsheet Contributors" create="0" edit="0">
+                <field name="document_id"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="last_update_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="spreadsheet_contributor_action">
+        <field name="name">Contributors</field>
+        <field name="res_model">spreadsheet.contributor</field>
+        <field name="view_mode">list</field>
+        <field ref="spreadsheet_contributor_view_list" name="view_id"/>
+    </record>
+
+    <menuitem
+        id="menu_technical_spreadsheet_contributor"
+        name="Contributors"
+        parent="spreadsheet_edition.menu_spreadsheet_technical_root"
+        action="spreadsheet_contributor_action"
+        sequence="20"
+        groups="base.group_system"
+    />
+</odoo>

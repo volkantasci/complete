@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="documents_spreadsheet.AbstractSpreadsheetActionTrash"
+        t-inherit="spreadsheet_edition.AbstractSpreadsheetAction"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//div[hasclass('o_sp_above_grid_slot')]" position="replace">
+            <div t-if="this.state.isArchived" class="o_ds_trash_banner" role="status">
+                <span class="o_ds_trash_left">
+                    <i class="oi" data-icon="delete"/>
+                    <span>File is in trash</span>
+                </span>
+                <span class="o_ds_trash_msg" t-out="this.trashCountdownText"/>
+                <button
+                    t-if="this.state.canUnarchive"
+                    type="button"
+                    class="o_ds_restore_link"
+                    t-on-click="() => this.restoreFromTrash()"
+                >
+                    Take out of trash
+                </button>
+            </div>
+        </xpath>
+    </t>
+</templates>
