@@ -45,16 +45,41 @@ class CwmSyncCase(CwmHostCase):
     def tile_xmlids(self):
         return self.js(f"{TILES}.map((a) => a.dataset.menuXmlid)")
 
+    def _non_navbar_tile_xmlids(self):
+        excluded = {
+            'mrp_workorder.menu_mrp_workorder_root',
+            'stock_barcode.stock_barcode_menu',
+        }
+        fs_refs = {
+            f'{model},{rec_id}'
+            for model in ('ir.actions.client', 'ir.actions.act_window')
+            for rec_id in self.env[model].sudo().search([('target', '=', 'fullscreen')]).ids
+        }
+        menu_tree = self.env['ir.ui.menu'].with_user(self.admin).load_menus(False)
+        for root_id in menu_tree['root']['children']:
+            node = menu_tree.get(root_id) or {}
+            ref = f"{node.get('actionModel')},{node.get('actionID')}"
+            if ref in fs_refs and node.get('xmlid'):
+                excluded.add(node['xmlid'])
+        return sorted(excluded)
+
     def draggable_tile_xmlid(self):
-        """Return the last tile currently inside the viewport so press-and-hold drag
-        from it to tiles[0] stays within Chrome's hit-testable area even with many apps."""
+        """Return the last visible tile inside the viewport that renders a standard navbar
+        action so press-and-hold drag to tiles[0] stays hit-testable and back_home() works."""
+        excluded = json.dumps(self._non_navbar_tile_xmlids())
         return self.js(f"""(() => {{
+            const excluded = new Set({excluded});
             const tiles = {TILES};
+            const first = tiles[0]?.dataset.menuXmlid;
             const visible = tiles.filter((a) => {{
                 const r = a.getBoundingClientRect();
                 return r.top >= 0 && r.bottom <= window.innerHeight && r.width > 0;
             }});
-            return (visible.length >= 2 ? visible : tiles).at(-1)?.dataset.menuXmlid || null;
+            const pool = visible.length >= 2 ? visible : tiles;
+            const eligible = pool.filter(
+                (a) => a.dataset.menuXmlid !== first && !excluded.has(a.dataset.menuXmlid)
+            );
+            return (eligible.length ? eligible : pool).at(-1)?.dataset.menuXmlid || null;
         }})()""")
 
     def app_lists(self):
