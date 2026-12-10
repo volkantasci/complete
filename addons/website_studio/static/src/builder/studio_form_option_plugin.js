@@ -2,152 +2,166 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { BuilderAction } from "@html_builder/core/builder_action";
-import { Plugin } from "@html_editor/plugin";
+import { BuilderAction as BaseBuilderAction } from "@html_builder/core/builder_action";
+import { Plugin as BaseEditorPlugin } from "@html_editor/plugin";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { SelectCreateDialog } from "@web/views/view_dialogs/select_create_dialog";
 import { getModelName } from "@website/builder/plugins/form/utils";
 
-export class StudioMoreModelsAction extends BuilderAction {
-    static id = "studioMoreModels";
-    static dependencies = ["websiteFormOption", "studioFormOption"];
+const WEB_FORM_DEP = "websiteFormOption";
+const STUDIO_OPT_ID = "studioFormOption";
+const MORE_ACTION_ID = "studioMoreModels";
+const ACCESS_ACTION_ID = "studioToggleFormAccess";
+const SHARED_DEPS = [WEB_FORM_DEP, STUDIO_OPT_ID];
+const MODEL_FIELDS = [
+    "id",
+    "name",
+    "model",
+    "website_form_label",
+    "website_form_access",
+    "website_form_key",
+];
+const PICKER_LIST_XMLID = "website_studio.select_simple_ir_model";
+
+function normalizeStudioFormEntry(meta) {
+    const label = meta.website_form_label || _t("Create %s", meta.name || meta.model);
+    const key = meta.website_form_key || `website_studio.${meta.model}`;
+    return {
+        ...meta,
+        website_form_label: label,
+        website_form_key: key,
+    };
+}
+
+function openConcreteModelPicker(dialogService, allowedIds) {
+    return new Promise((resolve) => {
+        dialogService.add(
+            SelectCreateDialog,
+            {
+                title: _t("Choose Target Model"),
+                resModel: "ir.model",
+                multiSelect: false,
+                noCreate: true,
+                domain: [
+                    ["transient", "=", false],
+                    ["id", "in", allowedIds],
+                ],
+                context: { list_view_ref: PICKER_LIST_XMLID },
+                onSelected: (selected) => resolve(selected[0] || false),
+            },
+            { onClose: () => resolve(false) }
+        );
+    });
+}
+
+function findCachedFormModel(deps, targetEl) {
+    const techName = getModelName(targetEl);
+    const items = deps[WEB_FORM_DEP].getModelsCache(targetEl) || [];
+    return items.find((entry) => entry.model === techName) || null;
+}
+
+export class StudioMoreModelsAction extends BaseBuilderAction {
+    static id = MORE_ACTION_ID;
+    static dependencies = SHARED_DEPS;
 
     async load() {
-        const concreteIds = await rpc("/website_studio/get_selectable_model_ids", {});
-        const pickedId = await new Promise((resolve) => {
-            this.services.dialog.add(
-                SelectCreateDialog,
-                {
-                    title: _t("Choose Target Model"),
-                    resModel: "ir.model",
-                    multiSelect: false,
-                    noCreate: true,
-                    domain: [
-                        ["transient", "=", false],
-                        ["id", "in", concreteIds || []],
-                    ],
-                    context: {
-                        list_view_ref: "website_studio.select_simple_ir_model",
-                    },
-                    onSelected: (ids) => resolve(ids[0] || false),
-                },
-                { onClose: () => resolve(false) }
-            );
-        });
-        if (!pickedId) {
+        const concreteIds = (await rpc("/website_studio/get_selectable_model_ids", {})) || [];
+        const chosenId = await openConcreteModelPicker(this.services.dialog, concreteIds);
+        if (!chosenId) {
             return null;
         }
-        const [record] = await this.services.orm.read("ir.model", [pickedId], [
-            "id",
-            "name",
-            "model",
-            "website_form_label",
-            "website_form_access",
-            "website_form_key",
-        ]);
-        if (!record) {
+        const rows = await this.services.orm.read("ir.model", [chosenId], MODEL_FIELDS);
+        if (!rows.length) {
             return null;
         }
-        if (!record.website_form_label) {
-            record.website_form_label = _t("Create %s", record.name);
-        }
-        if (!record.website_form_key) {
-            record.website_form_key = `website_studio.${record.model}`;
-        }
-        record.website_form_access = true;
-        return { modelRecord: record };
+        const prepared = { ...normalizeStudioFormEntry(rows[0]), website_form_access: true };
+        return { modelRecord: prepared };
     }
 
-    async apply({ editingElement: formEl, loadResult }) {
-        const record = loadResult?.modelRecord;
-        if (!record) {
+    async apply({ editingElement: targetForm, loadResult }) {
+        const picked = loadResult?.modelRecord;
+        if (!picked) {
             return;
         }
-        this.dependencies.studioFormOption.stageModelUpdate(record);
-        const cached = this.dependencies.websiteFormOption.getModelsCache(formEl) || [];
-        const existing = cached.find((m) => m.id === record.id);
-        if (existing) {
-            Object.assign(existing, record);
+        const studioOpt = this.dependencies[STUDIO_OPT_ID];
+        const formOpt = this.dependencies[WEB_FORM_DEP];
+        studioOpt.stageModelUpdate(picked);
+        const list = formOpt.getModelsCache(targetForm) || [];
+        const match = list.find((item) => item.id === picked.id);
+        if (match) {
+            Object.assign(match, picked);
         } else {
-            cached.push(record);
+            list.push(picked);
         }
-        const formInfo = await this.dependencies.websiteFormOption.prepareFormModel(formEl, record);
-        await this.dependencies.websiteFormOption.applyFormModel(
-            formEl,
-            record,
-            record.id,
-            formInfo
-        );
+        const schema = await formOpt.prepareFormModel(targetForm, picked);
+        await formOpt.applyFormModel(targetForm, picked, picked.id, schema);
     }
 }
 
-export class StudioToggleFormAccessAction extends BuilderAction {
-    static id = "studioToggleFormAccess";
-    static dependencies = ["websiteFormOption", "studioFormOption"];
+export class StudioToggleFormAccessAction extends BaseBuilderAction {
+    static id = ACCESS_ACTION_ID;
+    static dependencies = SHARED_DEPS;
 
-    isApplied({ editingElement: formEl }) {
-        const modelName = getModelName(formEl);
-        const pending = this.dependencies.studioFormOption.getPendingUpdate(modelName);
-        if (pending && "website_form_access" in pending) {
-            return Boolean(pending.website_form_access);
+    isApplied({ editingElement: targetForm }) {
+        const techName = getModelName(targetForm);
+        const staged = this.dependencies[STUDIO_OPT_ID].getPendingUpdate(techName);
+        if (staged && Object.hasOwn(staged, "website_form_access")) {
+            return Boolean(staged.website_form_access);
         }
-        const cached = this.dependencies.websiteFormOption.getModelsCache(formEl) || [];
-        const active = cached.find((m) => m.model === modelName);
-        return Boolean(active?.website_form_access);
+        const current = findCachedFormModel(this.dependencies, targetForm);
+        return Boolean(current?.website_form_access);
     }
 
-    apply({ editingElement: formEl }) {
-        const modelName = getModelName(formEl);
-        const cached = this.dependencies.websiteFormOption.getModelsCache(formEl) || [];
-        const active = cached.find((m) => m.model === modelName);
-        if (!active) {
+    apply({ editingElement: targetForm }) {
+        const current = findCachedFormModel(this.dependencies, targetForm);
+        if (!current) {
             return;
         }
-        const nextVal = !this.isApplied({ editingElement: formEl });
-        active.website_form_access = nextVal;
-        this.dependencies.studioFormOption.stageModelUpdate({
-            id: active.id,
-            model: active.model,
-            website_form_access: nextVal,
-            website_form_label: active.website_form_label || _t("Create %s", active.name || active.model),
-            website_form_key: active.website_form_key || `website_studio.${active.model}`,
+        const enabled = !this.isApplied({ editingElement: targetForm });
+        current.website_form_access = enabled;
+        const normalized = normalizeStudioFormEntry(current);
+        this.dependencies[STUDIO_OPT_ID].stageModelUpdate({
+            id: current.id,
+            model: current.model,
+            website_form_access: enabled,
+            website_form_label: normalized.website_form_label,
+            website_form_key: normalized.website_form_key,
         });
     }
 }
 
-export class StudioFormOptionPlugin extends Plugin {
-    static id = "studioFormOption";
-    static dependencies = ["websiteFormOption"];
+export class StudioFormOptionPlugin extends BaseEditorPlugin {
+    static id = STUDIO_OPT_ID;
+    static dependencies = [WEB_FORM_DEP];
     static shared = ["stageModelUpdate", "getPendingUpdate"];
 
     setup() {
-        this.pendingModels = new Map();
+        this.queuedWrites = new Map();
     }
 
-    stageModelUpdate(record) {
-        if (record?.model && record?.id) {
-            this.pendingModels.set(record.model, { ...record });
+    stageModelUpdate(meta) {
+        if (meta?.model && meta?.id) {
+            this.queuedWrites.set(meta.model, { ...meta });
         }
     }
 
-    getPendingUpdate(modelName) {
-        return this.pendingModels.get(modelName) || null;
+    getPendingUpdate(techName) {
+        return this.queuedWrites.get(techName) || null;
     }
 
     async persistPendingModels() {
-        for (const [, entry] of this.pendingModels.entries()) {
-            const vals = {
-                website_form_access: Boolean(entry.website_form_access),
-                website_form_key: entry.website_form_key || `website_studio.${entry.model}`,
+        for (const item of this.queuedWrites.values()) {
+            const normalized = normalizeStudioFormEntry(item);
+            const payload = {
+                website_form_access: Boolean(item.website_form_access),
+                website_form_key: normalized.website_form_key,
+                website_form_label: normalized.website_form_label,
             };
-            if (entry.website_form_label) {
-                vals.website_form_label = entry.website_form_label;
-            }
-            await this.services.orm.write("ir.model", [entry.id], vals);
+            await this.services.orm.write("ir.model", [item.id], payload);
         }
-        this.pendingModels.clear();
+        this.queuedWrites.clear();
     }
 
     resources = {
@@ -159,4 +173,5 @@ export class StudioFormOptionPlugin extends Plugin {
     };
 }
 
-registry.category("website-plugins").add(StudioFormOptionPlugin.id, StudioFormOptionPlugin);
+const websitePluginReg = registry.category("website-plugins");
+websitePluginReg.add(STUDIO_OPT_ID, StudioFormOptionPlugin);

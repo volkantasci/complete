@@ -2,10 +2,13 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from . import models, report
 
+TEAM_MODEL = "helpdesk.team"
 
-def _create_livechat_channel(env):
-    """Ensure every Live Chat-enabled Helpdesk team owns a corresponding channel and sync group."""
-    teams = env["helpdesk.team"].sudo().search([("use_website_helpdesk_livechat", "=", True)])
-    if teams:
-        teams._create_livechat_channel()
-    env["helpdesk.team"].sudo()._check_website_helpdesk_livechat_group()
+
+def _init_helpdesk_livechat_bridge(env):
+    """Bootstrap live chat channels for opted-in support teams and refresh access group sync."""
+    team_rs = env[TEAM_MODEL].sudo()
+    opted_in = team_rs.search([("use_website_helpdesk_livechat", "=", True)])
+    if opted_in:
+        opted_in._create_livechat_channel()
+    team_rs._check_website_helpdesk_livechat_group()

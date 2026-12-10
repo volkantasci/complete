@@ -1,30 +1,18 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.ui.view" id="helpdesk_team_view_form_livechat_bridge">
-        <field name="name" eval="'helpdesk.team.form.livechat.bridge'"/>
-        <field name="model" eval="'helpdesk.team'"/>
-        <field ref="helpdesk.helpdesk_team_view_form" name="inherit_id"/>
+    <record id="helpdesk_team_view_form_livechat_bridge" model="ir.ui.view">
+        <field name="name">helpdesk.team.form.livechat.bridge</field>
+        <field name="model">helpdesk.team</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_team_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@id='livechat_channel_links']" position="inside">
-                <div class="d-flex flex-column align-items-start gap-1">
-                    <button
-                        type="object"
-                        name="action_view_channel"
-                        string="Configure Live Chat Channel"
-                        icon="arrow_forward"
-                        class="btn btn-link px-0 py-0"
-                    />
-                    <button
-                        type="action"
-                        name="%(im_livechat.chatbot_script_action)d"
-                        string="Configure Chatbots"
-                        icon="arrow_forward"
-                        class="btn btn-link px-0 py-0"
-                    />
+                <div class="o_whl_team_links d-flex flex-column align-items-start gap-1">
+                    <button class="btn btn-link px-0 py-0" icon="arrow_forward" name="action_view_channel" string="Configure Live Chat Channel" type="object"/>
+                    <button class="btn btn-link px-0 py-0" icon="arrow_forward" name="%(im_livechat.chatbot_script_action)d" string="Configure Chatbots" type="action"/>
                 </div>
-                <div class="mt-2 small text-muted d-flex align-items-start gap-1">
-                    <i class="oi mt-1" data-icon="lightbulb" aria-hidden="true"/>
+                <div class="o_whl_cmd_hint mt-2 small text-muted d-flex align-items-start gap-1">
+                    <i class="oi mt-1" data-icon="lightbulb" title="Available chat slash commands" aria-hidden="true"/>
                     <div>
                         <div>Enter <strong>/ticket</strong> to log a new support ticket</div>
                         <div>Enter <strong>/search_tickets</strong> to look up existing tickets</div>
@@ -34,69 +22,49 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="helpdesk_ticket_view_form_livechat_bridge">
-        <field name="name" eval="'helpdesk.ticket.form.livechat.bridge'"/>
-        <field name="model" eval="'helpdesk.ticket'"/>
-        <field ref="helpdesk.helpdesk_ticket_view_form" name="inherit_id"/>
+    <record id="helpdesk_ticket_view_form_livechat_bridge" model="ir.ui.view">
+        <field name="name">helpdesk.ticket.form.livechat.bridge</field>
+        <field name="model">helpdesk.ticket</field>
+        <field name="inherit_id" ref="helpdesk.helpdesk_ticket_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <field name="origin_channel_id" invisible="1"/>
-                <button
-                    type="object"
-                    name="action_open_livechat"
-                    string="View Live Chat"
-                    icon="chat"
-                    class="oe_stat_button"
-                    groups="helpdesk.group_helpdesk_user"
-                    invisible="not origin_channel_id"
-                />
+                <button class="oe_stat_button" groups="helpdesk.group_helpdesk_user" icon="chat" invisible="not origin_channel_id" name="action_open_livechat" string="View Live Chat" type="object"/>
             </xpath>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="chatbot_script_view_form_helpdesk_bridge">
-        <field name="name" eval="'chatbot.script.form.helpdesk.bridge'"/>
-        <field name="model" eval="'chatbot.script'"/>
-        <field ref="im_livechat.chatbot_script_view_form" name="inherit_id"/>
+    <record id="chatbot_script_view_form_helpdesk_bridge" model="ir.ui.view">
+        <field name="name">chatbot.script.form.helpdesk.bridge</field>
+        <field name="model">chatbot.script</field>
+        <field name="inherit_id" ref="im_livechat.chatbot_script_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button
-                    type="object"
-                    name="action_view_tickets"
-                    icon="support"
-                    class="oe_stat_button"
-                    groups="helpdesk.group_helpdesk_user"
-                    invisible="ticket_count == 0"
-                >
-                    <field name="ticket_count" widget="statinfo" string="Tickets"/>
+                <button class="oe_stat_button" groups="helpdesk.group_helpdesk_user" icon="support" invisible="ticket_count == 0" name="action_view_tickets" type="object">
+                    <field name="ticket_count" string="Tickets" widget="statinfo"/>
                 </button>
             </xpath>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="chatbot_script_step_view_form_helpdesk_bridge">
-        <field name="name" eval="'chatbot.script.step.form.helpdesk.bridge'"/>
-        <field name="model" eval="'chatbot.script.step'"/>
-        <field ref="im_livechat.chatbot_script_step_view_form" name="inherit_id"/>
+    <record id="chatbot_script_step_view_form_helpdesk_bridge" model="ir.ui.view">
+        <field name="name">chatbot.script.step.form.helpdesk.bridge</field>
+        <field name="model">chatbot.script.step</field>
+        <field name="inherit_id" ref="im_livechat.chatbot_script_step_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='step_type']" position="after">
-                <field
-                    name="helpdesk_team_id"
-                    invisible="step_type != 'create_ticket'"
-                    required="step_type == 'create_ticket'"
-                    options="{'no_create': True}"
-                />
+                <field invisible="step_type != 'create_ticket'" name="helpdesk_team_id" options="{'no_create': True}" required="step_type == 'create_ticket'"/>
             </xpath>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="discuss_channel_view_form_helpdesk_bridge">
-        <field name="name" eval="'discuss.channel.form.helpdesk.bridge'"/>
-        <field name="model" eval="'discuss.channel'"/>
-        <field ref="mail.discuss_channel_view_form" name="inherit_id"/>
+    <record id="discuss_channel_view_form_helpdesk_bridge" model="ir.ui.view">
+        <field name="name">discuss.channel.form.helpdesk.bridge</field>
+        <field name="model">discuss.channel</field>
+        <field name="inherit_id" ref="mail.discuss_channel_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//page[@name='extra_info']" position="inside">
-                <group string="Helpdesk" groups="helpdesk.group_helpdesk_user">
+                <group groups="helpdesk.group_helpdesk_user" string="Helpdesk">
                     <field name="has_helpdesk_ticket" readonly="1"/>
                     <field name="ticket_ids" readonly="1"/>
                 </group>
@@ -104,12 +72,5 @@
         </field>
     </record>
 
-    <menuitem
-        id="chatbot_config"
-        name="Chatbots"
-        parent="helpdesk.helpdesk_menu_config"
-        action="im_livechat.chatbot_script_action"
-        groups="website_helpdesk_livechat.group_use_website_helpdesk_livechat"
-        sequence="18"
-    />
+    <menuitem action="im_livechat.chatbot_script_action" groups="website_helpdesk_livechat.group_use_website_helpdesk_livechat" id="chatbot_config" name="Chatbots" parent="helpdesk.helpdesk_menu_config" sequence="18"/>
 </odoo>

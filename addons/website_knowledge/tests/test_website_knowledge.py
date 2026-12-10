@@ -60,3 +60,59 @@ class TestWebsiteKnowledge(HttpCase):
         root.write({"website_published": False})
         self.assertFalse(child.website_published)
         self.assertFalse(grandchild.website_published)
+
+    def _call_portal_counters(self):
+        resp = self.url_open(
+            "/my/counters",
+            data=json.dumps(
+                {
+                    "jsonrpc": "2.0",
+                    "method": "call",
+                    "params": {"counters": {"knowledge_count": "data"}},
+                    "id": 2,
+                }
+            ),
+            headers={"Content-Type": "application/json"},
+        )
+        self.assertEqual(resp.status_code, 200)
+        return json.loads(resp.text)["result"]
+
+    def test_portal_counter_excludes_web_only_articles(self):
+        portal_group = self.env.ref("base.group_portal")
+        portal_user = self.env["res.users"].create(
+            {
+                "name": "Portal Reader",
+                "login": "portal_reader_wk_test",
+                "password": "portal_reader_wk_test",
+                "email": "portal_reader_wk@example.test",
+                "group_ids": [(6, 0, [portal_group.id])],
+            }
+        )
+        Article = self.env["knowledge.article"]
+        Article.create(
+            {
+                "name": "Public FAQ Only",
+                "body": "<p>Visible on web without direct invitation</p>",
+                "website_published": True,
+                "internal_permission": "write",
+            }
+        )
+        self.authenticate(portal_user.login, portal_user.login)
+        before = self._call_portal_counters()
+        self.assertEqual(before.get("knowledge_count"), 0)
+
+        Article.create(
+            {
+                "name": "Direct Portal Memo",
+                "body": "<p>Shared directly with portal member</p>",
+                "website_published": False,
+                "category": "private",
+                "internal_permission": "none",
+                "article_member_ids": [
+                    (0, 0, {"partner_id": self.env.user.partner_id.id, "permission": "write"}),
+                    (0, 0, {"partner_id": portal_user.partner_id.id, "permission": "read"}),
+                ],
+            }
+        )
+        after = self._call_portal_counters()
+        self.assertGreaterEqual(after.get("knowledge_count", 0), 1)

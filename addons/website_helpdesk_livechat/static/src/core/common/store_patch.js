@@ -5,10 +5,14 @@
 import { Store } from "@mail/core/common/store_service";
 import { patch } from "@web/core/utils/patch";
 
+const INITIAL_STORE_FLAGS = Object.freeze({
+    helpdesk_livechat_active: false,
+    has_access_create_ticket: false,
+});
+
 patch(Store.prototype, {
-    setup() {
-        super.setup(...arguments);
-        this.helpdesk_livechat_active = false;
-        this.has_access_create_ticket = false;
+    setup(...args) {
+        super.setup(...args);
+        Object.assign(this, INITIAL_STORE_FLAGS);
     },
 });

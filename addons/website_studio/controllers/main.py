@@ -36,7 +36,10 @@ def _route_url_exists(url, website):
         return False
 
 
-class WebsiteStudioController(http.Controller):
+PAGES_RPC_ROUTE = "/website_studio/get_website_pages"
+
+
+class StudioPagesBridgeController(http.Controller):
     @http.route("/website_studio/get_model_flags", type="jsonrpc", auth="user")
     def get_model_flags(self, res_model):
         model_cls = request.env.registry.get(res_model)
@@ -220,7 +223,7 @@ class WebsiteStudioController(http.Controller):
             for p in pages
         ]
 
-    @http.route("/website_studio/get_website_pages", type="jsonrpc", auth="user")
+    @http.route(PAGES_RPC_ROUTE, type="jsonrpc", auth="user")
     def get_website_pages(self, res_model):
         _assert_studio_manager()
         pages = (

@@ -1,21 +1,10 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
-    <t
-        t-name="website_helpdesk_livechat.LivechatChannelInfoList"
-        t-inherit="im_livechat.LivechatChannelInfoList"
-        t-inherit-mode="extension"
-    >
+    <t t-inherit="im_livechat.LivechatChannelInfoList" t-inherit-mode="extension" t-name="website_helpdesk_livechat.LivechatChannelInfoList">
         <xpath expr="//t[@t-name='extra_infos']" position="inside">
-            <t t-set="ticket_section_title">Open tickets</t>
-            <t
-                t-call="im_livechat.LivechatChannelInfoList.info_links"
-                templateParams="{
-                    'title': ticket_section_title,
-                    'info_records': this.props.thread.channel.livechatVisitorMember?.partner_id?.helpdesk_tickets,
-                    'model': 'helpdesk.ticket',
-                }"
-            />
+            <t t-set="visitorPartner" t-value="this.props.thread.channel.livechatVisitorMember and this.props.thread.channel.livechatVisitorMember.partner_id"/>
+            <t t-call="im_livechat.LivechatChannelInfoList.info_links" templateParams="{'title': 'Open tickets', 'info_records': visitorPartner and visitorPartner.helpdesk_tickets, 'model': 'helpdesk.ticket'}"/>
         </xpath>
     </t>
 </templates>

@@ -2,16 +2,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Record } from "@mail/model/export";
+import { Record as MailRecord } from "@mail/model/export";
 
-export class HelpdeskTicket extends Record {
-    static _name = "helpdesk.ticket";
+const TICKET_RECORD_MODEL = "helpdesk.ticket";
+
+export class SupportTicketItem extends MailRecord {
     static id = "id";
+    static _name = TICKET_RECORD_MODEL;
 
-    /** @type {number} */
-    id;
-    /** @type {string} */
-    name;
+    id = undefined;
+    name = "";
 }
 
-HelpdeskTicket.register();
+SupportTicketItem.register();
