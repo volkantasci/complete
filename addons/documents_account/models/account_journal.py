@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, models
 
+_DOC_MODEL = "documents.document"
+
 _JOURNAL_SUBFOLDER_META = {
     "general": ("Miscellaneous", 10, ["documents_account.ir_actions_server_create_misc_entry"]),
     "purchase": (
@@ -29,11 +31,11 @@ _JOURNAL_SUBFOLDER_META = {
 class HubAccountJournal(models.Model):
     _inherit = "account.journal"
 
-    def _documents_configure_sync(self):
+    def _documents_configure_sync(self) -> None:
         """Ensure folder, tag, mapping rule, and pinned server actions exist for each journal."""
         Setting = self.env["documents.account.folder.setting"].sudo()
         Doc = (
-            self.env["documents.document"]
+            self.env[_DOC_MODEL]
             .sudo()
             .with_context(
                 documents_skip_audit=True,
@@ -104,7 +106,7 @@ class HubAccountJournal(models.Model):
         journals._documents_configure_sync()
         return journals
 
-    def create_document_from_attachment(self, attachment_ids=None):
+    def create_document_from_attachment(self, attachment_ids=None) -> object:
         action = super().create_document_from_attachment(attachment_ids=attachment_ids)
         active_doc_ids = self.env.context.get("documents_active_ids") or []
         if len(active_doc_ids) > 1 and isinstance(action, dict):

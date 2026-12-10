@@ -3,7 +3,7 @@
 <odoo>
     <record model="ir.ui.view" id="res_config_settings_view_form_documents_recruitment">
         <field name="name">complete.res.config.settings.documents.recruitment</field>
-        <field name="model">res.config.settings</field>
+        <field eval="'res.config.settings'" name="model"/>
         <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
         <field eval="30" name="priority"/>
         <field name="arch" type="xml">
@@ -14,8 +14,8 @@
                     company_dependent="1"
                     help="Gather candidate resumes and job opening files automatically inside Documents."
                 >
-                    <field name="documents_recruitment_settings"/>
-                    <div class="content-group" invisible="not documents_recruitment_settings">
+                    <field widget="boolean" name="documents_recruitment_settings"/>
+                    <div invisible="not documents_recruitment_settings" class="content-group">
                         <div class="row mt8">
                             <label string="Folder" for="recruitment_folder_id" class="col-lg-3 o_light_label"/>
                             <field name="recruitment_folder_id" required="documents_recruitment_settings"/>

@@ -1,19 +1,22 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 
 class HubAccountCompany(models.Model):
     _inherit = "res.company"
 
-    account_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    account_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Accounting Folder",
         check_company=True,
         compute="_compute_account_folder_id",
         store=True,
         readonly=False,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
     )
 
     @api.depends()
@@ -31,7 +34,7 @@ class HubAccountCompany(models.Model):
 class HubAccountConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    account_folder_id = fields.Many2one(
+    account_folder_id = of.Many2one(
         related="company_id.account_folder_id",
         readonly=False,
         string="Folder",

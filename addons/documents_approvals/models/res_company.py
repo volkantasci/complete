@@ -1,25 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 
 class HubApprovalsCompany(models.Model):
     _inherit = "res.company"
 
-    documents_approvals_settings = fields.Boolean(
+    documents_approvals_settings = of.Boolean(
         string="Centralize Approvals Files",
         default=True,
     )
-    approvals_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    approvals_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Approvals Workspace",
         check_company=True,
         compute="_compute_approvals_folder_id",
         store=True,
         readonly=False,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
     )
-    approvals_tag_ids = fields.Many2many(
+    approvals_tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="approvals_tags_rel",
         column1="company_id",
@@ -49,17 +52,17 @@ class HubApprovalsCompany(models.Model):
 class HubApprovalsConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    documents_approvals_settings = fields.Boolean(
+    documents_approvals_settings = of.Boolean(
         related="company_id.documents_approvals_settings",
         readonly=False,
         string="Approvals",
     )
-    approvals_folder_id = fields.Many2one(
+    approvals_folder_id = of.Many2one(
         related="company_id.approvals_folder_id",
         readonly=False,
         string="Approvals Documents Folder",
     )
-    approvals_tag_ids = fields.Many2many(
+    approvals_tag_ids = of.Many2many(
         related="company_id.approvals_tag_ids",
         readonly=False,
         string="Approvals Documents Tags",

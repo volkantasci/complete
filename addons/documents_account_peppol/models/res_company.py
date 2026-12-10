@@ -1,6 +1,9 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 _RECEPTION_MODE_CHOICES = [
     ("journal", "Receive as Bills"),
@@ -11,22 +14,22 @@ _RECEPTION_MODE_CHOICES = [
 class HubPeppolCompany(models.Model):
     _inherit = "res.company"
 
-    peppol_reception_mode = fields.Selection(
+    peppol_reception_mode = of.Selection(
         selection=_RECEPTION_MODE_CHOICES,
         string="Peppol Reception Mode",
         default="journal",
         required=True,
     )
-    documents_account_peppol_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    documents_account_peppol_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Document Folder",
         check_company=True,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
         default=lambda self: self.env.ref(
             "documents.document_finance_folder", raise_if_not_found=False
         ),
     )
-    documents_account_peppol_tag_ids = fields.Many2many(
+    documents_account_peppol_tag_ids = of.Many2many(
         comodel_name="documents.tag",
         relation="company_peppol_document_tag_rel",
         column1="company_id",
@@ -47,17 +50,17 @@ class HubPeppolCompany(models.Model):
 class HubPeppolConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    peppol_reception_mode = fields.Selection(
+    peppol_reception_mode = of.Selection(
         related="company_id.peppol_reception_mode",
         readonly=False,
         string="Peppol Reception Mode",
     )
-    documents_account_peppol_folder_id = fields.Many2one(
+    documents_account_peppol_folder_id = of.Many2one(
         related="company_id.documents_account_peppol_folder_id",
         readonly=False,
         string="Document Folder",
     )
-    documents_account_peppol_tag_ids = fields.Many2many(
+    documents_account_peppol_tag_ids = of.Many2many(
         related="company_id.documents_account_peppol_tag_ids",
         readonly=False,
         string="Document Tags",

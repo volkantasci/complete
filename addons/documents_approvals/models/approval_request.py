@@ -1,13 +1,14 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import fields as of
+from odoo import models
 
 
 class HubApprovalRequest(models.Model):
     _name = "approval.request"
     _inherit = ["approval.request", "documents.mixin"]
 
-    documents_enabled = fields.Boolean(
+    documents_enabled = of.Boolean(
         related="company_id.documents_approvals_settings",
         string="Documents Sync Enabled",
     )
@@ -17,7 +18,7 @@ class HubApprovalRequest(models.Model):
         company = self.company_id or self.env.company
         return bool(company.documents_approvals_settings and company.approvals_folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         company = self.company_id or self.env.company
         return company.approvals_folder_id
 
@@ -25,10 +26,10 @@ class HubApprovalRequest(models.Model):
         company = self.company_id or self.env.company
         return company.approvals_tag_ids
 
-    def _get_document_owner(self):
+    def _get_document_owner(self) -> object:
         return self.env.user
 
-    def _get_document_partner(self):
+    def _get_document_partner(self) -> object:
         return self.request_owner_id.partner_id
 
     def _get_document_vals_access_rights(self) -> dict:
@@ -45,6 +46,7 @@ class HubApprovalRequest(models.Model):
     def action_get_attachment_view(self) -> dict:
         self.ensure_one()
         if (self.company_id or self.env.company).documents_approvals_settings:
-            return self.action_open_documents()
+            action_dict = self.action_open_documents()
+            return action_dict
         fallback = super().action_get_attachment_view()
         return fallback

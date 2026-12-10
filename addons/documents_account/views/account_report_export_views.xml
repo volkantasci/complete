@@ -3,7 +3,7 @@
 <odoo>
     <record model="ir.ui.view" id="view_account_reports_export_wizard_documents">
         <field name="name">complete.account.reports.export.wizard.documents</field>
-        <field name="model">account_reports.export.wizard</field>
+        <field eval="'account_reports.export.wizard'" name="model"/>
         <field ref="account_reports.view_account_reports_export_wizard_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="inside" expr="//group[@name='export_right_col']">

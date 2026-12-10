@@ -3,9 +3,11 @@
 from odoo import models
 from odoo.exceptions import UserError
 
+_DOC_MODEL = "documents.document"
+
 
 class HubRecruitmentDocument(models.Model):
-    _inherit = "documents.document"
+    _inherit = _DOC_MODEL
 
     def document_hr_recruitment_create_hr_applicant(self) -> dict:
         if any(rec.type != "binary" or rec.shortcut_document_id for rec in self):
@@ -26,7 +28,7 @@ class HubRecruitmentDocument(models.Model):
             att = doc.attachment_id
             if att:
                 has_external_link = bool(
-                    (att.res_model and att.res_model != "documents.document")
+                    (att.res_model and att.res_model != _DOC_MODEL)
                     or (doc.res_model and doc.res_id)
                 )
                 if has_external_link:

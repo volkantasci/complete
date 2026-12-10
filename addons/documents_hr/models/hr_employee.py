@@ -1,9 +1,12 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
 from odoo.exceptions import AccessError
 
 from .res_company import _ensure_group_edit_grant
+
+_DOC_MODEL = "documents.document"
 
 
 def _split_subfolder_names(raw_text: str | bool) -> list[str]:
@@ -25,14 +28,14 @@ class HubHrEmployee(models.Model):
 
     _documents_record_folder_field_name = "hr_employee_folder_id"
 
-    hr_employee_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    hr_employee_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Employee Documents Folder",
         copy=False,
         groups="base.group_system,hr.group_hr_user",
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
     )
-    document_count = fields.Integer(
+    document_count = of.Integer(
         string="Documents",
         compute="_compute_document_count",
         groups="hr.group_hr_user",
@@ -42,11 +45,7 @@ class HubHrEmployee(models.Model):
         return set()
 
     def _generate_employee_documents_folders(self) -> None:
-        Doc = (
-            self.env["documents.document"]
-            .sudo()
-            .with_context(documents_skip_audit=True, no_document=True)
-        )
+        Doc = self.env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True, no_document=True)
         for emp in self.sudo():
             company = emp.company_id or self.env.company
             if not company.documents_employee_folder_id:
@@ -81,11 +80,7 @@ class HubHrEmployee(models.Model):
             emp._generate_employee_documents_subfolders()
 
     def _generate_employee_documents_subfolders(self) -> None:
-        Doc = (
-            self.env["documents.document"]
-            .sudo()
-            .with_context(documents_skip_audit=True, no_document=True)
-        )
+        Doc = self.env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True, no_document=True)
         for emp in self.sudo():
             root = emp.hr_employee_folder_id
             if not root:
@@ -169,7 +164,7 @@ class HubHrEmployee(models.Model):
             )
             for eid, did in self.env.cr.fetchall():
                 subtree_doc_ids[eid].add(did)
-        Doc = self.env["documents.document"].sudo()
+        Doc = self.env[_DOC_MODEL].sudo()
         for emp in self.sudo():
             doc_ids = subtree_doc_ids[emp.id]
             for model_name, rec_ids in emp._get_linked_records().items():
@@ -200,10 +195,10 @@ class HubHrEmployee(models.Model):
             emp._generate_employee_documents_folders()
         return bool(emp.hr_employee_folder_id)
 
-    def _get_document_folder(self):
+    def _get_document_folder(self) -> object:
         return self.sudo().hr_employee_folder_id
 
-    def _get_document_partner(self):
+    def _get_document_partner(self) -> object:
         return self.sudo().work_contact_id
 
     def _get_document_vals_access_rights(self) -> dict:
@@ -238,7 +233,7 @@ class HubHrEmployee(models.Model):
         return {
             "type": "ir.actions.act_window",
             "name": emp_sudo.name,
-            "res_model": "documents.document",
+            "res_model": _DOC_MODEL,
             "view_mode": "kanban,list,activity",
             "views": [(False, "kanban"), (False, "list"), (False, "activity")],
             "domain": [("folder_id", "child_of", folder.id)] if folder else [],
@@ -274,7 +269,7 @@ class HubHrEmployee(models.Model):
 class HubHrEmployeePublic(models.Model):
     _inherit = "hr.employee.public"
 
-    document_count = fields.Integer(
+    document_count = of.Integer(
         string="Documents",
         compute="_compute_public_document_count",
     )

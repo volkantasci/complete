@@ -1,7 +1,10 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
 from odoo.exceptions import UserError, ValidationError
+
+_DOC_MODEL = "documents.document"
 
 _STATUS_TAG_SPECS = (
     ("documents_tag_draft", "Draft", 0),
@@ -36,9 +39,9 @@ class HubProjectDocumentTag(models.Model):
 
 
 class HubProjectDocument(models.Model):
-    _inherit = "documents.document"
+    _inherit = _DOC_MODEL
 
-    project_ids = fields.One2many(
+    project_ids = of.One2many(
         comodel_name="project.project",
         inverse_name="documents_folder_id",
         string="Linked Projects",
@@ -72,7 +75,7 @@ class HubProjectDocument(models.Model):
                 )
             )
 
-    def _get_no_unlink_domain(self):
+    def _get_no_unlink_domain(self) -> list:
         parent_dom = super()._get_no_unlink_domain()
         root = self._get_project_root_folder()
         clauses = [("project_ids", "!=", False)]
@@ -125,7 +128,7 @@ class HubProjectDocument(models.Model):
                     )
                 )
 
-    def _get_project_from_closest_ancestor(self):
+    def _get_project_from_closest_ancestor(self) -> object:
         self.ensure_one()
         cursor = self if self.type == "folder" else self.folder_id
         visited = set()
@@ -176,7 +179,7 @@ class HubProjectDocument(models.Model):
 class HubProjectAttachment(models.Model):
     _inherit = "ir.attachment"
 
-    def get_documents_operation_add_destination(self):
+    def get_documents_operation_add_destination(self) -> int | str:
         self.ensure_one()
         if self.res_model == "project.project" and self.res_id:
             proj = self.env["project.project"].sudo().browse(self.res_id).exists()

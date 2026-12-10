@@ -5,8 +5,11 @@ import binascii
 import xml.etree.ElementTree as ET
 from datetime import date
 
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
 from odoo.exceptions import AccessError, UserError
+
+_DOC_MODEL = "documents.document"
 
 _XML_PDF_TAGS = frozenset({"EmbeddedDocumentBinaryObject", "Attachment", "BinaryObject"})
 _MOVE_TYPE_TO_JOURNAL_TYPE = {
@@ -64,18 +67,14 @@ def _ensure_xmlid_folder(env, module: str, name: str, vals: dict):
         ("name", "=", vals["name"]),
         ("folder_id", "=", vals.get("folder_id") or False),
     ]
-    found = (
-        env["documents.document"].sudo().with_context(active_test=False).search(search_dom, limit=1)
-    )
+    found = env[_DOC_MODEL].sudo().with_context(active_test=False).search(search_dom, limit=1)
     if not found:
-        found = (
-            env["documents.document"].sudo().with_context(documents_skip_audit=True).create(vals)
-        )
+        found = env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True).create(vals)
     env["ir.model.data"].sudo().create(
         {
             "module": module,
             "name": name,
-            "model": "documents.document",
+            "model": _DOC_MODEL,
             "res_id": found.id,
             "noupdate": True,
         }
@@ -111,14 +110,14 @@ def _build_records_window_action(env, records, title: str) -> dict:
 
 
 class HubAccountDocument(models.Model):
-    _inherit = "documents.document"
+    _inherit = _DOC_MODEL
 
-    has_embedded_pdf = fields.Boolean(
+    has_embedded_pdf = of.Boolean(
         string="Contains Embedded PDF",
         compute="_compute_has_embedded_pdf",
         store=True,
     )
-    account_setting_ids = fields.One2many(
+    account_setting_ids = of.One2many(
         comodel_name="documents.account.folder.setting",
         inverse_name="folder_id",
         string="Journal Sync Rules",
@@ -204,7 +203,7 @@ class HubAccountDocument(models.Model):
             return ["|", ("company_id", "=", False), ("company_id", "in", allowed)]
         return [("company_id", "!=", False), ("company_id", "not in", allowed)]
 
-    def _get_child_document_default_company(self):
+    def _get_child_document_default_company(self) -> object:
         self.ensure_one()
         if self._is_parent_company_accounting_folder() and self.company_id != self.env.company:
             return self.env.company
@@ -246,12 +245,12 @@ class HubAccountDocument(models.Model):
         result = super().unlink()
         return result
 
-    def _get_no_unlink_domain(self):
+    def _get_no_unlink_domain(self) -> list:
         parent_dom = super()._get_no_unlink_domain()
         return ["|", ("account_setting_ids", "!=", False)] + list(parent_dom)
 
     @api.model
-    def _get_gc_clear_bin_domain(self):
+    def _get_gc_clear_bin_domain(self) -> list:
         base_dom = list(super()._get_gc_clear_bin_domain())
         sync_folder_ids = (
             self.env["documents.account.folder.setting"].sudo().search([]).mapped("folder_id").ids
@@ -261,7 +260,7 @@ class HubAccountDocument(models.Model):
         return base_dom
 
     @api.model
-    def _get_base_server_actions_domain(self):
+    def _get_base_server_actions_domain(self) -> list:
         base_dom = list(super()._get_base_server_actions_domain())
         base_dom.extend(
             [
@@ -273,7 +272,7 @@ class HubAccountDocument(models.Model):
         return base_dom
 
     @api.model
-    def _ensure_account_documents_exist(self):
+    def _ensure_account_documents_exist(self) -> None:
         """Ensure Finance root folder plus Taxes, Annual Closing, and current-year folders exist."""
         finance = self.env.ref("documents.document_finance_folder", raise_if_not_found=False)
         if not finance or not finance.exists():
@@ -295,7 +294,7 @@ class HubAccountDocument(models.Model):
                 {
                     "module": "documents_account",
                     "name": "document_finance_folder",
-                    "model": "documents.document",
+                    "model": _DOC_MODEL,
                     "res_id": finance.id,
                     "noupdate": True,
                 }

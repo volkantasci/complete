@@ -12,14 +12,14 @@ def _post_init_hook(env) -> None:
     )
     if not sign_action:
         return
-    direct_xmlids = [
-        "documents.document_admin_folder",
-        "documents.document_internal_folder",
-        "documents.document_inbox_folder",
-        "documents_sign.document_sign_folder",
-    ]
+    seed_targets = (
+        ("documents", "document_admin_folder"),
+        ("documents", "document_internal_folder"),
+        ("documents", "document_inbox_folder"),
+        ("documents_sign", "document_sign_folder"),
+    )
     doc_env._data_embed_if_records_exist(
-        direct_xmlids,
+        [f"{mod}.{xml_name}" for mod, xml_name in seed_targets],
         ["documents_sign.ir_actions_server_create_sign_template_direct"],
     )
     for tree_xmlid in ("documents.document_legal_folder", "documents.document_finance_folder"):

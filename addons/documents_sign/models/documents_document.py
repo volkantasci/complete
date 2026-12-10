@@ -3,6 +3,8 @@
 from odoo import Command, api, models
 from odoo.exceptions import UserError, ValidationError
 
+_DOC_MODEL = "documents.document"
+
 
 def _is_pdf_document(doc) -> bool:
     if doc.type != "binary" or doc.shortcut_document_id or not doc.attachment_id:
@@ -13,7 +15,7 @@ def _is_pdf_document(doc) -> bool:
 
 
 class HubSignDocument(models.Model):
-    _inherit = "documents.document"
+    _inherit = _DOC_MODEL
 
     def _get_sign_root_folder(self):
         return self.env.ref("documents_sign.document_sign_folder", raise_if_not_found=False)
@@ -37,7 +39,7 @@ class HubSignDocument(models.Model):
                 self.env._("The shared Sign root folder must remain available to all companies.")
             )
 
-    def _get_no_unlink_domain(self):
+    def _get_no_unlink_domain(self) -> list:
         parent_dom = super()._get_no_unlink_domain()
         sign_root = self._get_sign_root_folder()
         if not sign_root:
@@ -45,7 +47,7 @@ class HubSignDocument(models.Model):
         return ["|", ("id", "=", sign_root.id)] + list(parent_dom)
 
     @api.model
-    def _get_gc_clear_bin_domain(self):
+    def _get_gc_clear_bin_domain(self) -> list:
         base_dom = list(super()._get_gc_clear_bin_domain())
         base_dom.extend(
             [
@@ -88,4 +90,5 @@ class HubSignDocument(models.Model):
                     "sequence": seq_num,
                 }
             )
-        return template.go_to_custom_template(sign_directly_without_mail=True)
+        client_action = template.go_to_custom_template(sign_directly_without_mail=True)
+        return client_action

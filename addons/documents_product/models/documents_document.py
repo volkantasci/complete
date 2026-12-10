@@ -2,8 +2,11 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import base64
 
-from odoo import api, fields, models
+from odoo import api, models
+from odoo import fields as of
 from odoo.exceptions import UserError
+
+_DOC_MODEL = "documents.document"
 
 
 def _search_linked_model_field(env, target_model: str, operator: str, value) -> list:
@@ -27,15 +30,15 @@ def _search_linked_model_field(env, target_model: str, operator: str, value) -> 
 
 
 class HubProductDocument(models.Model):
-    _inherit = "documents.document"
+    _inherit = _DOC_MODEL
 
-    product_template_id = fields.Many2one(
+    product_template_id = of.Many2one(
         comodel_name="product.template",
         string="Product",
         compute="_compute_linked_products",
         search="_search_product_template_id",
     )
-    product_id = fields.Many2one(
+    product_id = of.Many2one(
         comodel_name="product.product",
         string="Product Variant",
         compute="_compute_linked_products",
@@ -71,7 +74,7 @@ class HubProductDocument(models.Model):
                 {
                     "module": "documents_product",
                     "name": "document_product_folder",
-                    "model": "documents.document",
+                    "model": _DOC_MODEL,
                     "res_id": base_folder.id,
                     "noupdate": True,
                 }
@@ -99,7 +102,7 @@ class HubProductDocument(models.Model):
     def _search_product_template_id(self, operator, value):
         return _search_linked_model_field(self.env, "product.template", operator, value)
 
-    def _search_product_id(self, operator, value):
+    def _search_product_id(self, operator: str, value) -> list:
         return _search_linked_model_field(self.env, "product.product", operator, value)
 
     def create_product_template(self) -> dict:
@@ -120,9 +123,7 @@ class HubProductDocument(models.Model):
             if not image_assigned and (att.mimetype or "").startswith("image/") and att.raw:
                 template.write({"image_1920": base64.b64encode(att.raw).decode("ascii")})
                 image_assigned = True
-            already_bound = bool(
-                att.res_model and (att.res_model != "documents.document" or doc.res_model)
-            )
+            already_bound = bool(att.res_model and (att.res_model != _DOC_MODEL or doc.res_model))
             if already_bound:
                 att.sudo().with_context(no_document=True).copy(
                     {"res_model": "product.template", "res_id": template.id}

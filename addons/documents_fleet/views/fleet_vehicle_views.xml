@@ -3,18 +3,17 @@
 <odoo>
     <record model="ir.ui.view" id="fleet_vehicle_view_form_inherit_documents">
         <field name="name">complete.fleet.vehicle.form.documents</field>
-        <field name="model">fleet.vehicle</field>
+        <field eval="'fleet.vehicle'" name="model"/>
         <field ref="fleet.fleet_vehicle_view_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="inside" expr="//div[@name='button_box']">
                 <button
                     type="object"
                     name="action_open_documents"
+                    icon="article" groups="documents.group_documents_user"
                     class="oe_stat_button"
-                    icon="article"
-                    groups="documents.group_documents_user"
                 >
-                    <field name="document_count" widget="statinfo" string="Documents"/>
+                    <field string="Documents" widget="statinfo" name="document_count"/>
                 </button>
             </xpath>
         </field>

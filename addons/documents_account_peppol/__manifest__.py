@@ -7,7 +7,7 @@
     "summary": "Route incoming PEPPOL electronic invoices into a configured Documents folder.",
     "license": "AGPL-3",
     "author": "Complete contributors",
-    "depends": ["account_peppol", "documents"],
+    "depends": ["documents", "account_peppol"],
     "data": [
         "views/res_config_settings_views.xml",
     ],

@@ -3,7 +3,7 @@
 <odoo>
     <record model="ir.ui.view" id="view_employee_form_inherit_documents_hr">
         <field name="name">complete.hr.employee.form.documents</field>
-        <field name="model">hr.employee</field>
+        <field eval="'hr.employee'" name="model"/>
         <field ref="hr.view_employee_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="before" expr="//button[@name='action_open_versions']">
@@ -16,7 +16,7 @@
                     groups="hr.group_hr_user"
                     invisible="not id"
                 >
-                    <field name="document_count" widget="statinfo" string="Documents"/>
+                    <field string="Documents" widget="statinfo" name="document_count"/>
                 </button>
             </xpath>
         </field>
@@ -24,7 +24,7 @@
 
     <record model="ir.ui.view" id="hr_employee_public_view_form_inherit_documents_hr">
         <field name="name">complete.hr.employee.public.form.documents</field>
-        <field name="model">hr.employee.public</field>
+        <field eval="'hr.employee.public'" name="model"/>
         <field ref="hr.hr_employee_public_view_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath position="inside" expr="//div[@name='button_box']">
@@ -36,7 +36,7 @@
                     icon_class="oi-filled"
                     invisible="not is_user"
                 >
-                    <field name="document_count" widget="statinfo" string="Documents"/>
+                    <field string="Documents" widget="statinfo" name="document_count"/>
                 </button>
             </xpath>
         </field>

@@ -1,6 +1,9 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import Command, api, fields, models
+from odoo import Command, api, models
+from odoo import fields as of
+
+_DOC_MODEL = "documents.document"
 
 
 def _ensure_group_edit_grant(env, folder_sudo, group_sudo) -> None:
@@ -24,24 +27,24 @@ def _ensure_group_edit_grant(env, folder_sudo, group_sudo) -> None:
 class HubHrCompany(models.Model):
     _inherit = "res.company"
 
-    documents_employee_folder_id = fields.Many2one(
-        comodel_name="documents.document",
+    documents_employee_folder_id = of.Many2one(
+        comodel_name=_DOC_MODEL,
         string="Employees Folder",
         check_company=True,
-        domain="[('type', '=', 'folder'), ('shortcut_document_id', '=', False)]",
+        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
     )
-    employee_subfolders = fields.Char(
+    employee_subfolders = of.Char(
         string="Employees Subfolders",
         help="Comma-separated subfolder names maintained inside each employee directory.",
     )
-    documents_hr_contracts_tags = fields.Many2many(
+    documents_hr_contracts_tags = of.Many2many(
         comodel_name="documents.tag",
         relation="documents_hr_contracts_tags_table",
         column1="company_id",
         column2="tag_id",
         string="Contracts",
     )
-    documents_hr_group_id = fields.Many2one(
+    documents_hr_group_id = of.Many2one(
         comodel_name="res.group.functional",
         string="HR Access Group",
         check_company=True,
@@ -83,7 +86,7 @@ class HubHrCompany(models.Model):
             )
 
     def _generate_employee_documents_main_folders(self) -> None:
-        Doc = self.env["documents.document"].sudo().with_context(documents_skip_audit=True)
+        Doc = self.env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True)
         for company in self.sudo():
             if not company.documents_hr_group_id:
                 company._generate_missing_documents_hr_groups()
@@ -168,22 +171,22 @@ class HubHrCompany(models.Model):
 class HubHrConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    documents_employee_folder_id = fields.Many2one(
+    documents_employee_folder_id = of.Many2one(
         related="company_id.documents_employee_folder_id",
         readonly=False,
         string="Employees Folder",
     )
-    employee_subfolders = fields.Char(
+    employee_subfolders = of.Char(
         related="company_id.employee_subfolders",
         readonly=False,
         string="Employees Subfolders",
     )
-    documents_hr_contracts_tags = fields.Many2many(
+    documents_hr_contracts_tags = of.Many2many(
         related="company_id.documents_hr_contracts_tags",
         readonly=False,
         string="Contracts",
     )
-    documents_hr_group_id = fields.Many2one(
+    documents_hr_group_id = of.Many2one(
         related="company_id.documents_hr_group_id",
         readonly=False,
         string="HR Access Group",
