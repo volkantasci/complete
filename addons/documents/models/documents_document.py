@@ -367,6 +367,7 @@ class CompleteDocumentsDocument(models.Model):
         "action_id",
         string="Pinned Folder Actions",
         domain=[("usage", "=", "documents_embedded")],
+        bypass_search_access=True,
     )
     available_embedded_actions_ids = fields.Many2many(
         "ir.actions.server",
