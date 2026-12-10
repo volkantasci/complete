@@ -10,3 +10,13 @@ Auto-installed bridge linking **Knowledge** and **Website**.
 - **Share to web** switch and quick **Copy Link** action directly inside the Knowledge Share popover.
 - Website-wide search scope covering published non-template articles.
 - Portal home counter scoping so web-published articles without direct membership are excluded.
+
+## Screenshots
+
+![Frameless public Knowledge reader with sidebar tree and embedded view lock card](../../docs/assets/website_knowledge/13-knowledge-public-article.png)
+
+![Knowledge Share popover with Share to web switch and Copy Link (Light)](../../docs/assets/website_knowledge/14-knowledge-share-to-web-popover.png)
+
+![Knowledge Share popover with Share to web switch and Copy Link (Dark)](../../docs/assets/website_knowledge/19-knowledge-share-to-web-popover.dark.png)
+
+![Frameless public Knowledge reader (Mobile 390x844)](../../docs/assets/website_knowledge/23-knowledge-public-article.mobile.png)

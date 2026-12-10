@@ -11,3 +11,9 @@ Bot**, and extends `im_livechat.report.channel` with `tickets_created`.
 ## License
 
 `AGPL-3.0-only`
+
+## Screenshots
+
+![Discuss Live Chat floating Create Ticket popover with visitor Open tickets sidebar](../../docs/assets/website_helpdesk_livechat/11-livechat-create-ticket-popover.png)
+
+![Seeded Helpdesk Bot script Create Ticket step modal](../../docs/assets/website_helpdesk_livechat/12-chatbot-create-ticket-step.png)

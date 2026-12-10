@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: website_helpdesk_slides_forum
+track: clean_room
+slice: 025-wave-e1a-website-helpdesk-knowledge-docs
+spec_sha256: 39731631940ab6a026f6937ef67ef4475f7823b9ccfa7090f12a5330bf3cabc3
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 79d7ef01-fbda-40a9-83ab-9301faf2c599
+overlap:
+  ratio: 0.0303
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated manifest, ORM schema, XML-ID, and framework boilerplate lines (model.md)
+      summary: routine Odoo 20 field/model/import lines and spec-required technical identifiers with maximum contiguous run length 1 (1 matched / 33 eligible; ratio 0.0303 <= 0.05; zero copied business logic)
+audit_log_sha256: b6608114854b2d1418be61dea2ddf962f27e09758c45b2e4e9f7353e3ea4a96c
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst e77b2a63-2533-447b-a8a7-c455a46e0725; Verifiers R1 cbf0a3d3-0f43-412e-a332-f35c92490a99, R2 79d7ef01-fbda-40a9-83ab-9301faf2c599)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-10"
+  verified: "2026-12-10"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase C Wave E1a 025-wave-e1a-website-helpdesk-knowledge-docs authorized (2026-12-10)"
+  - "verifier_r2: PASS — 25/25 acceptance scenarios (A1-A25: 13 backend, 8 ui, 4 visual), 0 rework, 23/23 comparison screens passed (01-23 across desktop light, dark, and mobile touch 390x844 with 0px overflow), F1-F3 and P1 closed at e4ea1a08c0064369595c057056234686b9745b9c (complete-specs commit 4a19293307c6d7c08e5b619970dad2c45060bcb2, review.md sha256 85844690f36eba98c49fb0ec4f5122488b61e5e2705543bc0eab1da23afa88fe)"
+  - "odoo_tests: PASS — dual fresh-DB auto-installs (--without-demo=True and --with-demo including complete_studio) of all 9 scoped bridges with website_helpdesk_sale_loyalty deferred to Wave E5: 14/14 tests passing in both DBs, 0 errors, 0 odoo.sql_db errors, 0 slice ir_ui_view warnings, 0 JS console/page errors"
