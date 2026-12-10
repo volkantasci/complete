@@ -96,12 +96,13 @@
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app data-string="Documents" string="Documents" name="documents" groups="documents.group_documents_system">
-                    <block title="Trash Retention" name="documents_trash_block">
-                        <setting string="Auto-Purge Trash" help="Permanently delete trashed documents after this many days.">
-                            <field name="deletion_delay" class="oe_inline"/> days
+                <app data-string="Documents" string="Documents" name="documents" groups="documents.group_documents_manager">
+                    <block title="Trash Management" name="documents_trash_block">
+                        <setting string="Deletion delay (days)" help="Number of days before archived items in Trash are removed automatically.">
+                            <field name="deletion_delay" class="oe_inline"/>
                         </setting>
                     </block>
+                    <block title="Files Centralization" name="files_centralization_section"/>
                 </app>
             </xpath>
         </field>

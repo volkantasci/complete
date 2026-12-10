@@ -1,0 +1,92 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="edit_project_inherit_documents">
+        <field name="name">complete.project.project.form.documents</field>
+        <field name="model">project.project</field>
+        <field ref="project.edit_project" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//button[@name='project_update_all_action']">
+                <field name="documents_folder_user_permission" invisible="1"/>
+                <button
+                    type="object"
+                    name="action_open_documents"
+                    class="oe_stat_button"
+                    icon="article"
+                    groups="documents.group_documents_user"
+                    invisible="not id or documents_folder_user_permission == 'none'"
+                >
+                    <field name="document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath position="before" expr="//page[@name='settings']//field[@name='company_id']">
+                <field
+                    name="documents_folder_id"
+                    string="Documents Folder"
+                    groups="documents.group_documents_user"
+                    options="{'no_create_edit': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_project_card_inherit_documents">
+        <field name="name">complete.project.project.card.documents</field>
+        <field name="model">project.project</field>
+        <field ref="project.view_project_card" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="before" expr="//templates">
+                <field name="documents_folder_user_permission"/>
+            </xpath>
+            <xpath position="inside" expr="//div[@name='card_menu_view']">
+                <div
+                    role="menuitem"
+                    groups="documents.group_documents_user"
+                    t-if="record.documents_folder_user_permission.raw_value != 'none'"
+                >
+                    <a type="object" name="action_open_documents">Documents</a>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_task_form2_inherit_documents">
+        <field name="name">complete.project.task.form.documents</field>
+        <field name="model">project.task</field>
+        <field ref="project.view_task_form2" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//div[@name='button_box']">
+                <button
+                    type="object"
+                    name="action_open_documents"
+                    class="oe_stat_button"
+                    icon="article"
+                    groups="documents.group_documents_user"
+                    invisible="not project_id"
+                >
+                    <field name="document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.embedded.actions" id="project_embedded_action_documents">
+        <field eval="'project.project'" name="parent_res_model"/>
+        <field eval="25" name="sequence"/>
+        <field eval="'Documents'" name="name"/>
+        <field ref="project.act_project_project_2_project_task_all" name="parent_action_id"/>
+        <field eval="False" name="action_id"/>
+        <field eval="'action_open_documents'" name="python_method"/>
+        <field eval="[(4, ref('documents.group_documents_user'))]" name="groups_ids"/>
+    </record>
+
+    <record model="ir.embedded.actions" id="project_embedded_action_documents_dashboard">
+        <field eval="'project.project'" name="parent_res_model"/>
+        <field eval="30" name="sequence"/>
+        <field eval="'Documents'" name="name"/>
+        <field ref="project.project_update_all_action" name="parent_action_id"/>
+        <field eval="False" name="action_id"/>
+        <field eval="'action_open_documents'" name="python_method"/>
+        <field eval="[(4, ref('documents.group_documents_user'))]" name="groups_ids"/>
+    </record>
+</odoo>

@@ -260,18 +260,32 @@ class ReportExportWizard(models.TransientModel):
     export_format_ids = fields.Many2many(
         "account_reports.export.wizard.format",
         relation="ar_export_wizard_format_rel",
-        string="Formats",
+        string="Export to",
+        required=True,
     )
+    doc_name = fields.Char(string="Documents Name")
     report_model = fields.Char("Report Model", default="account.report")
     report_id = fields.Integer("Report ID")
+    report_options = fields.Json("Report Options")
+
+    def _get_attachments_to_save(self) -> list[dict]:
+        self.ensure_one()
+        rep = self.env[self.report_model or "account.report"].browse(self.report_id).exists()
+        if not rep:
+            raise UserError(self.env._("Target accounting report was not found."))
+        options = (
+            self.report_options if isinstance(self.report_options, dict) else rep.get_options()
+        )
+        return [fmt.get_attachment_vals(rep, options) for fmt in self.export_format_ids]
 
     def export_report(self) -> dict:
         wiz = self.ensure_one() or self
-        rep = self.env["account.report"].browse(wiz.report_id).exists()
+        rep = self.env[wiz.report_model or "account.report"].browse(wiz.report_id).exists()
         fmt = wiz.export_format_ids[:1]
         if not rep or not fmt:
             raise UserError(self.env._("Choose a report export format."))
-        return rep.dispatch_report_action(rep.get_options(), "export_file", fmt.fun_to_call)
+        options = wiz.report_options if isinstance(wiz.report_options, dict) else rep.get_options()
+        return rep.dispatch_report_action(options, "export_file", fmt.fun_to_call)
 
 
 class ReportExportWizardFormat(models.TransientModel):
@@ -283,6 +297,31 @@ class ReportExportWizardFormat(models.TransientModel):
     export_wizard_id = fields.Many2one(
         "account_reports.export.wizard", "Export Wizard", ondelete="cascade"
     )
+
+    def get_attachment_vals(self, report, options: dict) -> dict:
+        self.ensure_one()
+        gen = getattr(report, self.fun_to_call, None)
+        if not callable(gen):
+            raise UserError(self.env._("Export generator '%s' is unavailable.", self.fun_to_call))
+        payload = gen(options)
+        raw_bytes = payload.get("file_content") or b""
+        if isinstance(raw_bytes, str):
+            raw_bytes = raw_bytes.encode("utf-8")
+        ext = (payload.get("file_type") or "bin").lower()
+        mime_map = {
+            "pdf": "application/pdf",
+            "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "csv": "text/csv",
+            "xml": "application/xml",
+        }
+        base_name = (self.export_wizard_id.doc_name or report.name or "report").strip()
+        filename = f"{base_name}.{ext}" if not base_name.lower().endswith(f".{ext}") else base_name
+        return {
+            "name": filename,
+            "raw": raw_bytes,
+            "mimetype": mime_map.get(ext, "application/octet-stream"),
+            "type": "binary",
+        }
 
 
 class ReportFileDownloadErrorWizard(models.TransientModel):

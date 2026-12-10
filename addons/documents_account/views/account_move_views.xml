@@ -1,0 +1,43 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_move_form_inherit_documents_account">
+        <field name="name">complete.account.move.form.documents</field>
+        <field name="model">account.move</field>
+        <field ref="account.view_move_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="before" expr="//sheet">
+                <field name="suspense_statement_line_id" invisible="1"/>
+                <div
+                    role="status"
+                    class="alert alert-info mb-0 d-flex align-items-center justify-content-between"
+                    groups="account.group_account_invoice"
+                    invisible="state != 'posted' or not suspense_statement_line_id or move_type == 'entry'"
+                >
+                    <span>A matching bank suspense line is ready to be reconciled with this document.</span>
+                    <button
+                        type="object"
+                        name="button_reconcile_with_st_line"
+                        string="Reconcile"
+                        class="btn btn-link p-0 fw-semibold"
+                    />
+                </div>
+            </xpath>
+            <xpath position="inside" expr="//div[@name='button_box']">
+                <field name="has_documents" invisible="1"/>
+                <button
+                    type="object"
+                    name="action_view_documents_account_move"
+                    class="oe_stat_button"
+                    icon="article"
+                    groups="documents.group_documents_user"
+                    invisible="not has_documents"
+                >
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Documents</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

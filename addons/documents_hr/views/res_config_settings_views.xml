@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_documents_hr">
+        <field name="name">complete.res.config.settings.documents.hr</field>
+        <field name="model">res.config.settings</field>
+        <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
+        <field eval="40" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//block[@name='files_centralization_section']">
+                <setting id="documents_hr_setting" company_dependent="1">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label string="Employees Folder" for="documents_employee_folder_id" class="col-lg-4 o_light_label"/>
+                            <field name="documents_employee_folder_id" required="1" class="col-lg-8"/>
+                        </div>
+                        <div class="row mt8">
+                            <label string="HR Access Group" for="documents_hr_group_id" class="col-lg-4 o_light_label"/>
+                            <field name="documents_hr_group_id" class="col-lg-8"/>
+                        </div>
+                        <div class="row mt8">
+                            <label string="Employees Subfolders" for="employee_subfolders" class="col-lg-4 o_light_label"/>
+                            <field
+                                name="employee_subfolders"
+                                placeholder="Onboarding, Reviews, Contracts"
+                                class="col-lg-8"
+                                style="min-width: 260px;"
+                            />
+                        </div>
+                        <div class="row mt16">
+                            <div class="col-lg-4 o_light_label">
+                                <div class="fw-semibold">Default tags</div>
+                                <label string="Contracts" for="documents_hr_contracts_tags"/>
+                            </div>
+                            <field
+                                name="documents_hr_contracts_tags"
+                                widget="many2many_tags"
+                                options="{'color_field': 'color'}"
+                                class="col-lg-8"
+                            />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

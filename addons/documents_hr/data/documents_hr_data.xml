@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="documents.tag" id="documents_tag_absences">
+        <field eval="'Absences'" name="name"/>
+        <field eval="3" name="color"/>
+    </record>
+    <record model="documents.tag" id="documents_tag_employees">
+        <field eval="'Employees Documents'" name="name"/>
+        <field eval="4" name="color"/>
+    </record>
+    <record model="documents.tag" id="documents_tag_certification">
+        <field eval="'Certifications'" name="name"/>
+        <field eval="10" name="color"/>
+    </record>
+    <record model="documents.tag" id="documents_hr_tag_contracts">
+        <field eval="'Contracts (HR)'" name="name"/>
+        <field eval="2" name="color"/>
+    </record>
+
+    <record model="res.company" id="base.main_company">
+        <field eval="[(4, ref('documents_hr.documents_hr_tag_contracts'))]" name="documents_hr_contracts_tags"/>
+    </record>
+</odoo>

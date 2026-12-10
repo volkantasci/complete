@@ -45,6 +45,32 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             const initialViewMode =
                 defaultMode === "kanban" && savedView === "list" ? "list" : defaultMode;
 
+            const actionCtx = {
+                ...(this.action?.currentController?.action?.context || {}),
+                ...(this.env.searchModel?.globalContext || {}),
+                ...(this.props.context || {}),
+            };
+            const hasNoShortcutsFacet = (sm) => {
+                if (!sm) {
+                    return false;
+                }
+                const items = Object.values(sm.searchItems || {});
+                const activeIds = new Set((sm.query || []).map((q) => q.searchItemId));
+                if (items.some((it) => it.name === "no_shortcuts" && activeIds.has(it.id))) {
+                    return true;
+                }
+                return (sm.facets || []).some((f) =>
+                    /no shortcuts/i.test(
+                        [f.title, f.label, ...(Array.isArray(f.values) ? f.values : [])]
+                            .filter(Boolean)
+                            .join(" ")
+                    )
+                );
+            };
+            const facetNoShortcuts = hasNoShortcutsFacet(this.env.searchModel);
+            this._hasNoShortcutsFacet = hasNoShortcutsFacet;
+            this._initialActionCtx = actionCtx;
+
             this.ws = proxy({
                 loading: true,
                 viewMode: initialViewMode,
@@ -59,6 +85,15 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
                 totalCount: 0,
                 pinnedActions: [],
                 allEmbeddedActions: [],
+                searchFields: [],
+                searchField: null,
+                searchFieldLabel: "",
+                searchDropdownOpen: false,
+                noShortcuts: Boolean(actionCtx.search_default_no_shortcuts || facetNoShortcuts),
+                expandedFolderIds: [],
+                activeTagIds: Array.isArray(actionCtx.searchpanel_default_tag_ids)
+                    ? [...actionCtx.searchpanel_default_tag_ids]
+                    : [],
                 tags: [],
                 partners: [],
                 users: [],
@@ -75,9 +110,30 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             });
 
             onWillStart(async () => {
+                if (!this.ws.noShortcuts && this._hasNoShortcutsFacet(this.env.searchModel)) {
+                    this.ws.noShortcuts = true;
+                }
                 const params = new URLSearchParams(window.location.search);
                 const docToken = params.get("doc_token") || null;
-                await this.loadWorkspace({ token: docToken, initial: true });
+                const ctxFolder =
+                    this._initialActionCtx?.searchpanel_default_user_folder_id ??
+                    this.props.context?.default_folder_id ??
+                    null;
+                await this.loadWorkspace({
+                    folderKey: ctxFolder !== null && ctxFolder !== false ? ctxFolder : null,
+                    token: docToken,
+                    initial: ctxFolder === null || ctxFolder === false,
+                });
+                if (typeof ctxFolder === "number") {
+                    const byId = new Map((this.ws.folderTree || []).map((f) => [f.id, f]));
+                    let cur = byId.get(ctxFolder);
+                    while (cur && cur.parent_id) {
+                        if (!this.ws.expandedFolderIds.includes(cur.parent_id)) {
+                            this.ws.expandedFolderIds.push(cur.parent_id);
+                        }
+                        cur = byId.get(cur.parent_id);
+                    }
+                }
             });
 
             onMounted(() => {
@@ -99,6 +155,26 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
 
         getChildFolders(parentId) {
             return this.ws.folderTree.filter((f) => f.parent_id === parentId);
+        }
+
+        isFolderExpanded(folderId) {
+            return this.ws.expandedFolderIds.includes(folderId);
+        }
+
+        toggleFolderExpand(folderId) {
+            if (this.ws.expandedFolderIds.includes(folderId)) {
+                this.ws.expandedFolderIds = this.ws.expandedFolderIds.filter((id) => id !== folderId);
+            } else {
+                this.ws.expandedFolderIds = [...this.ws.expandedFolderIds, folderId];
+            }
+        }
+
+        get primaryPinnedActions() {
+            return this.activePinnedActions.slice(0, 1);
+        }
+
+        get overflowPinnedActions() {
+            return this.activePinnedActions.slice(1);
         }
 
         get selectedDocs() {
@@ -157,6 +233,9 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             const data = await this.orm.call("documents.document", "get_workspace_data", [], {
                 folder_key: key,
                 search_query: this.ws.searchQuery || "",
+                search_field: this.ws.searchField || null,
+                no_shortcuts: Boolean(this.ws.noShortcuts),
+                tag_ids: this.ws.activeTagIds.length ? this.ws.activeTagIds : null,
                 token,
             });
 
@@ -179,6 +258,19 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             this.ws.totalCount = data.total_count || 0;
             this.ws.pinnedActions = data.pinned_actions || [];
             this.ws.allEmbeddedActions = data.all_embedded_actions || [];
+            this.ws.searchFields = data.search_fields || [];
+            if (this.ws.activeFolder) {
+                const expandSet = new Set(this.ws.expandedFolderIds);
+                for (const bc of this.ws.breadcrumbs) {
+                    if (typeof bc.key === "number") {
+                        expandSet.add(bc.key);
+                    }
+                }
+                if (this.ws.activeFolder.id) {
+                    expandSet.add(this.ws.activeFolder.id);
+                }
+                this.ws.expandedFolderIds = [...expandSet];
+            }
             this.ws.tags = data.tags || [];
             this.ws.partners = data.partners || [];
             this.ws.users = data.users || [];
@@ -527,13 +619,20 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
             if (!ids.length) {
                 return;
             }
-            await this.orm.call("documents.document", "action_execute_embedded_action", [
-                ids,
-                actionId,
-            ]);
-            this.notification.add(_t("Folder action executed."), { type: "success" });
+            const actionResult = await this.orm.call(
+                "documents.document",
+                "action_execute_embedded_action",
+                [ids, actionId]
+            );
             this.ws.previewId = null;
             this.ws.selectedIds = [];
+            if (actionResult && typeof actionResult === "object" && actionResult.type) {
+                await this.action.doAction(actionResult, {
+                    onClose: () => this.loadWorkspace(),
+                });
+                return;
+            }
+            this.notification.add(_t("Folder action executed."), { type: "success" });
             await this.loadWorkspace();
         }
 
@@ -634,6 +733,25 @@ function makeDocumentsWorkspaceController(BaseController, defaultMode) {
 
         async onSearchInput(ev) {
             this.ws.searchQuery = ev.target.value;
+            this.ws.searchDropdownOpen = Boolean((this.ws.searchQuery || "").trim());
+            await this.loadWorkspace();
+        }
+
+        async pickSearchField(fieldName, fieldLabel) {
+            this.ws.searchField = fieldName;
+            this.ws.searchFieldLabel = fieldLabel;
+            this.ws.searchDropdownOpen = false;
+            await this.loadWorkspace();
+        }
+
+        async clearSearchField() {
+            this.ws.searchField = null;
+            this.ws.searchFieldLabel = "";
+            await this.loadWorkspace();
+        }
+
+        async clearNoShortcuts() {
+            this.ws.noShortcuts = false;
             await this.loadWorkspace();
         }
     };

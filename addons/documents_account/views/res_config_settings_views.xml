@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_documents_account">
+        <field name="name">complete.res.config.settings.documents.account</field>
+        <field name="model">res.config.settings</field>
+        <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
+        <field eval="25" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//block[@name='files_centralization_section']">
+                <setting
+                    id="documents_account_setting"
+                    string="Accounting"
+                    company_dependent="1"
+                    help="Store journal attachments and financial records inside your accounting workspace."
+                >
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label string="Folder" for="account_folder_id" class="col-lg-3 o_light_label"/>
+                            <field name="account_folder_id" required="1"/>
+                        </div>
+                        <div class="mt8">
+                            <button
+                                type="action"
+                                name="%(documents_account.action_folder_settings_installer)d"
+                                string="Journals"
+                                class="btn-link"
+                                icon="east"
+                            />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

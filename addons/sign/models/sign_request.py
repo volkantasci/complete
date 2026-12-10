@@ -100,9 +100,7 @@ class SignRequest(models.Model):
         "sign_request_id",
         string="Request Documents",
     )
-    nb_wait = fields.Integer(
-        string="Pending Signers", compute="_compute_signer_counts", store=True
-    )
+    nb_wait = fields.Integer(string="Pending Signers", compute="_compute_signer_counts", store=True)
     nb_closed = fields.Integer(
         string="Completed Signers", compute="_compute_signer_counts", store=True
     )
@@ -753,13 +751,28 @@ class SignRequest(models.Model):
             )
         return b""
 
+    def _get_linked_record_action(self):
+        self.ensure_one()
+        ref = self.reference_doc
+        if not ref or not ref.exists():
+            return False
+        return {
+            "type": "ir.actions.act_window",
+            "res_model": ref._name,
+            "res_id": ref.id,
+            "view_mode": "form",
+            "views": [(False, "form")],
+        }
+
     def _attach_completed_to_reference_doc(self):
         self.ensure_one()
         ref = self.reference_doc
         if not ref or not ref.exists():
             return
         for att in self.completed_document_attachment_ids:
-            att.sudo().copy({"res_model": ref._name, "res_id": ref.id})
+            att.sudo().with_context(no_document=True).copy(
+                {"res_model": ref._name, "res_id": ref.id}
+            )
         if hasattr(ref, "message_post"):
             ref.sudo().message_post(
                 body=_("Signed document '%s' has been completed and attached.", self.reference)

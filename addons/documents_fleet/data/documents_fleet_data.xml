@@ -1,0 +1,62 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="documents.document" id="document_fleet_folder">
+        <field eval="'Fleet'" name="name"/>
+        <field eval="'folder'" name="type"/>
+        <field eval="'view'" name="access_internal"/>
+        <field eval="'none'" name="access_via_link"/>
+        <field eval="35" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+
+    <record model="documents.document" id="document_vehicle_folder">
+        <field eval="'Vehicles'" name="name"/>
+        <field eval="'folder'" name="type"/>
+        <field ref="documents_fleet.document_fleet_folder" name="folder_id"/>
+        <field eval="'view'" name="access_internal"/>
+        <field eval="'none'" name="access_via_link"/>
+        <field eval="110" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+
+    <record model="documents.document" id="document_driver_folder">
+        <field eval="'Drivers'" name="name"/>
+        <field eval="'folder'" name="type"/>
+        <field ref="documents_fleet.document_fleet_folder" name="folder_id"/>
+        <field eval="'view'" name="access_internal"/>
+        <field eval="'none'" name="access_via_link"/>
+        <field eval="120" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+
+    <record model="documents.document" id="document_maintenance_repair_folder">
+        <field eval="'Maintenance &amp; Repairs'" name="name"/>
+        <field eval="'folder'" name="type"/>
+        <field ref="documents_fleet.document_fleet_folder" name="folder_id"/>
+        <field eval="'view'" name="access_internal"/>
+        <field eval="'none'" name="access_via_link"/>
+        <field eval="130" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+
+    <record model="documents.tag" id="documents_vehicles">
+        <field eval="'Fleet > Vehicles Documents'" name="name"/>
+        <field eval="4" name="color"/>
+    </record>
+
+    <record model="documents.tag" id="documents_fine">
+        <field eval="'Fleet > Fine'" name="name"/>
+        <field eval="1" name="color"/>
+    </record>
+
+    <record model="ir.actions.server" id="ir_actions_server_link_to_vehicle">
+        <field eval="5" name="sequence"/>
+        <field eval="'Link to a vehicle'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'code'" name="state"/>
+        <field eval="[(4, ref('base.group_user'))]" name="group_ids"/>
+        <field name="code">action = records.action_link_to_record('fleet.vehicle')</field>
+    </record>
+</odoo>

@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="documents_sign.DocumentImportCogMenu"
+    >
+        <DropdownItem class="'o_sign_import_from_documents_item'" onSelected="() => this.onSelectImport()">
+            <i class="oi oi-fw me-1" data-icon="upload_file"/>
+            <span>Import from Documents</span>
+        </DropdownItem>
+    </t>
+</templates>

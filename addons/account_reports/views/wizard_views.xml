@@ -63,13 +63,24 @@
         <field name="name">account_reports.export.wizard.form.complete</field>
         <field name="model">account_reports.export.wizard</field>
         <field name="arch" type="xml">
-            <form string="Export Report">
+            <form string="Export">
                 <group>
-                    <field name="export_format_ids" widget="many2many_checkboxes"/>
+                    <field
+                        name="export_format_ids"
+                        widget="many2many_tags"
+                        string="Export to"
+                        options="{'no_create': True}"
+                    />
+                </group>
+                <group name="export_destination_columns">
+                    <group name="export_left_col">
+                        <field name="doc_name" string="Documents Name"/>
+                    </group>
+                    <group name="export_right_col"/>
                 </group>
                 <footer>
                     <button name="export_report" type="object" string="Export" class="btn-primary"/>
-                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
                 </footer>
             </form>
         </field>

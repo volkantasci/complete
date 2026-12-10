@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <function model="documents.document" name="_register_deduplicated_product_folder"/>
+
+    <record model="documents.tag" id="documents_product_new_tag">
+        <field eval="'Product > New'" name="name"/>
+        <field eval="2" name="color"/>
+    </record>
+    <record model="documents.tag" id="documents_product_plans_tag">
+        <field eval="'Product > Plans'" name="name"/>
+        <field eval="4" name="color"/>
+    </record>
+    <record model="documents.tag" id="documents_product_sheet_tag">
+        <field eval="'Product > DataSheets'" name="name"/>
+        <field eval="5" name="color"/>
+    </record>
+    <record model="documents.tag" id="documents_product_specs_tag">
+        <field eval="'Product > Specs'" name="name"/>
+        <field eval="8" name="color"/>
+    </record>
+    <record model="documents.tag" id="documents_product_msds_tag">
+        <field eval="'Product > MSDS'" name="name"/>
+        <field eval="1" name="color"/>
+    </record>
+</odoo>

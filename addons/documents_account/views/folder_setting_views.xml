@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="documents_folder_setting_view_list">
+        <field name="name">complete.documents.account.folder.setting.list</field>
+        <field name="model">documents.account.folder.setting</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" string="Journals to synchronize">
+                <field name="company_account_folder_id" column_invisible="1"/>
+                <field name="journal_id" string="Journal" options="{'no_create': True}"/>
+                <field name="folder_id" string="Folder" options="{'no_create_edit': True}"/>
+                <field name="tag_ids" string="Tags" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="documents_folder_setting_view_form">
+        <field name="name">complete.documents.account.folder.setting.form</field>
+        <field name="model">documents.account.folder.setting</field>
+        <field name="arch" type="xml">
+            <form string="Journal Sync Mapping">
+                <sheet>
+                    <group>
+                        <field name="company_account_folder_id" invisible="1"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="journal_id" options="{'no_create': True}"/>
+                        <field name="folder_id"/>
+                        <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_folder_settings_installer">
+        <field eval="'Journals to synchronize'" name="name"/>
+        <field eval="'documents.account.folder.setting'" name="res_model"/>
+        <field eval="'list,form'" name="view_mode"/>
+    </record>
+</odoo>

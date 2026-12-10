@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_peppol_documents">
+        <field name="name">complete.res.config.settings.peppol.documents</field>
+        <field name="model">res.config.settings</field>
+        <field ref="account_peppol.res_config_settings_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="before" expr="//div[@name='peppol_journal_config']">
+                <div class="mb-2" name="peppol_reception_mode_box">
+                    <label for="peppol_reception_mode" string="Peppol Reception Mode" class="fw-semibold d-block mb-1"/>
+                    <field name="peppol_reception_mode" widget="radio"/>
+                </div>
+                <div class="row mt-2" invisible="peppol_reception_mode != 'documents'">
+                    <label for="documents_account_peppol_folder_id" string="Document Folder" class="col-lg-5"/>
+                    <field
+                        name="documents_account_peppol_folder_id"
+                        class="col-lg-7"
+                        required="peppol_reception_mode == 'documents' and peppol_participation_role == 'sending_and_receiving'"
+                    />
+                </div>
+                <div class="row mt-2" invisible="peppol_reception_mode != 'documents'">
+                    <label for="documents_account_peppol_tag_ids" string="Document Tags" class="col-lg-5"/>
+                    <field
+                        name="documents_account_peppol_tag_ids"
+                        widget="many2many_tags"
+                        options="{'color_field': 'color'}"
+                        class="col-lg-7"
+                        required="peppol_reception_mode == 'documents' and peppol_participation_role == 'sending_and_receiving'"
+                    />
+                </div>
+            </xpath>
+            <xpath position="attributes" expr="//div[@name='peppol_journal_config']">
+                <attribute name="invisible">peppol_reception_mode != 'journal'</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

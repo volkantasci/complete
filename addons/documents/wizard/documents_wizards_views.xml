@@ -74,9 +74,9 @@
         <field name="name">documents.link_to_record_wizard.form</field>
         <field name="model">documents.link_to_record_wizard</field>
         <field name="arch" type="xml">
-            <form string="Link to Record">
+            <form string="Link to a record">
                 <group>
-                    <field name="model_id"/>
+                    <field name="model_id" readonly="context.get('lock_link_model')"/>
                     <field name="res_id"/>
                 </group>
                 <footer>

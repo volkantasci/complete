@@ -1,0 +1,5 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <function model="documents.document" name="_embed_sign_on_project_folders"/>
+</odoo>

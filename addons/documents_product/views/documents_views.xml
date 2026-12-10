@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="documents_document_view_search_product">
+        <field name="name">complete.documents.document.search.product</field>
+        <field name="model">documents.document</field>
+        <field ref="documents.documents_document_view_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//field[@name='owner_id']">
+                <field name="product_template_id" string="Product"/>
+                <field name="product_id" string="Product Variant"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

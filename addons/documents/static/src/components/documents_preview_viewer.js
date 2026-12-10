@@ -42,9 +42,22 @@ export class DocumentsPreviewViewer extends Component {
     get isPdf() {
         const doc = this.props.doc;
         return (
+            Boolean(doc.has_embedded_pdf) ||
             (doc.mimetype || "").includes("pdf") ||
             (doc.file_extension || "").toLowerCase() === "pdf"
         );
+    }
+
+    get canSplitPdf() {
+        return this.isPdf && !this.props.doc.has_embedded_pdf;
+    }
+
+    get primaryPinnedActions() {
+        return (this.props.pinnedActions || []).slice(0, 1);
+    }
+
+    get overflowPinnedActions() {
+        return (this.props.pinnedActions || []).slice(1);
     }
 
     get isImage() {

@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_account_reports_export_wizard_documents">
+        <field name="name">complete.account.reports.export.wizard.documents</field>
+        <field name="model">account_reports.export.wizard</field>
+        <field ref="account_reports.view_account_reports_export_wizard_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//group[@name='export_right_col']">
+                <field name="folder_id" string="Folder" required="1"/>
+                <field name="tag_ids" string="Tags" widget="many2many_tags" options="{'color_field': 'color'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

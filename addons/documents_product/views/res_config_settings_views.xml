@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_documents_product">
+        <field name="name">complete.res.config.settings.documents.product</field>
+        <field name="model">res.config.settings</field>
+        <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
+        <field eval="20" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//block[@name='files_centralization_section']">
+                <setting
+                    id="documents_product_setting"
+                    string="Product"
+                    company_dependent="1"
+                    help="Collect datasheets and media uploaded on product templates and variants in Documents."
+                >
+                    <field name="documents_product_settings"/>
+                    <div class="content-group" invisible="not documents_product_settings">
+                        <div class="row mt8">
+                            <label string="Folder" for="product_folder_id" class="col-lg-3 o_light_label"/>
+                            <field name="product_folder_id" required="documents_product_settings"/>
+                        </div>
+                        <div class="row mt8">
+                            <label string="Tags" for="product_tag_ids" class="col-lg-3 o_light_label"/>
+                            <field name="product_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
