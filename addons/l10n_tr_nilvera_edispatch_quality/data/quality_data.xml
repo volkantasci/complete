@@ -1,0 +1,8 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="quality.point.test_type" id="test_type_unit_count">
+        <field name="technical_name" eval="'unit_count'"/>
+        <field name="name" eval="'e-Response - Unit Count'"/>
+    </record>
+</odoo>

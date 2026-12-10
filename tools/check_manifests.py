@@ -68,6 +68,8 @@ COMPATIBILITY_NAMES = frozenset({
     "worksheet",  # slice 023-worksheet-data-recycle
     "quality_control_worksheet",  # slice 023-worksheet-data-recycle
     "maintenance_worksheet",  # slice 023-worksheet-data-recycle
+    "l10n_tr_nilvera_edispatch_quality",  # slice 023b-l10n-tr-nilvera-bridges
+    "l10n_tr_nilvera_einvoice_subscription_sale",  # slice 023b-l10n-tr-nilvera-bridges
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

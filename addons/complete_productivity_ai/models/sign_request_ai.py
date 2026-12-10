@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-"""AI pre-signature contract review bridge for complete.sign.request."""
+"""AI pre-signature contract review bridge for sign.request."""
 
 from __future__ import annotations
 
@@ -23,30 +23,58 @@ CONTRACT_REVIEW_SCHEMA: dict[str, Any] = {
 }
 
 
-class CompleteSignRequestAi(models.Model):
-    _inherit = "complete.sign.request"
+class SignRequestAi(models.Model):
+    _inherit = "sign.request"
 
     ai_review_summary = fields.Text(string="AI Contract Overview", copy=False)
     ai_risk_highlights = fields.Text(string="Key Clauses & Risks (AI)", copy=False)
     ai_last_reviewed_at = fields.Datetime(string="Last AI Review", readonly=True, copy=False)
 
+    def _collect_review_text(self) -> str:
+        self.ensure_one()
+        chunks: list[str] = []
+        seen_att_ids: set[int] = set()
+        for rdoc in self.request_document_ids:
+            att = rdoc.document_id.attachment_id.sudo()
+            payload = rdoc.file or (att.raw if att else b"")
+            if att:
+                seen_att_ids.add(att.id)
+            extracted = extract_document_text(
+                payload,
+                filename=(att.name if att else "") or "",
+                mimetype=(att.mimetype if att else "") or "",
+            )
+            if extracted:
+                chunks.append(extracted)
+        for doc in self.template_document_ids:
+            att = doc.attachment_id.sudo()
+            if not att or att.id in seen_att_ids:
+                continue
+            seen_att_ids.add(att.id)
+            extracted = extract_document_text(
+                att.raw,
+                filename=att.name or "",
+                mimetype=att.mimetype or "",
+            )
+            if extracted:
+                chunks.append(extracted)
+        return "\n\n".join(chunks)[:12000]
+
     def action_ai_review_contract(self):
         gateway = self.env["complete.ai.gateway"]
         for req in self:
-            doc_text = extract_document_text(
-                req.document_data,
-                filename=req.document_filename or "",
-            )
+            doc_text = req._collect_review_text()
             if not doc_text:
                 raise UserError(
                     self.env._("Attach a readable document before running AI contract review.")
                 )
             signers = ", ".join(
-                s.partner_id.name or s.signer_email or "Signer" for s in req.signer_ids
+                item.partner_id.name or item.signer_email or "Signer"
+                for item in req.request_item_ids
             )
             prompt = (
-                f"Signature Request: {req.subject} ({req.reference})\n"
-                f"Routing: {req.routing_mode} | Signers: {signers or '-'}\n\n"
+                f"Signature Request: {req.subject or req.reference} ({req.reference})\n"
+                f"Status: {req.state} | Signers: {signers or '-'}\n\n"
                 f"Document Text:\n{doc_text}"
             )
             result = gateway.olg_chat(

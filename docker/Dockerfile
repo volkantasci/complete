@@ -125,6 +125,9 @@ RUN if [ "$(dpkg --print-architecture)" = "amd64" ]; then \
     fi \
     && /opt/odoo/venv/bin/pip install --no-cache-dir websocket-client
 
+# Install phonenumbers inside the Odoo venv (apt python3-phonenumbers only populates system Python)
+RUN /opt/odoo/venv/bin/pip install --no-cache-dir phonenumbers
+
 # Copy entrypoint script and Odoo configuration file
 COPY ./entrypoint.sh /
 COPY ./odoo.conf /etc/odoo/

@@ -82,17 +82,16 @@
 
     <!-- Electronic Sign Request AI Review Extension -->
     <record id="view_sign_request_form_ai" model="ir.ui.view">
-        <field name="name">complete.sign.request.form.productivity.ai</field>
-        <field name="model">complete.sign.request</field>
-        <field name="inherit_id" ref="complete_sign.view_sign_request_form" />
+        <field name="name">sign.request.form.productivity.ai</field>
+        <field name="model">sign.request</field>
+        <field name="inherit_id" ref="sign.view_sign_request_form" />
         <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
+            <xpath expr="//header/field[@name='state']" position="before">
                 <button
                     name="action_ai_review_contract"
                     type="object"
                     string="AI Contract Review"
                     class="btn-secondary"
-                    invisible="not document_data"
                 />
                 <button
                     name="action_ai_open_assistant"

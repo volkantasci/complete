@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="ir.cron" id="cron_tr_edispatch_purchase_response_status">
+        <field name="interval_type" eval="'hours'"/>
+        <field name="interval_number" eval="12"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_tr_sync_purchase_response_status()'"/>
+        <field ref="stock.model_stock_picking" name="model_id"/>
+        <field name="name" eval="'Nilvera: Update e-Dispatch Response Status'"/>
+    </record>
+
+    <record model="ir.cron" id="cron_tr_edispatch_sale_response_status">
+        <field name="interval_type" eval="'hours'"/>
+        <field name="interval_number" eval="12"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'model._cron_tr_sync_sale_response_status()'"/>
+        <field ref="stock.model_stock_picking" name="model_id"/>
+        <field name="name" eval="'Nilvera: Sync Outgoing e-Dispatch Response Status'"/>
+    </record>
+</odoo>

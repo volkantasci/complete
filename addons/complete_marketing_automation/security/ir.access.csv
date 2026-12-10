@@ -1,7 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_mkt_campaign_user,complete.marketing.campaign user,complete.marketing.campaign,group_marketing_user,cru,
-access_mkt_campaign_manager,complete.marketing.campaign manager,complete.marketing.campaign,group_marketing_manager,crud,
-access_mkt_step_user,complete.marketing.step user,complete.marketing.step,group_marketing_user,crud,
-access_mkt_participant_user,complete.marketing.participant user,complete.marketing.participant,group_marketing_user,crud,
-access_mkt_trace_user,complete.marketing.trace user,complete.marketing.trace,group_marketing_user,crud,
-rule_mkt_campaign_company,Marketing Campaign Multi-Company,complete.marketing.campaign,,crud,"[('company_id', 'in', company_ids)]"
