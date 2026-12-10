@@ -1,0 +1,19 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="account.report" id="account_reports.balance_sheet">
+        <field name="filter_cash_basis" eval="True"/>
+    </record>
+    <record model="account.report" id="account_reports.profit_and_loss">
+        <field name="filter_cash_basis" eval="True"/>
+    </record>
+    <record model="account.report" id="account_reports.executive_summary">
+        <field name="filter_cash_basis" eval="True"/>
+    </record>
+    <record model="account.report" id="account_reports.general_ledger_report">
+        <field name="filter_cash_basis" eval="True"/>
+    </record>
+    <record model="account.report" id="account_reports.trial_balance_report">
+        <field name="filter_cash_basis" eval="True"/>
+    </record>
+</odoo>

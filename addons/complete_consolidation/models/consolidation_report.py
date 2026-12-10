@@ -133,13 +133,6 @@ class AccountReportLine(models.Model):
 class AccountReport(models.Model):
     _inherit = "account.report"
 
-    horizontal_group_ids = fields.Many2many(
-        comodel_name="account.report.horizontal.group",
-        relation="account_report_horizontal_group_rel",
-        column1="report_id",
-        column2="horizontal_group_id",
-        string="Horizontal Groups",
-    )
     consolidation_report_kind = fields.Selection(
         selection=[
             ("balance_sheet", "Balance Sheet"),
@@ -210,6 +203,8 @@ class AccountReport(models.Model):
 
     def _init_options_horizontal_groups(self, options, previous_options=None):
         self.ensure_one()
+        if not self.consolidation_report_kind:
+            return super()._init_options_horizontal_groups(options, previous_options or {})
         prev = previous_options or {}
         groups = self.horizontal_group_ids
         if not groups and self.root_report_id:
@@ -236,6 +231,8 @@ class AccountReport(models.Model):
 
     def _init_options_dates(self, options, previous_options=None):
         self.ensure_one()
+        if not self.consolidation_report_kind:
+            return super()._init_options_dates(options, previous_options or {})
         prev_date = (previous_options or {}).get("date") or {}
         kind = self._detect_report_kind()
         today = fields.Date.context_today(self)
@@ -305,6 +302,8 @@ class AccountReport(models.Model):
 
     def get_options(self, previous_options=None):
         self.ensure_one()
+        if not self.consolidation_report_kind:
+            return super().get_options(previous_options)
         prev = previous_options or {}
         options = {
             "report_id": self.id,
@@ -644,7 +643,13 @@ class AccountReport(models.Model):
             return row["journal_group_id"] == sl["record_id"]
         return True
 
-    def _make_cell(self, value, currency, rk, col_idx=0, is_muted_zero=True):
+    def _make_cell(self, *args, **kwargs):
+        if self and not self[:1].consolidation_report_kind:
+            return super()._make_cell(*args, **kwargs)
+        value, currency = args[0], args[1]
+        rk = args[2] if len(args) > 2 else kwargs.get("rk", "decimals")
+        col_idx = args[3] if len(args) > 3 else kwargs.get("col_idx", 0)
+        is_muted_zero = args[4] if len(args) > 4 else kwargs.get("is_muted_zero", True)
         val = round(float(value or 0.0), 2)
         if abs(val) < 0.005:
             val = 0.0
@@ -1288,6 +1293,8 @@ class AccountReport(models.Model):
     def get_report_information(self, options=None):
         """Main RPC payload powering the OWL account_report client action."""
         self.ensure_one()
+        if not self.consolidation_report_kind:
+            return super().get_report_information(options)
         resolved_options = self.get_options(options)
         kind = resolved_options["report_kind"]
         if kind == "balance_sheet":

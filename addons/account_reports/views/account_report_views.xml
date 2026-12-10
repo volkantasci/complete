@@ -1,0 +1,303 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Accounting Report List & Form -->
+    <record model="ir.ui.view" id="view_account_report_list_complete">
+        <field name="name">account.report.list.complete</field>
+        <field name="model">account.report</field>
+        <field name="priority">5</field>
+        <field name="arch" type="xml">
+            <list string="Accounting Reports">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="root_report_id" optional="show"/>
+                <field name="country_id" optional="show"/>
+                <field name="availability_condition" optional="show"/>
+                <field name="custom_handler_model_name" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_report_form_complete">
+        <field name="name">account.report.form.complete</field>
+        <field name="model">account.report</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Report">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Report Name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="root_report_id"/>
+                            <field name="availability_condition"/>
+                            <field name="country_id" invisible="availability_condition != 'country'"/>
+                            <field name="chart_template" invisible="availability_condition != 'coa'"/>
+                            <field name="user_groupby"/>
+                        </group>
+                        <group>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="default_opening_date_filter"/>
+                            <field name="force_pdf_engine"/>
+                            <field name="custom_handler_model_id"/>
+                            <field name="currency_translation"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="hierarchy_level"/>
+                                    <field name="foldability" optional="show"/>
+                                    <field name="user_groupby" optional="show"/>
+                                    <field name="hide_if_zero" optional="hide"/>
+                                    <field name="horizontal_split_side" optional="hide"/>
+                                </list>
+                                <form string="Report Line">
+                                    <group>
+                                        <group>
+                                            <field name="name"/>
+                                            <field name="code"/>
+                                            <field name="parent_id"/>
+                                            <field name="action_id"/>
+                                        </group>
+                                        <group>
+                                            <field name="hierarchy_level"/>
+                                            <field name="foldability"/>
+                                            <field name="user_groupby"/>
+                                            <field name="horizontal_split_side"/>
+                                            <field name="print_on_new_page"/>
+                                            <field name="hide_if_zero"/>
+                                        </group>
+                                    </group>
+                                    <field name="expression_ids">
+                                        <list editable="bottom">
+                                            <field name="label"/>
+                                            <field name="engine"/>
+                                            <field name="formula"/>
+                                            <field name="subformula"/>
+                                            <field name="date_scope"/>
+                                            <field name="figure_type" optional="show"/>
+                                            <field name="green_on_positive" optional="show"/>
+                                            <field name="carryover_target" optional="hide"/>
+                                        </list>
+                                    </field>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Columns" name="columns">
+                            <field name="column_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="expression_label"/>
+                                    <field name="figure_type"/>
+                                    <field name="sortable"/>
+                                    <field name="blank_if_zero"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Options" name="options">
+                            <group>
+                                <group string="Date &amp; Comparison">
+                                    <field name="filter_date_range"/>
+                                    <field name="use_fiscal_periods"/>
+                                    <field name="filter_period_comparison"/>
+                                    <field name="filter_growth_comparison"/>
+                                    <field name="filter_line_comparison"/>
+                                    <field name="search_bar"/>
+                                    <field name="load_more_limit"/>
+                                </group>
+                                <group string="Filters &amp; Runtime">
+                                    <field name="filter_show_draft"/>
+                                    <field name="filter_unreconciled"/>
+                                    <field name="filter_unfold_all"/>
+                                    <field name="filter_hierarchy"/>
+                                    <field name="filter_hide_0_lines"/>
+                                    <field name="filter_journals"/>
+                                    <field name="filter_account_type"/>
+                                    <field name="filter_partner"/>
+                                    <field name="filter_budgets"/>
+                                    <field name="filter_analytic_groupby"/>
+                                    <field name="filter_multi_company"/>
+                                    <field name="filter_aml_ir_filters"/>
+                                    <field name="horizontal_group_ids" widget="many2many_tags"/>
+                                    <field name="allow_account_audit_status_on_lines"/>
+                                    <field name="enable_snapshots"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Horizontal Groups -->
+    <record model="ir.ui.view" id="view_horizontal_group_list_complete">
+        <field name="name">account.report.horizontal.group.list.complete</field>
+        <field name="model">account.report.horizontal.group</field>
+        <field name="arch" type="xml">
+            <list string="Horizontal Groups">
+                <field name="name"/>
+                <field name="report_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_horizontal_group_form_complete">
+        <field name="name">account.report.horizontal.group.form.complete</field>
+        <field name="model">account.report.horizontal.group</field>
+        <field name="arch" type="xml">
+            <form string="Horizontal Group">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="report_ids" widget="many2many_tags"/>
+                    </group>
+                    <field name="rule_ids">
+                        <list editable="bottom">
+                            <field name="field_name"/>
+                            <field name="res_model_name" readonly="1"/>
+                            <field name="domain"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Financial Budgets -->
+    <record model="ir.ui.view" id="view_report_budget_list_complete">
+        <field name="name">account.report.budget.list.complete</field>
+        <field name="model">account.report.budget</field>
+        <field name="arch" type="xml">
+            <list string="Financial Budgets">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_report_budget_form_complete">
+        <field name="name">account.report.budget.form.complete</field>
+        <field name="model">account.report.budget</field>
+        <field name="arch" type="xml">
+            <form string="Financial Budget">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <field name="item_ids">
+                        <list editable="bottom">
+                            <field name="account_id"/>
+                            <field name="date"/>
+                            <field name="amount"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Tax Units -->
+    <record model="ir.ui.view" id="view_tax_unit_list_complete">
+        <field name="name">account.tax.unit.list.complete</field>
+        <field name="model">account.tax.unit</field>
+        <field name="arch" type="xml">
+            <list string="Tax Units">
+                <field name="name"/>
+                <field name="country_id"/>
+                <field name="vat"/>
+                <field name="main_company_id"/>
+                <field name="company_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_tax_unit_form_complete">
+        <field name="name">account.tax.unit.form.complete</field>
+        <field name="model">account.tax.unit</field>
+        <field name="arch" type="xml">
+            <form string="Tax Unit">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="country_id"/>
+                            <field name="vat"/>
+                        </group>
+                        <group>
+                            <field name="main_company_id"/>
+                            <field name="company_ids" widget="many2many_tags"/>
+                            <field name="fpos_synced" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Fiscal Year Opening Wizard Extension -->
+    <record model="ir.ui.view" id="view_fy_op_form_reports_inherit">
+        <field name="name">account.financial.year.op.form.reports</field>
+        <field name="model">account.financial.year.op</field>
+        <field name="inherit_id" ref="account.setup_financial_year_opening_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group" position="after">
+                <group string="Tax Return Schedule">
+                    <field name="account_return_periodicity"/>
+                    <field name="account_return_reminder_day"/>
+                    <field name="account_tax_return_journal_id"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Accounting Settings Extensions -->
+    <record model="ir.ui.view" id="view_res_config_settings_reports_inherit">
+        <field name="name">res.config.settings.form.account.reports</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='accounting_reports']" position="inside">
+                <setting id="ar_tax_return_periodicity" string="Tax Return Periodicity" help="Define how often tax returns are generated and reminded">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="account_return_periodicity" class="col-lg-4 o_light_label"/>
+                            <field name="account_return_periodicity"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="account_return_reminder_day" class="col-lg-4 o_light_label"/>
+                            <field name="account_return_reminder_day"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="account_tax_return_journal_id" class="col-lg-4 o_light_label"/>
+                            <field name="account_tax_return_journal_id"/>
+                        </div>
+                        <div class="mt12">
+                            <button name="action_open_return_types" type="object" string="Configure your tax returns" class="btn-link"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+            <xpath expr="//block[@id='account_reports_settings']" position="inside">
+                <setting id="ar_totals_below" string="Add totals below sections" help="Show a summary total row underneath each collapsible financial section">
+                    <field name="totals_below_sections"/>
+                </setting>
+                <setting id="ar_negative_fmt" string="Negative amount display" help="Format negative monetary amounts with a minus sign or accounting parentheses">
+                    <field name="account_reports_negative_format" widget="radio"/>
+                </setting>
+                <setting id="ar_inalterability" string="Inalterability Check" help="Inspect posted journal entries and ledger integrity">
+                    <button name="action_download_inalterability_report" type="object" string="Download Data Inalterability Check Report" class="btn-link"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

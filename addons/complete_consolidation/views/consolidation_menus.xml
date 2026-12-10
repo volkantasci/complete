@@ -3,29 +3,29 @@
 <odoo>
     <record id="action_consolidation_balance_sheet" model="ir.actions.client">
         <field name="name">Balance Sheet</field>
-        <field name="tag">account_report</field>
-        <field name="path">balance-sheet</field>
+        <field name="tag">consolidation_account_report</field>
+        <field name="path">consolidation-balance-sheet</field>
         <field name="context" eval="{'report_xmlid': 'complete_consolidation.report_balance_sheet'}"/>
     </record>
 
     <record id="action_consolidation_profit_and_loss" model="ir.actions.client">
         <field name="name">Profit and Loss</field>
-        <field name="tag">account_report</field>
-        <field name="path">profit-and-loss</field>
+        <field name="tag">consolidation_account_report</field>
+        <field name="path">consolidation-profit-and-loss</field>
         <field name="context" eval="{'report_xmlid': 'complete_consolidation.report_profit_and_loss'}"/>
     </record>
 
     <record id="action_consolidation_trial_balance" model="ir.actions.client">
         <field name="name">Trial Balance</field>
-        <field name="tag">account_report</field>
-        <field name="path">trial-balance</field>
+        <field name="tag">consolidation_account_report</field>
+        <field name="path">consolidation-trial-balance</field>
         <field name="context" eval="{'report_xmlid': 'complete_consolidation.report_trial_balance'}"/>
     </record>
 
     <record id="action_consolidation_general_ledger" model="ir.actions.client">
         <field name="name">General Ledger</field>
-        <field name="tag">account_report</field>
-        <field name="path">general-ledger</field>
+        <field name="tag">consolidation_account_report</field>
+        <field name="path">consolidation-general-ledger</field>
         <field name="context" eval="{'report_xmlid': 'complete_consolidation.report_general_ledger'}"/>
     </record>
 
@@ -35,6 +35,7 @@
         parent="account.account_reports_legal_statements_menu"
         action="action_consolidation_balance_sheet"
         sequence="10"
+        active="False"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
@@ -44,6 +45,7 @@
         parent="account.account_reports_legal_statements_menu"
         action="action_consolidation_profit_and_loss"
         sequence="20"
+        active="False"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
@@ -52,6 +54,7 @@
         name="Audit Reports"
         parent="account.menu_finance_reports"
         sequence="2"
+        active="False"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
@@ -61,6 +64,7 @@
         parent="account_reports_audit_reports_menu"
         action="action_consolidation_trial_balance"
         sequence="10"
+        active="False"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
@@ -70,6 +74,7 @@
         parent="account_reports_audit_reports_menu"
         action="action_consolidation_general_ledger"
         sequence="20"
+        active="False"
         groups="account.group_account_readonly,account.group_account_basic"
     />
 
@@ -77,8 +82,9 @@
         id="menu_horizontal_groups"
         name="Horizontal Groups"
         parent="account.account_account_menu"
-        action="action_horizontal_groups"
+        action="account_reports.action_account_report_horizontal_groups"
         sequence="12"
+        active="False"
         groups="account.group_account_manager"
     />
 </odoo>

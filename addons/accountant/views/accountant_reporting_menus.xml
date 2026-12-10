@@ -1,0 +1,70 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem
+        id="menu_action_account_report_balance_sheet"
+        name="Balance Sheet"
+        parent="account.account_reports_legal_statements_menu"
+        action="account_reports.action_account_report_bs"
+        sequence="1"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_profit_and_loss"
+        name="Profit and Loss"
+        parent="account.account_reports_legal_statements_menu"
+        action="account_reports.action_account_report_pl"
+        sequence="2"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_cash_flow"
+        name="Cash Flow Statement"
+        parent="account.account_reports_legal_statements_menu"
+        action="account_reports.action_account_report_cs"
+        sequence="3"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <menuitem
+        id="account_reports_audit_menu"
+        name="Ledgers"
+        parent="account.menu_finance_reports"
+        sequence="2"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_coa"
+        name="Trial Balance"
+        parent="account_reports_audit_menu"
+        action="account_reports.action_account_report_coa"
+        sequence="10"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_general_ledger"
+        name="General Ledger"
+        parent="account_reports_audit_menu"
+        action="account_reports.action_account_report_general_ledger"
+        sequence="20"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <menuitem
+        id="menu_action_account_report_gt"
+        name="Tax Report"
+        parent="account.account_reports_taxes_and_fiscal_menu"
+        action="account_reports.action_account_report_gt"
+        sequence="10"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <menuitem
+        id="menu_action_account_report_exec_summary"
+        name="Executive Summary"
+        parent="account.account_reports_management_menu"
+        action="account_reports.action_account_report_exec_summary"
+        sequence="10"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+</odoo>

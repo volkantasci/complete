@@ -1,0 +1,46 @@
+id,name,model_id,group_id/id,operation,domain
+access_ar_report_invoice,account.report invoice,account.report,account.group_account_invoice,r,
+access_ar_report_line_invoice,account.report.line invoice,account.report.line,account.group_account_invoice,r,
+access_ar_report_col_invoice,account.report.column invoice,account.report.column,account.group_account_invoice,r,
+access_ar_report_expr_invoice,account.report.expression invoice,account.report.expression,account.group_account_invoice,r,
+access_ar_annotation_invoice,account.report.annotation invoice,account.report.annotation,account.group_account_invoice,r,
+access_ar_annotation_readonly,account.report.annotation readonly,account.report.annotation,account.group_account_readonly,r,
+access_ar_annotation_user,account.report.annotation user,account.report.annotation,account.group_account_user,crud,
+access_ar_hgroup_readonly,account.report.horizontal.group readonly,account.report.horizontal.group,account.group_account_readonly,r,
+access_ar_hgroup_manager,account.report.horizontal.group manager,account.report.horizontal.group,account.group_account_manager,crud,
+access_ar_hgroup_rule_readonly,account.report.horizontal.group.rule readonly,account.report.horizontal.group.rule,account.group_account_readonly,r,
+access_ar_hgroup_rule_manager,account.report.horizontal.group.rule manager,account.report.horizontal.group.rule,account.group_account_manager,crud,
+access_ar_budget_readonly,account.report.budget readonly,account.report.budget,account.group_account_readonly,r,"[('company_id', 'in', company_ids)]"
+access_ar_budget_manager,account.report.budget manager,account.report.budget,account.group_account_manager,crud,"[('company_id', 'in', company_ids)]"
+access_ar_budget_item_readonly,account.report.budget.item readonly,account.report.budget.item,account.group_account_readonly,r,"[('budget_id.company_id', 'in', company_ids)]"
+access_ar_budget_item_manager,account.report.budget.item manager,account.report.budget.item,account.group_account_manager,crud,"[('budget_id.company_id', 'in', company_ids)]"
+access_ar_tax_unit_readonly,account.tax.unit readonly,account.tax.unit,account.group_account_readonly,r,
+access_ar_tax_unit_manager,account.tax.unit manager,account.tax.unit,account.group_account_manager,crud,
+access_ar_snapshot_readonly,account.report.snapshot readonly,account.report.snapshot,account.group_account_readonly,r,"[('company_id', 'in', company_ids)]"
+access_ar_snapshot_manager,account.report.snapshot manager,account.report.snapshot,account.group_account_manager,crud,"[('company_id', 'in', company_ids)]"
+access_ar_return_type_basic,account.return.type basic,account.return.type,account.group_account_basic,r,
+access_ar_return_type_readonly,account.return.type readonly,account.return.type,account.group_account_readonly,r,
+access_ar_return_type_manager,account.return.type manager,account.return.type,account.group_account_manager,crud,
+access_ar_return_basic,account.return basic,account.return,account.group_account_basic,r,"[('company_ids', 'in', company_ids)]"
+access_ar_return_readonly,account.return readonly,account.return,account.group_account_readonly,r,"[('company_ids', 'in', company_ids)]"
+access_ar_return_user_read,account.return user read,account.return,account.group_account_user,r,"[('company_ids', 'in', company_ids)]"
+access_ar_return_user,account.return user write,account.return,account.group_account_user,cud,"['|', ('company_id', 'in', company_ids), ('tax_unit_id.main_company_id', 'in', company_ids)]"
+access_ar_return_check_readonly,account.return.check readonly,account.return.check,account.group_account_readonly,r,"[('return_id.company_ids', 'in', company_ids)]"
+access_ar_return_check_user_read,account.return.check user read,account.return.check,account.group_account_user,r,"[('return_id.company_ids', 'in', company_ids)]"
+access_ar_return_check_user,account.return.check user write,account.return.check,account.group_account_user,cud,"['|', ('return_id.company_id', 'in', company_ids), ('return_id.tax_unit_id.main_company_id', 'in', company_ids)]"
+access_ar_return_check_tpl_readonly,account.return.check.template readonly,account.return.check.template,account.group_account_readonly,r,
+access_ar_return_check_tpl_user,account.return.check.template user,account.return.check.template,account.group_account_user,crud,
+access_ar_audit_cycle_internal,account.return.audit.cycle internal,account.return.audit.cycle,base.group_user,r,
+access_ar_audit_cycle_manager,account.return.audit.cycle manager,account.return.audit.cycle,account.group_account_manager,crud,
+access_ar_audit_acc_status_internal,account.audit.account.status internal,account.audit.account.status,base.group_user,cru,
+access_ar_audit_acc_status_manager,account.audit.account.status manager,account.audit.account.status,account.group_account_manager,crud,
+access_ar_reval_wizard_user,account.multicurrency.revaluation.wizard user,account.multicurrency.revaluation.wizard,account.group_account_user,cru,
+access_ar_send_wizard_invoice,account.report.send invoice,account.report.send,account.group_account_invoice,crud,
+access_ar_export_wizard_user,account_reports.export.wizard user,account_reports.export.wizard,account.group_account_user,cru,
+access_ar_export_fmt_user,account_reports.export.wizard.format user,account_reports.export.wizard.format,account.group_account_user,cru,
+access_ar_dl_err_wizard_user,account.report.file.download.error.wizard user,account.report.file.download.error.wizard,account.group_account_user,cru,
+access_ar_ret_create_wiz_user,account.return.creation.wizard user,account.return.creation.wizard,account.group_account_user,crud,
+access_ar_ret_submit_wiz_user,account.return.submission.wizard user,account.return.submission.wizard,account.group_account_user,crud,
+access_ar_ret_pay_wiz_user,account.return.payment.wizard user,account.return.payment.wizard,account.group_account_user,crud,
+access_ar_qr_pay_wiz_internal,qr.code.payment.wizard internal,qr.code.payment.wizard,base.group_user,r,
+access_ar_qr_pay_wiz_user,qr.code.payment.wizard user,qr.code.payment.wizard,account.group_account_user,crud,

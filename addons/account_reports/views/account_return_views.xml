@@ -1,0 +1,532 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Return Search View -->
+    <record model="ir.ui.view" id="view_account_return_search">
+        <field name="name">account.return.search.complete</field>
+        <field name="model">account.return</field>
+        <field name="arch" type="xml">
+            <search string="Returns">
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="company_id"/>
+                <filter name="filter_open" string="Pending" domain="[('is_completed', '=', False)]"/>
+                <filter name="filter_done" string="Completed" domain="[('is_completed', '=', True)]"/>
+                <separator/>
+                <filter name="filter_active_audit" string="Ongoing or Paused" domain="[('audit_status', 'in', ('ongoing', 'paused'))]"/>
+                <filter name="filter_done_audit" string="Done" domain="[('audit_status', '=', 'done')]"/>
+                <separator/>
+                <filter name="group_month" string="Month" context="{'group_by': 'date_to:month'}"/>
+                <filter name="group_type" string="Return Type" context="{'group_by': 'type_id'}"/>
+                <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Tax Returns Horizontal Kanban View -->
+    <record model="ir.ui.view" id="view_account_return_kanban">
+        <field name="name">account.return.kanban.complete</field>
+        <field name="model">account.return</field>
+        <field name="arch" type="xml">
+            <kanban class="o_ar_return_kanban" default_group_by="date_to:month" records_draggable="0" create="1" on_create="account_reports.action_open_return_creation_wizard">
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="date_deadline"/>
+                <field name="days_to_deadline"/>
+                <field name="state"/>
+                <field name="next_state"/>
+                <field name="visible_states"/>
+                <field name="unresolved_check_count"/>
+                <field name="check_count"/>
+                <field name="is_completed"/>
+                <field name="is_main_company_active"/>
+                <field name="period_amount_to_pay"/>
+                <field name="amount_to_pay_currency_id"/>
+                <field name="company_id"/>
+                <templates>
+                    <t t-name="card" class="o_ar_return_card">
+                        <div class="o_ar_return_row">
+                            <div class="o_ar_return_identity">
+                                <a type="object" name="action_open_account_return" class="o_ar_return_title">
+                                    <field name="name"/>
+                                </a>
+                                <div class="o_ar_return_meta">
+                                    <span t-if="record.unresolved_check_count.raw_value &gt; 0" class="o_ar_badge_pending">
+                                        <t t-out="record.unresolved_check_count.raw_value"/> Pending
+                                    </span>
+                                    <span t-else="" class="o_ar_badge_clear">All checks clear</span>
+                                    <span class="o_ar_return_dates">
+                                        <field name="date_from"/> - <field name="date_to"/>
+                                    </span>
+                                    <span t-if="record.date_deadline.raw_value" t-attf-class="o_ar_deadline_pill #{record.days_to_deadline.raw_value &lt; 0 and !record.is_completed.raw_value ? 'is-late' : ''}">
+                                        Due <field name="date_deadline"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="o_ar_stepper" t-if="record.visible_states.raw_value">
+                                <t t-foreach="record.visible_states.raw_value" t-as="st" t-key="st.code">
+                                    <div t-attf-class="o_ar_step #{st.done ? 'is-done' : ''} #{st.active ? 'is-active' : ''}">
+                                        <span class="o_ar_step_dot"/>
+                                        <span class="o_ar_step_label" t-out="st.label"/>
+                                    </div>
+                                </t>
+                            </div>
+                            <div class="o_ar_return_actions">
+                                <button type="object" name="action_open_report" class="btn btn-secondary btn-sm">Preview</button>
+                                <button t-if="record.next_state.raw_value === 'reviewed'" type="object" name="action_validate" class="btn btn-primary btn-sm">Review</button>
+                                <button t-elif="record.next_state.raw_value === 'submitted'" type="object" name="action_submit" class="btn btn-primary btn-sm">Submit</button>
+                                <button t-elif="record.next_state.raw_value === 'paid'" type="object" name="action_pay" class="btn btn-primary btn-sm">Pay</button>
+                                <button t-else="" type="object" name="action_open_account_return" class="btn btn-light btn-sm">Open</button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Audit Working Files Kanban View -->
+    <record model="ir.ui.view" id="view_account_audit_kanban">
+        <field name="name">account.audit.kanban.complete</field>
+        <field name="model">account.return</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <kanban class="o_ar_audit_kanban" records_draggable="0" create="1" on_create="account_reports.action_open_return_creation_wizard">
+                <field name="name"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="audit_status"/>
+                <field name="balances_progress_label"/>
+                <field name="checks_progress_label"/>
+                <field name="balances_progress_pct"/>
+                <field name="checks_progress_pct"/>
+                <field name="company_id"/>
+                <templates>
+                    <t t-name="card" class="o_ar_audit_file_card">
+                        <div class="o_ar_audit_card_head">
+                            <a type="object" name="action_open_audit_return" class="o_ar_audit_card_title">
+                                <field name="name"/>
+                            </a>
+                            <span t-attf-class="o_ar_status_pill is-#{record.audit_status.raw_value}">
+                                <field name="audit_status"/>
+                            </span>
+                        </div>
+                        <div class="o_ar_audit_card_sub">
+                            <field name="date_from"/> - <field name="date_to"/>
+                        </div>
+                        <div class="o_ar_progress_row">
+                            <div class="o_ar_progress_meta">
+                                <span>Balances</span>
+                                <span t-out="record.balances_progress_label.raw_value"/>
+                            </div>
+                            <div class="o_ar_progress_track">
+                                <div class="o_ar_progress_fill" t-attf-style="width: #{record.balances_progress_pct.raw_value}%;"/>
+                            </div>
+                        </div>
+                        <div class="o_ar_progress_row">
+                            <div class="o_ar_progress_meta">
+                                <span>Checks</span>
+                                <span t-out="record.checks_progress_label.raw_value"/>
+                            </div>
+                            <div class="o_ar_progress_track">
+                                <div class="o_ar_progress_fill is-teal" t-attf-style="width: #{record.checks_progress_pct.raw_value}%;"/>
+                            </div>
+                        </div>
+                        <div class="o_ar_audit_card_foot">
+                            <button type="object" name="action_open_audit_return" class="btn btn-primary btn-sm">Open Working File</button>
+                            <button type="object" name="action_open_audit_balances" class="btn btn-secondary btn-sm">Balances</button>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Return Calendar, List & Form Views -->
+    <record model="ir.ui.view" id="view_account_return_calendar">
+        <field name="name">account.return.calendar.complete</field>
+        <field name="model">account.return</field>
+        <field name="arch" type="xml">
+            <calendar string="Deadlines" date_start="date_deadline" color="type_id" mode="month">
+                <field name="name"/>
+                <field name="state"/>
+                <field name="company_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_list">
+        <field name="name">account.return.list.complete</field>
+        <field name="model">account.return</field>
+        <field name="arch" type="xml">
+            <list string="Accounting Returns">
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="date_deadline"/>
+                <field name="unresolved_check_count" string="Pending"/>
+                <field name="total_amount_to_pay" optional="show"/>
+                <field name="amount_to_pay_currency_id" column_invisible="1"/>
+                <field name="state" widget="badge" decoration-info="state == 'new'" decoration-warning="state == 'reviewed'" decoration-primary="state == 'submitted'" decoration-success="state == 'paid'"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_form">
+        <field name="name">account.return.form.complete</field>
+        <field name="model">account.return</field>
+        <field name="arch" type="xml">
+            <form string="Accounting Return">
+                <header>
+                    <button name="action_validate" type="object" string="Validate" class="btn-primary" invisible="state != 'new'" groups="account.group_account_user"/>
+                    <button name="action_submit" type="object" string="Submit" class="btn-primary" invisible="state != 'reviewed' or states_workflow not in ('generic_state_review_submit', 'generic_state_tax_report')" groups="account.group_account_user"/>
+                    <button name="action_pay" type="object" string="Pay" class="btn-primary" invisible="(state != 'submitted' and states_workflow == 'generic_state_tax_report') or (state != 'new' and states_workflow == 'generic_state_only_pay') or states_workflow in ('generic_state_review', 'generic_state_review_submit')" groups="account.group_account_user"/>
+                    <button name="refresh_checks" type="object" string="Refresh Checks" class="btn-secondary"/>
+                    <button name="action_open_report" type="object" string="Open Report" class="btn-secondary"/>
+                    <button name="action_reset_tax_return_common" type="object" string="Reset to New" class="btn-secondary" invisible="state == 'new'" groups="account.group_account_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="new,reviewed,submitted,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_entry" type="object" class="oe_stat_button" invisible="not closing_move_ids">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Closing Entry</span>
+                            </div>
+                        </button>
+                        <button name="action_open_audit_balances" type="object" class="oe_stat_button" invisible="return_type_category != 'audit'">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="balances_progress_label"/></span>
+                                <span class="o_stat_text">Balances</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="type_id"/>
+                            <field name="return_type_category" invisible="1"/>
+                            <field name="states_workflow" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="tax_unit_id" invisible="return_type_category == 'audit'"/>
+                            <field name="audit_status" invisible="return_type_category != 'audit'"/>
+                        </group>
+                        <group>
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <field name="date_deadline"/>
+                            <field name="date_submission" readonly="1" invisible="not date_submission"/>
+                            <field name="period_amount_to_pay" invisible="return_type_category == 'audit'"/>
+                            <field name="total_amount_to_pay" invisible="return_type_category == 'audit'"/>
+                            <field name="amount_to_pay_currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Checks" name="checks">
+                            <field name="check_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="cycle_id" optional="show"/>
+                                    <field name="name" readonly="1"/>
+                                    <field name="records_count" string="Items" readonly="1"/>
+                                    <field name="notes"/>
+                                    <field name="result" widget="badge" decoration-success="result in ('reviewed', 'supervised')" decoration-danger="result == 'anomaly'" decoration-muted="result == 'todo'"/>
+                                    <button name="action_set_reviewed" type="object" string="Reviewed" class="btn-link"/>
+                                    <button name="action_set_anomaly" type="object" string="Anomaly" class="btn-link"/>
+                                    <button name="action_open_check_records" type="object" string="Inspect" class="btn-link" invisible="records_count == 0"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Audit Cycles" name="cycles" invisible="return_type_category != 'audit'">
+                            <field name="cycle_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Bind Specific Kanban Views to Tax Returns & Working Files Actions -->
+    <record model="ir.actions.act_window.view" id="act_view_return_kanban_bind">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field ref="view_account_return_kanban" name="view_id"/>
+        <field ref="action_view_account_return" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window.view" id="act_view_audit_kanban_bind">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field ref="view_account_audit_kanban" name="view_id"/>
+        <field ref="action_view_account_audit" name="act_window_id"/>
+    </record>
+
+    <!-- Audit Checks Search, Kanban, List & Form -->
+    <record model="ir.ui.view" id="view_account_return_check_search">
+        <field name="name">account.return.check.search.complete</field>
+        <field name="model">account.return.check</field>
+        <field name="arch" type="xml">
+            <search string="Working File Checks">
+                <field name="name"/>
+                <field name="cycle_id"/>
+                <field name="notes"/>
+                <filter name="filter_todo" string="To Review" domain="[('result', '=', 'todo')]"/>
+                <filter name="filter_anomaly" string="Anomaly" domain="[('result', '=', 'anomaly')]"/>
+                <filter name="filter_reviewed" string="Reviewed" domain="[('result', 'in', ('reviewed', 'supervised'))]"/>
+                <separator/>
+                <filter name="group_cycle" string="Cycle" context="{'group_by': 'cycle_id'}"/>
+                <filter name="group_result" string="Result" context="{'group_by': 'result'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_check_kanban">
+        <field name="name">account.return.check.kanban.complete</field>
+        <field name="model">account.return.check</field>
+        <field name="arch" type="xml">
+            <kanban class="o_ar_check_kanban" default_group_by="cycle_id" records_draggable="0">
+                <field name="name"/>
+                <field name="type"/>
+                <field name="message"/>
+                <field name="notes"/>
+                <field name="result"/>
+                <field name="records_count"/>
+                <field name="records_name"/>
+                <field name="approver_supervisor_ids"/>
+                <templates>
+                    <t t-name="card" class="o_ar_check_card">
+                        <div t-attf-class="o_ar_check_inner stripe-#{record.result.raw_value}">
+                            <div class="o_ar_check_head">
+                                <strong class="o_ar_check_title"><field name="name"/></strong>
+                                <span t-attf-class="o_ar_check_pill is-#{record.result.raw_value}">
+                                    <field name="result"/>
+                                </span>
+                            </div>
+                            <div t-if="record.message.raw_value" class="o_ar_check_desc">
+                                <field name="message" widget="html"/>
+                            </div>
+                            <div class="o_ar_check_note_row">
+                                <field name="notes" placeholder="Add notes..."/>
+                            </div>
+                            <div class="o_ar_check_foot">
+                                <div class="o_ar_check_btns">
+                                    <button type="object" name="action_set_reviewed" class="btn btn-light btn-sm" t-if="record.result.raw_value !== 'reviewed'">Review</button>
+                                    <button type="object" name="action_set_supervised" class="btn btn-light btn-sm" groups="account.group_account_manager" t-if="record.result.raw_value !== 'supervised'">Supervise</button>
+                                    <button type="object" name="action_set_anomaly" class="btn btn-light btn-sm text-danger" t-if="record.result.raw_value !== 'anomaly'">Anomaly</button>
+                                </div>
+                                <button t-if="record.records_count.raw_value &gt; 0" type="object" name="action_open_check_records" class="btn btn-link btn-sm o_ar_check_count">
+                                    <t t-out="record.records_count.raw_value"/> <t t-out="record.records_name.raw_value || 'Items'"/>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_check_list">
+        <field name="name">account.return.check.list.complete</field>
+        <field name="model">account.return.check</field>
+        <field name="arch" type="xml">
+            <list string="Checks" editable="bottom">
+                <field name="cycle_id"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="records_count"/>
+                <field name="notes"/>
+                <field name="result"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_check_form">
+        <field name="name">account.return.check.form.complete</field>
+        <field name="model">account.return.check</field>
+        <field name="arch" type="xml">
+            <form string="Return Check">
+                <header>
+                    <button name="action_set_reviewed" type="object" string="Mark Reviewed" class="btn-primary"/>
+                    <button name="action_set_supervised" type="object" string="Mark Supervised" class="btn-secondary" groups="account.group_account_manager"/>
+                    <button name="action_set_anomaly" type="object" string="Flag Anomaly" class="btn-secondary"/>
+                    <button name="action_set_todo" type="object" string="Reset to Review" class="btn-light"/>
+                    <field name="result" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="return_id"/>
+                            <field name="cycle_id"/>
+                            <field name="type"/>
+                        </group>
+                        <group>
+                            <field name="records_count" readonly="1"/>
+                            <field name="approver_supervisor_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="notes"/>
+                        </group>
+                    </group>
+                    <field name="message"/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Audit Balances Dedicated Account List & Search -->
+    <record model="ir.ui.view" id="view_account_audit_balances_list">
+        <field name="name">account.account.audit.balances.list.complete</field>
+        <field name="model">account.account</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Audit Balances" editable="bottom" create="0" delete="0">
+                <field name="code" readonly="1"/>
+                <field name="name" readonly="1"/>
+                <field name="account_type" readonly="1" optional="show"/>
+                <field name="audit_currency_id" column_invisible="1"/>
+                <field name="audit_debit" readonly="1"/>
+                <field name="audit_credit" readonly="1"/>
+                <field name="audit_balance" readonly="1"/>
+                <field name="audit_previous_balance" readonly="1"/>
+                <field name="audit_var_n_1" readonly="1"/>
+                <field name="audit_var_percentage" widget="percentage" readonly="1"/>
+                <field name="audit_status"/>
+                <field name="last_message" readonly="1" optional="show"/>
+                <button name="action_audit_open_move_lines" type="object" string="Items" class="btn-link"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_audit_balances_search">
+        <field name="name">account.account.audit.balances.search.complete</field>
+        <field name="model">account.account</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Audit Balances">
+                <field name="code"/>
+                <field name="name"/>
+                <filter name="st_todo" string="To Review" domain="[('audit_status', '=', 'todo')]"/>
+                <filter name="st_reviewed" string="Reviewed" domain="[('audit_status', '=', 'reviewed')]"/>
+                <filter name="st_supervised" string="Supervised" domain="[('audit_status', '=', 'supervised')]"/>
+                <filter name="st_anomaly" string="Anomaly" domain="[('audit_status', '=', 'anomaly')]"/>
+                <searchpanel>
+                    <field name="account_type" string="Account Type" select="one"/>
+                </searchpanel>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="act_view_audit_balances_list_bind">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field ref="view_account_audit_balances_list" name="view_id"/>
+        <field ref="action_view_account_balances" name="act_window_id"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_balances">
+        <field ref="view_account_audit_balances_search" name="search_view_id"/>
+    </record>
+
+    <!-- Return Types & Check Templates Views -->
+    <record model="ir.ui.view" id="view_account_return_type_list">
+        <field name="name">account.return.type.list.complete</field>
+        <field name="model">account.return.type</field>
+        <field name="arch" type="xml">
+            <list string="Return Types">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="report_id"/>
+                <field name="country_id" optional="show"/>
+                <field name="default_deadline_periodicity"/>
+                <field name="states_workflow"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_type_form">
+        <field name="name">account.return.type.form.complete</field>
+        <field name="model">account.return.type</field>
+        <field name="arch" type="xml">
+            <form string="Return Type">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="category"/>
+                            <field name="report_id"/>
+                            <field name="country_id"/>
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="auto_generate"/>
+                        </group>
+                        <group>
+                            <field name="states_workflow"/>
+                            <field name="is_tax_return_type"/>
+                            <field name="is_ec_sales_list_return_type"/>
+                            <field name="default_deadline_periodicity"/>
+                            <field name="default_deadline_days_delay"/>
+                        </group>
+                    </group>
+                    <group string="Closing &amp; Payment Defaults">
+                        <group>
+                            <field name="tax_payable_account_id"/>
+                            <field name="tax_receivable_account_id"/>
+                            <field name="tax_closing_rounding_profit_account_id"/>
+                            <field name="tax_closing_rounding_loss_account_id"/>
+                        </group>
+                        <group>
+                            <field name="payment_partner_id"/>
+                            <field name="payment_partner_bank_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_check_template_list">
+        <field name="name">account.return.check.template.list.complete</field>
+        <field name="model">account.return.check.template</field>
+        <field name="arch" type="xml">
+            <list string="Check Templates">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="return_type"/>
+                <field name="cycle_id"/>
+                <field name="type"/>
+                <field name="model"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_return_check_template_form">
+        <field name="name">account.return.check.template.form.complete</field>
+        <field name="model">account.return.check.template</field>
+        <field name="arch" type="xml">
+            <form string="Check Template">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="return_type"/>
+                            <field name="cycle_id"/>
+                            <field name="type"/>
+                        </group>
+                        <group>
+                            <field name="model"/>
+                            <field name="domain"/>
+                            <field name="country_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="Guidance shown to reviewers..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

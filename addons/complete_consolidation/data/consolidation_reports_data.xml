@@ -49,7 +49,7 @@
     </record>
 
     <record id="horizontal_group_ledger" model="account.report.horizontal.group">
-        <field name="name">Ledger</field>
+        <field name="name">Consolidation Ledger</field>
         <field name="report_ids" eval="[(6, 0, [ref('report_balance_sheet'), ref('report_profit_and_loss'), ref('report_trial_balance')])]"/>
         <field name="rule_ids" eval="[(0, 0, {'field_name': 'journal_group_id', 'domain': '[]'})]"/>
     </record>

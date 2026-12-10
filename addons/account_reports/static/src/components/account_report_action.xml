@@ -1,0 +1,965 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_reports.ReportTable">
+        <table class="o_ar_table">
+            <thead>
+                <t t-foreach="headerRows" t-as="hrow" t-key="hrow_index">
+                    <tr>
+                        <th class="is-label"/>
+                        <t t-foreach="hrow" t-as="hcell" t-key="hcell_index">
+                            <th
+                                t-att-colspan="hcell.colspan || 1"
+                                t-attf-class="#{(hcell.colspan || 1) > 1 ? 'is-center' : 'is-num'} #{hcell.shaded ? 'is-shaded' : ''}"
+                                t-out="hcell.name"
+                            />
+                        </t>
+                    </tr>
+                </t>
+                <tr t-if="this.hasLeafHeaderLabels">
+                    <th class="is-label"/>
+                    <t t-foreach="columns" t-as="col" t-key="col_index">
+                        <th t-attf-class="#{this.isNumericCol(col) ? 'is-num' : ''} #{col.shaded ? 'is-shaded' : ''}">
+                            <t t-if="col.sortable">
+                                <button type="button" class="o_ar_sort_btn" t-on-click="() => this.onSortColumn(col_index)">
+                                    <span t-out="col.name"/>
+                                    <ArIcon name="'swap_vert'" size="12"/>
+                                </button>
+                            </t>
+                            <t t-else="">
+                                <span t-out="col.name"/>
+                            </t>
+                        </th>
+                    </t>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="tableLines" t-as="line" t-key="line.id">
+                    <tr t-att-class="this.rowClasses(line)" t-att-data-line-id="line.id">
+                        <td class="is-label" t-attf-style="padding-left: #{12 + Math.min(6, line.level || 0) * 16}px;">
+                            <div class="o_ar_label_cell">
+                                <t t-if="line.is_load_more">
+                                    <button type="button" class="o_ar_row_link text-primary" t-on-click="() => this.onLoadMore(line)" t-out="line.name"/>
+                                </t>
+                                <t t-else="">
+                                    <button
+                                        t-if="line.unfoldable"
+                                        type="button"
+                                        class="o_ar_fold_btn"
+                                        t-att-aria-expanded="line.unfolded ? 'true' : 'false'"
+                                        t-on-click="() => this.onToggleLine(line)"
+                                    >
+                                        <ArIcon name="line.unfolded ? 'arrow_drop_down' : 'arrow_right'" size="15"/>
+                                    </button>
+                                    <span t-elif="(line.level || 0) > 0 and !line.is_section_bar" class="o_ar_fold_spacer"/>
+                                    <button
+                                        t-if="line.action_id"
+                                        type="button"
+                                        class="o_ar_row_link"
+                                        t-on-click="() => this.onOpenLineAction(line)"
+                                        t-out="line.name"
+                                    />
+                                    <button
+                                        t-elif="line.unfoldable"
+                                        type="button"
+                                        class="o_ar_row_link"
+                                        t-on-click="() => this.onToggleLine(line)"
+                                        t-out="line.name"
+                                    />
+                                    <span t-else="" t-out="line.name"/>
+
+                                    <button
+                                        t-if="this.state.options.allow_audit_status and line.model === 'account.account' and line.res_id"
+                                        type="button"
+                                        t-attf-class="o_ar_audit_pill is-#{line.audit_status || 'todo'}"
+                                        t-on-click="() => this.onCycleAuditStatus(line)"
+                                        t-out="this.auditStatusLabel(line.audit_status)"
+                                    />
+
+                                    <div
+                                        t-if="line.annotatable or (line.inline_pills and line.inline_pills.length) or (line.caret_options and line.caret_options.length) or line.carryover_info"
+                                        t-attf-class="o_ar_row_tools #{line.annotations and line.annotations.length ? 'has-note' : ''}"
+                                    >
+                                        <button
+                                            t-if="line.carryover_info"
+                                            type="button"
+                                            class="o_ar_icon_btn"
+                                            t-att-title="line.carryover_info"
+                                            t-on-click.stop="() => this.toggleMenu('carry_' + line.id)"
+                                        >
+                                            <ArIcon name="'help'" size="13"/>
+                                        </button>
+                                        <button
+                                            t-if="line.annotatable"
+                                            type="button"
+                                            t-attf-class="o_ar_icon_btn #{line.annotations and line.annotations.length ? 'is-active' : ''}"
+                                            title="Annotations"
+                                            t-on-click.stop="() => this.onOpenChatter(line)"
+                                        >
+                                            <ArIcon name="'mode_comment'" size="13" filled="!!(line.annotations and line.annotations.length)"/>
+                                        </button>
+                                        <t t-foreach="line.inline_pills || []" t-as="pill" t-key="pill_index">
+                                            <button
+                                                type="button"
+                                                class="o_ar_shortcut_pill"
+                                                t-on-click.stop="() => this.onInlinePill(line, pill)"
+                                                t-out="pill.label"
+                                            />
+                                        </t>
+                                        <t t-if="line.caret_options and line.caret_options.length">
+                                            <button
+                                                type="button"
+                                                class="o_ar_shortcut_pill"
+                                                t-on-click.stop="() => this.onCaretAction(line, line.caret_options[0])"
+                                                t-out="line.caret_options[0].label"
+                                            />
+                                            <div t-if="line.caret_options.length > 1" class="o_ar_dropdown">
+                                                <button
+                                                    type="button"
+                                                    class="o_ar_icon_btn"
+                                                    title="More actions"
+                                                    t-on-click.stop="() => this.toggleMenu('caret_' + line.id)"
+                                                >
+                                                    <ArIcon name="'more_vert'" size="13"/>
+                                                </button>
+                                                <div t-if="this.state.openMenu === 'caret_' + line.id" class="o_ar_popover">
+                                                    <t t-foreach="line.caret_options" t-as="opt" t-key="opt_index">
+                                                        <button type="button" class="o_ar_pop_item" t-on-click="() => this.onCaretAction(line, opt)" t-out="opt.label"/>
+                                                    </t>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </t>
+                            </div>
+                        </td>
+                        <t t-foreach="line.columns || []" t-as="cell" t-key="cell_index">
+                            <td t-att-class="this.cellClasses(cell, columns[cell_index])">
+                                <t t-if="this.isEditingCell(line.id, cell_index)">
+                                    <input
+                                        type="text"
+                                        class="o_ar_cell_input"
+                                        t-att-value="this.state.editingValue" t-on-input="(ev) => (this.state.editingValue = ev.target.value)"
+                                        t-on-keydown="(ev) => this.onEditKeydown(ev, line, cell)"
+                                        t-on-blur="() => this.commitEdit(line, cell)"
+                                        autofocus="autofocus"
+                                    />
+                                </t>
+                                <t t-elif="cell.editable">
+                                    <button type="button" class="o_ar_cell_btn" title="Click to edit value" t-on-click="() => this.startEdit(line.id, cell_index, cell)">
+                                        <span t-out="cell.name"/>
+                                        <ArIcon name="'edit'" size="11" class="'ms-1 opacity-50'"/>
+                                    </button>
+                                </t>
+                                <t t-elif="cell.auditable and (cell.name or cell.name === '0')">
+                                    <button type="button" class="o_ar_cell_btn" t-on-click="() => this.onAuditCell(line, cell)" t-out="cell.name"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-out="cell.name"/>
+                                </t>
+                            </td>
+                        </t>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </t>
+
+    <t t-name="account_reports.AccountReportAction">
+        <div class="o_ar_root">
+            <header class="o_ar_control_panel">
+                <div class="o_ar_top_row">
+                    <div class="o_ar_left_head">
+                        <t t-foreach="this.state.buttons" t-as="btn" t-key="btn_index">
+                            <button
+                                type="button"
+                                t-att-class="btn.primary ? 'o_ar_btn_primary' : 'o_ar_btn_secondary'"
+                                t-on-click="() => this.onHeaderButton(btn)"
+                                t-out="btn.name"
+                            />
+                        </t>
+                        <h1 class="o_ar_title" t-out="this.state.options.report_name || this.props.action?.name || 'Accounting Report'"/>
+                        <div class="o_ar_dropdown" t-if="this.state.cogButtons.length">
+                            <button
+                                type="button"
+                                class="o_ar_icon_btn"
+                                title="Export and report tools"
+                                t-on-click.stop="() => this.toggleMenu('cog')"
+                            >
+                                <ArIcon name="'settings'" size="16"/>
+                            </button>
+                            <div t-if="this.state.openMenu === 'cog'" class="o_ar_popover">
+                                <t t-foreach="this.state.cogButtons" t-as="cbtn" t-key="cbtn_index">
+                                    <button type="button" class="o_ar_pop_item" t-on-click="() => this.onHeaderButton(cbtn)" t-out="cbtn.name"/>
+                                </t>
+                                <div t-if="this.state.options.is_manager and !this.state.isLegacyConsolidation" class="o_ar_pop_divider"/>
+                                <button
+                                    t-if="this.state.options.is_manager and !this.state.isLegacyConsolidation"
+                                    type="button"
+                                    class="o_ar_pop_item"
+                                    t-on-click="this.onOpenReportForm"
+                                >
+                                    Configure Report
+                                </button>
+                            </div>
+                        </div>
+                        <button
+                            t-if="this.isDebugMode and this.state.options.is_manager and !this.state.isLegacyConsolidation"
+                            type="button"
+                            class="o_ar_icon_btn"
+                            title="Open Report Definition"
+                            t-on-click="this.onOpenReportForm"
+                        >
+                            <ArIcon name="'settings_applications'" size="16"/>
+                        </button>
+                    </div>
+
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="o_ar_search_wrap" t-if="this.showSearchBar">
+                            <ArIcon name="'search'" size="14"/>
+                            <input
+                                type="search"
+                                placeholder="Search..."
+                                t-att-value="this.state.searchQuery"
+                                t-on-input="this.onSearchInput"
+                            />
+                            <button t-if="this.state.searchQuery" type="button" class="o_ar_step_btn" t-on-click="this.onClearSearch">
+                                <ArIcon name="'close'" size="12"/>
+                            </button>
+                        </div>
+                        <button
+                            type="button"
+                            class="o_ar_btn_secondary o_ar_mobile_filter_btn"
+                            t-on-click="() => (this.state.mobileFiltersOpen = !this.state.mobileFiltersOpen)"
+                        >
+                            <ArIcon name="'filter_alt'" size="14"/>
+                            <span>Filters</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div t-attf-class="o_ar_filter_bar #{this.state.mobileFiltersOpen ? 'is-mobile-open' : ''}">
+                    <!-- Report Variant Selector -->
+                    <div class="o_ar_dropdown" t-if="(this.state.options.available_variants || []).length > 1 or this.state.options.has_inactive_variants">
+                        <button type="button" class="o_ar_chip" t-on-click.stop="() => this.toggleMenu('variants')">
+                            <ArIcon name="'folder_open'" size="14"/>
+                            <span t-out="this.state.options.selected_variant_name || this.state.options.report_name"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'variants'" class="o_ar_popover">
+                            <t t-foreach="this.state.options.available_variants || []" t-as="v" t-key="v.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{v.id === this.state.reportId ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onSwitchVariant(v.id)"
+                                >
+                                    <span t-out="v.name"/>
+                                    <ArIcon t-if="v.id === this.state.reportId" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                            <div t-if="this.state.options.has_inactive_variants" class="o_ar_pop_divider"/>
+                            <button t-if="this.state.options.has_inactive_variants" type="button" class="o_ar_pop_item" t-on-click="this.onEnableMoreVariants">
+                                Enable more...
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Date Picker -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.date">
+                        <button type="button" class="o_ar_chip" data-filter="date" t-on-click.stop="() => this.toggleMenu('date')">
+                            <ArIcon name="'calendar_today'" size="14"/>
+                            <span t-out="this.state.options.date.string"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'date'" class="o_ar_popover" t-on-click.stop="">
+                            <div class="o_ar_pop_row">
+                                <input
+                                    type="text"
+                                    placeholder="e.g. Q1 2026, 2025, 2026-03"
+                                    t-att-value="this.state.dateQuickText" t-on-input="(ev) => (this.state.dateQuickText = ev.target.value)"
+                                    t-on-keydown="this.onDateQuickKeydown"
+                                />
+                            </div>
+                            <div class="o_ar_pop_divider"/>
+                            <t t-foreach="this.datePresets" t-as="preset" t-key="preset.key">
+                                <div class="o_ar_date_preset_row">
+                                    <button
+                                        type="button"
+                                        t-attf-class="o_ar_pop_item #{this.state.options.date.filter === preset.key ? 'is-selected' : ''}"
+                                        t-on-click="() => this.applyDatePreset(preset.key, 0)"
+                                        t-out="preset.label"
+                                    />
+                                    <button type="button" class="o_ar_step_btn" title="Previous" t-on-click="() => this.stepDatePreset(preset.key, -1)">
+                                        <ArIcon name="'arrow_left'" size="12"/>
+                                    </button>
+                                    <button type="button" class="o_ar_step_btn" title="Next" t-on-click="() => this.stepDatePreset(preset.key, 1)">
+                                        <ArIcon name="'arrow_right'" size="12"/>
+                                    </button>
+                                </div>
+                            </t>
+                            <div class="o_ar_pop_divider"/>
+                            <div class="o_ar_pop_section">Custom Dates</div>
+                            <div class="o_ar_pop_row" t-if="this.state.options.date.mode === 'range'">
+                                <label>From</label>
+                                <input type="date" t-att-value="this.state.customDateFrom" t-on-input="(ev) => (this.state.customDateFrom = ev.target.value)"/>
+                            </div>
+                            <div class="o_ar_pop_row">
+                                <label t-out="this.state.options.date.mode === 'range' ? 'To' : 'As of'"/>
+                                <input type="date" t-att-value="this.state.customDateTo" t-on-input="(ev) => (this.state.customDateTo = ev.target.value)"/>
+                            </div>
+                            <div class="o_ar_pop_row justify-content-end">
+                                <button type="button" class="o_ar_btn_primary" t-on-click="this.applyCustomDates">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.filter_period_comparison or (this.state.options.comparison and this.state.isLegacyConsolidation)">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{this.state.options.comparison.filter !== 'no_comparison' or this.state.options.line_comparison_id ? 'is-filtered' : ''}"
+                            data-filter="comparison"
+                            t-on-click.stop="() => this.toggleMenu('comparison')"
+                        >
+                            <ArIcon name="'compare'" size="14"/>
+                            <span t-out="this.state.options.comparison.string"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'comparison'" class="o_ar_popover" t-on-click.stop="">
+                            <button
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.comparison.filter === 'no_comparison' and !this.state.options.line_comparison_id ? 'is-selected' : ''}"
+                                t-on-click="() => this.applyComparison('no_comparison')"
+                            >
+                                No Comparison
+                            </button>
+                            <div class="o_ar_pop_row">
+                                <button type="button" class="o_ar_pop_item p-0" t-on-click="() => this.applyComparison('previous_period')">Previous Period</button>
+                                <input type="number" min="1" max="12" style="max-width: 56px;" t-att-value="this.state.cmpPeriods" t-on-input="(ev) => (this.state.cmpPeriods = +ev.target.value)"/>
+                            </div>
+                            <div class="o_ar_pop_row">
+                                <button type="button" class="o_ar_pop_item p-0" t-on-click="() => this.applyComparison('same_last_year')">Same Period Last Year</button>
+                                <input type="number" min="1" max="12" style="max-width: 56px;" t-att-value="this.state.cmpPeriods" t-on-input="(ev) => (this.state.cmpPeriods = +ev.target.value)"/>
+                            </div>
+                            <t t-if="!this.state.isLegacyConsolidation">
+                                <div class="o_ar_pop_divider"/>
+                                <div class="o_ar_pop_section">Custom Comparison</div>
+                                <div class="o_ar_pop_row" t-if="this.state.options.date.mode === 'range'">
+                                    <label>From</label>
+                                    <input type="date" t-att-value="this.state.cmpDateFrom" t-on-input="(ev) => (this.state.cmpDateFrom = ev.target.value)"/>
+                                </div>
+                                <div class="o_ar_pop_row">
+                                    <label>To</label>
+                                    <input type="date" t-att-value="this.state.cmpDateTo" t-on-input="(ev) => (this.state.cmpDateTo = ev.target.value)"/>
+                                </div>
+                                <div class="o_ar_pop_row justify-content-end">
+                                    <button type="button" class="o_ar_btn_secondary" t-on-click="() => this.applyComparison('custom')">Compare</button>
+                                </div>
+                                <div class="o_ar_pop_divider"/>
+                                <div class="o_ar_pop_row">
+                                    <label>Order</label>
+                                    <select t-att-value="this.state.options.comparison.period_order" t-on-change="this.onChangeCmpOrder">
+                                        <option value="descending">Descending</option>
+                                        <option value="ascending">Ascending</option>
+                                    </select>
+                                </div>
+                                <div class="o_ar_pop_row" t-if="this.state.options.filter_growth_comparison">
+                                    <label>Show in</label>
+                                    <select t-att-value="this.state.options.comparison.display_mode" t-on-change="this.onChangeCmpDisplay">
+                                        <option value="percentage">Percentage (%)</option>
+                                        <option value="amount">Amount</option>
+                                    </select>
+                                </div>
+                                <t t-if="this.state.options.filter_line_comparison and (this.state.options.line_comparison_candidates || []).length">
+                                    <div class="o_ar_pop_divider"/>
+                                    <div class="o_ar_pop_section">Percentage of Line</div>
+                                    <div class="o_ar_pop_row">
+                                        <select t-att-value="this.state.options.line_comparison_id || ''" t-on-change="this.onChangeLineComparison">
+                                            <option value="">None</option>
+                                            <t t-foreach="this.state.options.line_comparison_candidates" t-as="cand" t-key="cand.id">
+                                                <option t-att-value="cand.id" t-out="cand.name"/>
+                                            </t>
+                                        </select>
+                                    </div>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Journals -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.filter_journals">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{(this.state.options.selected_journal_ids || []).length or this.state.options.selected_journal_group_id ? 'is-filtered' : ''}"
+                            data-filter="journals"
+                            t-on-click.stop="() => this.toggleMenu('journals')"
+                        >
+                            <ArIcon name="'book'" size="14"/>
+                            <span t-out="this.state.options.journals_label || 'All Journals'"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'journals'" class="o_ar_popover" t-on-click.stop="">
+                            <t t-if="(this.state.options.journal_groups || []).length">
+                                <div class="o_ar_pop_section">Ledgers / Groups</div>
+                                <t t-foreach="this.state.options.journal_groups" t-as="jg" t-key="jg.id">
+                                    <button
+                                        type="button"
+                                        t-attf-class="o_ar_pop_item #{this.state.options.selected_journal_group_id === jg.id ? 'is-selected' : ''}"
+                                        t-on-click="() => this.onToggleJournalGroup(jg.id)"
+                                    >
+                                        <span t-out="jg.name"/>
+                                        <ArIcon t-if="this.state.options.selected_journal_group_id === jg.id" name="'check'" size="13"/>
+                                    </button>
+                                </t>
+                                <div class="o_ar_pop_divider"/>
+                            </t>
+                            <div class="o_ar_pop_section">Journals</div>
+                            <button type="button" class="o_ar_pop_item" t-on-click="this.onResetJournals">All Journals</button>
+                            <t t-foreach="this.state.options.journals || []" t-as="jrn" t-key="jrn.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{jrn.selected ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onToggleJournal(jrn.id)"
+                                >
+                                    <span t-out="jrn.code + ' - ' + jrn.name"/>
+                                    <ArIcon t-if="jrn.selected" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Account Types -->
+                    <div class="o_ar_dropdown" t-if="(this.state.options.account_type || []).length">
+                        <button type="button" class="o_ar_chip" data-filter="account_type" t-on-click.stop="() => this.toggleMenu('account_type')">
+                            <ArIcon name="'filter_alt'" size="14"/>
+                            <span t-out="this.state.options.account_type_label || 'Account Type'"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'account_type'" class="o_ar_popover" t-on-click.stop="">
+                            <t t-foreach="this.state.options.account_type" t-as="at" t-key="at.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{at.selected ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onToggleAccountType(at.id)"
+                                >
+                                    <span t-out="at.name"/>
+                                    <ArIcon t-if="at.selected" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Partners -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.filter_partner">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{(this.state.options.partner_ids || []).length or (this.state.options.partner_categories || []).length ? 'is-filtered' : ''}"
+                            data-filter="partners"
+                            t-on-click.stop="() => this.toggleMenu('partners')"
+                        >
+                            <ArIcon name="'person'" size="14"/>
+                            <span t-out="this.partnersLabel"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'partners'" class="o_ar_popover" t-on-click.stop="">
+                            <div class="o_ar_pop_row">
+                                <input type="text" placeholder="Filter partners..." t-att-value="this.state.partnerSearch" t-on-input="(ev) => (this.state.partnerSearch = ev.target.value)"/>
+                            </div>
+                            <button
+                                t-if="(this.state.options.partner_ids || []).length or (this.state.options.partner_categories || []).length"
+                                type="button"
+                                class="o_ar_pop_item text-danger"
+                                t-on-click="this.onClearPartners"
+                            >
+                                Clear selection
+                            </button>
+                            <div class="o_ar_pop_section">Partners</div>
+                            <t t-foreach="this.filteredPartners" t-as="pt" t-key="pt.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{(this.state.options.partner_ids || []).includes(pt.id) ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onToggleIdOption('partner_ids', pt.id)"
+                                >
+                                    <span t-out="pt.name"/>
+                                    <ArIcon t-if="(this.state.options.partner_ids || []).includes(pt.id)" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                            <t t-if="(this.state.options.available_partner_categories || []).length">
+                                <div class="o_ar_pop_divider"/>
+                                <div class="o_ar_pop_section">Tags</div>
+                                <t t-foreach="this.state.options.available_partner_categories" t-as="cat" t-key="cat.id">
+                                    <button
+                                        type="button"
+                                        t-attf-class="o_ar_pop_item #{(this.state.options.partner_categories || []).includes(cat.id) ? 'is-selected' : ''}"
+                                        t-on-click="() => this.onToggleIdOption('partner_categories', cat.id)"
+                                    >
+                                        <span t-out="cat.name"/>
+                                        <ArIcon t-if="(this.state.options.partner_categories || []).includes(cat.id)" name="'check'" size="13"/>
+                                    </button>
+                                </t>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Analytic -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.filter_analytic">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{this.hasAnalyticFilter ? 'is-filtered' : ''}"
+                            data-filter="analytic"
+                            t-on-click.stop="() => this.toggleMenu('analytic')"
+                        >
+                            <ArIcon name="'filter_alt'" size="14"/>
+                            <span>Analytic</span>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'analytic'" class="o_ar_popover" t-on-click.stop="">
+                            <div class="o_ar_pop_section">Filter by Account</div>
+                            <t t-foreach="this.state.options.available_analytic_accounts || []" t-as="aa" t-key="aa.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{(this.state.options.analytic_accounts || []).includes(aa.id) ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onToggleIdOption('analytic_accounts', aa.id)"
+                                >
+                                    <span t-out="aa.name"/>
+                                    <ArIcon t-if="(this.state.options.analytic_accounts || []).includes(aa.id)" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                            <t t-if="(this.state.options.available_analytic_plans || []).length">
+                                <div class="o_ar_pop_divider"/>
+                                <div class="o_ar_pop_section">Filter by Plan</div>
+                                <t t-foreach="this.state.options.available_analytic_plans" t-as="ap" t-key="ap.id">
+                                    <button
+                                        type="button"
+                                        t-attf-class="o_ar_pop_item #{(this.state.options.analytic_plans || []).includes(ap.id) ? 'is-selected' : ''}"
+                                        t-on-click="() => this.onToggleIdOption('analytic_plans', ap.id)"
+                                    >
+                                        <span t-out="ap.name"/>
+                                        <ArIcon t-if="(this.state.options.analytic_plans || []).includes(ap.id)" name="'check'" size="13"/>
+                                    </button>
+                                </t>
+                            </t>
+                            <div class="o_ar_pop_divider"/>
+                            <div class="o_ar_pop_section">Columns by Account</div>
+                            <t t-foreach="this.state.options.available_analytic_accounts || []" t-as="aag" t-key="'gb_' + aag.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{(this.state.options.analytic_accounts_groupby || []).includes(aag.id) ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onToggleIdOption('analytic_accounts_groupby', aag.id)"
+                                >
+                                    <span t-out="aag.name"/>
+                                    <ArIcon t-if="(this.state.options.analytic_accounts_groupby || []).includes(aag.id)" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Group -->
+                    <div class="o_ar_dropdown" t-if="(this.state.options.available_horizontal_groups || []).length">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{this.state.options.selected_horizontal_group_id ? 'is-filtered' : ''}"
+                            data-filter="horizontal_group"
+                            t-on-click.stop="() => this.toggleMenu('horizontal_group')"
+                        >
+                            <ArIcon name="'group'" size="14"/>
+                            <span t-out="this.state.options.selected_horizontal_group_id ? this.state.options.selected_horizontal_group_name : 'Horizontal Group'"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'horizontal_group'" class="o_ar_popover">
+                            <button
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{!this.state.options.selected_horizontal_group_id ? 'is-selected' : ''}"
+                                t-on-click="() => this.onSelectHorizontalGroup(false)"
+                            >
+                                None
+                            </button>
+                            <t t-foreach="this.state.options.available_horizontal_groups" t-as="hg" t-key="hg.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{this.state.options.selected_horizontal_group_id === hg.id ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onSelectHorizontalGroup(hg.id)"
+                                >
+                                    <span t-out="hg.name"/>
+                                    <ArIcon t-if="this.state.options.selected_horizontal_group_id === hg.id" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Tax Unit -->
+                    <div class="o_ar_dropdown" t-if="(this.state.options.available_tax_units || []).length">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{this.state.options.tax_unit !== 'company_only' ? 'is-filtered' : ''}"
+                            t-on-click.stop="() => this.toggleMenu('tax_unit')"
+                        >
+                            <ArIcon name="'home'" size="14"/>
+                            <span t-out="this.state.options.tax_unit_label"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'tax_unit'" class="o_ar_popover">
+                            <button type="button" class="o_ar_pop_item" t-on-click="() => this.onSelectTaxUnit('company_only')">Company Only</button>
+                            <t t-foreach="this.state.options.available_tax_units" t-as="tu" t-key="tu.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{this.state.options.tax_unit === tu.id ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onSelectTaxUnit(tu.id)"
+                                    t-out="tu.name + ' (' + tu.vat + ')'"
+                                />
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Financial Budgets -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.filter_budgets">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{(this.state.options.selected_budget_ids || []).length ? 'is-filtered' : ''}"
+                            data-filter="budgets"
+                            t-on-click.stop="() => this.toggleMenu('budgets')"
+                        >
+                            <ArIcon name="'bar_chart'" size="14"/>
+                            <span>Budgets</span>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'budgets'" class="o_ar_popover" t-on-click.stop="">
+                            <t t-foreach="this.state.options.budgets || []" t-as="bd" t-key="bd.id">
+                                <div class="o_ar_date_preset_row">
+                                    <button
+                                        type="button"
+                                        t-attf-class="o_ar_pop_item #{bd.selected ? 'is-selected' : ''}"
+                                        t-on-click="() => this.onToggleIdOption('selected_budget_ids', bd.id)"
+                                    >
+                                        <span t-out="bd.name"/>
+                                        <ArIcon t-if="bd.selected" name="'check'" size="13"/>
+                                    </button>
+                                    <button type="button" class="o_ar_step_btn" title="Edit budget" t-on-click="() => this.onOpenBudget(bd.id)">
+                                        <ArIcon name="'edit'" size="12"/>
+                                    </button>
+                                </div>
+                            </t>
+                            <div class="o_ar_pop_divider"/>
+                            <button
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.budget_show_all_accounts ? 'is-selected' : ''}"
+                                t-on-click="() => this.onToggleBoolOption('budget_show_all_accounts')"
+                            >
+                                <span>Show All Accounts</span>
+                                <ArIcon t-if="this.state.options.budget_show_all_accounts" name="'check'" size="13"/>
+                            </button>
+                            <div t-if="this.state.options.is_manager" class="o_ar_pop_row">
+                                <input type="text" placeholder="New budget name..." t-att-value="this.state.newBudgetName" t-on-input="(ev) => (this.state.newBudgetName = ev.target.value)"/>
+                                <button type="button" class="o_ar_btn_secondary" t-on-click="this.onCreateBudget">Add</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Aged Basis & Interval -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.aging_based_on">
+                        <button type="button" class="o_ar_chip" t-on-click.stop="() => this.toggleMenu('aged')">
+                            <ArIcon name="'calendar_today'" size="14"/>
+                            <span t-out="(this.state.options.aging_based_on === 'base_on_due_date' ? 'Due Date' : 'Invoice Date') + ' (' + this.state.options.aging_interval + 'd)'"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'aged'" class="o_ar_popover" t-on-click.stop="">
+                            <button
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.aging_based_on === 'base_on_due_date' ? 'is-selected' : ''}"
+                                t-on-click="() => this.onSetOption('aging_based_on', 'base_on_due_date')"
+                            >
+                                Based on Due Date
+                            </button>
+                            <button
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.aging_based_on === 'base_on_invoice_date' ? 'is-selected' : ''}"
+                                t-on-click="() => this.onSetOption('aging_based_on', 'base_on_invoice_date')"
+                            >
+                                Based on Invoice Date
+                            </button>
+                            <div class="o_ar_pop_divider"/>
+                            <div class="o_ar_pop_row">
+                                <label>Interval (days)</label>
+                                <input type="number" min="1" max="365" style="max-width: 68px;" t-att-value="this.state.agingInterval" t-on-input="(ev) => (this.state.agingInterval = +ev.target.value)"/>
+                                <button type="button" class="o_ar_btn_secondary" t-on-click="this.onApplyAgingInterval">Set</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Deferred Grouping -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.deferred_grouping">
+                        <button type="button" class="o_ar_chip" t-on-click.stop="() => this.toggleMenu('deferred')">
+                            <ArIcon name="'group'" size="14"/>
+                            <span t-out="this.state.options.deferred_grouping === 'lines' ? 'By Entry' : 'By Account'"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'deferred'" class="o_ar_popover">
+                            <button type="button" class="o_ar_pop_item" t-on-click="() => this.onSetOption('deferred_grouping', 'accounts')">Group by Account</button>
+                            <button type="button" class="o_ar_pop_item" t-on-click="() => this.onSetOption('deferred_grouping', 'lines')">Group by Entry</button>
+                        </div>
+                    </div>
+
+                    <!-- Exchange Rates Override (Multicurrency Revaluation) -->
+                    <div class="o_ar_dropdown" t-if="this.currencyRateList.length">
+                        <button type="button" class="o_ar_chip" t-on-click.stop="() => this.toggleMenu('rates')">
+                            <ArIcon name="'currency'" size="14"/>
+                            <span>Exchange Rates</span>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'rates'" class="o_ar_popover" t-on-click.stop="">
+                            <t t-foreach="this.currencyRateList" t-as="cr" t-key="cr.key">
+                                <div class="o_ar_pop_row">
+                                    <label t-out="cr.name"/>
+                                    <input
+                                        type="number"
+                                        step="0.0001"
+                                        t-att-value="this.state.rateDrafts[cr.key]"
+                                        t-on-input="(ev) => (this.state.rateDrafts[cr.key] = ev.target.value)"
+                                    />
+                                </div>
+                            </t>
+                            <div class="o_ar_pop_row justify-content-end">
+                                <button type="button" class="o_ar_btn_primary" t-on-click="this.onApplyRates">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorite Saved Filters -->
+                    <div class="o_ar_dropdown" t-if="this.state.options.filter_aml_ir_filters and (this.state.options.ir_filters || []).length">
+                        <button
+                            type="button"
+                            t-attf-class="o_ar_chip #{(this.state.options.selected_ir_filter_ids || []).length ? 'is-filtered' : ''}"
+                            t-on-click.stop="() => this.toggleMenu('ir_filters')"
+                        >
+                            <ArIcon name="'star'" size="14"/>
+                            <span>Filters</span>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'ir_filters'" class="o_ar_popover">
+                            <t t-foreach="this.state.options.ir_filters" t-as="flt" t-key="flt.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{flt.selected ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onToggleIdOption('selected_ir_filter_ids', flt.id)"
+                                >
+                                    <span t-out="flt.name"/>
+                                    <ArIcon t-if="flt.selected" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+
+                    <!-- Extra Options -->
+                    <div class="o_ar_dropdown">
+                        <button type="button" class="o_ar_chip" data-filter="extra" t-on-click.stop="() => this.toggleMenu('extra')">
+                            <ArIcon name="'tune'" size="14"/>
+                            <span t-out="this.state.options.extra_options_label || 'Posted Entries'"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'extra'" class="o_ar_popover" t-on-click.stop="">
+                            <button
+                                t-if="this.state.options.filter_show_draft or this.state.isLegacyConsolidation"
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.all_entries ? 'is-selected' : ''}"
+                                t-on-click="() => this.onToggleBoolOption('all_entries')"
+                            >
+                                <span>Include Unposted Entries</span>
+                                <ArIcon t-if="this.state.options.all_entries" name="'check'" size="13"/>
+                            </button>
+                            <button
+                                t-if="this.state.options.filter_cash_basis"
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.cash_basis ? 'is-selected' : ''}"
+                                t-on-click="() => this.onToggleBoolOption('cash_basis')"
+                            >
+                                <span>Cash Basis</span>
+                                <ArIcon t-if="this.state.options.cash_basis" name="'check'" size="13"/>
+                            </button>
+                            <button
+                                t-if="this.state.options.filter_unreconciled"
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.unreconciled ? 'is-selected' : ''}"
+                                t-on-click="() => this.onToggleBoolOption('unreconciled')"
+                            >
+                                <span>Unreconciled Entries</span>
+                                <ArIcon t-if="this.state.options.unreconciled" name="'check'" size="13"/>
+                            </button>
+                            <button
+                                t-if="this.state.options.filter_unfold_all or this.state.isLegacyConsolidation"
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.unfold_all ? 'is-selected' : ''}"
+                                t-on-click="() => this.onToggleBoolOption('unfold_all')"
+                            >
+                                <span>Unfold All</span>
+                                <ArIcon t-if="this.state.options.unfold_all" name="'check'" size="13"/>
+                            </button>
+                            <button
+                                t-if="this.state.options.filter_hierarchy and this.state.options.filter_hierarchy !== 'never'"
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.hierarchy ? 'is-selected' : ''}"
+                                t-on-click="() => this.onToggleBoolOption('hierarchy')"
+                            >
+                                <span>Hierarchy and Subtotals</span>
+                                <ArIcon t-if="this.state.options.hierarchy" name="'check'" size="13"/>
+                            </button>
+                            <button
+                                t-if="this.state.options.filter_analytic"
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.options.analytic_simulations ? 'is-selected' : ''}"
+                                t-on-click="() => this.onToggleBoolOption('analytic_simulations')"
+                            >
+                                <span>Include Analytic Simulations</span>
+                                <ArIcon t-if="this.state.options.analytic_simulations" name="'check'" size="13"/>
+                            </button>
+                            <div class="o_ar_pop_divider"/>
+                            <button
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.hideZeroClient ? 'is-selected' : ''}"
+                                t-on-click="this.onToggleHideZero"
+                            >
+                                <span>Hide lines at 0</span>
+                                <ArIcon t-if="this.state.hideZeroClient" name="'check'" size="13"/>
+                            </button>
+                            <button
+                                t-if="this.state.options.allow_horizontal_split"
+                                type="button"
+                                t-attf-class="o_ar_pop_item #{this.state.splitHorizontally ? 'is-selected' : ''}"
+                                t-on-click="this.onToggleSplitHorizontally"
+                            >
+                                <span>Split Horizontally</span>
+                                <ArIcon t-if="this.state.splitHorizontally" name="'check'" size="13"/>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Rounding Unit -->
+                    <div class="o_ar_dropdown" t-if="this.roundingUnits.length">
+                        <button type="button" class="o_ar_chip" data-filter="rounding" t-on-click.stop="() => this.toggleMenu('rounding')">
+                            <span t-out="this.state.options.rounding_unit_label"/>
+                            <ArIcon name="'arrow_drop_down'" size="14"/>
+                        </button>
+                        <div t-if="this.state.openMenu === 'rounding'" class="o_ar_popover align-right">
+                            <t t-foreach="this.roundingUnits" t-as="ru" t-key="ru.id">
+                                <button
+                                    type="button"
+                                    t-attf-class="o_ar_pop_item #{this.state.options.rounding_unit === ru.id ? 'is-selected' : ''}"
+                                    t-on-click="() => this.onSelectRounding(ru.id)"
+                                >
+                                    <span t-out="ru.name"/>
+                                    <ArIcon t-if="this.state.options.rounding_unit === ru.id" name="'check'" size="13"/>
+                                </button>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div t-if="this.state.loading" class="o_ar_loading_bar"/>
+
+            <div class="o_ar_banners" t-if="this.state.warnings.length">
+                <t t-foreach="this.state.warnings" t-as="warn" t-key="warn.id || warn_index">
+                    <div t-attf-class="o_ar_banner #{warn.level === 'warning' ? 'is-warning' : ''}">
+                        <div>
+                            <span t-out="warn.message"/>
+                            <button
+                                t-if="warn.action and warn.action_text"
+                                type="button"
+                                class="o_ar_banner_link"
+                                t-on-click="() => this.actionService.doAction(warn.action)"
+                                t-out="warn.action_text"
+                            />
+                        </div>
+                        <button type="button" class="o_ar_step_btn" title="Dismiss" t-on-click="() => this.onDismissWarning(warn.id)">
+                            <ArIcon name="'close'" size="14"/>
+                        </button>
+                    </div>
+                </t>
+            </div>
+
+            <div class="o_ar_body">
+                <main class="o_ar_scroll">
+                    <t t-if="!this.state.loading and !this.visibleLines.length">
+                        <div class="o_ar_sheet o_ar_empty">
+                            <h4>No figures to display</h4>
+                            <p class="mb-0">No matching accounting entries were found for the active period and filter criteria.</p>
+                        </div>
+                    </t>
+                    <t t-elif="this.state.splitHorizontally and this.rightSplitLines.length">
+                        <div class="o_ar_split_grid">
+                            <div class="o_ar_sheet">
+                                <t t-set="tableLines" t-value="this.leftSplitLines"/>
+                                <t t-set="headerRows" t-value="this.state.headerRows"/>
+                                <t t-set="columns" t-value="this.state.columns"/>
+                                <t t-call="account_reports.ReportTable"/>
+                            </div>
+                            <div class="o_ar_sheet">
+                                <t t-set="tableLines" t-value="this.rightSplitLines"/>
+                                <t t-set="headerRows" t-value="this.state.headerRows"/>
+                                <t t-set="columns" t-value="this.state.columns"/>
+                                <t t-call="account_reports.ReportTable"/>
+                            </div>
+                        </div>
+                    </t>
+                    <t t-else="">
+                        <div class="o_ar_sheet">
+                            <t t-set="tableLines" t-value="this.visibleLines"/>
+                            <t t-set="headerRows" t-value="this.state.headerRows"/>
+                            <t t-set="columns" t-value="this.state.columns"/>
+                            <t t-call="account_reports.ReportTable"/>
+                        </div>
+                    </t>
+                </main>
+
+                <aside t-if="this.state.chatterTarget" class="o_ar_chatter_aside">
+                    <div class="o_ar_chatter_head">
+                        <span class="text-truncate" t-out="this.state.chatterTarget.name"/>
+                        <button type="button" class="o_ar_icon_btn" title="Close panel" t-on-click="() => (this.state.chatterTarget = null)">
+                            <ArIcon name="'close'" size="16"/>
+                        </button>
+                    </div>
+                    <div class="o_ar_chatter_compose" t-if="this.state.options.can_edit">
+                        <div class="d-flex gap-2 align-items-center">
+                            <button
+                                type="button"
+                                t-att-class="this.state.chatterIsNote ? 'o_ar_btn_primary' : 'o_ar_btn_secondary'"
+                                t-on-click="() => (this.state.chatterIsNote = true)"
+                            >
+                                Log note
+                            </button>
+                            <button
+                                type="button"
+                                t-att-class="!this.state.chatterIsNote ? 'o_ar_btn_primary' : 'o_ar_btn_secondary'"
+                                t-on-click="() => (this.state.chatterIsNote = false)"
+                            >
+                                Send message
+                            </button>
+                        </div>
+                        <textarea
+                            placeholder="Write an audit note or annotation..."
+                            t-att-value="this.state.chatterDraft" t-on-input="(ev) => (this.state.chatterDraft = ev.target.value)"
+                        />
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted" t-if="this.state.chatterIsNote" t-out="'Date: ' + (this.state.options.date?.date_to || '')"/>
+                            <button type="button" class="o_ar_btn_primary ms-auto" t-on-click="this.onSubmitAnnotation">Log</button>
+                        </div>
+                    </div>
+                    <div class="o_ar_chatter_list">
+                        <div t-if="!this.state.chatterMessages.length" class="text-muted text-center py-3">
+                            No annotations logged yet.
+                        </div>
+                        <t t-foreach="this.state.chatterMessages" t-as="msg" t-key="msg.id">
+                            <div class="o_ar_msg_card">
+                                <div class="o_ar_msg_meta">
+                                    <strong t-out="msg.author"/>
+                                    <span t-out="msg.day + ' ' + msg.date"/>
+                                </div>
+                                <div t-out="msg.body"/>
+                                <span t-if="msg.annotation_date" class="o_ar_msg_tag" t-out="'Annotated for ' + msg.annotation_date"/>
+                            </div>
+                        </t>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </t>
+</templates>

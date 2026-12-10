@@ -1,0 +1,169 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Partner Reports -->
+    <menuitem
+        id="menu_action_account_report_partner_ledger"
+        name="Partner Ledger"
+        parent="account.account_reports_partners_reports_menu"
+        action="action_account_report_partner_ledger"
+        sequence="10"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_customer_statement"
+        name="Customer Statement"
+        parent="account.account_reports_partners_reports_menu"
+        action="action_account_report_customer_statement"
+        sequence="15"
+        groups="account.group_account_readonly,account.group_account_basic,account.group_account_invoice"
+    />
+    <menuitem
+        id="menu_action_account_report_aged_receivable"
+        name="Aged Receivable"
+        parent="account.account_reports_partners_reports_menu"
+        action="action_account_report_ar"
+        sequence="20"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_aged_payable"
+        name="Aged Payable"
+        parent="account.account_reports_partners_reports_menu"
+        action="action_account_report_ap"
+        sequence="30"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <!-- Tax Returns (under Accounting -> Closing) -->
+    <menuitem
+        id="menu_action_account_returns"
+        name="Tax Returns"
+        parent="account.account_closing_menu"
+        action="action_server_open_view_account_return"
+        sequence="67"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <!-- Audit & Control Menus -->
+    <menuitem
+        id="menu_action_account_report_journal"
+        name="Journal Audit"
+        parent="account.account_audit_control_menu"
+        action="action_account_report_ja"
+        sequence="10"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_audit_working_files"
+        name="Working Files"
+        parent="account.account_audit_menu"
+        action="action_view_account_audit"
+        sequence="30"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <!-- Regularization Entries under Reporting -->
+    <menuitem
+        id="menu_account_regularization_entries"
+        name="Regularization Entries"
+        parent="account.menu_finance_reports"
+        sequence="50"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_multicurrency_reval"
+        name="Unrealized Currencies"
+        parent="menu_account_regularization_entries"
+        action="action_account_report_multicurrency_revaluation"
+        sequence="10"
+        groups="base.group_multi_currency"
+    />
+    <menuitem
+        id="menu_action_account_report_deferred_revenue"
+        name="Deferred Revenues"
+        parent="menu_account_regularization_entries"
+        action="action_account_report_deferred_revenue"
+        sequence="20"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+    <menuitem
+        id="menu_action_account_report_deferred_expense"
+        name="Deferred Expenses"
+        parent="menu_account_regularization_entries"
+        action="action_account_report_deferred_expense"
+        sequence="30"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <!-- EC Sales List (inactive by default until enabled by localization) -->
+    <menuitem
+        id="menu_action_account_report_sales"
+        name="EC Sales List"
+        parent="account.account_reports_taxes_and_fiscal_menu"
+        action="action_account_report_sales"
+        sequence="20"
+        active="False"
+        groups="account.group_account_readonly,account.group_account_basic"
+    />
+
+    <!-- Interco Comparison under Management -->
+    <menuitem
+        id="menu_action_account_report_interco_comparison"
+        name="Interco Comparison"
+        parent="account.account_reports_management_menu"
+        action="action_account_report_interco_comparison"
+        sequence="40"
+        groups="base.group_multi_company"
+    />
+
+    <!-- Configuration -> Accounting -->
+    <menuitem
+        id="menu_action_account_report_tree"
+        name="Accounting Reports"
+        parent="account.account_account_menu"
+        action="action_account_report_tree"
+        sequence="9"
+        groups="base.group_no_one"
+    />
+    <menuitem
+        id="menu_action_account_report_horizontal_groups"
+        name="Horizontal Groups"
+        parent="account.account_account_menu"
+        action="action_account_report_horizontal_groups"
+        sequence="10"
+        groups="base.group_no_one"
+    />
+    <menuitem
+        id="menu_action_account_return_types"
+        name="Return Types"
+        parent="account.account_account_menu"
+        action="action_view_account_return_types"
+        sequence="11"
+        groups="account.group_account_manager"
+    />
+    <menuitem
+        id="menu_action_account_report_budgets"
+        name="Financial Budgets"
+        parent="account.account_account_menu"
+        action="action_account_report_budget_tree"
+        sequence="12"
+        groups="base.group_no_one"
+    />
+    <menuitem
+        id="menu_action_account_return_check_templates"
+        name="Checks"
+        parent="account.account_account_menu"
+        action="action_view_account_return_check_templates"
+        sequence="13"
+        groups="account.group_account_manager"
+    />
+    <menuitem
+        id="menu_action_account_tax_units"
+        name="Tax Units"
+        parent="account.account_account_menu"
+        action="action_account_tax_units"
+        sequence="14"
+        groups="account.group_account_manager"
+    />
+</odoo>

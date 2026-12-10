@@ -1,0 +1,16 @@
+# Accounting Reports (`account_reports`)
+
+Clean-room Odoo 20.0 AGPL-3 dynamic financial reporting, Tax Returns, and Audit Working Files engine built atop Community `account`'s report schema.
+
+## Key Capabilities
+
+- Interactive `account_report` OWL workspace with centered sheet framing, dark mode, compact mobile filter drawer, lazy fold/unfold with offset pagination, live client-side line filtering, horizontal split mode, clickable audited cell drill-downs, slide-out chatter annotations compiled into numbered PDF footnotes, and inline editing for editable external values and financial budget targets.
+- All 8 expression evaluation engines (`domain`, `tax_tags`, `account_codes`, `aggregation` incl. conditional & cross-report subformulas, `external`, `custom`, `text`, `reference`) across all 6 fiscal-year-aware date scopes.
+- Period comparisons (Previous Period, Same Period Last Year, Custom Dates, Ascending/Descending order, Percentage/Amount growth display), common-size line comparison (`Percentage of`), Horizontal Groups, Financial Budgets, Tax Units, Rounding Units, Analytic groupby, and multi-company currency translation (`current` and `cta`).
+- Built-in reports: Balance Sheet, Profit and Loss, Indirect & Direct Cash Flow Statements, Executive Summary, General Ledger (incl. CSV export), Trial Balance, Journal Audit (incl. tax summaries), Partner Ledger, Customer Statement, Open Items, Aged Receivable, Aged Payable, Generic Tax Report (+ Account > Tax and Tax > Account variants), Unrealized Currency Gains/Losses (+ Adjustment Entry wizard), Deferred Revenues, Deferred Expenses, Bank Reconciliation Summary, EC Sales List, Interco Comparison, and Annual Statements.
+- Tax Returns lifecycle (`New -> Reviewed -> Submitted -> Paid` plus Manager Reset) with automated checks, balanced Tax Closing Entries, carryover external values, and Audit Working Files with cycle-grouped check cards and Balances review list.
+- Styled A4 QWeb PDF (portrait/landscape auto-fit) and `xlsxwriter` XLSX exports via `POST /account_reports` plus statement download bundling via `GET /account_reports/download_attachments/<attachments>`.
+
+## License
+
+`AGPL-3.0-only`

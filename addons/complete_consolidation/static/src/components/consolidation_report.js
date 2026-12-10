@@ -346,4 +346,4 @@ export class ConsolidationReportAction extends Component {
     }
 }
 
-registry.category("actions").add("account_report", ConsolidationReportAction);
+registry.category("actions").add("consolidation_account_report", ConsolidationReportAction);

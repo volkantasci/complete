@@ -15,6 +15,7 @@
         "account_usability",
         "account_financial_report",
         "account_accountant",
+        "account_reports",
         "account_asset_management",
         "account_fiscal_year",
         "account_fiscal_year_closing",
@@ -32,6 +33,9 @@
         "mis_builder_budget",
         "partner_statement",
         "complete_account_ocr",
+    ],
+    "data": [
+        "views/accountant_reporting_menus.xml",
     ],
     "installable": True,
     "application": True,
