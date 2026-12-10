@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: purchase_mrp_workorder_quality
+track: clean_room
+slice: 028-wave-e3-ops-barcode-mrp-quality
+spec_sha256: d84b3f0e7a69b0d0c9d843a1991d178c2d2a504a74c05a4364142b30a711ec94
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 1df3a674-962e-4d11-903a-b53f2f3edbb1
+overlap:
+  ratio: 0.0000
+  longest_run: 0
+  reviewed_matches:
+    - category: none
+      summary: zero matched lines in clean-room demo-data-only traceability bridge (0 matched / 16 eligible; ratio 0.0000 <= 0.05; longest_run 0; untouched since R1 81158ff)
+audit_log_sha256: 5db155da2ebd79c3784443c02035cf1be766da15f3843c2dff00c185066c6d95
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst c8d6b5ee-3a00-4aec-9b3a-24f2da73a3af; Verifiers R1 ebdf4558-73f5-4fe1-a83b-b9a5871c039e, R2 13dca059-66a8-48b7-88c8-eca6f0aa6cef, R3 1df3a674-962e-4d11-903a-b53f2f3edbb1)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-10"
+  verified: "2026-12-10"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase C Wave E3 Group 1 028-wave-e3-ops-barcode-mrp-quality authorized and merge checkpoint approved via Option A (2026-12-10 UTC) incl. 11 COMPATIBILITY_NAMES in tools/check_manifests.py, surgical base-addon alignments (quality, quality_control, mrp_workorder, mrp_plm, web_gantt), Open Question #1 resolved (retain purchase_mrp_workorder_quality as demo-data-only traceability bridge), Open Question #2 resolved (schedule 028b-wave-e3b-stock-barcode-bridges 6 bridges immediately next to complete Wave E3 100%), and separate Wave E2b CI 48646189511 test-fix commit 52fdd206785f1d94dba6c8a7d5a5780e6a49c2ed"
+  - "verifier_r3: PASS — 21/21 acceptance scenarios (A1-A21: 14 backend, 4 ui, 3 visual), 0 rework, 26/26 comparison screens passed (01-20 desktop light 1600x900, 21-23 desktop dark 1600x900, 24-26 mobile touch 390x844 with 0px overflow, 0 .fa, 0 AI/upsell/routing-token banners, 0 JS pageerrors), F1-F5 closed from Round 1 e602dbf959ca84db553c40ae7d47fbb9e927ac31 (81158ffcec7e9a2c97d3620fb099941df92aeb2a) at Round 2 13751b7eda282cb781c267a68e219f7739a27900 (18ce383b5041b0938071cd533a51d58500101e79) and F6 closed at Round 3 e412dd3d661dab18b1592ec640daa7accbc4a26b (d56d16845cf545552dfe0377882cf094db43244b, review.md sha256 c75a153d476727960dad4ac7e081553b20f75734c30e6bb8a5c11d5d3c670426)"
+  - "odoo_tests: PASS — Round 2 dual fresh-DB 31-app co-install auto-installs (v028_r2_nodemo and v028_r2_demo incl. stock_barcode, complete_operations_ai, and OCA ops addons, without naming bridges): 11/11 Group 1 bridges auto-installed, 0 deferred stock_barcode_* bridges installed, 17/17 tests passing in both DBs (0 failed, 0 errors, 0 slice warnings), 25/25 active XML views compiled via get_views(); Round 3 fresh-DB delta check (v028_r3_sfe, --without-demo=True, stock_fleet+web_gantt+web_map) auto-installed stock_fleet_enterprise cleanly with 0 warnings and compiled 5/5 views via get_views()"
