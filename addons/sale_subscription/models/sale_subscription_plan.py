@@ -39,6 +39,12 @@ class SaleSubscriptionPlan(models.Model):
     billing_period_display = fields.Char(
         string="Billing Period", compute="_compute_billing_period_display"
     )
+    billing_period_display_sentence = fields.Char(
+        string="Billing Period Sentence", compute="_compute_billing_period_phrases"
+    )
+    delivery_period_display = fields.Char(
+        string="Delivery Period", compute="_compute_billing_period_phrases"
+    )
     billing_first_day = fields.Boolean(string="Align to First Day of Period", default=False)
     auto_close_limit = fields.Integer(
         string="Automatic Closing (Days)",
@@ -97,6 +103,42 @@ class SaleSubscriptionPlan(models.Model):
                 else plural_map.get(rec.billing_period_unit, "Months")
             )
             rec.billing_period_display = f"{qty} {lbl}"
+
+    @api.depends("billing_period_value", "billing_period_unit")
+    def _compute_billing_period_phrases(self):
+        for rec in self:
+            qty = max(rec.billing_period_value or 1, 1)
+            unit = rec.billing_period_unit or "month"
+            if qty == 1:
+                billing_labels = {
+                    "week": _("per week"),
+                    "month": _("per month"),
+                    "year": _("per year"),
+                }
+                delivery_labels = {
+                    "week": _("Deliver every week"),
+                    "month": _("Deliver every month"),
+                    "year": _("Deliver every year"),
+                }
+                rec.billing_period_display_sentence = billing_labels.get(unit, _("per month"))
+                rec.delivery_period_display = delivery_labels.get(unit, _("Deliver every month"))
+            else:
+                billing_plural = {
+                    "week": _("per %s weeks", qty),
+                    "month": _("per %s months", qty),
+                    "year": _("per %s years", qty),
+                }
+                delivery_plural = {
+                    "week": _("Deliver every %s weeks", qty),
+                    "month": _("Deliver every %s months", qty),
+                    "year": _("Deliver every %s years", qty),
+                }
+                rec.billing_period_display_sentence = billing_plural.get(
+                    unit, _("per %s months", qty)
+                )
+                rec.delivery_period_display = delivery_plural.get(
+                    unit, _("Deliver every %s months", qty)
+                )
 
     def _calc_plan_usage_counts(self):
         Order = self.env["sale.order"]

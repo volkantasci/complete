@@ -1,0 +1,300 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+from odoo import Command
+from odoo.exceptions import UserError
+from odoo.tests.common import HttpCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestWebsiteSaleSubscription(HttpCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.website = cls.env["website"].search([], limit=1)
+        cls.website.write({"domain": ""})
+        cls.second_website = cls.env["website"].create({"name": "Secondary Portal Site"})
+        cls.plan_monthly = cls.env.ref("sale_subscription.plan_monthly")
+        cls.plan_yearly = cls.env.ref("sale_subscription.plan_yearly")
+        cls.plan_quarterly = cls.env["sale.subscription.plan"].create(
+            {
+                "name": "Quarterly",
+                "sequence": 15,
+                "billing_period_value": 3,
+                "billing_period_unit": "month",
+            }
+        )
+        cls.service_sub = cls.env["product.template"].create(
+            {
+                "name": "Workspace Suite",
+                "type": "service",
+                "sale_ok": True,
+                "recurring_invoice": True,
+                "list_price": 49.0,
+                "website_published": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        cls.env["product.pricelist.item"].create(
+            [
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": cls.service_sub.id,
+                    "plan_id": cls.plan_monthly.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 49.0,
+                },
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": cls.service_sub.id,
+                    "plan_id": cls.plan_yearly.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 490.0,
+                },
+            ]
+        )
+        cls.coffee_sub = cls.env["product.template"].create(
+            {
+                "name": "Roasted Beans Pack",
+                "type": "consu",
+                "sale_ok": True,
+                "recurring_invoice": True,
+                "allow_one_time_sale": True,
+                "list_price": 28.0,
+                "website_published": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        cls.env["product.pricelist.item"].create(
+            [
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": cls.coffee_sub.id,
+                    "plan_id": cls.plan_monthly.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 24.0,
+                },
+                {
+                    "pricelist_id": False,
+                    "applied_on": "1_product",
+                    "product_tmpl_id": cls.coffee_sub.id,
+                    "plan_id": cls.plan_yearly.id,
+                    "compute_price": "fixed",
+                    "fixed_price": 240.0,
+                },
+            ]
+        )
+        cls.quarterly_sub = cls.env["product.template"].create(
+            {
+                "name": "Quarterly Advisory",
+                "type": "service",
+                "sale_ok": True,
+                "recurring_invoice": True,
+                "list_price": 300.0,
+                "website_published": True,
+                "taxes_id": [Command.clear()],
+            }
+        )
+        cls.env["product.pricelist.item"].create(
+            {
+                "pricelist_id": False,
+                "applied_on": "1_product",
+                "product_tmpl_id": cls.quarterly_sub.id,
+                "plan_id": cls.plan_quarterly.id,
+                "compute_price": "fixed",
+                "fixed_price": 300.0,
+            }
+        )
+        cls.partner = cls.env["res.partner"].create({"name": "Subscriber Test"})
+
+    def test_plan_phrases_normalization_and_savings_badges(self):
+        self.assertEqual(self.plan_monthly.billing_period_display_sentence, "per month")
+        self.assertEqual(self.plan_monthly.delivery_period_display, "Deliver every month")
+        self.assertEqual(self.plan_quarterly.billing_period_display_sentence, "per 3 months")
+        self.assertEqual(self.plan_quarterly.delivery_period_display, "Deliver every 3 months")
+
+        svc_info = self.make_jsonrpc_request(
+            "/website_sale/get_combination_info",
+            {
+                "product_template_id": self.service_sub.id,
+                "product_id": self.service_sub.product_variant_id.id,
+                "combination": [],
+                "add_qty": 1,
+            },
+        )
+        self.assertTrue(svc_info["is_subscription"])
+        self.assertTrue(svc_info["is_plan_possible"])
+        by_plan = {row["plan_id"]: row for row in svc_info["pricings"]}
+        self.assertAlmostEqual(
+            by_plan[self.plan_monthly.id]["to_minimum_billing_period"], 49.0, places=2
+        )
+        self.assertEqual(by_plan[self.plan_monthly.id]["discounted_price"], 0)
+        self.assertAlmostEqual(
+            by_plan[self.plan_yearly.id]["to_minimum_billing_period"], 40.83, places=2
+        )
+        self.assertEqual(by_plan[self.plan_yearly.id]["discounted_price"], 16)
+
+        coffee_info = self.make_jsonrpc_request(
+            "/website_sale/get_combination_info",
+            {
+                "product_template_id": self.coffee_sub.id,
+                "product_id": self.coffee_sub.product_variant_id.id,
+                "combination": [],
+                "add_qty": 1,
+            },
+        )
+        self.assertTrue(coffee_info["allow_one_time_sale"])
+        self.assertNotIn("subscription_default_pricing_plan_id", coffee_info)
+        coffee_rows = {row["plan_id"]: row for row in coffee_info["pricings"]}
+        self.assertEqual(coffee_rows[self.plan_monthly.id]["table_name"], "Deliver every month")
+        self.assertEqual(coffee_rows[self.plan_yearly.id]["table_name"], "Deliver every year")
+        self.assertEqual(coffee_rows[self.plan_monthly.id]["discounted_price"], 14)
+
+    def test_single_plan_cart_lock_one_time_isolation_and_optional_constraint(self):
+        cart = self.env["sale.order"].create(
+            {"partner_id": self.partner.id, "website_id": self.website.id}
+        )
+        cart._cart_add(
+            product_id=self.service_sub.product_variant_id.id,
+            quantity=1,
+            plan_id=self.plan_monthly.id,
+        )
+        self.assertEqual(cart.plan_id, self.plan_monthly)
+        self.assertAlmostEqual(cart.amount_untaxed, 49.0, places=2)
+
+        with self.assertRaises(UserError):
+            cart._cart_add(
+                product_id=self.quarterly_sub.product_variant_id.id,
+                quantity=1,
+                plan_id=self.plan_quarterly.id,
+            )
+
+        self.assertFalse(cart.order_line[0]._is_reorder_allowed())
+        cart.order_line.unlink()
+        cart._verify_cart_after_update()
+        self.assertFalse(cart.plan_id)
+
+        # Buy Once isolation blocks recurring-only items
+        cart._cart_add(product_id=self.coffee_sub.product_variant_id.id, quantity=1, plan_id=False)
+        self.assertTrue(cart._has_one_time_sale())
+        self.assertAlmostEqual(cart.amount_untaxed, 28.0, places=2)
+        with self.assertRaises(UserError):
+            cart._cart_add(
+                product_id=self.service_sub.product_variant_id.id,
+                quantity=1,
+                plan_id=self.plan_monthly.id,
+            )
+
+        # Configurator exposes locked_plan_id via HTTP session
+        self.make_jsonrpc_request(
+            "/shop/cart/add",
+            {
+                "product_template_id": self.service_sub.id,
+                "product_id": self.service_sub.product_variant_id.id,
+                "quantity": 1,
+                "plan_id": self.plan_monthly.id,
+            },
+        )
+        cfg = self.make_jsonrpc_request(
+            "/website_sale/product_configurator/get_values",
+            {
+                "product_template_id": self.service_sub.id,
+                "quantity": 1,
+                "so_date": "2026-12-20T09:00:00Z",
+            },
+        )
+        self.assertEqual(cfg.get("locked_plan_id"), self.plan_monthly.id)
+
+        with self.assertRaises(UserError):
+            self.service_sub.write({"optional_product_ids": [Command.link(self.quarterly_sub.id)]})
+
+    def test_recurring_donation_fpos_recompute_portal_site_and_lists(self):
+        donation_info = self.make_jsonrpc_request("/shop/donation/info", {})
+        rec_tmpl = self.env.ref("website_sale_subscription.product_recurring_donation")
+        self.assertFalse(rec_tmpl.website_published)
+        self.assertEqual(donation_info.get("recurring_product_template_id"), rec_tmpl.id)
+        plan_names = {p["name"] for p in donation_info.get("plans", [])}
+        self.assertTrue({"Monthly", "Yearly"}.issubset(plan_names))
+
+        country_a = self.env.ref("base.us")
+        country_b = self.env.ref("base.fr")
+        tax_std = self.env["account.tax"].create(
+            {"name": "Sub Std 10%", "amount": 10.0, "type_tax_use": "sale"}
+        )
+        fpos_b = self.env["account.fiscal.position"].create(
+            {
+                "name": "FR Auto FPos",
+                "auto_apply": True,
+                "country_id": country_b.id,
+            }
+        )
+        tax_alt = self.env["account.tax"].create(
+            {
+                "name": "Sub Alt 20%",
+                "amount": 20.0,
+                "type_tax_use": "sale",
+                "fiscal_position_ids": [Command.set([fpos_b.id])],
+                "original_tax_ids": [Command.set([tax_std.id])],
+            }
+        )
+        taxed_sub = self.env["product.template"].create(
+            {
+                "name": "Taxed Workspace Plan",
+                "type": "service",
+                "sale_ok": True,
+                "recurring_invoice": True,
+                "list_price": 49.0,
+                "taxes_id": [Command.set([tax_std.id])],
+            }
+        )
+        customer = self.env["res.partner"].create(
+            {"name": "FPos Customer", "country_id": country_a.id}
+        )
+        sub = self.env["sale.order"].create(
+            {
+                "partner_id": customer.id,
+                "website_id": self.second_website.id,
+                "plan_id": self.plan_monthly.id,
+                "is_subscription": True,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": taxed_sub.product_variant_id.id,
+                            "product_uom_qty": 1.0,
+                            "price_unit": 49.0,
+                            "tax_ids": [Command.set([tax_std.id])],
+                            "recurring_invoice": True,
+                        }
+                    )
+                ],
+            }
+        )
+        sub.action_confirm()
+        sub.write({"subscription_state": "6_churn"})
+        customer.write({"country_id": country_b.id})
+        self.assertNotEqual(sub.fiscal_position_id, fpos_b)
+        sub.set_open()
+        self.assertEqual(sub.fiscal_position_id, fpos_b)
+        self.assertEqual(sub.order_line.tax_ids, tax_alt)
+
+        # Active website subscription included in partner recompute domain
+        sub.write({"fiscal_position_id": False})
+        customer.write({"zip": "75001"})
+        self.assertEqual(sub.fiscal_position_id, fpos_b)
+
+        # Portal subscription URL switches to order assigned website
+        token = sub._portal_ensure_token()
+        resp = self.url_open(f"/my/subscriptions/{sub.id}?access_token={token}")
+        self.assertEqual(resp.status_code, 200)
+
+        # Backend list columns load cleanly
+        sub_list_id = self.env.ref("sale_subscription.sale_subscription_view_list").id
+        sub_arch = self.env["sale.order"].get_view(view_id=sub_list_id, view_type="list")["arch"]
+        self.assertIn('name="website_id"', sub_arch)
+
+        ecom_list_id = self.env.ref("website_sale.sale_order_list_view_ecommerce").id
+        ecom_arch = self.env["sale.order"].get_view(view_id=ecom_list_id, view_type="list")["arch"]
+        for fname in ("subscription_state", "recurring_total", "plan_id", "recurring_monthly"):
+            self.assertIn(f'name="{fname}"', ecom_arch)

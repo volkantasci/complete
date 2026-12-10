@@ -1,0 +1,208 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="products_item" inherit_id="website_sale.products_item" name="Shop Card Subscription Cycle">
+        <xpath expr="//div[hasclass('product_price')]//span[@t-out=&quot;template_price_vals['price_reduce']&quot;]" position="after">
+            <span
+                t-if="template_price_vals.get('is_subscription') and template_price_vals.get('temporal_unit_display')"
+                class="o_sub_tile_suffix fw-normal small text-nowrap ms-1"
+                t-out="template_price_vals['temporal_unit_display']"
+            />
+        </xpath>
+    </template>
+
+    <template id="subscription_search_result_price" name="Subscription Search Result Price">
+        <span class="text-nowrap">
+            <span
+                t-out="combination_info['price']"
+                t-options="{'widget': 'monetary', 'display_currency': currency}"
+            />
+            <span
+                t-if="combination_info.get('temporal_unit_display')"
+                class="text-muted small ms-1"
+                t-out="combination_info['temporal_unit_display']"
+            />
+        </span>
+    </template>
+
+    <template
+        id="price_dynamic_filter_template_product_product_subscription"
+        inherit_id="website_sale.price_dynamic_filter_template_product_product"
+        name="Dynamic Product Filter Subscription Cycle"
+    >
+        <xpath expr="//span[@name='product_price']" position="after">
+            <t t-if="record and record.recurring_invoice">
+                <t t-set="_dyn_rule" t-value="record.product_tmpl_id._get_recurring_pricing(variant=record)"/>
+                <span
+                    t-if="_dyn_rule"
+                    class="text-muted small ms-1 text-nowrap"
+                    t-out="_dyn_rule.plan_id.billing_period_display_sentence"
+                />
+            </t>
+        </xpath>
+    </template>
+
+    <template id="subscription_one_time_sale" name="Subscription Buy Once Option">
+        <t t-set="is_one_time_checked" t-value="not active_plan_id"/>
+        <div class="o_sub_one_time_card rounded border mb-3">
+            <label class="o_sub_plan_row o_sub_one_time_row mb-0">
+                <span class="o_sub_plan_choice">
+                    <input
+                        type="radio"
+                        class="form-check-input on_change_plan_table mt-0"
+                        name="subscription_one_time"
+                        value="one_time"
+                        data-plan-id=""
+                        t-att-data-price="combination_info.get('original_list_price')"
+                        t-att-checked="'checked' if is_one_time_checked else None"
+                    />
+                    <span class="o_sub_plan_name">Buy Once</span>
+                </span>
+                <strong
+                    class="o_sub_plan_price text-nowrap"
+                    t-out="combination_info.get('formatted_original_list_price', '')"
+                />
+            </label>
+        </div>
+    </template>
+
+    <template id="sale_subscription_product_price" name="Subscription Product Pricing Selector">
+        <t t-set="pricings" t-value="combination_info.get('pricings') or []"/>
+        <t t-set="allow_one_time" t-value="combination_info.get('allow_one_time_sale')"/>
+        <t t-set="allow_recurring" t-value="combination_info.get('allow_recurring')"/>
+        <t t-set="active_plan_id" t-value="combination_info.get('subscription_default_pricing_plan_id')"/>
+        <t t-set="is_service_sub" t-value="combination_info.get('product_type') == 'service'"/>
+        <div
+            class="o_wsale_subscription_pricing_wrapper w-100"
+            t-att-data-product-type="combination_info.get('product_type') or 'service'"
+        >
+            <t t-if="allow_one_time">
+                <t t-call="website_sale_subscription.subscription_one_time_sale"/>
+            </t>
+            <t t-if="allow_recurring and len(pricings) == 1 and not allow_one_time">
+                <t t-set="only_plan" t-value="pricings[0]"/>
+                <input
+                    type="hidden"
+                    name="subscription_plan_id"
+                    t-att-value="only_plan['plan_id']"
+                />
+                <div class="o_sub_single_plan_heading d-flex align-items-baseline flex-wrap gap-2 h5 mb-0">
+                    <span class="fw-normal" t-out="only_plan['table_name'] + ':'"/>
+                    <span class="oe_price fw-bold text-nowrap" t-out="only_plan['formatted_price']"/>
+                    <del
+                        t-if="only_plan.get('formatted_original_price')"
+                        class="text-muted h6 mb-0 text-nowrap"
+                        t-out="only_plan['formatted_original_price']"
+                    />
+                    <span
+                        t-if="only_plan.get('discounted_price', 0) &gt;= 1"
+                        class="o_sub_savings_badge"
+                        t-out="'-' + str(only_plan['discounted_price']) + '%'"
+                    />
+                </div>
+            </t>
+            <div
+                t-elif="allow_recurring and pricings"
+                t-attf-class="o_sub_plan_table rounded border {{'o_sub_plan_table_service' if is_service_sub else 'o_sub_plan_table_delivery'}}"
+                role="radiogroup"
+                aria-label="Subscription billing plans"
+            >
+                <t t-foreach="pricings" t-as="plan_row">
+                    <label
+                        t-attf-class="o_sub_plan_row mb-0 {{'is-selected' if active_plan_id == plan_row['plan_id'] else ''}} {{'border-bottom' if not plan_row_last else ''}}"
+                    >
+                        <span class="o_sub_plan_choice">
+                            <input
+                                type="radio"
+                                class="form-check-input on_change_plan_table mt-0"
+                                name="subscription_plan_id"
+                                t-att-value="plan_row['plan_id']"
+                                t-att-data-plan-id="plan_row['plan_id']"
+                                t-att-data-price="plan_row['price']"
+                                t-att-checked="'checked' if active_plan_id == plan_row['plan_id'] else None"
+                                t-att-disabled="None if plan_row.get('can_be_added', True) else 'disabled'"
+                            />
+                            <span class="o_sub_plan_name" t-out="plan_row['table_name']"/>
+                        </span>
+                        <span class="o_sub_plan_amount_col">
+                            <strong class="o_sub_plan_price text-nowrap" t-out="plan_row['formatted_price']"/>
+                            <del
+                                t-if="plan_row.get('formatted_original_price')"
+                                class="text-muted small d-block text-nowrap"
+                                t-out="plan_row['formatted_original_price']"
+                            />
+                        </span>
+                        <span class="o_sub_plan_meta_col">
+                            <span
+                                t-if="is_service_sub"
+                                class="o_sub_plan_unit_rate"
+                                t-out="plan_row['formatted_minimum_rate']"
+                            />
+                            <span
+                                t-if="plan_row.get('discounted_price', 0) &gt;= 1"
+                                class="o_sub_savings_badge"
+                                t-out="'-' + str(plan_row['discounted_price']) + '%'"
+                            />
+                        </span>
+                    </label>
+                </t>
+            </div>
+        </div>
+    </template>
+
+    <template
+        id="subscription_product_price"
+        inherit_id="website_sale.product_price"
+        name="Replace Price Header with Subscription Plans"
+    >
+        <xpath expr="//div[@name='product_price']" position="attributes">
+            <attribute name="t-attf-class">product_price {{'d-none' if combination_info['hide_price'] else ('d-block w-100' if combination_info.get('is_subscription') else 'd-inline-block')}}</attribute>
+        </xpath>
+        <xpath expr="//div[@name='product_price_container']" position="attributes">
+            <attribute name="t-if">not combination_info.get('is_subscription')</attribute>
+        </xpath>
+        <xpath expr="//div[@name='product_price_container']" position="after">
+            <t
+                t-if="combination_info.get('is_subscription') and combination_info.get('is_plan_possible')"
+                t-call="website_sale_subscription.sale_subscription_product_price"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="subscription_product_price_boxed"
+        inherit_id="website_sale.cta_wrapper_boxed"
+        name="Hide Boxed Price Label for Subscriptions"
+    >
+        <xpath expr="//span[@name='o_wsale_cta_wrapper_boxed_price_label']" position="attributes">
+            <attribute name="t-if">not combination_info.get('is_subscription')</attribute>
+        </xpath>
+    </template>
+
+    <template
+        id="product_template_message"
+        inherit_id="website_sale.product_title"
+        name="Incompatible Subscription Plan Notice"
+    >
+        <xpath expr="//p[@t-elif='not is_add_to_cart_possible']" position="after">
+            <div
+                t-if="product.recurring_invoice and not is_add_to_cart_possible and product.active"
+                class="alert alert-warning o_sub_incompatible_alert mt-2"
+                role="alert"
+            >
+                This recurring item cannot share a cart with your current selection.
+                Complete checkout separately or clear your cart before adding it.
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="product_template_message_add_to_cart"
+        inherit_id="website_sale.cta_wrapper"
+        name="Attach Active Subscription Plan to CTA"
+    >
+        <xpath expr="//button[@name='add_to_cart']" position="attributes">
+            <attribute name="t-att-data-subscription-plan-id">combination_info.get('subscription_default_pricing_plan_id') or ''</attribute>
+        </xpath>
+    </template>
+</odoo>

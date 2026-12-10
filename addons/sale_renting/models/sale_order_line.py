@@ -7,8 +7,9 @@ from odoo.exceptions import UserError
 from odoo.fields import Domain
 from odoo.tools import SQL
 from odoo.tools.float_utils import float_compare
+from odoo.tools.misc import format_amount
 
-from .periodicity import format_period_span
+from .periodicity import format_period_span, localized_unit_label
 
 ROW_HANDOVER_STATES = [
     ("pickup", "Reserved"),
@@ -254,6 +255,35 @@ class RentingSaleOrderLine(models.Model):
         if "label" in self._fields:
             self.invalidate_recordset(["label"])
         return f"{text}\n{duration_note}" if (text and duration_note) else (duration_note or text)
+
+    def _get_rental_pricing_description(self) -> str:
+        self.ensure_one()
+        unit = self.product_id.rent_periodicity
+        if not unit:
+            return ""
+        hdr = self.order_id
+        currency = self.currency_id or hdr.currency_id or self.env.company.currency_id
+        single_rate = self.product_id.list_price
+        if hdr.pricelist_id:
+            clean_ctx = {
+                k: v
+                for k, v in self._get_product_price_context().items()
+                if k not in ("start_date", "end_date")
+            }
+            scoped = self.product_id.with_context(**clean_ctx)
+            clean_kw = {
+                k: v
+                for k, v in self._get_pricelist_kwargs().items()
+                if k not in ("start_date", "end_date")
+            }
+            single_rate = hdr.pricelist_id._get_product_price(scoped, **clean_kw)
+        elif self.product_id.currency_id and self.product_id.currency_id != currency:
+            single_rate = self.product_id.currency_id._convert(
+                single_rate, currency, hdr.company_id or self.env.company
+            )
+        unit_text = localized_unit_label(self.env, unit, plural=False)
+        formatted = format_amount(self.env, single_rate, currency)
+        return f"{formatted} / {unit_text}" if unit_text else formatted
 
     def _get_pricelist_kwargs(self) -> dict:
         opts = super()._get_pricelist_kwargs()

@@ -1,0 +1,163 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="cart_lines" inherit_id="website_sale.cart_lines" name="Rental Unit Rate on Cart Lines">
+        <xpath expr="//t[@t-call='website_sale.cart_line_description_following_lines']" position="before">
+            <div
+                t-if="line.is_rental"
+                class="o_wsale_rental_line_rate text-muted small"
+                t-out="line._get_rental_pricing_description()"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="suggested_products_list"
+        inherit_id="website_sale.suggested_products_list"
+        name="Rental Suffix on Suggested Products"
+    >
+        <xpath expr="//*[@name='suggested_product_price']" position="after">
+            <span
+                t-if="combination_info.get('is_rental')"
+                class="text-muted small text-nowrap ms-1"
+                t-out="'/ %s %s' % (combination_info['rental_duration'], combination_info['rental_unit']) if combination_info.get('rental_duration', 1) &gt; 1 else '/ %s' % combination_info.get('rental_unit', '')"
+            />
+        </xpath>
+    </template>
+
+    <template
+        id="cart_summary_content"
+        inherit_id="website_sale.cart_summary_content"
+        name="Checkout Rental Period Summary"
+    >
+        <xpath expr="//td[@name='website_sale_cart_summary_product_name']/span[1]" position="after">
+            <p
+                t-if="line.is_rental"
+                class="o_wsale_rental_summary_rate text-muted small mb-0"
+                t-out="line._get_rental_pricing_description()"
+            />
+        </xpath>
+        <xpath expr="//div[@name='order_lines']" position="after">
+            <div
+                t-if="website_sale_order and website_sale_order.is_rental_order"
+                class="o_wsale_checkout_rental_period py-3 border-bottom"
+            >
+                <div class="fw-semibold mb-1">Rental Period</div>
+                <div class="text-muted small d-flex align-items-center flex-wrap gap-1">
+                    <span t-out="website._format_date(website_sale_order.rental_start_date, dt_format='iso_seconds')"/>
+                    <i class="oi oi-fw text-body" data-icon="east" title="To" aria-hidden="true"/>
+                    <span t-out="website._format_date(website_sale_order.rental_return_date, dt_format='iso_seconds')"/>
+                </div>
+                <div
+                    t-attf-class="o_rental_tz_name small mt-1 {{'d-none' if website._is_customer_in_the_same_timezone() else ''}}"
+                    t-att-data-website-tz="website.tz or 'UTC'"
+                    t-out="'(' + (website.tz or 'UTC') + ')'"
+                />
+            </div>
+        </xpath>
+    </template>
+
+    <template
+        id="cart_summary"
+        inherit_id="website_sale.shorter_cart_summary"
+        name="Editable Rental Period in Cart Summary"
+    >
+        <xpath expr="//div[@name='o_cart_total_card_body']/t[@t-call='website_sale.total']" position="before">
+            <t t-if="website_sale_order and website_sale_order.is_rental_order">
+                <t t-set="c_start" t-value="website_sale_order.rental_start_date"/>
+                <t t-set="c_end" t-value="website_sale_order.rental_return_date"/>
+                <t t-set="c_start_utc" t-value="c_start.strftime('%Y-%m-%d %H:%M:%S') if c_start else ''"/>
+                <t t-set="c_end_utc" t-value="c_end.strftime('%Y-%m-%d %H:%M:%S') if c_end else ''"/>
+                <t t-set="cart_hourly" t-value="website_sale_order._is_renting_possible_in_hours()"/>
+                <div id="cart_rental_period" class="pb-3 mb-3 border-bottom">
+                    <div
+                        class="o_website_sale_daterange_picker"
+                        data-picker-mode="cart"
+                        t-att-data-rent-periodicity="'hours' if cart_hourly else 'days'"
+                        t-att-data-website-tz="website.tz or 'UTC'"
+                        t-att-data-start-utc="c_start_utc"
+                        t-att-data-end-utc="c_end_utc"
+                    >
+                        <div class="d-flex align-items-baseline flex-wrap gap-2 mb-2">
+                            <span class="fw-semibold">Rental period</span>
+                            <span
+                                t-attf-class="o_rental_tz_hint text-body-secondary small {{'d-none' if website._is_customer_in_the_same_timezone() else ''}}"
+                                t-att-data-website-tz="website.tz or 'UTC'"
+                                t-out="website._get_utc_offset()"
+                            />
+                        </div>
+                        <input type="hidden" name="rental_start_date" t-att-value="c_start_utc"/>
+                        <input type="hidden" name="rental_return_date" t-att-value="c_end_utc"/>
+                        <div class="o_rental_date_row o_rental_date_row_stacked">
+                            <div class="input-group o_rental_date_input_group">
+                                <input
+                                    type="text"
+                                    class="form-control o_rental_start_input"
+                                    placeholder="Start date"
+                                    aria-label="Cart rental start date"
+                                    autocomplete="off"
+                                    t-att-value="website._format_date(c_start, dt_format='MM/dd/yyyy') if c_start else ''"
+                                />
+                                <button
+                                    type="button"
+                                    class="input-group-text o_rental_calendar_trigger"
+                                    aria-label="Change pickup date"
+                                >
+                                    <i class="oi oi-filled" data-icon="calendar_today" aria-hidden="true"/>
+                                </button>
+                            </div>
+                            <div class="input-group o_rental_date_input_group">
+                                <input
+                                    type="text"
+                                    class="form-control o_rental_end_input"
+                                    placeholder="End date"
+                                    aria-label="Cart rental end date"
+                                    autocomplete="off"
+                                    t-att-value="website._format_date(c_end, dt_format='MM/dd/yyyy') if c_end else ''"
+                                />
+                                <button
+                                    type="button"
+                                    class="input-group-text o_rental_calendar_trigger"
+                                    aria-label="Change return date"
+                                >
+                                    <i class="oi oi-filled" data-icon="calendar_today" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </div>
+                        <div t-if="cart_hourly" id="rental_time_selectors" class="o_rental_time_row o_rental_time_row_stacked mt-2">
+                            <label class="o_rental_time_pair">
+                                <span class="text-nowrap small">Pickup time</span>
+                                <select name="rental_start_hour" class="form-select form-select-sm o_rental_start_hour" aria-label="Cart pickup time"/>
+                            </label>
+                            <label class="o_rental_time_pair">
+                                <span class="text-nowrap small">Return time</span>
+                                <select name="rental_end_hour" class="form-select form-select-sm o_rental_end_hour" aria-label="Cart return time"/>
+                            </label>
+                        </div>
+                        <div class="o_rental_warning alert alert-warning small py-2 px-3 mt-2 mb-0 d-none" role="alert"/>
+                    </div>
+                </div>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="cart" inherit_id="website_sale.cart" name="Cart Rental Marker">
+        <xpath expr="//t[@t-call='website_sale.checkout_layout']" position="inside">
+            <span t-if="website_sale_order and website_sale_order.is_rental_order" class="d-none o_wsale_rental_cart_flag"/>
+        </xpath>
+    </template>
+
+    <template id="delivery_method" inherit_id="website_sale.delivery_method" name="Lock Delivery Day to Rental Pickup">
+        <xpath expr="//t[@t-set='available_delivery_days']" position="after">
+            <t
+                t-set="_rental_order"
+                t-value="order if order else website_sale_order"
+            />
+            <t
+                t-if="_rental_order and _rental_order.is_rental_order and _rental_order.rental_start_date"
+                t-set="available_delivery_days"
+                t-value="[_rental_order.rental_start_date]"
+            />
+        </xpath>
+    </template>
+</odoo>

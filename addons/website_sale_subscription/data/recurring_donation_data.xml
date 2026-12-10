@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="product.template" id="product_recurring_donation">
+        <field name="name">Recurring Donation</field>
+        <field name="type">service</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="recurring_invoice" eval="True"/>
+        <field name="website_published" eval="False"/>
+        <field name="list_price" eval="1.0"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="categ_id" ref="website_sale.product_category_donations"/>
+    </record>
+
+    <function model="product.template" name="_ensure_recurring_donation_pricings"/>
+</odoo>

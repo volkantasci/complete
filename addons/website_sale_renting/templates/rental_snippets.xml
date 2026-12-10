@@ -1,0 +1,84 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="s_rental_search" name="Rental Search">
+        <section
+            class="s_rental_search py-4"
+            data-snippet="s_rental_search"
+            data-name="Rental Search"
+            data-timing="day"
+            data-product-attribute-id=""
+        >
+            <div class="container">
+                <form class="o_rental_search_form d-flex flex-column flex-md-row align-items-stretch align-items-md-center gap-2 p-3 rounded border bg-white shadow-sm">
+                    <div
+                        class="o_website_sale_daterange_picker flex-grow-1"
+                        data-picker-mode="snippet"
+                    >
+                        <input type="hidden" name="rental_start_date"/>
+                        <input type="hidden" name="rental_return_date"/>
+                        <div class="o_rental_date_row">
+                            <div class="input-group o_rental_date_input_group">
+                                <input
+                                    type="text"
+                                    class="form-control o_rental_start_input"
+                                    placeholder="Start date"
+                                    aria-label="Search start date"
+                                    autocomplete="off"
+                                />
+                                <button type="button" class="input-group-text o_rental_calendar_trigger" aria-label="Select start date">
+                                    <i class="oi oi-filled" data-icon="calendar_today" aria-hidden="true"/>
+                                </button>
+                            </div>
+                            <i class="oi o_rental_range_arrow text-body" data-icon="east" title="To" aria-hidden="true"/>
+                            <div class="input-group o_rental_date_input_group">
+                                <input
+                                    type="text"
+                                    class="form-control o_rental_end_input"
+                                    placeholder="End date"
+                                    aria-label="Search end date"
+                                    autocomplete="off"
+                                />
+                                <button type="button" class="input-group-text o_rental_calendar_trigger" aria-label="Select end date">
+                                    <i class="oi oi-filled" data-icon="calendar_today" aria-hidden="true"/>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="rental_time_selectors" class="o_rental_time_row mt-2 d-none">
+                            <label class="o_rental_time_pair">
+                                <span class="text-nowrap small">Pickup time</span>
+                                <select name="rental_start_hour" class="form-select form-select-sm o_rental_start_hour" aria-label="Search pickup time"/>
+                            </label>
+                            <i class="oi o_rental_range_arrow text-body" data-icon="east" title="To" aria-hidden="true"/>
+                            <label class="o_rental_time_pair">
+                                <span class="text-nowrap small">Return time</span>
+                                <select name="rental_end_hour" class="form-select form-select-sm o_rental_end_hour" aria-label="Search return time"/>
+                            </label>
+                        </div>
+                    </div>
+                    <select
+                        name="attrib"
+                        class="form-select o_rental_search_attribute_select d-none"
+                        aria-label="Filter by attribute"
+                    >
+                        <option value="">All</option>
+                    </select>
+                    <button type="submit" class="btn btn-primary d-inline-flex align-items-center justify-content-center gap-1 px-4 text-nowrap">
+                        <i class="oi" data-icon="search" aria-hidden="true"/>
+                        <span>Search</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippets" inherit_id="website.snippets" name="Register Rental Search Snippet">
+        <xpath expr="//t[@id='snippet_rental_search_hook']" position="replace">
+            <t
+                t-snippet="website_sale_renting.s_rental_search"
+                string="Rental Search"
+                t-thumbnail="/website/static/src/img/snippets_thumbs/s_searchbar.svg"
+            />
+        </xpath>
+    </template>
+</odoo>

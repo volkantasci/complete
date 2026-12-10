@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="website_sale_renting.ProductsListPageOptionInherit"
+        t-inherit="website_sale.ProductsListPageOption"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//BuilderButton[@id='search_top_opt']" position="after">
+            <BuilderButton
+                id="'rental_top_opt'"
+                actionParam="{views: ['website_sale_renting.shop_rental_datepicker_opt']}"
+            >
+                Rental
+            </BuilderButton>
+        </xpath>
+    </t>
+</templates>

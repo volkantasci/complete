@@ -1,0 +1,84 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="datepicker" name="Shop Header Rental Date Range Bar">
+        <t t-set="has_range" t-value="bool(start_date and end_date)"/>
+        <t t-set="start_utc_str" t-value="start_date.strftime('%Y-%m-%d %H:%M:%S') if has_range else ''"/>
+        <t t-set="end_utc_str" t-value="end_date.strftime('%Y-%m-%d %H:%M:%S') if has_range else ''"/>
+        <div
+            class="o_website_sale_daterange_picker o_wsale_rental_shop_bar"
+            data-picker-mode="shop"
+            t-att-data-website-tz="website.tz or 'UTC'"
+            t-att-data-start-utc="start_utc_str"
+            t-att-data-end-utc="end_utc_str"
+        >
+            <input type="hidden" name="rental_start_date" t-att-value="start_utc_str"/>
+            <input type="hidden" name="rental_return_date" t-att-value="end_utc_str"/>
+            <div class="o_rental_shop_pill d-flex align-items-center rounded px-2">
+                <button
+                    type="button"
+                    class="btn btn-link p-1 text-body o_rental_calendar_trigger"
+                    aria-label="Filter by rental period"
+                >
+                    <i class="oi oi-filled" data-icon="calendar_today" aria-hidden="true"/>
+                </button>
+                <input
+                    type="text"
+                    class="form-control form-control-plaintext o_rental_start_input px-2"
+                    placeholder="Start date"
+                    aria-label="Start date"
+                    autocomplete="off"
+                    t-att-value="website._format_date(start_date, dt_format='MM/dd/yyyy') if has_range else ''"
+                />
+                <span class="o_rental_shop_divider" aria-hidden="true"/>
+                <input
+                    type="text"
+                    class="form-control form-control-plaintext o_rental_end_input px-2"
+                    placeholder="End date"
+                    aria-label="End date"
+                    autocomplete="off"
+                    t-att-value="website._format_date(end_date, dt_format='MM/dd/yyyy') if has_range else ''"
+                />
+                <button
+                    type="button"
+                    t-attf-class="btn btn-link p-1 text-body o_rental_clear_btn {{'' if has_range else 'd-none'}}"
+                    aria-label="Clear rental dates"
+                    title="Clear dates"
+                >
+                    <i class="oi" data-icon="close_small" aria-hidden="true"/>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <template
+        id="shop_rental_datepicker_opt"
+        inherit_id="website_sale.products"
+        name="Rental Period Bar"
+        active="False"
+    >
+        <xpath expr="//div[hasclass('o_wsale_products_header_inner')]" position="attributes">
+            <attribute name="class" add="flex-wrap gap-2 align-items-center" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_wsale_products_header_inner')]" position="inside">
+            <t t-call="website_sale_renting.datepicker"/>
+        </xpath>
+    </template>
+
+    <template id="products" inherit_id="website_sale.products" name="Shop Rental Form Hidden Inputs">
+        <xpath expr="//div[hasclass('o_wsale_products_page')]" position="attributes">
+            <attribute name="t-att-data-rental-start">rental_start_param or ''</attribute>
+            <attribute name="t-att-data-rental-end">rental_end_param or ''</attribute>
+        </xpath>
+    </template>
+
+    <template id="products_item" inherit_id="website_sale.products_item" name="Shop Card Rental Rate Suffix">
+        <xpath expr="//div[hasclass('product_price')]//span[@t-out=&quot;template_price_vals['price_reduce']&quot;]" position="after">
+            <span
+                t-if="template_price_vals.get('rental_unit')"
+                class="o_rental_tile_suffix fw-normal small text-nowrap ms-1"
+                t-out="'/ %s %s' % (template_price_vals['rental_duration'], template_price_vals['rental_unit']) if template_price_vals.get('rental_duration', 1) &gt; 1 else '/ %s' % template_price_vals['rental_unit']"
+            />
+        </xpath>
+    </template>
+</odoo>

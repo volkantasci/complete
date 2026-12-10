@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_social_post_template_registration_desk,Event registration desk reads social post templates,social.post.template,event.group_event_registration_desk,r,
+access_social_post_template_user,Event user reads social post templates,social.post.template,event.group_event_user,r,
+access_social_account_user,Event user reads social accounts,social.account,event.group_event_user,r,

@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_inherit_website">
+        <field name="name">complete.website.config.settings.rental.tz</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='shared_user_account_setting']" position="before">
+                <setting id="sale_renting_timezone_setting" string="Timezone">
+                    <field name="tz" options="{'no_open': True}"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
