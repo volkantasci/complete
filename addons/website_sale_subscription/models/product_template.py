@@ -43,6 +43,25 @@ def _coerce_plan_id(raw_value) -> int:
         return 0
 
 
+def _validate_shared_optional_plans(templates) -> None:
+    for tmpl in templates.filtered("recurring_invoice"):
+        recurring_optionals = tmpl.optional_product_ids.filtered("recurring_invoice")
+        if not recurring_optionals:
+            continue
+        parent_plans = set(tmpl.sudo().subscription_rule_ids.mapped("plan_id").ids)
+        for optional in recurring_optionals:
+            opt_plans = set(optional.sudo().subscription_rule_ids.mapped("plan_id").ids)
+            if not (parent_plans & opt_plans):
+                raise UserError(
+                    templates.env._(
+                        "Optional recurring product '%(opt)s' must share at least one "
+                        "billing plan with '%(main)s'.",
+                        opt=optional.display_name,
+                        main=tmpl.display_name,
+                    )
+                )
+
+
 class ProductTemplateWebsiteSubscription(models.Model):
     _inherit = "product.template"
 
@@ -81,23 +100,8 @@ class ProductTemplateWebsiteSubscription(models.Model):
             )
 
     @api.constrains("optional_product_ids", "recurring_invoice")
-    def _constraints_optional_product_ids(self):
-        for tmpl in self.filtered("recurring_invoice"):
-            recurring_optionals = tmpl.optional_product_ids.filtered("recurring_invoice")
-            if not recurring_optionals:
-                continue
-            parent_plans = set(tmpl.sudo().subscription_rule_ids.mapped("plan_id").ids)
-            for optional in recurring_optionals:
-                opt_plans = set(optional.sudo().subscription_rule_ids.mapped("plan_id").ids)
-                if not (parent_plans & opt_plans):
-                    raise UserError(
-                        self.env._(
-                            "Optional recurring product '%(opt)s' must share at least one "
-                            "billing plan with '%(main)s'.",
-                            opt=optional.display_name,
-                            main=tmpl.display_name,
-                        )
-                    )
+    def _constraints_optional_product_ids(self) -> None:
+        _validate_shared_optional_plans(self)
 
     def _is_donation(self):
         self.ensure_one()
@@ -106,7 +110,7 @@ class ProductTemplateWebsiteSubscription(models.Model):
             return True
         return super()._is_donation()
 
-    def _is_purchasable(self, product=None) -> bool:
+    def _is_purchasable(self, product: "models.Model | None" = None) -> bool:
         allowed = super()._is_purchasable(product=product)
         if not allowed or not self.recurring_invoice:
             return allowed
@@ -134,7 +138,8 @@ class ProductTemplateWebsiteSubscription(models.Model):
         self, pricelist=None, variant=None, plan_id=None, quantity=1.0, date=None
     ):
         resolved_plan = plan_id if plan_id is not None else self.env.context.get("plan_id")
-        return super()._get_recurring_pricing(
+        parent_lookup = super()._get_recurring_pricing
+        return parent_lookup(
             pricelist=pricelist,
             variant=variant,
             plan_id=resolved_plan,
@@ -264,7 +269,7 @@ class ProductTemplateWebsiteSubscription(models.Model):
         info = super()._get_additional_combination_info(
             product_or_template, quantity, uom, website, pricelist, fiscal_position, **kwargs
         )
-        if not self.recurring_invoice:
+        if bool(self.recurring_invoice) is False:
             return info
         currency = website.currency_id.with_context(self.env.context)
         original_list_price = info["price"]
@@ -350,7 +355,8 @@ class ProductTemplateWebsiteSubscription(models.Model):
                 "website_sale_subscription.subscription_search_result_price",
                 {"combination_info": combination_info, "currency": currency},
             )
-        return super()._search_render_results_prices(mapping, combination_info)
+        fallback_html = super()._search_render_results_prices(mapping, combination_info)
+        return fallback_html
 
     def _get_sales_prices(self, pricelist_sudo, fiscal_position_sudo, website):
         prices = super()._get_sales_prices(pricelist_sudo, fiscal_position_sudo, website)

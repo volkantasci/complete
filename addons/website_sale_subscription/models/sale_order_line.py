@@ -12,8 +12,12 @@ class SaleOrderLineWebsiteSubscription(models.Model):
             return False
         return super()._is_reorder_allowed()
 
-    def _get_pricelist_price(self):
+    def _get_pricelist_price(self) -> float:
         self.ensure_one()
-        if self.product_id and self.product_id.product_tmpl_id._is_donation() and self.price_unit:
+        is_custom_donation = bool(
+            self.product_id and self.product_id.product_tmpl_id._is_donation() and self.price_unit
+        )
+        if is_custom_donation:
             return self.price_unit
-        return super()._get_pricelist_price()
+        base_price = super()._get_pricelist_price()
+        return base_price

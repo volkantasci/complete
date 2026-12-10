@@ -53,15 +53,22 @@
         <field name="name">complete.event.event.map</field>
         <field name="model">event.event</field>
         <field name="arch" type="xml">
-            <map res_partner="address_id" hide_name="1">
-                <field name="name" string="Name"/>
-                <field name="address_id" string="Venue"/>
+            <map
+                hide_name="1"
+                res_partner="address_id"
+                string="Event Venues"
+            >
+                <field string="Name" name="name"/>
+                <field string="Venue" name="address_id"/>
             </map>
         </field>
     </record>
 
     <!-- Append Gantt and Map modes to the main Events window action -->
     <record model="ir.actions.act_window" id="event.action_event_view">
-        <field name="view_mode">kanban,calendar,list,gantt,form,pivot,graph,map,activity</field>
+        <field
+            name="view_mode"
+            eval="','.join(['kanban', 'calendar', 'list', 'gantt', 'form', 'pivot', 'graph', 'map', 'activity'])"
+        />
     </record>
 </odoo>

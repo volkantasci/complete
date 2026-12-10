@@ -1,7 +1,9 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
-    <t t-name="website_sale_subscription.SubscriptionPricingTableSelect">
+    <t
+        t-name="website_sale_subscription.SubscriptionPricingTableSelect"
+    >
         <div
             class="o_wsale_subscription_pricing_wrapper w-100"
             t-att-data-product-type="combination.product_type || 'service'"

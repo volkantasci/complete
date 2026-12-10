@@ -24,11 +24,11 @@
                     widget="badge"
                     readonly="1"
                     optional="hide"
-                    decoration-success="subscription_state == '3_progress'"
-                    decoration-warning="subscription_state == '4_paused'"
-                    decoration-danger="subscription_state == '6_churn'"
-                    decoration-primary="subscription_state == '7_upsell'"
                     decoration-info="subscription_state in ('1_draft', '2_renewal')"
+                    decoration-primary="subscription_state in ('7_upsell',)"
+                    decoration-danger="subscription_state in ('6_churn',)"
+                    decoration-warning="subscription_state in ('4_paused',)"
+                    decoration-success="subscription_state in ('3_progress',)"
                 />
                 <field
                     name="recurring_total"

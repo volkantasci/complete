@@ -1,10 +1,10 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo.addons.website_sale.controllers.main import WebsiteSale
+from odoo.addons.website_sale.controllers import main as ws_main
 from odoo.http import request, route
 
 
-class WebsiteSaleSubscriptionMain(WebsiteSale):
+class SubscriptionShopController(ws_main.WebsiteSale):
     @route()
     def shop(self, page=0, category=None, search="", min_price=0.0, max_price=0.0, **post):
         cart = request.cart
@@ -19,9 +19,9 @@ class WebsiteSaleSubscriptionMain(WebsiteSale):
             **post,
         )
 
-    def _get_shop_payment_values(self, order, **kwargs):
-        values = super()._get_shop_payment_values(order, **kwargs)
-        values["is_subscription"] = bool(
-            order.is_subscription or order.subscription_id or order.plan_id
+    def _get_shop_payment_values(self, order, **extra_kwargs):
+        values = super()._get_shop_payment_values(order, **extra_kwargs)
+        values["is_subscription"] = any(
+            (order.is_subscription, order.subscription_id, order.plan_id)
         )
         return values

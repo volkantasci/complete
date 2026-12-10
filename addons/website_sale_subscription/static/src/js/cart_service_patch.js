@@ -1,9 +1,9 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 import { patch } from "@web/core/utils/patch";
-import { CartService } from "@website_sale/js/cart_service";
+import { CartService as BaseCartService } from "@website_sale/js/cart_service";
 
-patch(CartService.prototype, {
+const subscriptionCartServicePatch = {
     setup() {
         super.setup(...arguments);
         this.lockedPlanId = false;
@@ -23,4 +23,6 @@ patch(CartService.prototype, {
         }
         return super._makeRequest(nextPayload);
     },
-});
+};
+
+patch(BaseCartService.prototype, subscriptionCartServicePatch);

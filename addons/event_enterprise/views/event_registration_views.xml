@@ -25,6 +25,9 @@
 
     <!-- Expose Cohort on event-scoped Attendees smart button action -->
     <record model="ir.actions.act_window" id="event.act_event_registration_from_event">
-        <field name="view_mode">list,kanban,form,calendar,graph,cohort</field>
+        <field
+            name="view_mode"
+            eval="','.join(['list', 'kanban', 'form', 'calendar', 'graph', 'cohort'])"
+        />
     </record>
 </odoo>

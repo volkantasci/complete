@@ -18,7 +18,9 @@
     padding: 0.85rem 1rem;
     cursor: pointer;
     width: 100%;
-    transition: background-color 0.12s ease;
+    transition-property: background-color;
+    transition-duration: 120ms;
+    transition-timing-function: ease-in-out;
 
     &:hover {
         background-color: #f8f9fa;

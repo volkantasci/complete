@@ -43,3 +43,44 @@ class TestEventEnterpriseViews(TransactionCase):
 
         loaded = self.env["event.registration"].get_view(view_id=cohort_view.id, view_type="cohort")
         self.assertIn('string="Attendees"', loaded["arch"])
+
+    def test_exact_action_view_modes_and_views_bundle_load(self):
+        events_action = self.env.ref("event.action_event_view")
+        self.assertEqual(
+            events_action.view_mode,
+            "kanban,calendar,list,gantt,form,pivot,graph,map,activity",
+        )
+        reg_global = self.env.ref("event.action_registration")
+        self.assertEqual(reg_global.view_mode, "graph,pivot,kanban,list,cohort,form")
+        reg_scoped = self.env.ref("event.act_event_registration_from_event")
+        self.assertEqual(reg_scoped.view_mode, "list,kanban,form,calendar,graph,cohort")
+
+        event_bundle = self.env["event.event"].get_views(
+            views=[(False, "gantt"), (False, "map")],
+            options={"action_id": events_action.id},
+        )
+        self.assertIn("gantt", event_bundle["views"])
+        self.assertIn("map", event_bundle["views"])
+        self.assertIn('data-icon="east"', event_bundle["views"]["gantt"]["arch"])
+        self.assertIn('hide_name="1"', event_bundle["views"]["map"]["arch"])
+        self.assertIn('res_partner="address_id"', event_bundle["views"]["map"]["arch"])
+
+        reg_bundle = self.env["event.registration"].get_views(
+            views=[(False, "cohort")],
+            options={"action_id": reg_scoped.id},
+        )
+        self.assertIn("cohort", reg_bundle["views"])
+        self.assertIn('sample="1"', reg_bundle["views"]["cohort"]["arch"])
+
+    def test_track_gantt_action_remains_isolated(self):
+        track_gantt = self.env.ref(
+            "website_event_track_gantt.event_track_view_gantt",
+            raise_if_not_found=False,
+        )
+        if not track_gantt:
+            return
+        self.assertEqual(track_gantt.model, "event.track")
+        self.assertEqual(track_gantt.type, "gantt")
+        event_gantt = self.env.ref("event_enterprise.event_view_gantt")
+        self.assertNotEqual(track_gantt.id, event_gantt.id)
+        self.assertEqual(event_gantt.model, "event.event")
