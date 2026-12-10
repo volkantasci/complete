@@ -13,8 +13,8 @@ class TrEdispatchCountLine(models.TransientModel):
     wizard_id = fields.Many2one(
         "quality.check.wizard", "Quality Wizard", ondelete="cascade", required=True
     )
-    response_line_id = fields.Many2one(
-        "l10n_tr.edispatch.response.line", "Response Line", ondelete="cascade", required=True
+    response_line_id = fields.Many2one("l10n_tr.edispatch.response.line", "Response Line",
+        ondelete="cascade", required=True,
     )
     product_id = fields.Many2one(
         "product.product", "Product", related="response_line_id.product_id"
@@ -29,9 +29,7 @@ class TrUnitCountCheckWizard(models.TransientModel):
     quality_state = fields.Selection(
         related="current_check_id.quality_state", readonly=True, string="Check Status"
     )
-    l10n_tr_count_line_ids = fields.One2many(
-        "l10n_tr.edispatch.count.line",
-        "wizard_id",
+    l10n_tr_count_line_ids = fields.One2many("l10n_tr.edispatch.count.line", "wizard_id",
         "e-Response - Unit Count",
         compute="_compute_l10n_tr_count_line_ids",
         readonly=False,
@@ -43,7 +41,7 @@ class TrUnitCountCheckWizard(models.TransientModel):
         "current_check_id.test_type",
         "current_check_id.l10n_tr_response_line_ids",
     )
-    def _compute_l10n_tr_count_line_ids(self):
+    def _compute_l10n_tr_count_line_ids(self) -> None:
         for wiz in self:
             chk = wiz.current_check_id
             cmds = [Command.clear()]
@@ -59,7 +57,7 @@ class TrUnitCountCheckWizard(models.TransientModel):
                     )
             wiz.l10n_tr_count_line_ids = cmds
 
-    def _l10n_tr_apply_count(self):
+    def _l10n_tr_apply_count(self) -> None:
         for wiz in self:
             for item in wiz.l10n_tr_count_line_ids:
                 item.response_line_id.write(item._l10n_tr_get_counted_values())

@@ -9,7 +9,7 @@ from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
 from odoo import api, fields, models, modules
-from odoo.addons.l10n_tr_nilvera.lib.nilvera_client import _get_nilvera_client
+from odoo.addons.l10n_tr_nilvera.lib.nilvera_client import _get_nilvera_client as open_nilvera
 from odoo.exceptions import UserError
 
 from .quality_extensions import TR_ISO_CODE, UNIT_COUNT_CODE
@@ -100,43 +100,28 @@ def _safe_filename_stem(raw_name):
 class TrEdispatchResponsePicking(models.Model):
     _inherit = "stock.picking"
 
-    l10n_tr_nilvera_response_status = fields.Selection(
-        RESPONSE_STATE_CHOICES,
-        "Nilvera Response Status",
-        copy=False,
-        default="not_sent",
-        readonly=True,
+    l10n_tr_nilvera_response_status = fields.Selection(RESPONSE_STATE_CHOICES,
+        "Nilvera Response Status", copy=False, default="not_sent", readonly=True,
     )
-    l10n_tr_nilvera_response_json_file = fields.Binary(
-        "e-Dispatch Response JSON File", attachment=True, copy=False
+    l10n_tr_nilvera_response_json_file = fields.Binary("e-Dispatch Response JSON File",
+        attachment=True, copy=False,
     )
-    l10n_tr_nilvera_response_json_id = fields.Many2one(
-        "ir.attachment",
-        "e-Dispatch Response JSON",
-        compute="_compute_tr_resp_json_id",
-        store=True,
+    l10n_tr_nilvera_response_json_id = fields.Many2one("ir.attachment",
+        "e-Dispatch Response JSON", compute="_compute_tr_resp_json_id", store=True,
     )
-    l10n_tr_nilvera_response_xml_file = fields.Binary(
-        "e-Dispatch Response XML File", attachment=True, copy=False
+    l10n_tr_nilvera_response_xml_file = fields.Binary("e-Dispatch Response XML File",
+        attachment=True, copy=False,
     )
-    l10n_tr_nilvera_response_xml_id = fields.Many2one(
-        "ir.attachment",
-        "e-Dispatch Response XML",
-        compute="_compute_tr_resp_xml_id",
-        store=True,
+    l10n_tr_nilvera_response_xml_id = fields.Many2one("ir.attachment",
+        "e-Dispatch Response XML", compute="_compute_tr_resp_xml_id", store=True,
     )
-    l10n_tr_nilvera_response_pdf_file = fields.Binary(
-        "e-Dispatch Response PDF File", attachment=True, copy=False
+    l10n_tr_nilvera_response_pdf_file = fields.Binary("e-Dispatch Response PDF File",
+        attachment=True, copy=False,
     )
-    l10n_tr_nilvera_response_pdf_id = fields.Many2one(
-        "ir.attachment",
-        "e-Dispatch Response PDF",
-        compute="_compute_tr_resp_pdf_id",
-        store=True,
+    l10n_tr_nilvera_response_pdf_id = fields.Many2one("ir.attachment",
+        "e-Dispatch Response PDF", compute="_compute_tr_resp_pdf_id", store=True,
     )
-    l10n_tr_nilvera_response_serial = fields.Char(
-        "e-Response Number", copy=False, readonly=True
-    )
+    l10n_tr_nilvera_response_serial = fields.Char("e-Response Number", copy=False, readonly=True)
     l10n_tr_nilvera_response_ready = fields.Boolean(
         "Dispatch Response Ready", compute="_compute_l10n_tr_nilvera_response_ready"
     )
@@ -168,7 +153,7 @@ class TrEdispatchResponsePicking(models.Model):
         "quality_check_ids.quality_state",
         "quality_check_ids.test_type",
     )
-    def _compute_l10n_tr_nilvera_response_ready(self):
+    def _compute_l10n_tr_nilvera_response_ready(self) -> None:
         for pick in self:
             unit_checks = pick.quality_check_ids.filtered(lambda c: c.test_type == UNIT_COUNT_CODE)
             pick.l10n_tr_nilvera_response_ready = bool(
@@ -181,7 +166,7 @@ class TrEdispatchResponsePicking(models.Model):
                 and all(c.quality_state in ("pass", "fail") for c in unit_checks)
             )
 
-    def _l10n_tr_get_response_check(self):
+    def _l10n_tr_get_response_check(self) -> models.Model:
         pick = self.ensure_one() or self
         matches = pick.quality_check_ids.filtered(lambda c: c.test_type == UNIT_COUNT_CODE)
         return matches[-1] if matches else matches
@@ -221,7 +206,7 @@ class TrEdispatchResponsePicking(models.Model):
         pick.l10n_tr_nilvera_response_serial = serial
         return serial
 
-    def _l10n_tr_get_dispatch_response_values(self):
+    def _l10n_tr_get_dispatch_response_values(self) -> dict:
         pick = self.ensure_one() or self
         chk = pick._l10n_tr_get_response_check()
         serial = pick._l10n_tr_get_response_serial_number(chk)
@@ -316,10 +301,10 @@ class TrEdispatchResponsePicking(models.Model):
             json={"IsActive": True, "IsDefault": False, "Name": serie_prefix.upper()},
         )
 
-    def _l10n_tr_nilvera_submit_dispatch_response(self, post_series=True):
+    def _l10n_tr_nilvera_submit_dispatch_response(self, post_series: bool = True) -> bool:
         pick = self.ensure_one() or self
         payload = pick._l10n_tr_get_dispatch_response_values()
-        with _get_nilvera_client(pick.env._, pick.company_id) as client:
+        with open_nilvera(pick.env._, pick.company_id) as client:
             resp = client.request("POST", SEND_ANSWER_PATH, json=payload, handle_response=False)
             code = resp.status_code
             if code in (200, 201):
@@ -366,7 +351,7 @@ class TrEdispatchResponsePicking(models.Model):
                 or pick.env._("Unable to submit e-Dispatch response to Nilvera (HTTP %s).", code)
             )
 
-    def action_l10n_tr_send_dispatch_response(self):
+    def action_l10n_tr_send_dispatch_response(self) -> bool:
         for pick in self:
             if not pick.l10n_tr_nilvera_response_ready:
                 raise UserError(
@@ -380,7 +365,7 @@ class TrEdispatchResponsePicking(models.Model):
             pick._l10n_tr_nilvera_submit_dispatch_response(post_series=True)
         return True
 
-    def _l10n_tr_nilvera_response_channel(self):
+    def _l10n_tr_nilvera_response_channel(self) -> str:
         pick = self.ensure_one() or self
         return "Sale" if pick.picking_type_code == "outgoing" else "Purchase"
 
@@ -415,7 +400,7 @@ class TrEdispatchResponsePicking(models.Model):
             return None
         return _decode_document_bytes(doc_format, raw_resp)
 
-    def _l10n_tr_nilvera_fetch_response_documents(self, client):
+    def _l10n_tr_nilvera_fetch_response_documents(self, client) -> models.Model:
         pick = self.ensure_one() or self
         formats = ("xml", "pdf") if pick.picking_type_code == "incoming" else ("pdf",)
         created = pick.env["ir.attachment"]
@@ -438,7 +423,7 @@ class TrEdispatchResponsePicking(models.Model):
             if client is not None:
                 batch._sync_response_group(client, raise_on_failure)
             else:
-                with _get_nilvera_client(self.env._, company) as scoped_client:
+                with open_nilvera(self.env._, company) as scoped_client:
                     batch._sync_response_group(scoped_client, raise_on_failure)
 
     def _sync_response_group(self, client, raise_on_failure):
@@ -469,18 +454,15 @@ class TrEdispatchResponsePicking(models.Model):
             if mapped in SETTLED_STATES:
                 pick._l10n_tr_nilvera_fetch_response_documents(client)
 
-    def action_l10n_tr_nilvera_get_response_status(self):
+    def action_l10n_tr_nilvera_get_response_status(self) -> bool:
         self._l10n_tr_nilvera_sync_response_status(raise_on_failure=True)
         return True
 
     def _get_mail_thread_data_attachments(self):
-        atts = super()._get_mail_thread_data_attachments()
-        return (
-            atts
-            + self.l10n_tr_nilvera_response_json_id
-            + self.l10n_tr_nilvera_response_xml_id
-            + self.l10n_tr_nilvera_response_pdf_id
-        )
+        bundle = super()._get_mail_thread_data_attachments()
+        for _bin_col, att_col, _mime in FORMAT_META.values():
+            bundle = bundle + self[att_col]
+        return bundle
 
     @api.model
     def _tr_configured_company_ids(self):
@@ -517,7 +499,7 @@ class TrEdispatchResponsePicking(models.Model):
             ("company_id", "in", cids),
             ("picking_type_code", "=", "outgoing"),
             ("l10n_tr_nilvera_uuid", "!=", False),
-            ("l10n_tr_nilvera_send_status", "=", "succeed"),
+            ("l10n_tr_nilvera_send_status", "in", ("succeed",)),
             "|",
             ("l10n_tr_nilvera_response_status", "not in", tuple(SETTLED_STATES)),
             ("l10n_tr_nilvera_response_pdf_id", "=", False),

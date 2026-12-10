@@ -40,7 +40,7 @@ class TrUnitCountQualityPoint(models.Model):
     )
 
     @api.depends("company_id.partner_id.country_id.code", "picking_type_ids.code")
-    def _compute_l10n_tr_show_unit_count(self):
+    def _compute_l10n_tr_show_unit_count(self) -> None:
         for pt in self:
             is_tr = pt.company_id.country_id.code == TR_ISO_CODE
             codes = pt.picking_type_ids.mapped("code")
@@ -49,12 +49,12 @@ class TrUnitCountQualityPoint(models.Model):
             )
 
     @api.onchange("test_type_id")
-    def _onchange_l10n_tr_unit_count_measure_on(self):
+    def _onchange_l10n_tr_unit_count_measure_on(self) -> None:
         if self.test_type_id.technical_name == UNIT_COUNT_CODE:
             self.measure_on = "operation"
 
     @api.constrains("test_type_id", "picking_type_ids", "measure_on", "company_id")
-    def _check_l10n_tr_unit_count(self):
+    def _check_l10n_tr_unit_count(self) -> None:
         env_tr = self.env._
         for pt in self:
             if pt.test_type_id.technical_name != UNIT_COUNT_CODE:
@@ -92,9 +92,7 @@ class TrUnitCountQualityPoint(models.Model):
 class TrUnitCountQualityCheck(models.Model):
     _inherit = "quality.check"
 
-    l10n_tr_response_line_ids = fields.One2many(
-        "l10n_tr.edispatch.response.line",
-        "check_id",
+    l10n_tr_response_line_ids = fields.One2many("l10n_tr.edispatch.response.line", "check_id",
         "e-Response - Unit Count",
         compute="_compute_l10n_tr_response_line_ids",
         readonly=False,
@@ -102,7 +100,7 @@ class TrUnitCountQualityCheck(models.Model):
     )
 
     @api.depends("test_type_id", "test_type_id.technical_name", "picking_id", "picking_id.move_ids")
-    def _compute_l10n_tr_response_line_ids(self):
+    def _compute_l10n_tr_response_line_ids(self) -> None:
         for chk in self:
             is_uc = chk.test_type_id.technical_name == UNIT_COUNT_CODE
             if not is_uc or chk.quality_state != "none" or not chk.picking_id:
@@ -119,7 +117,7 @@ class TrUnitCountQualityCheck(models.Model):
             if additions:
                 chk.l10n_tr_response_line_ids = additions
 
-    def _is_pass_fail_applicable(self):
+    def _is_pass_fail_applicable(self) -> bool:
         if self.test_type_id.technical_name == UNIT_COUNT_CODE:
             return True
         upstream_fn = getattr(super(), "_is_pass_fail_applicable", None)
@@ -127,7 +125,7 @@ class TrUnitCountQualityCheck(models.Model):
             return upstream_fn()
         return self.test_type_id.technical_name in STANDARD_PF_CODES
 
-    def _l10n_tr_apply_counted_quantities(self):
+    def _l10n_tr_apply_counted_quantities(self) -> None:
         for chk in self:
             picking = chk.picking_id
             if (
@@ -143,15 +141,15 @@ class TrUnitCountQualityCheck(models.Model):
 
     def do_pass(self):
         outcome = super().do_pass()
-        self._l10n_tr_apply_counted_quantities()
+        self.with_context()._l10n_tr_apply_counted_quantities()
         return outcome
 
     def do_fail(self):
         outcome = super().do_fail()
-        self._l10n_tr_apply_counted_quantities()
+        self.with_context()._l10n_tr_apply_counted_quantities()
         return outcome
 
-    def _l10n_tr_is_full_acceptance(self):
+    def _l10n_tr_is_full_acceptance(self) -> bool:
         chk = self.ensure_one() or self
         for row in chk.l10n_tr_response_line_ids:
             uom = row.uom_id
@@ -163,7 +161,7 @@ class TrUnitCountQualityCheck(models.Model):
                 return False
         return True
 
-    def _l10n_tr_get_response_payload(self):
+    def _l10n_tr_get_response_payload(self) -> list:
         chk = self.ensure_one() or self
         return [
             _serialize_answer_line(i, row)
