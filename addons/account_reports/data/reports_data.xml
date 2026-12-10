@@ -1,0 +1,1470 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- 1. BALANCE SHEET -->
+    <record model="account.report" id="balance_sheet">
+        <field name="name" eval="'Balance Sheet'"/>
+        <field name="sequence" eval="1"/>
+        <field ref="model_account_balance_sheet_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_line_comparison" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="filter_hide_0_lines" eval="'optional'"/>
+        <field name="allow_account_audit_status_on_lines" eval="True"/>
+        <field name="currency_translation" eval="'cta'"/>
+        <field name="column_ids">
+            <record model="account.report.column" id="bs_col_balance">
+                <field name="name" eval="'Balance'"/>
+                <field name="expression_label" eval="'balance'"/>
+                <field name="figure_type" eval="'monetary'"/>
+            </record>
+        </field>
+    </record>
+
+    <record model="account.report.line" id="bs_assets">
+        <field ref="balance_sheet" name="report_id"/>
+        <field name="name" eval="'Assets'"/>
+        <field name="code" eval="'AR_BS_A'"/>
+        <field name="sequence" eval="10"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="horizontal_split_side" eval="'left'"/>
+        <field name="aggregation_formula" eval="'AR_BS_CA.balance + AR_BS_FA.balance + AR_BS_NCA.balance'"/>
+    </record>
+    <record model="account.report.line" id="bs_current_assets">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_assets" name="parent_id"/>
+        <field name="name" eval="'Current Assets'"/>
+        <field name="code" eval="'AR_BS_CA'"/>
+        <field name="sequence" eval="11"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="aggregation_formula" eval="'AR_BS_BA.balance + AR_BS_REC.balance + AR_BS_OCA.balance'"/>
+    </record>
+    <record model="account.report.line" id="bs_bank_cash">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_current_assets" name="parent_id"/>
+        <field name="name" eval="'Bank and Cash'"/>
+        <field name="code" eval="'AR_BS_BA'"/>
+        <field name="sequence" eval="12"/>
+        <field name="hierarchy_level" eval="4"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_bank_cash_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'asset_cash')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_receivables">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_current_assets" name="parent_id"/>
+        <field name="name" eval="'Accounts Receivable'"/>
+        <field name="code" eval="'AR_BS_REC'"/>
+        <field name="sequence" eval="13"/>
+        <field name="hierarchy_level" eval="4"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_receivables_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'asset_receivable')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_other_current_assets">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_current_assets" name="parent_id"/>
+        <field name="name" eval="'Other Current Assets'"/>
+        <field name="code" eval="'AR_BS_OCA'"/>
+        <field name="sequence" eval="14"/>
+        <field name="hierarchy_level" eval="4"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_oca_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('asset_current', 'asset_prepayments'))]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_fixed_assets">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_assets" name="parent_id"/>
+        <field name="name" eval="'Fixed Assets'"/>
+        <field name="code" eval="'AR_BS_FA'"/>
+        <field name="sequence" eval="20"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_fa_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'asset_fixed')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_other_assets">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_assets" name="parent_id"/>
+        <field name="name" eval="'Non-current Assets'"/>
+        <field name="code" eval="'AR_BS_NCA'"/>
+        <field name="sequence" eval="25"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_nca_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'asset_non_current')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+
+    <record model="account.report.line" id="bs_liab_eq">
+        <field ref="balance_sheet" name="report_id"/>
+        <field name="name" eval="'Liabilities &amp; Equity'"/>
+        <field name="code" eval="'AR_BS_LE'"/>
+        <field name="sequence" eval="40"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="horizontal_split_side" eval="'right'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_le_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'AR_BS_L.balance + AR_BS_EQ.balance'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_liabilities">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_liab_eq" name="parent_id"/>
+        <field name="name" eval="'Liabilities'"/>
+        <field name="code" eval="'AR_BS_L'"/>
+        <field name="sequence" eval="41"/>
+        <field name="hierarchy_level" eval="1"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_l_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'AR_BS_CL.balance + AR_BS_NCL.balance'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_current_liab">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_liabilities" name="parent_id"/>
+        <field name="name" eval="'Current Liabilities'"/>
+        <field name="code" eval="'AR_BS_CL'"/>
+        <field name="sequence" eval="42"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_cl_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'AR_BS_AP.balance + AR_BS_CC.balance + AR_BS_OCL.balance'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_payables">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_current_liab" name="parent_id"/>
+        <field name="name" eval="'Accounts Payable'"/>
+        <field name="code" eval="'AR_BS_AP'"/>
+        <field name="sequence" eval="43"/>
+        <field name="hierarchy_level" eval="4"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_ap_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'liability_payable')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_credit_cards">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_current_liab" name="parent_id"/>
+        <field name="name" eval="'Credit Cards'"/>
+        <field name="code" eval="'AR_BS_CC'"/>
+        <field name="sequence" eval="44"/>
+        <field name="hierarchy_level" eval="4"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_cc_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'liability_credit_card')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_other_current_liab">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_current_liab" name="parent_id"/>
+        <field name="name" eval="'Other Current Liabilities'"/>
+        <field name="code" eval="'AR_BS_OCL'"/>
+        <field name="sequence" eval="45"/>
+        <field name="hierarchy_level" eval="4"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_ocl_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'liability_current')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_non_current_liab">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_liabilities" name="parent_id"/>
+        <field name="name" eval="'Long-term Liabilities'"/>
+        <field name="code" eval="'AR_BS_NCL'"/>
+        <field name="sequence" eval="50"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_ncl_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'liability_non_current')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_equity">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_liab_eq" name="parent_id"/>
+        <field name="name" eval="'Equity'"/>
+        <field name="code" eval="'AR_BS_EQ'"/>
+        <field name="sequence" eval="60"/>
+        <field name="hierarchy_level" eval="1"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="aggregation_formula" eval="'AR_BS_EQ_CAP.balance + AR_BS_CURR_EARN.balance + AR_BS_PRIOR_EARN.balance + AR_BS_CTA.balance'"/>
+    </record>
+    <record model="account.report.line" id="bs_equity_capital">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_equity" name="parent_id"/>
+        <field name="name" eval="'Unallocated &amp; Retained Equity'"/>
+        <field name="code" eval="'AR_BS_EQ_CAP'"/>
+        <field name="sequence" eval="61"/>
+        <field name="hierarchy_level" eval="3"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_eq_cap_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('equity', 'equity_unaffected'))]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_current_earnings">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_equity" name="parent_id"/>
+        <field name="name" eval="'Current Year Unallocated Earnings'"/>
+        <field name="code" eval="'AR_BS_CURR_EARN'"/>
+        <field name="sequence" eval="62"/>
+        <field name="hierarchy_level" eval="3"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_curr_earn_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_current_earnings'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_prior_earnings">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_equity" name="parent_id"/>
+        <field name="name" eval="'Previous Years Unallocated Earnings'"/>
+        <field name="code" eval="'AR_BS_PRIOR_EARN'"/>
+        <field name="sequence" eval="63"/>
+        <field name="hierarchy_level" eval="3"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_prior_earn_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_prior_earnings'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="bs_cta">
+        <field ref="balance_sheet" name="report_id"/>
+        <field ref="bs_equity" name="parent_id"/>
+        <field name="name" eval="'Cumulative Translation Adjustments'"/>
+        <field name="code" eval="'AR_BS_CTA'"/>
+        <field name="sequence" eval="64"/>
+        <field name="hierarchy_level" eval="3"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="hide_if_zero" eval="True"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="bs_cta_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_cta'"/>
+            </record>
+        </field>
+    </record>
+
+    <!-- 2. PROFIT AND LOSS -->
+    <record model="account.report" id="profit_and_loss">
+        <field name="name" eval="'Profit and Loss'"/>
+        <field name="sequence" eval="2"/>
+        <field ref="model_account_profit_and_loss_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_year'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_line_comparison" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="filter_budgets" eval="True"/>
+        <field name="filter_hide_0_lines" eval="'optional'"/>
+        <field name="allow_account_audit_status_on_lines" eval="True"/>
+        <field name="currency_translation" eval="'cta'"/>
+        <field name="column_ids">
+            <record model="account.report.column" id="pl_col_balance">
+                <field name="name" eval="'Balance'"/>
+                <field name="expression_label" eval="'balance'"/>
+                <field name="figure_type" eval="'monetary'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="pl_revenue">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Revenue'"/>
+        <field name="code" eval="'AR_PL_INC'"/>
+        <field name="sequence" eval="10"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="pl_rev_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'income')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'strict_range'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="pl_cost_of_rev">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Cost of Revenue'"/>
+        <field name="code" eval="'AR_PL_COR'"/>
+        <field name="sequence" eval="20"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="pl_cor_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'expense_direct_cost')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'strict_range'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="pl_gross_profit">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Gross Profit'"/>
+        <field name="code" eval="'AR_PL_GP'"/>
+        <field name="sequence" eval="30"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="aggregation_formula" eval="'AR_PL_INC.balance - AR_PL_COR.balance'"/>
+    </record>
+    <record model="account.report.line" id="pl_expenses">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Expenses'"/>
+        <field name="code" eval="'AR_PL_EXP'"/>
+        <field name="sequence" eval="40"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="pl_exp_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'expense')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'strict_range'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="pl_depreciation">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Depreciation'"/>
+        <field name="code" eval="'AR_PL_DEP'"/>
+        <field name="sequence" eval="45"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="pl_dep_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'expense_depreciation')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'strict_range'"/>
+                <field name="green_on_positive" eval="False"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="pl_other_income">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Other Income'"/>
+        <field name="code" eval="'AR_PL_OINC'"/>
+        <field name="sequence" eval="50"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'foldable'"/>
+        <field name="groupby" eval="'account_id'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="pl_oinc_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'income_other')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'strict_range'"/>
+                <field name="green_on_positive" eval="True"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="pl_net_profit">
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="name" eval="'Net Profit'"/>
+        <field name="code" eval="'AR_PL_NET'"/>
+        <field name="sequence" eval="90"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="aggregation_formula" eval="'AR_PL_GP.balance - AR_PL_EXP.balance - AR_PL_DEP.balance + AR_PL_OINC.balance'"/>
+    </record>
+
+    <!-- 3. INDIRECT CASH FLOW STATEMENT (DEFAULT) & 4. DIRECT CASH FLOW (VARIANT) -->
+    <record model="account.report" id="cash_flow_report_indirect">
+        <field name="name" eval="'Indirect Cash Flow Statement'"/>
+        <field name="sequence" eval="3"/>
+        <field ref="model_account_cash_flow_indirect_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_year'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="column_ids">
+            <record model="account.report.column" id="cfi_col_bal">
+                <field name="name" eval="'Balance'"/>
+                <field name="expression_label" eval="'balance'"/>
+                <field name="figure_type" eval="'monetary'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_op_hdr">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field name="name" eval="'Cash Flows from operating activities'"/>
+        <field name="code" eval="'CFI_OP'"/>
+        <field name="sequence" eval="10"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="aggregation_formula" eval="'CFI_NP.balance + CFI_DEP.balance + CFI_AR.balance + CFI_AP.balance + CFI_OCA.balance + CFI_OCL.balance'"/>
+    </record>
+    <record model="account.report.line" id="cfi_net_profit">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field ref="cfi_op_hdr" name="parent_id"/>
+        <field name="name" eval="'Net Profit'"/>
+        <field name="code" eval="'CFI_NP'"/>
+        <field name="sequence" eval="11"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_np_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_net_profit'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_depreciation">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field ref="cfi_op_hdr" name="parent_id"/>
+        <field name="name" eval="'Depreciation and Non-Cash Adjustments'"/>
+        <field name="code" eval="'CFI_DEP'"/>
+        <field name="sequence" eval="12"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_dep_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_depreciation'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_wc_ar">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field ref="cfi_op_hdr" name="parent_id"/>
+        <field name="name" eval="'Change in Accounts Receivable'"/>
+        <field name="code" eval="'CFI_AR'"/>
+        <field name="sequence" eval="13"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_ar_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_wc_receivables'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_wc_ap">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field ref="cfi_op_hdr" name="parent_id"/>
+        <field name="name" eval="'Change in Accounts Payable'"/>
+        <field name="code" eval="'CFI_AP'"/>
+        <field name="sequence" eval="14"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_ap_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_wc_payables'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_wc_oca">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field ref="cfi_op_hdr" name="parent_id"/>
+        <field name="name" eval="'Change in Other Current Assets &amp; Inventory'"/>
+        <field name="code" eval="'CFI_OCA'"/>
+        <field name="sequence" eval="15"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_oca_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_wc_other_assets'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_wc_ocl">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field ref="cfi_op_hdr" name="parent_id"/>
+        <field name="name" eval="'Change in Other Current Liabilities'"/>
+        <field name="code" eval="'CFI_OCL'"/>
+        <field name="sequence" eval="16"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_ocl_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_wc_other_liabilities'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_inv">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field name="name" eval="'Cash Flows from investing activities'"/>
+        <field name="code" eval="'CFI_INV'"/>
+        <field name="sequence" eval="30"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_inv_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_investing'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_fin">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field name="name" eval="'Cash Flows from financing activities'"/>
+        <field name="code" eval="'CFI_FIN'"/>
+        <field name="sequence" eval="40"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_fin_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_financing'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_net_change">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field name="name" eval="'Net increase in cash and cash equivalents'"/>
+        <field name="code" eval="'CFI_NET'"/>
+        <field name="sequence" eval="50"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="aggregation_formula" eval="'CFI_OP.balance + CFI_INV.balance + CFI_FIN.balance'"/>
+    </record>
+    <record model="account.report.line" id="cfi_opening">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field name="name" eval="'Cash and cash equivalents, beginning of period'"/>
+        <field name="code" eval="'CFI_OPEN'"/>
+        <field name="sequence" eval="60"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_open_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_cash_opening'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfi_closing">
+        <field ref="cash_flow_report_indirect" name="report_id"/>
+        <field name="name" eval="'Cash and cash equivalents, closing balance'"/>
+        <field name="code" eval="'CFI_CLOSE'"/>
+        <field name="sequence" eval="70"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfi_close_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_cash_closing'"/>
+            </record>
+        </field>
+    </record>
+
+    <record model="account.report" id="cash_flow_report">
+        <field name="name" eval="'Cash Flow Statement'"/>
+        <field ref="cash_flow_report_indirect" name="root_report_id"/>
+        <field name="availability_condition" eval="'always'"/>
+        <field name="sequence" eval="4"/>
+        <field ref="model_account_cash_flow_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_year'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="column_ids">
+            <record model="account.report.column" id="cfd_col_bal">
+                <field name="name" eval="'Balance'"/>
+                <field name="expression_label" eval="'balance'"/>
+                <field name="figure_type" eval="'monetary'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfd_open">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field name="name" eval="'Cash and cash equivalents, beginning of period'"/>
+        <field name="code" eval="'CFD_OPEN'"/>
+        <field name="sequence" eval="10"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfd_open_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_opening'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfd_op">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field name="name" eval="'Operating Activities'"/>
+        <field name="code" eval="'CFD_OP'"/>
+        <field name="sequence" eval="20"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+        <field name="aggregation_formula" eval="'CFD_CUST.balance + CFD_SUPP.balance + CFD_OTH.balance'"/>
+    </record>
+    <record model="account.report.line" id="cfd_cust">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field ref="cfd_op" name="parent_id"/>
+        <field name="name" eval="'Cash received from operating activities'"/>
+        <field name="code" eval="'CFD_CUST'"/>
+        <field name="sequence" eval="21"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfd_cust_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_op_customers'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfd_supp">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field ref="cfd_op" name="parent_id"/>
+        <field name="name" eval="'Cash paid for operating activities'"/>
+        <field name="code" eval="'CFD_SUPP'"/>
+        <field name="sequence" eval="22"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfd_supp_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_op_suppliers'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfd_oth">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field ref="cfd_op" name="parent_id"/>
+        <field name="name" eval="'Other operating cash movements'"/>
+        <field name="code" eval="'CFD_OTH'"/>
+        <field name="sequence" eval="23"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfd_oth_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_op_other'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfd_inv">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field name="name" eval="'Investing Activities'"/>
+        <field name="code" eval="'CFD_INV'"/>
+        <field name="sequence" eval="30"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfd_inv_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_investing'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfd_fin">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field name="name" eval="'Financing Activities'"/>
+        <field name="code" eval="'CFD_FIN'"/>
+        <field name="sequence" eval="40"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfd_fin_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_financing'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="cfd_close">
+        <field ref="cash_flow_report" name="report_id"/>
+        <field name="name" eval="'Cash and cash equivalents, closing balance'"/>
+        <field name="code" eval="'CFD_CLOSE'"/>
+        <field name="sequence" eval="60"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'never_unfolded'"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="cfd_close_expr">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_closing'"/>
+            </record>
+        </field>
+    </record>
+
+    <!-- 5. EXECUTIVE SUMMARY -->
+    <record model="account.report" id="executive_summary">
+        <field name="name" eval="'Executive Summary'"/>
+        <field name="sequence" eval="5"/>
+        <field ref="model_account_executive_summary_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_year'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="column_ids">
+            <record model="account.report.column" id="es_col_bal">
+                <field name="name" eval="'Balance'"/>
+                <field name="expression_label" eval="'balance'"/>
+                <field name="figure_type" eval="'monetary'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_cash">
+        <field ref="executive_summary" name="report_id"/>
+        <field name="name" eval="'Cash'"/>
+        <field name="code" eval="'ES_CASH'"/>
+        <field name="sequence" eval="10"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+    </record>
+    <record model="account.report.line" id="es_cash_in">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_cash" name="parent_id"/>
+        <field name="name" eval="'Cash received'"/>
+        <field name="code" eval="'ES_CIN'"/>
+        <field name="sequence" eval="11"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_cin_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_cash_received'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_cash_out">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_cash" name="parent_id"/>
+        <field name="name" eval="'Cash spent'"/>
+        <field name="code" eval="'ES_COUT'"/>
+        <field name="sequence" eval="12"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_cout_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'custom'"/>
+                <field name="formula" eval="'_report_custom_engine_cash_spent'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_cash_surplus">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_cash" name="parent_id"/>
+        <field name="name" eval="'Cash surplus (deficit)'"/>
+        <field name="code" eval="'ES_CSUR'"/>
+        <field name="sequence" eval="13"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="aggregation_formula" eval="'ES_CIN.balance - ES_COUT.balance'"/>
+    </record>
+    <record model="account.report.line" id="es_prof">
+        <field ref="executive_summary" name="report_id"/>
+        <field name="name" eval="'Profitability'"/>
+        <field name="code" eval="'ES_PROF'"/>
+        <field name="sequence" eval="20"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+    </record>
+    <record model="account.report.line" id="es_income">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_prof" name="parent_id"/>
+        <field name="name" eval="'Income'"/>
+        <field name="code" eval="'ES_INC'"/>
+        <field name="sequence" eval="21"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_inc_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('income', 'income_other'))]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_cogs">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_prof" name="parent_id"/>
+        <field name="name" eval="'Cost of Revenue'"/>
+        <field name="code" eval="'ES_COR'"/>
+        <field name="sequence" eval="22"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_cor_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'expense_direct_cost')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_gp">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_prof" name="parent_id"/>
+        <field name="name" eval="'Gross Profit'"/>
+        <field name="code" eval="'ES_GP'"/>
+        <field name="sequence" eval="23"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="aggregation_formula" eval="'ES_INC.balance - ES_COR.balance'"/>
+    </record>
+    <record model="account.report.line" id="es_exp">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_prof" name="parent_id"/>
+        <field name="name" eval="'Expenses'"/>
+        <field name="code" eval="'ES_EXP'"/>
+        <field name="sequence" eval="24"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_exp_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('expense', 'expense_depreciation'))]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_np">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_prof" name="parent_id"/>
+        <field name="name" eval="'Net Profit'"/>
+        <field name="code" eval="'ES_NP'"/>
+        <field name="sequence" eval="25"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="aggregation_formula" eval="'ES_GP.balance - ES_EXP.balance'"/>
+    </record>
+    <record model="account.report.line" id="es_bs">
+        <field ref="executive_summary" name="report_id"/>
+        <field name="name" eval="'Balance Sheet'"/>
+        <field name="code" eval="'ES_BS'"/>
+        <field name="sequence" eval="30"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+    </record>
+    <record model="account.report.line" id="es_debtors">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_bs" name="parent_id"/>
+        <field name="name" eval="'Receivables (Debtors)'"/>
+        <field name="code" eval="'ES_AR'"/>
+        <field name="sequence" eval="31"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_ar_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'asset_receivable')]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_creditors">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_bs" name="parent_id"/>
+        <field name="name" eval="'Payables (Creditors)'"/>
+        <field name="code" eval="'ES_AP'"/>
+        <field name="sequence" eval="32"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_ap_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', '=', 'liability_payable')]&quot;"/>
+                <field name="subformula" eval="'-sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_net_assets">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_bs" name="parent_id"/>
+        <field name="name" eval="'Net Assets'"/>
+        <field name="code" eval="'ES_NA'"/>
+        <field name="sequence" eval="33"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_na_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'domain'"/>
+                <field name="formula" eval="&quot;[('account_id.account_type', 'in', ('asset_receivable', 'asset_cash', 'asset_current', 'asset_non_current', 'asset_prepayments', 'asset_fixed', 'liability_payable', 'liability_credit_card', 'liability_current', 'liability_non_current'))]&quot;"/>
+                <field name="subformula" eval="'sum'"/>
+                <field name="date_scope" eval="'from_beginning'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_perf">
+        <field ref="executive_summary" name="report_id"/>
+        <field name="name" eval="'Performance'"/>
+        <field name="code" eval="'ES_PERF'"/>
+        <field name="sequence" eval="40"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+    </record>
+    <record model="account.report.line" id="es_gpm">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_perf" name="parent_id"/>
+        <field name="name" eval="'Gross Profit Margin'"/>
+        <field name="code" eval="'ES_GPM'"/>
+        <field name="sequence" eval="41"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_gpm_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'(ES_GP.balance / ES_INC.balance) * 100'"/>
+                <field name="figure_type" eval="'percentage'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_npm">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_perf" name="parent_id"/>
+        <field name="name" eval="'Net Profit Margin'"/>
+        <field name="code" eval="'ES_NPM'"/>
+        <field name="sequence" eval="42"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_npm_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'(ES_NP.balance / ES_INC.balance) * 100'"/>
+                <field name="figure_type" eval="'percentage'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_roi">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_perf" name="parent_id"/>
+        <field name="name" eval="'Return on Investment'"/>
+        <field name="code" eval="'ES_ROI'"/>
+        <field name="sequence" eval="43"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_roi_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'(ES_NP.balance / ES_NA.balance) * 100'"/>
+                <field name="figure_type" eval="'percentage'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_pos">
+        <field ref="executive_summary" name="report_id"/>
+        <field name="name" eval="'Position'"/>
+        <field name="code" eval="'ES_POS'"/>
+        <field name="sequence" eval="50"/>
+        <field name="hierarchy_level" eval="0"/>
+        <field name="foldability" eval="'always_unfolded'"/>
+    </record>
+    <record model="account.report.line" id="es_debtor_days">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_pos" name="parent_id"/>
+        <field name="name" eval="'Average Debtor Days'"/>
+        <field name="code" eval="'ES_DDAYS'"/>
+        <field name="sequence" eval="51"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_ddays_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'(ES_AR.balance / ES_INC.balance) * NDays.balance'"/>
+                <field name="figure_type" eval="'float'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_creditor_days">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_pos" name="parent_id"/>
+        <field name="name" eval="'Average Creditor Days'"/>
+        <field name="code" eval="'ES_CDAYS'"/>
+        <field name="sequence" eval="52"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_cdays_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'(ES_AP.balance / (ES_COR.balance + ES_EXP.balance)) * NDays.balance'"/>
+                <field name="figure_type" eval="'float'"/>
+            </record>
+        </field>
+    </record>
+    <record model="account.report.line" id="es_curr_ratio">
+        <field ref="executive_summary" name="report_id"/>
+        <field ref="es_pos" name="parent_id"/>
+        <field name="name" eval="'Current Assets to Liabilities'"/>
+        <field name="code" eval="'ES_CRAT'"/>
+        <field name="sequence" eval="53"/>
+        <field name="hierarchy_level" eval="2"/>
+        <field name="expression_ids">
+            <record model="account.report.expression" id="es_crat_e">
+                <field name="label" eval="'balance'"/>
+                <field name="engine" eval="'aggregation'"/>
+                <field name="formula" eval="'ES_AR.balance / ES_AP.balance'"/>
+                <field name="figure_type" eval="'float'"/>
+            </record>
+        </field>
+    </record>
+
+    <!-- 6-20. DYNAMIC LEDGER, PARTNER, REGULARIZATION, TAX & COMPOSITE REPORTS -->
+    <record model="account.report" id="general_ledger_report">
+        <field name="name" eval="'General Ledger'"/>
+        <field name="sequence" eval="6"/>
+        <field ref="model_account_general_ledger_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_month'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="trial_balance_report">
+        <field name="name" eval="'Trial Balance'"/>
+        <field name="sequence" eval="7"/>
+        <field ref="model_account_trial_balance_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_month'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="search_bar" eval="True"/>
+    </record>
+    <record model="account.report" id="journal_report">
+        <field name="name" eval="'Journal Audit'"/>
+        <field name="sequence" eval="8"/>
+        <field ref="model_account_journal_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_year'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="partner_ledger_report">
+        <field name="name" eval="'Partner Ledger'"/>
+        <field name="sequence" eval="9"/>
+        <field ref="model_account_partner_ledger_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_year'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_account_type" eval="'both'"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="customer_statement_report">
+        <field name="name" eval="'Customer Statement'"/>
+        <field name="sequence" eval="10"/>
+        <field ref="model_account_customer_statement_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_year'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unreconciled" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_account_type" eval="'receivable'"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="followup_report">
+        <field name="name" eval="'Open Items'"/>
+        <field name="sequence" eval="11"/>
+        <field ref="model_account_followup_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_unreconciled" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_account_type" eval="'receivable'"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="aged_receivable_report">
+        <field name="name" eval="'Aged Receivable'"/>
+        <field name="sequence" eval="12"/>
+        <field ref="model_account_aged_receivable_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_account_type" eval="'receivable'"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="aged_payable_report">
+        <field name="name" eval="'Aged Payable'"/>
+        <field name="sequence" eval="13"/>
+        <field ref="model_account_aged_payable_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_unfold_all" eval="True"/>
+        <field name="filter_account_type" eval="'payable'"/>
+        <field name="filter_partner" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="multicurrency_revaluation_report">
+        <field name="name" eval="'Unrealized Currency Gains/Losses'"/>
+        <field name="sequence" eval="14"/>
+        <field ref="model_account_multicurrency_revaluation_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="deferred_revenue_report">
+        <field name="name" eval="'Deferred Revenue'"/>
+        <field name="sequence" eval="15"/>
+        <field ref="model_account_deferred_revenue_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_month'"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+    </record>
+    <record model="account.report" id="deferred_expense_report">
+        <field name="name" eval="'Deferred Expense'"/>
+        <field name="sequence" eval="16"/>
+        <field ref="model_account_deferred_expense_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_month'"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_analytic_groupby" eval="True"/>
+        <field name="search_bar" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+    </record>
+    <record model="account.report" id="bank_reconciliation_report">
+        <field name="name" eval="'Bank Reconciliation Summary'"/>
+        <field name="sequence" eval="17"/>
+        <field ref="model_account_bank_reconciliation_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_journals" eval="True"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="generic_ec_sales_report">
+        <field name="name" eval="'EC Sales List'"/>
+        <field name="sequence" eval="18"/>
+        <field name="active_fallback" eval="False"/>
+        <field ref="model_account_ec_sales_with_taxes_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter" eval="'this_quarter'"/>
+        <field name="filter_multi_company" eval="'tax_units'"/>
+    </record>
+    <record model="account.report" id="interco_comparison_report">
+        <field name="name" eval="'Interco Comparison'"/>
+        <field name="sequence" eval="19"/>
+        <field ref="model_account_interco_comparison_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="False"/>
+        <field name="default_opening_date_filter" eval="'today'"/>
+        <field name="filter_period_comparison" eval="False"/>
+    </record>
+    <record model="account.report" id="annual_statements">
+        <field name="name" eval="'Annual Statements'"/>
+        <field name="sequence" eval="20"/>
+        <field name="active_fallback" eval="False"/>
+    </record>
+
+    <!-- Bind handlers onto Community Generic Tax Report seeds -->
+    <record model="account.report" id="account.generic_tax_report">
+        <field ref="model_account_generic_tax_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+    </record>
+    <record model="account.report" id="account.generic_tax_report_account_tax">
+        <field ref="model_account_generic_tax_report_handler_account_tax" name="custom_handler_model_id"/>
+        <field name="filter_show_draft" eval="True"/>
+    </record>
+    <record model="account.report" id="account.generic_tax_report_tax_account">
+        <field ref="model_account_generic_tax_report_handler_tax_account" name="custom_handler_model_id"/>
+        <field name="filter_show_draft" eval="True"/>
+    </record>
+
+    <!-- Default Horizontal Group seed -->
+    <record model="account.report.horizontal.group" id="horizontal_group_ledger">
+        <field name="name" eval="'Ledger'"/>
+        <field name="report_ids" eval="[(6, 0, [ref('balance_sheet'), ref('profit_and_loss'), ref('trial_balance_report')])]"/>
+        <field name="rule_ids" eval="[(0, 0, {'field_name': 'journal_group_id', 'domain': '[]'})]"/>
+    </record>
+
+    <!-- 10 Audit Working File Cycles -->
+    <record model="account.return.audit.cycle" id="cycle_regulatory_compliance"><field name="name" eval="'Regulatory compliance'"/><field name="code" eval="'regulatory_compliance'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_treasury_financing"><field name="name" eval="'Treasury and financing'"/><field name="code" eval="'treasury_financing'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_purchases"><field name="name" eval="'Purchases'"/><field name="code" eval="'purchases'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_operating_expenses"><field name="name" eval="'Operating expenses'"/><field name="code" eval="'operating_expenses'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_sales"><field name="name" eval="'Sales'"/><field name="code" eval="'sales'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_inventory"><field name="name" eval="'Inventory'"/><field name="code" eval="'inventory'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_fixed_assets"><field name="name" eval="'Fixed assets'"/><field name="code" eval="'fixed_assets'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_payroll"><field name="name" eval="'Payroll'"/><field name="code" eval="'payroll'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_state"><field name="name" eval="'Government'"/><field name="code" eval="'state'"/></record>
+    <record model="account.return.audit.cycle" id="cycle_equity"><field name="name" eval="'Equity'"/><field name="code" eval="'equity'"/></record>
+
+    <!-- Built-in Return Types -->
+    <record model="account.return.type" id="tax_return_type_generic">
+        <field name="name" eval="'Tax'"/>
+        <field name="category" eval="'account_return'"/>
+        <field ref="account.generic_tax_report" name="report_id"/>
+        <field name="is_tax_return_type" eval="True"/>
+        <field name="auto_generate" eval="True"/>
+        <field name="default_deadline_periodicity" eval="'monthly'"/>
+        <field name="default_deadline_days_delay" eval="7"/>
+        <field name="states_workflow" eval="'generic_state_tax_report'"/>
+    </record>
+    <record model="account.return.type" id="annual_closing_return_type">
+        <field name="name" eval="'Annual Closing: Corporate Tax'"/>
+        <field name="category" eval="'account_return'"/>
+        <field ref="profit_and_loss" name="report_id"/>
+        <field name="is_tax_return_type" eval="False"/>
+        <field name="auto_generate" eval="True"/>
+        <field name="default_deadline_periodicity" eval="'fiscalyear'"/>
+        <field name="default_deadline_days_delay" eval="7"/>
+        <field name="states_workflow" eval="'generic_state_review_submit'"/>
+    </record>
+    <record model="account.return.type" id="audit_working_file_type">
+        <field name="name" eval="'Audit Review'"/>
+        <field name="category" eval="'audit'"/>
+        <field ref="balance_sheet" name="report_id"/>
+        <field name="auto_generate" eval="False"/>
+        <field name="states_workflow" eval="'generic_state_review'"/>
+    </record>
+
+    <!-- Automated Check Templates (original Complete descriptions) -->
+    <record model="account.return.check.template" id="chk_tpl_draft_entries">
+        <field name="name" eval="'Draft journal entries in period'"/>
+        <field name="code" eval="'ar_draft_entries'"/>
+        <field name="description" eval="'Verify whether any unposted draft moves dated within this period need posting or cancellation before filing.'"/>
+        <field name="model" eval="'account.move'"/>
+        <field name="domain" eval="&quot;[('state', '=', 'draft'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_unreconciled_bank">
+        <field name="name" eval="'Unreconciled bank transactions'"/>
+        <field name="code" eval="'ar_unrec_bank'"/>
+        <field name="description" eval="'Inspect bank statement lines dated through period end that have not yet been matched.'"/>
+        <field name="model" eval="'account.bank.statement.line'"/>
+        <field name="domain" eval="&quot;[('is_reconciled', '=', False), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_missing_vat">
+        <field name="name" eval="'B2B invoices missing partner Tax ID'"/>
+        <field name="code" eval="'ar_missing_vat'"/>
+        <field name="description" eval="'Review posted customer invoices linked to company contacts without a recorded VAT or tax number.'"/>
+        <field name="model" eval="'account.move'"/>
+        <field name="domain" eval="&quot;[('move_type', 'in', ('out_invoice', 'out_refund')), ('state', '=', 'posted'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to), ('partner_id.is_company', '=', True), ('partner_id.vat', '=', False)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_equity_prior">
+        <field name="name" eval="'Prior-year earnings allocation'"/>
+        <field name="code" eval="'audit_eq_prior'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_equity" name="cycle_id"/>
+        <field name="description" eval="'Confirm prior fiscal-year net income has been transferred accurately to retained earnings or reserves.'"/>
+        <field name="model" eval="'account.move.line'"/>
+        <field name="domain" eval="&quot;[('parent_state', '=', 'posted'), ('account_id.account_type', 'in', ('equity', 'equity_unaffected')), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_equity_docs">
+        <field name="name" eval="'Capital movement documentation'"/>
+        <field name="code" eval="'audit_eq_docs'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_equity" name="cycle_id"/>
+        <field name="type" eval="'file'"/>
+        <field name="description" eval="'Attach supporting resolutions for share capital changes or dividend distributions in this fiscal year.'"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_sales_cutoff">
+        <field name="name" eval="'Revenue cutoff verification'"/>
+        <field name="code" eval="'audit_sales_cutoff'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_sales" name="cycle_id"/>
+        <field name="description" eval="'Inspect posted revenue entries near period end to verify proper timing recognition.'"/>
+        <field name="model" eval="'account.move'"/>
+        <field name="domain" eval="&quot;[('move_type', '=', 'out_invoice'), ('state', '=', 'posted'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_purchases_accrual">
+        <field name="name" eval="'Vendor bill completeness check'"/>
+        <field name="code" eval="'audit_purch_accrual'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_purchases" name="cycle_id"/>
+        <field name="description" eval="'Review posted supplier bills and verify unbilled period expenses are accrued.'"/>
+        <field name="model" eval="'account.move'"/>
+        <field name="domain" eval="&quot;[('move_type', '=', 'in_invoice'), ('state', '=', 'posted'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_treasury_bank">
+        <field name="name" eval="'Closing bank balance confirmation'"/>
+        <field name="code" eval="'audit_treasury_bank'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_treasury_financing" name="cycle_id"/>
+        <field name="description" eval="'Compare general ledger cash balances against year-end bank statements.'"/>
+        <field name="model" eval="'account.bank.statement.line'"/>
+        <field name="domain" eval="&quot;[('is_reconciled', '=', False), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_opex">
+        <field name="name" eval="'Operating expense variance check'"/>
+        <field name="code" eval="'audit_opex_var'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_operating_expenses" name="cycle_id"/>
+        <field name="description" eval="'Inspect posted operating expense entries for unusual period movements.'"/>
+        <field name="model" eval="'account.move.line'"/>
+        <field name="domain" eval="&quot;[('parent_state', '=', 'posted'), ('account_id.account_type', '=', 'expense'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_fixed_assets">
+        <field name="name" eval="'Fixed asset additions review'"/>
+        <field name="code" eval="'audit_fa_add'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_fixed_assets" name="cycle_id"/>
+        <field name="description" eval="'Verify fixed-asset balance additions and posted depreciation entries for the period.'"/>
+        <field name="model" eval="'account.move.line'"/>
+        <field name="domain" eval="&quot;[('parent_state', '=', 'posted'), ('account_id.account_type', '=', 'asset_fixed'), ('date', '&gt;=', date_from), ('date', '&lt;=', date_to)]&quot;"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_inventory">
+        <field name="name" eval="'Year-end inventory valuation'"/>
+        <field name="code" eval="'audit_inv_val'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_inventory" name="cycle_id"/>
+        <field name="type" eval="'file'"/>
+        <field name="description" eval="'Attach signed stock count sheets and reconcile inventory ledger balances.'"/>
+    </record>
+    <record model="account.return.check.template" id="chk_tpl_audit_gov">
+        <field name="name" eval="'Tax filings reconciliation'"/>
+        <field name="code" eval="'audit_gov_tax'"/>
+        <field ref="audit_working_file_type" name="return_type"/>
+        <field ref="cycle_state" name="cycle_id"/>
+        <field name="description" eval="'Confirm filed periodic tax returns tie out to closing tax liability accounts.'"/>
+        <field name="model" eval="'account.return'"/>
+        <field name="domain" eval="&quot;[('return_type_category', '=', 'account_return'), ('date_to', '&lt;=', date_to)]&quot;"/>
+    </record>
+</odoo>

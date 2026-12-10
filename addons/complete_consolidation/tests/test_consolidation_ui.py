@@ -204,7 +204,7 @@ class TestConsolidationUI(HttpCase):
 """
         )
         self.browser_js(
-            "/odoo/balance-sheet",
+            "/odoo/consolidation-balance-sheet",
             check_js,
             login="admin",
             cookies={"cids": cids_param},

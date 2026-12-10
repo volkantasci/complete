@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_account_report_form_cash_basis">
+        <field name="name">account.report.form.cash.basis.complete</field>
+        <field name="model">account.report</field>
+        <field name="inherit_id" ref="account_reports.view_account_report_form_complete"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='filter_budgets']" position="after">
+                <field name="filter_cash_basis"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

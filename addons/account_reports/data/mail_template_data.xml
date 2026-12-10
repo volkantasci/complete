@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="mail.template" id="email_template_customer_statement">
+        <field name="name" eval="'Accounting: Customer Account Statement'"/>
+        <field ref="base.model_res_partner" name="model_id"/>
+        <field name="subject" eval="'Account Statement — {{ object.name }}'"/>
+        <field name="email_to" eval="'{{ object.email_formatted }}'"/>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.name"/>,</p>
+                <p>Attached is your latest account statement for review.</p>
+                <p>Please reply if you notice any discrepancy or require supporting copies.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

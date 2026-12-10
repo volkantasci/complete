@@ -1,0 +1,230 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- 20 Canonical Report Client Actions -->
+    <record model="ir.actions.client" id="action_account_report_bs">
+        <field name="name" eval="'Balance Sheet'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'balance-sheet'"/>
+        <field name="context" eval="{'report_id': ref('balance_sheet')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_pl">
+        <field name="name" eval="'Profit and Loss'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'profit-and-loss'"/>
+        <field name="context" eval="{'report_id': ref('profit_and_loss')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_pl_generic">
+        <field name="name" eval="'Profit and Loss'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="context" eval="{'report_id': ref('profit_and_loss'), 'no_reroute': True}"/>
+    </record>
+    <record model="account.report.line" id="cfi_net_profit">
+        <field ref="action_account_report_pl_generic" name="action_id"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_cs">
+        <field name="name" eval="'Cash Flow Statement'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'cash-flow'"/>
+        <field name="context" eval="{'report_id': ref('cash_flow_report_indirect')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_exec_summary">
+        <field name="name" eval="'Executive Summary'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'executive-summary'"/>
+        <field name="context" eval="{'report_id': ref('executive_summary')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_general_ledger">
+        <field name="name" eval="'General Ledger'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'general-ledger'"/>
+        <field name="context" eval="{'report_id': ref('general_ledger_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_coa">
+        <field name="name" eval="'Trial Balance'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'trial-balance'"/>
+        <field name="context" eval="{'report_id': ref('trial_balance_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_ja">
+        <field name="name" eval="'Journal Audit'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'journal-report'"/>
+        <field name="context" eval="{'report_id': ref('journal_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_partner_ledger">
+        <field name="name" eval="'Partner Ledger'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'partner-ledger'"/>
+        <field name="context" eval="{'report_id': ref('partner_ledger_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_customer_statement">
+        <field name="name" eval="'Customer Statement'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'customer-statement'"/>
+        <field name="context" eval="{'report_id': ref('customer_statement_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_followup">
+        <field name="name" eval="'Open Items'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'open-items'"/>
+        <field name="context" eval="{'report_id': ref('followup_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_ar">
+        <field name="name" eval="'Aged Receivable'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'aged-receivable'"/>
+        <field name="context" eval="{'report_id': ref('aged_receivable_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_ap">
+        <field name="name" eval="'Aged Payable'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'aged-payable'"/>
+        <field name="context" eval="{'report_id': ref('aged_payable_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_gt">
+        <field name="name" eval="'Tax Report'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'tax-report'"/>
+        <field name="context" eval="{'report_id': ref('account.generic_tax_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_multicurrency_revaluation">
+        <field name="name" eval="'Unrealized Currency Gains/Losses'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'unrealized-currency'"/>
+        <field name="context" eval="{'report_id': ref('multicurrency_revaluation_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_deferred_revenue">
+        <field name="name" eval="'Deferred Revenue'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'deferred-revenue'"/>
+        <field name="context" eval="{'report_id': ref('deferred_revenue_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_deferred_expense">
+        <field name="name" eval="'Deferred Expense'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'deferred-expense'"/>
+        <field name="context" eval="{'report_id': ref('deferred_expense_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_bank_reconciliation">
+        <field name="name" eval="'Bank Reconciliation Summary'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'reconciliation-report'"/>
+        <field name="context" eval="{'report_id': ref('bank_reconciliation_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_sales">
+        <field name="name" eval="'EC Sales List'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'ec-sales-list'"/>
+        <field name="context" eval="{'report_id': ref('generic_ec_sales_report')}"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_interco_comparison">
+        <field name="name" eval="'Interco Comparison'"/>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'interco-comparison'"/>
+        <field name="context" eval="{'report_id': ref('interco_comparison_report')}"/>
+    </record>
+
+    <!-- Configuration & Return Actions -->
+    <record model="ir.actions.act_window" id="action_account_report_tree">
+        <field name="name" eval="'Accounting Reports'"/>
+        <field name="res_model" eval="'account.report'"/>
+        <field name="view_mode" eval="'list,form'"/>
+        <field name="context" eval="{'active_test': False}"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_account_report_horizontal_groups">
+        <field name="name" eval="'Horizontal Groups'"/>
+        <field name="res_model" eval="'account.report.horizontal.group'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_account_report_budget_tree">
+        <field name="name" eval="'Financial Budgets'"/>
+        <field name="path" eval="'financial-budgets'"/>
+        <field name="res_model" eval="'account.report.budget'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_account_tax_units">
+        <field name="name" eval="'Tax Units'"/>
+        <field name="res_model" eval="'account.tax.unit'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_return">
+        <field name="name" eval="'Tax Returns'"/>
+        <field name="path" eval="'tax-return'"/>
+        <field name="res_model" eval="'account.return'"/>
+        <field name="view_mode" eval="'kanban,calendar,list,form'"/>
+        <field name="domain" eval="[('return_type_category', '=', 'account_return')]"/>
+        <field name="context" eval="{'search_default_group_month': 1, 'default_category': 'account_return'}"/>
+    </record>
+    <record model="ir.actions.server" id="action_server_open_view_account_return">
+        <field name="name" eval="'Tax Returns'"/>
+        <field ref="model_account_return" name="model_id"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'action = model.action_open_tax_return_view()'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_audit">
+        <field name="name" eval="'Working Files'"/>
+        <field name="res_model" eval="'account.return'"/>
+        <field name="view_mode" eval="'kanban,list,form'"/>
+        <field name="domain" eval="[('return_type_category', '=', 'audit')]"/>
+        <field name="context" eval="{'search_default_filter_active_audit': 1, 'default_category': 'audit'}"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_audit_checks">
+        <field name="name" eval="'Cycles'"/>
+        <field name="res_model" eval="'account.return.check'"/>
+        <field name="view_mode" eval="'kanban,list,form'"/>
+        <field name="context" eval="{'search_default_group_cycle': 1}"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_balances">
+        <field name="name" eval="'Balances'"/>
+        <field name="res_model" eval="'account.account'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_return_types">
+        <field name="name" eval="'Return Types'"/>
+        <field name="res_model" eval="'account.return.type'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_view_account_return_check_templates">
+        <field name="name" eval="'Checks'"/>
+        <field name="res_model" eval="'account.return.check.template'"/>
+        <field name="view_mode" eval="'list,form'"/>
+    </record>
+    <record model="ir.actions.act_window" id="action_open_return_creation_wizard">
+        <field name="name" eval="'New Return / Working File'"/>
+        <field name="res_model" eval="'account.return.creation.wizard'"/>
+        <field name="view_mode" eval="'form'"/>
+        <field name="target" eval="'new'"/>
+    </record>
+
+    <!-- Embedded Actions for Audit Working File Checks -->
+    <record model="ir.embedded.actions" id="embedded_audit_balances_action">
+        <field name="name" eval="'Balances'"/>
+        <field ref="action_view_account_audit_checks" name="parent_action_id"/>
+        <field name="parent_res_model" eval="'account.return.check'"/>
+        <field ref="action_view_account_balances" name="action_id"/>
+        <field name="sequence" eval="20"/>
+    </record>
+
+    <!-- Report Server Actions -->
+    <record model="ir.actions.server" id="action_server_create_menu_item">
+        <field name="name" eval="'Create Menu Item'"/>
+        <field ref="account.model_account_report" name="model_id"/>
+        <field ref="account.model_account_report" name="binding_model_id"/>
+        <field name="binding_view_types" eval="'form'"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'action = record._create_menu_item_for_report()'"/>
+    </record>
+    <record model="ir.actions.server" id="action_server_create_composite_report">
+        <field name="name" eval="'Create Composite Report'"/>
+        <field ref="account.model_account_report" name="model_id"/>
+        <field ref="account.model_account_report" name="binding_model_id"/>
+        <field name="binding_view_types" eval="'list'"/>
+        <field name="state" eval="'code'"/>
+        <field name="code" eval="'action = records.action_create_composite_report()'"/>
+    </record>
+    <!-- Link Annual Statements sections AFTER client actions exist so CE preserves BS/P&L filter flags -->
+    <record model="account.report" id="annual_statements">
+        <field name="section_report_ids" eval="[(6, 0, [ref('balance_sheet'), ref('profit_and_loss')])]"/>
+    </record>
+</odoo>

@@ -1,0 +1,166 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="report.paperformat" id="paperformat_ar_portrait">
+        <field name="name" eval="'Accounting Report A4 Portrait'"/>
+        <field name="format" eval="'A4'"/>
+        <field name="orientation" eval="'Portrait'"/>
+        <field name="margin_top" eval="10"/>
+        <field name="margin_bottom" eval="12"/>
+        <field name="margin_left" eval="8"/>
+        <field name="margin_right" eval="8"/>
+        <field name="header_spacing" eval="0"/>
+        <field name="dpi" eval="96"/>
+    </record>
+    <record model="report.paperformat" id="paperformat_ar_landscape">
+        <field name="name" eval="'Accounting Report A4 Landscape'"/>
+        <field name="format" eval="'A4'"/>
+        <field name="orientation" eval="'Landscape'"/>
+        <field name="margin_top" eval="10"/>
+        <field name="margin_bottom" eval="12"/>
+        <field name="margin_left" eval="8"/>
+        <field name="margin_right" eval="8"/>
+        <field name="header_spacing" eval="0"/>
+        <field name="dpi" eval="96"/>
+    </record>
+
+    <record model="ir.actions.report" id="action_report_account_pdf">
+        <field name="name" eval="'Accounting Report (PDF)'"/>
+        <field name="model" eval="'account.report'"/>
+        <field name="report_type" eval="'qweb-pdf'"/>
+        <field name="report_name" eval="'account_reports.pdf_export_main'"/>
+        <field ref="paperformat_ar_portrait" name="paperformat_id"/>
+    </record>
+    <record model="ir.actions.report" id="action_report_account_pdf_landscape">
+        <field name="name" eval="'Accounting Report Landscape (PDF)'"/>
+        <field name="model" eval="'account.report'"/>
+        <field name="report_type" eval="'qweb-pdf'"/>
+        <field name="report_name" eval="'account_reports.pdf_export_main'"/>
+        <field ref="paperformat_ar_landscape" name="paperformat_id"/>
+    </record>
+
+    <template id="pdf_export_table_fragment">
+        <table style="width:100%; border-collapse:collapse; font-size:9pt;">
+            <thead>
+                <tr t-foreach="header_rows" t-as="hrow">
+                    <th style="text-align:left; padding:4px 6px;"/>
+                    <th t-foreach="hrow" t-as="hcell" t-att-colspan="hcell.get('colspan', 1)"
+                        style="background:#E4E7EC; font-weight:700; text-align:center; padding:4px 6px; border:0.5px solid #D0D5DD;">
+                        <t t-out="hcell.get('name', '')"/>
+                    </th>
+                </tr>
+                <tr>
+                    <th style="text-align:left; padding:4px 6px; border-bottom:1px solid #CFD4DC;"/>
+                    <th t-foreach="columns" t-as="col"
+                        style="text-align:right; font-weight:700; padding:4px 6px; border-bottom:1px solid #CFD4DC;">
+                        <t t-out="col.get('name', '')"/>
+                    </th>
+                </tr>
+            </thead>
+            <tbody>
+                <t t-foreach="table_lines" t-as="ln">
+                    <tr t-if="ln.get('spacer_before')">
+                        <td t-att-colspan="len(columns) + 1" style="height:10px;"/>
+                    </tr>
+                    <tr t-attf-style="{{ 'background:#E4E7EC; font-weight:700;' if ln.get('is_section_bar') else ('font-weight:700; border-top:1px solid #CBD5E1; border-bottom:1px solid #CBD5E1;' if ln.get('is_total') else 'border-bottom:0.5px solid #ECEFF1;') }}">
+                        <td t-attf-style="padding:3px 6px 3px {{ 6 + (ln.get('level', 0) * 12) }}px; text-align:left;">
+                            <t t-out="ln.get('name', '')"/>
+                            <sup t-if="ln.get('footnote_refs')" style="margin-left:3px; color:#017E84;">
+                                <t t-out="ln['footnote_refs']"/>
+                            </sup>
+                        </td>
+                        <td t-foreach="ln.get('columns', [])" t-as="cell"
+                            t-attf-style="padding:3px 6px; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; {{ 'color:#ADB5BD;' if cell.get('is_zero') else ('color:#DC3545;' if cell.get('color_class') == 'text-danger' else ('color:#198754;' if cell.get('color_class') == 'text-success' else 'color:#1F2937;')) }}">
+                            <t t-out="cell.get('name', '')"/>
+                        </td>
+                    </tr>
+                </t>
+            </tbody>
+        </table>
+    </template>
+
+    <template id="pdf_export_main">
+        <t t-call="web.basic_layout">
+            <div class="page" style="font-family: 'Lato', Arial, sans-serif; color:#1F2937;">
+                <table style="width:100%; border-collapse:collapse; margin-bottom:16px;">
+                    <tr>
+                        <td style="width:55%; vertical-align:top;">
+                            <img t-if="company.logo" t-att-src="image_data_uri(company.logo)"
+                                 style="max-height:46px; max-width:160px; margin-bottom:6px; display:block;" alt="Logo"/>
+                            <div style="font-weight:700; font-size:10pt;" t-out="company.name"/>
+                            <div style="font-size:8.5pt; color:#6B7280;" t-if="company.street" t-out="company.street"/>
+                            <div style="font-size:8.5pt; color:#6B7280;">
+                                <t t-out="company.city or ''"/> <t t-out="company.zip or ''"/>
+                                <t t-if="company.country_id"> — <t t-out="company.country_id.name"/></t>
+                            </div>
+                            <div style="font-size:8.5pt; color:#374151;" t-if="company.vat">
+                                Tax ID: <t t-out="options.get('tax_unit_vat') or company.vat"/>
+                            </div>
+                        </td>
+                        <td style="width:45%; vertical-align:top; text-align:right;">
+                            <h2 style="margin:0 0 6px 0; font-size:17pt; font-weight:700;" t-out="report_title"/>
+                            <div style="font-size:8.5pt; color:#4B5563;" t-out="options['date']['string']"/>
+                            <div style="font-size:8pt; color:#6B7280;" t-out="options.get('extra_options_label', '')"/>
+                            <div style="font-size:8pt; color:#6B7280;" t-if="len(options.get('multi_company_names') or []) &gt; 1">
+                                Companies: <t t-out="', '.join(options['multi_company_names'])"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <t t-if="split_mode">
+                    <table style="width:100%; border-collapse:collapse;">
+                        <tr>
+                            <td style="width:49%; vertical-align:top; padding-right:8px;">
+                                <t t-set="table_lines" t-value="left_lines"/>
+                                <t t-call="account_reports.pdf_export_table_fragment"/>
+                            </td>
+                            <td style="width:49%; vertical-align:top; padding-left:8px;">
+                                <t t-set="table_lines" t-value="right_lines"/>
+                                <t t-call="account_reports.pdf_export_table_fragment"/>
+                            </td>
+                        </tr>
+                    </table>
+                </t>
+                <t t-else="">
+                    <t t-set="table_lines" t-value="lines"/>
+                    <t t-call="account_reports.pdf_export_table_fragment"/>
+                </t>
+
+                <t t-foreach="extra_sections or []" t-as="sec">
+                    <h4 style="margin:18px 0 6px 0; font-size:10.5pt; font-weight:700;" t-out="sec['title']"/>
+                    <table style="width:100%; border-collapse:collapse; font-size:8.5pt;">
+                        <thead>
+                            <tr>
+                                <th t-foreach="sec['headers']" t-as="sh"
+                                    style="background:#E4E7EC; padding:4px 6px; border:0.5px solid #D0D5DD; text-align:left;" t-out="sh"/>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="sec['rows']" t-as="srow">
+                                <td t-foreach="srow" t-as="sv"
+                                    style="padding:3px 6px; border-bottom:0.5px solid #ECEFF1;" t-out="sv"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                </t>
+
+                <div t-if="footnotes" style="margin-top:18px; border-top:0.5px solid #D0D5DD; padding-top:8px; font-size:8.5pt;">
+                    <div t-foreach="footnotes" t-as="fn" style="margin-bottom:3px;">
+                        <strong t-out="fn['number']"/>. <em t-out="fn['date']"/> — <span t-out="fn['text']"/>
+                    </div>
+                </div>
+
+                <div class="footer" style="border-top:0.5px solid #D0D5DD; padding-top:4px; font-size:7.5pt; color:#6B7280;">
+                    <table style="width:100%;">
+                        <tr>
+                            <td style="text-align:left;" t-out="print_timestamp"/>
+                            <td style="text-align:center;" t-out="company.name"/>
+                            <td style="text-align:right;"><span class="page"/> / <span class="topage"/></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

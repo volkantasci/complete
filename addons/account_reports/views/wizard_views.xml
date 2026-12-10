@@ -1,0 +1,182 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_multicurrency_reval_wizard_form">
+        <field name="name">account.multicurrency.revaluation.wizard.form.complete</field>
+        <field name="model">account.multicurrency.revaluation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Post Foreign Currency Revaluation">
+                <group>
+                    <group>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="journal_id"/>
+                        <field name="date"/>
+                        <field name="reversal_date"/>
+                    </group>
+                    <group>
+                        <field name="expense_provision_account_id"/>
+                        <field name="income_provision_account_id"/>
+                        <field name="show_warning_move_id" readonly="1" invisible="not show_warning_move_id"/>
+                    </group>
+                </group>
+                <field name="preview_summary" readonly="1"/>
+                <footer>
+                    <button name="create_entries" type="object" string="Create and Post Entries" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_report_send_form">
+        <field name="name">account.report.send.form.complete</field>
+        <field name="model">account.report.send</field>
+        <field name="arch" type="xml">
+            <form string="Send Statements">
+                <div class="alert alert-warning" role="alert" invisible="not warnings">
+                    <field name="warnings" readonly="1" nolabel="1"/>
+                </div>
+                <group>
+                    <field name="partner_ids" widget="many2many_tags"/>
+                    <field name="account_report_id" readonly="1"/>
+                    <field name="mode" invisible="1"/>
+                    <field name="display_mail_composer" invisible="1"/>
+                    <field name="enable_download" invisible="1"/>
+                    <field name="enable_send_mail" invisible="1"/>
+                    <field name="checkbox_download" invisible="not enable_download"/>
+                    <field name="checkbox_send_mail" invisible="not enable_send_mail"/>
+                </group>
+                <group invisible="not display_mail_composer or not checkbox_send_mail">
+                    <field name="mail_template_id"/>
+                    <field name="mail_subject"/>
+                    <field name="mail_body"/>
+                </group>
+                <footer>
+                    <button name="action_send_and_print" type="object" string="Send &amp; Print" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_account_reports_export_wizard_form">
+        <field name="name">account_reports.export.wizard.form.complete</field>
+        <field name="model">account_reports.export.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Report">
+                <group>
+                    <field name="export_format_ids" widget="many2many_checkboxes"/>
+                </group>
+                <footer>
+                    <button name="export_report" type="object" string="Export" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_report_file_download_error_wizard_form">
+        <field name="name">account.report.file.download.error.wizard.form.complete</field>
+        <field name="model">account.report.file.download.error.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Export Validation Issues">
+                <div class="alert alert-danger" role="alert" invisible="not has_danger_actionable_errors">
+                    Resolve the blocking validation items below before generating the final file.
+                </div>
+                <field name="has_danger_actionable_errors" invisible="1"/>
+                <field name="summary_text" readonly="1" nolabel="1"/>
+                <field name="file_name" invisible="1"/>
+                <field name="file_content" filename="file_name" readonly="1" invisible="not file_content"/>
+                <footer>
+                    <button string="Close" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_return_creation_wizard_form">
+        <field name="name">account.return.creation.wizard.form.complete</field>
+        <field name="model">account.return.creation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Return or Working File">
+                <div class="alert alert-warning" role="alert" invisible="not show_duplicate_warning">
+                    A return of this type already covers the chosen period.
+                </div>
+                <group>
+                    <field name="category"/>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="available_return_type_ids" invisible="1"/>
+                    <field name="return_type_id" domain="[('id', 'in', available_return_type_ids)]"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                    <field name="cycle_ids" widget="many2many_tags" invisible="category != 'audit'"/>
+                    <field name="show_duplicate_warning" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_create" type="object" string="Create" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_return_submission_wizard_form">
+        <field name="name">account.return.submission.wizard.form.complete</field>
+        <field name="model">account.return.submission.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Submit Return">
+                <field name="return_id" invisible="1"/>
+                <field name="instructions" readonly="1" nolabel="1"/>
+                <footer>
+                    <button name="action_confirm_submission" type="object" string="Mark as Submitted" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_return_payment_wizard_form">
+        <field name="name">account.return.payment.wizard.form.complete</field>
+        <field name="model">account.return.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Record Return Payment">
+                <group>
+                    <field name="return_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="partner_id"/>
+                    <field name="partner_bank_id"/>
+                    <field name="account_number" readonly="1"/>
+                    <field name="communication"/>
+                    <field name="vat_balance" readonly="1"/>
+                    <field name="amount_to_pay"/>
+                </group>
+                <field name="qr_code" readonly="1" invisible="not qr_code"/>
+                <footer>
+                    <button name="action_mark_paid" type="object" string="Mark as Paid" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_qr_code_payment_wizard_form">
+        <field name="name">qr.code.payment.wizard.form.complete</field>
+        <field name="model">qr.code.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Payment Details">
+                <group>
+                    <field name="partner_id" readonly="1"/>
+                    <field name="account_number" readonly="1"/>
+                    <field name="communication" readonly="1"/>
+                    <field name="amount_to_pay" readonly="1"/>
+                    <field name="currency_id" invisible="1"/>
+                </group>
+                <field name="qr_code" readonly="1"/>
+                <footer>
+                    <button string="Close" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,258 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ar_return_kanban {
+    .o_kanban_renderer {
+        --KanbanRecord-width: 100%;
+    }
+    .o_kanban_renderer.o_kanban_grouped {
+        flex-direction: column !important;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+    .o_kanban_group {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 0 0 auto !important;
+        padding: 0 !important;
+    }
+    .o_ar_return_card {
+        border: 1px solid #dee2e6;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin-bottom: 8px;
+        background: #ffffff;
+    }
+    .o_ar_return_row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+    .o_ar_return_identity {
+        min-width: 240px;
+        flex: 1;
+    }
+    .o_ar_return_title {
+        font-size: 14px;
+        font-weight: 600;
+        color: inherit;
+        text-decoration: none;
+        &:hover {
+            color: #017e84;
+            text-decoration: underline;
+        }
+    }
+    .o_ar_return_meta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 4px;
+        font-size: 12px;
+        color: #6c757d;
+    }
+    .o_ar_badge_pending {
+        color: #dc3545;
+        font-weight: 600;
+    }
+    .o_ar_badge_clear {
+        color: #198754;
+        font-weight: 500;
+    }
+    .o_ar_deadline_pill {
+        padding: 1px 7px;
+        border-radius: 10px;
+        font-size: 11px;
+        background: rgba(1, 126, 132, 0.12);
+        color: #017e84;
+        &.is-late {
+            background: rgba(220, 53, 69, 0.14);
+            color: #dc3545;
+        }
+    }
+    .o_ar_stepper {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+    .o_ar_step {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        color: #6c757d;
+        .o_ar_step_dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 2px solid #adb5bd;
+            background: transparent;
+        }
+        &.is-done {
+            color: #198754;
+            .o_ar_step_dot {
+                border-color: #198754;
+                background: #198754;
+            }
+        }
+        &.is-active {
+            font-weight: 600;
+        }
+    }
+    .o_ar_return_actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}
+
+.o_ar_audit_kanban {
+    .o_ar_audit_file_card {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .o_ar_audit_card_head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .o_ar_audit_card_title {
+        font-size: 14.5px;
+        font-weight: 600;
+        color: inherit;
+        text-decoration: none;
+    }
+    .o_ar_audit_card_sub {
+        font-size: 12px;
+        color: #6c757d;
+    }
+    .o_ar_status_pill {
+        font-size: 11px;
+        font-weight: 600;
+        border-radius: 12px;
+        padding: 2px 9px;
+        &.is-ongoing {
+            background: rgba(1, 126, 132, 0.14);
+            color: #017e84;
+        }
+        &.is-paused {
+            background: rgba(255, 193, 7, 0.2);
+            color: #997404;
+        }
+        &.is-done {
+            background: rgba(25, 135, 84, 0.14);
+            color: #198754;
+        }
+    }
+    .o_ar_progress_meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        margin-bottom: 4px;
+    }
+    .o_ar_progress_track {
+        height: 6px;
+        border-radius: 3px;
+        background: #e9ecef;
+        overflow: hidden;
+    }
+    .o_ar_progress_fill {
+        height: 100%;
+        background: #714b67;
+        border-radius: 3px;
+        transition: width 0.2s ease;
+        &.is-teal {
+            background: #017e84;
+        }
+    }
+    .o_ar_audit_card_foot {
+        display: flex;
+        gap: 6px;
+        margin-top: 2px;
+    }
+}
+
+.o_ar_check_kanban {
+    .o_ar_check_card {
+        padding: 0 !important;
+        overflow: hidden;
+    }
+    .o_ar_check_inner {
+        border-left: 4px solid #adb5bd;
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        height: 100%;
+        &.stripe-reviewed,
+        &.stripe-supervised {
+            border-left-color: #198754;
+        }
+        &.stripe-anomaly {
+            border-left-color: #dc3545;
+        }
+        &.stripe-todo {
+            border-left-color: #adb5bd;
+        }
+    }
+    .o_ar_check_head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    .o_ar_check_title {
+        font-size: 13px;
+    }
+    .o_ar_check_desc {
+        font-size: 12px;
+        color: #6c757d;
+        p {
+            margin: 0;
+        }
+    }
+    .o_ar_check_pill {
+        font-size: 10.5px;
+        border-radius: 10px;
+        padding: 1px 7px;
+        white-space: nowrap;
+        &.is-reviewed,
+        &.is-supervised {
+            background: rgba(25, 135, 84, 0.14);
+            color: #198754;
+        }
+        &.is-anomaly {
+            background: rgba(220, 53, 69, 0.14);
+            color: #dc3545;
+        }
+        &.is-todo {
+            background: rgba(173, 181, 189, 0.22);
+            color: #6c757d;
+        }
+    }
+    .o_ar_check_foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-top: 2px;
+    }
+    .o_ar_check_btns {
+        display: flex;
+        gap: 4px;
+    }
+    .o_ar_check_count {
+        font-weight: 600;
+        color: #017e84;
+        padding: 0 4px;
+    }
+}
