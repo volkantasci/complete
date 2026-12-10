@@ -95,15 +95,20 @@ class CompleteDocumentsController(http.Controller):
     def documents_share_signup(self, access_token, **kwargs):
         return request.redirect(f"/web/login?redirect=/documents/{access_token}")
 
+    def _get_document_inline_payload(self, doc, is_download):
+        raw = _to_raw_bytes(doc.attachment_id.raw)
+        mimetype = doc.attachment_id.mimetype or "application/octet-stream"
+        filename = (doc.name or "document").replace('"', "")
+        return raw, mimetype, filename
+
     @http.route("/documents/content/<string:access_token>", type="http", auth="public")
-    def documents_download_content(self, access_token, download=False, **kwargs):
+    def documents_content(self, access_token, download=False, **kwargs):
         doc = self._resolve_document(access_token, require_edit=False)
         if not doc.attachment_id:
             raise NotFound()
-        raw = _to_raw_bytes(doc.attachment_id.raw)
-        mimetype = doc.attachment_id.mimetype or "application/octet-stream"
-        disp = "attachment" if str(download).lower() in ("1", "true", "yes") else "inline"
-        filename = (doc.name or "document").replace('"', "")
+        is_download = str(download).lower() in ("1", "true", "yes")
+        raw, mimetype, filename = self._get_document_inline_payload(doc, is_download)
+        disp = "attachment" if is_download else "inline"
         headers = [
             ("Content-Type", mimetype),
             ("Content-Length", str(len(raw))),

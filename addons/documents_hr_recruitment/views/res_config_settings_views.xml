@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_documents_recruitment">
+        <field name="name">complete.res.config.settings.documents.recruitment</field>
+        <field name="model">res.config.settings</field>
+        <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
+        <field eval="30" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//block[@name='files_centralization_section']">
+                <setting
+                    id="documents_recruitment_setting"
+                    string="Recruitment"
+                    company_dependent="1"
+                    help="Gather candidate resumes and job opening files automatically inside Documents."
+                >
+                    <field name="documents_recruitment_settings"/>
+                    <div class="content-group" invisible="not documents_recruitment_settings">
+                        <div class="row mt8">
+                            <label string="Folder" for="recruitment_folder_id" class="col-lg-3 o_light_label"/>
+                            <field name="recruitment_folder_id" required="documents_recruitment_settings"/>
+                        </div>
+                        <div class="row mt8">
+                            <label string="Tags" for="recruitment_tag_ids" class="col-lg-3 o_light_label"/>
+                            <field name="recruitment_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="approval_request_view_form_documents">
+        <field name="name">complete.approval.request.form.documents</field>
+        <field name="model">approval.request</field>
+        <field ref="approvals.approval_request_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="attributes" expr="//button[@name='action_get_attachment_view']">
+                <attribute name="invisible">(documents_enabled and document_count == 0) or (not documents_enabled and attachment_number == 0)</attribute>
+            </xpath>
+            <xpath position="attributes" expr="//button[@name='action_get_attachment_view']//field[@name='attachment_number']">
+                <attribute name="invisible">documents_enabled</attribute>
+            </xpath>
+            <xpath position="after" expr="//button[@name='action_get_attachment_view']//field[@name='attachment_number']">
+                <field name="documents_enabled" invisible="1"/>
+                <field
+                    name="document_count"
+                    widget="statinfo"
+                    string="Documents"
+                    invisible="not documents_enabled"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

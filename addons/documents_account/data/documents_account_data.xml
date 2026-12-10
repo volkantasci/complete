@@ -1,0 +1,63 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="ir.actions.server" id="ir_actions_server_create_customer_invoice">
+        <field eval="18" name="sequence"/>
+        <field eval="'Customer Invoice'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'documents_account_record_create'" name="state"/>
+        <field eval="'account.move.out_invoice'" name="documents_account_create_model"/>
+        <field eval="[(4, ref('account.group_account_invoice'))]" name="group_ids"/>
+    </record>
+
+    <record model="ir.actions.server" id="ir_actions_server_create_credit_note">
+        <field eval="19" name="sequence"/>
+        <field eval="'Customer Credit Note'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'documents_account_record_create'" name="state"/>
+        <field eval="'account.move.out_refund'" name="documents_account_create_model"/>
+        <field eval="[(4, ref('account.group_account_invoice'))]" name="group_ids"/>
+    </record>
+
+    <record model="ir.actions.server" id="ir_actions_server_create_vendor_bill">
+        <field eval="20" name="sequence"/>
+        <field eval="'Vendor Bill'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'documents_account_record_create'" name="state"/>
+        <field eval="'account.move.in_invoice'" name="documents_account_create_model"/>
+        <field eval="[(4, ref('account.group_account_invoice'))]" name="group_ids"/>
+    </record>
+
+    <record model="ir.actions.server" id="ir_actions_server_create_vendor_refund">
+        <field eval="21" name="sequence"/>
+        <field eval="'Vendor Refund'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'documents_account_record_create'" name="state"/>
+        <field eval="'account.move.in_refund'" name="documents_account_create_model"/>
+        <field eval="[(4, ref('account.group_account_invoice'))]" name="group_ids"/>
+    </record>
+
+    <record model="ir.actions.server" id="ir_actions_server_bank_statement">
+        <field eval="22" name="sequence"/>
+        <field eval="'Import Statement'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'documents_account_record_create'" name="state"/>
+        <field eval="'account.bank.statement'" name="documents_account_create_model"/>
+        <field eval="[(4, ref('account.group_account_invoice'))]" name="group_ids"/>
+    </record>
+
+    <record model="ir.actions.server" id="ir_actions_server_create_misc_entry">
+        <field eval="23" name="sequence"/>
+        <field eval="'Misc Entry'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'documents_account_record_create'" name="state"/>
+        <field eval="'account.move.entry'" name="documents_account_create_model"/>
+        <field eval="[(4, ref('account.group_account_invoice'))]" name="group_ids"/>
+    </record>
+</odoo>

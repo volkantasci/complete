@@ -1,0 +1,16 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="documents.document" id="document_approvals_folder">
+        <field eval="'Approvals'" name="name"/>
+        <field eval="'folder'" name="type"/>
+        <field eval="'none'" name="access_internal"/>
+        <field eval="'none'" name="access_via_link"/>
+        <field eval="16" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+
+    <record model="res.company" id="base.main_company">
+        <field ref="documents_approvals.document_approvals_folder" name="approvals_folder_id"/>
+    </record>
+</odoo>

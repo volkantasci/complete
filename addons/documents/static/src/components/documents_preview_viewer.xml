@@ -38,7 +38,7 @@
                     >
                         Share
                     </button>
-                    <t t-foreach="this.props.pinnedActions" t-as="act" t-key="act.id">
+                    <t t-foreach="this.primaryPinnedActions" t-as="act" t-key="act.id">
                         <button
                             type="button"
                             class="btn"
@@ -46,15 +46,19 @@
                             t-out="act.name"
                         />
                     </t>
-                    <Dropdown>
+                    <Dropdown t-if="this.overflowPinnedActions.length">
                         <button type="button" class="btn d-inline-flex align-items-center gap-1">
                             <span>More</span>
                             <i class="oi" data-icon="arrow_drop_down"/>
                         </button>
                         <t t-set-slot="content">
-                            <DropdownItem onSelected="() => this.props.onQuickAction('copy_link')">Copy Link</DropdownItem>
-                            <DropdownItem onSelected="() => this.props.onQuickAction('star')">
-                                <t t-out="this.props.doc.is_favorited ? 'Unstar' : 'Star'"/>
+                            <DropdownItem
+                                t-foreach="this.overflowPinnedActions"
+                                t-as="oact"
+                                t-key="oact.id"
+                                onSelected="() => this.props.onPinnedAction(oact.id)"
+                            >
+                                <span t-out="oact.name"/>
                             </DropdownItem>
                         </t>
                     </Dropdown>

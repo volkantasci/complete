@@ -487,8 +487,10 @@ class AccountReportEngine(models.Model):
         if not no_reroute and not rep.root_report_id:
             _root, eligible = rep._get_variants_for_company()
             preferred = eligible.filtered(
-                lambda v: v.availability_condition in ("coa", "country")
-                and (v.line_ids or v.custom_handler_model_name or v.section_report_ids)
+                lambda v: (
+                    v.availability_condition in ("coa", "country")
+                    and (v.line_ids or v.custom_handler_model_name or v.section_report_ids)
+                )
             )[:1]
             if preferred:
                 rep = preferred

@@ -103,6 +103,28 @@
     gap: 0.45rem;
     width: 100%;
     max-width: 520px;
+
+    .o_docs_search_facet {
+        font-weight: 500;
+        font-size: 0.78rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        padding: 0.2rem 0.45rem;
+
+        .oi {
+            font-size: 0.8rem;
+        }
+    }
+
+    .o_docs_search_autocomplete {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        z-index: 1050;
+        max-height: 360px;
+        overflow-y: auto;
+        border-radius: 0.5rem;
+    }
     padding: 0.3rem 0.75rem;
     border: 1px solid $border-color;
     border-radius: 6px;

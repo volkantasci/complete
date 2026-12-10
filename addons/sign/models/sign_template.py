@@ -143,9 +143,7 @@ class SignTemplate(models.Model):
     def _compute_create_month_year(self):
         for rec in self:
             dt = (
-                fields.Datetime.context_timestamp(rec, rec.create_date)
-                if rec.create_date
-                else None
+                fields.Datetime.context_timestamp(rec, rec.create_date) if rec.create_date else None
             )
             rec.create_month_year = dt.strftime("%b %Y") if dt else ""
 

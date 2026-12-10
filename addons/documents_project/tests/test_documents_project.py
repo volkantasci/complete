@@ -1,0 +1,169 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+from odoo import Command
+from odoo.exceptions import UserError, ValidationError
+from odoo.tests.common import TransactionCase, tagged
+
+PLAN_PDF = b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n"
+
+
+@tagged("post_install", "-at_install")
+class TestDocumentsProject(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.root_folder = cls.env.ref("documents_project.document_project_folder")
+        cls.customer = cls.env["res.partner"].create({"name": "Bosphorus Grid Co"})
+        group_user = cls.env.ref("base.group_user")
+        cls.member_user = cls.env["res.users"].create(
+            {
+                "name": "Site Planner E2",
+                "login": "site_planner_doc_e2",
+                "email": "site.planner@example.test",
+                "group_ids": [Command.set([group_user.id])],
+            }
+        )
+
+    def test_root_folder_guards_and_embedded_actions(self):
+        with self.assertRaises(UserError):
+            self.root_folder.write({"active": False})
+        with self.assertRaises(UserError):
+            self.root_folder.unlink()
+        with self.assertRaises(ValidationError):
+            self.root_folder.write({"company_id": self.env.company.id})
+
+        self.assertTrue(
+            self.env.ref("documents_project.project_embedded_action_documents").exists()
+        )
+        self.assertTrue(
+            self.env.ref("documents_project.project_embedded_action_documents_dashboard").exists()
+        )
+        self.assertTrue(self.env.ref("documents.documents_tag_validated").exists())
+
+    def test_project_folder_lifecycle_tasks_acl_and_copy(self):
+        project = self.env["project.project"].create(
+            {
+                "name": "Solar Roof Phase 1",
+                "partner_id": self.customer.id,
+                "privacy_visibility": "employees",
+            }
+        )
+        folder = project.documents_folder_id
+        self.assertTrue(folder)
+        self.assertEqual(folder.folder_id, self.env.company.documents_project_folder_id)
+        self.assertEqual(folder.access_internal, "edit")
+
+        with self.assertRaises(UserError):
+            folder.unlink()
+
+        task = self.env["project.task"].create(
+            {"name": "Inverter Mounting", "project_id": project.id}
+        )
+        task_att = self.env["ir.attachment"].create(
+            {
+                "name": "wiring_layout.pdf",
+                "raw": PLAN_PDF,
+                "mimetype": "application/pdf",
+                "res_model": "project.task",
+                "res_id": task.id,
+            }
+        )
+        task_doc = self.env["documents.document"].search([("attachment_id", "=", task_att.id)])
+        self.assertEqual(task_doc.folder_id, folder)
+        self.assertEqual(task_att.get_documents_operation_add_destination(), folder.id)
+
+        project.invalidate_recordset(["document_count"])
+        self.assertEqual(project.document_count, 1)
+
+        inbox = self.env.ref("documents.document_inbox_folder")
+        stray_att = self.env["ir.attachment"].create(
+            {"name": "site_photo.pdf", "raw": PLAN_PDF, "mimetype": "application/pdf"}
+        )
+        stray_doc = self.env["documents.document"].create(
+            {
+                "name": "site_photo.pdf",
+                "type": "binary",
+                "attachment_id": stray_att.id,
+                "folder_id": inbox.id,
+            }
+        )
+        stray_doc.write({"folder_id": folder.id})
+        self.assertEqual(stray_doc.partner_id, self.customer)
+
+        project.write(
+            {
+                "privacy_visibility": "followers",
+                "allowed_internal_user_ids": [Command.set([self.member_user.id])],
+            }
+        )
+        folder.invalidate_recordset(["access_internal", "access_ids"])
+        self.assertEqual(folder.access_internal, "none")
+        self.assertIn(
+            self.member_user.partner_id,
+            folder.access_ids.filtered(lambda g: g.role == "edit").mapped("partner_id"),
+        )
+        project.write({"allowed_internal_user_ids": [Command.clear()]})
+        folder.invalidate_recordset(["access_ids"])
+        self.assertNotIn(self.member_user.partner_id, folder.access_ids.mapped("partner_id"))
+
+        subfolder = self.env["documents.document"].create(
+            {"name": "Permits", "type": "folder", "folder_id": folder.id}
+        )
+        permit_att = (
+            self.env["ir.attachment"]
+            .with_context(no_document=True)
+            .create(
+                {
+                    "name": "city_permit.pdf",
+                    "raw": PLAN_PDF,
+                    "mimetype": "application/pdf",
+                    "res_model": "project.project",
+                    "res_id": project.id,
+                }
+            )
+        )
+        self.env["documents.document"].with_context(no_document=True).create(
+            {
+                "name": "city_permit.pdf",
+                "type": "binary",
+                "attachment_id": permit_att.id,
+                "folder_id": subfolder.id,
+                "res_model": "project.project",
+                "res_id": project.id,
+            }
+        )
+
+        cloned_project = project.copy({"name": "Solar Roof Phase 2"})
+        self.assertTrue(cloned_project.documents_folder_id)
+        self.assertNotEqual(cloned_project.documents_folder_id, folder)
+        cloned_sub = self.env["documents.document"].search(
+            [
+                ("folder_id", "=", cloned_project.documents_folder_id.id),
+                ("type", "=", "folder"),
+                ("name", "=", "Permits"),
+            ]
+        )
+        self.assertEqual(len(cloned_sub), 1)
+        cloned_permit = self.env["documents.document"].search(
+            [("folder_id", "=", cloned_sub.id), ("name", "=", "city_permit.pdf")]
+        )
+        self.assertEqual(cloned_permit.res_model, "project.project")
+        self.assertEqual(cloned_permit.res_id, cloned_project.id)
+
+        other_company = self.env["res.company"].create({"name": "Aegean Solar Ltd"})
+        foreign_folder = self.env["documents.document"].create(
+            {
+                "name": "Foreign Workspace",
+                "type": "folder",
+                "company_id": other_company.id,
+            }
+        )
+        with self.assertRaises(ValidationError):
+            cloned_project.write({"documents_folder_id": foreign_folder.id})
+
+        old_folder_id = cloned_project.documents_folder_id.id
+        cloned_project.unlink()
+        archived = (
+            self.env["documents.document"].with_context(active_test=False).browse(old_folder_id)
+        )
+        self.assertFalse(archived.active)

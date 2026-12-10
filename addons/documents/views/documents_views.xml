@@ -17,6 +17,7 @@
                 <filter string="PDF / Documents" name="pdf_files" domain="[('mimetype', '=', 'application/pdf')]"/>
                 <separator/>
                 <filter string="Locked" name="locked" domain="[('lock_uid', '!=', False)]"/>
+                <filter string="No shortcuts" name="no_shortcuts" domain="[('shortcut_document_id', '=', False)]"/>
                 <filter string="Trash" name="inactive" domain="[('active', '=', False)]"/>
                 <searchpanel>
                     <field name="folder_id" string="Folders" enable_counters="0"/>

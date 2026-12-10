@@ -128,7 +128,7 @@
                             <button type="button" class="btn" t-on-click="() => this.openShareDialog()">
                                 Share
                             </button>
-                            <t t-foreach="this.activePinnedActions" t-as="pact" t-key="pact.id">
+                            <t t-foreach="this.primaryPinnedActions" t-as="pact" t-key="pact.id">
                                 <button
                                     type="button"
                                     class="btn"
@@ -136,27 +136,79 @@
                                     t-out="pact.name"
                                 />
                             </t>
-                            <Dropdown>
+                            <Dropdown t-if="this.overflowPinnedActions.length" position="'bottom-end'">
                                 <button type="button" class="btn d-inline-flex align-items-center gap-1">
                                     <span>More</span>
                                     <i class="oi" data-icon="arrow_drop_down"/>
                                 </button>
                                 <t t-set-slot="content">
-                                    <DropdownItem onSelected="() => this.runQuickAction('copy_link')">Copy Links</DropdownItem>
-                                    <DropdownItem onSelected="() => this.runQuickAction('lock')">Toggle Lock</DropdownItem>
+                                    <DropdownItem
+                                        t-foreach="this.overflowPinnedActions"
+                                        t-as="oact"
+                                        t-key="oact.id"
+                                        onSelected="() => this.runPinnedAction(oact.id)"
+                                    >
+                                        <span t-out="oact.name"/>
+                                    </DropdownItem>
                                 </t>
                             </Dropdown>
                         </div>
                     </div>
 
-                    <div t-else="" class="o_docs_search_box">
+                    <div t-else="" class="o_docs_search_box position-relative">
                         <i class="oi text-muted" data-icon="search"/>
+                        <span
+                            t-if="this.ws.noShortcuts"
+                            class="o_docs_search_facet badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-1"
+                        >
+                            <span>No shortcuts</span>
+                            <button
+                                type="button"
+                                class="btn p-0 border-0 bg-transparent lh-1"
+                                title="Remove filter"
+                                t-on-click="() => this.clearNoShortcuts()"
+                            >
+                                <i class="oi" data-icon="close"/>
+                            </button>
+                        </span>
+                        <span
+                            t-if="this.ws.searchFieldLabel"
+                            class="o_docs_search_facet badge rounded-pill text-bg-light border d-inline-flex align-items-center gap-1"
+                        >
+                            <span t-out="this.ws.searchFieldLabel"/>
+                            <button
+                                type="button"
+                                class="btn p-0 border-0 bg-transparent lh-1"
+                                title="Clear field filter"
+                                t-on-click="() => this.clearSearchField()"
+                            >
+                                <i class="oi" data-icon="close"/>
+                            </button>
+                        </span>
                         <input
                             type="text"
-                            placeholder="Search documents..."
+                            placeholder="Search..."
                             t-att-value="this.ws.searchQuery"
                             t-on-input="(ev) => this.onSearchInput(ev)"
+                            t-on-focus="() => (this.ws.searchDropdownOpen = !!((this.ws.searchQuery || '').trim()))"
                         />
+                        <ul
+                            t-if="this.ws.searchDropdownOpen and this.ws.searchQuery.trim() and this.ws.searchFields.length"
+                            class="o_docs_search_autocomplete dropdown-menu show w-100 mt-1 shadow-sm"
+                        >
+                            <li t-foreach="this.ws.searchFields" t-as="sf" t-key="sf.name">
+                                <button
+                                    type="button"
+                                    class="dropdown-item d-flex align-items-center gap-1 small"
+                                    t-on-mousedown.prevent="() => this.pickSearchField(sf.name, sf.label)"
+                                >
+                                    <span>Search</span>
+                                    <strong t-out="sf.label"/>
+                                    <span>for:</span>
+                                    <em class="text-primary text-truncate" t-out="this.ws.searchQuery.trim()"/>
+                                </button>
+                            </li>
+                        </ul>
                     </div>
                 </div>
 
@@ -276,21 +328,30 @@
                                 t-on-dragover.prevent=""
                                 t-on-drop="(ev) => this.onDropOnFolder(cf.id, ev)"
                             >
-                                <span class="o_docs_folder_caret">
-                                    <i t-if="cf.has_children" class="oi" data-icon="arrow_right"/>
+                                <span
+                                    class="o_docs_folder_caret"
+                                    t-on-click.stop="() => cf.has_children and this.toggleFolderExpand(cf.id)"
+                                >
+                                    <i
+                                        t-if="cf.has_children"
+                                        class="oi"
+                                        t-att-data-icon="this.isFolderExpanded(cf.id) ? 'arrow_drop_down' : 'arrow_right'"
+                                    />
                                 </span>
                                 <span class="o_docs_folder_label" t-out="cf.name"/>
                             </div>
-                            <t t-foreach="this.getChildFolders(cf.id)" t-as="subf" t-key="subf.id">
-                                <div
-                                    class="o_docs_folder_item o_subchild"
-                                    t-att-class="{ o_active: this.ws.folderKey === subf.id }"
-                                    t-on-click="() => this.selectFolder(subf.id)"
-                                    t-on-dragover.prevent=""
-                                    t-on-drop="(ev) => this.onDropOnFolder(subf.id, ev)"
-                                >
-                                    <span class="o_docs_folder_label" t-out="subf.name"/>
-                                </div>
+                            <t t-if="this.isFolderExpanded(cf.id)">
+                                <t t-foreach="this.getChildFolders(cf.id)" t-as="subf" t-key="subf.id">
+                                    <div
+                                        class="o_docs_folder_item o_subchild"
+                                        t-att-class="{ o_active: this.ws.folderKey === subf.id }"
+                                        t-on-click="() => this.selectFolder(subf.id)"
+                                        t-on-dragover.prevent=""
+                                        t-on-drop="(ev) => this.onDropOnFolder(subf.id, ev)"
+                                    >
+                                        <span class="o_docs_folder_label" t-out="subf.name"/>
+                                    </div>
+                                </t>
                             </t>
                         </t>
                     </t>

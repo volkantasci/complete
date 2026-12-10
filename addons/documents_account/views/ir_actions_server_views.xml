@@ -1,0 +1,40 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_server_action_form_documents_account">
+        <field name="name">complete.ir.actions.server.form.documents.account</field>
+        <field name="model">ir.actions.server</field>
+        <field ref="base.view_server_action_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//field[@name='state']">
+                <field name="documents_account_suitable_journal_ids" invisible="1"/>
+                <field
+                    name="documents_account_create_model"
+                    invisible="state != 'documents_account_record_create'"
+                    required="state == 'documents_account_record_create'"
+                />
+                <field
+                    name="documents_account_journal_id"
+                    invisible="state != 'documents_account_record_create'"
+                    options="{'no_create': True}"
+                />
+                <field
+                    name="documents_folder_id"
+                    invisible="state != 'documents_account_record_create'"
+                />
+                <field
+                    name="documents_add_tag_ids"
+                    widget="many2many_tags"
+                    options="{'color_field': 'color'}"
+                    invisible="state != 'documents_account_record_create'"
+                />
+                <field
+                    name="documents_remove_tag_ids"
+                    widget="many2many_tags"
+                    options="{'color_field': 'color'}"
+                    invisible="state != 'documents_account_record_create'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

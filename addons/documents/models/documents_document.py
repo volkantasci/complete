@@ -350,7 +350,16 @@ class CompleteDocumentsDocument(models.Model):
         compute="_calc_user_permission",
     )
     user_can_move = fields.Boolean(string="Can Move Item", compute="_calc_user_permission")
-    is_protected = fields.Boolean(string="System Protected", compute="_calc_is_protected")
+    is_protected = fields.Boolean(
+        string="System Protected",
+        compute="_compute_is_protected",
+        search="_search_is_protected",
+    )
+    is_company_allowed = fields.Boolean(
+        string="Company Allowed",
+        compute="_compute_is_company_allowed",
+        search="_search_is_company_allowed",
+    )
     pinned_action_ids = fields.Many2many(
         "ir.actions.server",
         "documents_pinned_action_rel",
@@ -501,8 +510,7 @@ class CompleteDocumentsDocument(models.Model):
             locked_by_other = bool(rec.lock_uid and rec.lock_uid != user and not is_mgr)
             rec.user_can_move = perm == "edit" and not locked_by_other
 
-    @api.depends("type")
-    def _calc_is_protected(self):
+    def _get_default_protected_folder_ids(self):
         protected_ids = set()
         for xmlid in (
             "documents.document_inbox_folder",
@@ -515,8 +523,109 @@ class CompleteDocumentsDocument(models.Model):
             ref = self.env.ref(xmlid, raise_if_not_found=False)
             if ref:
                 protected_ids.add(ref.id)
+        return protected_ids
+
+    @api.depends("type")
+    def _compute_is_protected(self):
+        protected_ids = self._get_default_protected_folder_ids()
         for rec in self:
             rec.is_protected = rec.id in protected_ids
+
+    def _search_is_protected(self, operator, value):
+        protected_ids = list(self._get_default_protected_folder_ids())
+        want_true = (operator == "=" and bool(value)) or (operator == "!=" and not bool(value))
+        return [("id", "in" if want_true else "not in", protected_ids)]
+
+    def _calc_is_protected(self):
+        return self._compute_is_protected()
+
+    @api.depends("company_id")
+    def _compute_is_company_allowed(self):
+        allowed = set(self.env.companies.ids)
+        for rec in self:
+            rec.is_company_allowed = (not rec.company_id) or (rec.company_id.id in allowed)
+
+    def _search_is_company_allowed(self, operator, value):
+        allowed = list(self.env.companies.ids)
+        want_true = (operator == "=" and bool(value)) or (operator == "!=" and not bool(value))
+        if want_true:
+            return ["|", ("company_id", "=", False), ("company_id", "in", allowed)]
+        return [("company_id", "!=", False), ("company_id", "not in", allowed)]
+
+    def _get_child_document_default_company(self):
+        self.ensure_one()
+        return self.company_id or self.env.company
+
+    @api.model
+    def _get_unauthorized_root_document_owners_sudo(self):
+        return self.env["res.users"].sudo().search([("share", "=", True)])
+
+    def _get_no_unlink_domain(self):
+        return [("id", "=", 0)]
+
+    def _raise_if_used_folder(self):
+        folder_ids = self.filtered(lambda d: d.type == "folder").ids
+        if not folder_ids:
+            return
+        company_dom = self.env["res.company"].sudo()._get_used_folder_ids_domain(folder_ids)
+        if self.env["res.company"].sudo().search_count(company_dom):
+            raise UserError(
+                _(
+                    "One or more selected folders are assigned as active company centralization "
+                    "targets and cannot be deleted."
+                )
+            )
+        no_unlink = self.sudo().filtered_domain(self._get_no_unlink_domain())
+        if no_unlink:
+            names = ", ".join(no_unlink.mapped("name"))
+            raise UserError(_("Protected folder(s) cannot be deleted: %s.", names))
+
+    def _embed_action(self, action_id):
+        aid = action_id.id if hasattr(action_id, "id") else int(action_id)
+        for folder in self.filtered(lambda d: d.type == "folder"):
+            if aid not in folder.pinned_action_ids.ids:
+                folder.sudo().write({"pinned_action_ids": [(4, aid)]})
+        return True
+
+    @api.model
+    def _data_embed_if_records_exist(self, folder_xmlids, action_xmlids):
+        if isinstance(folder_xmlids, str):
+            folder_xmlids = [folder_xmlids]
+        if isinstance(action_xmlids, str):
+            action_xmlids = [action_xmlids]
+        folders = self.env["documents.document"].sudo()
+        for fxid in folder_xmlids:
+            rec = self.env.ref(fxid, raise_if_not_found=False)
+            if rec and rec.type == "folder":
+                folders |= rec
+        actions = self.env["ir.actions.server"].sudo()
+        for axid in action_xmlids:
+            act = self.env.ref(axid, raise_if_not_found=False)
+            if act:
+                actions |= act
+        for act in actions:
+            folders._embed_action(act.id)
+        return True
+
+    @api.model
+    def _get_base_server_actions_domain(self):
+        return [("usage", "=", "documents_embedded")]
+
+    def _filter_visible_embedded_actions(self, actions):
+        if not actions:
+            return actions
+        base_ids = set(
+            self.env["ir.actions.server"].sudo().search(self._get_base_server_actions_domain()).ids
+        )
+        user = self.env.user
+        is_su = self.env.su
+        visible = actions.sudo().filtered(
+            lambda a: (
+                a.id in base_ids
+                and (is_su or not a.group_ids or bool(a.group_ids & user.all_group_ids))
+            )
+        )
+        return visible.sorted(key=lambda a: (a.sequence, a.id))
 
     @api.depends("folder_id.pinned_action_ids", "pinned_action_ids")
     def _calc_available_actions(self):
@@ -613,7 +722,11 @@ class CompleteDocumentsDocument(models.Model):
 
     def unlink(self):
         self._assert_not_locked("delete")
-        return super().unlink()
+        if not self.env.context.get("_force_unlink_documents"):
+            self._raise_if_used_folder()
+        return super(
+            CompleteDocumentsDocument, self.with_context(documents_unlinking_doc=True)
+        ).unlink()
 
     # ------------------------------------------------------------------
     # Core Document Business Actions
@@ -877,12 +990,28 @@ class CompleteDocumentsDocument(models.Model):
         """Return pinned Server Actions available for the given folder."""
         folder = self.browse(folder_id).exists() if folder_id else self[:1].folder_id
         actions = folder.pinned_action_ids if folder else self.env["ir.actions.server"]
+        actions = self._filter_visible_embedded_actions(actions)
         return [{"id": act.id, "name": act.name} for act in actions]
 
-    def action_link_to_record(self, res_model, res_id):
+    def action_link_to_record(self, res_model=False, res_id=False):
         self._assert_not_locked("link")
         if res_model and res_model not in self.env:
             raise UserError(_("Model %s does not exist.", res_model))
+        if res_model and not res_id:
+            model_rec = self.env["ir.model"].sudo().search([("model", "=", res_model)], limit=1)
+            return {
+                "type": "ir.actions.act_window",
+                "name": _("Link to a record"),
+                "res_model": "documents.link_to_record_wizard",
+                "view_mode": "form",
+                "views": [(False, "form")],
+                "target": "new",
+                "context": {
+                    "default_document_ids": [(6, 0, self.ids)],
+                    "default_model_id": model_rec.id if model_rec else False,
+                    "lock_link_model": True,
+                },
+            }
         self.write({"res_model": res_model or False, "res_id": res_id or 0})
         return True
 
@@ -909,7 +1038,7 @@ class CompleteDocumentsDocument(models.Model):
         return created
 
     @api.model
-    def _from_access_token(self, access_token):
+    def _from_access_token(self, access_token, skip_log=False):
         return (
             self.sudo()
             .with_context(active_test=False)
@@ -917,22 +1046,22 @@ class CompleteDocumentsDocument(models.Model):
         )
 
     @api.model
-    def _gc_clear_bin(self):
+    def _get_gc_clear_bin_domain(self):
         delay_days = max(
             1,
             self.env["ir.config_parameter"].sudo().get_int("documents.deletion_delay", 30) or 30,
         )
         cutoff = fields.Datetime.now() - timedelta(days=delay_days)
+        return [
+            ("active", "=", False),
+            ("trashed_date", "!=", False),
+            ("trashed_date", "<", cutoff),
+        ]
+
+    @api.model
+    def _gc_clear_bin(self):
         expired = (
-            self.sudo()
-            .with_context(active_test=False)
-            .search(
-                [
-                    ("active", "=", False),
-                    ("trashed_date", "!=", False),
-                    ("trashed_date", "<", cutoff),
-                ]
-            )
+            self.sudo().with_context(active_test=False).search(self._get_gc_clear_bin_domain())
         )
         count = len(expired)
         expired.unlink()
@@ -1044,6 +1173,7 @@ class CompleteDocumentsDocument(models.Model):
             "company_id": rec.company_id.id or False,
             "company_name": rec.company_id.name if rec.company_id else "",
             "mimetype": rec.mimetype or "",
+            "has_embedded_pdf": bool(getattr(rec, "has_embedded_pdf", False)),
             "file_size": size_bytes,
             "size_label": size_label,
             "file_extension": rec.file_extension or "",
@@ -1072,7 +1202,8 @@ class CompleteDocumentsDocument(models.Model):
             else "",
             "tags": [{"id": t.id, "name": t.name, "color": t.color or 1} for t in rec.tag_ids],
             "pinned_actions": [
-                {"id": a.id, "name": a.name} for a in rec.available_embedded_actions_ids
+                {"id": a.id, "name": a.name}
+                for a in rec._filter_visible_embedded_actions(rec.available_embedded_actions_ids)
             ],
             "activity_state": rec.activity_state or False,
             "activity_summary": next_act.summary if next_act else "",
@@ -1108,7 +1239,43 @@ class CompleteDocumentsDocument(models.Model):
         }
 
     @api.model
-    def get_workspace_data(self, folder_key="COMPANY", search_query="", tag_ids=None, token=None):
+    def _get_workspace_search_fields(self):
+        """Return ordered searchable field labels derived from the active search view."""
+        items = [
+            {"name": "name", "label": _("Name")},
+            {"name": "tag_ids", "label": _("Tags")},
+            {"name": "owner_id", "label": _("Owner")},
+            {"name": "partner_id", "label": _("Contact")},
+            {"name": "index_content", "label": _("Indexed Content")},
+            {"name": "create_uid", "label": _("Created by")},
+            {"name": "type", "label": _("Type")},
+        ]
+        known = {row["name"] for row in items}
+        try:
+            from lxml import etree
+
+            arch_info = self.get_view(view_type="search")
+            root = etree.fromstring(arch_info["arch"].encode("utf-8"))
+            for node in root.findall(".//field"):
+                fname = node.get("name")
+                if fname and fname not in known and fname in self._fields:
+                    label = node.get("string") or self._fields[fname].string or fname
+                    items.append({"name": fname, "label": label})
+                    known.add(fname)
+        except Exception:
+            pass
+        return items
+
+    @api.model
+    def get_workspace_data(
+        self,
+        folder_key="COMPANY",
+        search_query="",
+        tag_ids=None,
+        token=None,
+        search_field=None,
+        no_shortcuts=False,
+    ):
         """Return complete 3-pane Documents workspace state in a single RPC."""
         uid = self.env.uid
         partner_id = self.env.user.partner_id.id
@@ -1199,7 +1366,12 @@ class CompleteDocumentsDocument(models.Model):
                 breadcrumbs = [{"key": "COMPANY", "name": _("Company")}]
 
         if search_query:
-            domain.append(("name", "ilike", search_query))
+            target_field = (
+                search_field if (search_field and search_field in self._fields) else "name"
+            )
+            domain.append((target_field, "ilike", search_query))
+        if no_shortcuts:
+            domain.append(("shortcut_document_id", "=", False))
         if tag_ids:
             domain.append(("tag_ids", "in", tag_ids))
 
@@ -1215,8 +1387,10 @@ class CompleteDocumentsDocument(models.Model):
         groups = self.env["res.group.functional"].search([], order="name asc", limit=40)
         companies = self.env["res.company"].search([], order="name asc")
         pinned = active_folder["pinned_actions"] if active_folder else []
-        all_embed_actions = self.env["ir.actions.server"].search(
-            [("usage", "=", "documents_embedded")], order="name asc"
+        all_embed_actions = self._filter_visible_embedded_actions(
+            self.env["ir.actions.server"]
+            .sudo()
+            .search(self._get_base_server_actions_domain(), order="sequence asc, name asc")
         )
 
         return {
@@ -1230,6 +1404,7 @@ class CompleteDocumentsDocument(models.Model):
             "focus_doc_id": focus_doc_id,
             "pinned_actions": pinned,
             "all_embedded_actions": [{"id": a.id, "name": a.name} for a in all_embed_actions],
+            "search_fields": self._get_workspace_search_fields(),
             "tags": [{"id": t.id, "name": t.name, "color": t.color or 1} for t in tags],
             "partners": [{"id": p.id, "name": p.name, "email": p.email or ""} for p in partners],
             "users": [{"id": u.id, "name": u.name} for u in users],

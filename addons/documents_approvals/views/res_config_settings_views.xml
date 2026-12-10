@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_documents_approvals">
+        <field name="name">complete.res.config.settings.documents.approvals</field>
+        <field name="model">res.config.settings</field>
+        <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
+        <field eval="35" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//block[@name='files_centralization_section']">
+                <setting
+                    id="documents_approvals_setting"
+                    string="Approvals"
+                    company_dependent="1"
+                    help="Automatically route attachments uploaded on approval requests into Documents."
+                >
+                    <field name="documents_approvals_settings"/>
+                    <div class="content-group" invisible="not documents_approvals_settings">
+                        <div class="row mt8">
+                            <label string="Folder" for="approvals_folder_id" class="col-lg-3 o_light_label"/>
+                            <field name="approvals_folder_id" required="documents_approvals_settings"/>
+                        </div>
+                        <div class="row mt8">
+                            <label string="Tags" for="approvals_tag_ids" class="col-lg-3 o_light_label"/>
+                            <field name="approvals_tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

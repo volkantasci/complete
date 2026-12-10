@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record model="documents.document" id="document_recruitment_folder">
+        <field eval="'Recruitment'" name="name"/>
+        <field eval="'folder'" name="type"/>
+        <field eval="'view'" name="access_internal"/>
+        <field eval="'none'" name="access_via_link"/>
+        <field eval="14" name="sequence"/>
+        <field eval="False" name="owner_id"/>
+    </record>
+
+    <record model="documents.tag" id="documents_tag_recruitment_reserve">
+        <field eval="'Recruitment Reserve'" name="name"/>
+        <field eval="4" name="color"/>
+    </record>
+
+    <record model="documents.tag" id="documents_tag_cancelled">
+        <field eval="'Cancelled'" name="name"/>
+        <field eval="1" name="color"/>
+    </record>
+
+    <record model="ir.actions.server" id="ir_actions_server_create_hr_applicant">
+        <field eval="5" name="sequence"/>
+        <field eval="'Create an Applicant'" name="name"/>
+        <field ref="documents.model_documents_document" name="model_id"/>
+        <field eval="'documents_embedded'" name="usage"/>
+        <field eval="'code'" name="state"/>
+        <field eval="[(4, ref('hr_recruitment.group_hr_recruitment_user'))]" name="group_ids"/>
+        <field name="code">action = records.document_hr_recruitment_create_hr_applicant()</field>
+    </record>
+</odoo>

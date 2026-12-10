@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="hr_job_survey_inherit_documents_recruitment">
+        <field name="name">complete.hr.job.form.documents</field>
+        <field name="model">hr.job</field>
+        <field ref="hr_recruitment.hr_job_survey" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="attributes" expr="//button[@name='action_open_attachments']">
+                <attribute name="invisible">(documents_bridge_enabled and document_count == 0) or (not documents_bridge_enabled and documents_count == 0)</attribute>
+            </xpath>
+            <xpath position="attributes" expr="//button[@name='action_open_attachments']//field[@name='documents_count']">
+                <attribute name="invisible">documents_bridge_enabled</attribute>
+            </xpath>
+            <xpath position="after" expr="//button[@name='action_open_attachments']//field[@name='documents_count']">
+                <field name="documents_bridge_enabled" invisible="1"/>
+                <field
+                    name="document_count"
+                    widget="statinfo"
+                    string="Documents"
+                    invisible="not documents_bridge_enabled"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="hr_kanban_view_applicant_inherit_documents">
+        <field name="name">complete.hr.applicant.kanban.documents</field>
+        <field name="model">hr.applicant</field>
+        <field ref="hr_recruitment.hr_kanban_view_applicant" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//a[@name='action_open_attachments']/field[@name='attachment_number']">
+                <field name="documents_bridge_enabled" invisible="1"/>
+                <field name="document_count" t-if="record.documents_bridge_enabled.raw_value"/>
+            </xpath>
+            <xpath position="attributes" expr="//a[@name='action_open_attachments']/field[@name='attachment_number']">
+                <attribute name="t-if">!record.documents_bridge_enabled.raw_value</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

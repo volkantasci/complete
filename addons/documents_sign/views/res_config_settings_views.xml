@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_documents_sign">
+        <field name="name">complete.res.config.settings.documents.sign</field>
+        <field name="model">res.config.settings</field>
+        <field ref="documents.res_config_settings_view_form_documents" name="inherit_id"/>
+        <field eval="15" name="priority"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//block[@name='files_centralization_section']">
+                <setting
+                    id="documents_sign_setting"
+                    string="Sign"
+                    help="Configure default archive folders and tags directly on your signature templates."
+                >
+                    <div class="mt8">
+                        <button
+                            type="action"
+                            name="%(sign.sign_template_action)d"
+                            string="Go to Sign Document Templates"
+                            class="btn-link"
+                            icon="east"
+                        />
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>
