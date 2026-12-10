@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: documents_spreadsheet
+track: clean_room
+slice: 027b-wave-e2b-documents-spreadsheet
+spec_sha256: aa26c447e5b42aa0f3f35e12e1d66fdcf0bad517860f7d66779aff60d9a59c99
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: c33418bd-2fdf-40d0-8760-60ad41c82225
+overlap:
+  ratio: 0.0462
+  longest_run: 4
+  reviewed_matches:
+    - category: spec-mandated manifest, ORM schema, XML-ID, HTTP route, and framework boilerplate lines (model.md)
+      summary: routine Odoo 20 manifest/model/import lines, canonical hook overrides, and spec-required technical identifiers with maximum contiguous run length 4 (83 matched / 1795 eligible; ratio 0.0462 <= 0.05; zero copied business logic)
+audit_log_sha256: 78f04289eddb29287c0e359a8fe4dd99b8980eea240017e8cd7f2bfa1e03fb08
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 9008f827-d8ae-47fd-b520-02b03bcb5732; Verifiers R1 6c0c0280-1dd0-427a-a523-e4e323503aae, R2 c33418bd-2fdf-40d0-8760-60ad41c82225)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-10"
+  verified: "2026-12-10"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase C Wave E2b 027b-wave-e2b-documents-spreadsheet authorized and merge checkpoint approved via Option A (2026-12-10) incl. 4 COMPATIBILITY_NAMES, surgical base-addon alignments (documents incl. _check_pinned_action_usage constraint, documents_hr get_workspace_data **kwargs forwarding, documents_project, spreadsheet_edition incl. _resolveSpreadsheetId and router.replaceState, spreadsheet_dashboard_edition, sign), and separate Wave E2 CI 48609359952 fix commit 987117d (0 open spec questions)"
+  - "verifier_r2: PASS — 18/18 acceptance scenarios (A1-A18: 12 backend, 3 ui, 3 visual), 0 rework, 22/22 comparison screens passed (01-22 across desktop light, dark, and mobile touch 390x844 with 0px overflow), F1-F4 closed from Round 1 c673d79398dde0fa461663dd16efc49d712eb4d2 (bf436bbb1d01aef33d942a1a81a9b346ba9f8d10) at 0bc14a7111e803ca841ffd7a6a45454083baff42 (complete-specs commit 8be671839365d5601aef4395d474a4368bb8574c, review.md sha256 0a5f108a45adeeeb98566b0605a3d9228597ce2e64cfd08d08f79c701022bc00)"
+  - "odoo_tests: PASS — dual fresh-DB auto-installs (--without-demo=True and --with-demo via 21 parent apps without naming bridges, co-installed with all 14 Wave E2 hubs, account_reports_spreadsheet, dms, and hr_dms_field): 44/44 tests passing in both DBs (incl. headless-Chrome browser_js routing checks), 18 documents* modules installed, 0 errors, 0 slice ir_ui_view/field-label warnings, 0 JS page errors"
