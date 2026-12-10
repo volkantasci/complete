@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: website_sale_subscription
+track: clean_room
+slice: 026-wave-e1b-website-appointment-renting-sub-events
+spec_sha256: 67f5ed60a82fb2792d88983fb1a52cd9d29dddd26f73b98d8175506cf790dc0e
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 52e3c6f2-37fb-42e3-85a5-1bf1d67f1ef1
+overlap:
+  ratio: 0.0051
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated manifest, ORM schema, XML-ID, and framework boilerplate lines (model.md)
+      summary: routine single-line Odoo 20 import/boilerplate statements with maximum contiguous run length 1 after Round 2 F1 clean-room refactor (4 matched / 786 eligible; ratio 0.0051 <= 0.05; zero copied business logic)
+audit_log_sha256: 75683a7a5da1322e773c154c38887472e4973d8d27a6ccc4bcb2a718c2fd7aa4
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 5a5a2bb1-76ee-42be-b375-11210e5ce5ea; Verifiers R1 7c502329-c463-41fa-bd06-764a2c6c8472, R2 52e3c6f2-37fb-42e3-85a5-1bf1d67f1ef1)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-10"
+  verified: "2026-12-10"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase C Wave E1b 026-wave-e1b-website-appointment-renting-sub-events authorized and merge checkpoint approved incl. COMPATIBILITY_NAMES, surgical base-addon alignments, and 11 deferred candidates (2026-12-10)"
+  - "verifier_r2: PASS — 18/18 acceptance scenarios (A1-A18: 11 backend, 3 ui, 4 visual), 0 rework, 21/21 comparison screens passed (01-21 across desktop light, dark, and mobile touch 390x844 with 0px overflow), F1-F2 closed at 7e7374026e456c46efb84393005c48704055ce48 (complete-specs commit e2fd20d5cb4d8cb087b579bf2f5dd463ce0b834a, review.md sha256 951603ebee08930c9379323d4a6049572374addc59c37a3f9b90e4bf1fec0c39)"
+  - "odoo_tests: PASS — dual fresh-DB auto-installs (--without-demo=True and --with-demo via parent apps without naming bridges) of all 4 scoped bridges with 11 missing-parent candidates deferred: 34/34 tests passing in both DBs, 0 errors, 0 slice ir_ui_view warnings, 0 JS page errors"
