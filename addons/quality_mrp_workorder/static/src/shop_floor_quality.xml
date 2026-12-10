@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="quality_mrp_workorder.SfModals" t-inherit="mrp_workorder.SfModals" t-inherit-mode="extension">
+        <xpath expr="//div[@t-if=&quot;this.state.modal === 'dismiss_banner'&quot;]" position="after">
+            <div t-if="this.state.modal === 'measure'" class="o_sf_modal_backdrop" t-on-click="this.closeModal">
+                <div class="o_sf_modal o_sf_modal_sm o_sf_measure_modal" t-on-click.stop="() => {}">
+                    <div class="o_sf_modal_header">
+                        <h4>Measure</h4>
+                        <button type="button" class="o_sf_icon_btn" title="Close" aria-label="Close" t-on-click="this.closeModal">
+                            <i class="oi" data-icon="close"/>
+                        </button>
+                    </div>
+                    <div class="o_sf_modal_body">
+                        <label class="form-label fw-medium mb-1" t-out="this.state.measureModal.title || 'Measured Value'"/>
+                        <div class="o_sf_measure_input_row">
+                            <input
+                                type="text"
+                                inputmode="decimal"
+                                class="form-control o_sf_measure_input"
+                                t-att-value="this.state.measureModal.value"
+                                t-on-input="(ev) => this.state.measureModal.value = ev.target.value"
+                                t-on-keydown="this.onMeasureKeydown"
+                                autofocus="autofocus"
+                            />
+                            <span
+                                t-if="this.state.measureModal.normUnit"
+                                class="o_sf_measure_unit"
+                                t-out="this.state.measureModal.normUnit"
+                            />
+                        </div>
+                    </div>
+                    <div class="o_sf_modal_footer">
+                        <button type="button" class="o_sf_btn_primary" t-on-click="this.saveMeasureModal">Save</button>
+                        <button type="button" class="o_sf_btn_secondary" t-on-click="this.closeModal">Discard</button>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

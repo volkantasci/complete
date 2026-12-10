@@ -186,6 +186,13 @@ export class CompleteShopFloorAction extends Component {
                 productionId: false,
                 draft: "",
             },
+            measureModal: {
+                workorderId: false,
+                checkId: false,
+                title: "",
+                value: "0.00",
+                normUnit: "",
+            },
         });
 
         this._onKeyDown = (ev) => {
@@ -1101,6 +1108,9 @@ export class CompleteShopFloorAction extends Component {
                 await this.onMoveAction(step.move, wo.id, step);
                 return;
             }
+            if (await this.onCustomStepAction(wo, step)) {
+                return;
+            }
             // Instructions step: pass or undo
             if (step.quality_state === "pass") {
                 await rpc("/mrp_workorder/shop_floor/action", {
@@ -1810,8 +1820,54 @@ export class CompleteShopFloorAction extends Component {
             } else if (activeWo) {
                 await this.onFinishWo({ ...activeWo, is_last_unfinished_wo: true });
             }
+        } else if (activeWo) {
+            await this.onCustomCommandBarcode(cmd, activeWo);
         }
     }
+
+    showMoQualityCheckButton(_mo) {
+        return false;
+    }
+
+    async onMoQualityChecks(_mo) {}
+
+    getWoWarningOptionTiles(_wo) {
+        return [];
+    }
+
+    isDualPassFailStep(_step) {
+        return false;
+    }
+
+    getStepCustomIcon(_step) {
+        return null;
+    }
+
+    getStepResultLabel(_step) {
+        return "";
+    }
+
+    async onStepPassFail(_wo, _step, _outcome) {}
+
+    async onStepUndo(step) {
+        try {
+            await rpc("/mrp_workorder/shop_floor/action", {
+                action_name: "step_undo",
+                payload: { check_id: step.id },
+            });
+            await this.refreshState();
+        } catch (err) {
+            this._notifyError(err);
+        }
+    }
+
+    async onCustomStepAction(_wo, _step) {
+        return false;
+    }
+
+    async onCustomCommandBarcode(_cmd, _activeWo) {}
+
+    async saveMeasureModal() {}
 
     async _triggerVisibleProductScan(productId) {
         for (const wo of this.displayedWoCards) {

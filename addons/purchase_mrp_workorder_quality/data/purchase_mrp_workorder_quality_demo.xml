@@ -1,0 +1,10 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="demo_traceability_component_product" model="product.product">
+        <field name="name">Calibrated Alloy Shaft</field>
+        <field eval="'consu'" name="type"/>
+        <field eval="True" name="is_storable"/>
+        <field eval="'lot'" name="tracking"/>
+    </record>
+</odoo>

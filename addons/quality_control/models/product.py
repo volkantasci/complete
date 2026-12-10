@@ -12,6 +12,13 @@ class ProductTemplate(models.Model):
     quality_pass_qty = fields.Integer(string="Passed Checks", compute="_calc_product_quality_stats")
     quality_fail_qty = fields.Integer(string="Failed Checks", compute="_calc_product_quality_stats")
 
+    def _get_product_quality_point_domain(self, variant_ids):
+        return [
+            "|",
+            ("product_ids", "in", variant_ids),
+            ("product_category_ids", "parent_of", self.categ_id.id),
+        ]
+
     def _calc_product_quality_stats(self):
         pt_model = self.env["quality.point"]
         chk_model = self.env["quality.check"]
@@ -23,11 +30,7 @@ class ProductTemplate(models.Model):
                 tmpl.quality_fail_qty = 0
                 continue
             tmpl.quality_control_point_qty = pt_model.search_count(
-                [
-                    "|",
-                    ("product_ids", "in", v_ids),
-                    ("product_category_ids", "parent_of", tmpl.categ_id.id),
-                ]
+                tmpl._get_product_quality_point_domain(v_ids)
             )
             tmpl.quality_pass_qty = chk_model.search_count(
                 [("product_id", "in", v_ids), ("quality_state", "=", "pass")]
@@ -44,11 +47,7 @@ class ProductTemplate(models.Model):
             "name": _("Quality Control Points"),
             "res_model": "quality.point",
             "view_mode": "list,form",
-            "domain": [
-                "|",
-                ("product_ids", "in", v_ids),
-                ("product_category_ids", "parent_of", self.categ_id.id),
-            ],
+            "domain": self._get_product_quality_point_domain(v_ids),
             "context": {"default_product_ids": [(6, 0, v_ids)]},
         }
 

@@ -1,0 +1,10 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <record id="maintenance.stage_0" model="maintenance.stage">
+        <field eval="True" name="create_leaves"/>
+    </record>
+    <record id="maintenance.stage_1" model="maintenance.stage">
+        <field eval="True" name="create_leaves"/>
+    </record>
+</odoo>

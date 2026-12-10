@@ -1651,3 +1651,58 @@
     font-weight: 600;
     cursor: pointer;
 }
+
+/* Cross-app bridge extension hooks (amber warning option tiles, QA step tones, measure dialog) */
+.o_sf_option_tile_warning {
+    background-color: #f5a623 !important;
+    border-color: #e09112 !important;
+    color: #111827 !important;
+    font-weight: 500;
+}
+.o_sf_option_tile_warning:hover {
+    background-color: #e59614 !important;
+    border-color: #c97f0b !important;
+    color: #111827 !important;
+}
+.o_sf_sq_btn_pass_active {
+    background-color: #198754 !important;
+    border-color: #198754 !important;
+    color: #ffffff !important;
+}
+.o_sf_sq_btn_fail_active {
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+.o_sf_step_qa_result {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    margin-right: 4px;
+    white-space: nowrap;
+}
+.o_sf_measure_modal {
+    max-width: 460px;
+    width: calc(100% - 32px);
+}
+.o_sf_measure_input_row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--o-sf-border, #dee2e6);
+    padding: 6px 0 8px;
+}
+.o_sf_measure_input {
+    border: 0;
+    outline: none;
+    background: transparent;
+    flex: 1 1 auto;
+    font-size: 1rem;
+    color: inherit;
+    min-width: 0;
+}
+.o_sf_measure_unit {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: inherit;
+    flex-shrink: 0;
+}

@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_quality_check_document_inherit_wo" inherit_id="quality_mrp.report_quality_check_document_inherit_mrp">
+        <xpath expr="//t[@name='qc_origin_block']" position="inside">
+            <tr t-if="doc.workorder_id" name="qc_origin_wo">
+                <th>Work Order</th>
+                <td t-out="doc.workorder_id.display_name"/>
+                <th/>
+                <td/>
+            </tr>
+        </xpath>
+        <xpath expr="//t[@name='qc_lots_block']/t[@t-set='display_lots']" position="replace">
+            <t t-set="display_lots" t-value="doc.lot_ids.filtered(lambda l: not doc.product_id or l.product_id == doc.product_id)"/>
+        </xpath>
+    </template>
+</odoo>

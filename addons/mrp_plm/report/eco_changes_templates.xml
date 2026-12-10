@@ -173,7 +173,19 @@
                                                 <t t-else="">Update</t>
                                             </td>
                                             <td>
+                                                <a
+                                                    t-if="rline.operation_id"
+                                                    t-attf-href="/odoo/m-mrp.routing.workcenter/{{ rline.operation_id.id }}"
+                                                    t-attf-class="text-decoration-none {{ 'text-success' if rline.change_type == 'add' else ('text-danger' if rline.change_type == 'remove' else 'text-info') }}"
+                                                >
+                                                    <t t-out="rline.operation_name"/>
+                                                    <t t-if="rline.workcenter_id">
+                                                        <span> - </span>
+                                                        <t t-out="rline.workcenter_id.name"/>
+                                                    </t>
+                                                </a>
                                                 <span
+                                                    t-else=""
                                                     t-attf-class="{{ 'text-success' if rline.change_type == 'add' else ('text-danger' if rline.change_type == 'remove' else 'text-info') }}"
                                                 >
                                                     <t t-out="rline.operation_name"/>
@@ -185,7 +197,15 @@
                                             </td>
                                             <td t-if="display_description" class="text-center">
                                                 <t t-foreach="(rline.description or '').split('\n')" t-as="part">
-                                                    <div t-if="part" t-out="part"/>
+                                                    <div t-if="part">
+                                                        <a
+                                                            t-if="rline.description_reference"
+                                                            t-attf-href="/odoo/m-{{ rline.description_reference._name }}/{{ rline.description_reference.id }}"
+                                                            class="text-decoration-none text-info"
+                                                            t-out="part"
+                                                        />
+                                                        <span t-else="" t-out="part"/>
+                                                    </div>
                                                 </t>
                                             </td>
                                             <td class="text-end text-nowrap">

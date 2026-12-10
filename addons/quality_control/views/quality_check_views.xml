@@ -110,6 +110,10 @@
                 <sheet>
                     <field invisible="True" name="test_type"/>
                     <field invisible="True" name="alert_count"/>
+                    <field invisible="True" name="hide_picking_id"/>
+                    <field invisible="True" name="hide_production_id"/>
+                    <field invisible="True" name="hide_repair_id"/>
+                    <field invisible="True" name="allowed_product_ids"/>
                     <div class="oe_button_box" name="button_box">
                         <button
                             name="action_see_alerts" type="object"
@@ -140,7 +144,7 @@
                             <field invisible="quality_state == 'none'" name="control_date"/>
                         </group>
                         <group>
-                            <field name="picking_id"/>
+                            <field invisible="hide_picking_id" name="picking_id"/>
                             <field name="point_id"/>
                             <field readonly="point_id" options="{'no_create': True, 'no_open': True}" name="test_type_id"/>
                             <field invisible="test_type != 'spreadsheet'" name="spreadsheet_template_id"/>
