@@ -1,0 +1,55 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_quality_point_form_tr_edispatch_unit_count">
+        <field name="name" eval="'complete.tr.edispatch.quality.point.form'"/>
+        <field name="model" eval="'quality.point'"/>
+        <field ref="quality_control.quality_point_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="before" expr="//field[@name='test_type_id']">
+                <field invisible="1" name="l10n_tr_show_unit_count"/>
+            </xpath>
+            <xpath position="attributes" expr="//field[@name='test_type_id']">
+                <attribute name="domain">[] if l10n_tr_show_unit_count else [('technical_name', '!=', 'unit_count')]</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_quality_check_form_tr_edispatch_unit_count">
+        <field name="name" eval="'complete.tr.edispatch.quality.check.form'"/>
+        <field name="model" eval="'quality.check'"/>
+        <field ref="quality_control.quality_check_view_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="before" expr="//notebook/page[@name='notes']">
+                <page
+                    invisible="test_type != 'unit_count'"
+                    string="e-Response - Unit Count"
+                    name="l10n_tr_unit_count"
+                >
+                    <field
+                        readonly="quality_state != 'none'"
+                        nolabel="1"
+                        name="l10n_tr_response_line_ids"
+                    >
+                        <list delete="0" create="0" editable="bottom">
+                            <field readonly="1" name="product_id"/>
+                            <field readonly="1" name="product_uom_qty"/>
+                            <field
+                                groups="uom.group_uom"
+                                widget="many2one_uom"
+                                readonly="1"
+                                name="uom_id"
+                            />
+                            <field name="received_qty"/>
+                            <field readonly="1" name="accepted_qty"/>
+                            <field name="rejected_qty"/>
+                            <field required="rejected_qty &gt; 0" name="rejection_reason"/>
+                            <field name="missing_qty"/>
+                            <field name="excess_qty"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

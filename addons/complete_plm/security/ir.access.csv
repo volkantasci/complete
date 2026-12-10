@@ -1,8 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_complete_plm_stage_user,complete.plm.stage user,complete.plm.stage,group_plm_user,r,
-access_complete_plm_stage_manager,complete.plm.stage manager,complete.plm.stage,group_plm_manager,crud,
-access_complete_plm_change_user,complete.plm.change user,complete.plm.change,group_plm_user,cru,
-access_complete_plm_change_manager,complete.plm.change manager,complete.plm.change,group_plm_manager,crud,
-access_complete_plm_bom_delta_user,complete.plm.bom.delta user,complete.plm.bom.delta,group_plm_user,crud,
-access_complete_plm_bom_delta_manager,complete.plm.bom.delta manager,complete.plm.bom.delta,group_plm_manager,crud,
-rule_complete_plm_change_company,PLM Engineering Change Multi-Company,complete.plm.change,,crud,"[('company_id', 'in', company_ids)]"

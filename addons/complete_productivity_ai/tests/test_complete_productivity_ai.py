@@ -77,13 +77,29 @@ class TestCompleteProductivityAi(TransactionCase):
         self.assertIn("onboarding", page.ai_summary.lower())
         self.assertIn("2FA", page.ai_key_takeaways)
 
-        sign_req = self.env["complete.sign.request"].create(
+        attachment = self.env["ir.attachment"].create(
             {
-                "subject": "Vendor Supply Contract",
-                "document_data": BinaryBytes(
-                    b"Auto-renewal clause with 60-day notice. Liability capped at 12 months fees."
+                "name": "supply.txt",
+                "raw": (
+                    b"Auto-renewal clause with 60-day notice. "
+                    b"Liability capped at 12 months fees."
                 ),
-                "document_filename": "supply.txt",
+                "mimetype": "text/plain",
+            }
+        )
+        template = self.env["sign.template"].create({"name": "Vendor Supply Template"})
+        self.env["sign.document"].create(
+            {"template_id": template.id, "attachment_id": attachment.id}
+        )
+        role = self.env["sign.item.role"].create({"name": "Vendor Signer"})
+        sign_req = self.env["sign.request"].create(
+            {
+                "template_id": template.id,
+                "reference": "Vendor Supply Contract",
+                "subject": "Vendor Supply Contract",
+                "request_item_ids": [
+                    (0, 0, {"role_id": role.id, "partner_id": self.env.user.partner_id.id})
+                ],
             }
         )
         mock_review = {

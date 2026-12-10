@@ -389,34 +389,52 @@ class OverlayMixin:
         pixels (the clip of a pixel starts on an integer) and keeps the most common of
         three samples.
         """
-        box = self.js(f"""(async () => {{
+        read_box = f"""(async () => {{
             const el = document.querySelector({json.dumps(selector)});
             const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
             el.scrollIntoView({{block: 'center'}});
             let last = '';
+            let stable = 0;
             for (let tries = 0; tries < 120; tries++) {{
                 await frame();
                 const r = el.getBoundingClientRect();
                 const now = [r.x, r.y, r.width, r.height].join();
-                if (now === last && !document.getAnimations().some(
-                        (a) => a.effect.getComputedTiming().iterations !== Infinity)) {{
-                    // the clip is in document coordinates, the rect in viewport coordinates
-                    return {{x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height}};
+                const busy = document.getAnimations().some(
+                    (a) => a.effect.getComputedTiming().iterations !== Infinity
+                );
+                if (now === last && !busy) {{
+                    stable += 1;
+                    if (stable >= 3) {{
+                        // the clip is in document coordinates, the rect in viewport coordinates
+                        return {{
+                            x: r.x + scrollX, y: r.y + scrollY, width: r.width, height: r.height,
+                        }};
+                    }}
+                }} else {{
+                    stable = 0;
                 }}
                 last = now;
             }}
             throw new Error('the element never settled');
-        }})()""")
-        x = int(box['x'] + box['width'] * fraction)
-        y = int(box['y'] + (box['height'] / 2 if height is None else height))
-        samples = []
-        for _ in range(3):
-            shot = self.browser._websocket_request('Page.captureScreenshot', params={
-                'format': 'png',
-                'clip': {'x': x, 'y': y, 'width': 1, 'height': 1, 'scale': 1},
-            })
-            image = Image.open(io.BytesIO(base64.b64decode(shot['data']))).convert('RGB')
-            samples.append(image.getpixel((0, 0)))
+        }})()"""
+        for _attempt in range(5):
+            box = self.js(read_box)
+            x = int(box['x'] + box['width'] * fraction)
+            y = int(box['y'] + (box['height'] / 2 if height is None else height))
+            samples = []
+            for _ in range(3):
+                shot = self.browser._websocket_request('Page.captureScreenshot', params={
+                    'format': 'png',
+                    'clip': {'x': x, 'y': y, 'width': 1, 'height': 1, 'scale': 1},
+                })
+                image = Image.open(io.BytesIO(base64.b64decode(shot['data']))).convert('RGB')
+                samples.append(image.getpixel((0, 0)))
+            after = self.js(
+                f"(() => {{ const r = document.querySelector({json.dumps(selector)})"
+                ".getBoundingClientRect(); return {x: r.x + scrollX, y: r.y + scrollY}; })()"
+            )
+            if abs(after['x'] - box['x']) < 1 and abs(after['y'] - box['y']) < 1:
+                break
         red, green, blue = max(set(samples), key=samples.count)
         return f'rgb({red}, {green}, {blue})'
 

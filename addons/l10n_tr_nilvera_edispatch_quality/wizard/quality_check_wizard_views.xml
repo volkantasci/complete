@@ -1,0 +1,58 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_quality_check_wizard_form_tr_unit_count">
+        <field name="name" eval="'complete.tr.edispatch.quality.check.wizard.form'"/>
+        <field name="model" eval="'quality.check.wizard'"/>
+        <field ref="quality_control.view_quality_check_wizard_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="after" expr="//field[@name='test_type']">
+                <field invisible="1" name="quality_state"/>
+            </xpath>
+            <xpath position="before" expr="//field[@name='additional_note']/ancestor::group[1]">
+                <field
+                    readonly="quality_state != 'none'"
+                    invisible="test_type != 'unit_count'"
+                    nolabel="1"
+                    name="l10n_tr_count_line_ids"
+                >
+                    <list delete="0" create="0" editable="bottom">
+                        <field column_invisible="1" name="response_line_id"/>
+                        <field readonly="1" name="product_id"/>
+                        <field readonly="1" name="product_uom_qty"/>
+                        <field
+                            groups="uom.group_uom"
+                            widget="many2one_uom"
+                            readonly="1"
+                            name="uom_id"
+                        />
+                        <field name="received_qty"/>
+                        <field readonly="1" name="accepted_qty"/>
+                        <field name="rejected_qty"/>
+                        <field required="rejected_qty &gt; 0" name="rejection_reason"/>
+                        <field name="missing_qty"/>
+                        <field name="excess_qty"/>
+                    </list>
+                </field>
+            </xpath>
+            <xpath position="after" expr="//footer/button[@name='do_fail']">
+                <button
+                    invisible="quality_state != 'none' or test_type != 'unit_count'"
+                    data-hotkey="w"
+                    class="btn-success"
+                    string="Pass"
+                    type="object"
+                    name="do_pass"
+                />
+                <button
+                    invisible="quality_state != 'none' or test_type != 'unit_count'"
+                    data-hotkey="k"
+                    class="btn-danger"
+                    string="Fail"
+                    type="object"
+                    name="do_fail"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

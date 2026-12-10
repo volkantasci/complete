@@ -1,7 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-planning_role_user,Planning Role: users read,complete.planning.role,group_planning_user,r,
-planning_role_manager,Planning Role: managers,complete.planning.role,group_planning_manager,crud,
-planning_role_company,Planning Role: own or shared company,complete.planning.role,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
-planning_slot_user,Planning Shift: users read published,complete.planning.slot,group_planning_user,r,"[('state', '=', 'published')]"
-planning_slot_manager,Planning Shift: managers,complete.planning.slot,group_planning_manager,crud,
-planning_slot_company,Planning Shift: own companies,complete.planning.slot,,crud,"[('company_id', 'in', company_ids)]"

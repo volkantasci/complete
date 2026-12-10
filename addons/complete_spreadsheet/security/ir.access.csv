@@ -1,4 +1,0 @@
-id,name,model_id,group_id/id,operation,domain
-access_complete_spreadsheet_folder_user,complete.spreadsheet.folder user,complete.spreadsheet.folder,base.group_user,crud,
-access_complete_spreadsheet_user,complete.spreadsheet user,complete.spreadsheet,base.group_user,crud,
-complete_spreadsheet_company_rule,complete.spreadsheet multi-company,complete.spreadsheet,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

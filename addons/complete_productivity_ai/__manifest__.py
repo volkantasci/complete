@@ -12,7 +12,7 @@
         "complete_ai_gateway",
         "dms",
         "document_page",
-        "complete_sign",
+        "sign",
     ],
     "data": [
         "views/productivity_ai_views.xml",

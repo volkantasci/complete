@@ -1,0 +1,51 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_picking_form_tr_edispatch_response">
+        <field name="name" eval="'complete.tr.edispatch.stock.picking.form.response'"/>
+        <field name="model" eval="'stock.picking'"/>
+        <field ref="l10n_tr_nilvera_edispatch.view_picking_form_inherit_l10n_tr_nilvera_edispatch" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//header">
+                <button
+                    invisible="not l10n_tr_nilvera_response_ready"
+                    string="Send Dispatch Response"
+                    class="btn-primary"
+                    type="object"
+                    name="action_l10n_tr_send_dispatch_response"
+                />
+            </xpath>
+            <xpath position="after" expr="//div[@name='nilvera_div']">
+                <field invisible="1" name="l10n_tr_nilvera_response_ready"/>
+                <label
+                    invisible="country_code != 'TR' or (picking_type_code == 'incoming' and l10n_tr_nilvera_response_status == 'not_sent') or (picking_type_code != 'incoming' and l10n_tr_nilvera_send_status != 'succeed')"
+                    for="l10n_tr_nilvera_response_status"
+                />
+                <div
+                    invisible="country_code != 'TR' or (picking_type_code == 'incoming' and l10n_tr_nilvera_response_status == 'not_sent') or (picking_type_code != 'incoming' and l10n_tr_nilvera_send_status != 'succeed')"
+                    class="o_row o_align_center"
+                    name="nilvera_response_div"
+                >
+                    <div class="d-flex align-items-center gap-2">
+                        <field class="w-auto" name="l10n_tr_nilvera_response_status"/>
+                        <button
+                            icon="refresh"
+                            title="Synchronize with Nilvera"
+                            invisible="l10n_tr_nilvera_response_status in ('accepted', 'accepted_automatically', 'rejected')"
+                            class="o_icon_button text-primary"
+                            type="object"
+                            name="action_l10n_tr_nilvera_get_response_status"
+                        />
+                    </div>
+                </div>
+            </xpath>
+            <xpath position="after" expr="//field[@name='l10n_tr_nilvera_edispatch_xml_id']">
+                <field
+                    invisible="not l10n_tr_nilvera_response_serial"
+                    readonly="1"
+                    name="l10n_tr_nilvera_response_serial"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
