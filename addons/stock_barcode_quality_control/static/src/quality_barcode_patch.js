@@ -5,104 +5,130 @@
 import { patch } from "@web/core/utils/patch";
 import { StockBarcodeClientAction } from "@stock_barcode/js/barcode_client_action";
 
+function buildBarcodeCallOptions() {
+    const ctx = {};
+    ctx.barcode_view = true;
+    return { context: ctx };
+}
+
+const QUALITY_ENDPOINTS = Object.freeze({
+    batchPending: "action_open_quality_check_wizard",
+    manualCheck: "action_open_on_demand_quality_check",
+    singlePending: "check_quality",
+});
+
+const TERMINAL_CHECK_STATES = new Set(["pass", "fail"]);
+
+const MESSAGES = Object.freeze({
+    allCompleted: "Every quality check has already been completed.",
+    manualFailed: "Unable to start an on-demand check.",
+    pendingFailed: "Unable to open quality checks.",
+});
+
+function hasPendingChecks(controller) {
+    const header = controller.state && controller.state.picking;
+    return Boolean(header && header.quality_check_todo);
+}
+
+function isInteractiveOperation(controller) {
+    return Boolean(!controller.isInventory && !controller.isClosedTransfer);
+}
+
+function canStartManualInspection(controller) {
+    const groups = controller.state && controller.state.groups;
+    return Boolean(
+        isInteractiveOperation(controller) &&
+            !controller.isBatch &&
+            controller.resId &&
+            groups &&
+            groups.group_user_regular
+    );
+}
+
+function extractRpcErrorMessage(error, fallbackText) {
+    const serverPayload = error && error.data;
+    return (serverPayload && serverPayload.message) || fallbackText;
+}
+
+async function refreshEvaluatedLines(controller) {
+    await controller.reloadData();
+    const currentLines = (controller.state && controller.state.lines) || [];
+    for (const entry of currentLines) {
+        if (TERMINAL_CHECK_STATES.has(entry.check_state)) {
+            entry.demand = entry.qty_done;
+        }
+    }
+}
+
+async function openInspectionAction(controller, rpcEndpoint, fallbackError, emptyInfo) {
+    try {
+        const result = await controller.orm.call(
+            controller.modelName,
+            rpcEndpoint,
+            [[controller.resId]],
+            buildBarcodeCallOptions()
+        );
+        if (result && typeof result === "object") {
+            await controller.action.doAction(result, {
+                onClose: () => refreshEvaluatedLines(controller),
+            });
+            return;
+        }
+        if (emptyInfo) {
+            controller.notification.add(emptyInfo, { type: "info" });
+            await refreshEvaluatedLines(controller);
+        }
+    } catch (error) {
+        controller.notifyError(extractRpcErrorMessage(error, fallbackError));
+    }
+}
+
 patch(StockBarcodeClientAction.prototype, {
     get displayQualityChecksButton() {
         return Boolean(
-            !this.isInventory &&
-                !this.isClosedTransfer &&
-                !this.isInByProductsMode &&
-                this.state.picking &&
-                this.state.picking.quality_check_todo
+            isInteractiveOperation(this) && !this.isInByProductsMode && hasPendingChecks(this)
         );
     },
 
-    get highlightValidateButton() {
-        if (this.state.picking && this.state.picking.quality_check_todo) {
-            return false;
-        }
-        return super.highlightValidateButton;
-    },
+    get highlightValidateButton() { return hasPendingChecks(this) ? false : super.highlightValidateButton; },
 
     get displayOnDemandQualityButton() {
-        return Boolean(
-            !this.isInventory &&
-                !this.isBatch &&
-                this.resId &&
-                !this.isClosedTransfer &&
-                this.state.groups &&
-                this.state.groups.group_user_regular
-        );
+        return canStartManualInspection(this);
     },
 
     get qualityCheckRpcMethod() {
-        return this.isBatch ? "action_open_quality_check_wizard" : "check_quality";
+        return this.isBatch ? QUALITY_ENDPOINTS.batchPending : QUALITY_ENDPOINTS.singlePending;
     },
 
     async syncLinesAfterQualityCheck() {
-        await this.reloadData();
-        for (const row of this.state.lines) {
-            if (row.check_state === "pass" || row.check_state === "fail") {
-                row.demand = row.qty_done;
-            }
-        }
+        await refreshEvaluatedLines(this);
     },
 
     async onActionWizardClosed() {
-        await this.syncLinesAfterQualityCheck();
+        await refreshEvaluatedLines(this);
     },
 
-    async checkQuality() {
+    checkQuality: async function runPendingQualityChecks() {
         if (!this.resId) {
             return;
         }
-        try {
-            const outcome = await this.orm.call(
-                this.modelName,
-                this.qualityCheckRpcMethod,
-                [[this.resId]],
-                { context: { barcode_view: true } }
-            );
-            if (outcome && typeof outcome === "object") {
-                await this.action.doAction(outcome, {
-                    onClose: async () => {
-                        await this.syncLinesAfterQualityCheck();
-                    },
-                });
-                return;
-            }
-            this.notification.add("Every quality check has already been completed.", {
-                type: "info",
-            });
-            await this.syncLinesAfterQualityCheck();
-        } catch (err) {
-            this.notifyError(
-                (err && err.data && err.data.message) || "Unable to open quality checks."
-            );
-        }
+        await openInspectionAction(
+            this,
+            this.qualityCheckRpcMethod,
+            MESSAGES.pendingFailed,
+            MESSAGES.allCompleted
+        );
     },
 
-    async onDemandQualityCheck() {
+    onDemandQualityCheck: async function runManualQualityCheck() {
         if (!this.resId || this.isBatch) {
             return;
         }
-        try {
-            const outcome = await this.orm.call(
-                this.modelName,
-                "action_open_on_demand_quality_check",
-                [[this.resId]],
-                { context: { barcode_view: true } }
-            );
-            if (outcome && typeof outcome === "object") {
-                await this.action.doAction(outcome, {
-                    onClose: async () => {
-                        await this.syncLinesAfterQualityCheck();
-                    },
-                });
-            }
-        } catch (err) {
-            this.notifyError(
-                (err && err.data && err.data.message) || "Unable to start an on-demand check."
-            );
-        }
+        await openInspectionAction(
+            this,
+            QUALITY_ENDPOINTS.manualCheck,
+            MESSAGES.manualFailed,
+            null
+        );
     },
 });
