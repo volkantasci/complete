@@ -290,6 +290,8 @@ class QualityWoAlertTeam(models.Model):
         domain.extend(
             [
                 ("workorder_id", "=", False),
+                "|",
+                ("point_id", "=", False),
                 ("point_id.operation_id", "=", False),
                 ("test_type", "not in", list(_NON_QA_STEP_TYPES)),
             ]
