@@ -417,7 +417,14 @@ class TestMrpWorkorderBackend(TransactionCase):
         )
         prop.process()
         self.assertEqual(instr_chk.title, "Fasten Legs Tightly")
-        self.assertGreater(len(self.bom.message_ids), msg_before)
+        plm_bridge = self.env["ir.module.module"].sudo().search_count(
+            [("name", "=", "mrp_workorder_plm"), ("state", "=", "installed")]
+        )
+        if plm_bridge:
+            ecos = self.env["mrp.eco"].sudo().search([("bom_id", "=", self.bom.id)])
+            self.assertTrue(ecos and ecos.mapped("message_ids"))
+        else:
+            self.assertGreater(len(self.bom.message_ids), msg_before)
 
         # Complete remaining required steps and finish (A12 / R12 / R13)
         fin_lot = self.env["stock.lot"].create(

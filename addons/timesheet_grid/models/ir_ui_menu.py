@@ -8,7 +8,7 @@ class IrUiMenu(models.Model):
 
     def _load_menus_blacklist(self):
         res = super()._load_menus_blacklist()
-        company = self.env.company
+        company = self.env.sudo().company
         uom_day = self.env.ref("uom.product_uom_day", raise_if_not_found=False)
         is_days = bool(uom_day and company.timesheet_encode_uom_id == uom_day)
         has_assistant = self.env.user.has_group("timesheet_grid.group_timesheet_assistant")
