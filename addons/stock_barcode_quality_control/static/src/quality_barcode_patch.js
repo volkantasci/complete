@@ -60,6 +60,21 @@ async function refreshEvaluatedLines(controller) {
     }
 }
 
+function normalizeWindowAction(payload) {
+    if (payload.type !== "ir.actions.act_window" || Array.isArray(payload.views)) {
+        return payload;
+    }
+    const modeTokens = String(payload.view_mode || "form")
+        .split(",")
+        .map((entry) => entry.trim())
+        .filter(Boolean);
+    const firstId = Array.isArray(payload.view_id)
+        ? payload.view_id[0]
+        : payload.view_id || false;
+    const viewPairs = modeTokens.map((mode, index) => [index === 0 ? firstId : false, mode]);
+    return { ...payload, views: viewPairs.length ? viewPairs : [[false, "form"]] };
+}
+
 async function openInspectionAction(controller, rpcEndpoint, fallbackError, emptyInfo) {
     try {
         const result = await controller.orm.call(
@@ -69,7 +84,7 @@ async function openInspectionAction(controller, rpcEndpoint, fallbackError, empt
             buildBarcodeCallOptions()
         );
         if (result && typeof result === "object") {
-            await controller.action.doAction(result, {
+            await controller.action.doAction(normalizeWindowAction(result), {
                 onClose: () => refreshEvaluatedLines(controller),
             });
             return;
