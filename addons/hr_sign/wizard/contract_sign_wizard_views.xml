@@ -1,0 +1,97 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_hr_contract_sign" model="ir.ui.view">
+        <field name="name">complete.hr.contract.sign.document.wizard.form</field>
+        <field name="model">hr.contract.sign.document.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Signature Request">
+                <field name="version_id" invisible="1"/>
+                <field name="possible_template_ids" invisible="1"/>
+                <field name="sign_template_responsible_ids" invisible="1"/>
+                <field name="has_both_template" invisible="1"/>
+                <field name="is_single_signer" invisible="1"/>
+                <field name="show_sign_now" invisible="1"/>
+                <div
+                    class="alert alert-warning d-flex align-items-center justify-content-between gap-2"
+                    role="alert"
+                    invisible="not template_warning"
+                >
+                    <field name="template_warning" readonly="1" nolabel="1"/>
+                    <button
+                        name="action_upload_template_redirect"
+                        type="object"
+                        string="Upload PDF"
+                        class="btn btn-secondary btn-sm flex-shrink-0"
+                    />
+                </div>
+                <group>
+                    <field
+                        name="sign_template_ids"
+                        widget="many2many_tags"
+                        options="{'no_create': True}"
+                        placeholder="Select templates..."
+                    />
+                    <field
+                        name="employee_ids"
+                        widget="many2many_avatar_employee"
+                    />
+                    <label for="mail_to" string="Email"/>
+                    <div>
+                        <field name="mail_to" widget="radio" options="{'horizontal': true}" nolabel="1"/>
+                        <div class="text-muted small mt-1" invisible="not mail_displayed">
+                            <field name="mail_displayed" readonly="1" nolabel="1"/>
+                        </div>
+                    </div>
+                </group>
+                <group string="Sign Request Options" invisible="not sign_template_ids">
+                    <field
+                        name="signing_employee"
+                        widget="radio"
+                        options="{'horizontal': true}"
+                        invisible="not is_single_signer"
+                    />
+                    <field
+                        name="employee_role_id"
+                        options="{'no_create': True, 'no_open': True}"
+                        invisible="not has_both_template"
+                        required="has_both_template"
+                    />
+                    <field
+                        name="responsible_id"
+                        widget="many2one_avatar_user"
+                        invisible="not has_both_template and signing_employee != 'hr_responsible'"
+                        required="has_both_template or signing_employee == 'hr_responsible'"
+                    />
+                    <field
+                        name="cc_partner_ids"
+                        widget="many2many_tags"
+                        placeholder="Add contacts to copy..."
+                    />
+                </group>
+                <group string="Mail Options" invisible="show_sign_now">
+                    <field name="subject" placeholder="Signature Request subject..."/>
+                    <field name="message" placeholder="Write a message for the signers..."/>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                </group>
+                <footer>
+                    <button
+                        name="sign_now"
+                        type="object"
+                        string="Sign Now"
+                        class="btn-primary"
+                        invisible="not show_sign_now"
+                    />
+                    <button
+                        name="validate_signature"
+                        type="object"
+                        string="Send"
+                        class="btn-primary"
+                        invisible="show_sign_now"
+                    />
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

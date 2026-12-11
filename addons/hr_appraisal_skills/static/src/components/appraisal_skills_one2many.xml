@@ -1,0 +1,52 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="hr_appraisal_skills.AppraisalSkillsListRenderer"
+        t-inherit="web.ListRenderer"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//table" position="attributes">
+            <attribute
+                name="t-attf-class"
+                add="mb-2 o_appraisal_skills_table o_skill_table {{ !this.isEditable ? 'cursor-default' : '' }} {{ !this.hasSkillRows ? 'd-none' : '' }}"
+                separator=" "
+            />
+        </xpath>
+        <xpath expr="//table" position="after">
+            <div t-if="this.hasSkillRows and this.isEditable" class="ms-3 mt-2 mb-3">
+                <button
+                    type="button"
+                    class="btn btn-secondary o_appraisal_add_skills_btn"
+                    t-on-click="this.onAddNewSkillClick"
+                >
+                    Add new skills
+                </button>
+            </div>
+            <t t-if="!this.hasSkillRows">
+                <div t-if="!this.anySkills" class="o_appraisal_skills_empty text-muted py-3">
+                    <p class="mb-2">No skill types have been set up yet.</p>
+                    <button
+                        t-if="this.canConfigureSkillLibrary"
+                        type="button"
+                        class="btn btn-secondary"
+                        t-on-click="this.skillTypesAction"
+                    >
+                        Create Skills
+                    </button>
+                </div>
+                <div t-else="" class="o_appraisal_skills_empty text-muted fst-italic py-3">
+                    <p class="mb-2">Record employee skills to track progress against role expectations.</p>
+                    <button
+                        t-if="this.isEditable"
+                        type="button"
+                        class="btn btn-secondary fst-normal"
+                        t-on-click="this.onAddNewSkillClick"
+                    >
+                        Add new skills
+                    </button>
+                </div>
+            </t>
+        </xpath>
+    </t>
+</templates>

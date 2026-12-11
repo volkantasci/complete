@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_appraisal_skill_officer,Appraisal Skill Officer,hr.appraisal.skill,hr_appraisal.group_hr_appraisal_user,crud,
+access_appraisal_skill_user_read,Appraisal Skill Employee Read,hr.appraisal.skill,base.group_user,r,"['|', ('appraisal_id.manager_ids.user_id', 'in', [user.id]), '&', ('appraisal_id.employee_id.user_id', '=', user.id), ('appraisal_id.state', '=', '3_done')]"
+access_appraisal_skill_manager_write,Appraisal Skill Manager Write,hr.appraisal.skill,base.group_user,cud,"[('appraisal_id.manager_ids.user_id', 'in', [user.id]), ('appraisal_id.employee_id.user_id', '!=', user.id)]"
+access_appraisal_goal_skill_officer,Appraisal Goal Skill Officer,hr.appraisal.goal.skill,hr_appraisal.group_hr_appraisal_user,crud,
+access_appraisal_goal_skill_read,Appraisal Goal Skill Read,hr.appraisal.goal.skill,base.group_user,r,
+access_appraisal_goal_skill_manage_cu,Appraisal Goal Skill Create Write,hr.appraisal.goal.skill,base.group_user,cu,"['|', '|', ('goal_id.employee_ids.user_id', 'in', [user.id]), ('goal_id.manager_ids.user_id', 'in', [user.id]), ('goal_id.employee_ids.parent_id.user_id', 'in', [user.id])]"
+access_appraisal_goal_skill_manage_d,Appraisal Goal Skill Delete,hr.appraisal.goal.skill,base.group_user,d,"['|', '|', ('goal_id.employee_ids.user_id', 'in', [user.id]), ('goal_id.manager_ids.user_id', 'in', [user.id]), ('goal_id.employee_ids.parent_id.user_id', 'in', [user.id])]"
+access_appraisal_skill_evolution_hr,Appraisal Skill Evolution Report HR Read,hr.appraisal.skill.evolution.report,hr.group_hr_user,r,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

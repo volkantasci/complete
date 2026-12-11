@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="appraisal_skills_update_template">
+        <div class="o_appraisal_skills_log">
+            <p class="mb-2 fw-semibold">
+                Employee skills synchronized after completing this appraisal:
+            </p>
+            <t t-if="updated_entries">
+                <p class="mb-1 fw-medium">Updated skills</p>
+                <ul class="mb-2">
+                    <li t-foreach="updated_entries" t-as="entry">
+                        <strong t-out="entry['skill']"/>:
+                        <t t-out="entry['old_level']"/> → <t t-out="entry['new_level']"/>
+                        <span t-if="entry['justification']" class="text-muted">
+                            — <t t-out="entry['justification']"/>
+                        </span>
+                    </li>
+                </ul>
+            </t>
+            <t t-if="added_entries">
+                <p class="mb-1 fw-medium">Added skills</p>
+                <ul class="mb-2">
+                    <li t-foreach="added_entries" t-as="entry">
+                        <strong t-out="entry['skill']"/> (<t t-out="entry['new_level']"/>)
+                        <span t-if="entry['justification']" class="text-muted">
+                            — <t t-out="entry['justification']"/>
+                        </span>
+                    </li>
+                </ul>
+            </t>
+            <t t-if="removed_entries">
+                <p class="mb-1 fw-medium">Removed skills</p>
+                <ul class="mb-0">
+                    <li t-foreach="removed_entries" t-as="entry">
+                        <strong t-out="entry['skill']"/>
+                        <span t-if="entry['old_level']" class="text-muted">
+                            (previously <t t-out="entry['old_level']"/>)
+                        </span>
+                    </li>
+                </ul>
+            </t>
+        </div>
+    </template>
+</odoo>

@@ -165,7 +165,7 @@ class HubSignRequest(models.Model):
         attachments = super(
             HubSignRequest, self.with_context(no_document=False)
         )._generate_completed_documents()
-        if self.sudo().template_id.folder_id and attachments:
+        if self._check_create_documents() and attachments:
             attachments.with_context(no_document=False)._create_document()
             _grant_completed_sign_access(self)
         return attachments

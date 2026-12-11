@@ -121,6 +121,15 @@ COMPATIBILITY_NAMES = frozenset({
     "stock_barcode_product_expiry",  # slice 028b-wave-e3b-stock-barcode-bridges
     "stock_barcode_quality_control",  # slice 028b-wave-e3b-stock-barcode-bridges
     "stock_barcode_quality_mrp",  # slice 028b-wave-e3b-stock-barcode-bridges
+    "approvals_purchase",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "approvals_purchase_stock",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "hr_sign",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "hr_recruitment_sign",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "whatsapp_sign",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "documents_hr_sign",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "hr_appraisal_skills",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "hr_appraisal_survey",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "base_automation_hr",  # slice 029-wave-e4-sign-approvals-hr-bridges
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

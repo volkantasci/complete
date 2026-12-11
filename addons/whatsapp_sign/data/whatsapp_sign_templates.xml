@@ -1,0 +1,64 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="sign_request_whatsapp_template" model="whatsapp.template" forcecreate="0" context="{'wa_skip_var_sync': True}">
+            <field name="name">Sign Request</field>
+            <field name="template_name">sign_request_invitation</field>
+            <field name="model_id" ref="sign.model_sign_request_item"/>
+            <field name="phone_field">partner_id.phone</field>
+            <field name="template_type">utility</field>
+            <field name="lang_code">en</field>
+            <field name="body">Hello {{1}}, {{2}} invited you to review and sign "{{3}}".
+Open your personal signing link: {{4}}
+Note: {{5}}
+Please complete signing by {{6}}.
+Supporting files: {{7}}</field>
+            <field name="variable_ids" eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'display_name', 'demo_value': 'Jordan Taylor'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.create_uid.name', 'demo_value': 'Alex Morgan'}),
+                Command.create({'name': '{{3}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.reference', 'demo_value': 'Service Agreement.pdf'}),
+                Command.create({'name': '{{4}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_link', 'demo_value': 'https://example.org/sign/document/mail/1/token'}),
+                Command.create({'name': '{{5}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.raw_optional_message', 'demo_value': 'Please review section 2.'}),
+                Command.create({'name': '{{6}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.validity', 'demo_value': '2027-01-31'}),
+                Command.create({'name': '{{7}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'attachments_download_link', 'demo_value': 'https://example.org/sign/download/attachments/1/token'}),
+            ]"/>
+        </record>
+
+        <record id="sign_request_completion_whatsapp_template" model="whatsapp.template" forcecreate="0" context="{'wa_skip_var_sync': True}">
+            <field name="name">Sign Request Completion</field>
+            <field name="template_name">sign_request_completed_notice</field>
+            <field name="model_id" ref="sign.model_sign_request_item"/>
+            <field name="phone_field">partner_id.phone</field>
+            <field name="template_type">utility</field>
+            <field name="lang_code">en</field>
+            <field name="body">Hello {{1}}, all participants ({{2}}) have signed "{{3}}".
+View or download your finalized copy: {{4}}
+Supporting files: {{5}}</field>
+            <field name="variable_ids" eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'display_name', 'demo_value': 'Jordan Taylor'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.signers_name', 'demo_value': 'Jordan Taylor, Alex Morgan'}),
+                Command.create({'name': '{{3}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.reference', 'demo_value': 'Service Agreement.pdf'}),
+                Command.create({'name': '{{4}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'document_link', 'demo_value': 'https://example.org/sign/document/1/token'}),
+                Command.create({'name': '{{5}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'attachments_download_link', 'demo_value': 'https://example.org/sign/download/attachments/1/token'}),
+            ]"/>
+        </record>
+
+        <record id="sign_request_refusal_whatsapp_template" model="whatsapp.template" forcecreate="0" context="{'wa_skip_var_sync': True}">
+            <field name="name">Sign Request Refusal</field>
+            <field name="template_name">sign_request_refused_notice</field>
+            <field name="model_id" ref="sign.model_sign_request_item"/>
+            <field name="phone_field">partner_id.phone</field>
+            <field name="template_type">utility</field>
+            <field name="lang_code">en</field>
+            <field name="body">Hello {{1}}, "{{2}}" was declined by {{3}}.
+Stated reason: {{4}}</field>
+            <field name="variable_ids" eval="[
+                Command.create({'name': '{{1}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'display_name', 'demo_value': 'Jordan Taylor'}),
+                Command.create({'name': '{{2}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.reference', 'demo_value': 'Service Agreement.pdf'}),
+                Command.create({'name': '{{3}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.refuser_partner.name', 'demo_value': 'Alex Morgan'}),
+                Command.create({'name': '{{4}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'sign_request_id.refusal_reason', 'demo_value': 'Dates need revision'}),
+            ]"/>
+        </record>
+    </data>
+</odoo>

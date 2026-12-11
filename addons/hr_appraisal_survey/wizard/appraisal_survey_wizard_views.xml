@@ -1,0 +1,85 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_appraisal_ask_feedback_form" model="ir.ui.view">
+        <field name="name">complete.appraisal.ask.feedback.form</field>
+        <field name="model">appraisal.ask.feedback</field>
+        <field name="arch" type="xml">
+            <form string="Ask Feedback">
+                <field name="appraisal_id" invisible="1"/>
+                <field name="employee_id" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+                <field name="author_id" invisible="1"/>
+                <field name="template_id" invisible="1"/>
+                <field name="render_model" invisible="1"/>
+                <field name="allowed_survey_template_ids" invisible="1"/>
+                <group>
+                    <group>
+                        <field
+                            name="survey_template_id"
+                            options="{'no_create': True, 'no_open': True}"
+                        />
+                    </group>
+                    <group>
+                        <field name="deadline"/>
+                    </group>
+                </group>
+                <group>
+                    <field
+                        name="partner_ids"
+                        widget="many2many_tags_email"
+                        placeholder="Select colleagues to request feedback from..."
+                        context="{'res_partner_search_mode': 'employee'}"
+                    />
+                    <field name="subject" placeholder="Feedback request subject..."/>
+                </group>
+                <div class="mt-2">
+                    <label for="user_body" string="Optional comment" class="fw-medium mb-1"/>
+                    <field
+                        name="user_body"
+                        nolabel="1"
+                        placeholder="Add brief context or focus areas for the respondent..."
+                    />
+                </div>
+                <div class="mt-2">
+                    <field name="attachment_ids" widget="many2many_binary" string="Attach files"/>
+                </div>
+                <footer>
+                    <button
+                        name="action_send"
+                        type="object"
+                        string="Send"
+                        class="btn-primary"
+                    />
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_appraisal_select_survey_form" model="ir.ui.view">
+        <field name="name">complete.appraisal.select.survey.form</field>
+        <field name="model">appraisal.select.survey</field>
+        <field name="arch" type="xml">
+            <form string="Choose Survey">
+                <field name="survey_input_ids" invisible="1"/>
+                <field name="allowed_survey_template_ids" invisible="1"/>
+                <group>
+                    <field
+                        name="survey_template_id"
+                        options="{'no_create': True, 'no_open': True}"
+                    />
+                </group>
+                <footer>
+                    <button
+                        name="action_see_results"
+                        type="object"
+                        string="See results"
+                        class="btn-primary"
+                    />
+                    <button string="Discard" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

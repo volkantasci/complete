@@ -1,0 +1,230 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_appraisal_skills_view_form" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.skill.form</field>
+        <field name="model">hr.appraisal.skill</field>
+        <field name="arch" type="xml">
+            <form string="Appraisal Skill">
+                <field name="appraisal_id" invisible="1"/>
+                <field name="employee_id" invisible="1"/>
+                <field name="is_certification" invisible="1"/>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="skill_type_id" widget="radio" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field
+                                name="skill_id"
+                                options="{'no_create_edit': True}"
+                                domain="[('skill_type_id', '=', skill_type_id)]"
+                            />
+                            <field
+                                name="skill_level_id"
+                                options="{'no_create_edit': True}"
+                                domain="[('skill_type_id', '=', skill_type_id)]"
+                            />
+                            <field name="level_progress" widget="progressbar" readonly="1"/>
+                            <field name="justification" placeholder="Notes supporting this rating..."/>
+                            <field name="valid_from" invisible="not is_certification"/>
+                            <field name="valid_to" invisible="not is_certification"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_goal_skill_view_form" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.goal.skill.form</field>
+        <field name="model">hr.appraisal.goal.skill</field>
+        <field name="arch" type="xml">
+            <form string="Expected Skill">
+                <field name="goal_id" invisible="1"/>
+                <group>
+                    <field name="skill_type_id" options="{'no_create': True}"/>
+                    <field name="skill_id" domain="[('skill_type_id', '=', skill_type_id)]" options="{'no_create': True}"/>
+                    <field name="skill_level_id" domain="[('skill_type_id', '=', skill_type_id)]" options="{'no_create': True}"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_view_form_inherit_skills" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.form.inherit.skills</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='job_id']" position="after">
+                <field
+                    name="target_job_id"
+                    options="{'no_create': True}"
+                    readonly="state == '3_done' or not is_manager or employee_user_id == uid"
+                    invisible="state == '1_new' or (not is_manager and not target_job_id) or (employee_user_id == uid and state == '2_pending')"
+                />
+            </xpath>
+            <xpath expr="//page[@name='appraisal']" position="after">
+                <page
+                    name="page_skills"
+                    string="Skills"
+                    invisible="state == '1_new' or (employee_user_id == uid and state == '2_pending')"
+                >
+                    <field
+                        name="current_appraisal_skill_ids"
+                        widget="appraisal_skills_one2many"
+                        mode="list"
+                        nolabel="1"
+                        readonly="state == '3_done' or not is_manager or employee_user_id == uid"
+                        context="{'default_appraisal_id': id, 'default_employee_id': employee_id}"
+                    >
+                        <list string="Skills" class="o_appraisal_skills_list">
+                            <field name="skill_type_id" column_invisible="1"/>
+                            <field name="skill_type_name" column_invisible="1"/>
+                            <field name="is_certification" column_invisible="1"/>
+                            <field name="goal_ids" column_invisible="1"/>
+                            <field name="number_of_recommended_goals" column_invisible="1"/>
+                            <field name="skill_id" string="Skill"/>
+                            <field name="skill_level_id" string="Skill Level"/>
+                            <field name="level_progress" string="Current" widget="progressbar"/>
+                            <field
+                                name="target_job_skill_progress"
+                                string="Job Target"
+                                widget="percentage"
+                                class="fw-semibold o_appraisal_job_target"
+                                decoration-success="target_job_skill_progress &gt; 0 and level_progress &gt;= target_job_skill_progress * 100"
+                                decoration-danger="target_job_skill_progress &gt; 0 and level_progress &lt; target_job_skill_progress * 100"
+                                invisible="target_job_skill_progress == 0"
+                            />
+                            <field name="justification" string="Justification" class="text-wrap"/>
+                            <field name="valid_from" string="Valid From" optional="hide"/>
+                            <field name="valid_to" string="Valid To" optional="hide"/>
+                            <field
+                                name="goals_completion_percentage"
+                                string="Current Goals"
+                                widget="goal_progressbar"
+                            />
+                            <button
+                                name="action_open_recommend_goals"
+                                type="object"
+                                string="Recommend Goals"
+                                class="btn btn-link btn-sm p-0 text-nowrap o_recommend_goals_link"
+                                invisible="number_of_recommended_goals == 0"
+                            />
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_goal_view_form_inherit_skills" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.goal.form.inherit.skills</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field
+                    name="current_goal_skill_ids"
+                    string="Skills"
+                    widget="many2many_tags"
+                    options="{'color_field': 'color'}"
+                    readonly="1"
+                    invisible="not current_goal_skill_ids"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_goal_view_list_inherit_skills" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.goal.list.inherit.skills</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field
+                    name="current_goal_skill_ids"
+                    string="Skills"
+                    widget="many2many_tags"
+                    options="{'color_field': 'color'}"
+                    optional="hide"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_goal_view_search_inherit_skills" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.goal.search.inherit.skills</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="current_goal_skill_ids" string="Skills"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_goal_view_hierarchy_inherit_skills" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.goal.hierarchy.inherit.skills</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_hierarchy"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_appraisal_hierarchy_card')]" position="inside">
+                <div t-if="record.current_goal_skill_ids.raw_value.length" class="d-flex align-items-center gap-2 small flex-wrap">
+                    <span class="text-muted">Skills:</span>
+                    <field name="current_goal_skill_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_goal_template_view_form_inherit_skills" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.goal.template.form.inherit.skills</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='description']" position="after">
+                <page name="expected_skills" string="Expected Skills">
+                    <field name="current_goal_skill_ids" nolabel="1" context="{'default_goal_id': id}">
+                        <list editable="bottom">
+                            <field name="skill_type_id" options="{'no_create': True}"/>
+                            <field name="skill_id" domain="[('skill_type_id', '=', skill_type_id)]" options="{'no_create': True}"/>
+                            <field name="skill_level_id" domain="[('skill_type_id', '=', skill_type_id)]" options="{'no_create': True}"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_goal_template_view_list_inherit_skills" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.goal.template.list.inherit.skills</field>
+        <field name="model">hr.appraisal.goal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_template_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field
+                    name="current_goal_skill_ids"
+                    string="Recommended for"
+                    widget="many2many_tags"
+                    options="{'color_field': 'color'}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_skill_type_action_appraisal" model="ir.actions.act_window">
+        <field name="name">Skills</field>
+        <field name="res_model">hr.skill.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_appraisal_skills_config"
+        name="Skills"
+        parent="hr_appraisal.menu_hr_appraisal_configuration"
+        action="hr_skill_type_action_appraisal"
+        groups="hr_appraisal.group_hr_appraisal_user"
+        sequence="25"
+    />
+</odoo>

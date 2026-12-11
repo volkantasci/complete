@@ -1,0 +1,13 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_appraisal_skills.GoalProgressBarField">
+        <div
+            t-attf-class="o_goal_progressbar_trigger {{ this.isClickableGoalBar ? 'cursor-pointer' : '' }}"
+            t-on-click="this.onOpenLinkedGoals"
+            title="View matching employee goals"
+        >
+            <t t-call="web.ProgressBarField"/>
+        </div>
+    </t>
+</templates>

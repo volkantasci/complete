@@ -1,0 +1,101 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_employee_sign_view_form" model="ir.ui.view">
+        <field name="name">complete.hr.employee.form.inherit.sign</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="open_employee_sign_requests"
+                    type="object"
+                    class="oe_stat_button"
+                    groups="hr.group_hr_manager"
+                    invisible="sign_request_count == 0"
+                >
+                    <i data-icon="edit" class="oi oi-filled o_button_icon"/>
+                    <field name="sign_request_count" widget="statinfo" string="Signature Requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_employee_public_view_form" model="ir.ui.view">
+        <field name="name">complete.hr.employee.public.form.inherit.sign</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="open_employee_sign_requests"
+                    type="object"
+                    class="oe_stat_button"
+                    invisible="sign_request_count == 0 or user_id != uid"
+                >
+                    <i data-icon="edit" class="oi oi-filled o_button_icon"/>
+                    <field name="sign_request_count" widget="statinfo" string="Signature Requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mail_activity_plan_template_view_form" model="ir.ui.view">
+        <field name="name">complete.mail.activity.plan.template.form.inherit.hr.sign</field>
+        <field name="model">mail.activity.plan.template</field>
+        <field name="inherit_id" ref="mail.mail_activity_plan_template_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='activity_type_id']" position="after">
+                <field name="sign_activity_category" invisible="1"/>
+                <field name="sign_template_responsible_ids" invisible="1"/>
+                <field name="responsible_count" invisible="1"/>
+                <field name="default_sign_template_id" invisible="sign_activity_category != 'sign_request'"/>
+                <field
+                    name="employee_role_id"
+                    options="{'no_create': True, 'no_open': True}"
+                    invisible="responsible_count &lt; 2"
+                    required="responsible_count == 2"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sign_request_employee_view_kanban" model="ir.ui.view">
+        <field name="name">complete.sign.request.employee.kanban</field>
+        <field name="model">sign.request</field>
+        <field name="priority">95</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0" delete="0" default_group_by="state" records_draggable="0" groups_draggable="0">
+                <field name="reference"/>
+                <field name="state"/>
+                <field name="create_date"/>
+                <field name="create_uid"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex flex-column gap-2 p-2">
+                            <div class="fw-semibold text-truncate">
+                                <field name="reference"/>
+                            </div>
+                            <footer class="d-flex align-items-center justify-content-between pt-1 mt-auto">
+                                <span class="text-muted small">
+                                    <field name="create_date" widget="date"/>
+                                </span>
+                                <field name="create_uid" widget="many2one_avatar_user"/>
+                            </footer>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_signature_request_multi" model="ir.actions.server">
+        <field name="name">Signature Request</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">form,list,kanban</field>
+        <field name="group_ids" eval="[Command.set([ref('hr.group_hr_manager')])]"/>
+        <field name="state">code</field>
+        <field name="code">action = records._open_sign_document_wizard()</field>
+    </record>
+</odoo>

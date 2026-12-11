@@ -1,0 +1,333 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_appraisal_view_form_inherit_survey" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.form.inherit.survey</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="total_survey_count" invisible="1"/>
+                <field name="completed_survey_count" invisible="1"/>
+            </xpath>
+            <xpath expr="//header/button[@name='action_done']" position="replace">
+                <button
+                    name="action_done"
+                    type="object"
+                    string="Mark as Done"
+                    class="btn-primary"
+                    invisible="state != '2_pending' or not is_manager or employee_user_id == uid or total_survey_count == 0"
+                />
+                <button
+                    name="action_ask_feedback"
+                    type="object"
+                    string="Ask Feedback"
+                    class="btn-primary"
+                    invisible="state != '2_pending' or not is_manager or employee_user_id == uid or total_survey_count &gt; 0"
+                />
+                <button
+                    name="action_done"
+                    type="object"
+                    string="Mark as Done"
+                    class="btn-secondary"
+                    invisible="state != '2_pending' or not is_manager or employee_user_id == uid or total_survey_count &gt; 0"
+                />
+                <button
+                    name="action_ask_feedback"
+                    type="object"
+                    string="Ask Feedback"
+                    class="btn-secondary"
+                    invisible="state != '2_pending' or not is_manager or employee_user_id == uid or total_survey_count == 0"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_survey_inputs"
+                    type="object"
+                    class="oe_stat_button"
+                    invisible="not is_manager or employee_user_id == uid or total_survey_count == 0"
+                >
+                    <i data-icon="edit_square" class="oi o_button_icon" title="Feedbacks"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="completed_survey_count" nolabel="1"/> / <field name="total_survey_count" nolabel="1"/>
+                        </span>
+                        <span class="o_stat_text">Feedbacks</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="(//div[hasclass('o_appraisal_guidance')])[1]/div[1]" position="inside">
+                <t> You may also </t>
+                <button
+                    name="action_ask_feedback"
+                    type="object"
+                    string="ask feedback"
+                    class="btn btn-link p-0 border-0 align-baseline d-inline fw-medium"
+                />
+                <t> from colleagues.</t>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_view_list_inherit_survey" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.list.inherit.survey</field>
+        <field name="model">hr.appraisal</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='state']" position="after">
+                <field name="completed_survey_count" string="Completed Feedbacks" optional="hide"/>
+                <field name="total_survey_count" string="Requested Feedbacks" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_template_view_form_inherit_survey" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.template.form.inherit.survey</field>
+        <field name="model">hr.appraisal.template</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_template_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_ids']/parent::div" position="after">
+                <div class="d-flex align-items-center gap-2 mt-2">
+                    <span class="fw-medium small">360 Feedback</span>
+                    <field
+                        name="survey_template_ids"
+                        class="flex-grow-1"
+                        widget="many2many_tags"
+                        placeholder="All appraisal surveys"
+                        options="{'no_create': True}"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_template_view_list_inherit_survey" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.template.list.inherit.survey</field>
+        <field name="model">hr.appraisal.template</field>
+        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_template_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='department_ids']" position="after">
+                <field name="survey_template_ids" widget="many2many_tags" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Simplified Appraisal 360 Feedback Surveys Kanban & Form -->
+    <record id="survey_survey_view_kanban_appraisal" model="ir.ui.view">
+        <field name="name">complete.survey.survey.kanban.appraisal</field>
+        <field name="model">survey.survey</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <kanban class="o_survey_kanban" sample="1">
+                <field name="title"/>
+                <field name="active"/>
+                <field name="question_count"/>
+                <field name="answer_count"/>
+                <field name="answer_done_count"/>
+                <templates>
+                    <t t-name="menu">
+                        <a role="menuitem" type="open" class="dropdown-item">Edit</a>
+                        <a role="menuitem" type="archive" class="dropdown-item" t-if="record.active.raw_value">Archive</a>
+                        <a role="menuitem" type="unarchive" class="dropdown-item" t-if="!record.active.raw_value">Unarchive</a>
+                    </t>
+                    <t t-name="card" class="p-3 d-flex flex-column justify-content-between">
+                        <div>
+                            <a type="open" class="fw-bold fs-5 text-reset text-decoration-none d-block mb-1">
+                                <field name="title"/>
+                            </a>
+                            <div class="text-muted small text-wrap overflow-hidden">
+                                <field name="description"/>
+                            </div>
+                        </div>
+                        <footer class="d-flex align-items-center justify-content-between pt-3 mt-3 border-top small text-muted">
+                            <span>
+                                <strong class="text-body"><field name="question_count"/></strong> Questions
+                            </span>
+                            <span>
+                                <strong class="text-body"><field name="answer_done_count"/></strong> / <field name="answer_count"/> Completed
+                            </span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="survey_survey_view_form_appraisal" model="ir.ui.view">
+        <field name="name">complete.survey.survey.form.appraisal</field>
+        <field name="model">survey.survey</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <form string="360 Feedback Survey">
+                <field name="survey_type" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <header>
+                    <button
+                        name="action_test_survey"
+                        type="object"
+                        string="Test"
+                        class="btn-secondary"
+                    />
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button
+                            name="action_survey_user_input_completed"
+                            type="object"
+                            class="oe_stat_button"
+                            icon="fact_check"
+                            invisible="answer_count == 0"
+                        >
+                            <field name="answer_done_count" widget="statinfo" string="Completed"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title mb-3">
+                        <label for="title" string="Survey Title"/>
+                        <h1>
+                            <field name="title" placeholder="e.g. Peer Collaboration Review"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="user_id" widget="many2one_avatar_user"/>
+                            <field name="questions_layout"/>
+                        </group>
+                        <group>
+                            <field name="users_can_go_back"/>
+                            <field name="restrict_user_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="questions" string="Questions">
+                            <field
+                                name="question_and_page_ids"
+                                nolabel="1"
+                                mode="list"
+                                context="{'default_survey_id': id}"
+                            >
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="is_page" column_invisible="1"/>
+                                    <field name="title"/>
+                                    <field name="question_type"/>
+                                    <field name="constr_mandatory" string="Required"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="description" string="Description">
+                            <field name="description" nolabel="1" placeholder="Introduce the goal of this feedback form..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="survey_survey_action_appraisal" model="ir.actions.act_window">
+        <field name="name">360 Feedback</field>
+        <field name="res_model">survey.survey</field>
+        <field name="view_mode">kanban,list,activity,form</field>
+        <field
+            name="view_ids"
+            eval="[
+                Command.clear(),
+                Command.create({'view_mode': 'kanban', 'view_id': ref('survey_survey_view_kanban_appraisal')}),
+                Command.create({'view_mode': 'list', 'view_id': ref('survey.survey_survey_view_tree')}),
+                Command.create({'view_mode': 'activity'}),
+                Command.create({'view_mode': 'form', 'view_id': ref('survey_survey_view_form_appraisal')}),
+            ]"
+        />
+        <field name="domain">[('survey_type', '=', 'appraisal')]</field>
+        <field name="context">{'default_survey_type': 'appraisal', 'default_access_mode': 'token', 'default_is_attempts_limited': True, 'default_attempts_limit': 1, 'default_users_can_go_back': True}</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_appraisal_surveys"
+        name="360 Feedback"
+        parent="hr_appraisal.menu_hr_appraisal_configuration"
+        action="survey_survey_action_appraisal"
+        groups="hr_appraisal.group_hr_appraisal_manager"
+        sequence="28"
+    />
+
+    <record id="res_config_settings_view_form_appraisal_survey" model="ir.ui.view">
+        <field name="name">complete.res.config.settings.form.inherit.appraisal.survey</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_appraisal.res_config_settings_view_form_appraisal"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='appraisal_survey_360']" position="inside">
+                <div class="content-group mt-2">
+                    <button
+                        name="%(survey_survey_action_appraisal)d"
+                        type="action"
+                        string="360 Feedback Surveys"
+                        class="btn-link p-0"
+                        icon="arrow_forward"
+                    />
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Feedback Surveys Inputs List -->
+    <record id="hr_appraisal_survey_user_input_view_tree" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.survey.user.input.list</field>
+        <field name="model">survey.user_input</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Feedback Surveys" create="0">
+                <header>
+                    <button
+                        name="action_open_appraisal_survey_results"
+                        type="object"
+                        string="See results"
+                        class="btn-primary"
+                        display="always"
+                    />
+                    <button
+                        name="action_ask_feedback"
+                        type="object"
+                        string="Resend all"
+                        class="btn-secondary"
+                    />
+                    <button
+                        name="action_ask_feedback"
+                        type="object"
+                        string="Ask Feedback"
+                        class="btn-secondary"
+                        display="always"
+                        context="{'active_appraisal_id': context.get('active_appraisal_id')}"
+                    />
+                </header>
+                <field name="appraisal_id" column_invisible="1"/>
+                <field name="partner_id" string="Partner"/>
+                <field
+                    name="state"
+                    string="Status"
+                    widget="badge"
+                    decoration-info="state == 'new'"
+                    decoration-warning="state == 'in_progress'"
+                    decoration-success="state == 'done'"
+                />
+                <field name="deadline" string="Deadline"/>
+                <field name="survey_id" string="Survey"/>
+                <button
+                    name="action_open_survey_inputs"
+                    type="object"
+                    string="See Answers"
+                    class="btn btn-link btn-sm p-0"
+                    invisible="state != 'done'"
+                />
+                <button
+                    name="action_ask_feedback"
+                    type="object"
+                    string="Resend"
+                    class="btn btn-link btn-sm p-0"
+                    invisible="state == 'done'"
+                />
+            </list>
+        </field>
+    </record>
+</odoo>

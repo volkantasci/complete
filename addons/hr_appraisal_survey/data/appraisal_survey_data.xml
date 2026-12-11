@@ -1,0 +1,129 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="mt_360_feedback" model="mail.message.subtype">
+        <field name="name">360 Feedback</field>
+        <field name="res_model">hr.appraisal</field>
+        <field name="default" eval="False"/>
+        <field name="internal" eval="True"/>
+        <field name="description">Completed colleague 360 feedback questionnaire notification</field>
+    </record>
+
+    <data noupdate="1">
+        <record id="appraisal_360_feedback_template" model="survey.survey">
+            <field name="title">360 Feedback</field>
+            <field name="survey_type">appraisal</field>
+            <field name="access_mode">token</field>
+            <field name="is_attempts_limited" eval="True"/>
+            <field name="attempts_limit">1</field>
+            <field name="is_time_limited" eval="False"/>
+            <field name="scoring_type">no_scoring</field>
+            <field name="users_can_go_back" eval="True"/>
+            <field name="questions_layout">one_page</field>
+            <field name="description" type="html">
+                <p>Share concise, constructive observations about working with your colleague during this review cycle.</p>
+            </field>
+        </record>
+
+        <record id="q_360_page_collab" model="survey.question">
+            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field name="title">Collaboration &amp; Delivery</field>
+            <field name="is_page" eval="True"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="q_360_communication" model="survey.question">
+            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field name="title">How clearly and reliably does this colleague communicate across teams?</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="sequence">20</field>
+            <field name="suggested_answer_ids" eval="[
+                Command.create({'value': 'Consistently exceeds expectations', 'sequence': 1}),
+                Command.create({'value': 'Meets expectations reliably', 'sequence': 2}),
+                Command.create({'value': 'Developing consistency', 'sequence': 3}),
+                Command.create({'value': 'Needs focused attention', 'sequence': 4}),
+            ]"/>
+        </record>
+
+        <record id="q_360_strengths" model="survey.question">
+            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field name="title">Which strengths had the most positive effect on shared goals?</field>
+            <field name="question_type">text_box</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="q_360_growth" model="survey.question">
+            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field name="title">What single habit or skill would further increase their impact next cycle?</field>
+            <field name="question_type">text_box</field>
+            <field name="sequence">40</field>
+        </record>
+
+        <record id="appraisal_feedback_template" model="survey.survey">
+            <field name="title">Employee Appraisal Form</field>
+            <field name="survey_type">appraisal</field>
+            <field name="access_mode">token</field>
+            <field name="is_attempts_limited" eval="True"/>
+            <field name="attempts_limit">1</field>
+            <field name="is_time_limited" eval="False"/>
+            <field name="scoring_type">no_scoring</field>
+            <field name="users_can_go_back" eval="True"/>
+            <field name="questions_layout">one_page</field>
+            <field name="description" type="html">
+                <p>Structured review questionnaire capturing key outcomes, teamwork ratings, and upcoming priorities.</p>
+            </field>
+        </record>
+
+        <record id="q_emp_page_overview" model="survey.question">
+            <field name="survey_id" ref="appraisal_feedback_template"/>
+            <field name="title">Performance Overview</field>
+            <field name="is_page" eval="True"/>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="q_emp_execution" model="survey.question">
+            <field name="survey_id" ref="appraisal_feedback_template"/>
+            <field name="title">Overall ownership of planned deliverables</field>
+            <field name="question_type">simple_choice</field>
+            <field name="constr_mandatory" eval="True"/>
+            <field name="sequence">20</field>
+            <field name="suggested_answer_ids" eval="[
+                Command.create({'value': 'Outstanding', 'sequence': 1}),
+                Command.create({'value': 'Strong', 'sequence': 2}),
+                Command.create({'value': 'Satisfactory', 'sequence': 3}),
+                Command.create({'value': 'Below target', 'sequence': 4}),
+            ]"/>
+        </record>
+
+        <record id="q_emp_highlights" model="survey.question">
+            <field name="survey_id" ref="appraisal_feedback_template"/>
+            <field name="title">Notable milestones and suggestions for the upcoming period</field>
+            <field name="question_type">text_box</field>
+            <field name="sequence">30</field>
+        </record>
+
+        <record id="mail_template_appraisal_ask_feedback" model="mail.template">
+            <field name="name">Appraisal: Request 360 Feedback</field>
+            <field name="model_id" ref="survey.model_survey_user_input"/>
+            <field name="subject">Feedback request for {{ object.appraisal_id.employee_id.name or 'your colleague' }}</field>
+            <field name="body_html" type="html">
+                <div>
+                    <p>Hello <t t-out="object.partner_id.name or 'Colleague'"/>,</p>
+                    <p>
+                        <t t-out="object.requested_by.name or 'Your manager'"/> invited you to share
+                        confidential feedback for
+                        <strong t-out="object.appraisal_id.employee_id.name or 'a team member'"/>.
+                    </p>
+                    <p t-if="object.deadline">
+                        Please submit your responses before <strong t-out="object.deadline"/>.
+                    </p>
+                    <p>
+                        <a t-att-href="object.get_start_url()">Complete Feedback Survey</a>
+                    </p>
+                </div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+</odoo>

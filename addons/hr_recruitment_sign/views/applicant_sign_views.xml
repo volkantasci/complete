@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_applicant_sign_view_form" model="ir.ui.view">
+        <field name="name">complete.hr.applicant.form.inherit.sign</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="open_applicant_sign_requests"
+                    type="object"
+                    class="oe_stat_button"
+                    groups="sign.group_sign_user"
+                    invisible="sign_request_count == 0"
+                >
+                    <i data-icon="edit" class="oi oi-filled o_button_icon"/>
+                    <field name="sign_request_count" widget="statinfo" string="Signature Requests"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_signature_request_multi" model="ir.actions.server">
+        <field name="name">Signature Request</field>
+        <field name="model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_model_id" ref="hr_recruitment.model_hr_applicant"/>
+        <field name="binding_view_types">list</field>
+        <field
+            name="group_ids"
+            eval="[Command.set([ref('sign.group_sign_user'), ref('hr_recruitment.group_hr_recruitment_user')])]"
+        />
+        <field name="state">code</field>
+        <field name="code">action = env["ir.actions.actions"]._for_xml_id("hr_recruitment_sign.sign_recruitment_wizard_action")
+action["context"] = {"default_applicant_ids": [(6, 0, records.ids)]}
+action["views"] = [(env.ref("hr_recruitment_sign.hr_recruitment_sign_view").id, "form")]</field>
+    </record>
+</odoo>

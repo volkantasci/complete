@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_base_automation_form_resource" model="ir.ui.view">
+        <field name="name">complete.base.automation.form.employee.schedule</field>
+        <field name="model">base.automation</field>
+        <field name="inherit_id" ref="base_automation.view_base_automation_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='trg_date_calendar_id']" position="before">
+                <field
+                    name="trg_date_resource_field_id"
+                    class="oe_inline"
+                    placeholder="Select a user field..."
+                    invisible="not trg_date_id or trg_date_range_type != 'day'"
+                    options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

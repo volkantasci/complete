@@ -1,0 +1,78 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_whatsapp_sign" model="ir.ui.view">
+        <field name="name">complete.res.config.settings.form.inherit.whatsapp.sign</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sign.res_config_settings_view_form_sign"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='sign_settings']" position="inside">
+                <setting
+                    id="sign_whatsapp_setting"
+                    company_dependent="1"
+                    help="Deliver signature invitations, completion notices, and refusal updates through approved WhatsApp templates"
+                >
+                    <field name="sign_whatsapp_enabled"/>
+                    <div class="content-group mt-2" invisible="not sign_whatsapp_enabled">
+                        <div class="row mt-1 align-items-center g-2">
+                            <label for="sign_send_request_wa_template_id" class="col-lg-5 text-nowrap o_light_label"/>
+                            <field
+                                name="sign_send_request_wa_template_id"
+                                class="col-lg-7"
+                                required="sign_whatsapp_enabled"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                        <div class="row mt-1 align-items-center g-2">
+                            <label for="request_completion_wa_template_id" class="col-lg-5 text-nowrap o_light_label"/>
+                            <field
+                                name="request_completion_wa_template_id"
+                                class="col-lg-7"
+                                required="sign_whatsapp_enabled"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                        <div class="row mt-1 align-items-center g-2">
+                            <label for="request_refusal_wa_template_id" class="col-lg-5 text-nowrap o_light_label"/>
+                            <field
+                                name="request_refusal_wa_template_id"
+                                class="col-lg-7"
+                                required="sign_whatsapp_enabled"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                        <div class="mt-2">
+                            <button
+                                name="%(whatsapp.action_whatsapp_template)d"
+                                type="action"
+                                string="Manage Your Templates"
+                                class="btn-link p-0"
+                                icon="arrow_forward"
+                            />
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_sign_send_request_form_whatsapp" model="ir.ui.view">
+        <field name="name">complete.sign.send.request.form.inherit.whatsapp</field>
+        <field name="model">sign.send.request</field>
+        <field name="inherit_id" ref="sign.view_sign_send_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='activity_id']" position="after">
+                <field name="is_whatsapp_feature_enabled" invisible="1"/>
+            </xpath>
+            <xpath expr="//footer/button[@name='send_request'][1]" position="after">
+                <button
+                    name="send_via_whatsapp"
+                    type="object"
+                    string="Send via WhatsApp"
+                    class="btn-primary"
+                    invisible="not is_whatsapp_feature_enabled or sign_directly_without_mail or scheduled_date"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

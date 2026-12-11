@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_certificate_completion_whatsapp" inherit_id="sign.report_certificate_completion">
+        <xpath expr="//tbody/tr[@t-foreach='o.request_item_ids']/td[3]" position="replace">
+            <td>
+                <t t-if="o.send_channel == 'whatsapp'">
+                    <span>Phone Verification*</span>
+                    <div class="small text-muted">
+                        <t t-out="o._format_masked_signer_phone(ri)"/>
+                    </div>
+                </t>
+                <t t-else="">
+                    <span t-if="o.send_channel == 'shared'">Shared Link</span>
+                    <span t-else="">Email Verified</span>
+                    <div t-if="ri.sms_number" class="small text-muted">
+                        SMS: ******<t t-out="(ri.sms_number or '')[-4:]"/>
+                    </div>
+                </t>
+            </td>
+        </xpath>
+        <xpath expr="//tbody/tr[@t-foreach='o.request_item_ids']/ancestor::table[1]" position="after">
+            <p t-if="o.send_channel == 'whatsapp'" class="text-muted small mt-n3 mb-4">
+                * Signer links were delivered over WhatsApp to the masked phone numbers shown above,
+                indicating access control over the receiving phone line at signing time.
+            </p>
+        </xpath>
+    </template>
+</odoo>

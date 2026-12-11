@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="approval_category_data_rfq" model="approval.category">
+            <field name="name">Create RFQ's</field>
+            <field name="description">Request vendor quotes for purchasable items once approved</field>
+            <field name="sequence">80</field>
+            <field name="create_rfq">True</field>
+            <field name="has_product">required</field>
+            <field name="has_quantity">required</field>
+            <field name="has_location">optional</field>
+            <field name="automated_sequence">True</field>
+            <field name="sequence_code">APPR</field>
+        </record>
+    </data>
+
+    <template id="exception_approval_request_canceled">
+        <div>
+            <p class="mb-1">
+                Approval request
+                <a href="#" t-att-data-oe-model="'approval.request'" t-att-data-oe-id="approval_request.id">
+                    <t t-out="approval_request.display_name"/>
+                </a>
+                was canceled after this purchase order left draft state. Please review whether the
+                following lines still need to be fulfilled:
+            </p>
+            <ul class="mb-0">
+                <li t-foreach="affected_items" t-as="item">
+                    <t t-out="item[0]"/> — <t t-out="item[1]"/> <t t-out="item[2]"/>
+                </li>
+            </ul>
+        </div>
+    </template>
+</odoo>

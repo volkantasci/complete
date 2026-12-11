@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="approval_request_view_form_inherit_purchase_stock" model="ir.ui.view">
+        <field name="name">complete.approval.request.form.inherit.purchase.stock</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='location']" position="before">
+                <field name="hide_location" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='location']" position="attributes">
+                <attribute name="invisible">hide_location</attribute>
+                <attribute name="required">has_location == 'required' and not hide_location</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_line_ids']/list/field[@name='description']" position="after">
+                <field
+                    name="warehouse_id"
+                    groups="stock.group_stock_multi_warehouses"
+                    column_invisible="parent.has_location == 'no' or not parent.create_rfq"
+                    options="{'no_create': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="approval_product_line_view_list_inherit_purchase_stock" model="ir.ui.view">
+        <field name="name">complete.approval.product.line.list.inherit.purchase.stock</field>
+        <field name="model">approval.product.line</field>
+        <field name="inherit_id" ref="approvals.approval_product_line_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='description']" position="after">
+                <field
+                    name="warehouse_id"
+                    groups="stock.group_stock_multi_warehouses"
+                    options="{'no_create': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

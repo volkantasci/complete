@@ -92,7 +92,6 @@ class TestHubDocumentsAccount(HttpCase):
             self.assertEqual(state_map.get(mname), "installed", f"Expected {mname} installed")
         excluded = [
             "documents_hr_payroll",
-            "documents_hr_sign",
             "documents_hr_expense",
             "ai_documents",
         ]

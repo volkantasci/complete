@@ -1,0 +1,84 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_appraisal_skill_evolution_report_view_list" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.skill.evolution.report.list</field>
+        <field name="model">hr.appraisal.skill.evolution.report</field>
+        <field name="arch" type="xml">
+            <list string="Skills Evolution" create="0" edit="0" delete="0" sample="1">
+                <field name="date"/>
+                <field name="employee_id" widget="many2one_avatar_employee"/>
+                <field name="skill_type_id"/>
+                <field name="skill_id"/>
+                <field name="department_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="level_progress_average" string="Average Progress (%)" width="190px" avg="Average"/>
+                <field name="level_progress_count" string="Total Assessed" width="145px" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_skill_evolution_report_view_graph" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.skill.evolution.report.graph</field>
+        <field name="model">hr.appraisal.skill.evolution.report</field>
+        <field name="arch" type="xml">
+            <graph string="Skills Evolution" type="line" sample="1">
+                <field name="date" interval="month"/>
+                <field name="skill_id"/>
+                <field name="level_progress_average" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_skill_evolution_report_view_pivot" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.skill.evolution.report.pivot</field>
+        <field name="model">hr.appraisal.skill.evolution.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Skills Evolution" sample="1">
+                <field name="skill_type_id" type="row"/>
+                <field name="skill_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="level_progress_average" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_skill_evolution_report_view_search" model="ir.ui.view">
+        <field name="name">complete.hr.appraisal.skill.evolution.report.search</field>
+        <field name="model">hr.appraisal.skill.evolution.report</field>
+        <field name="arch" type="xml">
+            <search string="Skills Evolution">
+                <field name="employee_id"/>
+                <field name="skill_type_id"/>
+                <field name="skill_id"/>
+                <field name="department_id"/>
+                <filter name="filter_date" string="Date" date="date"/>
+                <group>
+                    <filter name="group_date_month" string="Date" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_skill_type" string="Skill Type" context="{'group_by': 'skill_type_id'}"/>
+                    <filter name="group_skill" string="Skill" context="{'group_by': 'skill_id'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_appraisal_skill_evolution_report_action" model="ir.actions.act_window">
+        <field name="name">Skills Evolution</field>
+        <field name="res_model">hr.appraisal.skill.evolution.report</field>
+        <field name="view_mode">list,graph,pivot</field>
+        <field name="search_view_id" ref="hr_appraisal_skill_evolution_report_view_search"/>
+        <field name="context">{'search_default_group_date_month': 1, 'search_default_group_skill_type': 2, 'search_default_group_skill': 3}</field>
+    </record>
+
+    <menuitem
+        id="menu_hr_appraisal_skill_evolution_report"
+        name="Skills Evolution"
+        parent="hr_appraisal.menu_hr_appraisal_reporting"
+        action="hr_appraisal_skill_evolution_report_action"
+        groups="hr.group_hr_user"
+        sequence="15"
+    />
+</odoo>

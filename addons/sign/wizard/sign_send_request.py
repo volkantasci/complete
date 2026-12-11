@@ -128,6 +128,11 @@ class SignSendRequest(models.TransientModel):
             rec.only_autofill_readonly = all_auto
             rec.display_download_button = bool(single_me and all_auto and has_stored_sig and items)
 
+    @api.model
+    def _get_default_signer(self, role=None, reference_doc=None):
+        """Extension hook allowing record-specific bridges to suggest a default signer partner."""
+        return False
+
     @api.onchange("template_id")
     def _onchange_template_id(self):
         tpl = self.template_id
@@ -143,8 +148,10 @@ class SignSendRequest(models.TransientModel):
         roles = tpl.sign_item_role_ids.sorted(key=lambda r: (r.sequence, r.id))
         lines = []
         for idx, role in enumerate(roles, start=1):
-            partner = role.assign_to or (
-                self.env.user.partner_id if self.sign_directly_without_mail else False
+            partner = (
+                role.assign_to
+                or (self.env.user.partner_id if self.sign_directly_without_mail else False)
+                or self._get_default_signer(role=role, reference_doc=self.reference_doc)
             )
             lines.append(
                 (
@@ -158,13 +165,20 @@ class SignSendRequest(models.TransientModel):
                 )
             )
         self.signer_ids = [(5, 0, 0)] + lines
-        if not roles and self.sign_directly_without_mail:
-            self.signer_id = self.env.user.partner_id
+        if not roles:
+            fallback = (
+                self.env.user.partner_id
+                if self.sign_directly_without_mail
+                else self._get_default_signer(reference_doc=self.reference_doc)
+            )
+            if fallback:
+                self.signer_id = fallback
 
     @api.model
     def default_get(self, fields_list):
         res = super().default_get(fields_list)
         tpl_id = res.get("template_id") or self._default_template_id()
+        ref_doc = res.get("reference_doc") or self.env.context.get("default_reference_doc")
         if tpl_id:
             tpl = self.env["sign.template"].browse(int(tpl_id)).exists()
             if tpl:
@@ -181,7 +195,11 @@ class SignSendRequest(models.TransientModel):
                 sign_now = bool(self.env.context.get("sign_directly_without_mail"))
                 lines = []
                 for idx, role in enumerate(roles, start=1):
-                    partner = role.assign_to or (self.env.user.partner_id if sign_now else False)
+                    partner = (
+                        role.assign_to
+                        or (self.env.user.partner_id if sign_now else False)
+                        or self._get_default_signer(role=role, reference_doc=ref_doc)
+                    )
                     lines.append(
                         (
                             0,
@@ -194,8 +212,18 @@ class SignSendRequest(models.TransientModel):
                         )
                     )
                 res["signer_ids"] = lines
-                if not roles and sign_now:
-                    res["signer_id"] = self.env.user.partner_id.id
+                if not roles:
+                    fallback = (
+                        self.env.user.partner_id
+                        if sign_now
+                        else self._get_default_signer(reference_doc=ref_doc)
+                    )
+                    if fallback:
+                        res["signer_id"] = fallback.id
+        elif "signer_id" in fields_list and not res.get("signer_id") and ref_doc:
+            fallback = self._get_default_signer(reference_doc=ref_doc)
+            if fallback:
+                res["signer_id"] = fallback.id
         return res
 
     def _validate_before_create(self):

@@ -1,0 +1,75 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="survey_fill_form_start_appraisal" inherit_id="survey.survey_fill_form_start">
+        <xpath expr="//h1" position="after">
+            <div t-if="answer and answer.appraisal_id" class="alert alert-info py-2 px-3 mb-3">
+                360 Feedback for
+                <strong t-out="answer.appraisal_id.employee_id.name"/>
+                <span t-if="answer.requested_by">
+                    — requested by <t t-out="answer.requested_by.name"/>
+                </span>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="survey_page_print_appraisal" inherit_id="survey.survey_page_print">
+        <xpath expr="//h1" position="after">
+            <div t-if="answer and answer.appraisal_id" class="text-muted small mb-2">
+                Appraisal of <strong t-out="answer.appraisal_id.employee_id.name"/>
+                <span t-if="answer.partner_id"> · Respondent: <t t-out="answer.partner_id.name"/></span>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="survey_button_form_view_appraisal" inherit_id="survey.survey_button_form_view">
+        <xpath expr="//div[hasclass('survey_button_form_view_hook')]" position="inside">
+            <a
+                t-if="survey and survey.survey_type == 'appraisal' and not env.user.has_group('survey.group_survey_user') and env.user.has_group('hr_appraisal.group_hr_appraisal_manager')"
+                class="alert-link ms-2"
+                t-attf-href="/odoo/action-hr_appraisal_survey.survey_survey_action_appraisal/{{survey.id}}"
+            >
+                <i class="oi oi-fw" data-icon="east"/>Back to 360 Feedback
+            </a>
+        </xpath>
+    </template>
+
+    <template id="survey_page_statistics_header_appraisal" inherit_id="survey.survey_page_statistics_header">
+        <xpath expr="//h1/parent::div" position="after">
+            <div t-if="appraisal" class="border rounded p-3 mt-3 bg-body-tertiary">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                    <div>
+                        Appraisal of
+                        <strong t-out="appraisal.employee_id.name"/>
+                        at the request of
+                        <strong t-out="appraisal_requestors"/>
+                        on
+                        <strong t-out="appraisal.date_close"/>
+                    </div>
+                    <a
+                        t-if="appraisal_back_url"
+                        t-att-href="appraisal_back_url"
+                        class="btn btn-sm btn-secondary d-print-none"
+                    >
+                        <i class="oi me-1" data-icon="arrow_back"/>Back to Appraisal
+                    </a>
+                </div>
+                <div t-if="appraisal_answers" class="small">
+                    <span class="text-muted me-2">Completed responses:</span>
+                    <t t-foreach="appraisal_answers" t-as="ans">
+                        <a
+                            t-att-href="ans.get_print_url()"
+                            target="_blank"
+                            class="badge rounded-pill text-bg-light border text-decoration-none me-1"
+                        >
+                            <t t-out="ans.partner_id.name or ans.email or 'Respondent'"/>
+                        </a>
+                    </t>
+                </div>
+                <div t-else="" class="small text-muted">
+                    No completed responses are available yet for this survey.
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

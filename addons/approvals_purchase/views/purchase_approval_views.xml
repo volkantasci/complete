@@ -1,0 +1,107 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="approval_category_view_form_inherit_purchase" model="ir.ui.view">
+        <field name="name">complete.approval.category.form.inherit.purchase</field>
+        <field name="model">approval.category</field>
+        <field name="inherit_id" ref="approvals.approval_category_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='description']" position="after">
+                <field name="create_rfq"/>
+            </xpath>
+            <xpath expr="//field[@name='has_product']" position="attributes">
+                <attribute name="readonly">create_rfq</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='has_quantity']" position="attributes">
+                <attribute name="readonly">create_rfq</attribute>
+                <attribute name="force_save">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="approval_request_view_form_inherit_purchase" model="ir.ui.view">
+        <field name="name">complete.approval.request.form.inherit.purchase</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="create_rfq" invisible="1"/>
+                <field name="purchase_order_count" invisible="1" groups="purchase.group_purchase_user"/>
+            </xpath>
+            <xpath expr="//header//widget[@name='approvals_attach_document']" position="after">
+                <button
+                    name="%(approvals.action_report_approval_request)d"
+                    type="action"
+                    string="Print"
+                    class="btn-secondary o_approvals_print_btn"
+                    invisible="not create_rfq or request_status != 'approved'"
+                />
+                <button
+                    name="action_create_purchase_orders"
+                    type="object"
+                    string="Create RFQ's"
+                    class="btn-primary o_approvals_create_rfq_btn"
+                    groups="purchase.group_purchase_user"
+                    invisible="not create_rfq or request_status != 'approved' or purchase_order_count &gt; 0"
+                />
+            </xpath>
+            <xpath expr="//div[@name='button_box']//button[@name='action_get_attachment_view']" position="after">
+                <button
+                    name="action_open_purchase_orders"
+                    type="object"
+                    class="oe_stat_button o_approvals_po_stat"
+                    groups="purchase.group_purchase_user"
+                    invisible="purchase_order_count == 0"
+                >
+                    <i data-icon="credit_card" class="oi o_button_icon"/>
+                    <field name="purchase_order_count" widget="statinfo" string="Purchase Orders"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='product_line_ids']" position="attributes">
+                <attribute name="context">{'default_company_id': company_id, 'default_category_id': category_id, 'approval_create_rfq': create_rfq}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_line_ids']/list" position="attributes">
+                <attribute name="decoration-danger">has_no_seller</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_line_ids']/list/field[@name='product_id']" position="before">
+                <field name="has_no_seller" column_invisible="1"/>
+                <field name="product_template_id" column_invisible="1"/>
+                <field name="po_uom_qty" column_invisible="1"/>
+                <field name="purchase_order_line_id" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='product_line_ids']/list/field[@name='product_uom_id']" position="after">
+                <field
+                    name="seller_id"
+                    column_invisible="not parent.create_rfq"
+                    options="{'no_create': True}"
+                    context="{'unset_res_partner_category_id': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="approval_product_line_view_list_inherit_purchase" model="ir.ui.view">
+        <field name="name">complete.approval.product.line.list.inherit.purchase</field>
+        <field name="model">approval.product.line</field>
+        <field name="inherit_id" ref="approvals.approval_product_line_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-danger">has_no_seller</attribute>
+            </xpath>
+            <xpath expr="//field[@name='product_id']" position="before">
+                <field name="has_no_seller" column_invisible="1"/>
+                <field name="product_template_id" column_invisible="1"/>
+                <field name="po_uom_qty" column_invisible="1"/>
+                <field name="purchase_order_line_id" column_invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='product_uom_id']" position="after">
+                <field
+                    name="seller_id"
+                    options="{'no_create': True}"
+                    context="{'unset_res_partner_category_id': True}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

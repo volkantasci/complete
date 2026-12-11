@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_recruitment_sign_wizard_interviewer,Recruitment Sign Wizard Interviewer,hr.recruitment.sign.document.wizard,hr_recruitment.group_hr_recruitment_interviewer,cru,
+access_recruitment_sign_request_read,Recruitment Officer Sign Request Read,sign.request,hr_recruitment.group_hr_recruitment_user,r,"['|', '|', ('create_uid', '=', user.id), ('request_item_ids.partner_id', '=', user.partner_id.id), ('message_partner_ids', 'in', [user.partner_id.id])]"
+access_recruitment_sign_item_req_read,Recruitment Officer Sign Request Item Read,sign.request.item,hr_recruitment.group_hr_recruitment_user,r,"['|', '|', ('sign_request_id.create_uid', '=', user.id), ('partner_id', '=', user.partner_id.id), ('sign_request_id.message_partner_ids', 'in', [user.partner_id.id])]"
+access_recruitment_sign_template_tag_read,Recruitment Officer Sign Template Tag Read,sign.template.tag,hr_recruitment.group_hr_recruitment_user,r,
+access_recruitment_sign_template_read,Recruitment Officer Sign Template Read,sign.template,hr_recruitment.group_hr_recruitment_user,r,"['|', '|', ('user_id', '=', user.id), ('authorized_ids', 'in', [user.id]), ('group_ids', 'in', user.all_group_ids.ids)]"
+access_recruitment_sign_item_read,Recruitment Officer Sign Item Read,sign.item,hr_recruitment.group_hr_recruitment_user,r,"['|', '|', ('template_id.user_id', '=', user.id), ('template_id.authorized_ids', 'in', [user.id]), ('template_id.group_ids', 'in', user.all_group_ids.ids)]"

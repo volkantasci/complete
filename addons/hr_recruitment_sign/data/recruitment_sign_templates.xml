@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="message_signature_request">
+        <div>
+            <p class="mb-1">
+                Requested signature by
+                <strong t-out="requestor.display_name"/>
+                for the following document(s):
+            </p>
+            <ul class="mb-1">
+                <li t-foreach="requests" t-as="req">
+                    <a href="#" t-att-data-oe-model="'sign.request'" t-att-data-oe-id="req.id">
+                        <t t-out="req.reference"/>
+                    </a>
+                </li>
+            </ul>
+            <p class="mb-0 text-muted small">
+                Signatories: <t t-out="', '.join(signatory_names)"/>
+            </p>
+        </div>
+    </template>
+</odoo>
