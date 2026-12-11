@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: stock_barcode_fleet
+track: clean_room
+slice: 028b-wave-e3b-stock-barcode-bridges
+spec_sha256: f7e827a95befb1dbe7d7dc7a40d89b3c66e7852768a3eb99144db07808106c04
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: cfa72fab-f92f-46ea-b5f2-457d468e642e
+overlap:
+  ratio: 0.0112
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated manifest and Odoo 20 framework boilerplate lines (model.md)
+      summary: single routine manifest/framework line (1 matched / 89 eligible; ratio 0.0112 <= 0.05; longest_run 1; verified in Round 1 at 998c266, untouched in Rounds 2-3; zero copied business logic)
+audit_log_sha256: 1b4d20754990338ea970285c5a951a1c78906e3fedbecd4655e5ec87d84b3935
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 2b692fd3-a4a5-4a46-b0d5-5db42365a3b6; Verifiers R1 cbe4cb21-df19-4fbc-9f78-00973270a945, R2 2566e19e-9dbd-4613-ba0e-92fcd61e90fd, R3 cfa72fab-f92f-46ea-b5f2-457d468e642e)"
+dates:
+  spec_approved: "2026-12-10"
+  implemented: "2026-12-11"
+  verified: "2026-12-11"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Phase C Wave E3b 028b-wave-e3b-stock-barcode-bridges authorized (2026-12-10 UTC) and merge checkpoint approved via Option A (2026-12-11 UTC) incl. 6 COMPATIBILITY_NAMES in tools/check_manifests.py, surgical base-addon alignments (stock_barcode, quality_control, mrp_maintenance/tests/test_mrp_maintenance.py), Open Question #1 resolved (Option (a): lightweight Batch Transfer fullscreen Barcode client action StockPickingBatchBarcode), and separate Wave E3 CI 48674500091 fix commit 66cfaa8f5715636cf35da56d115a1c667431af84"
+  - "verifier_r3: PASS — 16/16 acceptance scenarios (A1-A16: 11 backend, 2 ui, 3 visual), 0 rework, 24/24 comparison screens passed (01-18 desktop light 1600x900, 19-21 desktop dark 1600x900, 22-24 mobile touch 390x844 with 0px overflow, 0 .fa, 0 AI/IoT/IAP/barcode-lookup/Pricer upsells, 0 JS/console/HTTP-500 errors); F1 closed in R2 3ec46e81aac4bced171471b3bb7998304f6b2009 (d056d168fbb92bf4639c325c7572581b544192fa) and F2 closed in R3 1e66cf13218ad3e0000c440acae0dcd4e1e7d5ed (a67949030ced8d9e12ace16cbb6d99af47fef001, review.md sha256 c031b8eae93462a69503f0585daef2f137cb21dd67378d768ac4b216975c6d17)"
+  - "odoo_tests: PASS — Round 1 dual fresh-DB full co-install auto-installs (v028b_nodemo and v028b_demo incl. parent apps, Wave E3 co-install apps, and OCA ops addons, without naming any bridge): 6/6 Wave E3b + 11/11 Wave E3 Group 1 (17/17) auto-installed with application=False, 0 excluded IAP/hardware modules, 44/44 tests passing in both DBs (0 failed, 0 errors, 0 new-bridge warnings), all active XML views compiled via get_views(), live stock_barcode_mrp uninstall hook verified; R2/R3 live Playwright smoke checks verified MO and picking pending/on-demand quality check modals with 0 errors"
