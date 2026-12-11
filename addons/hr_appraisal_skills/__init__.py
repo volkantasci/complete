@@ -3,7 +3,7 @@
 from . import models, report
 
 
-def _populate_skills_for_confirmed(env):
+def _populate_skills_for_confirmed(env) -> None:
     """Snapshot active employee skills for appraisals already in Ongoing state."""
     ongoing = env["hr.appraisal"].sudo().search([("state", "=", "2_pending")])
     without_skills = ongoing.filtered(lambda rec: not rec.appraisal_skill_ids)

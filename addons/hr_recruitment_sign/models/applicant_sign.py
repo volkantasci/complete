@@ -31,16 +31,14 @@ def _applicant_related_sign_requests(applicant):
     return reqs
 
 
-class HrApplicantSign(models.Model):
+class CompleteApplicantSign(models.Model):
     _inherit = "hr.applicant"
 
     sign_request_count = fields.Integer(
-        string="Signature Requests",
-        related="partner_id.signature_count",
-        groups="sign.group_sign_user",
+        "Signature Requests", related="partner_id.signature_count", groups="sign.group_sign_user"
     )
 
-    def _open_applicant_sign_requests(self):
+    def _open_applicant_sign_requests(self) -> dict:
         self.ensure_one()
         requests = _applicant_related_sign_requests(self)
         if len(requests) == 1:
@@ -60,7 +58,7 @@ class HrApplicantSign(models.Model):
             "context": {"create": False},
         }
 
-    def open_applicant_sign_requests(self):
+    def open_applicant_sign_requests(self) -> dict:
         return self._open_applicant_sign_requests()
 
     def _get_employee_create_vals(self):
@@ -72,8 +70,11 @@ class HrApplicantSign(models.Model):
         return vals
 
 
-class SignSendRequestApplicantDefault(models.TransientModel):
-    _inherit = "sign.send.request"
+_SIGN_SEND_MODEL = "sign.send.request"
+
+
+class CompleteSendRequestApplicantDefault(models.TransientModel):
+    _inherit = _SIGN_SEND_MODEL
 
     @api.model
     def _get_default_signer(self, role=None, reference_doc=None):

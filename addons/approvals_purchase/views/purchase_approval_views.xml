@@ -1,29 +1,29 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="approval_category_view_form_inherit_purchase" model="ir.ui.view">
+    <record model="ir.ui.view" id="approval_category_view_form_inherit_purchase">
         <field name="name">complete.approval.category.form.inherit.purchase</field>
-        <field name="model">approval.category</field>
-        <field name="inherit_id" ref="approvals.approval_category_view_form"/>
+        <field name="model" type="char">approval.category</field>
+        <field ref="approvals.approval_category_view_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='description']" position="after">
+            <field name="description" position="after">
                 <field name="create_rfq"/>
-            </xpath>
-            <xpath expr="//field[@name='has_product']" position="attributes">
-                <attribute name="readonly">create_rfq</attribute>
+            </field>
+            <field name="has_product" position="attributes">
+                <attribute name="readonly">create_rfq == True</attribute>
                 <attribute name="force_save">1</attribute>
-            </xpath>
-            <xpath expr="//field[@name='has_quantity']" position="attributes">
-                <attribute name="readonly">create_rfq</attribute>
+            </field>
+            <field name="has_quantity" position="attributes">
+                <attribute name="readonly">create_rfq == True</attribute>
                 <attribute name="force_save">1</attribute>
-            </xpath>
+            </field>
         </field>
     </record>
 
-    <record id="approval_request_view_form_inherit_purchase" model="ir.ui.view">
+    <record model="ir.ui.view" id="approval_request_view_form_inherit_purchase">
         <field name="name">complete.approval.request.form.inherit.purchase</field>
-        <field name="model">approval.request</field>
-        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="model" type="char">approval.request</field>
+        <field ref="approvals.approval_request_view_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <field name="create_rfq" invisible="1"/>
@@ -58,11 +58,11 @@
                     <field name="purchase_order_count" widget="statinfo" string="Purchase Orders"/>
                 </button>
             </xpath>
-            <xpath expr="//field[@name='product_line_ids']" position="attributes">
+            <field name="product_line_ids" position="attributes">
                 <attribute name="context">{'default_company_id': company_id, 'default_category_id': category_id, 'approval_create_rfq': create_rfq}</attribute>
-            </xpath>
+            </field>
             <xpath expr="//field[@name='product_line_ids']/list" position="attributes">
-                <attribute name="decoration-danger">has_no_seller</attribute>
+                <attribute name="decoration-danger">has_no_seller == True</attribute>
             </xpath>
             <xpath expr="//field[@name='product_line_ids']/list/field[@name='product_id']" position="before">
                 <field name="has_no_seller" column_invisible="1"/>
@@ -81,27 +81,27 @@
         </field>
     </record>
 
-    <record id="approval_product_line_view_list_inherit_purchase" model="ir.ui.view">
+    <record model="ir.ui.view" id="approval_product_line_view_list_inherit_purchase">
         <field name="name">complete.approval.product.line.list.inherit.purchase</field>
-        <field name="model">approval.product.line</field>
-        <field name="inherit_id" ref="approvals.approval_product_line_view_list"/>
+        <field name="model" type="char">approval.product.line</field>
+        <field ref="approvals.approval_product_line_view_list" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//list" position="attributes">
-                <attribute name="decoration-danger">has_no_seller</attribute>
-            </xpath>
-            <xpath expr="//field[@name='product_id']" position="before">
+            <list position="attributes">
+                <attribute name="decoration-danger">has_no_seller == True</attribute>
+            </list>
+            <field name="product_id" position="before">
                 <field name="has_no_seller" column_invisible="1"/>
                 <field name="product_template_id" column_invisible="1"/>
                 <field name="po_uom_qty" column_invisible="1"/>
                 <field name="purchase_order_line_id" column_invisible="1"/>
-            </xpath>
-            <xpath expr="//field[@name='product_uom_id']" position="after">
+            </field>
+            <field name="product_uom_id" position="after">
                 <field
                     name="seller_id"
                     options="{'no_create': True}"
                     context="{'unset_res_partner_category_id': True}"
                 />
-            </xpath>
+                </field>
         </field>
     </record>
 </odoo>

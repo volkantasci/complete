@@ -63,6 +63,7 @@ def _dispatch_items_via_whatsapp(env, items, template) -> bool:
     ):
         return False
     composer_model = env["whatsapp.composer"].sudo().with_context(wa_skip_template_guard=True)
+    template_id = template.id
     for item in items.sudo():
         phone = item.partner_id.phone if item.partner_id else ""
         if not phone:
@@ -71,7 +72,7 @@ def _dispatch_items_via_whatsapp(env, items, template) -> bool:
             {
                 "res_model": "sign.request.item",
                 "res_ids": json.dumps([item.id]),
-                "wa_template_id": template.id,
+                "wa_template_id": template_id,
                 "phone": phone,
             }
         )
@@ -88,24 +89,21 @@ def _mask_phone_tail(raw_phone: str | bool) -> str:
 class ResCompanyWhatsAppSign(models.Model):
     _inherit = "res.company"
 
-    sign_whatsapp_enabled = fields.Boolean(
-        string="Send Requests through WhatsApp",
-        default=False,
-    )
+    sign_whatsapp_enabled = fields.Boolean("Send Requests through WhatsApp", default=False)
     sign_send_request_wa_template_id = fields.Many2one(
-        comodel_name="whatsapp.template",
+        "whatsapp.template",
         string="Request Template",
         domain="[('model', '=', 'sign.request.item')]",
         ondelete="set null",
     )
     request_completion_wa_template_id = fields.Many2one(
-        comodel_name="whatsapp.template",
+        "whatsapp.template",
         string="Completion Template",
         domain="[('model', '=', 'sign.request.item')]",
         ondelete="set null",
     )
     request_refusal_wa_template_id = fields.Many2one(
-        comodel_name="whatsapp.template",
+        "whatsapp.template",
         string="Refusal Template",
         domain="[('model', '=', 'sign.request.item')]",
         ondelete="set null",
@@ -140,29 +138,32 @@ class ResConfigSettingsWhatsAppSign(models.TransientModel):
     _inherit = "res.config.settings"
 
     sign_whatsapp_enabled = fields.Boolean(
+        "Send Requests through WhatsApp",
         related="company_id.sign_whatsapp_enabled",
-        string="Send Requests through WhatsApp",
         readonly=False,
     )
     sign_send_request_wa_template_id = fields.Many2one(
+        "whatsapp.template",
         related="company_id.sign_send_request_wa_template_id",
         string="Request Template",
         readonly=False,
     )
     request_completion_wa_template_id = fields.Many2one(
+        "whatsapp.template",
         related="company_id.request_completion_wa_template_id",
         string="Completion Template",
         readonly=False,
     )
     request_refusal_wa_template_id = fields.Many2one(
+        "whatsapp.template",
         related="company_id.request_refusal_wa_template_id",
         string="Refusal Template",
         readonly=False,
     )
 
     @api.onchange("sign_whatsapp_enabled")
-    def _onchange_sign_whatsapp_enabled(self):
-        if not self.sign_whatsapp_enabled:
+    def _onchange_sign_whatsapp_enabled(self) -> None:
+        if self.sign_whatsapp_enabled is False:
             return
         defaults = (
             ("sign_send_request_wa_template_id", _REQ_TPL_REF),
@@ -180,8 +181,7 @@ class SignRequestWhatsApp(models.Model):
     _inherit = "sign.request"
 
     send_channel = fields.Selection(
-        selection_add=[(_WA_CHANNEL, "WhatsApp")],
-        ondelete={_WA_CHANNEL: "set default"},
+        selection_add=[(_WA_CHANNEL, "WhatsApp")], ondelete={_WA_CHANNEL: "set default"}
     )
     signers_name = fields.Char(
         string="Signer Names",
@@ -199,7 +199,7 @@ class SignRequestWhatsApp(models.Model):
     )
 
     @api.depends("request_item_ids.partner_id.name")
-    def _compute_signers_name(self):
+    def _compute_signers_name(self) -> None:
         for req in self:
             names = [
                 item.partner_id.display_name for item in req.request_item_ids if item.partner_id
@@ -207,7 +207,7 @@ class SignRequestWhatsApp(models.Model):
             req.signers_name = ", ".join(dict.fromkeys(names))
 
     @api.depends("sign_log_ids.action", "sign_log_ids.partner_id")
-    def _compute_refuser_partner(self):
+    def _compute_refuser_partner(self) -> None:
         for req in self:
             refusal_log = req.sudo().sign_log_ids.filtered(
                 lambda entry: entry.action == "refuse" and entry.partner_id
@@ -215,12 +215,12 @@ class SignRequestWhatsApp(models.Model):
             req.refuser_partner = refusal_log.partner_id if refusal_log else False
 
     @api.depends("message")
-    def _compute_raw_optional_message(self):
+    def _compute_raw_optional_message(self) -> None:
         for req in self:
             req.raw_optional_message = html2plaintext(req.message or "").strip()
 
     @api.constrains("send_channel", "communication_company_id")
-    def _check_send_channel(self):
+    def _check_send_channel(self) -> None:
         for req in self:
             if req.send_channel != _WA_CHANNEL:
                 continue
@@ -281,8 +281,12 @@ class SignRequestWhatsApp(models.Model):
         return super()._send_refusal_notification(refuser_partner, refusal_reason=refusal_reason)
 
 
+_SIGN_ITEM_MODEL = "sign.request.item"
+_SIGN_SEND_MODEL = "sign.send.request"
+
+
 class SignRequestItemWhatsApp(models.Model):
-    _inherit = "sign.request.item"
+    _inherit = _SIGN_ITEM_MODEL
 
     sign_link = fields.Char(string="WhatsApp Signing Link", groups="base.group_system", copy=False)
     document_link = fields.Char(
@@ -314,15 +318,15 @@ class SignRequestItemWhatsApp(models.Model):
                 item.attachments_download_link = ""
 
     @api.model
-    def _wa_get_safe_phone_fields(self):
+    def _wa_get_safe_phone_fields(self) -> list[str]:
         return ["partner_id.phone"]
 
     @api.model
-    def _get_sudo_access_fields(self):
+    def _get_sudo_access_fields(self) -> set[str]:
         return set(_SUDO_ITEM_FIELDS)
 
     @api.model
-    def _get_whatsapp_safe_fields(self):
+    def _get_whatsapp_safe_fields(self) -> set[str]:
         return set(_SAFE_ITEM_FIELDS)
 
     def _check_partner_id(self):
@@ -431,7 +435,7 @@ class WhatsAppComposerDottedPhone(models.TransientModel):
 
 
 class SignSendRequestWhatsApp(models.TransientModel):
-    _inherit = "sign.send.request"
+    _inherit = _SIGN_SEND_MODEL
 
     is_whatsapp_feature_enabled = fields.Boolean(
         string="WhatsApp Signing Ready",
@@ -439,7 +443,7 @@ class SignSendRequestWhatsApp(models.TransientModel):
     )
 
     @api.depends_context("company", "allowed_company_ids", "uid")
-    def _compute_is_whatsapp_feature_enabled(self):
+    def _compute_is_whatsapp_feature_enabled(self) -> None:
         enabled = self.env.company._check_if_whatsapp_sign_is_enabled(require_approved=True)
         for wiz in self:
             wiz.is_whatsapp_feature_enabled = enabled
@@ -457,7 +461,7 @@ class SignSendRequestWhatsApp(models.TransientModel):
             raise ValidationError(self.env._("Select at least one signer contact."))
         return self.signer_id
 
-    def _check_whatsapp_requirements(self):
+    def _check_whatsapp_requirements(self) -> None:
         self.ensure_one()
         if not self.env.company._check_if_whatsapp_sign_is_enabled(require_approved=True):
             raise ValidationError(
@@ -488,7 +492,8 @@ class SignSendRequestWhatsApp(models.TransientModel):
                 raise ValidationError(
                     self.env._("Reminder interval must be between 1 and 365 days.")
                 )
-            self._check_whatsapp_requirements()
+            target = self.sudo(False) if not self.env.su else self
+            target._check_whatsapp_requirements()
             return
         return super()._validate_before_create()
 

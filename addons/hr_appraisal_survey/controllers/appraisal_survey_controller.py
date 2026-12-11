@@ -78,9 +78,9 @@ class AppraisalSurveyController(Survey):
         answer_sudo = data.get("answer_sudo")
         if answer_sudo and answer_sudo.appraisal_id:
             user = request.env.user
-            appraisal = answer_sudo.appraisal_id
+            linked_appraisal = answer_sudo.appraisal_id
             if (
-                _is_authorized_reviewer(user, appraisal)
+                _is_authorized_reviewer(user, linked_appraisal)
                 and data.get("validity_code") == "answer_deadline"
             ):
                 data["has_survey_access"] = True

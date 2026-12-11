@@ -16,7 +16,8 @@ class TestApprovalsPurchaseStock(TransactionCase):
         prod = self.env["product.product"].create(
             {"name": "Thermal Label Roll E4", "purchase_ok": True}
         )
-        self.env["product.supplierinfo"].create(
+        supplier_model = self.env["product.supplierinfo"]
+        supplier_model.create(
             {
                 "partner_id": vendor.id,
                 "product_tmpl_id": prod.product_tmpl_id.id,

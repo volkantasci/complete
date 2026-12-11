@@ -1,7 +1,7 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <template id="appraisal_skills_update_template">
+    <template id="appraisal_skills_update_template" name="Complete Appraisal Skills Sync Note">
         <div class="o_appraisal_skills_log">
             <p class="mb-2 fw-semibold">
                 Employee skills synchronized after completing this appraisal:

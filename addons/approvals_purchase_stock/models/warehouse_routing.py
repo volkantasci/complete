@@ -19,7 +19,7 @@ class WarehouseRoutedApprovalLine(models.Model):
         return _first_company_warehouse(self.env, int(comp_id))
 
     warehouse_id = fields.Many2one(
-        comodel_name="stock.warehouse",
+        "stock.warehouse",
         string="Warehouse",
         check_company=True,
         default=_default_warehouse_id,
@@ -41,14 +41,14 @@ class WarehouseRoutedApprovalLine(models.Model):
             chosen = _first_company_warehouse(self.env, company.id)
         return chosen.in_type_id if chosen else self.env["stock.picking.type"]
 
-    def _get_purchase_orders_domain(self, vendor):
+    def _get_purchase_orders_domain(self, vendor) -> list[tuple]:
         criteria = list(super()._get_purchase_orders_domain(vendor))
         receipt_type = self._get_picking_type()
         if receipt_type:
             criteria.append(("picking_type_id", "=", receipt_type.id))
         return criteria
 
-    def _get_purchase_order_values(self, vendor):
+    def _get_purchase_order_values(self, vendor) -> dict:
         payload = dict(super()._get_purchase_order_values(vendor))
         receipt_type = self._get_picking_type()
         if receipt_type:
@@ -66,7 +66,7 @@ class WarehouseRoutedApprovalRequest(models.Model):
 
     @api.depends_context("uid")
     @api.depends("has_location", "create_rfq")
-    def _compute_hide_location(self):
+    def _compute_hide_location(self) -> None:
         multi_wh = self.env.user.has_group(_MULTI_WH_GROUP)
         for req in self:
             req.hide_location = req.has_location == "no" or (multi_wh and req.create_rfq)

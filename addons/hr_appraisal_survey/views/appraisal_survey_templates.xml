@@ -27,7 +27,7 @@
             <a
                 t-if="survey and survey.survey_type == 'appraisal' and not env.user.has_group('survey.group_survey_user') and env.user.has_group('hr_appraisal.group_hr_appraisal_manager')"
                 class="alert-link ms-2"
-                t-attf-href="/odoo/action-hr_appraisal_survey.survey_survey_action_appraisal/{{survey.id}}"
+                t-att-href="'/odoo/action-hr_appraisal_survey.survey_survey_action_appraisal/%s' % survey.id"
             >
                 <i class="oi oi-fw" data-icon="east"/>Back to 360 Feedback
             </a>

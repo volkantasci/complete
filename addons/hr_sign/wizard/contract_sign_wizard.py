@@ -10,6 +10,8 @@ from odoo import Command, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
 _EMP_ROLE_XMLID = "hr_sign.sign_item_role_employee_signatory"
+_ELIGIBLE_TPL_DOMAIN = "[('id', 'in', possible_template_ids)]"
+_SHARED_ROLES_DOMAIN = "[('id', 'in', sign_template_responsible_ids)]"
 
 
 def _common_template_roles(env, templates):
@@ -48,48 +50,37 @@ def _resolve_employee_partner(env, employee, channel: str, email: str):
     return Partner.create({"name": emp_su.name, "email": email})
 
 
-class HrContractSignDocumentWizard(models.TransientModel):
+class CompleteContractSignWizard(models.TransientModel):
     _name = "hr.contract.sign.document.wizard"
     _description = "Employee Signature Request Wizard"
 
-    def _default_responsible_id(self):
+    def _default_responsible_id(self) -> object:
         return self.env.user if self.env.user.has_group("hr.group_hr_manager") else False
 
-    version_id = fields.Many2one(comodel_name="hr.version", string="Contract Version")
-    employee_ids = fields.Many2many(
-        comodel_name="hr.employee",
-        string="Employees",
-        required=True,
-    )
+    version_id = fields.Many2one("hr.version", string="Contract Version")
+    employee_ids = fields.Many2many("hr.employee", string="Employees", required=True)
     responsible_id = fields.Many2one(
-        comodel_name="res.users",
+        "res.users",
         string="Responsible",
         default=_default_responsible_id,
-        domain=lambda self: [("group_ids", "in", self.env.ref("hr.group_hr_manager").id)],
+        domain=lambda wiz: [("group_ids", "in", wiz.env.ref("hr.group_hr_manager").id)],
     )
     possible_template_ids = fields.Many2many(
-        comodel_name="sign.template",
-        compute="_compute_possible_template_ids",
-        string="Eligible Templates",
+        "sign.template", string="Eligible Templates", compute="_compute_possible_template_ids"
     )
     sign_template_ids = fields.Many2many(
-        comodel_name="sign.template",
-        string="Documents to sign",
-        domain="[('id', 'in', possible_template_ids)]",
-        required=True,
+        "sign.template", string="Documents to sign", domain=_ELIGIBLE_TPL_DOMAIN, required=True
     )
     sign_template_responsible_ids = fields.Many2many(
-        comodel_name="sign.item.role",
-        compute="_compute_role_metadata",
-        string="Available Roles",
+        "sign.item.role", string="Available Roles", compute="_compute_role_metadata"
     )
     employee_role_id = fields.Many2one(
-        comodel_name="sign.item.role",
+        "sign.item.role",
         string="Employee Role",
         compute="_compute_employee_role_id",
         store=True,
         readonly=False,
-        domain="[('id', 'in', sign_template_responsible_ids)]",
+        domain=_SHARED_ROLES_DOMAIN,
     )
     has_both_template = fields.Boolean(
         compute="_compute_role_metadata",
@@ -106,7 +97,7 @@ class HrContractSignDocumentWizard(models.TransientModel):
         required=True,
     )
     subject = fields.Char(string="Subject")
-    message = fields.Html(string="Message")
+    message = fields.Html("Message", sanitize_style=True)
     cc_partner_ids = fields.Many2many(comodel_name="res.partner", string="Copy to")
     attachment_ids = fields.Many2many(comodel_name="ir.attachment", string="Attachment")
     mail_to = fields.Selection(
@@ -151,7 +142,7 @@ class HrContractSignDocumentWizard(models.TransientModel):
         return defaults
 
     @api.depends("sign_template_ids")
-    def _compute_possible_template_ids(self):
+    def _compute_possible_template_ids(self) -> None:
         active_templates = self.env["sign.template"].search([("active", "=", True)])
         eligible = active_templates.filtered(lambda tpl: tpl.responsible_count in (1, 2))
         for wiz in self:
@@ -187,7 +178,7 @@ class HrContractSignDocumentWizard(models.TransientModel):
             )
 
     @api.depends("sign_template_responsible_ids")
-    def _compute_employee_role_id(self):
+    def _compute_employee_role_id(self) -> None:
         preferred = self.env.ref(_EMP_ROLE_XMLID, raise_if_not_found=False)
         for wiz in self:
             roles = wiz.sign_template_responsible_ids
@@ -207,7 +198,7 @@ class HrContractSignDocumentWizard(models.TransientModel):
                 wiz.employee_role_id = False
 
     @api.depends("employee_ids", "mail_to")
-    def _compute_mail_displayed(self):
+    def _compute_mail_displayed(self) -> None:
         for wiz in self:
             if len(wiz.employee_ids) == 1:
                 wiz.mail_displayed = _resolve_employee_email(wiz.employee_ids, wiz.mail_to)
@@ -223,7 +214,7 @@ class HrContractSignDocumentWizard(models.TransientModel):
                 self.subject = self.env._("Signature Request")
 
     @api.onchange("signing_employee", "employee_ids", "has_both_template")
-    def _onchange_cc_partner_ids(self):
+    def _onchange_cc_partner_ids(self) -> None:
         work_contacts = self.env["res.partner"]
         for emp in self.employee_ids.sudo():
             contact = emp.work_contact_id or emp.user_id.partner_id

@@ -1,16 +1,16 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="sign_item_role_job_responsible" model="sign.item.role">
-        <field name="name">HR Responsible</field>
-        <field name="sequence">20</field>
+    <record model="sign.item.role" id="sign_item_role_job_responsible">
+        <field name="name" type="char">HR Responsible</field>
+        <field name="sequence" eval="20"/>
     </record>
-    <record id="sign_item_role_default" model="sign.item.role">
-        <field name="name">Customer</field>
-        <field name="sequence">25</field>
+    <record model="sign.item.role" id="sign_item_role_default">
+        <field name="name" type="char">Customer</field>
+        <field name="sequence" eval="25"/>
     </record>
-    <record id="sign_item_role_employee_signatory" model="sign.item.role">
-        <field name="name">Employee</field>
-        <field name="sequence">30</field>
+    <record model="sign.item.role" id="sign_item_role_employee_signatory">
+        <field name="name" type="char">Employee</field>
+        <field name="sequence" eval="30"/>
     </record>
 </odoo>

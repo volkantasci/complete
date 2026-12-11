@@ -12,7 +12,7 @@
                     company_dependent="1"
                     help="Deliver signature invitations, completion notices, and refusal updates through approved WhatsApp templates"
                 >
-                    <field name="sign_whatsapp_enabled"/>
+                    <field name="sign_whatsapp_enabled" widget="boolean"/>
                     <div class="content-group mt-2" invisible="not sign_whatsapp_enabled">
                         <div class="row mt-1 align-items-center g-2">
                             <label for="sign_send_request_wa_template_id" class="col-lg-5 text-nowrap o_light_label"/>
@@ -56,9 +56,9 @@
         </field>
     </record>
 
-    <record id="view_sign_send_request_form_whatsapp" model="ir.ui.view">
+    <record model="ir.ui.view" id="view_sign_send_request_form_whatsapp">
         <field name="name">complete.sign.send.request.form.inherit.whatsapp</field>
-        <field name="model">sign.send.request</field>
+        <field name="model" type="char">sign.send.request</field>
         <field name="inherit_id" ref="sign.view_sign_send_request_form"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='activity_id']" position="after">

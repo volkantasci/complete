@@ -1,21 +1,21 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="view_hr_contract_sign" model="ir.ui.view">
+    <record model="ir.ui.view" id="view_hr_contract_sign">
         <field name="name">complete.hr.contract.sign.document.wizard.form</field>
-        <field name="model">hr.contract.sign.document.wizard</field>
+        <field name="model" type="char">hr.contract.sign.document.wizard</field>
         <field name="arch" type="xml">
-            <form string="Signature Request">
-                <field name="version_id" invisible="1"/>
-                <field name="possible_template_ids" invisible="1"/>
-                <field name="sign_template_responsible_ids" invisible="1"/>
-                <field name="has_both_template" invisible="1"/>
-                <field name="is_single_signer" invisible="1"/>
-                <field name="show_sign_now" invisible="1"/>
+            <form string="Signature Request" class="o_complete_hr_sign_wizard">
+                <field name="version_id" invisible="True"/>
+                <field name="possible_template_ids" invisible="True"/>
+                <field name="sign_template_responsible_ids" invisible="True"/>
+                <field name="has_both_template" invisible="True"/>
+                <field name="is_single_signer" invisible="True"/>
+                <field name="show_sign_now" invisible="True"/>
                 <div
                     class="alert alert-warning d-flex align-items-center justify-content-between gap-2"
                     role="alert"
-                    invisible="not template_warning"
+                    invisible="template_warning == False or template_warning == ''"
                 >
                     <field name="template_warning" readonly="1" nolabel="1"/>
                     <button
@@ -32,10 +32,7 @@
                         options="{'no_create': True}"
                         placeholder="Select templates..."
                     />
-                    <field
-                        name="employee_ids"
-                        widget="many2many_avatar_employee"
-                    />
+                    <field name="employee_ids" widget="many2many_avatar_employee"/>
                     <label for="mail_to" string="Email"/>
                     <div>
                         <field name="mail_to" widget="radio" options="{'horizontal': true}" nolabel="1"/>
@@ -54,7 +51,7 @@
                     <field
                         name="employee_role_id"
                         options="{'no_create': True, 'no_open': True}"
-                        invisible="not has_both_template"
+                        invisible="has_both_template == False"
                         required="has_both_template"
                     />
                     <field

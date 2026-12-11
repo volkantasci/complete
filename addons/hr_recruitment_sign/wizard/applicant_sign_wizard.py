@@ -49,47 +49,40 @@ def _ensure_applicant_contact(env, applicant):
     return contact
 
 
-class HrRecruitmentSignDocumentWizard(models.TransientModel):
+_TPL_FILTER_DOMAIN = "[('id', 'in', possible_template_ids)]"
+_ROLE_FILTER_DOMAIN = "[('id', 'in', sign_template_responsible_ids)]"
+
+
+class CompleteRecruitmentSignWizard(models.TransientModel):
     _name = "hr.recruitment.sign.document.wizard"
     _description = "Applicant Signature Request Wizard"
 
-    def _default_responsible_id(self):
+    def _default_responsible_id(self) -> object:
         return self.env.user if self.env.user.has_group("hr.group_hr_manager") else self.env.user
 
-    applicant_ids = fields.Many2many(
-        comodel_name="hr.applicant",
-        string="Applicants",
-        required=True,
-    )
+    applicant_ids = fields.Many2many("hr.applicant", string="Applicants", required=True)
     responsible_id = fields.Many2one(
-        comodel_name="res.users",
+        "res.users",
         string="Responsible",
         default=_default_responsible_id,
-        domain=lambda self: [("group_ids", "in", self.env.ref("hr.group_hr_manager").id)],
+        domain=lambda wiz: [("group_ids", "in", wiz.env.ref("hr.group_hr_manager").id)],
     )
     possible_template_ids = fields.Many2many(
-        comodel_name="sign.template",
-        compute="_compute_possible_template_ids",
-        string="Eligible Templates",
+        "sign.template", string="Eligible Templates", compute="_compute_possible_template_ids"
     )
     sign_template_ids = fields.Many2many(
-        comodel_name="sign.template",
-        string="Documents to sign",
-        domain="[('id', 'in', possible_template_ids)]",
-        required=True,
+        "sign.template", string="Documents to sign", domain=_TPL_FILTER_DOMAIN, required=True
     )
     sign_template_responsible_ids = fields.Many2many(
-        comodel_name="sign.item.role",
-        compute="_compute_role_info",
-        string="Shared Roles",
+        "sign.item.role", string="Shared Roles", compute="_compute_role_info"
     )
     applicant_role_id = fields.Many2one(
-        comodel_name="sign.item.role",
+        "sign.item.role",
         string="Applicant Role",
         compute="_compute_applicant_role_id",
         store=True,
         readonly=False,
-        domain="[('id', 'in', sign_template_responsible_ids)]",
+        domain=_ROLE_FILTER_DOMAIN,
     )
     has_both_template = fields.Boolean(
         compute="_compute_role_info",
@@ -100,7 +93,7 @@ class HrRecruitmentSignDocumentWizard(models.TransientModel):
         string="Template Alert",
     )
     subject = fields.Char(string="Subject")
-    message = fields.Html(string="Message")
+    message = fields.Html("Message", sanitize_style=True)
     cc_partner_ids = fields.Many2many(comodel_name="res.partner", string="Copy to")
     attachment_ids = fields.Many2many(comodel_name="ir.attachment", string="Attachment")
 
@@ -117,7 +110,7 @@ class HrRecruitmentSignDocumentWizard(models.TransientModel):
         return defaults
 
     @api.depends("sign_template_ids")
-    def _compute_possible_template_ids(self):
+    def _compute_possible_template_ids(self) -> None:
         eligible = (
             self.env["sign.template"]
             .search([("active", "=", True)])
@@ -148,7 +141,7 @@ class HrRecruitmentSignDocumentWizard(models.TransientModel):
             wiz.has_both_template = any(tpl.responsible_count == 2 for tpl in chosen)
 
     @api.depends("sign_template_responsible_ids")
-    def _compute_applicant_role_id(self):
+    def _compute_applicant_role_id(self) -> None:
         emp_role = self.env.ref(
             "hr_sign.sign_item_role_employee_signatory", raise_if_not_found=False
         )

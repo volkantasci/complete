@@ -1,7 +1,7 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr.group_hr_manager" model="res.groups">
+    <record model="res.groups" id="hr.group_hr_manager">
         <field name="implied_ids" eval="[Command.link(ref('sign.group_sign_user'))]"/>
     </record>
 </odoo>

@@ -3,7 +3,7 @@
 <odoo>
     <record id="view_appraisal_ask_feedback_form" model="ir.ui.view">
         <field name="name">complete.appraisal.ask.feedback.form</field>
-        <field name="model">appraisal.ask.feedback</field>
+        <field name="model" type="char">appraisal.ask.feedback</field>
         <field name="arch" type="xml">
             <form string="Ask Feedback">
                 <field name="appraisal_id" invisible="1"/>
@@ -57,12 +57,12 @@
         </field>
     </record>
 
-    <record id="view_appraisal_select_survey_form" model="ir.ui.view">
+    <record model="ir.ui.view" id="view_appraisal_select_survey_form">
         <field name="name">complete.appraisal.select.survey.form</field>
-        <field name="model">appraisal.select.survey</field>
+        <field name="model" type="char">appraisal.select.survey</field>
         <field name="arch" type="xml">
             <form string="Choose Survey">
-                <field name="survey_input_ids" invisible="1"/>
+                <field name="survey_input_ids" invisible="True"/>
                 <field name="allowed_survey_template_ids" invisible="1"/>
                 <group>
                     <field

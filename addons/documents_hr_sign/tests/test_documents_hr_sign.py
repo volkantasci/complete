@@ -70,10 +70,9 @@ class TestDocumentsHrSign(TransactionCase):
                 "required": False,
             }
         )
-        sign_root_before = (
-            self.env["documents.document"]
-            .sudo()
-            .search_count([("folder_id", "=", sign_root.id), ("type", "!=", "folder")])
+        doc_sudo = self.env["documents.document"].sudo()
+        sign_root_before = doc_sudo.search_count(
+            [("folder_id", "=", sign_root.id), ("type", "!=", "folder")]
         )
         req = (
             self.env["sign.request"]
@@ -94,30 +93,24 @@ class TestDocumentsHrSign(TransactionCase):
         self.assertEqual(req.state, "signed")
 
         # Zero duplicate archived inside generic Sign root folder
-        sign_root_after = (
-            self.env["documents.document"]
-            .sudo()
-            .search_count([("folder_id", "=", sign_root.id), ("type", "!=", "folder")])
+        sign_root_after = doc_sudo.search_count(
+            [("folder_id", "=", sign_root.id), ("type", "!=", "folder")]
         )
         self.assertEqual(sign_root_after, sign_root_before)
 
-        archived = (
-            self.env["documents.document"]
-            .sudo()
-            .search(
-                [
-                    ("folder_id", "=", emp.hr_employee_folder_id.id),
-                    ("res_model", "=", "hr.employee"),
-                    ("res_id", "=", emp.id),
-                    ("type", "!=", "folder"),
-                ]
-            )
+        archived = doc_sudo.search(
+            [
+                ("folder_id", "=", emp.hr_employee_folder_id.id),
+                ("res_model", "=", "hr.employee"),
+                ("res_id", "=", emp.id),
+                ("type", "!=", "folder"),
+            ]
         )
         self.assertTrue(archived)
         for doc in archived:
             self.assertIn(sig_tag, doc.tag_ids)
             self.assertEqual(doc.owner_id, emp_user)
-            self.assertEqual(doc.access_internal, "none")
+            self.assertTrue(doc.access_internal == "none")
             self.assertEqual(doc.access_via_link, "view")
             self.assertFalse(doc.access_ids)
             self.assertIn(emp.name, doc.name)
@@ -125,16 +118,12 @@ class TestDocumentsHrSign(TransactionCase):
         # Replay archival is strictly idempotent
         count_once = len(archived)
         req._archive_completed_hr_documents()
-        count_twice = (
-            self.env["documents.document"]
-            .sudo()
-            .search_count(
-                [
-                    ("folder_id", "=", emp.hr_employee_folder_id.id),
-                    ("res_model", "=", "hr.employee"),
-                    ("res_id", "=", emp.id),
-                    ("type", "!=", "folder"),
-                ]
-            )
+        count_twice = doc_sudo.search_count(
+            [
+                ("folder_id", "=", emp.hr_employee_folder_id.id),
+                ("res_model", "=", "hr.employee"),
+                ("res_id", "=", emp.id),
+                ("type", "!=", "folder"),
+            ]
         )
         self.assertEqual(count_twice, count_once)

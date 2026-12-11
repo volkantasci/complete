@@ -8,12 +8,14 @@ from odoo.exceptions import AccessError, ValidationError
 _EMP_ROLE_XMLID = "hr_sign.sign_item_role_employee_signatory"
 _SIGN_USER_GROUP = "sign.group_sign_user"
 _HR_MANAGER_GROUP = "hr.group_hr_manager"
+_SHARED_ROLE_DOMAIN = "[('id', 'in', sign_template_responsible_ids)]"
 
 
 def _build_sign_requests_window(env, sign_requests, title: str) -> dict:
     can_use_sign = env.user.has_group(_SIGN_USER_GROUP)
     if len(sign_requests) == 1 and can_use_sign:
-        return sign_requests.go_to_document()
+        single_action = sign_requests.go_to_document()
+        return single_action
     if can_use_sign:
         kanban_view = env.ref("sign.view_sign_request_kanban", raise_if_not_found=False)
         views = [
@@ -44,17 +46,14 @@ def _deduplicated_employee_requests(employee):
     return emp_su.sign_request_ids | version_reqs | role_reqs
 
 
-class HrEmployeeSign(models.Model):
+class CompleteEmployeeSign(models.Model):
     _inherit = "hr.employee"
 
     sign_request_ids = fields.Many2many(
-        comodel_name="sign.request",
-        string="Signature Requests",
-        groups="hr.group_hr_user",
-        copy=False,
+        "sign.request", string="Signature Requests", groups="hr.group_hr_user", copy=False
     )
     sign_request_count = fields.Integer(
-        string="Signature Request Count",
+        "Signature Request Count",
         compute="_compute_sign_request_count",
         groups=_HR_MANAGER_GROUP,
     )
@@ -78,11 +77,11 @@ class HrEmployeeSign(models.Model):
         )
 
     @api.depends("sign_request_ids", "version_ids.sign_request_ids")
-    def _compute_sign_request_count(self):
+    def _compute_sign_request_count(self) -> None:
         for emp in self:
             emp.sign_request_count = len(_deduplicated_employee_requests(emp))
 
-    def open_employee_sign_requests(self):
+    def open_employee_sign_requests(self) -> dict:
         self.ensure_one()
         emp_su = self.sudo()
         if (
@@ -98,7 +97,7 @@ class HrEmployeeSign(models.Model):
         requests = _deduplicated_employee_requests(emp_su)
         return _build_sign_requests_window(self.env, requests, emp_su.name)
 
-    def _open_sign_document_wizard(self):
+    def _open_sign_document_wizard(self) -> dict:
         if not self.env.su and not self.env.user.has_group(_HR_MANAGER_GROUP):
             raise AccessError(self.env._("Only HR Administrators can request employee signatures."))
         form_view = self.env.ref("hr_sign.view_hr_contract_sign", raise_if_not_found=False)
@@ -118,17 +117,14 @@ class HrEmployeeSign(models.Model):
         }
 
 
-class HrEmployeePublicSign(models.Model):
+class CompleteEmployeePublicSign(models.Model):
     _inherit = "hr.employee.public"
 
     sign_request_ids = fields.Many2many(
-        comodel_name="sign.request",
-        string="Signature Requests",
-        compute="_compute_public_sign_requests",
+        "sign.request", string="Signature Requests", compute="_compute_public_sign_requests"
     )
     sign_request_count = fields.Integer(
-        string="Signature Request Count",
-        compute="_compute_public_sign_requests",
+        "Signature Request Count", compute="_compute_public_sign_requests"
     )
 
     @api.depends_context("uid")
@@ -144,7 +140,7 @@ class HrEmployeePublicSign(models.Model):
                 pub.sign_request_ids = self.env["sign.request"]
                 pub.sign_request_count = 0
 
-    def open_employee_sign_requests(self):
+    def open_employee_sign_requests(self) -> dict:
         self.ensure_one()
         if self.user_id and self.user_id.id == self.env.uid:
             return self.env.user.open_employee_sign_requests()
@@ -155,10 +151,10 @@ class HrEmployeePublicSign(models.Model):
         )
 
 
-class ResUsersHrSign(models.Model):
+class CompleteUsersHrSign(models.Model):
     _inherit = "res.users"
 
-    def open_employee_sign_requests(self):
+    def open_employee_sign_requests(self) -> dict:
         self.ensure_one()
         if (
             not self.env.su
@@ -171,27 +167,23 @@ class ResUsersHrSign(models.Model):
         return _build_sign_requests_window(self.env, requests, worker.name if worker else self.name)
 
 
-class HrVersionSign(models.Model):
+class CompleteVersionSign(models.Model):
     _inherit = "hr.version"
 
     sign_request_ids = fields.Many2many(
-        comodel_name="sign.request",
-        string="Signature Requests",
-        tracking=True,
-        copy=False,
+        "sign.request", string="Signature Requests", tracking=True, copy=False
     )
     sign_request_count = fields.Integer(
-        string="Signature Request Count",
-        compute="_compute_sign_request_count",
+        "Signature Request Count", compute="_compute_sign_request_count"
     )
 
     @api.depends("sign_request_ids")
-    def _compute_sign_request_count(self):
-        for version in self:
-            version.sign_request_count = len(version.sign_request_ids)
+    def _compute_sign_request_count(self) -> None:
+        for ver in self:
+            ver.sign_request_count = len(ver.sign_request_ids.ids)
 
     @api.ondelete(at_uninstall=False)
-    def _unlink_if_sign_request_canceled(self):
+    def _unlink_if_sign_request_canceled(self) -> None:
         for version in self:
             active_reqs = version.sudo().sign_request_ids.filtered(lambda r: r.state != "canceled")
             if active_reqs:
@@ -216,21 +208,18 @@ class MailActivityPlanTemplateHrSign(models.Model):
         readonly=True,
     )
     sign_template_responsible_ids = fields.Many2many(
-        comodel_name="sign.item.role",
-        string="Template Roles",
-        compute="_compute_sign_template_responsible_ids",
+        "sign.item.role", string="Template Roles", compute="_compute_sign_template_responsible_ids"
     )
     responsible_count = fields.Integer(
-        string="Signer Role Count",
-        compute="_compute_sign_template_responsible_ids",
+        "Signer Role Count", compute="_compute_sign_template_responsible_ids"
     )
     employee_role_id = fields.Many2one(
-        comodel_name="sign.item.role",
+        "sign.item.role",
         string="Employee Role",
         compute="_compute_employee_role_id",
         store=True,
         readonly=False,
-        domain="[('id', 'in', sign_template_responsible_ids)]",
+        domain=_SHARED_ROLE_DOMAIN,
     )
 
     @api.depends("activity_type_id.category", "default_sign_template_id")
@@ -246,7 +235,7 @@ class MailActivityPlanTemplateHrSign(models.Model):
                 step.responsible_count = 0
 
     @api.depends("sign_template_responsible_ids")
-    def _compute_employee_role_id(self):
+    def _compute_employee_role_id(self) -> None:
         default_emp_role = self.env.ref(_EMP_ROLE_XMLID, raise_if_not_found=False)
         for step in self:
             roles = step.sign_template_responsible_ids
@@ -265,7 +254,7 @@ class MailActivityPlanTemplateHrSign(models.Model):
 class MailActivityScheduleHrSign(models.TransientModel):
     _inherit = "mail.activity.schedule"
 
-    def _sign_exclude_activity_types(self):
+    def _sign_exclude_activity_types(self) -> list[str]:
         return ["sign_request"] if self.res_model == "hr.employee" else []
 
     def _get_auto_sign_plan_templates(self):

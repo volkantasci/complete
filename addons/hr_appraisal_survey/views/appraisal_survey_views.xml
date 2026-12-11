@@ -1,10 +1,10 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_appraisal_view_form_inherit_survey" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_view_form_inherit_survey">
         <field name="name">complete.hr.appraisal.form.inherit.survey</field>
-        <field name="model">hr.appraisal</field>
-        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_form"/>
+        <field name="model" type="char">hr.appraisal</field>
+        <field ref="hr_appraisal.view_hr_appraisal_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <field name="total_survey_count" invisible="1"/>
@@ -52,7 +52,7 @@
                         <span class="o_stat_value">
                             <field name="completed_survey_count" nolabel="1"/> / <field name="total_survey_count" nolabel="1"/>
                         </span>
-                        <span class="o_stat_text">Feedbacks</span>
+                        <span class="o_stat_text text-nowrap">Feedbacks</span>
                     </div>
                 </button>
             </xpath>
@@ -69,9 +69,9 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_view_list_inherit_survey" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_view_list_inherit_survey">
         <field name="name">complete.hr.appraisal.list.inherit.survey</field>
-        <field name="model">hr.appraisal</field>
+        <field name="model" type="char">hr.appraisal</field>
         <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_list"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='state']" position="after">
@@ -81,10 +81,10 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_template_view_form_inherit_survey" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_template_view_form_inherit_survey">
         <field name="name">complete.hr.appraisal.template.form.inherit.survey</field>
-        <field name="model">hr.appraisal.template</field>
-        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_template_form"/>
+        <field name="model" type="char">hr.appraisal.template</field>
+        <field ref="hr_appraisal.view_hr_appraisal_template_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='department_ids']/parent::div" position="after">
                 <div class="d-flex align-items-center gap-2 mt-2">
@@ -101,22 +101,22 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_template_view_list_inherit_survey" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_template_view_list_inherit_survey">
         <field name="name">complete.hr.appraisal.template.list.inherit.survey</field>
-        <field name="model">hr.appraisal.template</field>
-        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_template_list"/>
+        <field name="model" type="char">hr.appraisal.template</field>
+        <field ref="hr_appraisal.view_hr_appraisal_template_list" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='department_ids']" position="after">
+            <field name="department_ids" position="after">
                 <field name="survey_template_ids" widget="many2many_tags" optional="show"/>
-            </xpath>
+            </field>
         </field>
     </record>
 
     <!-- Simplified Appraisal 360 Feedback Surveys Kanban & Form -->
-    <record id="survey_survey_view_kanban_appraisal" model="ir.ui.view">
+    <record model="ir.ui.view" id="survey_survey_view_kanban_appraisal">
         <field name="name">complete.survey.survey.kanban.appraisal</field>
-        <field name="model">survey.survey</field>
-        <field name="priority">90</field>
+        <field name="model" type="char">survey.survey</field>
+        <field name="priority" eval="90"/>
         <field name="arch" type="xml">
             <kanban class="o_survey_kanban" sample="1">
                 <field name="title"/>
@@ -130,7 +130,7 @@
                         <a role="menuitem" type="archive" class="dropdown-item" t-if="record.active.raw_value">Archive</a>
                         <a role="menuitem" type="unarchive" class="dropdown-item" t-if="!record.active.raw_value">Unarchive</a>
                     </t>
-                    <t t-name="card" class="p-3 d-flex flex-column justify-content-between">
+                    <t t-name="card" class="d-flex flex-column justify-content-between p-3">
                         <div>
                             <a type="open" class="fw-bold fs-5 text-reset text-decoration-none d-block mb-1">
                                 <field name="title"/>
@@ -153,10 +153,10 @@
         </field>
     </record>
 
-    <record id="survey_survey_view_form_appraisal" model="ir.ui.view">
+    <record model="ir.ui.view" id="survey_survey_view_form_appraisal">
         <field name="name">complete.survey.survey.form.appraisal</field>
-        <field name="model">survey.survey</field>
-        <field name="priority">90</field>
+        <field name="model" type="char">survey.survey</field>
+        <field name="priority" eval="90"/>
         <field name="arch" type="xml">
             <form string="360 Feedback Survey">
                 <field name="survey_type" invisible="1"/>
@@ -225,9 +225,9 @@
         </field>
     </record>
 
-    <record id="survey_survey_action_appraisal" model="ir.actions.act_window">
-        <field name="name">360 Feedback</field>
-        <field name="res_model">survey.survey</field>
+    <record model="ir.actions.act_window" id="survey_survey_action_appraisal">
+        <field name="name" type="char">360 Feedback</field>
+        <field name="res_model" type="char">survey.survey</field>
         <field name="view_mode">kanban,list,activity,form</field>
         <field
             name="view_ids"
@@ -239,17 +239,14 @@
                 Command.create({'view_mode': 'form', 'view_id': ref('survey_survey_view_form_appraisal')}),
             ]"
         />
-        <field name="domain">[('survey_type', '=', 'appraisal')]</field>
+        <field name="domain" type="char">[('survey_type', '=', 'appraisal')]</field>
         <field name="context">{'default_survey_type': 'appraisal', 'default_access_mode': 'token', 'default_is_attempts_limited': True, 'default_attempts_limit': 1, 'default_users_can_go_back': True}</field>
     </record>
 
     <menuitem
-        id="menu_hr_appraisal_surveys"
-        name="360 Feedback"
-        parent="hr_appraisal.menu_hr_appraisal_configuration"
-        action="survey_survey_action_appraisal"
-        groups="hr_appraisal.group_hr_appraisal_manager"
-        sequence="28"
+        id="menu_hr_appraisal_surveys" name="360 Feedback"
+        parent="hr_appraisal.menu_hr_appraisal_configuration" action="hr_appraisal_survey.survey_survey_action_appraisal"
+        groups="hr_appraisal.group_hr_appraisal_manager" sequence="28"
     />
 
     <record id="res_config_settings_view_form_appraisal_survey" model="ir.ui.view">
@@ -272,10 +269,10 @@
     </record>
 
     <!-- Feedback Surveys Inputs List -->
-    <record id="hr_appraisal_survey_user_input_view_tree" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_survey_user_input_view_tree">
         <field name="name">complete.hr.appraisal.survey.user.input.list</field>
-        <field name="model">survey.user_input</field>
-        <field name="priority">90</field>
+        <field name="model" type="char">survey.user_input</field>
+        <field name="priority" eval="90"/>
         <field name="arch" type="xml">
             <list string="Feedback Surveys" create="0">
                 <header>
@@ -308,8 +305,7 @@
                     string="Status"
                     widget="badge"
                     decoration-info="state == 'new'"
-                    decoration-warning="state == 'in_progress'"
-                    decoration-success="state == 'done'"
+                    decoration-warning="state == 'in_progress'" decoration-success="state == 'done'"
                 />
                 <field name="deadline" string="Deadline"/>
                 <field name="survey_id" string="Survey"/>

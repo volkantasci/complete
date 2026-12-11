@@ -1,9 +1,9 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_appraisal_skills_view_form" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_skills_view_form">
         <field name="name">complete.hr.appraisal.skill.form</field>
-        <field name="model">hr.appraisal.skill</field>
+        <field name="model" type="char">hr.appraisal.skill</field>
         <field name="arch" type="xml">
             <form string="Appraisal Skill">
                 <field name="appraisal_id" invisible="1"/>
@@ -36,9 +36,9 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_goal_skill_view_form" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_goal_skill_view_form">
         <field name="name">complete.hr.appraisal.goal.skill.form</field>
-        <field name="model">hr.appraisal.goal.skill</field>
+        <field name="model" type="char">hr.appraisal.goal.skill</field>
         <field name="arch" type="xml">
             <form string="Expected Skill">
                 <field name="goal_id" invisible="1"/>
@@ -51,10 +51,10 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_view_form_inherit_skills" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_view_form_inherit_skills">
         <field name="name">complete.hr.appraisal.form.inherit.skills</field>
-        <field name="model">hr.appraisal</field>
-        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_form"/>
+        <field name="model" type="char">hr.appraisal</field>
+        <field ref="hr_appraisal.view_hr_appraisal_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='job_id']" position="after">
                 <field
@@ -64,7 +64,7 @@
                     invisible="state == '1_new' or (not is_manager and not target_job_id) or (employee_user_id == uid and state == '2_pending')"
                 />
             </xpath>
-            <xpath expr="//page[@name='appraisal']" position="after">
+            <page name="appraisal" position="after">
                 <page
                     name="page_skills"
                     string="Skills"
@@ -72,8 +72,7 @@
                 >
                     <field
                         name="current_appraisal_skill_ids"
-                        widget="appraisal_skills_one2many"
-                        mode="list"
+                        widget="appraisal_skills_one2many" mode="list"
                         nolabel="1"
                         readonly="state == '3_done' or not is_manager or employee_user_id == uid"
                         context="{'default_appraisal_id': id, 'default_employee_id': employee_id}"
@@ -114,32 +113,32 @@
                         </list>
                     </field>
                 </page>
-            </xpath>
+            </page>
         </field>
     </record>
 
-    <record id="hr_appraisal_goal_view_form_inherit_skills" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_goal_view_form_inherit_skills">
         <field name="name">complete.hr.appraisal.goal.form.inherit.skills</field>
-        <field name="model">hr.appraisal.goal</field>
-        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_form"/>
+        <field name="model" type="char">hr.appraisal.goal</field>
+        <field ref="hr_appraisal.view_hr_appraisal_goal_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='tag_ids']" position="after">
+            <field name="tag_ids" position="after">
                 <field
                     name="current_goal_skill_ids"
                     string="Skills"
                     widget="many2many_tags"
                     options="{'color_field': 'color'}"
                     readonly="1"
-                    invisible="not current_goal_skill_ids"
+                    invisible="len(current_goal_skill_ids) == 0"
                 />
-            </xpath>
+            </field>
         </field>
     </record>
 
-    <record id="hr_appraisal_goal_view_list_inherit_skills" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_goal_view_list_inherit_skills">
         <field name="name">complete.hr.appraisal.goal.list.inherit.skills</field>
-        <field name="model">hr.appraisal.goal</field>
-        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_list"/>
+        <field name="model" type="char">hr.appraisal.goal</field>
+        <field ref="hr_appraisal.view_hr_appraisal_goal_list" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='tag_ids']" position="after">
                 <field
@@ -153,9 +152,9 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_goal_view_search_inherit_skills" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_goal_view_search_inherit_skills">
         <field name="name">complete.hr.appraisal.goal.search.inherit.skills</field>
-        <field name="model">hr.appraisal.goal</field>
+        <field name="model" type="char">hr.appraisal.goal</field>
         <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_search"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='tag_ids']" position="after">
@@ -164,9 +163,9 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_goal_view_hierarchy_inherit_skills" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_goal_view_hierarchy_inherit_skills">
         <field name="name">complete.hr.appraisal.goal.hierarchy.inherit.skills</field>
-        <field name="model">hr.appraisal.goal</field>
+        <field name="model" type="char">hr.appraisal.goal</field>
         <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_hierarchy"/>
         <field name="arch" type="xml">
             <xpath expr="//div[hasclass('o_appraisal_hierarchy_card')]" position="inside">
@@ -178,12 +177,12 @@
         </field>
     </record>
 
-    <record id="hr_appraisal_goal_template_view_form_inherit_skills" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_goal_template_view_form_inherit_skills">
         <field name="name">complete.hr.appraisal.goal.template.form.inherit.skills</field>
-        <field name="model">hr.appraisal.goal</field>
-        <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_template_form"/>
+        <field name="model" type="char">hr.appraisal.goal</field>
+        <field ref="hr_appraisal.view_hr_appraisal_goal_template_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//page[@name='description']" position="after">
+            <page name="description" position="after">
                 <page name="expected_skills" string="Expected Skills">
                     <field name="current_goal_skill_ids" nolabel="1" context="{'default_goal_id': id}">
                         <list editable="bottom">
@@ -193,13 +192,13 @@
                         </list>
                     </field>
                 </page>
-            </xpath>
+            </page>
         </field>
     </record>
 
-    <record id="hr_appraisal_goal_template_view_list_inherit_skills" model="ir.ui.view">
+    <record model="ir.ui.view" id="hr_appraisal_goal_template_view_list_inherit_skills">
         <field name="name">complete.hr.appraisal.goal.template.list.inherit.skills</field>
-        <field name="model">hr.appraisal.goal</field>
+        <field name="model" type="char">hr.appraisal.goal</field>
         <field name="inherit_id" ref="hr_appraisal.view_hr_appraisal_goal_template_list"/>
         <field name="arch" type="xml">
             <xpath expr="//field[@name='tag_ids']" position="after">
@@ -213,18 +212,16 @@
         </field>
     </record>
 
-    <record id="hr_skill_type_action_appraisal" model="ir.actions.act_window">
-        <field name="name">Skills</field>
-        <field name="res_model">hr.skill.type</field>
+    <record model="ir.actions.act_window" id="hr_skill_type_action_appraisal">
+        <field name="name" type="char">Skills</field>
+        <field name="res_model" type="char">hr.skill.type</field>
         <field name="view_mode">list,form</field>
     </record>
 
     <menuitem
         id="menu_hr_appraisal_skills_config"
         name="Skills"
-        parent="hr_appraisal.menu_hr_appraisal_configuration"
-        action="hr_skill_type_action_appraisal"
-        groups="hr_appraisal.group_hr_appraisal_user"
-        sequence="25"
+        parent="hr_appraisal.menu_hr_appraisal_configuration" action="hr_appraisal_skills.hr_skill_type_action_appraisal"
+        groups="hr_appraisal.group_hr_appraisal_user" sequence="25"
     />
 </odoo>

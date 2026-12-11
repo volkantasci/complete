@@ -1,18 +1,18 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="approval_request_view_form_inherit_purchase_stock" model="ir.ui.view">
+    <record model="ir.ui.view" id="approval_request_view_form_inherit_purchase_stock">
         <field name="name">complete.approval.request.form.inherit.purchase.stock</field>
-        <field name="model">approval.request</field>
-        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="model" type="char">approval.request</field>
+        <field ref="approvals.approval_request_view_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='location']" position="before">
-                <field name="hide_location" invisible="1"/>
-            </xpath>
-            <xpath expr="//field[@name='location']" position="attributes">
-                <attribute name="invisible">hide_location</attribute>
+            <field name="location" position="before">
+                <field name="hide_location" invisible="True"/>
+            </field>
+            <field name="location" position="attributes">
+                <attribute name="invisible">hide_location == True</attribute>
                 <attribute name="required">has_location == 'required' and not hide_location</attribute>
-            </xpath>
+            </field>
             <xpath expr="//field[@name='product_line_ids']/list/field[@name='description']" position="after">
                 <field
                     name="warehouse_id"
@@ -24,18 +24,18 @@
         </field>
     </record>
 
-    <record id="approval_product_line_view_list_inherit_purchase_stock" model="ir.ui.view">
+    <record model="ir.ui.view" id="approval_product_line_view_list_inherit_purchase_stock">
         <field name="name">complete.approval.product.line.list.inherit.purchase.stock</field>
-        <field name="model">approval.product.line</field>
-        <field name="inherit_id" ref="approvals.approval_product_line_view_list"/>
+        <field name="model" type="char">approval.product.line</field>
+        <field ref="approvals.approval_product_line_view_list" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='description']" position="after">
+            <field name="description" position="after">
                 <field
                     name="warehouse_id"
                     groups="stock.group_stock_multi_warehouses"
                     options="{'no_create': True}"
                 />
-            </xpath>
+            </field>
         </field>
     </record>
 </odoo>

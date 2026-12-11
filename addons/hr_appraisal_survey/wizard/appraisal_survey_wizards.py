@@ -20,12 +20,12 @@ def _resolve_allowed_appraisal_surveys(env, appraisal):
     )
 
 
-class AppraisalAskFeedback(models.TransientModel):
+class CompleteAskFeedbackWizard(models.TransientModel):
     _name = "appraisal.ask.feedback"
     _description = "Ask 360 Appraisal Feedback Wizard"
     _inherit = ["mail.composer.mixin", "hr.mixin"]
 
-    def _default_appraisal_id(self):
+    def _default_appraisal_id(self) -> int | bool:
         ctx = self.env.context
         if ctx.get("default_appraisal_id"):
             return int(ctx["default_appraisal_id"])
@@ -68,7 +68,7 @@ class AppraisalAskFeedback(models.TransientModel):
     author_id = fields.Many2one(
         comodel_name="res.partner",
         string="Author",
-        default=lambda self: self.env.user.partner_id,
+        default=lambda wiz: wiz.env.user.partner_id,
     )
     allowed_survey_template_ids = fields.Many2many(
         comodel_name="survey.survey",
@@ -103,7 +103,7 @@ class AppraisalAskFeedback(models.TransientModel):
         self.render_model = "survey.user_input"
 
     @api.depends("appraisal_id", "appraisal_id.appraisal_template_id.survey_template_ids")
-    def _compute_allowed_survey_template_ids(self):
+    def _compute_allowed_survey_template_ids(self) -> None:
         for wiz in self:
             if wiz.appraisal_id:
                 wiz.allowed_survey_template_ids = _resolve_allowed_appraisal_surveys(
@@ -117,7 +117,7 @@ class AppraisalAskFeedback(models.TransientModel):
                 )
 
     @api.depends("allowed_survey_template_ids")
-    def _compute_survey_template_id(self):
+    def _compute_survey_template_id(self) -> None:
         for wiz in self:
             allowed = wiz.allowed_survey_template_ids
             if wiz.survey_template_id and wiz.survey_template_id in allowed:
@@ -144,7 +144,7 @@ class AppraisalAskFeedback(models.TransientModel):
             else:
                 wiz.subject = self.env._("360 Feedback Request")
 
-    def _prepare_survey_answers(self, partners):
+    def _prepare_survey_answers(self, partners) -> object:
         self.ensure_one()
         today = fields.Date.context_today(self)
         if not self.deadline or self.deadline < today:
@@ -306,7 +306,7 @@ class AppraisalAskFeedback(models.TransientModel):
         }
 
 
-class AppraisalSelectSurvey(models.TransientModel):
+class CompleteSelectSurveyWizard(models.TransientModel):
     _name = "appraisal.select.survey"
     _description = "Choose Appraisal Feedback Survey"
 
@@ -331,12 +331,12 @@ class AppraisalSelectSurvey(models.TransientModel):
     )
 
     @api.depends("survey_input_ids.survey_id")
-    def _compute_allowed_survey_template_ids(self):
+    def _compute_allowed_survey_template_ids(self) -> None:
         for wiz in self:
             wiz.allowed_survey_template_ids = wiz.survey_input_ids.sudo().mapped("survey_id")
 
     @api.depends("allowed_survey_template_ids")
-    def _compute_survey_template_id(self):
+    def _compute_survey_template_id(self) -> None:
         for wiz in self:
             allowed = wiz.allowed_survey_template_ids
             if wiz.survey_template_id and wiz.survey_template_id in allowed:

@@ -4,10 +4,9 @@
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { x2ManyField } from "@web/views/fields/x2many/x2many_field";
-import {
-    SkillsListRenderer,
-    SkillsX2ManyField,
-} from "@hr_skills/fields/skills_one2many/skills_one2many";
+import * as hrSkillsField from "@hr_skills/fields/skills_one2many/skills_one2many";
+
+const RENDERER_TPL = "hr_appraisal_skills.AppraisalSkillsListRenderer";
 
 function buildAppraisalSkillDefaults(record, baseContext) {
     const empValue = record.data.employee_id;
@@ -19,8 +18,8 @@ function buildAppraisalSkillDefaults(record, baseContext) {
     };
 }
 
-export class AppraisalSkillsListRenderer extends SkillsListRenderer {
-    static template = "hr_appraisal_skills.AppraisalSkillsListRenderer";
+export class CompleteAppraisalSkillsRenderer extends hrSkillsField.SkillsListRenderer {
+    static template = RENDERER_TPL;
 
     onClickSortColumn() {
         // Grouped skill rows preserve canonical skill-type ordering.
@@ -70,10 +69,10 @@ export class AppraisalSkillsListRenderer extends SkillsListRenderer {
     }
 }
 
-export class AppraisalSkillsX2ManyField extends SkillsX2ManyField {
+export class CompleteAppraisalSkillsField extends hrSkillsField.SkillsX2ManyField {
     static components = {
-        ...SkillsX2ManyField.components,
-        ListRenderer: AppraisalSkillsListRenderer,
+        ...hrSkillsField.SkillsX2ManyField.components,
+        ListRenderer: CompleteAppraisalSkillsRenderer,
     };
 
     getWizardTitleName() {
@@ -90,9 +89,10 @@ export class AppraisalSkillsX2ManyField extends SkillsX2ManyField {
     }
 }
 
-export const appraisalSkillsX2ManyField = {
+export const completeAppraisalSkillsWidget = {
     ...x2ManyField,
-    component: AppraisalSkillsX2ManyField,
+    component: CompleteAppraisalSkillsField,
 };
 
-registry.category("fields").add("appraisal_skills_one2many", appraisalSkillsX2ManyField);
+const fieldRegistry = registry.category("fields");
+fieldRegistry.add("appraisal_skills_one2many", completeAppraisalSkillsWidget);

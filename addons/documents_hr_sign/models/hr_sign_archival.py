@@ -61,7 +61,7 @@ def _ensure_active_employee_folder(employee):
     if not employee or not employee.active:
         return None
     if not employee.hr_employee_folder_id:
-        employee._generate_employee_documents_folders()
+        employee.with_context()._generate_employee_documents_folders()
     folder = employee.hr_employee_folder_id
     return folder if (folder and folder.exists() and folder.active) else None
 
@@ -70,7 +70,7 @@ class ProtectedSignatureDocumentTag(models.Model):
     _inherit = "documents.tag"
 
     @api.ondelete(at_uninstall=False)
-    def _unlink_except_contract_signature_tag(self):
+    def _unlink_except_contract_signature_tag(self) -> None:
         protected = self.env.ref(_SIGN_TAG_REF, raise_if_not_found=False)
         if protected and protected in self:
             raise UserError(
@@ -84,7 +84,7 @@ class ProtectedSignatureDocumentTag(models.Model):
 class CompanyEmployeeFolderSignAction(models.Model):
     _inherit = "res.company"
 
-    def _generate_employee_documents_main_folders(self):
+    def _generate_employee_documents_main_folders(self) -> object:
         result = super()._generate_employee_documents_main_folders()
         pin_direct_sign_action_on_companies(self.env, self)
         return result
@@ -170,7 +170,7 @@ class HrSignDocumentArchival(models.Model):
                 created_doc.access_ids.unlink()
             known_keys.add((doc_label, att.checksum))
 
-    def _generate_completed_documents(self):
+    def _generate_completed_documents(self) -> object:
         self.ensure_one()
         attachments = super()._generate_completed_documents()
         self._archive_completed_hr_documents(attachments=attachments)

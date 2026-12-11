@@ -75,7 +75,7 @@ class HrAppraisalSurveyLink(models.Model):
                 real_inputs.filtered(lambda r: r.state == "done")
             )
 
-    def action_ask_feedback(self):
+    def action_ask_feedback(self) -> dict:
         self.ensure_one()
         _assert_can_review_feedback(self.env, self)
         form_view = self.env.ref(
@@ -94,7 +94,7 @@ class HrAppraisalSurveyLink(models.Model):
             },
         }
 
-    def action_open_survey_inputs(self):
+    def action_open_survey_inputs(self) -> dict:
         self.ensure_one()
         _assert_can_review_feedback(self.env, self)
         tree_view = self.env.ref(
@@ -115,7 +115,7 @@ class HrAppraisalSurveyLink(models.Model):
             },
         }
 
-    def action_open_all_survey_inputs(self):
+    def action_open_all_survey_inputs(self) -> dict:
         self.ensure_one()
         _assert_can_review_feedback(self.env, self)
         inputs = self.sudo().employee_feedback_ids.filtered(lambda r: not r.test_entry)
@@ -168,17 +168,17 @@ class SurveyAppraisalExtension(models.Model):
         ondelete={"appraisal": "set default"},
     )
     appraisal_manager_user_ids = fields.Many2many(
-        comodel_name="res.users",
-        relation="survey_appraisal_manager_user_rel",
-        column1="survey_id",
-        column2="user_id",
+        "res.users",
+        "survey_appraisal_manager_user_rel",
+        "survey_id",
+        "user_id",
         string="Appraisal Managers",
         compute="_compute_appraisal_manager_user_ids",
         store=True,
     )
 
     @api.depends("user_input_ids.appraisal_id.manager_ids.user_id")
-    def _compute_appraisal_manager_user_ids(self):
+    def _compute_appraisal_manager_user_ids(self) -> None:
         for survey in self:
             if survey.survey_type != "appraisal":
                 survey.appraisal_manager_user_ids = self.env["res.users"]
@@ -197,8 +197,9 @@ class SurveyAppraisalExtension(models.Model):
                     survey.allowed_survey_types = current
 
     @api.onchange("survey_type")
-    def _onchange_survey_type(self):
-        super()._onchange_survey_type()
+    def _onchange_survey_type(self) -> None:
+        base_res = super()._onchange_survey_type()
+        _ = base_res
         for survey in self:
             if survey.survey_type == "appraisal":
                 survey.update(
@@ -221,9 +222,9 @@ class SurveyAppraisalExtension(models.Model):
             action["domain"] = dom
         return action
 
-    def action_survey_user_input(self):
-        action = super().action_survey_user_input()
-        return self._apply_appraisal_input_domain(action)
+    def action_survey_user_input(self) -> dict:
+        window = super().action_survey_user_input()
+        return self._apply_appraisal_input_domain(window)
 
     def action_survey_user_input_completed(self):
         action = super().action_survey_user_input_completed()
@@ -261,7 +262,7 @@ class SurveyUserInputAppraisal(models.Model):
         readonly=True,
     )
 
-    def action_open_survey_inputs(self):
+    def action_open_survey_inputs(self) -> dict:
         self.ensure_one()
         if self.appraisal_id:
             _assert_not_appraisee(self.env, self.appraisal_id)
@@ -271,7 +272,7 @@ class SurveyUserInputAppraisal(models.Model):
             "target": "new",
         }
 
-    def action_open_appraisal_survey_results(self):
+    def action_open_appraisal_survey_results(self) -> dict:
         inputs = self.filtered(lambda r: not r.test_entry)
         if not inputs and self.env.context.get("active_appraisal_id"):
             inputs = self.env["survey.user_input"].search(
@@ -311,10 +312,10 @@ class SurveyUserInputAppraisal(models.Model):
             "context": {"default_survey_input_ids": [Command.set(inputs.ids)]},
         }
 
-    def action_open_all_survey_inputs(self):
+    def action_open_all_survey_inputs(self) -> dict:
         return self.action_open_appraisal_survey_results()
 
-    def action_ask_feedback(self):
+    def action_ask_feedback(self) -> dict:
         if not self:
             aid = self.env.context.get("active_appraisal_id")
             if aid:

@@ -1,18 +1,18 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="mt_360_feedback" model="mail.message.subtype">
-        <field name="name">360 Feedback</field>
-        <field name="res_model">hr.appraisal</field>
+    <record model="mail.message.subtype" id="mt_360_feedback">
+        <field name="name" type="char">360 Feedback</field>
+        <field name="res_model" type="char">hr.appraisal</field>
         <field name="default" eval="False"/>
         <field name="internal" eval="True"/>
         <field name="description">Completed colleague 360 feedback questionnaire notification</field>
     </record>
 
     <data noupdate="1">
-        <record id="appraisal_360_feedback_template" model="survey.survey">
-            <field name="title">360 Feedback</field>
-            <field name="survey_type">appraisal</field>
+        <record model="survey.survey" id="appraisal_360_feedback_template">
+            <field name="title" type="char">360 Feedback</field>
+            <field name="survey_type" type="char">appraisal</field>
             <field name="access_mode">token</field>
             <field name="is_attempts_limited" eval="True"/>
             <field name="attempts_limit">1</field>
@@ -26,14 +26,14 @@
         </record>
 
         <record id="q_360_page_collab" model="survey.question">
-            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field ref="appraisal_360_feedback_template" name="survey_id"/>
             <field name="title">Collaboration &amp; Delivery</field>
             <field name="is_page" eval="True"/>
             <field name="sequence">10</field>
         </record>
 
         <record id="q_360_communication" model="survey.question">
-            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field ref="appraisal_360_feedback_template" name="survey_id"/>
             <field name="title">How clearly and reliably does this colleague communicate across teams?</field>
             <field name="question_type">simple_choice</field>
             <field name="constr_mandatory" eval="True"/>
@@ -47,22 +47,22 @@
         </record>
 
         <record id="q_360_strengths" model="survey.question">
-            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field ref="appraisal_360_feedback_template" name="survey_id"/>
             <field name="title">Which strengths had the most positive effect on shared goals?</field>
             <field name="question_type">text_box</field>
             <field name="sequence">30</field>
         </record>
 
         <record id="q_360_growth" model="survey.question">
-            <field name="survey_id" ref="appraisal_360_feedback_template"/>
+            <field ref="appraisal_360_feedback_template" name="survey_id"/>
             <field name="title">What single habit or skill would further increase their impact next cycle?</field>
             <field name="question_type">text_box</field>
             <field name="sequence">40</field>
         </record>
 
-        <record id="appraisal_feedback_template" model="survey.survey">
-            <field name="title">Employee Appraisal Form</field>
-            <field name="survey_type">appraisal</field>
+        <record model="survey.survey" id="appraisal_feedback_template">
+            <field name="title" type="char">Employee Appraisal Form</field>
+            <field name="survey_type" type="char">appraisal</field>
             <field name="access_mode">token</field>
             <field name="is_attempts_limited" eval="True"/>
             <field name="attempts_limit">1</field>
@@ -76,14 +76,14 @@
         </record>
 
         <record id="q_emp_page_overview" model="survey.question">
-            <field name="survey_id" ref="appraisal_feedback_template"/>
+            <field ref="appraisal_feedback_template" name="survey_id"/>
             <field name="title">Performance Overview</field>
             <field name="is_page" eval="True"/>
             <field name="sequence">10</field>
         </record>
 
         <record id="q_emp_execution" model="survey.question">
-            <field name="survey_id" ref="appraisal_feedback_template"/>
+            <field ref="appraisal_feedback_template" name="survey_id"/>
             <field name="title">Overall ownership of planned deliverables</field>
             <field name="question_type">simple_choice</field>
             <field name="constr_mandatory" eval="True"/>
@@ -97,13 +97,13 @@
         </record>
 
         <record id="q_emp_highlights" model="survey.question">
-            <field name="survey_id" ref="appraisal_feedback_template"/>
+            <field ref="appraisal_feedback_template" name="survey_id"/>
             <field name="title">Notable milestones and suggestions for the upcoming period</field>
             <field name="question_type">text_box</field>
             <field name="sequence">30</field>
         </record>
 
-        <record id="mail_template_appraisal_ask_feedback" model="mail.template">
+        <record model="mail.template" id="mail_template_appraisal_ask_feedback">
             <field name="name">Appraisal: Request 360 Feedback</field>
             <field name="model_id" ref="survey.model_survey_user_input"/>
             <field name="subject">Feedback request for {{ object.appraisal_id.employee_id.name or 'your colleague' }}</field>

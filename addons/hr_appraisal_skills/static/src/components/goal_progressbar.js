@@ -15,8 +15,10 @@ function ensureActionHasViews(payload, fallbackMode = "list") {
     return payload;
 }
 
-export class GoalProgressBarField extends ProgressBarField {
-    static template = "hr_appraisal_skills.GoalProgressBarField";
+const GOAL_BAR_TPL = "hr_appraisal_skills.GoalProgressBarField";
+
+export class CompleteGoalProgressBar extends ProgressBarField {
+    static template = GOAL_BAR_TPL;
 
     setup() {
         super.setup();
@@ -45,9 +47,10 @@ export class GoalProgressBarField extends ProgressBarField {
     }
 }
 
-export const goalProgressBarField = {
+export const completeGoalProgressBarWidget = {
     ...progressBarField,
-    component: GoalProgressBarField,
+    component: CompleteGoalProgressBar,
 };
 
-registry.category("fields").add("goal_progressbar", goalProgressBarField);
+const fieldsCategory = registry.category("fields");
+fieldsCategory.add("goal_progressbar", completeGoalProgressBarWidget);

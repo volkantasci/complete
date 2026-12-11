@@ -52,7 +52,7 @@ class PurchaseApprovalCategory(models.Model):
     )
 
     @api.onchange("create_rfq")
-    def _onchange_create_rfq(self):
+    def _onchange_create_rfq(self) -> None:
         for category in self:
             if category.create_rfq:
                 category.has_product = "required"
@@ -78,7 +78,9 @@ class PurchaseApprovalCategory(models.Model):
 class PurchaseApprovalProductLine(models.Model):
     _inherit = "approval.product.line"
 
-    product_id = fields.Many2one(domain=lambda self: self._domain_product_id())
+    product_id = fields.Many2one(
+        domain=lambda row: row._domain_product_id(),
+    )
     product_template_id = fields.Many2one(
         comodel_name="product.template",
         related="product_id.product_tmpl_id",
@@ -122,7 +124,7 @@ class PurchaseApprovalProductLine(models.Model):
         return []
 
     @api.depends("approval_request_id.create_rfq", "product_uom_id", "quantity", "product_id")
-    def _compute_po_uom_qty(self):
+    def _compute_po_uom_qty(self) -> None:
         for row in self:
             if row.approval_request_id.create_rfq and row.product_id:
                 target_uom = row.product_id.uom_id
@@ -143,7 +145,7 @@ class PurchaseApprovalProductLine(models.Model):
             row.seller_id = _resolve_supplier_pricelist(row.product_id, company, row.po_uom_qty)
 
     @api.depends("product_id", "seller_id", "approval_request_id.create_rfq")
-    def _compute_has_no_seller(self):
+    def _compute_has_no_seller(self) -> None:
         for row in self:
             row.has_no_seller = bool(
                 row.approval_request_id.create_rfq and row.product_id and not row.seller_id
@@ -158,7 +160,7 @@ class PurchaseApprovalProductLine(models.Model):
             return self.env["product.supplierinfo"]
         return _resolve_supplier_pricelist(self.product_id, company, self.po_uom_qty)
 
-    def _check_products_vendor(self):
+    def _check_products_vendor(self) -> None:
         missing_names = [
             row.product_id.display_name or row.description or self.env._("Unnamed product")
             for row in self
@@ -173,19 +175,20 @@ class PurchaseApprovalProductLine(models.Model):
                 )
             )
 
-    def _get_purchase_orders_domain(self, vendor):
+    def _get_purchase_orders_domain(self, vendor) -> list[tuple]:
         self.ensure_one()
         seller = self._get_seller_info()
         company = self.company_id or self.approval_request_id.company_id or self.env.company
         currency = seller.currency_id or vendor.property_purchase_currency_id or company.currency_id
+        currency_id = currency.id
         return [
             ("company_id", "=", company.id),
             ("partner_id", "=", vendor.id),
-            ("currency_id", "=", currency.id),
+            ("currency_id", "=", currency_id),
             ("state", "=", _DRAFT_STATE),
         ]
 
-    def _get_purchase_order_values(self, vendor):
+    def _get_purchase_order_values(self, vendor) -> dict:
         self.ensure_one()
         seller = self._get_seller_info()
         company = self.company_id or self.approval_request_id.company_id or self.env.company
@@ -193,11 +196,8 @@ class PurchaseApprovalProductLine(models.Model):
         currency = (
             seller.currency_id or scoped_vendor.property_purchase_currency_id or company.currency_id
         )
-        fpos = (
-            self.env["account.fiscal.position"]
-            .with_company(company)
-            ._get_fiscal_position(scoped_vendor)
-        )
+        fiscal_env = self.env["account.fiscal.position"].with_company(company)
+        fpos = fiscal_env._get_fiscal_position(scoped_vendor)
         return {
             "partner_id": vendor.id,
             "company_id": company.id,
@@ -234,7 +234,7 @@ class PurchaseApprovalRequest(models.Model):
                 )
         return super().action_confirm()
 
-    def action_approve(self, approver=None):
+    def action_approve(self, approver=None) -> object:
         for req in self:
             if req.create_rfq and any(not line.product_id for line in req.product_line_ids):
                 raise UserError(
@@ -244,22 +244,23 @@ class PurchaseApprovalRequest(models.Model):
                 )
         return super().action_approve(approver=approver)
 
-    def action_create_purchase_orders(self):
+    def action_create_purchase_orders(self) -> bool:
         self.ensure_one()
         self.env["purchase.order"].check_access("create")
         if self.sudo().product_line_ids.filtered("purchase_order_line_id"):
             return True
         if self.request_status != "approved":
             raise UserError(self.env._("Only approved requests can generate draft RFQs."))
-        if not self.product_line_ids:
+        lines = self.product_line_ids
+        if not lines:
             raise UserError(self.env._("Add at least one product line before generating RFQs."))
-        self.product_line_ids._check_products_vendor()
+        lines._check_products_vendor()
         created_map = self._create_purchase_orders()
         if created_map:
             self._log_rfq_creation_note(created_map)
         return True
 
-    def _create_purchase_orders(self):
+    def _create_purchase_orders(self) -> dict:
         self.ensure_one()
         PoModel = self.env["purchase.order"]
         PolModel = self.env["purchase.order.line"]
@@ -410,7 +411,7 @@ class PurchaseApprovalRequest(models.Model):
         self._revert_linked_purchase_orders()
         return super().action_cancel()
 
-    def action_open_purchase_orders(self):
+    def action_open_purchase_orders(self) -> dict:
         self.ensure_one()
         orders = self.sudo().product_line_ids.mapped("purchase_order_line_id.order_id")
         if len(orders) == 1:
@@ -482,7 +483,8 @@ class PurchaseOrderApprovalSync(models.Model):
 class ResPartnerApprovalPurchase(models.Model):
     _inherit = "res.partner"
 
-    def _default_category(self):
+    def _default_category(self) -> object:
         if self.env.context.get("unset_res_partner_category_id"):
             return self.env["res.partner.category"]
-        return super()._default_category()
+        default_cats = super()._default_category()
+        return default_cats

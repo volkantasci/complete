@@ -2,16 +2,16 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data noupdate="1">
-        <record id="approval_category_data_rfq" model="approval.category">
-            <field name="name">Create RFQ's</field>
+        <record model="approval.category" id="approval_category_data_rfq">
+            <field name="name" type="char">Create RFQ's</field>
             <field name="description">Request vendor quotes for purchasable items once approved</field>
-            <field name="sequence">80</field>
-            <field name="create_rfq">True</field>
-            <field name="has_product">required</field>
-            <field name="has_quantity">required</field>
-            <field name="has_location">optional</field>
-            <field name="automated_sequence">True</field>
-            <field name="sequence_code">APPR</field>
+            <field name="sequence" eval="80"/>
+            <field name="create_rfq" eval="True"/>
+            <field name="has_product" type="char">required</field>
+            <field name="has_quantity" type="char">required</field>
+            <field name="has_location" type="char">optional</field>
+            <field name="automated_sequence" eval="True"/>
+            <field name="sequence_code" type="char">APPR</field>
         </record>
     </data>
 

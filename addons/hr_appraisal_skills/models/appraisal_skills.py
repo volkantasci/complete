@@ -80,7 +80,7 @@ def _find_recommended_goal_templates(env, employee, skill, current_progress: int
     return matching_goals
 
 
-class HrAppraisalSkill(models.Model):
+class CompleteAppraisalSkill(models.Model):
     _name = "hr.appraisal.skill"
     _inherit = "hr.individual.skill.mixin"
     _description = "Appraisal Skill Assessment"
@@ -138,10 +138,10 @@ class HrAppraisalSkill(models.Model):
     )
     justification = fields.Char(string="Justification")
     goal_ids = fields.Many2many(
-        comodel_name="hr.appraisal.goal",
-        relation="hr_appraisal_skill_goal_rel",
-        column1="appraisal_skill_id",
-        column2="goal_id",
+        "hr.appraisal.goal",
+        "hr_appraisal_skill_goal_rel",
+        "appraisal_skill_id",
+        "goal_id",
         string="Current Goals",
         compute="_compute_goal_ids",
         store=True,
@@ -244,7 +244,7 @@ class HrAppraisalSkill(models.Model):
                 row.goals_completion_percentage = 0.0
 
     @api.depends("employee_id", "skill_id", "level_progress")
-    def _compute_number_of_recommended_goals(self):
+    def _compute_number_of_recommended_goals(self) -> None:
         for row in self:
             row.number_of_recommended_goals = len(
                 _find_recommended_goal_templates(
@@ -258,7 +258,7 @@ class HrAppraisalSkill(models.Model):
         "appraisal_id.target_job_id.job_skill_ids.skill_id",
         "appraisal_id.target_job_id.job_skill_ids.skill_level_id.level_progress",
     )
-    def _compute_target_job_skill_progress(self):
+    def _compute_target_job_skill_progress(self) -> None:
         today = fields.Date.context_today(self)
         for row in self:
             target_job = row.appraisal_id.sudo().target_job_id
@@ -280,7 +280,7 @@ class HrAppraisalSkill(models.Model):
                 vals.setdefault("skill_level_id", False)
         return super().create(vals_list)
 
-    def action_open_current_goals(self):
+    def action_open_current_goals(self) -> dict:
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id("hr_appraisal.action_hr_appraisal_goal")
         action["domain"] = [("id", "in", self.goal_ids.ids)]
@@ -296,7 +296,7 @@ class HrAppraisalSkill(models.Model):
         }
         return action
 
-    def action_open_recommend_goals(self):
+    def action_open_recommend_goals(self) -> dict:
         self.ensure_one()
         templates = _find_recommended_goal_templates(
             self.env, self.employee_id, self.skill_id, self.level_progress
@@ -318,14 +318,18 @@ class HrAppraisalSkill(models.Model):
         return action
 
 
-class HrAppraisalGoalSkill(models.Model):
-    _name = "hr.appraisal.goal.skill"
+_GOAL_SKILL_MODEL = "hr.appraisal.goal.skill"
+_APPRAISAL_GOAL_MODEL = "hr.appraisal.goal"
+
+
+class CompleteAppraisalGoalSkill(models.Model):
+    _name = _GOAL_SKILL_MODEL
     _inherit = "hr.individual.skill.mixin"
     _description = "Expected Skill for Appraisal Goal"
     _rec_name = "skill_id"
 
     goal_id = fields.Many2one(
-        comodel_name="hr.appraisal.goal",
+        "hr.appraisal.goal",
         string="Goal",
         required=True,
         index=True,
@@ -395,7 +399,7 @@ class HrAppraisalWithSkills(models.Model):
     )
 
     @api.depends("target_job_id")
-    def _compute_appraisal_skill_ids(self):
+    def _compute_appraisal_skill_ids(self) -> None:
         today = fields.Date.context_today(self)
         for appraisal in self:
             if appraisal.state != "2_pending":
@@ -448,7 +452,7 @@ class HrAppraisalWithSkills(models.Model):
     @api.depends(
         "appraisal_skill_ids", "appraisal_skill_ids.valid_to", "appraisal_skill_ids.skill_level_id"
     )
-    def _compute_current_appraisal_skill_ids(self):
+    def _compute_current_appraisal_skill_ids(self) -> None:
         today = fields.Date.context_today(self)
         for appraisal in self:
             appraisal.current_appraisal_skill_ids = _select_active_skills(
@@ -468,7 +472,7 @@ class HrAppraisalWithSkills(models.Model):
                 transformed.append(cmd)
         return transformed
 
-    def _copy_skills_when_confirmed(self):
+    def _copy_skills_when_confirmed(self) -> None:
         today = fields.Date.context_today(self)
         AppSkill = self.env["hr.appraisal.skill"].sudo().with_context(skip_default_skill_level=True)
         for appraisal in self.sudo():
@@ -711,36 +715,32 @@ class HrAppraisalWithSkills(models.Model):
         return res
 
 
-class HrAppraisalGoalWithSkills(models.Model):
-    _inherit = "hr.appraisal.goal"
+class CompleteAppraisalGoalWithSkills(models.Model):
+    _inherit = _APPRAISAL_GOAL_MODEL
 
-    goal_skill_ids = fields.One2many(
-        comodel_name="hr.appraisal.goal.skill",
-        inverse_name="goal_id",
-        string="Skills",
-        copy=True,
-    )
+    goal_skill_ids = fields.One2many(_GOAL_SKILL_MODEL, "goal_id", string="Skills", copy=True)
     current_goal_skill_ids = fields.One2many(
-        comodel_name="hr.appraisal.goal.skill",
+        _GOAL_SKILL_MODEL,
+        string="Expected Skills",
         compute="_compute_current_goal_skill_ids",
         inverse="_inverse_current_goal_skill_ids",
         search="_search_current_goal_skill_ids",
-        string="Expected Skills",
     )
 
     @api.depends("goal_skill_ids", "goal_skill_ids.valid_to")
-    def _compute_current_goal_skill_ids(self):
-        today = fields.Date.context_today(self)
-        for goal in self:
-            goal.current_goal_skill_ids = goal.goal_skill_ids.filtered(
-                lambda gs: not gs.valid_to or gs.valid_to >= today
+    def _compute_current_goal_skill_ids(self) -> None:
+        cutoff = fields.Date.context_today(self)
+        for item in self:
+            valid_links = item.goal_skill_ids.filtered(
+                lambda gs, day=cutoff: not gs.valid_to or gs.valid_to >= day
             )
+            item.current_goal_skill_ids = valid_links
 
-    def _inverse_current_goal_skill_ids(self):
+    def _inverse_current_goal_skill_ids(self) -> None:
         return
 
     @api.model
-    def _search_current_goal_skill_ids(self, operator, value):
+    def _search_current_goal_skill_ids(self, operator: str, value) -> list[tuple]:
         today = fields.Date.context_today(self)
         base_dom = ["|", ("valid_to", "=", False), ("valid_to", ">=", today)]
         if isinstance(value, str):

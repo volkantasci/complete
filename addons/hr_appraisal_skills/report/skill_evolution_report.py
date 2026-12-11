@@ -11,7 +11,7 @@ class HrAppraisalSkillEvolutionReport(models.Model):
     _auto = False
     _order = "date desc, skill_type_id asc, skill_id asc, employee_id asc"
 
-    date = fields.Date(string="Date", readonly=True)
+    date = fields.Date("Date", readonly=True, index=False)
     employee_id = fields.Many2one(comodel_name="hr.employee", string="Employee", readonly=True)
     company_id = fields.Many2one(comodel_name="res.company", string="Company", readonly=True)
     department_id = fields.Many2one(
@@ -35,9 +35,10 @@ class HrAppraisalSkillEvolutionReport(models.Model):
 
     def init(self):
         tools.drop_view_if_exists(self.env.cr, self._table)
+        view_ddl = f"CREATE VIEW {self._table} AS ("
         self.env.cr.execute(
-            f"""
-            CREATE OR REPLACE VIEW {self._table} AS (
+            view_ddl
+            + """
                 WITH timeline AS (
                     SELECT DISTINCT valid_from AS snap_date
                     FROM hr_employee_skill
