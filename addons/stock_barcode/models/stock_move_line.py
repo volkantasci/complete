@@ -67,6 +67,23 @@ class StockMoveLineBarcode(models.Model):
         inverse="_inverse_cb_outermost_result_package",
     )
 
+    def _get_fields_stock_barcode(self):
+        return [
+            "product_id",
+            "location_id",
+            "location_dest_id",
+            "lot_id",
+            "lot_name",
+            "package_id",
+            "result_package_id",
+            "owner_id",
+            "quantity",
+            "picked",
+            "uom_id",
+            "move_id",
+            "picking_id",
+        ]
+
     @api.depends("quantity", "picked")
     def _compute_cb_qty_done(self):
         for line in self:

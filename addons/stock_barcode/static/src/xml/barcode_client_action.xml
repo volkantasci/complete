@@ -92,7 +92,7 @@
                 </div>
 
                 <!-- Contextual dark scan guidance bar (inverted in dark theme) -->
-                <div class="o_cb_scan_banner">
+                <div t-if="this.showScanBanner" class="o_cb_scan_banner">
                     <t t-if="this.isClosedTransfer">
                         <div class="d-flex flex-column align-items-center justify-content-center py-4 gap-2">
                             <i class="oi o_cb_ico_xl text-warning" data-icon="warning"/>
@@ -151,6 +151,9 @@
                     </t>
                 </div>
 
+                <!-- Extension anchor below scan banner (e.g., MO Producing card) -->
+                <t name="cb_below_scan_banner"/>
+
                 <!-- Scrollable grouped lines list -->
                 <main t-if="!this.isClosedTransfer" class="o_cb_lines_scroll flex-grow-1">
                     <t t-if="!this.groupedLines.length">
@@ -202,6 +205,7 @@
                                             data-icon="barcode"
                                         />
                                         <span t-if="line.lot_name" class="small"><t t-out="line.lot_name"/></span>
+                                        <t name="cb_line_lot_suffix"/>
                                     </div>
                                     <div
                                         t-if="this.state.groups.group_tracking_owner and line.owner_name"
@@ -211,7 +215,7 @@
                                         <span><t t-out="line.owner_name"/></span>
                                     </div>
                                     <div
-                                        t-if="!this.isInventory and this.state.groups.group_stock_multi_locations and this.state.picking.picking_type_code !== 'outgoing' and line.location_dest_name"
+                                        t-if="this.showDestinationLocationOnLine and line.location_dest_name"
                                         class="o_cb_line_meta small mt-1 d-flex align-items-center gap-1"
                                     >
                                         <i class="oi o_cb_ico_xs" data-icon="login"/>
@@ -289,6 +293,7 @@
                                         >
                                             <i class="oi" data-icon="add"/>
                                         </button>
+                                        <t name="cb_line_upper_before_edit"/>
                                         <button
                                             type="button"
                                             t-attf-class="btn o_cb_sq_btn {{ this.isLineLocked(line) ? 'o_cb_btn_locked' : 'btn-secondary' }}"
@@ -356,6 +361,7 @@
                                             </button>
                                         </t>
                                         <t t-else="">
+                                            <t name="cb_line_lower_before_actions"/>
                                             <button
                                                 t-if="this.isLineSelected(line) and line.can_delete and !this.isLineLocked(line)"
                                                 type="button"
@@ -433,7 +439,7 @@
                             class="btn btn-secondary o_cb_footer_btn"
                             t-on-click="() => this.openAddLine()"
                         >
-                            Add Product
+                            <t t-out="this.addLineButtonLabel"/>
                         </button>
                         <button
                             t-if="this.state.groups.group_tracking_lot"
@@ -445,13 +451,15 @@
                             Put In Pack
                         </button>
                         <button
+                            t-if="this.displayValidateButton"
                             type="button"
-                            t-attf-class="btn o_cb_footer_btn {{ this.isTransferAllComplete ? 'btn-primary' : 'btn-secondary' }}"
+                            t-attf-class="btn o_cb_footer_btn {{ this.highlightValidateButton ? 'btn-primary' : 'btn-secondary' }}"
                             t-att-disabled="this.isValidateDisabled"
                             t-on-click="() => this.validateTransfer()"
                         >
-                            Validate
+                            <t t-out="this.validateButtonLabel"/>
                         </button>
+                        <t name="cb_footer_after_validate"/>
                     </t>
                 </footer>
             </t>
@@ -571,7 +579,7 @@
 
                     <!-- Touch-sized Logistics Field Stack -->
                     <div class="o_cb_logistics_stack d-flex flex-column gap-3">
-                        <div t-if="this.state.groups.group_stock_multi_locations and (this.isInventory or this.state.picking.picking_type_code !== 'incoming')">
+                        <div t-if="this.showSourceLocationInEdit">
                             <label class="o_cb_field_label d-flex align-items-center gap-1">
                                 <i class="oi o_cb_ico_xs" data-icon="location_on"/>
                                 <t t-if="this.isInventory">Location</t>
@@ -590,7 +598,7 @@
                             </select>
                         </div>
 
-                        <div t-if="!this.isInventory and this.state.groups.group_stock_multi_locations and this.state.picking.picking_type_code !== 'outgoing'">
+                        <div t-if="this.showDestLocationInEdit">
                             <label class="o_cb_field_label d-flex align-items-center gap-1">
                                 <i class="oi o_cb_ico_xs" data-icon="location_on"/> Destination Location
                             </label>
@@ -607,20 +615,7 @@
                             </select>
                         </div>
 
-                        <div t-if="this.state.groups.group_production_lot and this.isTracked(this.state.editForm)">
-                            <label class="o_cb_field_label d-flex align-items-center gap-1">
-                                <i class="oi o_cb_ico_xs" data-icon="barcode"/> Serial/Lot Number
-                            </label>
-                            <input
-                                type="text"
-                                class="form-control o_cb_touch_input"
-                                placeholder="Enter or scan lot / serial number..."
-                                t-att-value="this.state.editForm.lot_name"
-                                t-on-input="(ev) => this.onEditFieldChange('lot_name', ev.target.value)"
-                            />
-                        </div>
-
-                        <div t-if="this.state.groups.group_tracking_lot">
+                        <div t-if="this.showSourcePackageInEdit">
                             <label class="o_cb_field_label d-flex align-items-center gap-1">
                                 <i class="oi o_cb_ico_xs" data-icon="archive"/>
                                 <t t-if="this.isInventory">Package</t>
@@ -640,7 +635,7 @@
                             </select>
                         </div>
 
-                        <div t-if="!this.isInventory and this.state.groups.group_tracking_lot">
+                        <div t-if="this.showDestPackageInEdit">
                             <label class="o_cb_field_label d-flex align-items-center gap-1">
                                 <i class="oi o_cb_ico_xs" data-icon="archive"/> Destination Package
                             </label>
@@ -658,7 +653,7 @@
                             </select>
                         </div>
 
-                        <div t-if="!this.isInventory and this.state.groups.group_tracking_lot">
+                        <div t-if="this.showContainerPackageInEdit">
                             <label class="o_cb_field_label d-flex align-items-center gap-1">
                                 <i class="oi o_cb_ico_xs" data-icon="archive"/> Destination Container Package
                             </label>
@@ -675,6 +670,20 @@
                                 </t>
                             </select>
                         </div>
+
+                        <div t-if="this.state.groups.group_production_lot and this.isTracked(this.state.editForm)" name="cb_edit_lot_block">
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="barcode"/> Serial/Lot Number
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control o_cb_touch_input"
+                                placeholder="Enter or scan lot / serial number..."
+                                t-att-value="this.state.editForm.lot_name"
+                                t-on-input="(ev) => this.onEditFieldChange('lot_name', ev.target.value)"
+                            />
+                        </div>
+                        <t name="cb_edit_after_lot"/>
 
                         <div t-if="this.state.groups.group_tracking_owner">
                             <label class="o_cb_field_label d-flex align-items-center gap-1">
@@ -737,10 +746,11 @@
                     <button
                         t-if="!this.state.editForm.isNew and this.state.editForm.can_delete"
                         type="button"
-                        class="btn btn-danger w-100 py-2"
+                        class="btn btn-danger w-100 py-2 text-uppercase d-inline-flex align-items-center justify-content-center gap-2"
                         t-on-click="() => this.deleteEditingLine()"
                     >
-                        Delete
+                        <i class="oi o_cb_ico_sm" data-icon="delete"/>
+                        <span>Delete</span>
                     </button>
                 </footer>
             </t>
@@ -776,6 +786,60 @@
                                 t-on-click="() => this.printReport('stock.action_report_inventory')"
                             >
                                 Print Inventory
+                            </button>
+                        </div>
+                    </t>
+                    <t t-elif="this.isBatch">
+                        <div class="o_cb_section_divider">
+                            <span class="d-inline-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_sm" data-icon="print"/> Print
+                            </span>
+                        </div>
+                        <div class="d-flex flex-column gap-2 mb-4">
+                            <button
+                                type="button"
+                                class="btn btn-secondary o_cb_action_sheet_btn"
+                                t-on-click="() => this.printReport('stock.action_report_picking_batch')"
+                            >
+                                Print Batch Transfer
+                            </button>
+                            <button
+                                type="button"
+                                class="btn btn-secondary o_cb_action_sheet_btn"
+                                t-on-click="() => this.openLabelWizard()"
+                            >
+                                Print Product Labels
+                            </button>
+                            <t t-foreach="this.extraPrintButtons" t-as="pbtn" t-key="pbtn.key">
+                                <button
+                                    type="button"
+                                    t-attf-class="btn btn-secondary o_cb_action_sheet_btn {{ pbtn.css_class || '' }}"
+                                    t-on-click="() => this.runCustomPrintAction(pbtn)"
+                                >
+                                    <t t-out="pbtn.label"/>
+                                </button>
+                            </t>
+                        </div>
+
+                        <div class="o_cb_section_divider">
+                            <span>Operations</span>
+                        </div>
+                        <div class="d-flex flex-column gap-2">
+                            <button
+                                type="button"
+                                class="btn btn-danger o_cb_action_sheet_btn"
+                                t-on-click="() => this.openScrapView()"
+                            >
+                                Scrap
+                            </button>
+                            <button
+                                t-if="this.state.picking.state !== 'done' and this.state.picking.state !== 'cancel'"
+                                type="button"
+                                class="btn btn-danger o_cb_action_sheet_btn d-inline-flex align-items-center justify-content-center gap-2"
+                                t-on-click="() => this.openCancelDialog()"
+                            >
+                                <i class="oi" data-icon="delete"/>
+                                <span>Cancel Batch Transfer</span>
                             </button>
                         </div>
                     </t>
@@ -815,12 +879,22 @@
                             >
                                 Print Packages
                             </button>
+                            <t t-foreach="this.extraPrintButtons" t-as="pbtn" t-key="pbtn.key">
+                                <button
+                                    type="button"
+                                    t-attf-class="btn btn-secondary o_cb_action_sheet_btn {{ pbtn.css_class || '' }}"
+                                    t-on-click="() => this.runCustomPrintAction(pbtn)"
+                                >
+                                    <t t-out="pbtn.label"/>
+                                </button>
+                            </t>
                         </div>
 
                         <div class="o_cb_section_divider">
                             <span>Operations</span>
                         </div>
                         <div class="d-flex flex-column gap-2">
+                            <t name="cb_actions_ops_top"/>
                             <button
                                 t-if="this.state.picking.picking_type_code !== 'incoming' or this.state.picking.state === 'done'"
                                 type="button"
@@ -828,6 +902,14 @@
                                 t-on-click="() => this.openScrapView()"
                             >
                                 Scrap
+                            </button>
+                            <button
+                                t-if="this.state.picking.show_allocation"
+                                type="button"
+                                class="btn btn-secondary o_cb_action_sheet_btn"
+                                t-on-click="() => this.openAllocationReport()"
+                            >
+                                See Allocation
                             </button>
                             <button
                                 t-if="this.state.picking.state !== 'done' and this.state.picking.state !== 'cancel'"
@@ -853,14 +935,6 @@
                                 t-on-click="() => this.openTransferDetails()"
                             >
                                 Sign
-                            </button>
-                            <button
-                                t-if="this.state.picking.show_allocation"
-                                type="button"
-                                class="btn btn-secondary o_cb_action_sheet_btn"
-                                t-on-click="() => this.openAllocationReport()"
-                            >
-                                See Allocation
                             </button>
                         </div>
                     </t>
@@ -910,6 +984,9 @@
                     <button type="button" class="btn btn-danger o_cb_footer_btn" t-on-click="() => this.confirmScrap()">Confirm Scrap</button>
                 </footer>
             </t>
+
+            <!-- Extension anchor for additional fullscreen sub-views -->
+            <t name="cb_extra_view_modes"/>
 
             <!-- ========================================================= -->
             <!-- DIALOGS (S8 / 12, 13, Extra Product, Serials, Lots, Image) -->

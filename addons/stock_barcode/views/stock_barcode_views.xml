@@ -17,6 +17,13 @@
         <field name="name">Barcode Transfer Scanner</field>
     </record>
 
+    <record model="ir.actions.client" id="stock_barcode_picking_batch_client_action">
+        <field name="target">fullscreen</field>
+        <field name="res_model">stock.picking.batch</field>
+        <field name="tag">stock_barcode_client_action</field>
+        <field name="name">Barcode Batch Transfer Scanner</field>
+    </record>
+
     <record model="ir.actions.client" id="stock_barcode_inventory_client_action">
         <field name="target">fullscreen</field>
         <field name="res_model">stock.quant</field>

@@ -15,10 +15,20 @@
                 </p>
                 <footer>
                     <button
+                        id="cb_cancel_transfer_btn"
                         name="action_cancel_operation"
                         type="object"
                         string="Cancel Transfer"
                         class="btn-danger"
+                        invisible="batch_id"
+                    />
+                    <button
+                        id="cb_cancel_batch_btn"
+                        name="action_cancel_operation"
+                        type="object"
+                        string="Cancel Batch Transfer"
+                        class="btn-danger"
+                        invisible="not batch_id"
                     />
                     <button string="Discard" class="btn-secondary" special="cancel"/>
                 </footer>

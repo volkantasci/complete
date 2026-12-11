@@ -10,6 +10,9 @@ class ProductProductBarcode(models.Model):
 
     has_image = fields.Boolean(compute="_compute_cb_has_image")
 
+    def _get_fields_stock_barcode(self):
+        return ["name", "default_code", "barcode", "uom_id", "tracking", "is_storable"]
+
     @api.depends("image_128")
     def _compute_cb_has_image(self):
         for prod in self:
@@ -125,6 +128,9 @@ class StockPackageTypeBarcode(models.Model):
 class StockLotBarcode(models.Model):
     _inherit = "stock.lot"
     _barcode_field = "name"
+
+    def _get_fields_stock_barcode(self):
+        return ["name", "product_id", "ref", "company_id"]
 
 
 class ResPartnerBarcode(models.Model):

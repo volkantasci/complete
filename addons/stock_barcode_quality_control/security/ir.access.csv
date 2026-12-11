@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_quality_alert_team_barcode_user,Quality Alert Team read for barcode users,quality.alert.team,stock_barcode.group_barcode_user,r,
+access_quality_check_barcode_user,Quality Check read/write for barcode users,quality.check,stock_barcode.group_barcode_user,cru,
+access_quality_alert_barcode_user,Quality Alert read/write for barcode users,quality.alert,stock_barcode.group_barcode_user,cru,
+access_quality_reason_barcode_user,Quality Reason read for barcode users,quality.reason,stock_barcode.group_barcode_user,r,
+access_quality_tag_barcode_user,Quality Tag read for barcode users,quality.tag,stock_barcode.group_barcode_user,r,
+access_quality_alert_stage_barcode_user,Quality Alert Stage read for barcode users,quality.alert.stage,stock_barcode.group_barcode_user,r,
+access_quality_point_barcode_user,Quality Point read for barcode users,quality.point,stock_barcode.group_barcode_user,r,
+access_quality_point_test_type_barcode_user,Quality Test Type read for barcode users,quality.point.test_type,stock_barcode.group_barcode_user,r,
+access_quality_check_wizard_barcode_user,Quality Check Wizard access for barcode users,quality.check.wizard,stock_barcode.group_barcode_user,crud,
+access_quality_check_on_demand_barcode_user,On-Demand Quality Check wizard for barcode users,quality.check.on.demand,stock_barcode.group_barcode_user,crud,

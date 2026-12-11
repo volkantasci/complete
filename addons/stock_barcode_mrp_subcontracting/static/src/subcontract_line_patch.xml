@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="stock_barcode.ClientAction" t-inherit-mode="extension">
+        <xpath expr="//t[@name='cb_line_upper_before_edit']" position="inside">
+            <button
+                t-if="!this.isInventory and line.is_subcontract_stock_barcode and line.state !== 'done' and line.state !== 'cancel'"
+                type="button"
+                name="show_subcontract_details"
+                class="btn btn-secondary o_cb_sq_btn"
+                title="Show subcontract details"
+                t-on-click.stop="() => this.openSubcontractDetails(line)"
+            >
+                <i class="oi" data-icon="account_tree"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

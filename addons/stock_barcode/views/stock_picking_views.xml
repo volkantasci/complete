@@ -52,11 +52,13 @@
                                     <field name="warehouse_id"/>
                                 </div>
                             </div>
-                            <span
-                                t-attf-class="o_cb_op_count_pill {{ record.count_picking_ready.raw_value &gt; 0 ? 'o_cb_op_count_active' : 'o_cb_op_count_zero' }}"
-                            >
-                                <field name="count_picking_ready"/>
-                            </span>
+                            <t name="cb_op_count_pill">
+                                <span
+                                    t-attf-class="o_cb_op_count_pill {{ record.count_picking_ready.raw_value &gt; 0 ? 'o_cb_op_count_active' : 'o_cb_op_count_zero' }}"
+                                >
+                                    <field name="count_picking_ready"/>
+                                </span>
+                            </t>
                         </div>
                     </t>
                 </templates>
@@ -148,5 +150,24 @@
         <field name="search_view_id" ref="stock.view_picking_internal_search"/>
         <field name="context">{'search_default_to_do_transfers': 1, 'search_default_available': 1}</field>
         <field name="target">fullscreen</field>
+    </record>
+
+    <!-- Barcode stat button inside Batch Transfer form -->
+    <record id="view_picking_batch_form_barcode_stat_button" model="ir.ui.view">
+        <field name="name">stock.picking.batch.form.barcode.stat</field>
+        <field name="model">stock.picking.batch</field>
+        <field name="inherit_id" ref="stock.stock_picking_batch_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    name="action_open_picking_batch_client_action"
+                    type="object"
+                    class="oe_stat_button"
+                    icon="barcode"
+                    string="Barcode"
+                    groups="stock_barcode.group_barcode_user"
+                />
+            </xpath>
+        </field>
     </record>
 </odoo>

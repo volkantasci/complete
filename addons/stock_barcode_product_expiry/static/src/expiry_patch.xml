@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="stock_barcode.ClientAction" t-inherit-mode="extension">
+        <xpath expr="//t[@name='cb_line_lot_suffix']" position="inside">
+            <span
+                t-if="this.formatLineLotExpiry(line)"
+                class="text-muted fst-italic small ms-1 o_cb_lot_expiry"
+            >(<t t-out="this.formatLineLotExpiry(line)"/>)</span>
+        </xpath>
+        <xpath expr="//t[@name='cb_edit_after_lot']" position="inside">
+            <div
+                t-if="this.state.groups.group_production_lot and this.isTracked(this.state.editForm) and this.state.editForm.use_expiration_date"
+                class="o_cb_expiry_edit_group mt-3"
+            >
+                <label class="o_cb_field_label d-flex align-items-center gap-1">
+                    <i class="oi o_cb_ico_xs" data-icon="calendar_today"/>
+                    <span>Expiration Date</span>
+                </label>
+                <div
+                    t-if="this.isExpiryDateReadonly"
+                    class="d-flex align-items-center flex-wrap gap-3 py-1"
+                >
+                    <span class="fs-6 o_cb_expiry_readonly_val">
+                        <t t-out="this.formatEditExpiryReadonly(this.state.editForm.expiration_date)"/>
+                    </span>
+                    <span
+                        t-if="this.isEditLotExpired"
+                        class="text-danger d-inline-flex align-items-center gap-1 o_cb_expired_warning"
+                    >
+                        <i class="oi o_cb_ico_sm" data-icon="warning"/>
+                        <span>This lot is expired</span>
+                    </span>
+                </div>
+                <t t-else="">
+                    <input
+                        type="datetime-local"
+                        class="form-control o_cb_touch_input"
+                        t-att-value="this.toDateTimeLocalInput(this.state.editForm.expiration_date)"
+                        t-on-input="(ev) => this.onEditFieldChange('expiration_date', ev.target.value)"
+                    />
+                    <span
+                        t-if="this.isEditLotExpired"
+                        class="text-danger d-inline-flex align-items-center gap-1 mt-2 o_cb_expired_warning"
+                    >
+                        <i class="oi o_cb_ico_sm" data-icon="warning"/>
+                        <span>This lot is expired</span>
+                    </span>
+                </t>
+            </div>
+        </xpath>
+    </t>
+</templates>

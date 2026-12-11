@@ -1,0 +1,59 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_cb_mo_header_wrap {
+    padding: 12px 14px 14px;
+    background-color: var(--o-cb-surface, #ffffff);
+    border-bottom: 1px solid var(--o-cb-border, #dee2e6);
+    flex-shrink: 0;
+}
+
+.o_cb_mo_header_label {
+    color: var(--o-brand-primary, #714b67);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.o_header {
+    background-color: #f1edf0;
+    color: #212529;
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.o_header.o_header_completed {
+    background-color: #edf1f1;
+}
+
+.o_cb_mo_target_btn {
+    min-width: 30%;
+    min-height: 60px;
+    font-size: 1.75rem;
+    background-color: #dee2e6;
+    border: 1px solid var(--o-brand-primary, #714b67);
+    color: #212529;
+    text-align: left;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 0 5px 5px 0;
+}
+
+.o_cb_mo_qty_joined {
+    border-radius: 5px 0 0 5px !important;
+    border-right: 0 !important;
+}
+
+.o_cb_mo_pkg_pill {
+    background-color: #343a40;
+    color: #ffffff;
+    font-size: 0.78rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+}

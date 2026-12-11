@@ -1,0 +1,234 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="stock_barcode_mo_client_action" model="ir.actions.client">
+        <field name="name">Barcode Manufacturing Order</field>
+        <field name="res_model">mrp.production</field>
+        <field name="tag">stock_barcode_client_action</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <record id="mrp_barcode_kanban" model="ir.ui.view">
+        <field name="name">mrp.production.barcode.kanban</field>
+        <field name="model">mrp.production</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <kanban
+                class="o_cb_picking_kanban"
+                js_class="stock_barcode_mrp_kanban"
+                default_order="priority desc, date_start asc, id desc"
+                import="0"
+                sample="0"
+            >
+                <field name="name"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="product_id"/>
+                <field name="product_qty"/>
+                <field name="uom_id"/>
+                <field name="date_start"/>
+                <field name="user_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_cb_pick_card">
+                            <div class="d-flex align-items-start justify-content-between gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-1 text-truncate fw-medium">
+                                    <field name="priority" widget="priority" nolabel="1"/>
+                                    <span class="text-truncate">
+                                        <field name="name"/>
+                                    </span>
+                                </div>
+                                <field
+                                    name="state"
+                                    widget="label_selection"
+                                    options="{'classes': {'confirmed': 'success', 'progress': 'success', 'to_close': 'success', 'draft': 'info', 'done': 'secondary', 'cancel': 'danger'}}"
+                                />
+                            </div>
+                            <div class="text-truncate small mb-1">
+                                <field name="product_id"/>
+                            </div>
+                            <div class="d-flex align-items-center justify-content-between gap-2 mt-auto small">
+                                <span>
+                                    <field name="product_qty"/> <field name="uom_id"/>
+                                </span>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                                    <field name="date_start" options="{'show_time': false}"/>
+                                    <t t-if="record.user_id.raw_value">
+                                        <field name="user_id" widget="many2one_avatar_user"/>
+                                    </t>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="mrp_action_kanban" model="ir.actions.act_window">
+        <field name="name">Manufacturing</field>
+        <field name="path">barcode-mo</field>
+        <field name="res_model">mrp.production</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="mrp_barcode_kanban"/>
+        <field name="search_view_id" ref="mrp.view_mrp_production_filter"/>
+        <field name="context">{'search_default_filter_ready': 1, 'search_default_todo': 1}</field>
+        <field name="target">fullscreen</field>
+    </record>
+
+    <record id="mrp_barcode_form" model="ir.ui.view">
+        <field name="name">mrp.production.barcode.summary.form</field>
+        <field name="model">mrp.production</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <form string="Order Details" create="0" edit="0">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="product_id" readonly="1"/>
+                            <field name="bom_id" readonly="1"/>
+                            <field name="product_qty" readonly="1"/>
+                            <field name="uom_id" readonly="1" groups="uom.group_uom"/>
+                        </group>
+                        <group>
+                            <field name="date_start" readonly="1"/>
+                            <field name="origin" readonly="1"/>
+                            <field name="state" readonly="1"/>
+                            <field name="priority" widget="priority" readonly="1"/>
+                            <field name="reservation_state" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Components" name="raw_components">
+                            <field name="move_raw_ids" readonly="1">
+                                <list>
+                                    <field name="product_id"/>
+                                    <field name="product_uom_qty"/>
+                                    <field name="quantity"/>
+                                    <field name="uom_id" groups="uom.group_uom"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_product_selector" model="ir.ui.view">
+        <field name="name">mrp.production.barcode.product.selector</field>
+        <field name="model">mrp.production</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <form string="Produced Item">
+                <sheet>
+                    <field name="product_tracking" invisible="1"/>
+                    <field name="state" invisible="1"/>
+                    <group>
+                        <field name="product_id" readonly="state != 'draft'"/>
+                        <field name="qty_producing"/>
+                        <field name="product_qty" widget="change_production_qty"/>
+                        <field name="uom_id" groups="uom.group_uom"/>
+                        <field name="location_dest_id" readonly="1" groups="stock.group_stock_multi_locations"/>
+                        <field
+                            name="lot_producing_ids"
+                            invisible="product_tracking not in ('lot', 'serial')"
+                            groups="stock.group_production_lot"
+                        >
+                            <list editable="bottom">
+                                <field name="name"/>
+                                <field name="product_id" readonly="1"/>
+                            </list>
+                        </field>
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                    <button string="Confirm" special="save" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="stock_move_line_product_selector" model="ir.ui.view">
+        <field name="name">stock.move.line.mrp.barcode.selector</field>
+        <field name="model">stock.move.line</field>
+        <field name="mode">primary</field>
+        <field name="priority">2000</field>
+        <field name="arch" type="xml">
+            <form string="Component Line">
+                <sheet>
+                    <field name="tracking" invisible="1"/>
+                    <field name="pick_type_create_components_lots" invisible="1"/>
+                    <field name="hide_lot" invisible="1"/>
+                    <field name="hide_lot_name" invisible="1"/>
+                    <field name="cb_raw_production_id" invisible="1"/>
+                    <field name="production_id" invisible="1"/>
+                    <group>
+                        <field name="product_id"/>
+                        <field name="quantity"/>
+                        <field name="uom_id" groups="uom.group_uom"/>
+                        <field
+                            name="location_id"
+                            groups="stock.group_stock_multi_locations"
+                            invisible="not cb_raw_production_id"
+                        />
+                        <field
+                            name="location_dest_id"
+                            groups="stock.group_stock_multi_locations"
+                            invisible="cb_raw_production_id"
+                        />
+                        <field
+                            name="result_package_id"
+                            groups="stock.group_tracking_lot"
+                            invisible="cb_raw_production_id"
+                        />
+                        <field
+                            name="lot_id"
+                            groups="stock.group_production_lot"
+                            invisible="hide_lot"
+                        />
+                        <field
+                            name="lot_name"
+                            groups="stock.group_production_lot"
+                            invisible="hide_lot_name"
+                        />
+                    </group>
+                </sheet>
+                <footer>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                    <button string="Confirm" special="save" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_cancel_barcode_operation_mrp_form" model="ir.ui.view">
+        <field name="name">stock_barcode.cancel.operation.mrp.form</field>
+        <field name="model">stock_barcode.cancel.operation</field>
+        <field name="inherit_id" ref="stock_barcode.view_cancel_barcode_operation_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='batch_name']" position="after">
+                <field name="production_id" invisible="1"/>
+                <field name="production_name" invisible="1"/>
+            </xpath>
+            <xpath expr="//button[@id='cb_cancel_transfer_btn']" position="attributes">
+                <attribute name="invisible">batch_id or production_id</attribute>
+            </xpath>
+            <xpath expr="//button[@id='cb_cancel_batch_btn']" position="after">
+                <button
+                    name="action_cancel_operation"
+                    type="object"
+                    string="Cancel Manufacturing Order"
+                    class="btn-danger"
+                    invisible="not production_id"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

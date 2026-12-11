@@ -1,0 +1,5 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <function model="stock.picking.type" name="_disable_mrp_dest_location_scan"/>
+</odoo>

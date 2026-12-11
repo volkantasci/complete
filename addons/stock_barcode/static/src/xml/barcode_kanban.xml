@@ -9,7 +9,10 @@
             <div class="o_cb_kanban_scan_bar">
                 <div class="o_cb_scan_bar_inner d-flex align-items-center justify-content-center gap-2">
                     <span class="o_cb_scan_bar_text">
-                        <t t-if="this.isPickingList">
+                        <t t-if="this.scanBannerMode === 'productions'">
+                            Scan an <strong>order</strong> or a <strong>product</strong> to filter your records
+                        </t>
+                        <t t-elif="this.scanBannerMode === 'pickings'">
                             Filter transfers by scanning a <strong>transfer</strong>, <strong>product</strong>, <strong>lot</strong>, <strong>packaging</strong>, or <strong>package</strong>
                         </t>
                         <t t-else="">

@@ -1,0 +1,56 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.mrp.barcode</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mrp.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='process_mrp_barcodes']/field[@name='module_stock_barcode']" position="replace">
+                <field name="module_stock_barcode"/>
+            </xpath>
+            <xpath expr="//setting[@id='process_mrp_barcodes']" position="inside">
+                <field name="stock_barcode_demo_active" invisible="1"/>
+                <field name="show_barcode_nomenclature" invisible="1"/>
+                <div class="content-group mt-2" invisible="not module_stock_barcode">
+                    <div class="row mt-2" invisible="not show_barcode_nomenclature">
+                        <label
+                            for="barcode_nomenclature_id"
+                            string="Barcode Nomenclature"
+                            class="col-lg-4 o_light_label"
+                        />
+                        <field
+                            name="barcode_nomenclature_id"
+                            options="{'no_open': True, 'no_create': True}"
+                            class="col-lg-8"
+                        />
+                    </div>
+                    <div class="mt-3 d-flex flex-column align-items-start gap-1">
+                        <button
+                            name="%(stock_barcode.product_action_barcodes)d"
+                            type="action"
+                            string="Configure Product Barcodes"
+                            icon="arrow_forward"
+                            class="btn-link p-0"
+                        />
+                        <button
+                            name="action_print_mrp_barcode_commands"
+                            type="object"
+                            string="Print barcode commands and operation types"
+                            icon="print"
+                            class="btn-link p-0"
+                        />
+                        <button
+                            name="action_print_mrp_barcode_demo_sheet"
+                            type="object"
+                            string="Print barcode demo sheet"
+                            icon="print"
+                            class="btn-link p-0"
+                            invisible="not stock_barcode_demo_active"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

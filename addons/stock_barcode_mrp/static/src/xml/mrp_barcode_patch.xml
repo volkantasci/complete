@@ -1,0 +1,293 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="stock_barcode.ClientAction" t-inherit-mode="extension">
+        <xpath expr="//t[@name='cb_below_scan_banner']" position="inside">
+            <HeaderComponent
+                t-if="this.isManufacturing and !this.isInByProductsMode and !this.isClosedTransfer and this.state.picking.product_id"
+                order="this.state.picking"
+                showTracking="this.state.groups.group_production_lot"
+                showUom="this.state.groups.group_uom"
+                showPackages="this.state.groups.group_tracking_lot"
+                onGenerateLot="() => this.generateMoFinishedLot()"
+                onEditHeader="() => this.openMoHeaderEdit()"
+                onProduceRemaining="() => this.produceMoRemaining()"
+            />
+        </xpath>
+
+        <xpath expr="//t[@name='cb_line_lower_before_actions']" position="inside">
+            <button
+                t-if="this.isManufacturing and this.isInByProductsMode and this.state.groups.group_production_lot and this.isTracked(line) and !line.lot_name"
+                type="button"
+                class="btn btn-primary o_cb_sq_btn o_cb_byp_gen_lot_btn"
+                title="Generate by-product lot"
+                t-on-click.stop="() => this.generateByProductLot(line)"
+            >
+                <i class="oi" data-icon="add"/>
+            </button>
+        </xpath>
+
+        <xpath expr="//t[@name='cb_footer_after_validate']" position="after">
+            <button
+                t-if="this.displayRegisterByProductButton"
+                type="button"
+                class="btn btn-secondary o_cb_footer_btn o_cb_register_byproduct_btn"
+                t-on-click="() => this.enterByProductsMode()"
+            >
+                Register By-Product
+            </button>
+        </xpath>
+
+        <xpath expr="//t[@t-elif='this.isBatch']" position="after">
+            <t t-elif="this.isManufacturing">
+                <div class="o_cb_section_divider">
+                    <span class="d-inline-flex align-items-center gap-1">
+                        <i class="oi o_cb_ico_sm" data-icon="print"/> Print
+                    </span>
+                </div>
+                <div class="d-flex flex-column gap-2 mb-4">
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_cb_action_sheet_btn"
+                        t-on-click="() => this.printReport('mrp.action_report_production_order')"
+                    >
+                        Print Production Order
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_cb_action_sheet_btn"
+                        t-on-click="() => this.printMoFinishedLabel('zpl')"
+                    >
+                        Print Finished Product Label (ZPL)
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_cb_action_sheet_btn"
+                        t-on-click="() => this.printMoFinishedLabel('pdf')"
+                    >
+                        Print Finished Product Label (PDF)
+                    </button>
+                    <button
+                        t-if="this.state.groups.group_tracking_lot"
+                        type="button"
+                        class="btn btn-secondary o_cb_action_sheet_btn"
+                        t-on-click="() => this.printReport('mrp.action_report_mrp_packages')"
+                    >
+                        Print Packages
+                    </button>
+                </div>
+
+                <div class="o_cb_section_divider">
+                    <span>Operations</span>
+                </div>
+                <div class="d-flex flex-column gap-2">
+                    <button
+                        t-if="this.displayOnDemandQualityButton"
+                        type="button"
+                        class="btn btn-danger o_cb_action_sheet_btn o_check_quality"
+                        t-on-click="() => this.onDemandQualityCheck()"
+                    >
+                        Quality Check
+                    </button>
+                    <button
+                        t-if="this.state.picking.state and !['draft', 'cancel'].includes(this.state.picking.state)"
+                        type="button"
+                        class="btn btn-danger o_cb_action_sheet_btn"
+                        t-on-click="() => this.openScrapView()"
+                    >
+                        Scrap
+                    </button>
+                    <button
+                        t-if="this.state.picking.product_qty &gt; 0"
+                        type="button"
+                        class="btn btn-secondary o_cb_action_sheet_btn"
+                        t-on-click="() => this.openMoAllocationReport()"
+                    >
+                        See Allocation
+                    </button>
+                    <button
+                        t-if="this.state.picking.id and !['done', 'cancel'].includes(this.state.picking.state)"
+                        type="button"
+                        class="btn btn-danger o_cb_action_sheet_btn d-inline-flex align-items-center justify-content-center gap-2"
+                        t-on-click="() => this.openCancelDialog()"
+                    >
+                        <i class="oi" data-icon="delete"/>
+                        <span>Cancel Manufacturing Order</span>
+                    </button>
+                </div>
+            </t>
+        </xpath>
+
+        <xpath expr="//t[@name='cb_extra_view_modes']" position="inside">
+            <t t-if="this.state.viewMode === 'edit_mo_header' and this.state.moHeaderForm">
+                <main class="o_cb_edit_body flex-grow-1">
+                    <div class="mb-3">
+                        <t t-if="!this.resId">
+                            <label class="o_cb_field_label d-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="sell"/> Finished Product
+                            </label>
+                            <input
+                                type="text"
+                                class="form-control o_cb_touch_input mb-2"
+                                placeholder="Search finished product..."
+                                t-att-value="this.state.productQuery"
+                                t-on-input="(ev) => this.onMoFinishedSearchInput(ev)"
+                            />
+                            <div t-if="this.state.productResults.length" class="list-group mb-2">
+                                <t t-foreach="this.state.productResults" t-as="p" t-key="p.id">
+                                    <button
+                                        type="button"
+                                        t-attf-class="list-group-item list-group-item-action d-flex justify-content-between {{ this.state.moHeaderForm.product_id === p.id ? 'active' : '' }}"
+                                        t-on-click="() => this.pickMoFinishedProduct(p)"
+                                    >
+                                        <span>
+                                            <strong t-if="p.default_code" class="me-2"><t t-out="p.default_code"/></strong>
+                                            <t t-out="p.name"/>
+                                        </span>
+                                        <span class="small opacity-75"><t t-out="p.barcode"/></span>
+                                    </button>
+                                </t>
+                            </div>
+                        </t>
+                        <div t-else="" class="o_cb_edit_prod_name">
+                            <t t-if="this.state.moHeaderForm.product_code">
+                                [<t t-out="this.state.moHeaderForm.product_code"/>]
+                            </t>
+                            <t t-out="this.state.moHeaderForm.product_name"/>
+                        </div>
+                    </div>
+
+                    <div class="d-flex align-items-center mb-4">
+                        <input
+                            type="number"
+                            step="any"
+                            min="0"
+                            t-attf-class="form-control o_cb_qty_input flex-grow-1 {{ this.resId ? 'o_cb_mo_qty_joined' : '' }}"
+                            t-att-value="this.resId ? this.state.moHeaderForm.qty_producing : this.state.moHeaderForm.product_qty"
+                            t-on-input="(ev) => this.onMoHeaderQtyInput(ev)"
+                        />
+                        <button
+                            t-if="this.resId"
+                            type="button"
+                            class="btn o_cb_mo_target_btn"
+                            title="Change target production quantity"
+                            t-on-click="() => this.openChangeProductionQty()"
+                        >
+                            <span class="fs-6 text-muted">/</span>
+                            <span t-out="this.fmtQty(this.state.moHeaderForm.product_qty)"/>
+                        </button>
+                        <span
+                            t-if="this.state.groups.group_uom and this.state.moHeaderForm.uom_name"
+                            class="fs-3 ms-3 flex-shrink-0"
+                        >
+                            <t t-out="this.state.moHeaderForm.uom_name"/>
+                        </span>
+                    </div>
+
+                    <div
+                        t-if="this.resId and this.state.moHeaderForm.product_tracking !== 'serial'"
+                        class="o_cb_digipad mb-4"
+                    >
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-secondary o_cb_digi_btn" t-on-click="() => this.setMoHeaderQty(0)">0</button>
+                            <button type="button" class="btn btn-secondary o_cb_digi_btn" t-on-click="() => this.stepMoHeaderQty(-1)">-1</button>
+                            <button type="button" class="btn btn-secondary o_cb_digi_btn" t-on-click="() => this.stepMoHeaderQty(1)">+1</button>
+                            <button type="button" class="btn btn-outline-success o_cb_digi_btn" t-on-click="() => this.setMoHeaderQty(this.state.moHeaderForm.product_qty)">
+                                <i class="oi" data-icon="check"/>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div
+                        t-if="this.state.groups.group_stock_multi_locations and this.state.moHeaderForm.location_dest_name"
+                        class="mb-4"
+                    >
+                        <div class="o_cb_field_label d-flex align-items-center gap-1">
+                            <i class="oi o_cb_ico_xs" data-icon="location_on"/>
+                            <span>Destination Location</span>
+                        </div>
+                        <div class="fs-6"><t t-out="this.state.moHeaderForm.location_dest_name"/></div>
+                    </div>
+
+                    <div
+                        t-if="this.resId and this.state.groups.group_production_lot and (this.state.moHeaderForm.product_tracking === 'lot' or this.state.moHeaderForm.product_tracking === 'serial')"
+                    >
+                        <div class="o_cb_field_label d-flex align-items-center gap-1 mb-2">
+                            <i class="oi o_cb_ico_xs" data-icon="barcode"/>
+                            <span>Serial/Lot Number</span>
+                        </div>
+                        <table class="table table-sm align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Lot/Serial Number</th>
+                                    <th>Product</th>
+                                    <th class="text-end">On Hand</th>
+                                    <th/>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="this.state.moHeaderForm.lot_names" t-as="lname" t-key="lname_index">
+                                    <tr>
+                                        <td><t t-out="lname"/></td>
+                                        <td><t t-out="this.state.moHeaderForm.product_name"/></td>
+                                        <td class="text-end">0.00</td>
+                                        <td class="text-end">
+                                            <button
+                                                type="button"
+                                                class="btn btn-sm btn-link text-danger p-0"
+                                                title="Remove lot"
+                                                t-on-click="() => this.removeMoHeaderLot(lname_index)"
+                                            >
+                                                <i class="oi o_cb_ico_sm" data-icon="delete"/>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="d-flex align-items-center gap-2">
+                                            <input
+                                                t-if="this.state.moHeaderForm.addingLot"
+                                                type="text"
+                                                class="form-control form-control-sm"
+                                                style="max-width: 280px;"
+                                                placeholder="Enter lot or serial number..."
+                                                t-att-value="this.state.moHeaderForm.draftLot"
+                                                t-on-input="(ev) => this.onMoDraftLotInput(ev)"
+                                            />
+                                            <button
+                                                t-if="this.state.moHeaderForm.addingLot"
+                                                type="button"
+                                                class="btn btn-sm btn-primary"
+                                                t-on-click="() => this.commitMoDraftLot()"
+                                            >
+                                                Add
+                                            </button>
+                                            <button
+                                                t-else=""
+                                                type="button"
+                                                class="btn btn-link p-0 text-decoration-none"
+                                                style="color: var(--o-cb-teal);"
+                                                t-on-click="() => this.startMoDraftLot()"
+                                            >
+                                                Add a line
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </main>
+                <footer class="o_cb_footer d-flex gap-2">
+                    <button type="button" class="btn btn-secondary o_cb_footer_btn" t-on-click="() => this.closeSubView()">
+                        Discard
+                    </button>
+                    <button type="button" class="btn btn-primary o_cb_footer_btn" t-on-click="() => this.saveMoHeaderForm()">
+                        Confirm
+                    </button>
+                </footer>
+            </t>
+        </xpath>
+    </t>
+</templates>

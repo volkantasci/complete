@@ -21,12 +21,11 @@ EXPECTED_BRIDGES = (
 )
 
 DEFERRED_OR_EXCLUDED = (
-    "stock_barcode_fleet",
-    "stock_barcode_mrp",
-    "stock_barcode_mrp_subcontracting",
-    "stock_barcode_product_expiry",
-    "stock_barcode_quality_control",
-    "stock_barcode_quality_mrp",
+    "stock_barcode_barcodelookup",
+    "stock_barcode_barcodelookup_product_expiry",
+    "mrp_iot",
+    "quality_iot",
+    "stock_pricer",
 )
 
 
