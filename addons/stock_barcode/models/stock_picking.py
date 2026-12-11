@@ -170,12 +170,9 @@ class StockPickingBarcode(models.Model):
     # Full Barcode Data Payload (_get_stock_barcode_data)
     # ------------------------------------------------------------------
 
-    def _get_stock_barcode_data(self):
-        self.ensure_one()
-        ptype = self.picking_type_id
+    def _cb_get_groups(self):
         user = self.env.user
-        icp = self.env["ir.config_parameter"].sudo()
-        groups = {
+        return {
             "group_stock_multi_locations": user.has_group("stock.group_stock_multi_locations"),
             "group_tracking_lot": user.has_group("stock.group_tracking_lot"),
             "group_production_lot": user.has_group("stock.group_production_lot"),
@@ -183,7 +180,212 @@ class StockPickingBarcode(models.Model):
             "group_tracking_owner": user.has_group("stock.group_tracking_owner"),
             "group_stock_sign_delivery": user.has_group("stock.group_stock_sign_delivery"),
             "group_stock_picking_batch": user.has_group("stock.group_stock_picking_batch"),
+            "group_user_regular": user.has_group("base.group_user"),
         }
+
+    def _cb_get_print_actions(self):
+        self.ensure_one()
+        actions = [
+            {
+                "key": "picking",
+                "label": _("Print Picking Operations"),
+                "report": "stock.action_report_picking",
+                "builtin": True,
+            },
+            {
+                "key": "delivery",
+                "label": _("Print Delivery Slip"),
+                "report": "stock.action_report_delivery",
+                "builtin": True,
+            },
+            {
+                "key": "labels",
+                "label": _("Print Labels"),
+                "method": "action_open_label_type",
+                "builtin": True,
+            },
+        ]
+        if self.env.user.has_group("stock.group_tracking_lot"):
+            actions.append({
+                "key": "packages",
+                "label": _("Print Packages"),
+                "report": "stock.action_report_picking_packages",
+                "builtin": True,
+            })
+        return actions
+
+    def _cb_serialize_picking(self):
+        self.ensure_one()
+        ptype = self.picking_type_id
+        note_text = html2plaintext(self.note or "").strip() if self.note else ""
+        warning_text = ""
+        if self.partner_id and getattr(self.partner_id, "picking_warn_msg", False):
+            warning_text = self.partner_id.picking_warn_msg
+        return {
+            "id": self.id,
+            "name": self.name,
+            "origin": self.origin or "",
+            "state": self.state,
+            "company_id": self.company_id.id,
+            "scheduled_date": fields.Datetime.to_string(self.scheduled_date)
+            if self.scheduled_date
+            else False,
+            "partner_id": self.partner_id.id or False,
+            "partner_name": self.partner_id.display_name if self.partner_id else "",
+            "note": note_text,
+            "picking_warning": warning_text,
+            "location_id": self.location_id.id,
+            "location_name": self.location_id.complete_name,
+            "location_dest_id": self.location_dest_id.id,
+            "location_dest_name": self.location_dest_id.complete_name,
+            "picking_type_id": ptype.id,
+            "picking_type_name": ptype.name,
+            "picking_type_code": ptype.code,
+            "create_backorder": ptype.create_backorder,
+            "use_create_lots": bool(ptype.use_create_lots),
+            "use_existing_lots": bool(ptype.use_existing_lots),
+            "has_signature": bool(self.signature) if "signature" in self._fields else False,
+            "show_allocation": bool(
+                ptype.code in ("incoming", "internal")
+                and getattr(self, "show_allocation", False)
+            ),
+            "print_actions": self._cb_get_print_actions(),
+        }
+
+    def _cb_serialize_move_line(self, ml, demand):
+        ptype = self.picking_type_id
+        move = ml.move_id
+        prod = ml.product_id
+        tracking_mode = prod.tracking if prod.tracking in ("lot", "serial") else "none"
+        show_lot = bool(ml.picked or ptype.show_reserved_sns)
+        visible_lot_id = (ml.lot_id.id or False) if show_lot else False
+        visible_lot_name = (
+            (ml.lot_id.name if ml.lot_id else (ml.lot_name or "")) if show_lot else ""
+        )
+        return {
+            "id": ml.id,
+            "picking_id": self.id,
+            "move_id": move.id if move else False,
+            "product_id": prod.id,
+            "product_name": prod.name,
+            "product_code": prod.default_code or "",
+            "product_barcode": prod.barcode or "",
+            "formatted_product_barcode": ml.formatted_product_barcode,
+            "product_tracking": tracking_mode,
+            "has_image": bool(prod.image_128),
+            "image_url": (
+                f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
+            ),
+            "image_full_url": (
+                f"/web/image/product.product/{prod.id}/image_1920" if prod.image_128 else ""
+            ),
+            "uom_id": ml.uom_id.id,
+            "uom_name": ml.uom_id.name,
+            "packaging_uom_name": (
+                ml.packaging_uom_id.name
+                if ml.packaging_uom_id and ml.packaging_uom_id != ml.uom_id
+                else ""
+            ),
+            "packaging_uom_qty": ml.packaging_uom_qty if ml.packaging_uom_id else 0.0,
+            "demand": round(demand, 4),
+            "qty_done": round(ml.quantity if ml.picked else 0.0, 4),
+            "picked": bool(ml.picked),
+            "state": ml.state,
+            "location_id": ml.location_id.id,
+            "location_name": ml.location_id.complete_name,
+            "location_barcode": ml.location_id.barcode or "",
+            "location_dest_id": ml.location_dest_id.id,
+            "location_dest_name": ml.location_dest_id.complete_name,
+            "location_dest_barcode": ml.location_dest_id.barcode or "",
+            "location_processed": bool(ml.location_processed),
+            "lot_id": visible_lot_id,
+            "lot_name": visible_lot_name,
+            "hide_lot": bool(ml.hide_lot),
+            "hide_lot_name": bool(ml.hide_lot_name),
+            "package_id": ml.package_id.id or False,
+            "package_name": ml.package_id.name if ml.package_id else "",
+            "result_package_id": ml.result_package_id.id or False,
+            "result_package_name": ml.result_package_id.name if ml.result_package_id else "",
+            "outermost_result_package_id": ml.outermost_result_package_id.id or False,
+            "outermost_result_package_name": (
+                ml.outermost_result_package_id.name if ml.outermost_result_package_id else ""
+            ),
+            "owner_id": ml.owner_id.id or False,
+            "owner_name": ml.owner_id.name if ml.owner_id else "",
+            "description_picking": (
+                move.description_picking
+                if move
+                and move.description_picking
+                and move.description_picking.strip() != prod.name
+                and move.description_picking.strip() != prod.display_name
+                else ""
+            ),
+            "is_reserved": bool(move and move.product_uom_qty > 0),
+            "can_delete": bool(not move or not move.product_uom_qty or not ml.picked),
+        }
+
+    def _cb_serialize_unreserved_move(self, move):
+        prod = move.product_id
+        tracking_mode = prod.tracking if prod.tracking in ("lot", "serial") else "none"
+        return {
+            "id": f"move_{move.id}",
+            "picking_id": self.id,
+            "move_id": move.id,
+            "product_id": prod.id,
+            "product_name": prod.name,
+            "product_code": prod.default_code or "",
+            "product_barcode": prod.barcode or "",
+            "formatted_product_barcode": (
+                f"[{prod.barcode}]" if prod.barcode else _("No Barcode")
+            ),
+            "product_tracking": tracking_mode,
+            "has_image": bool(prod.image_128),
+            "image_url": (
+                f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
+            ),
+            "image_full_url": (
+                f"/web/image/product.product/{prod.id}/image_1920" if prod.image_128 else ""
+            ),
+            "uom_id": move.uom_id.id,
+            "uom_name": move.uom_id.name,
+            "packaging_uom_name": "",
+            "packaging_uom_qty": 0.0,
+            "demand": round(move.product_uom_qty, 4),
+            "qty_done": 0.0,
+            "picked": False,
+            "state": move.state,
+            "location_id": move.location_id.id,
+            "location_name": move.location_id.complete_name,
+            "location_barcode": move.location_id.barcode or "",
+            "location_dest_id": move.location_dest_id.id,
+            "location_dest_name": move.location_dest_id.complete_name,
+            "location_dest_barcode": move.location_dest_id.barcode or "",
+            "location_processed": False,
+            "lot_id": False,
+            "lot_name": "",
+            "hide_lot": False,
+            "hide_lot_name": False,
+            "package_id": False,
+            "package_name": "",
+            "result_package_id": False,
+            "result_package_name": "",
+            "outermost_result_package_id": False,
+            "outermost_result_package_name": "",
+            "owner_id": False,
+            "owner_name": "",
+            "description_picking": "",
+            "is_reserved": True,
+            "can_delete": False,
+        }
+
+    def _cb_extend_barcode_payload(self, payload):
+        return payload
+
+    def _get_stock_barcode_data(self):
+        self.ensure_one()
+        ptype = self.picking_type_id
+        icp = self.env["ir.config_parameter"].sudo()
+        groups = self._cb_get_groups()
         # Prepare lines (combine move lines + unreserved move placeholders)
         lines = []
         sorted_mls = self.move_line_ids.sorted(
@@ -214,122 +416,11 @@ class StockPickingBarcode(models.Model):
                         demand = ml.quantity
             else:
                 demand = ml.quantity
-
-            prod = ml.product_id
-            tracking_mode = prod.tracking if prod.tracking in ("lot", "serial") else "none"
-            show_lot = bool(ml.picked or ptype.show_reserved_sns)
-            visible_lot_id = (ml.lot_id.id or False) if show_lot else False
-            visible_lot_name = (
-                (ml.lot_id.name if ml.lot_id else (ml.lot_name or "")) if show_lot else ""
-            )
-            lines.append({
-                "id": ml.id,
-                "move_id": move.id if move else False,
-                "product_id": prod.id,
-                "product_name": prod.name,
-                "product_code": prod.default_code or "",
-                "product_barcode": prod.barcode or "",
-                "formatted_product_barcode": ml.formatted_product_barcode,
-                "product_tracking": tracking_mode,
-                "has_image": bool(prod.image_128),
-                "image_url": (
-                    f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
-                ),
-                "image_full_url": (
-                    f"/web/image/product.product/{prod.id}/image_1920" if prod.image_128 else ""
-                ),
-                "uom_id": ml.uom_id.id,
-                "uom_name": ml.uom_id.name,
-                "packaging_uom_name": (
-                    ml.packaging_uom_id.name
-                    if ml.packaging_uom_id and ml.packaging_uom_id != ml.uom_id
-                    else ""
-                ),
-                "packaging_uom_qty": ml.packaging_uom_qty if ml.packaging_uom_id else 0.0,
-                "demand": round(demand, 4),
-                "qty_done": round(ml.quantity if ml.picked else 0.0, 4),
-                "picked": bool(ml.picked),
-                "location_id": ml.location_id.id,
-                "location_name": ml.location_id.complete_name,
-                "location_barcode": ml.location_id.barcode or "",
-                "location_dest_id": ml.location_dest_id.id,
-                "location_dest_name": ml.location_dest_id.complete_name,
-                "location_dest_barcode": ml.location_dest_id.barcode or "",
-                "location_processed": bool(ml.location_processed),
-                "lot_id": visible_lot_id,
-                "lot_name": visible_lot_name,
-                "package_id": ml.package_id.id or False,
-                "package_name": ml.package_id.name if ml.package_id else "",
-                "result_package_id": ml.result_package_id.id or False,
-                "result_package_name": ml.result_package_id.name if ml.result_package_id else "",
-                "outermost_result_package_id": ml.outermost_result_package_id.id or False,
-                "outermost_result_package_name": (
-                    ml.outermost_result_package_id.name if ml.outermost_result_package_id else ""
-                ),
-                "owner_id": ml.owner_id.id or False,
-                "owner_name": ml.owner_id.name if ml.owner_id else "",
-                "description_picking": (
-                    move.description_picking
-                    if move
-                    and move.description_picking
-                    and move.description_picking.strip() != prod.name
-                    and move.description_picking.strip() != prod.display_name
-                    else ""
-                ),
-                "is_reserved": bool(move and move.product_uom_qty > 0),
-                "can_delete": bool(not move or not move.product_uom_qty or not ml.picked),
-            })
+            lines.append(self._cb_serialize_move_line(ml, demand))
 
         # Unreserved moves without move lines yet
         for move in self.move_ids.filtered(lambda m: m.state != "cancel" and not m.move_line_ids):
-            prod = move.product_id
-            tracking_mode = prod.tracking if prod.tracking in ("lot", "serial") else "none"
-            lines.append({
-                "id": f"move_{move.id}",
-                "move_id": move.id,
-                "product_id": prod.id,
-                "product_name": prod.name,
-                "product_code": prod.default_code or "",
-                "product_barcode": prod.barcode or "",
-                "formatted_product_barcode": (
-                    f"[{prod.barcode}]" if prod.barcode else _("No Barcode")
-                ),
-                "product_tracking": tracking_mode,
-                "has_image": bool(prod.image_128),
-                "image_url": (
-                    f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
-                ),
-                "image_full_url": (
-                    f"/web/image/product.product/{prod.id}/image_1920" if prod.image_128 else ""
-                ),
-                "uom_id": move.uom_id.id,
-                "uom_name": move.uom_id.name,
-                "packaging_uom_name": "",
-                "packaging_uom_qty": 0.0,
-                "demand": round(move.product_uom_qty, 4),
-                "qty_done": 0.0,
-                "picked": False,
-                "location_id": move.location_id.id,
-                "location_name": move.location_id.complete_name,
-                "location_barcode": move.location_id.barcode or "",
-                "location_dest_id": move.location_dest_id.id,
-                "location_dest_name": move.location_dest_id.complete_name,
-                "location_dest_barcode": move.location_dest_id.barcode or "",
-                "location_processed": False,
-                "lot_id": False,
-                "lot_name": "",
-                "package_id": False,
-                "package_name": "",
-                "result_package_id": False,
-                "result_package_name": "",
-                "outermost_result_package_id": False,
-                "outermost_result_package_name": "",
-                "owner_id": False,
-                "owner_name": "",
-                "description_picking": "",
-                "is_reserved": True,
-                "can_delete": False,
-            })
+            lines.append(self._cb_serialize_unreserved_move(move))
 
         src_locations = self.env["stock.location"].search(
             [("id", "child_of", self.location_id.id), ("usage", "=", "internal")]
@@ -341,11 +432,6 @@ class StockPickingBarcode(models.Model):
             ("usage", "=", "internal"),
             ("company_id", "in", [False] + self.env.companies.ids),
         ])
-        note_text = html2plaintext(self.note or "").strip() if self.note else ""
-        warning_text = ""
-        if self.partner_id and getattr(self.partner_id, "picking_warn_msg", False):
-            warning_text = self.partner_id.picking_warn_msg
-
         uoms = self.env["uom.uom"].search([], limit=200)
         packages = self.env["stock.package"].search(
             [("company_id", "in", [False] + self.env.companies.ids)], limit=200
@@ -360,31 +446,7 @@ class StockPickingBarcode(models.Model):
         data = {
             "model": "stock.picking",
             "res_id": self.id,
-            "picking": {
-                "id": self.id,
-                "name": self.name,
-                "origin": self.origin or "",
-                "state": self.state,
-                "partner_id": self.partner_id.id or False,
-                "partner_name": self.partner_id.display_name if self.partner_id else "",
-                "note": note_text,
-                "picking_warning": warning_text,
-                "location_id": self.location_id.id,
-                "location_name": self.location_id.complete_name,
-                "location_dest_id": self.location_dest_id.id,
-                "location_dest_name": self.location_dest_id.complete_name,
-                "picking_type_id": ptype.id,
-                "picking_type_name": ptype.name,
-                "picking_type_code": ptype.code,
-                "create_backorder": ptype.create_backorder,
-                "use_create_lots": bool(ptype.use_create_lots),
-                "use_existing_lots": bool(ptype.use_existing_lots),
-                "has_signature": bool(self.signature) if "signature" in self._fields else False,
-                "show_allocation": bool(
-                    ptype.code in ("incoming", "internal")
-                    and getattr(self, "show_allocation", False)
-                ),
-            },
+            "picking": self._cb_serialize_picking(),
             "config": {
                 "barcode_allow_extra_product": bool(ptype.barcode_allow_extra_product),
                 "restrict_scan_source_location": ptype.restrict_scan_source_location,
@@ -433,7 +495,7 @@ class StockPickingBarcode(models.Model):
             "total_demand": round(sum(ln["demand"] for ln in lines), 4),
             "total_done": round(sum(ln["qty_done"] for ln in lines), 4),
         }
-        return {"data": data, "groups": groups}
+        return self._cb_extend_barcode_payload({"data": data, "groups": groups})
 
     # ------------------------------------------------------------------
     # Line edit, Quants in Stock picker, Put In Pack, Validate, Scrap, Lots
@@ -487,8 +549,24 @@ class StockPickingBarcode(models.Model):
         return {"quants": quants, "packaging_uoms": packaging_uoms}
 
     @api.model
-    def cb_search_products(self, query="", limit=30):
+    def _cb_serialize_search_product(self, p):
+        return {
+            "id": p.id,
+            "name": p.name,
+            "default_code": p.default_code or "",
+            "barcode": p.barcode or "",
+            "uom_id": p.uom_id.id,
+            "uom_name": p.uom_id.name,
+            "tracking": p.tracking if p.tracking in ("lot", "serial") else "none",
+            "has_image": bool(p.image_128),
+            "image_url": f"/web/image/product.product/{p.id}/image_128" if p.image_128 else "",
+        }
+
+    @api.model
+    def cb_search_products(self, query="", limit=30, extra_domain=None):
         dom = [("is_storable", "=", True)]
+        if extra_domain:
+            dom += list(extra_domain)
         if query:
             dom += [
                 "|",
@@ -498,20 +576,17 @@ class StockPickingBarcode(models.Model):
                 ("barcode", "ilike", query),
             ]
         prods = self.env["product.product"].search(dom, limit=limit)
-        return [
-            {
-                "id": p.id,
-                "name": p.name,
-                "default_code": p.default_code or "",
-                "barcode": p.barcode or "",
-                "uom_id": p.uom_id.id,
-                "uom_name": p.uom_id.name,
-                "tracking": p.tracking if p.tracking in ("lot", "serial") else "none",
-                "has_image": bool(p.image_128),
-                "image_url": f"/web/image/product.product/{p.id}/image_128" if p.image_128 else "",
-            }
-            for p in prods
-        ]
+        return [self._cb_serialize_search_product(p) for p in prods]
+
+    def _cb_extra_line_write_fields(self):
+        return ()
+
+    def _cb_prepare_new_lot_vals(self, lot_name, product_id, vals):
+        return {
+            "name": lot_name,
+            "product_id": int(product_id),
+            "company_id": self.company_id.id,
+        }
 
     def cb_save_line(self, vals):
         """Create or update a transfer move line and auto-assign current operator (R12)."""
@@ -539,18 +614,16 @@ class StockPickingBarcode(models.Model):
             if existing_lot:
                 lot_id = existing_lot.id
             elif self.picking_type_id.use_create_lots:
-                created_lot = self.env["stock.lot"].create({
-                    "name": lot_name,
-                    "product_id": int(vals["product_id"]),
-                    "company_id": self.company_id.id,
-                })
+                created_lot = self.env["stock.lot"].create(
+                    self._cb_prepare_new_lot_vals(lot_name, vals["product_id"], vals)
+                )
                 lot_id = created_lot.id
 
         write_vals = {
             "quantity": qty,
             "picked": qty > 0.0,
         }
-        for key in (
+        allowed_keys = (
             "location_id",
             "location_dest_id",
             "package_id",
@@ -558,7 +631,9 @@ class StockPickingBarcode(models.Model):
             "owner_id",
             "uom_id",
             "location_processed",
-        ):
+            *self._cb_extra_line_write_fields(),
+        )
+        for key in allowed_keys:
             if key in vals and vals[key] is not None:
                 write_vals[key] = vals[key] or False
         if lot_id:
@@ -742,11 +817,17 @@ class StockPickingBarcode(models.Model):
         scrap_move._action_scrap()
         return self._get_stock_barcode_data()
 
+    def _cb_post_validate_kit_hook(self):
+        return None
+
     def cb_validate_transfer(self, create_backorder=None):
         """Validate transfer with optional explicit backorder choice ('yes'/'no'/None)."""
         self.ensure_one()
         if self.state in ("done", "cancel"):
             return {"status": "done", "data": self._get_stock_barcode_data()}
+        kit_res = self._cb_post_validate_kit_hook()
+        if kit_res is not None:
+            return kit_res
         ptype = self.picking_type_id
         picked_lines = self.move_line_ids.filtered(lambda ml: ml.picked and ml.quantity > 0)
         if not picked_lines:
@@ -823,12 +904,15 @@ class StockPickingBarcode(models.Model):
             ctx["skip_backorder"] = True
 
         res = self.with_context(ctx).button_validate()
-        if isinstance(res, dict) and res.get("res_model") == "stock.backorder.confirmation":
-            wiz = self.env["stock.backorder.confirmation"].browse(res["res_id"])
-            if create_backorder == "no" or ptype.create_backorder == "never":
-                wiz.with_context(ctx).process_cancel_backorder()
+        if isinstance(res, dict):
+            if res.get("res_model") == "stock.backorder.confirmation":
+                wiz = self.env["stock.backorder.confirmation"].browse(res["res_id"])
+                if create_backorder == "no" or ptype.create_backorder == "never":
+                    wiz.with_context(ctx).process_cancel_backorder()
+                else:
+                    wiz.with_context(ctx).process()
             else:
-                wiz.with_context(ctx).process()
+                return {"status": "action", "action": res, "data": self._get_stock_barcode_data()}
         return {"status": "done", "state": self.state}
 
     # ------------------------------------------------------------------
@@ -992,3 +1076,165 @@ class StockPickingBarcode(models.Model):
             "active_location_id": active_location_id,
             "picking": payload,
         }
+
+
+class StockPickingBatchBarcode(models.Model):
+    _inherit = "stock.picking.batch"
+
+    def action_open_picking_batch_client_action(self):
+        self.ensure_one()
+        return {
+            "type": "ir.actions.client",
+            "tag": "stock_barcode_client_action",
+            "target": "fullscreen",
+            "params": {
+                "model": "stock.picking.batch",
+                "res_id": self.id,
+                "active_id": self.id,
+            },
+        }
+
+    def _cb_get_batch_print_actions(self):
+        self.ensure_one()
+        return [
+            {
+                "key": "batch_transfer",
+                "label": _("Print Batch Transfer"),
+                "report": "stock.action_report_picking_batch",
+                "builtin": True,
+            },
+            {
+                "key": "batch_labels",
+                "label": _("Print Product Labels"),
+                "method": "cb_open_batch_label_wizard",
+                "builtin": True,
+            },
+        ]
+
+    def cb_open_batch_label_wizard(self):
+        self.ensure_one()
+        first = self.picking_ids[:1]
+        if first and hasattr(first, "action_open_label_type"):
+            return first.action_open_label_type()
+        return False
+
+    def _cb_serialize_batch(self):
+        self.ensure_one()
+        ptype = self.picking_type_id or self.picking_ids[:1].picking_type_id
+        first = self.picking_ids[:1]
+        return {
+            "id": self.id,
+            "name": self.name,
+            "origin": "",
+            "state": self.state,
+            "is_batch": True,
+            "company_id": self.company_id.id,
+            "partner_id": False,
+            "partner_name": "",
+            "note": "",
+            "picking_warning": "",
+            "location_id": first.location_id.id if first else False,
+            "location_name": first.location_id.complete_name if first else "",
+            "location_dest_id": first.location_dest_id.id if first else False,
+            "location_dest_name": first.location_dest_id.complete_name if first else "",
+            "picking_type_id": ptype.id if ptype else False,
+            "picking_type_name": ptype.name if ptype else "",
+            "picking_type_code": ptype.code if ptype else "",
+            "create_backorder": ptype.create_backorder if ptype else "ask",
+            "use_create_lots": bool(ptype.use_create_lots) if ptype else False,
+            "use_existing_lots": bool(ptype.use_existing_lots) if ptype else True,
+            "has_signature": False,
+            "show_allocation": False,
+            "print_actions": self._cb_get_batch_print_actions(),
+        }
+
+    def _get_stock_barcode_data(self):
+        self.ensure_one()
+        first = self.picking_ids[:1]
+        base_payload = (
+            first._get_stock_barcode_data()
+            if first
+            else {
+                "data": {
+                    "config": {},
+                    "nomenclature": {"id": False, "name": "", "is_gs1": False},
+                    "lines": [],
+                    "source_location_ids": [],
+                    "dest_location_ids": [],
+                    "locations": [],
+                    "uoms": [],
+                    "packages": [],
+                    "owners": [],
+                },
+                "groups": self.env["stock.picking"]._cb_get_groups(),
+            }
+        )
+        all_lines = []
+        src_ids = set()
+        dest_ids = set()
+        for pick in self.picking_ids:
+            pdata = pick._get_stock_barcode_data()["data"]
+            all_lines.extend(pdata.get("lines", []))
+            src_ids.update(pdata.get("source_location_ids", []))
+            dest_ids.update(pdata.get("dest_location_ids", []))
+        data = base_payload["data"]
+        data.update({
+            "model": "stock.picking.batch",
+            "res_id": self.id,
+            "picking": self._cb_serialize_batch(),
+            "lines": all_lines,
+            "source_location_ids": sorted(src_ids),
+            "dest_location_ids": sorted(dest_ids),
+            "total_demand": round(sum(ln["demand"] for ln in all_lines), 4),
+            "total_done": round(sum(ln["qty_done"] for ln in all_lines), 4),
+        })
+        return {"data": data, "groups": base_payload["groups"]}
+
+    def action_cancel_from_barcode(self):
+        self.ensure_one()
+        wiz = self.env["stock_barcode.cancel.operation"].create({"batch_id": self.id})
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Cancel Batch Transfer"),
+            "res_model": "stock_barcode.cancel.operation",
+            "res_id": wiz.id,
+            "views": [[False, "form"]],
+            "view_mode": "form",
+            "target": "new",
+        }
+
+    def cb_put_in_pack(self, package_id=None, package_type_id=None):
+        self.ensure_one()
+        picked = self.picking_ids.mapped("move_line_ids").filtered(
+            lambda ml: ml.picked and ml.quantity > 0 and not ml.result_package_id
+        )
+        if not picked:
+            raise UserError(_("Scan or confirm at least one unpacked item before packing."))
+        pkg = (
+            self.env["stock.package"].browse(int(package_id))
+            if package_id
+            else self.env["stock.package"].create(
+                {"package_type_id": int(package_type_id)} if package_type_id else {}
+            )
+        )
+        picked.write({"result_package_id": pkg.id})
+        payload = self._get_stock_barcode_data()
+        payload["package"] = {"id": pkg.id, "name": pkg.name}
+        return payload
+
+    def cb_validate_transfer(self, create_backorder=None):
+        self.ensure_one()
+        if self.state in ("done", "cancel"):
+            return {"status": "done", "state": self.state}
+        if (
+            getattr(self, "quality_check_todo", False)
+            and not self.env.user.has_group("quality.group_quality_manager")
+        ):
+            act = self.with_context(barcode_view=True).action_open_quality_check_wizard()
+            if isinstance(act, dict):
+                return {"status": "action", "action": act, "data": self._get_stock_barcode_data()}
+        ctx = {"skip_sms": True, "from_stock_barcode": True, "barcode_view": True}
+        res = self.with_context(**ctx).action_done()
+        if isinstance(res, dict):
+            return {"status": "action", "action": res, "data": self._get_stock_barcode_data()}
+        return {"status": "done", "state": self.state}

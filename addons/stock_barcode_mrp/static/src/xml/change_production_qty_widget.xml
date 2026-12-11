@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="stock_barcode_mrp.ChangeProductionQty">
+        <button
+            type="button"
+            class="btn o_cb_mo_target_btn"
+            t-on-click="() => this.launchChangeQtyWizard()"
+        >
+            <span class="fs-6 text-muted">/</span>
+            <span t-out="this.formattedValue"/>
+        </button>
+    </t>
+</templates>

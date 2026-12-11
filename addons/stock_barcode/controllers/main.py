@@ -57,12 +57,7 @@ class StockBarcodeController(http.Controller):
             .search([("name", "=", "stock"), ("demo", "=", True)], limit=1)
         )
         return {
-            "groups": {
-                "locations": user.has_group("stock.group_stock_multi_locations"),
-                "package": user.has_group("stock.group_tracking_lot"),
-                "tracking": user.has_group("stock.group_production_lot"),
-                "uom": user.has_group("uom.group_uom"),
-            },
+            "groups": self._cb_main_menu_groups(user),
             "play_sound": not mute,
             "quant_count": request.env["stock.quant"]._cb_due_uncounted_count(),
             "show_demo_banner": show_demo_banner,
@@ -78,6 +73,18 @@ class StockBarcodeController(http.Controller):
         if action:
             action.sudo().write({"params": "{'message_demo_barcodes': False}"})
         return {"dismissed": True}
+
+    def _cb_main_menu_groups(self, user):
+        return {
+            "locations": user.has_group("stock.group_stock_multi_locations"),
+            "package": user.has_group("stock.group_tracking_lot"),
+            "tracking": user.has_group("stock.group_production_lot"),
+            "uom": user.has_group("uom.group_uom"),
+        }
+
+    def _scan_main_menu_record(self, code, parsed_code, companies):
+        """Extension point allowing bridge modules to match scanned records before pickings."""
+        return None
 
     @http.route("/stock_barcode/scan_from_main_menu", type="jsonrpc", auth="user")
     def scan_from_main_menu(self, barcode):
@@ -97,21 +104,17 @@ class StockBarcodeController(http.Controller):
             if isinstance(parsed, dict) and parsed.get("base_code"):
                 parsed_code = parsed["base_code"]
 
+        bridge_hit = self._scan_main_menu_record(code, parsed_code, companies)
+        if bridge_hit is not None:
+            return bridge_hit
+
         # 1. Batch transfer reference
         if user.has_group("stock.group_stock_picking_batch"):
             batch = env["stock.picking.batch"].search(
                 [("name", "=", code), ("company_id", "in", companies)], limit=1
             )
             if batch:
-                return {
-                    "action": {
-                        "type": "ir.actions.act_window",
-                        "res_model": "stock.picking.batch",
-                        "res_id": batch.id,
-                        "views": [[False, "form"]],
-                        "target": "current",
-                    }
-                }
+                return {"action": batch.action_open_picking_batch_client_action()}
 
         # 2. Transfer reference
         picking = env["stock.picking"].search(
@@ -244,18 +247,18 @@ class StockBarcodeController(http.Controller):
             msg = _("No transfer or product matches barcode '%(code)s'.", code=code)
         return {"warning": msg}
 
-    @http.route("/stock_barcode/get_barcode_data", type="jsonrpc", auth="user")
-    def get_barcode_data(self, model, res_id=False):
-        self._require_barcode_user()
+    def _dispatch_get_barcode_data(self, model, res_id=False, context=None):
         if model == "stock.picking" and res_id:
             return request.env["stock.picking"].browse(int(res_id))._get_stock_barcode_data()
+        if model == "stock.picking.batch" and res_id:
+            return (
+                request.env["stock.picking.batch"].browse(int(res_id))._get_stock_barcode_data()
+            )
         if model == "stock.quant":
             return request.env["stock.quant"]._get_stock_barcode_data()
-        raise NotFound()
+        return None
 
-    @http.route("/stock_barcode/save_barcode_data", type="jsonrpc", auth="user")
-    def save_barcode_data(self, model, res_id=False, write_field=None, write_vals=None):
-        self._require_barcode_user()
+    def _dispatch_save_barcode_data(self, model, res_id=False, write_field=None, write_vals=None):
         if model == "stock.quant":
             return request.env["stock.quant"].barcode_write(write_vals or [])
         if model == "stock.picking" and res_id:
@@ -268,6 +271,53 @@ class StockBarcodeController(http.Controller):
                         picking.cb_save_line(entry)
                 return picking._get_stock_barcode_data()
             return picking._get_stock_barcode_data()
+        if model == "stock.picking.batch" and res_id:
+            batch = request.env["stock.picking.batch"].browse(int(res_id))
+            if isinstance(write_vals, dict):
+                target_id = write_vals.get("picking_id") or batch.picking_ids[:1].id
+                if target_id:
+                    request.env["stock.picking"].browse(int(target_id)).cb_save_line(write_vals)
+            elif isinstance(write_vals, list):
+                for entry in write_vals:
+                    if isinstance(entry, dict):
+                        target_id = entry.get("picking_id") or batch.picking_ids[:1].id
+                        if target_id:
+                            request.env["stock.picking"].browse(int(target_id)).cb_save_line(entry)
+            return batch._get_stock_barcode_data()
+        return None
+
+    def _cb_serialize_lookup_product(self, prod):
+        return {
+            "id": prod.id,
+            "name": prod.name,
+            "default_code": prod.default_code or "",
+            "barcode": prod.barcode or "",
+            "uom_id": prod.uom_id.id,
+            "uom_name": prod.uom_id.name,
+            "tracking": prod.tracking if prod.tracking in ("lot", "serial") else "none",
+            "is_storable": bool(prod.is_storable),
+            "has_image": bool(prod.image_128),
+        }
+
+    def _cb_serialize_lookup_lot(self, lot):
+        return {"id": lot.id, "name": lot.name, "product_id": lot.product_id.id}
+
+    @http.route("/stock_barcode/get_barcode_data", type="jsonrpc", auth="user")
+    def get_barcode_data(self, model, res_id=False, context=None):
+        self._require_barcode_user()
+        payload = self._dispatch_get_barcode_data(model, res_id=res_id, context=context)
+        if payload is not None:
+            return payload
+        raise NotFound()
+
+    @http.route("/stock_barcode/save_barcode_data", type="jsonrpc", auth="user")
+    def save_barcode_data(self, model, res_id=False, write_field=None, write_vals=None):
+        self._require_barcode_user()
+        payload = self._dispatch_save_barcode_data(
+            model, res_id=res_id, write_field=write_field, write_vals=write_vals
+        )
+        if payload is not None:
+            return payload
         raise NotFound()
 
     @http.route("/stock_barcode/get_specific_barcode_data", type="jsonrpc", auth="user")
@@ -282,20 +332,7 @@ class StockBarcodeController(http.Controller):
                 prods = env["product.product"].browse()
                 for c in code_list:
                     prods |= env["product.product"]._cb_find_by_barcode(c)
-                result["product.product"] = [
-                    {
-                        "id": p.id,
-                        "name": p.name,
-                        "default_code": p.default_code or "",
-                        "barcode": p.barcode or "",
-                        "uom_id": p.uom_id.id,
-                        "uom_name": p.uom_id.name,
-                        "tracking": p.tracking if p.tracking in ("lot", "serial") else "none",
-                        "is_storable": bool(p.is_storable),
-                        "has_image": bool(p.image_128),
-                    }
-                    for p in prods
-                ]
+                result["product.product"] = [self._cb_serialize_lookup_product(p) for p in prods]
                 if fetch_quants and prods:
                     quants = env["stock.quant"].search([
                         ("product_id", "in", prods.ids),
@@ -321,10 +358,7 @@ class StockBarcodeController(http.Controller):
                 ]
             elif model_name == "stock.lot":
                 lots = env["stock.lot"].search([("name", "in", code_list)])
-                result["stock.lot"] = [
-                    {"id": lot.id, "name": lot.name, "product_id": lot.product_id.id}
-                    for lot in lots
-                ]
+                result["stock.lot"] = [self._cb_serialize_lookup_lot(lot) for lot in lots]
         return result
 
     @http.route("/stock_barcode/get_quants", type="jsonrpc", auth="user")
@@ -345,6 +379,37 @@ class StockBarcodeController(http.Controller):
         ]
         return request.make_response(pdf_bytes, headers=headers)
 
+    def _draw_barcode_grid_page(self, pdf, page_w, page_h, title, entries):
+        pdf.setFont("Helvetica-Bold", 14)
+        pdf.drawString(16 * mm, page_h - 18 * mm, title)
+        cols, rows = 4, 7
+        margin_x, margin_y = 12 * mm, 26 * mm
+        cell_w = (page_w - 2 * margin_x) / cols
+        cell_h = (page_h - margin_y - 12 * mm) / rows
+        for idx, (code_val, label_txt) in enumerate(entries):
+            if idx > 0 and idx % (cols * rows) == 0:
+                pdf.showPage()
+                pdf.setFont("Helvetica-Bold", 14)
+                pdf.drawString(16 * mm, page_h - 18 * mm, title)
+            slot = idx % (cols * rows)
+            col = slot % cols
+            row = slot // cols
+            x0 = margin_x + col * cell_w
+            y_top = page_h - margin_y - row * cell_h
+            pdf.setStrokeColorRGB(0.82, 0.84, 0.86)
+            pdf.rect(x0 + 2 * mm, y_top - cell_h + 2 * mm, cell_w - 4 * mm, cell_h - 4 * mm)
+            pdf.setFont("Helvetica-Bold", 8)
+            pdf.drawCentredString(x0 + cell_w / 2, y_top - 7 * mm, (label_txt or "")[:28])
+            try:
+                bc = code128.Code128(str(code_val), barHeight=14 * mm, barWidth=0.65)
+                bx = x0 + max(4 * mm, (cell_w - bc.width) / 2)
+                bc.drawOn(pdf, bx, y_top - 24 * mm)
+            except Exception:
+                pass
+            pdf.setFont("Courier", 7)
+            pdf.drawCentredString(x0 + cell_w / 2, y_top - 29 * mm, str(code_val)[:28])
+        pdf.showPage()
+
     def _render_barcode_sheet_pdf(self, barcode_type):
         """Dynamically render clean-room Code128 barcode PDF sheets via ReportLab."""
         buf = io.BytesIO()
@@ -352,35 +417,7 @@ class StockBarcodeController(http.Controller):
         page_w, page_h = A4
 
         def draw_grid_page(title, entries):
-            pdf.setFont("Helvetica-Bold", 14)
-            pdf.drawString(16 * mm, page_h - 18 * mm, title)
-            cols, rows = 4, 7
-            margin_x, margin_y = 12 * mm, 26 * mm
-            cell_w = (page_w - 2 * margin_x) / cols
-            cell_h = (page_h - margin_y - 12 * mm) / rows
-            for idx, (code_val, label_txt) in enumerate(entries):
-                if idx > 0 and idx % (cols * rows) == 0:
-                    pdf.showPage()
-                    pdf.setFont("Helvetica-Bold", 14)
-                    pdf.drawString(16 * mm, page_h - 18 * mm, title)
-                slot = idx % (cols * rows)
-                col = slot % cols
-                row = slot // cols
-                x0 = margin_x + col * cell_w
-                y_top = page_h - margin_y - row * cell_h
-                pdf.setStrokeColorRGB(0.82, 0.84, 0.86)
-                pdf.rect(x0 + 2 * mm, y_top - cell_h + 2 * mm, cell_w - 4 * mm, cell_h - 4 * mm)
-                pdf.setFont("Helvetica-Bold", 8)
-                pdf.drawCentredString(x0 + cell_w / 2, y_top - 7 * mm, (label_txt or "")[:28])
-                try:
-                    bc = code128.Code128(str(code_val), barHeight=14 * mm, barWidth=0.65)
-                    bx = x0 + max(4 * mm, (cell_w - bc.width) / 2)
-                    bc.drawOn(pdf, bx, y_top - 24 * mm)
-                except Exception:
-                    pass
-                pdf.setFont("Courier", 7)
-                pdf.drawCentredString(x0 + cell_w / 2, y_top - 29 * mm, str(code_val)[:28])
-            pdf.showPage()
+            self._draw_barcode_grid_page(pdf, page_w, page_h, title, entries)
 
         env = request.env
         companies = env.companies.ids

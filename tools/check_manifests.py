@@ -115,6 +115,12 @@ COMPATIBILITY_NAMES = frozenset({
     "quality_mrp_workorder_worksheet",  # slice 028-wave-e3-ops-barcode-mrp-quality
     "quality_repair",  # slice 028-wave-e3-ops-barcode-mrp-quality
     "stock_fleet_enterprise",  # slice 028-wave-e3-ops-barcode-mrp-quality
+    "stock_barcode_fleet",  # slice 028b-wave-e3b-stock-barcode-bridges
+    "stock_barcode_mrp",  # slice 028b-wave-e3b-stock-barcode-bridges
+    "stock_barcode_mrp_subcontracting",  # slice 028b-wave-e3b-stock-barcode-bridges
+    "stock_barcode_product_expiry",  # slice 028b-wave-e3b-stock-barcode-bridges
+    "stock_barcode_quality_control",  # slice 028b-wave-e3b-stock-barcode-bridges
+    "stock_barcode_quality_mrp",  # slice 028b-wave-e3b-stock-barcode-bridges
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

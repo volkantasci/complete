@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="stock_barcode.ClientAction" t-inherit-mode="extension">
+        <xpath expr="//t[@name='cb_footer_after_validate']" position="inside">
+            <button
+                t-if="this.displayQualityChecksButton"
+                type="button"
+                class="btn btn-success text-uppercase o_cb_footer_btn o_check_quality"
+                t-on-click="() => this.checkQuality()"
+            >
+                Quality Checks
+            </button>
+        </xpath>
+        <xpath expr="//t[@name='cb_actions_ops_top']" position="inside">
+            <button
+                t-if="this.displayOnDemandQualityButton"
+                type="button"
+                class="btn btn-danger o_cb_action_sheet_btn o_check_quality"
+                t-on-click="() => this.onDemandQualityCheck()"
+            >
+                Quality Check
+            </button>
+        </xpath>
+    </t>
+</templates>

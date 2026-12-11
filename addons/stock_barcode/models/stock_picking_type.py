@@ -125,6 +125,9 @@ class StockPickingTypeBarcode(models.Model):
                     )
                 )
 
+    def _cb_is_barcode_code(self):
+        return self.code in ("incoming", "outgoing", "internal")
+
     @api.depends(
         "code",
         "restrict_scan_product",
@@ -135,15 +138,27 @@ class StockPickingTypeBarcode(models.Model):
         has_locations = self.env.user.has_group("stock.group_stock_multi_locations")
         has_packages = self.env.user.has_group("stock.group_tracking_lot")
         for ptype in self:
-            ptype.is_barcode_picking_type = ptype.code in ("incoming", "outgoing", "internal")
+            ptype.is_barcode_picking_type = ptype._cb_is_barcode_code()
             can_show_full = not ptype.restrict_scan_product
             can_show_pack = has_packages and ptype.restrict_put_in_pack == "optional"
             can_show_dest = (
                 has_locations
-                and ptype.code != "outgoing"
+                and ptype.code not in ("outgoing", "mrp_operation")
                 and ptype.restrict_scan_dest_location == "optional"
             )
             ptype.show_barcode_validation = bool(can_show_full or can_show_pack or can_show_dest)
+
+    def _cb_instruction_step_titles(self):
+        self.ensure_one()
+        return {
+            "source": _("Scan the source location"),
+            "product": _("Scan a product"),
+            "lot": _("Scan a lot or serial number for tracked items"),
+            "repeat": _("Repeat for additional tracked quantities"),
+            "pack": _("Scan a destination package or tap Put In Pack"),
+            "dest": _("Scan the destination location"),
+            "validate": _("Validate the completed transfer"),
+        }
 
     @api.depends(
         "code",
@@ -163,11 +178,12 @@ class StockPickingTypeBarcode(models.Model):
         has_lots = self.env.user.has_group("stock.group_production_lot")
         has_packages = self.env.user.has_group("stock.group_tracking_lot")
         for ptype in self:
+            titles = ptype._cb_instruction_step_titles()
             steps = []
             if has_locations and ptype.code != "incoming":
                 mandatory = ptype.restrict_scan_source_location == "mandatory"
                 steps.append({
-                    "title": _("Scan the source location"),
+                    "title": titles["source"],
                     "optional": not mandatory,
                     "alts": [],
                 })
@@ -177,14 +193,14 @@ class StockPickingTypeBarcode(models.Model):
             if has_locations and ptype.code != "incoming":
                 prod_alts.append(_("Scan another source location"))
             steps.append({
-                "title": _("Scan a product"),
+                "title": titles["product"],
                 "optional": not ptype.restrict_scan_product,
                 "alts": prod_alts,
             })
             if has_lots and (ptype.use_create_lots or ptype.use_existing_lots):
                 lot_mandatory = ptype.restrict_scan_tracking_number == "mandatory"
                 steps.append({
-                    "title": _("Scan a lot or serial number for tracked items"),
+                    "title": titles["lot"],
                     "optional": not lot_mandatory,
                     "alts": [],
                 })
@@ -192,7 +208,7 @@ class StockPickingTypeBarcode(models.Model):
                 if has_packages and ptype.restrict_put_in_pack != "no":
                     more_alts.append(_("Pack items into a destination package when ready"))
                 steps.append({
-                    "title": _("Repeat for additional tracked quantities"),
+                    "title": titles["repeat"],
                     "optional": True,
                     "alts": more_alts,
                 })
@@ -202,13 +218,13 @@ class StockPickingTypeBarcode(models.Model):
                     or ptype.barcode_validation_all_product_packed
                 )
                 steps.append({
-                    "title": _("Scan a destination package or tap Put In Pack"),
+                    "title": titles["pack"],
                     "optional": not pack_mandatory,
                     "alts": [],
                 })
             if (
                 has_locations
-                and ptype.code != "outgoing"
+                and ptype.code not in ("outgoing", "mrp_operation")
                 and ptype.restrict_scan_dest_location != "no"
             ):
                 dest_mandatory = (
@@ -216,12 +232,12 @@ class StockPickingTypeBarcode(models.Model):
                     or ptype.barcode_validation_after_dest_location
                 )
                 steps.append({
-                    "title": _("Scan the destination location"),
+                    "title": titles["dest"],
                     "optional": not dest_mandatory,
                     "alts": [],
                 })
             steps.append({
-                "title": _("Validate the completed transfer"),
+                "title": titles["validate"],
                 "optional": False,
                 "alts": [],
             })
@@ -268,3 +284,6 @@ class StockPickingTypeBarcode(models.Model):
             "search_default_available": 1,
         }
         return action
+
+    def get_action_picking_tree_ready_kanban(self):
+        return self.action_open_barcode_picking_list()

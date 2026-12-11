@@ -30,3 +30,30 @@ class StockMoveBarcode(models.Model):
                     remaining = 0.0
                 else:
                     remaining -= line_qty
+
+    def _get_fields_stock_barcode(self):
+        return ["product_id", "product_uom_qty", "quantity", "location_id", "location_dest_id"]
+
+    def split_uncompleted_moves(self):
+        """Split partially picked moves so unpicked remainders live on new sibling moves."""
+        created_moves = self.env["stock.move"]
+        for move in self:
+            if move.state in ("done", "cancel", "draft") or move.product_uom_qty <= 0.0:
+                continue
+            picked_lines = move.move_line_ids.filtered(lambda ln: ln.picked and ln.quantity > 0.0)
+            if not picked_lines:
+                continue
+            done_qty = sum(
+                ln.uom_id._compute_quantity(ln.quantity, move.uom_id) for ln in picked_lines
+            )
+            remaining = move.product_uom_qty - done_qty
+            if move.uom_id.compare(remaining, 0.0) <= 0:
+                continue
+            unpicked_lines = move.move_line_ids - picked_lines
+            unpicked_lines.unlink()
+            new_move_vals = move._split(remaining)
+            if new_move_vals:
+                new_move = self.env["stock.move"].create(new_move_vals)
+                new_move._action_confirm(merge=False)
+                created_moves |= new_move
+        return created_moves

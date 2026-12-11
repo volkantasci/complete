@@ -38,6 +38,10 @@ export class BarcodePickingTypeKanbanController extends KanbanController {
         });
     }
 
+    get scanBannerMode() {
+        return this.isPickingList ? "pickings" : "types";
+    }
+
     toggleManualScan() {
         this.cbState.manualOpen = !this.cbState.manualOpen;
         this.cbState.manualCode = "";
@@ -104,6 +108,10 @@ export class BarcodePickingKanbanController extends KanbanController {
         onWillDestroy(() => {
             this.barcodePlugin.bus.removeEventListener("barcode_scanned", this._onScanned);
         });
+    }
+
+    get scanBannerMode() {
+        return this.isPickingList ? "pickings" : "types";
     }
 
     toggleManualScan() {

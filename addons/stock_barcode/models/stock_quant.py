@@ -33,46 +33,53 @@ class StockQuantBarcode(models.Model):
         dom = self._cb_due_inventory_domain() + [("inventory_quantity_set", "=", False)]
         return self.search_count(dom)
 
+    def _cb_serialize_single_quant(self, q):
+        prod = q.product_id
+        return {
+            "id": q.id,
+            "product_id": prod.id,
+            "product_name": prod.name,
+            "product_code": prod.default_code or "",
+            "product_barcode": prod.barcode or "",
+            "formatted_product_barcode": (
+                f"[{prod.barcode}]" if prod.barcode else _("No Barcode")
+            ),
+            "product_tracking": prod.tracking if prod.tracking in ("lot", "serial") else "none",
+            "has_image": bool(prod.image_128),
+            "image_url": (
+                f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
+            ),
+            "image_full_url": (
+                f"/web/image/product.product/{prod.id}/image_1920" if prod.image_128 else ""
+            ),
+            "uom_id": q.uom_id.id,
+            "uom_name": q.uom_id.name,
+            "location_id": q.location_id.id,
+            "location_name": q.location_id.complete_name,
+            "location_barcode": q.location_id.barcode or "",
+            "lot_id": q.lot_id.id or False,
+            "lot_name": q.lot_id.name if q.lot_id else "",
+            "package_id": q.package_id.id or False,
+            "package_name": q.package_id.name if q.package_id else "",
+            "owner_id": q.owner_id.id or False,
+            "owner_name": q.owner_id.display_name if q.owner_id else "",
+            "expected_qty": round(q.quantity, 4),
+            "counted_qty": round(q.inventory_quantity, 4) if q.inventory_quantity_set else None,
+            "inventory_quantity_set": bool(q.inventory_quantity_set),
+            "has_count_requested": bool(q.has_count_requested),
+        }
+
     def _cb_serialize_quants(self):
-        rows = []
-        for q in self.sorted(
-            key=lambda x: (x.location_id.complete_name or "", x.product_id.default_code or "", x.id)
-        ):
-            prod = q.product_id
-            rows.append({
-                "id": q.id,
-                "product_id": prod.id,
-                "product_name": prod.name,
-                "product_code": prod.default_code or "",
-                "product_barcode": prod.barcode or "",
-                "formatted_product_barcode": (
-                    f"[{prod.barcode}]" if prod.barcode else _("No Barcode")
-                ),
-                "product_tracking": prod.tracking if prod.tracking in ("lot", "serial") else "none",
-                "has_image": bool(prod.image_128),
-                "image_url": (
-                    f"/web/image/product.product/{prod.id}/image_128" if prod.image_128 else ""
-                ),
-                "image_full_url": (
-                    f"/web/image/product.product/{prod.id}/image_1920" if prod.image_128 else ""
-                ),
-                "uom_id": q.uom_id.id,
-                "uom_name": q.uom_id.name,
-                "location_id": q.location_id.id,
-                "location_name": q.location_id.complete_name,
-                "location_barcode": q.location_id.barcode or "",
-                "lot_id": q.lot_id.id or False,
-                "lot_name": q.lot_id.name if q.lot_id else "",
-                "package_id": q.package_id.id or False,
-                "package_name": q.package_id.name if q.package_id else "",
-                "owner_id": q.owner_id.id or False,
-                "owner_name": q.owner_id.display_name if q.owner_id else "",
-                "expected_qty": round(q.quantity, 4),
-                "counted_qty": round(q.inventory_quantity, 4) if q.inventory_quantity_set else None,
-                "inventory_quantity_set": bool(q.inventory_quantity_set),
-                "has_count_requested": bool(q.has_count_requested),
-            })
-        return rows
+        return [
+            self._cb_serialize_single_quant(q)
+            for q in self.sorted(
+                key=lambda x: (
+                    x.location_id.complete_name or "",
+                    x.product_id.default_code or "",
+                    x.id,
+                )
+            )
+        ]
 
     @api.model
     def get_stock_barcode_data_records(self, extra_quant_ids=None):

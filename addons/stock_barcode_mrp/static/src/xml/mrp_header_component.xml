@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="stock_barcode_mrp.HeaderComponent">
+        <section class="o_cb_mo_header_wrap">
+            <div class="o_cb_mo_header_label">Producing</div>
+            <div t-attf-class="o_header {{ this.isOrderCompleted ? 'o_header_completed' : '' }}">
+                <div class="min-w-0 flex-grow-1">
+                    <div class="o_cb_line_code text-truncate">
+                        <t t-out="this.props.order.product_code || this.props.order.product_name"/>
+                    </div>
+                    <div t-if="this.props.order.product_code" class="o_cb_line_name text-truncate">
+                        <t t-out="this.props.order.product_name"/>
+                    </div>
+                    <div
+                        t-if="this.props.showTracking and this.isTracked"
+                        class="d-flex align-items-center gap-1 mt-1 small"
+                    >
+                        <i class="oi o_cb_ico_sm" data-icon="barcode"/>
+                        <span t-if="this.condensedLotLabel" class="text-truncate">
+                            <t t-out="this.condensedLotLabel"/>
+                        </span>
+                    </div>
+                    <div class="o_cb_line_qty_row mt-3">
+                        <span t-attf-class="o_cb_qty_num {{ this.counterColorClass }}">
+                            <t t-out="this.formatNumber(this.props.order.qty_producing)"/>
+                        </span>
+                        <span class="o_cb_qty_sep">/</span>
+                        <span class="o_cb_qty_den">
+                            <t t-out="this.formatNumber(this.props.order.product_qty)"/>
+                        </span>
+                        <span t-if="this.props.showUom and this.props.order.uom_name" class="o_cb_qty_uom ms-1">
+                            <t t-out="this.props.order.uom_name"/>
+                        </span>
+                    </div>
+                    <div
+                        t-if="this.props.showPackages and this.props.order.result_packages and this.props.order.result_packages.length"
+                        class="d-flex flex-wrap gap-1 mt-2"
+                    >
+                        <t t-foreach="this.props.order.result_packages" t-as="pkg" t-key="pkg.id">
+                            <span class="o_cb_mo_pkg_pill d-inline-flex align-items-center gap-1">
+                                <i class="oi o_cb_ico_xs" data-icon="archive"/>
+                                <t t-out="pkg.name"/>
+                            </span>
+                        </t>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                    <button
+                        t-if="this.showGenerateButton"
+                        type="button"
+                        class="btn btn-primary o_cb_sq_btn o_cb_mo_gen_lot_btn"
+                        title="Generate lot or serial number"
+                        t-on-click="() => this.props.onGenerateLot()"
+                    >
+                        <i class="oi" data-icon="add"/>
+                    </button>
+                    <button
+                        type="button"
+                        class="btn btn-secondary o_cb_sq_btn o_cb_mo_edit_btn"
+                        title="Edit producing details"
+                        t-on-click="() => this.props.onEditHeader()"
+                    >
+                        <i class="oi" data-icon="edit"/>
+                    </button>
+                    <button
+                        t-if="this.remainingQty &gt; 0"
+                        type="button"
+                        class="btn btn-primary o_cb_sq_btn o_cb_mo_produce_rem_btn"
+                        title="Produce remaining quantity"
+                        t-on-click="() => this.props.onProduceRemaining()"
+                    >
+                        +<t t-out="this.formatNumber(this.remainingQty)"/>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </t>
+</templates>

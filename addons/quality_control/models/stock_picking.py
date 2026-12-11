@@ -43,12 +43,34 @@ class StockPicking(models.Model):
         pending = self.quality_check_ids.filtered(lambda c: c.quality_state == "none")
         if pending:
             return pending.action_open_quality_check_wizard()
+        if self.env.context.get("barcode_view"):
+            return True
         return self.action_open_quality_check_picking()
 
     def button_validate(self):
         if not self.env.user.has_group("quality.group_quality_manager"):
             blocked = self.filtered("quality_check_todo")
             if blocked:
+                if self.env.context.get("barcode_view") or self.env.context.get(
+                    "from_stock_barcode"
+                ):
+                    missing = blocked.mapped("move_line_ids").filtered(
+                        lambda ml: ml.picked
+                        and ml.quantity > 0
+                        and ml.product_id.tracking in ("lot", "serial")
+                        and not ml.lot_id
+                        and not ml.lot_name
+                    )
+                    if missing:
+                        names = ", ".join(sorted(set(missing.mapped("product_id.display_name"))))
+                        raise UserError(
+                            _(
+                                "Assign a lot or serial number before inspecting "
+                                "or validating: %s.",
+                                names,
+                            )
+                        )
+                    return blocked[0].with_context(barcode_view=True).check_quality()
                 raise UserError(
                     _(
                         "Complete all pending Quality Checks before validating transfer %s.",
@@ -121,3 +143,26 @@ class StockPicking(models.Model):
                 "default_product_id": self.move_ids[:1].product_id.id,
             },
         }
+
+
+class StockPickingBatch(models.Model):
+    _inherit = "stock.picking.batch"
+
+    quality_check_todo = fields.Boolean(
+        string="Pending Quality Checks",
+        compute="_calc_batch_quality_todo",
+    )
+
+    @api.depends("picking_ids.quality_check_ids.quality_state")
+    def _calc_batch_quality_todo(self):
+        for batch in self:
+            batch.quality_check_todo = any(batch.picking_ids.mapped("quality_check_todo"))
+
+    def action_open_quality_check_wizard(self):
+        self.ensure_one()
+        pending = self.picking_ids.mapped("quality_check_ids").filtered(
+            lambda c: c.quality_state == "none"
+        )
+        if pending:
+            return pending.action_open_quality_check_wizard()
+        return True

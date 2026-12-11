@@ -1,0 +1,89 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="stock_barcode.stock_picking_type_action_kanban" model="ir.actions.act_window">
+        <field name="domain">[('code', 'in', ('incoming', 'outgoing', 'internal', 'mrp_operation'))]</field>
+    </record>
+
+    <record id="stock_mrp_picking_type_kanban" model="ir.ui.view">
+        <field name="name">stock.picking.type.mrp.barcode.kanban</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock_barcode.view_picking_type_barcode_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='count_picking_ready']" position="after">
+                <field name="count_mo_confirmed"/>
+            </xpath>
+            <xpath expr="//t[@name='cb_op_count_pill']" position="replace">
+                <t name="cb_op_count_pill">
+                    <span
+                        t-if="record.code.raw_value === 'mrp_operation'"
+                        t-attf-class="o_cb_op_count_pill {{ record.count_mo_confirmed.raw_value &gt; 0 ? 'o_cb_op_count_active' : 'o_cb_op_count_zero' }}"
+                    >
+                        <field name="count_mo_confirmed"/>
+                    </span>
+                    <span
+                        t-else=""
+                        t-attf-class="o_cb_op_count_pill {{ record.count_picking_ready.raw_value &gt; 0 ? 'o_cb_op_count_active' : 'o_cb_op_count_zero' }}"
+                    >
+                        <field name="count_picking_ready"/>
+                    </span>
+                </t>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_picking_type_form" model="ir.ui.view">
+        <field name="name">stock.picking.type.form.mrp.barcode</field>
+        <field name="model">stock.picking.type</field>
+        <field name="inherit_id" ref="stock_barcode.view_picking_type_form_barcode"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='restrict_scan_product']" position="attributes">
+                <attribute name="invisible">code == 'mrp_operation'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='restrict_scan_product']" position="after">
+                <field
+                    name="restrict_scan_product"
+                    string="Component"
+                    invisible="code != 'mrp_operation'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='restrict_scan_dest_location']" position="attributes">
+                <attribute name="invisible">code in ('outgoing', 'mrp_operation')</attribute>
+            </xpath>
+            <xpath expr="//field[@name='barcode_allow_extra_product']" position="attributes">
+                <attribute name="invisible">code == 'mrp_operation'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='barcode_allow_extra_product']" position="after">
+                <field
+                    name="barcode_allow_extra_product"
+                    string="Allow extra components"
+                    invisible="code != 'mrp_operation'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='show_reserved_sns']" position="attributes">
+                <attribute name="invisible">code == 'mrp_operation'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='show_reserved_sns']" position="after">
+                <field
+                    name="show_reserved_sns"
+                    string="Show reserved lots/SN for component"
+                    groups="stock.group_production_lot"
+                    invisible="code != 'mrp_operation'"
+                />
+            </xpath>
+            <xpath expr="//field[@name='show_entire_packs']" position="attributes">
+                <attribute name="invisible">code == 'mrp_operation'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='barcode_validation_full']" position="attributes">
+                <attribute name="invisible">restrict_scan_product or code == 'mrp_operation'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='barcode_validation_full']" position="after">
+                <field
+                    name="barcode_validation_full"
+                    string="Allow full order validation"
+                    invisible="restrict_scan_product or code != 'mrp_operation'"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,27 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_cb_mo_header_wrap {
+    background-color: #25262b;
+    border-bottom-color: #3c3e46;
+}
+
+.o_cb_mo_header_label {
+    color: #b777a6;
+}
+
+.o_header {
+    background-color: #f1edf0;
+    color: #212529;
+}
+
+.o_header.o_header_completed {
+    background-color: #e4ecec;
+    color: #212529;
+}
+
+.o_header .o_cb_mo_edit_btn {
+    background-color: #2f3136;
+    border-color: #2f3136;
+    color: #ffffff;
+}

@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_mrp_production_barcode_user,Manufacturing Order read for barcode users,mrp.production,stock_barcode.group_barcode_user,r,
+access_mrp_bom_barcode_user,Bill of Materials read for barcode users,mrp.bom,stock_barcode.group_barcode_user,r,
+access_mrp_bom_line_barcode_user,Bill of Materials Line read for barcode users,mrp.bom.line,stock_barcode.group_barcode_user,r,
