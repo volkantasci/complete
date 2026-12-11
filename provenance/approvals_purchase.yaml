@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: approvals_purchase
+track: clean_room
+slice: 029-wave-e4-sign-approvals-hr-bridges
+spec_sha256: 0691e9364fbad369f95ed1be4f474f8f1775d320c7a18691cb56abe64c38ea17
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+verifier_session: 568d66c1-7cc6-4edd-b1cc-c0618069d59e
+overlap:
+  ratio: 0.0052
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated import and Odoo 20 framework boilerplate lines (model.md)
+      summary: 2 isolated boilerplate lines (2 matched / 382 eligible; ratio 0.0052 <= 0.05; longest_run 1; reduced from 36/380 = 0.0947 run 6 in R1 at 9178620 to 2/382 = 0.0052 run 1 in R2 at aa227e7; zero copied business logic)
+audit_log_sha256: 809f19aa634651927a4cdf4ac2b7a5bac32cf3321f169eaa6ef4d67cfb129c0b
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 719caa5f-a911-4a54-91b7-7f8868d9a9ca @ 1cce119; Verifiers R1 7fc605ef-ac32-490d-8318-63f8347099b3 @ a5591fb, R2 568d66c1-7cc6-4edd-b1cc-c0618069d59e @ 88925ab)"
+dates:
+  spec_approved: "2026-12-11"
+  implemented: "2026-12-11"
+  verified: "2026-12-11"
+approvals:
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave E4 029-wave-e4-sign-approvals-hr-bridges implementation authorized via Option A (2026-12-11 UTC); merge checkpoint approval PENDING (incl. 9 COMPATIBILITY_NAMES in tools/check_manifests.py, minimal base-addon hooks in sign/wizard/sign_send_request.py and documents_sign/models/sign_models.py, separate CI fix commit c455c1b6039cb4b3bea175862c4889af770ffed5 in timesheet_grid/models/ir_ui_menu.py, Open Question #1 deferring spreadsheet_dashboard_hr_appraisal to the Spreadsheet Dashboards wave, and Open Question #2 removing documents_hr_sign from documents_account excluded test list)"
+  - "verifier_r2: PASS — 17/17 acceptance scenarios (A1-A17: 11 backend, 3 ui, 3 visual), 0 rework, 26/26 comparison screens passed (01-20 desktop light 1600x900, 21-23 desktop dark 1600x900, 24-26 mobile touch 390x844 with 0px overflow, 0 .fa, 0 <?xml, 0 AI/IAP/itsme/emsigner/SMS-credit upsells, 0 JS/console/HTTP-415/500 errors); F1-F8 overlap resolved in R2 88925abb2ed73243a656a5e22703e1c6c03f364d at aa227e77fc70a31c915e9829459aa1637be6981a (review.md sha256 8dba20e54ef7e672114377da3440cc9707ab15d314432b115a7e265fb8f17cc4)"
+  - "odoo_tests: PASS — R1 dual fresh-DB full co-install auto-installs (v029_nodemo and v029_demo incl. parent apps, Wave E2 docs, and OCA HR/approval/payroll without naming any bridge): 9/9 Wave E4 bridges auto-installed with application=False, 0 deferred/excluded modules, 0 failed / 0 errors across 22 test classes (51 test methods) + documents_account (8 tests), 28/28 independent backend probes PASS, 46/46 active XML bridge views compiled via get_views(), 0 new-bridge warnings; R2 fresh-DB delta check (v029_r2_nodemo) 9/9 auto-installed, 46/46 views compiled, 0 failed / 0 errors of 14 tests + live Playwright smoke PASS with 0 errors"
