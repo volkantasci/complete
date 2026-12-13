@@ -443,6 +443,54 @@ class TestTimesheetGridBackend(TransactionCase):
         )
         self.assertLessEqual(len(carry), 5)
 
+    def test_08_load_menus_blacklist_regression(self):
+        assistant_group = self.env.ref("timesheet_grid.group_timesheet_assistant")
+        menu_assistant = self.env.ref("timesheet_grid.menu_timesheet_assistant")
+        ce_cfg = self.env.ref(
+            "hr_timesheet.hr_timesheet_menu_configuration", raise_if_not_found=False
+        )
+        uom_day = self.env.ref("uom.product_uom_day")
+        uom_hour = self.env.ref("uom.product_uom_hour")
+
+        user_assistant = self.env["res.users"].create(
+            {
+                "name": "TS Assistant User",
+                "login": "ts_assistant_user",
+                "email": "ts_assistant@example.com",
+                "group_ids": [
+                    Command.set([self.env.ref("base.group_user").id, assistant_group.id])
+                ],
+            }
+        )
+
+        # Clean calls: regular user (no assistant), assistant user, allowed_company_ids
+        # in context, and superuser env -- none may raise AttributeError/MissingError
+        for menu_env in (
+            self.env["ir.ui.menu"].with_user(self.user_emp),
+            self.env["ir.ui.menu"].with_user(user_assistant),
+            self.env["ir.ui.menu"].with_context(allowed_company_ids=(self.company.id,)),
+            self.env(su=True)["ir.ui.menu"],
+        ):
+            blacklist = menu_env._load_menus_blacklist()
+            self.assertIsInstance(blacklist, list)
+
+        # User without the assistant group: assistant menu is blacklisted (hours uom)
+        self.company.write({"timesheet_encode_uom_id": uom_hour.id})
+        blacklist = self.env["ir.ui.menu"].with_user(self.user_emp)._load_menus_blacklist()
+        self.assertIn(menu_assistant.id, blacklist)
+
+        # Assistant user but company encodes in days: assistant menu stays blacklisted
+        self.company.write({"timesheet_encode_uom_id": uom_day.id})
+        blacklist = self.env["ir.ui.menu"].with_user(user_assistant)._load_menus_blacklist()
+        self.assertIn(menu_assistant.id, blacklist)
+
+        # Assistant user + hours uom: assistant menu visible, CE Configuration menu hidden
+        self.company.write({"timesheet_encode_uom_id": uom_hour.id})
+        blacklist = self.env["ir.ui.menu"].with_user(user_assistant)._load_menus_blacklist()
+        self.assertNotIn(menu_assistant.id, blacklist)
+        if ce_cfg:
+            self.assertIn(ce_cfg.id, blacklist)
+
 
 @tagged("post_install", "-at_install")
 class TestTimesheetGridUI(HttpCase):

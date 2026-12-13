@@ -8,10 +8,23 @@ class IrUiMenu(models.Model):
 
     def _load_menus_blacklist(self):
         res = super()._load_menus_blacklist()
-        company = self.env.sudo().company
-        uom_day = self.env.ref("uom.product_uom_day", raise_if_not_found=False)
-        is_days = bool(uom_day and company.timesheet_encode_uom_id == uom_day)
-        has_assistant = self.env.user.has_group("timesheet_grid.group_timesheet_assistant")
+        env_su = self.env(su=True)
+        user_rec = env_su["res.users"].browse(self.env.uid).exists()
+
+        allowed = self.env.context.get("allowed_company_ids")
+        company = env_su["res.company"]
+        if allowed:
+            company = env_su["res.company"].browse(int(allowed[0])).exists()
+        elif user_rec:
+            company = user_rec.company_id.exists()
+        if not company:
+            company = env_su["res.company"].search([], limit=1)
+
+        has_assistant = bool(
+            user_rec and user_rec.has_group("timesheet_grid.group_timesheet_assistant")
+        )
+        uom_day = env_su.ref("uom.product_uom_day", raise_if_not_found=False)
+        is_days = bool(uom_day and company and company.timesheet_encode_uom_id == uom_day)
 
         if is_days or not has_assistant:
             for xid in (
