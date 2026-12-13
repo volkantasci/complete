@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_fiscal_category_manager,account.fiscal.category.manager,account.fiscal.category,account.group_account_manager,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_account_fiscal_category_readonly,account.fiscal.category.readonly,account.fiscal.category,account.group_account_readonly,r,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_account_fiscal_rate_manager,account.account.fiscal.rate.manager,account.account.fiscal.rate,account.group_account_manager,crud,"[('company_id', 'in', company_ids)]"
+access_account_fiscal_rate_readonly,account.account.fiscal.rate.readonly,account.account.fiscal.rate,account.group_account_readonly,r,"[('company_id', 'in', company_ids)]"

@@ -7,12 +7,18 @@
     "summary": "Consolidated financial statements, horizontal groups, CTA, and intercompany bills",
     "author": "Complete contributors",
     "license": "AGPL-3",
-    "depends": ["account", "mail", "account_accountant", "account_reports", "web_enterprise"],
+    "depends": [
+        "account",
+        "mail",
+        "account_accountant",
+        "account_reports",
+        "account_inter_company_rules",
+        "web_enterprise",
+    ],
     "data": [
         "data/consolidation_reports_data.xml",
         "report/consolidation_pdf_report.xml",
         "views/account_move_line_views.xml",
-        "views/res_config_settings_views.xml",
         "views/consolidation_menus.xml",
     ],
     "assets": {

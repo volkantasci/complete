@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_account_journal_form_inherit_iso20022" model="ir.ui.view">
+        <field name="name">account_iso20022.account.journal.form</field>
+        <field name="model">account.journal</field>
+        <field name="inherit_id" ref="account.view_account_journal_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='outbound_payment_method_line_ids']/list" position="inside">
+                <field name="is_sepa_ct_payment_method" column_invisible="1"/>
+                <field name="sepa_pain_version" optional="hide" readonly="not is_sepa_ct_payment_method"/>
+            </xpath>
+            <xpath expr="//group[@name='outgoing_payment']" position="inside">
+                <field name="has_iso20022_payment_method" invisible="1"/>
+                <group
+                    name="iso20022_credit_transfer"
+                    string="Credit Transfer"
+                    invisible="not has_iso20022_payment_method"
+                >
+                    <field name="iso20022_charge_bearer"/>
+                    <field name="iso20022_default_priority"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

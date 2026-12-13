@@ -143,4 +143,5 @@
     </record>
 
     <menuitem id="menu_batch_payment_sales" name="Batch Payments" action="action_batch_payment_in" parent="account.menu_finance_receivables" sequence="18" groups="account.group_account_readonly,account.group_account_invoice"/>
+    <menuitem id="menu_batch_payment_purchases" name="Batch Payments" action="action_batch_payment_out" parent="account.menu_finance_payables" sequence="21" groups="account.group_account_readonly,account.group_account_invoice"/>
 </odoo>

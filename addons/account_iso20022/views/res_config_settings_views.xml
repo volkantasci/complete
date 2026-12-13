@@ -1,0 +1,32 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">account_iso20022.res.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="sepa_payments" position="after">
+                <setting string="ISO20022 / SEPA Credit Transfers"
+                         help="Set the ISO20022 identification of your company.">
+                    <div class="content-group">
+                        <div class="row mt8">
+                            <label for="iso20022_initiating_party_name"
+                                   class="col-lg-4 o_light_label"/>
+                            <field name="iso20022_initiating_party_name"
+                                   class="col-lg-8"/>
+                        </div>
+                        <div class="row mt8">
+                            <label for="iso20022_orgid_id"
+                                   class="col-lg-4 o_light_label"/>
+                            <field name="iso20022_orgid_id" class="col-lg-4"/>
+                            <label for="iso20022_orgid_issr"
+                                   class="col-lg-2 o_light_label"/>
+                            <field name="iso20022_orgid_issr" class="col-lg-2"/>
+                        </div>
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

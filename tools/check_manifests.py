@@ -130,6 +130,12 @@ COMPATIBILITY_NAMES = frozenset({
     "hr_appraisal_skills",  # slice 029-wave-e4-sign-approvals-hr-bridges
     "hr_appraisal_survey",  # slice 029-wave-e4-sign-approvals-hr-bridges
     "base_automation_hr",  # slice 029-wave-e4-sign-approvals-hr-bridges
+    "account_iso20022",  # slice 030-wave-d2-account-core-engines
+    "account_3way_match",  # slice 030-wave-d2-account-core-engines
+    "account_inter_company_rules",  # slice 030-wave-d2-account-core-engines
+    "account_fiscal_categories",  # slice 030-wave-d2-account-core-engines
+    "account_transfer",  # slice 030-wave-d2-account-core-engines
+    "analytic_enterprise",  # slice 030-wave-d2-account-core-engines
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

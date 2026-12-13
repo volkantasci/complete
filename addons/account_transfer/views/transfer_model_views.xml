@@ -1,0 +1,130 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="generated_transfers_action" model="ir.actions.act_window">
+        <field name="name">Transfers</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_generated_transfer_search"/>
+        <field name="domain">[('transfer_model_id', '=', active_id)]</field>
+        <field name="context">{'default_transfer_model_id': active_id, 'search_default_transfer_model_id': active_id}</field>
+    </record>
+
+    <record id="view_account_transfer_model_list" model="ir.ui.view">
+        <field name="name">account.transfer.model.list</field>
+        <field name="model">account.transfer.model</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="journal_id"/>
+                <field name="frequency"/>
+                <field name="date_start"/>
+                <field name="date_stop"/>
+                <field name="total_percent"/>
+                <field name="move_ids_count" string="Transfers"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_account_transfer_model_form" model="ir.ui.view">
+        <field name="name">account.transfer.model.form</field>
+        <field name="model">account.transfer.model</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_perform_auto_transfer" type="object"
+                            string="Compute Transfer" class="btn-primary"
+                            invisible="state != 'in_progress'"/>
+                    <button name="action_enable" type="object"
+                            string="Enable" invisible="state != 'disabled'"/>
+                    <button name="action_disable" type="object"
+                            string="Disable" invisible="state != 'in_progress'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(generated_transfers_action)d" type="action"
+                                class="oe_stat_button">
+                            <field name="has_draft_moves" invisible="1"/>
+                            <field name="move_ids_count" widget="statinfo" string="Transfers"
+                                   invisible="has_draft_moves"/>
+                            <field name="move_ids_count" widget="statinfo" string="Transfers"
+                                   invisible="not has_draft_moves" class="text-info"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Description..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_stop"/>
+                            <field name="account_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="journal_id"/>
+                            <field name="frequency"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Conditions">
+                        <field name="conditions" nolabel="1" widget="domain"
+                               options="{'model': 'account.move.line'}"/>
+                    </group>
+                    <separator string="DESTINATION"/>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="account_id"/>
+                            <field name="percent"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_account_transfer_model_search" model="ir.ui.view">
+        <field name="name">account.transfer.model.search</field>
+        <field name="model">account.transfer.model</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="journal_id"/>
+                <filter name="in_progress" string="In Progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter name="disabled" string="Disabled" domain="[('state', '=', 'disabled')]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_by_journal" string="Journal" context="{'group_by': 'journal_id'}"/>
+                    <filter name="group_by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="transfer_model_action" model="ir.actions.act_window">
+        <field name="name">Transfers</field>
+        <field name="res_model">account.transfer.model</field>
+        <field name="path">transfers</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_account_transfer_model_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a new transfer model
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_auto_transfer"
+              name="Auto Transfer"
+              parent="account.account_transactions_menu"
+              sequence="30"
+              groups="account.group_account_user"
+              action="transfer_model_action"/>
+</odoo>

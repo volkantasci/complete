@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_account_transfer_model_readonly,account.transfer.model.readonly,account.transfer.model,account.group_account_readonly,r,"[('company_id', 'in', company_ids)]"
+access_account_transfer_model_manager,account.transfer.model.manager,account.transfer.model,account.group_account_manager,crud,"[('company_id', 'in', company_ids)]"
+access_account_transfer_model_invoice,account.transfer.model.invoice,account.transfer.model,account.group_account_invoice,cr,"[('company_id', 'in', company_ids)]"
+access_account_transfer_model_line_readonly,account.transfer.model.line.readonly,account.transfer.model.line,account.group_account_readonly,r,"[('transfer_model_id.company_id', 'in', company_ids)]"
+access_account_transfer_model_line_manager,account.transfer.model.line.manager,account.transfer.model.line,account.group_account_manager,crud,"[('transfer_model_id.company_id', 'in', company_ids)]"
+access_account_transfer_model_line_invoice,account.transfer.model.line.invoice,account.transfer.model.line,account.group_account_invoice,cr,"[('transfer_model_id.company_id', 'in', company_ids)]"

@@ -350,6 +350,10 @@ export class GridModel {
         };
     }
 
+    async resolveDateColumns(anchorIso, range, showWeekends) {
+        return buildDateColumns(anchorIso, range, showWeekends);
+    }
+
     async load({ domain = [], context = {}, groupBy = [], keepAnchor = true } = {}) {
         this.state.loading = true;
         this.state.domain = domain || [];
@@ -359,7 +363,7 @@ export class GridModel {
         }
 
         const range = this.activeRange;
-        const { startIso, endIso, columns, allColumns } = buildDateColumns(
+        const { startIso, endIso, columns, allColumns } = await this.resolveDateColumns(
             this.state.anchor,
             range,
             this.state.showWeekends

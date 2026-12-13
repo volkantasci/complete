@@ -1,0 +1,62 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">complete.res.config.settings.view.form.inter.company.rules</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='module_account_inter_company_rules']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//div[@id='inter_companies_rules']" position="replace">
+                <div
+                    id="inter_companies_rules"
+                    class="content-group mt-2"
+                    invisible="not module_account_inter_company_rules"
+                >
+                    <div class="mt-2">
+                        <field name="intercompany_generate_bills_refund" class="oe_inline"/>
+                        <label
+                            for="intercompany_generate_bills_refund"
+                            string="Create Vendor Bills"
+                            class="o_light_label"
+                        />
+                    </div>
+                    <div
+                        class="row mt-2 align-items-baseline"
+                        invisible="not intercompany_generate_bills_refund"
+                    >
+                        <label
+                            for="intercompany_purchase_journal_id"
+                            string="in Journal"
+                            class="col-lg-3 o_light_label"
+                        />
+                        <field
+                            name="intercompany_purchase_journal_id"
+                            class="col-lg-9"
+                            required="intercompany_generate_bills_refund"
+                            domain="[('type', '=', 'purchase'), ('company_id', '=', company_id)]"
+                            options="{'no_create_edit': True}"
+                        />
+                    </div>
+                    <div
+                        class="row mt-2 align-items-baseline"
+                        invisible="not intercompany_generate_bills_refund"
+                    >
+                        <label
+                            for="intercompany_document_state"
+                            string="Create as"
+                            class="col-lg-3 o_light_label"
+                        />
+                        <field
+                            name="intercompany_document_state"
+                            widget="radio"
+                            class="col-lg-9"
+                        />
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>
