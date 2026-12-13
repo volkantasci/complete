@@ -45,23 +45,58 @@ class CwmSyncCase(CwmHostCase):
     def tile_xmlids(self):
         return self.js(f"{TILES}.map((a) => a.dataset.menuXmlid)")
 
-    def _non_navbar_tile_xmlids(self):
-        excluded = {
-            'mrp_workorder.menu_mrp_workorder_root',
-            'stock_barcode.stock_barcode_menu',
-        }
+    def _fullscreen_root_menu_xmlids(self):
+        """XML-IDs of the root menus whose effective action is a fullscreen action.
+
+        ``ir.ui.menu.load_menus()`` builds the visible menus through
+        ``_visible_menu_ids()`` -> ``exists_actions()``, which computes an ``ir.model``
+        related field; while the headless browser hits the same database that computation
+        intermittently raises ``MissingError``. Reading ``ir_ui_menu`` and ``ir_model_data``
+        with plain read-only SQL reproduces the ``load_menus(False)`` root action
+        resolution -- a root uses its own action, or the action of its lowest
+        ``(sequence, id)`` active child when it has none -- without touching the cache.
+        """
         fs_refs = {
             f'{model},{rec_id}'
             for model in ('ir.actions.client', 'ir.actions.act_window')
             for rec_id in self.env[model].sudo().search([('target', '=', 'fullscreen')]).ids
         }
-        menu_tree = self.env['ir.ui.menu'].with_user(self.admin).load_menus(False)
-        for root_id in menu_tree['root']['children']:
-            node = menu_tree.get(root_id) or {}
-            ref = f"{node.get('actionModel')},{node.get('actionID')}"
-            if ref in fs_refs and node.get('xmlid'):
-                excluded.add(node['xmlid'])
-        return sorted(excluded)
+        if not fs_refs:
+            return set()
+        self.env.cr.execute(
+            "SELECT id, parent_id, COALESCE(sequence, 0), action"
+            " FROM ir_ui_menu WHERE active IS TRUE")
+        actions, children = {}, {}
+        for menu_id, parent_id, sequence, action in self.env.cr.fetchall():
+            actions[menu_id] = action
+            children.setdefault(parent_id, []).append((sequence, menu_id))
+        root_ids = set()
+        for _sequence, root_id in sorted(children.get(None, [])):
+            menu_id, seen = root_id, {root_id}
+            while actions.get(menu_id) is None:
+                nxt = next(
+                    (child for _seq, child in sorted(children.get(menu_id, []))
+                     if child not in seen), None)
+                if nxt is None:
+                    break
+                seen.add(nxt)
+                menu_id = nxt
+            if actions.get(menu_id) in fs_refs:
+                root_ids.add(root_id)
+        if not root_ids:
+            return set()
+        ids = ', '.join(str(int(rid)) for rid in sorted(root_ids))
+        self.env.cr.execute(
+            "SELECT module || '.' || name FROM ir_model_data"
+            f" WHERE model = 'ir.ui.menu' AND res_id IN ({ids})")
+        return {xmlid for (xmlid,) in self.env.cr.fetchall()}
+
+    def _non_navbar_tile_xmlids(self):
+        excluded = {
+            'mrp_workorder.menu_mrp_workorder_root',
+            'stock_barcode.stock_barcode_menu',
+        }
+        return sorted(excluded | self._fullscreen_root_menu_xmlids())
 
     def draggable_tile_xmlid(self):
         """Return the last visible tile inside the viewport that renders a standard navbar
