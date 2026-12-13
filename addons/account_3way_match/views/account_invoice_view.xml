@@ -1,26 +1,35 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="account_invoice_filter_inherit_account_3way_match" model="ir.ui.view">
-        <field name="name">account.view.account.bill.filter.form.inherit.account.3way.match</field>
+    <record model="ir.ui.view" id="account_invoice_filter_inherit_account_3way_match">
+        <field name="name" type="char">account.view.account.bill.filter.form.inherit.account.3way.match</field>
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_account_bill_filter"/>
         <field name="mode" eval="'primary'"/>
         <field name="arch" type="xml">
             <xpath expr="//filter[@name='late']" position="after">
                 <separator/>
-                <filter string="Bills To Validate" name="bills_to_validate"
-                        domain="[('state', '=', 'draft'), ('release_to_pay', '=', 'yes')]"/>
-                <filter string="Bills To Pay" name="bills_to_pay"
-                        domain="[('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')), ('release_to_pay', 'in', ('yes', 'exception'))]"/>
-                <filter string="Exceptions" name="exception"
-                        domain="[('release_to_pay', '=', 'exception')]"/>
+                <filter
+                    name="bills_to_validate"
+                    domain="[('state', '=', 'draft'), ('release_to_pay', '=', 'yes')]"
+                    string="Bills to Validate"
+                />
+                <filter
+                    name="bills_to_pay"
+                    domain="[('state', '=', 'posted'), ('payment_state', 'in', ('not_paid', 'partial')), ('release_to_pay', 'in', ('yes', 'exception'))]"
+                    string="Bills to Pay"
+                />
+                <filter
+                    name="exception"
+                    domain="[('release_to_pay', '=', 'exception')]"
+                    string="Bills in Exception"
+                />
             </xpath>
         </field>
     </record>
 
-    <record id="view_move_form_inherit_account_3way_match" model="ir.ui.view">
-        <field name="name">account.move.form.inherit.account.3way.match</field>
+    <record model="ir.ui.view" id="view_move_form_inherit_account_3way_match">
+        <field name="name" type="char">account.move.form.inherit.account.3way.match</field>
         <field name="model">account.move</field>
         <field name="inherit_id" ref="account.view_move_form"/>
         <field name="arch" type="xml">
@@ -33,20 +42,20 @@
                 <div class="d-flex align-items-center gap-2" invisible="move_type not in ('in_invoice', 'in_refund')">
                     <field name="release_to_pay" invisible="1" force_save="1"/>
                     <field name="release_to_pay_manual"/>
-                    <span class="fw-bold d-inline-flex align-items-center gap-1" invisible="not force_release_to_pay">
+                    <span class="d-inline-flex align-items-center gap-1 text-nowrap" invisible="not force_release_to_pay">
+                        <label for="force_release_to_pay" string="Force Status" class="fw-bold text-nowrap m-0"/>
                         <field name="force_release_to_pay"/>
-                        <label for="force_release_to_pay" string="Force Status" class="m-0"/>
                     </span>
                 </div>
             </xpath>
         </field>
     </record>
 
-    <record id="account.action_move_in_invoice_type" model="ir.actions.act_window">
+    <record model="ir.actions.act_window" id="account.action_move_in_invoice_type">
         <field name="search_view_id" ref="account_3way_match.account_invoice_filter_inherit_account_3way_match"/>
     </record>
 
-    <record id="account.action_move_in_refund_type" model="ir.actions.act_window">
+    <record model="ir.actions.act_window" id="account.action_move_in_refund_type">
         <field name="search_view_id" ref="account_3way_match.account_invoice_filter_inherit_account_3way_match"/>
     </record>
 </odoo>

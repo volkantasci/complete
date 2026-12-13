@@ -4,7 +4,7 @@
 import os
 import re
 import uuid
-from datetime import datetime
+from datetime import date
 
 from lxml import etree
 from odoo import _, api, fields, models
@@ -13,9 +13,14 @@ from odoo.exceptions import UserError
 from .account_payment_method import ISO20022_CODES
 from .iso20022_text import (
     clean_bic,
+    detect_structured_reference,
     epc_sanitize_text,
     is_swiss_qr_iban,
     normalize_iban,
+    sanitize_us_instr_id,
+    sanitize_ustrd,
+    split_street_and_number,
+    validate_bic_format,
 )
 
 PAIN_001_NS = {
@@ -23,12 +28,40 @@ PAIN_001_NS = {
     "pain.001.001.09": "urn:iso:std:iso:20022:tech:xsd:pain.001.001.09",
 }
 
+# Only the first available method of this ordered tuple is added to the
+# journal default outbound payment methods: the co-installed
+# account_payment_mode module returns every outbound method at once.
+ISO20022_METHOD_ORDER = (
+    "sepa_ct",
+    "iso20022_se",
+    "iso20022_ch",
+    "iso20022_us",
+    "iso20022",
+)
 
-def _iso_date(value):
+METHOD_XMLIDS = dict(
+    sepa_ct="account_iso20022.account_payment_method_sepa_ct",
+    iso20022_se="account_iso20022.account_payment_method_iso20022_se",
+    iso20022_ch="account_iso20022.account_payment_method_iso20022_ch",
+    iso20022_us="account_iso20022.account_payment_method_iso20022_us",
+    iso20022="account_iso20022.account_payment_method_iso20022",
+)
+
+UUID4_RE = re.compile(
+    r"^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$"
+)
+IBAN_RE = re.compile(r"^[A-Z]{2}[0-9]{2}[A-Z0-9]{1,30}$")
+
+
+def _iso_date(value: date | str | None) -> str:
     return value.strftime("%Y-%m-%d") if value else ""
 
 
-class AccountJournal(models.Model):
+def _is_uuid4(value: str | None) -> bool:
+    return bool(value) and bool(UUID4_RE.match(value or ""))
+
+
+class CompleteIso20022Journal(models.Model):
     _inherit = "account.journal"
 
     has_sepa_ct_payment_method = fields.Boolean(
@@ -39,14 +72,14 @@ class AccountJournal(models.Model):
     )
     iso20022_default_priority = fields.Selection(
         selection=[
-            ("NORM", "Normal"),
-            ("HIGH", "High"),
-            ("URGP", "Urgent"),
-            ("SVDA", "Very urgent"),
+            ("NORM", "NORM - Normal"),
+            ("HIGH", "HIGH - High"),
+            ("URGP", "URGP - Critical urgency"),
+            ("SVDA", "SVDA - Same day"),
         ],
         required=True,
         default="NORM",
-        string="Default ISO20022 Priority",
+        string="Default Priority",
     )
     iso20022_charge_bearer = fields.Selection(
         selection=[
@@ -56,11 +89,11 @@ class AccountJournal(models.Model):
             ("CRED", "Lender"),
         ],
         default="SHAR",
-        string="Default ISO20022 Charge Bearer",
+        string="ISO 20022 Charge Bearer",
     )
 
     @api.depends("outbound_payment_method_line_ids.code")
-    def _compute_has_iso20022_payment_methods(self):
+    def _compute_has_iso20022_payment_methods(self) -> None:
         ch_force = (
             self.env["ir.config_parameter"]
             .sudo()
@@ -78,201 +111,332 @@ class AccountJournal(models.Model):
 
     def _default_outbound_payment_methods(self):
         res = super()._default_outbound_payment_methods()
-        empty = self.env["account.payment.method"]
-        if self._is_payment_method_available("sepa_ct"):
-            sepa = self.env.ref(
-                "account_iso20022.account_payment_method_sepa_ct", raise_if_not_found=False
-            )
-            res |= sepa or empty
-        else:
-            for code, xmlid in (
-                ("iso20022_se", "account_iso20022.account_payment_method_iso20022_se"),
-                ("iso20022_ch", "account_iso20022.account_payment_method_iso20022_ch"),
-                ("iso20022_us", "account_iso20022.account_payment_method_iso20022_us"),
-                ("iso20022", "account_iso20022.account_payment_method_iso20022"),
-            ):
-                if self._is_payment_method_available(code):
-                    res |= self.env.ref(xmlid, raise_if_not_found=False) or empty
-                    break
+        # Strip every ISO 20022 code returned by super() (the co-installed
+        # account_payment_mode adds all of them indiscriminately) and only
+        # re-add the single first available method for this journal.
+        res = res.filtered(lambda method: method.code not in ISO20022_CODES)
+        for code in ISO20022_METHOD_ORDER:
+            if not self._is_payment_method_available(code):
+                continue
+            method = self.env.ref(METHOD_XMLIDS[code], raise_if_not_found=False)
+            if method:
+                res |= method
+            break
         return res
 
     # ------------------------------------------------------------------
     # Dashboard
     # ------------------------------------------------------------------
-    def _get_journal_dashboard_data_batched(self, journals):
-        res = super()._get_journal_dashboard_data_batched(journals)
+    def _get_sepa_ct_to_send_domain(self, journal) -> list:
+        return [
+            ("journal_id", "=", journal.id),
+            ("payment_type", "=", "outbound"),
+            ("state", "in", ("in_process", "paid")),
+            ("is_sent", "=", False),
+            ("is_matched", "=", False),
+            ("payment_method_line_id.code", "=", "sepa_ct"),
+        ]
+
+    def _get_journal_dashboard_data_batched(self) -> dict:
+        res = super()._get_journal_dashboard_data_batched()
         Payment = self.env["account.payment"]
-        for journal in journals:
-            key = None
-            for candidate in (journal.id, f"journal_{journal.id}"):
-                if candidate in res:
-                    key = candidate
-                    break
-            if key is None:
+        for journal in self:
+            data = res.get(journal.id)
+            if data is None:
                 continue
-            res[key]["num_sepa_ct_to_send"] = Payment.search_count([
-                ("journal_id", "=", journal.id),
-                ("payment_type", "=", "outbound"),
-                ("state", "=", "draft"),
-                ("payment_method_line_id.code", "=", "sepa_ct"),
-                ("move_id", "!=", False),
-            ])
+            data["num_sepa_ct_to_send"] = Payment.search_count(
+                self._get_sepa_ct_to_send_domain(journal)
+            )
         return res
 
-    def action_sepa_ct_to_send(self):
+    def action_sepa_ct_to_send(self) -> dict:
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id(
             "account.action_account_payments"
         )
-        domain = [
-            ("journal_id", "=", self.id),
-            ("payment_type", "=", "outbound"),
-            ("state", "=", "draft"),
-            ("payment_method_line_id.code", "=", "sepa_ct"),
-            ("move_id", "!=", False),
-        ]
-        if action.get("domain"):
-            action["domain"] = list(action["domain"]) + list(domain)
-        else:
-            action["domain"] = domain
+        action["domain"] = self._get_sepa_ct_to_send_domain(self)
+        action["views"] = [(False, "list"), (False, "form")]
         return action
 
     # ==================================================================
     # XML generator helpers
     # ==================================================================
     @api.model
-    def get_document_namespace(self, payment_method_code, pain_version=None):
-        pain_version = pain_version or payment_method_code
-        return PAIN_001_NS.get(
-            pain_version,
-            "urn:iso:std:iso:20022:tech:xsd:pain.001.001.09",
-        )
+    def get_document_namespace(
+        self, payment_method_code: str, pain_version: str | None = None
+    ) -> str:
+        version = str(pain_version or payment_method_code or "pain.001.001.09")
+        if payment_method_code == "iso20022_us" or version.startswith("pain.001.001.03"):
+            return PAIN_001_NS["pain.001.001.03"]
+        return PAIN_001_NS["pain.001.001.09"]
 
     @api.model
-    def _get_schema_location(self, payment_method_code, pain_version=None):
-        pain_version = pain_version or payment_method_code
-        if str(pain_version).startswith("pain.001.001.03"):
+    def _get_schema_location(
+        self, payment_method_code: str, pain_version: str | None = None
+    ) -> str:
+        version = str(pain_version or payment_method_code or "pain.001.001.09")
+        if payment_method_code == "iso20022_us" or version.startswith("pain.001.001.03"):
             filename = "pain.001.001.03.xsd"
         else:
             filename = "pain.001.001.09.xsd"
         return os.path.join(
             os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "schemas", filename,
+            "schemas",
+            filename,
         )
 
     @api.model
-    def _should_use_pain_09(self, payment_method_line):
+    def _get_bool_param(self, key: str, default: bool = False) -> bool:
+        """Return a boolean system parameter with an explicit default."""
+        value = self.env["ir.config_parameter"].sudo().get_str(key)
+        if value in ("", False, None):
+            return default
+        return value in ("True", "true", "1")
+
+    @api.model
+    def _should_use_pain_09(self, payment_method_line) -> bool:
         """Return True when the pain.001.001.09 flavour must be used."""
+        if not payment_method_line:
+            return True
         code = payment_method_line.code
-        if code.startswith("iso20022"):
-            return True
         pain_version = payment_method_line.sepa_pain_version or "pain.001.001.09"
-        if pain_version == "pain.001.001.03":
+        # United States payments always use pain.001.001.03.
+        if code == "iso20022_us":
             return False
-        force_pain_09 = self.env["ir.config_parameter"].sudo().get_str(
-            "account_iso20022.force_iso_20022_pain_09",
-        )
-        if force_pain_09 in ("True", "true", "1"):
-            return True
+        if code == "sepa_ct":
+            return pain_version == "pain.001.001.09"
+        if code in ("iso20022_ch", "iso20022_se"):
+            return not str(pain_version).startswith("pain.001.001.03")
+        if code == "iso20022":
+            if str(pain_version).startswith("pain.001.001.03"):
+                return False
+            force_pain_09 = self._get_bool_param(
+                "account_iso20022.force_iso_20022_pain_09", default=True
+            )
+            if force_pain_09:
+                return True
+            return pain_version == "pain.001.001.09"
         return pain_version == "pain.001.001.09"
 
     @api.model
-    def _get_CtrlSum(self, group_header, payments, currency):
+    def _get_CtrlSum(self, group_header, payments, currency=None) -> None:
         total = sum(payments.mapped("amount"))
         etree.SubElement(group_header, "CtrlSum").text = f"{total:.2f}"
 
     @api.model
-    def _get_InitgPty(self, group_header, company):
+    def _get_InitgPty(
+        self,
+        group_header,
+        company,
+        payment_method_code: str = "sepa_ct",
+        pain09: bool = True,
+        pain_version: str = "pain.001.001.09",
+    ):
         InitgPty = etree.SubElement(group_header, "InitgPty")
         name = company.iso20022_initiating_party_name
         if not name:
             name = epc_sanitize_text(company.partner_id.name or company.name, 70)
+        austrian = "austrian" in str(pain_version)
+        # Swedish profile: no <Nm>, identification only.
+        if payment_method_code == "iso20022_se" and not austrian:
+            if company.iso20022_orgid_id:
+                bic = company.partner_id.bank_ids[:1].bank_bic or ""
+                Id = etree.SubElement(InitgPty, "Id")
+                OrgId = etree.SubElement(Id, "OrgId")
+                Othr = etree.SubElement(OrgId, "Othr")
+                etree.SubElement(Othr, "Id").text = \
+                    company.iso20022_orgid_id[:35]
+                SchmeNm = etree.SubElement(Othr, "SchmeNm")
+                etree.SubElement(SchmeNm, "Cd").text = "BANK" if bic else "CUST"
+            return InitgPty
         etree.SubElement(InitgPty, "Nm").text = (name or "")[:70]
+        self._add_org_id_identification(
+            InitgPty, company, pain09, austrian=austrian
+        )
+        return InitgPty
 
     @api.model
-    def _get_PmtTpInf(self, pmt_inf, journal, payments, sct_generic=False):
+    def _add_org_id_identification(
+        self, parent, company, pain09: bool, austrian: bool = False
+    ):
+        """Append <Id><OrgId>...</OrgId></Id> following the XSD ordering."""
+        org_id = company.iso20022_orgid_id
+        lei = company.iso20022_lei if pain09 else False
+        if not org_id and not lei:
+            return
+        OrgId = etree.SubElement(etree.SubElement(parent, "Id"), "OrgId")
+        if lei:
+            # <LEI> comes before <Othr> in OrganisationIdentification29.
+            etree.SubElement(OrgId, "LEI").text = lei
+        if org_id:
+            Othr = etree.SubElement(OrgId, "Othr")
+            etree.SubElement(Othr, "Id").text = org_id[:35]
+            if not austrian and company.iso20022_orgid_issr:
+                etree.SubElement(Othr, "Issr").text = \
+                    company.iso20022_orgid_issr[:35]
+
+    @api.model
+    def _get_PmtTpInf(
+        self,
+        pmt_inf,
+        journal,
+        payments,
+        sct_generic: bool = False,
+        payment_method_code: str | None = None,
+        pain_version: str | None = None,
+    ):
         PmtTpInf = etree.SubElement(pmt_inf, "PmtTpInf")
-        self._get_SvcLvlText(PmtTpInf, journal, payments, sct_generic)
+        self._get_SvcLvlText(
+            PmtTpInf, journal, payments, sct_generic, payment_method_code
+        )
         return PmtTpInf
 
     @api.model
-    def _get_SvcLvlText(self, PmtTpInf, journal, payments, sct_generic=False):
+    def _get_svc_level_code(self, payments, sct_generic: bool, code: str) -> str:
         payment = payments[0]
-        code = payment.payment_method_line_id.code
-        SvcLvl = etree.SubElement(PmtTpInf, "SvcLvl")
-        force_sepa = self.env["ir.config_parameter"].sudo().get_str(
-            "iso20022_ch_force_sepa",
-        ) in ("True", "true", "1")
-        force_sepa_for_eur = self.env["ir.config_parameter"].sudo().get_str(
-            "account_iso20022.force_sepa_for_eur",
-        ) in ("True", "true", "1")
-        if sct_generic or code == "sepa_ct" or (
-            force_sepa_for_eur and payment.currency_id.name == "EUR"
-        ):
-            etree.SubElement(SvcLvl, "Cd").text = "SEPA"
-        elif code == "iso20022_se":
-            etree.SubElement(SvcLvl, "Prtry").text = "BGNR"
-        elif code == "iso20022_ch":
-            etree.SubElement(SvcLvl, "Prtry").text = "GTC" if force_sepa else "QRR"
-        elif code == "iso20022_us":
-            etree.SubElement(SvcLvl, "Prtry").text = "USABA"
-        else:
-            etree.SubElement(SvcLvl, "Cd").text = "SEPA"
+        priority = payment.iso20022_priority or "NORM"
+        ch_force_sepa = self._get_bool_param("iso20022_ch_force_sepa")
+        force_sepa_for_eur = self._get_bool_param(
+            "account_iso20022.force_sepa_for_eur"
+        )
+        is_eur = payment.currency_id.name == "EUR"
+        if sct_generic or code == "sepa_ct" or (force_sepa_for_eur and is_eur):
+            return "SEPA"
+        if code == "iso20022_ch":
+            if ch_force_sepa and is_eur:
+                return "SEPA"
+        return "URGP" if priority in ("HIGH", "URGP") else "NURG"
 
     @api.model
-    def _get_CtgyPurp(self, PmtTpInf, journal, payments):
+    def _get_SvcLvlText(
+        self,
+        PmtTpInf,
+        journal,
+        payments,
+        sct_generic: bool = False,
+        payment_method_code: str | None = None,
+    ):
+        code = payment_method_code or payments[0].payment_method_line_id.code
+        SvcLvl = etree.SubElement(PmtTpInf, "SvcLvl")
+        etree.SubElement(SvcLvl, "Cd").text = self._get_svc_level_code(
+            payments, sct_generic, code
+        )
+
+    @api.model
+    def _get_CtgyPurp(self, PmtTpInf, journal, payments) -> None:
         pass
 
     @api.model
-    def _get_LclInstrm(self, PmtTpInf, journal, payments):
+    def _get_LclInstrm(
+        self, PmtTpInf, journal, payments, payment_method_code: str | None = None
+    ):
+        code = payment_method_code or payments[0].payment_method_line_id.code
+        if code == "iso20022_us":
+            LclInstrm = etree.SubElement(PmtTpInf, "LclInstrm")
+            etree.SubElement(LclInstrm, "Cd").text = "CCD"
+            return
         local_code = self.env["ir.config_parameter"].sudo().get_str(
             "account_iso20022.local_instrument_code",
         )
         if local_code:
             LclInstrm = etree.SubElement(PmtTpInf, "LclInstrm")
-            etree.SubElement(LclInstrm, "Prtry").text = local_code
+            etree.SubElement(LclInstrm, "Prtry").text = local_code[:35]
+
+    @api.model
+    def _get_execution_date(self, payments) -> str:
+        today = fields.Date.context_today(self)
+        if payments:
+            return _iso_date(payments[0].date or today)
+        return _iso_date(today)
 
     @api.model
     def _get_ReqdExctnDt_content(self, pmt_inf, journal, payments, pain09):
         ReqdExctnDt = etree.SubElement(pmt_inf, "ReqdExctnDt")
-        date = (payments[0].date if payments else False) or fields.Date.context_today(self)
+        execution_date = self._get_execution_date(payments)
         if pain09:
-            # pain.001.001.09 wraps the date in a <Dt><Dt> structure.
-            Dt = etree.SubElement(ReqdExctnDt, "Dt")
-            etree.SubElement(Dt, "Dt").text = _iso_date(date)
+            # pain.001.001.09 wraps the date in a single <Dt> child.
+            etree.SubElement(ReqdExctnDt, "Dt").text = execution_date
         else:
-            ReqdExctnDt.text = _iso_date(date)
+            # pain.001.001.03 carries the ISO date as direct text.
+            ReqdExctnDt.text = execution_date
 
     @api.model
-    def _get_Dbtr(self, pmt_inf, journal, payments, pain09):
+    def _get_Dbtr(
+        self,
+        pmt_inf,
+        journal,
+        payments,
+        pain09,
+        payment_method_code: str | None = None,
+        pain_version: str | None = None,
+    ):
         Dbtr = etree.SubElement(pmt_inf, "Dbtr")
         company = journal.company_id
         partner = company.partner_id
+        code = payment_method_code or payments[0].payment_method_line_id.code
         etree.SubElement(Dbtr, "Nm").text = epc_sanitize_text(
             partner.name or company.name, 70
         )
-        Id = etree.SubElement(Dbtr, "Id")
-        if pain09 and company.iso20022_lei:
-            etree.SubElement(Id, "LEI").text = company.iso20022_lei
-        if company.iso20022_orgid_id:
+        # XSD order inside PartyIdentification: Nm, PstlAdr, Id.
+        self._get_PstlAdr(Dbtr, partner, pain09)
+        if code == "iso20022_ch":
+            # Swiss profile: the debtor is identified by its account only.
+            return Dbtr
+        if code == "iso20022_us":
+            Id = etree.SubElement(Dbtr, "Id")
             OrgId = etree.SubElement(Id, "OrgId")
             Othr = etree.SubElement(OrgId, "Othr")
-            etree.SubElement(Othr, "Id").text = company.iso20022_orgid_id
-            if company.iso20022_orgid_issr:
-                etree.SubElement(Othr, "Issr").text = company.iso20022_orgid_issr
-        self._get_PstlAdr(Dbtr, partner)
+            ident = (
+                company.iso20022_orgid_id
+                or company.vat
+                or (company.name or "")
+            )[:35]
+            etree.SubElement(Othr, "Id").text = ident or "NOTPROVIDED"
+            SchmeNm = etree.SubElement(Othr, "SchmeNm")
+            etree.SubElement(SchmeNm, "Cd").text = "CHID"
+            return Dbtr
+        austrian = "austrian" in str(pain_version or "")
+        self._add_org_id_identification(Dbtr, company, pain09, austrian)
         return Dbtr
 
     @api.model
-    def _get_DbtrAcct(self, Dbtr, journal, payments, pain09):
-        # DbtrAcct is a PmtInf level element, sibling of Dbtr.
-        DbtrAcct = etree.SubElement(Dbtr.getparent(), "DbtrAcct")
+    def _get_account_identification(self, parent, account_number: str, iban: bool):
+        """Append <Id> with either <IBAN> or <Othr><Id>...</Id></Othr>."""
+        Id = etree.SubElement(parent, "Id")
+        number = normalize_iban(account_number or "")
+        if (iban or IBAN_RE.match(number)) and len(number) <= 34:
+            etree.SubElement(Id, "IBAN").text = number
+            return Id
+        etree.SubElement(etree.SubElement(Id, "Othr"), "Id").text = (
+            (account_number or "").replace(" ", "").upper()[:34] or "NOTPROVIDED"
+        )
+        return Id
+
+    @api.model
+    def _get_DbtrAcct(self, pmt_inf, journal, payments, pain09):
+        DbtrAcct = etree.SubElement(pmt_inf, "DbtrAcct")
         self._get_DbtrAcctOthr(DbtrAcct, journal.bank_account_id, pain09)
 
     @api.model
     def _get_DbtrAcctOthr(self, DbtrAcct, bank_account, pain09):
-        IBAN = etree.SubElement(DbtrAcct, "IBAN")
-        IBAN.text = normalize_iban(bank_account.account_number)
+        self._get_account_identification(
+            DbtrAcct,
+            bank_account.account_number,
+            bank_account.account_type == "iban",
+        )
+
+    @api.model
+    def _get_DbtrAgt(self, pmt_inf, journal, pain09):
+        DbtrAgt = etree.SubElement(pmt_inf, "DbtrAgt")
+        FinInstnId = etree.SubElement(DbtrAgt, "FinInstnId")
+        bank_account = journal.bank_account_id
+        bic = self._get_cleaned_bic_code(bank_account.bank_bic)
+        if bic:
+            etree.SubElement(FinInstnId, self._get_bic_tag(pain09)).text = bic
+        else:
+            # DbtrAgt is mandatory: fall back on NOTPROVIDED.
+            Othr = etree.SubElement(FinInstnId, "Othr")
+            etree.SubElement(Othr, "Id").text = "NOTPROVIDED"
 
     @api.model
     def _get_ChrgBr(self, pmt_inf, payments):
@@ -280,151 +444,305 @@ class AccountJournal(models.Model):
         etree.SubElement(pmt_inf, "ChrgBr").text = bearer
 
     @api.model
-    def _get_CdtTrfTxInf(self, pmt_inf, payment, journal, pain09,
-                         sct_generic=False):
-        """Append the transaction level elements of a payment."""
-        if pain09:
-            UETR = etree.SubElement(pmt_inf, "UETR")
-            uetr = payment.iso20022_uetr or payment.transaction_uuid
-            if not uetr or len(uetr.replace("-", "")) != 32:
+    def _get_PmtId(self, parent, payment, payment_method_code, pain09):
+        PmtId = etree.SubElement(parent, "PmtId")
+        instr_id = (payment.name or "")[:35]
+        if payment_method_code == "iso20022_us":
+            instr_id = sanitize_us_instr_id(instr_id)
+        if instr_id:
+            etree.SubElement(PmtId, "InstrId").text = instr_id
+        end_to_end = (payment.name or "")[:35]
+        etree.SubElement(PmtId, "EndToEndId").text = end_to_end or "NOTPROVIDED"
+        # <UETR> only exists in the pain.001.001.09 XSD.
+        if pain09 and payment_method_code == "iso20022":
+            uetr = payment.iso20022_uetr or ""
+            if not _is_uuid4(uetr):
                 uetr = str(uuid.uuid4())
-                payment.write({"iso20022_uetr": uetr})
-            UETR.text = uetr
-        bank_account = payment.partner_bank_id
-        if not self._skip_CdtrAgt(bank_account, pain09):
-            CdtrAgt = etree.SubElement(pmt_inf, "CdtrAgt")
-            FinInstnId = self._get_FinInstnId(CdtrAgt, bank_account, pain09)
-            self._get_ClrSysMmbId(
-                FinInstnId, bank_account, payment.payment_method_line_id.code
-            )
-        Cdtr = etree.SubElement(pmt_inf, "Cdtr")
-        creditor_partner = payment.partner_id.commercial_partner_id
-        etree.SubElement(Cdtr, "Nm").text = epc_sanitize_text(
-            creditor_partner.name, 70
-        )
-        self._get_PstlAdr(Cdtr, creditor_partner)
-        CdtrAcct = etree.SubElement(pmt_inf, "CdtrAcct")
-        self._get_CdtrAcct(CdtrAcct, bank_account, pain09)
-        # Structured remittance (Belgian / SCOR third party beneficiary).
-        strd = self.get_strd_tree(payment)
-        if strd is not False:
-            RmtInf = etree.SubElement(pmt_inf, "RmtInf")
-            RmtInf.append(strd)
-        else:
-            self._get_RmtInf(pmt_inf, payment)
-        return pmt_inf
+            etree.SubElement(PmtId, "UETR").text = uetr
+        elif pain09 and _is_uuid4(payment.iso20022_uetr):
+            etree.SubElement(PmtId, "UETR").text = payment.iso20022_uetr
+        return PmtId
 
     @api.model
-    def _get_CdtrAgt(self, pmt_inf, bank_account, pain09):
+    def _get_Amt(self, parent, payment):
+        Amt = etree.SubElement(parent, "Amt")
+        InstdAmt = etree.SubElement(Amt, "InstdAmt")
+        InstdAmt.set("Ccy", payment.currency_id.name or "EUR")
+        InstdAmt.text = f"{payment.amount:.2f}"
+
+    @api.model
+    def _get_CdtTrfTxInf(
+        self,
+        pmt_inf,
+        payment,
+        journal,
+        pain09,
+        sct_generic: bool = False,
+        payment_method_code: str | None = None,
+        pain_version: str | None = None,
+        uniform_bearer: bool = True,
+    ):
+        """Append one <CdtTrfTxInf> transaction element for a payment."""
+        code = payment_method_code or payment.payment_method_line_id.code
+        version = str(pain_version or "")
+        bank_account = payment.partner_bank_id
+        tx_inf = etree.SubElement(pmt_inf, "CdtTrfTxInf")
+        self._get_PmtId(tx_inf, payment, code, pain09)
+        self._get_Amt(tx_inf, payment)
+        if not uniform_bearer:
+            etree.SubElement(tx_inf, "ChrgBr").text = (
+                payment.iso20022_charge_bearer or "SLEV"
+            )
+        self._get_CdtrAgt(
+            tx_inf, bank_account, pain09, code, version, payment
+        )
+        Cdtr = etree.SubElement(tx_inf, "Cdtr")
+        creditor_partner = self._get_creditor_partner(payment)
+        etree.SubElement(Cdtr, "Nm").text = epc_sanitize_text(
+            creditor_partner.name or "", 70
+        )
+        self._get_PstlAdr(Cdtr, creditor_partner, pain09)
+        CdtrAcct = etree.SubElement(tx_inf, "CdtrAcct")
+        self._get_CdtrAcct(CdtrAcct, bank_account, pain09)
+        self._get_RmtInf(tx_inf, payment, code)
+        return tx_inf
+
+    @api.model
+    def _get_creditor_partner(self, payment):
+        """Third party beneficiary payments bill a different creditor."""
+        bank_account = payment.partner_bank_id
+        if bank_account and bank_account.is_third_party:
+            beneficiary = bank_account.third_party_beneficiary_id
+            if beneficiary:
+                return beneficiary
+        return payment.partner_id.commercial_partner_id
+
+    @api.model
+    def _get_CdtrAgt(
+        self,
+        pmt_inf,
+        bank_account,
+        pain09,
+        payment_method_code: str = "sepa_ct",
+        pain_version: str = "",
+        payment=None,
+    ):
+        """Emit <CdtrAgt> following the regional rules."""
+        if not self._should_emit_CdtrAgt(
+            bank_account, pain09, payment_method_code, pain_version, payment
+        ):
+            return None
         CdtrAgt = etree.SubElement(pmt_inf, "CdtrAgt")
-        self._get_FinInstnId(CdtrAgt, bank_account, pain09)
+        FinInstnId = etree.SubElement(CdtrAgt, "FinInstnId")
+        self._get_FinInstnId(
+            FinInstnId, bank_account, pain09, payment_method_code, payment,
+            pain_version,
+        )
         return CdtrAgt
 
     @api.model
-    def _skip_CdtrAgt(self, bank_account, pain09):
-        """pain.001.001.09 allows omitting CdtrAgt when no BIC is known."""
-        return pain09 and not (bank_account.bank_bic or "").strip()
-
-    @api.model
-    def _get_FinInstnId(self, parent, bank_account, pain09):
-        FinInstnId = etree.SubElement(parent, "FinInstnId")
-        bic = self._get_cleaned_bic_code(bank_account.bank_bic)
+    def _should_emit_CdtrAgt(
+        self, bank_account, pain09, payment_method_code, pain_version, payment=None
+    ) -> bool:
+        bic = (bank_account.bank_bic or "").strip()
+        clearing = (bank_account.clearing_number or "").strip()
+        if self._is_german_profile(pain_version) or \
+                payment_method_code == "iso20022_us":
+            return True
+        if payment_method_code == "iso20022_ch":
+            return bool(bic or clearing)
+        # SEPA / generic ISO 20022: only when the BIC (or LEI) is known.
         if bic:
-            etree.SubElement(FinInstnId, self._get_bic_tag(pain09)).text = bic
-        return FinInstnId
+            return True
+        if pain09 and payment:
+            creditor = self._get_creditor_partner(payment)
+            return bool(getattr(creditor, "iso20022_lei", False))
+        return False
 
     @api.model
-    def _get_ClrSysMmbId(self, parent, bank_account, payment_method_code):
-        clearing = bank_account.clearing_number or ""
-        if not clearing:
-            return
+    def _is_german_profile(self, pain_version) -> bool:
+        return "pain.001.001.03.de" in str(pain_version or "")
+
+    @api.model
+    def _skip_CdtrAgt(self, bank_account, pain09, payment_method_code="sepa_ct"):
+        return not self._should_emit_CdtrAgt(
+            bank_account, pain09, payment_method_code, ""
+        )
+
+    @api.model
+    def _get_FinInstnId(
+        self, parent, bank_account, pain09, payment_method_code="sepa_ct",
+        payment=None, pain_version="",
+    ):
+        """Populate an already created <FinInstnId> element."""
+        bic = self._get_cleaned_bic_code(bank_account.bank_bic)
+        german = self._is_german_profile(pain_version)
+        if bic:
+            etree.SubElement(parent, self._get_bic_tag(pain09)).text = bic
+        clearing = (bank_account.clearing_number or "").strip()
+        if payment_method_code == "iso20022_us" and clearing:
+            self._get_ClrSysMmbId(parent, clearing, "USABA")
+        elif payment_method_code == "iso20022_ch" and not bic and clearing:
+            # A Swiss BIC excludes the clearing system member id.
+            self._get_ClrSysMmbId(parent, clearing, "CHBCC")
+        if pain09 and payment:
+            lei = getattr(
+                self._get_creditor_partner(payment), "iso20022_lei", False
+            )
+            if lei:
+                # <LEI> sits strictly after <ClrSysMmbId> and before <PstlAdr>/<Othr>.
+                etree.SubElement(parent, "LEI").text = lei
         if payment_method_code == "iso20022_us":
-            ClrSysMmbId = etree.SubElement(parent, "ClrSysMmbId")
-            etree.SubElement(ClrSysMmbId, "ClrSysId").text = "USABA"
-            etree.SubElement(ClrSysMmbId, "MmbId").text = clearing
-        elif payment_method_code == "iso20022_se":
-            ClrSysMmbId = etree.SubElement(parent, "ClrSysMmbId")
-            Prtry = etree.SubElement(ClrSysMmbId, "Prtry")
-            etree.SubElement(Prtry, "Cd").text = "BGNR"
-            etree.SubElement(Prtry, "Id").text = clearing
-        elif payment_method_code == "iso20022_ch":
-            ClrSysMmbId = etree.SubElement(parent, "ClrSysMmbId")
-            Prtry = etree.SubElement(ClrSysMmbId, "Prtry")
-            etree.SubElement(Prtry, "Cd").text = "ISO"
-            etree.SubElement(Prtry, "Id").text = clearing
+            country = self._get_country_code(
+                bank_account.partner_id or (payment and payment.partner_id)
+            )
+            if country:
+                PstlAdr = etree.SubElement(parent, "PstlAdr")
+                etree.SubElement(PstlAdr, "Ctry").text = country
+        elif german and not bic:
+            Othr = etree.SubElement(parent, "Othr")
+            etree.SubElement(Othr, "Id").text = "NOTPROVIDED"
+        return parent
+
+    @api.model
+    def _get_ClrSysMmbId(self, parent, clearing: str, code: str):
+        ClrSysMmbId = etree.SubElement(parent, "ClrSysMmbId")
+        ClrSysId = etree.SubElement(ClrSysMmbId, "ClrSysId")
+        etree.SubElement(ClrSysId, "Cd").text = code[:5]
+        etree.SubElement(ClrSysMmbId, "MmbId").text = clearing[:35]
 
     @api.model
     def _get_CdtrAcct(self, CdtrAcct, bank_account, pain09):
-        self._get_CdtrAcctIdOthr(CdtrAcct, bank_account, pain09)
+        self._get_account_identification(
+            CdtrAcct,
+            bank_account.account_number,
+            bank_account.account_type == "iban",
+        )
 
     @api.model
     def _get_CdtrAcctIdOthr(self, CdtrAcct, bank_account, pain09):
-        IBAN = etree.SubElement(CdtrAcct, "IBAN")
-        IBAN.text = normalize_iban(bank_account.account_number)
+        self._get_CdtrAcct(CdtrAcct, bank_account, pain09)
 
     @api.model
-    def _get_RmtInf(self, pmt_inf, payment):
+    def _get_RmtInf(self, pmt_inf, payment, payment_method_code="sepa_ct"):
         RmtInf = etree.SubElement(pmt_inf, "RmtInf")
-        self._get_RmtInf_content(RmtInf, payment)
+        # Structured remittance (Belgian structured mod 97, QR-IBAN, RF, ...).
+        strd = self.get_strd_tree(payment)
+        if strd is not False and strd is not None:
+            RmtInf.append(strd)
+            return RmtInf
+        text = sanitize_ustrd(
+            payment.memo or payment.name or "",
+            is_us=(payment_method_code == "iso20022_us"),
+        )
+        if not text:
+            # <RmtInf> is optional: never emit an empty <Ustrd>.
+            pmt_inf.remove(RmtInf)
+            return None
+        self._get_RmtInf_content(RmtInf, payment, payment_method_code)
+        return RmtInf
 
     @api.model
-    def _get_RmtInf_content(self, RmtInf, payment):
+    def _get_RmtInf_content(self, RmtInf, payment, payment_method_code="sepa_ct"):
         ref = payment.memo or payment.name or ""
-        etree.SubElement(RmtInf, "Ustrd").text = \
-            epc_sanitize_text(ref, 140)[:140]
+        text = sanitize_ustrd(
+            ref, is_us=(payment_method_code == "iso20022_us")
+        )
+        etree.SubElement(RmtInf, "Ustrd").text = text or " "
 
     @api.model
     def get_strd_tree(self, payment):
-        """Return a structured remittance <Strd> tree or False.
-
-        Used for Belgian third party beneficiary payments.
-        """
+        """Return a structured remittance <Strd> tree or False."""
         bank_account = payment.partner_bank_id
-        if (not bank_account.is_third_party
-                or not bank_account.third_party_beneficiary_id):
+        creditor_iban = normalize_iban(
+            bank_account.account_number if bank_account else ""
+        )
+        info = detect_structured_reference(payment.memo or "", creditor_iban)
+        if not info:
             return False
         Strd = etree.Element("Strd")
-        RfrdDocInf = etree.SubElement(Strd, "RfrdDocInf")
-        Tp = etree.SubElement(RfrdDocInf, "Tp")
-        etree.SubElement(Tp, "Prtry").text = "SCOR"
-        RmtInf = etree.SubElement(Strd, "RmtInf")
-        beneficiary = bank_account.third_party_beneficiary_id
-        etree.SubElement(RmtInf, "Ustrd").text = epc_sanitize_text(
-            "Third party beneficiary: %s" % (beneficiary.name or ""), 140
-        )[:140]
+        CdtrRefInf = etree.SubElement(Strd, "CdtrRefInf")
+        Tp = etree.SubElement(CdtrRefInf, "Tp")
+        CdOrPrtry = etree.SubElement(Tp, "CdOrPrtry")
+        if info.get("cd"):
+            etree.SubElement(CdOrPrtry, "Cd").text = info["cd"][:35]
+        else:
+            etree.SubElement(CdOrPrtry, "Prtry").text = info["prtry"][:35]
+        if info.get("issr"):
+            etree.SubElement(Tp, "Issr").text = info["issr"][:35]
+        etree.SubElement(CdtrRefInf, "Ref").text = info["ref"][:35]
         return Strd
 
     @api.model
-    def _get_PstlAdr(self, parent, partner):
+    def _get_country_code(self, partner) -> str:
+        code = (getattr(partner, "country_id", None) and partner.country_id.code) or ""
+        code = code.upper()
+        if code == "XI":
+            # Northern Ireland is reported as GB in ISO 20022.
+            return "GB"
+        return code if len(code) == 2 else ""
+
+    @api.model
+    def _get_PstlAdr(self, parent, partner, pain09: bool = True):
         PstlAdr = etree.SubElement(parent, "PstlAdr")
-        self.get_postal_address(PstlAdr, partner)
+        self.get_postal_address(PstlAdr, partner, pain09)
+        if not len(PstlAdr):
+            parent.remove(PstlAdr)
+            return None
         return PstlAdr
 
     @api.model
-    def get_postal_address(self, PstlAdr, partner):
-        if partner.country_id:
-            etree.SubElement(PstlAdr, "Ctry").text = partner.country_id.code
-        if partner.zip:
-            etree.SubElement(PstlAdr, "PstCd").text = partner.zip[:35]
-        if partner.city:
-            etree.SubElement(PstlAdr, "TwnNm").text = epc_sanitize_text(
-                partner.city, 35
-            )
-        if partner.street:
-            etree.SubElement(PstlAdr, "StrtNm").text = epc_sanitize_text(
-                partner.street, 70
-            )
-            etree.SubElement(PstlAdr, "AdrLine").text = epc_sanitize_text(
-                partner.street, 70
-            )
+    def get_postal_address(self, PstlAdr, partner, pain09: bool = True):
+        if pain09:
+            # Structured address only: StrtNm, BldgNb, PstCd, TwnNm, Ctry.
+            street, number = split_street_and_number(partner.street or "")
+            if street:
+                etree.SubElement(PstlAdr, "StrtNm").text = street
+            if number:
+                etree.SubElement(PstlAdr, "BldgNb").text = number
+            if partner.zip:
+                etree.SubElement(PstlAdr, "PstCd").text = partner.zip[:16]
+            if partner.city:
+                etree.SubElement(PstlAdr, "TwnNm").text = epc_sanitize_text(
+                    partner.city, 35
+                )
+            country = self._get_country_code(partner)
+            if country:
+                etree.SubElement(PstlAdr, "Ctry").text = country
+            return
+        # Unstructured address: Ctry then 1 or 2 free address lines.
+        country = self._get_country_code(partner)
+        if country:
+            etree.SubElement(PstlAdr, "Ctry").text = country
+        lines = []
+        street = epc_sanitize_text(partner.street or "", 70)
+        if street:
+            lines.append(street)
+        city_line = " ".join(part for part in (partner.zip, partner.city) if part)
+        if city_line:
+            lines.append(epc_sanitize_text(city_line, 70))
+        for line in lines[:2]:
+            if line.strip():
+                etree.SubElement(PstlAdr, "AdrLine").text = line.strip()[:70]
 
     @api.model
-    def _get_cleaned_bic_code(self, bic):
-        return clean_bic(bic)
+    def _get_cleaned_bic_code(self, bic: str | bool) -> str:
+        cleaned = clean_bic(bic)
+        if not cleaned:
+            return ""
+        try:
+            validate_bic_format(bic)
+        except ValueError as error:
+            raise UserError(_(
+                "Invalid BIC code '%s'. A valid BIC must have 8 or 11 "
+                "characters.",
+                bic,
+            )) from error
+        return cleaned
 
     @api.model
     def _get_regex_for_bic_code(self):
-        return re.compile(r"^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$")
+        return re.compile(r"^[A-Z0-9]{4}[A-Z]{2}[A-Z0-9]{2}([A-Z0-9]{3})?$")
 
     @api.model
     def _get_bic_tag(self, pain09):
@@ -456,6 +774,25 @@ class AccountJournal(models.Model):
         )
 
     @api.model
+    def _group_payments(self, payments) -> list:
+        """Group payments into <PmtInf> blocks (deterministic order)."""
+        today = fields.Date.context_today(self)
+        groups: dict = {}
+        keys: list = []
+        for payment in payments:
+            key = (
+                max(payment.date or today, today),
+                payment.currency_id.id,
+                payment.iso20022_priority or "NORM",
+                payment.payment_method_line_id.code == "sepa_ct",
+            )
+            if key not in groups:
+                groups[key] = self.env["account.payment"]
+                keys.append(key)
+            groups[key] |= payment
+        return [groups[key] for key in keys]
+
+    @api.model
     def create_iso20022_credit_transfer_content(
         self, payments, payment_method_code, batch_booking=False,
         sct_generic=False,
@@ -467,8 +804,17 @@ class AccountJournal(models.Model):
         journal = payments[0].journal_id
         company = journal.company_id
         payment_method_line = payments[0].payment_method_line_id
+        code = payment_method_line.code or payment_method_code
         pain09 = self._should_use_pain_09(payment_method_line)
-        pain_version = "pain.001.001.09" if pain09 else "pain.001.001.03"
+        if pain09:
+            pain_version = "pain.001.001.09"
+        else:
+            raw_ver = str(payment_method_line.sepa_pain_version or "")
+            pain_version = (
+                raw_ver
+                if raw_ver.startswith("pain.001.001.03")
+                else "pain.001.001.03"
+            )
         namespace = self.get_document_namespace(payment_method_code, pain_version)
 
         Document = etree.Element("Document", nsmap={None: namespace})
@@ -476,31 +822,84 @@ class AccountJournal(models.Model):
 
         # ---------------- Group header ----------------
         GrpHdr = etree.SubElement(CstmrCdtTrfInitn, "GrpHdr")
-        etree.SubElement(GrpHdr, "MsgId").text = str(uuid.uuid4())
-        etree.SubElement(GrpHdr, "CreDtTm").text = datetime.utcnow().strftime(
-            "%Y-%m-%dT%H:%M:%S"
-        )
+        # Max35Text: uuid4().hex is 32 chars (a hyphenated uuid is 36!).
+        etree.SubElement(GrpHdr, "MsgId").text = uuid.uuid4().hex
+        etree.SubElement(GrpHdr, "CreDtTm").text = \
+            fields.Datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
         etree.SubElement(GrpHdr, "NbOfTxs").text = str(len(payments))
         self._get_CtrlSum(GrpHdr, payments, payments[0].currency_id)
-        if batch_booking:
-            etree.SubElement(GrpHdr, "BtchBookg").text = "true"
-        self._get_InitgPty(GrpHdr, company)
+        self._get_InitgPty(
+            GrpHdr, company, code, pain09, pain_version
+        )
 
         # ---------------- Payment information ----------------
-        for payment in payments:
-            PmtInf = etree.SubElement(CstmrCdtTrfInitn, "PmtInf")
-            etree.SubElement(PmtInf, "PmtInfId").text = \
-                "PMT-%s" % (payment.name or payment.id)
-            PmtTpInf = self._get_PmtTpInf(PmtInf, journal, payments, sct_generic)
-            self._get_LclInstrm(PmtTpInf, journal, payments)
-            self._get_ReqdExctnDt_content(PmtInf, journal, payments, pain09)
-            Dbtr = self._get_Dbtr(PmtInf, journal, payments, pain09)
-            self._get_DbtrAcct(Dbtr, journal, payments, pain09)
-            self._get_ChrgBr(PmtInf, payments)
-            self._get_CdtTrfTxInf(
-                PmtInf, payment, journal, pain09, sct_generic=sct_generic,
+        for index, group in enumerate(self._group_payments(payments), start=1):
+            self._get_PmtInf(
+                CstmrCdtTrfInitn,
+                group,
+                journal,
+                payment_method_code,
+                batch_booking,
+                sct_generic,
+                pain09,
+                pain_version,
+                index,
             )
         return Document
+
+    @api.model
+    def _get_PmtInf(
+        self,
+        parent,
+        payments,
+        journal,
+        payment_method_code: str,
+        batch_booking: bool = False,
+        sct_generic: bool = False,
+        pain09: bool = True,
+        pain_version: str = "pain.001.001.09",
+        index: int = 1,
+    ):
+        """Append one <PmtInf> block with all its <CdtTrfTxInf> children."""
+        code = payments[0].payment_method_line_id.code or payment_method_code
+        PmtInf = etree.SubElement(parent, "PmtInf")
+        etree.SubElement(PmtInf, "PmtInfId").text = f"PMT-{index:04d}-{uuid.uuid4().hex[:12]}"[:35]
+        etree.SubElement(PmtInf, "PmtMtd").text = "TRF"
+        # BtchBookg belongs to PmtInf (never to GrpHdr).
+        etree.SubElement(PmtInf, "BtchBookg").text = (
+            "true" if batch_booking else "false"
+        )
+        etree.SubElement(PmtInf, "NbOfTxs").text = str(len(payments))
+        etree.SubElement(
+            PmtInf, "CtrlSum"
+        ).text = f"{sum(payments.mapped('amount')):.2f}"
+        PmtTpInf = self._get_PmtTpInf(
+            PmtInf, journal, payments, sct_generic, code, pain_version
+        )
+        self._get_LclInstrm(PmtTpInf, journal, payments, code)
+        self._get_ReqdExctnDt_content(PmtInf, journal, payments, pain09)
+        self._get_Dbtr(PmtInf, journal, payments, pain09, code, pain_version)
+        self._get_DbtrAcct(PmtInf, journal, payments, pain09)
+        self._get_DbtrAgt(PmtInf, journal, pain09)
+        bearers = {
+            payment.iso20022_charge_bearer or "SLEV"
+            for payment in payments
+        }
+        uniform_bearer = len(bearers) <= 1
+        if uniform_bearer:
+            etree.SubElement(PmtInf, "ChrgBr").text = next(iter(bearers))
+        for payment in payments:
+            self._get_CdtTrfTxInf(
+                PmtInf,
+                payment,
+                journal,
+                pain09,
+                sct_generic=sct_generic,
+                payment_method_code=code,
+                pain_version=pain_version,
+                uniform_bearer=uniform_bearer,
+            )
+        return PmtInf
 
     @api.model
     def validate_iso20022_xml(self, xml_bytes, payment_method_code,

@@ -4,18 +4,18 @@
     <!-- ================================================================== -->
     <!-- Analytic Reporting grid view                                       -->
     <!-- ================================================================== -->
-    <record id="account_analytic_line_report_view_grid" model="ir.ui.view">
-        <field name="name">account.analytic.line.report.grid</field>
+    <record model="ir.ui.view" id="account_analytic_line_report_view_grid">
+        <field type="char" name="name">account.analytic.line.report.grid</field>
         <field name="model">account.analytic.line</field>
         <field name="type">grid</field>
         <field name="arch" type="xml">
-            <grid string="Analytic Reporting" js_class="analytic_line_grid" edit="false" display_empty="1">
-                <field name="account_id" type="row" section="1"/>
-                <field name="date" type="col">
-                    <range name="year" string="Year" span="year" step="month"/>
-                    <range name="month" string="Month" span="month" step="day"/>
+            <grid js_class="analytic_line_grid" string="Analytic Reporting" edit="false" display_empty="1">
+                <field type="row" section="1" name="account_id"/>
+                <field type="col" name="date">
+                    <range span="year" step="month" string="Year" name="year"/>
+                    <range span="month" step="day" string="Month" name="month"/>
                 </field>
-                <field name="amount" type="measure" widget="float"/>
+                <field type="measure" widget="float" name="amount"/>
             </grid>
         </field>
     </record>
@@ -24,26 +24,26 @@
     <!-- Window actions: expose the grid as an additional view mode         -->
     <!-- ================================================================== -->
     <!-- Journal Items keeps its list view first (the default mode). -->
-    <record id="analytic.account_analytic_line_action_entries" model="ir.actions.act_window">
-        <field name="view_mode">list,kanban,form,graph,pivot,grid</field>
+    <record model="ir.actions.act_window" id="analytic.account_analytic_line_action_entries">
+        <field type="char" name="view_mode">list,kanban,form,graph,pivot,grid</field>
     </record>
 
-    <record id="account_analytic_line_action_entries_view_grid" model="ir.actions.act_window.view">
-        <field name="sequence" eval="2"/>
-        <field name="view_mode">grid</field>
-        <field name="view_id" ref="account_analytic_line_report_view_grid"/>
-        <field name="act_window_id" ref="analytic.account_analytic_line_action_entries"/>
+    <record model="ir.actions.act_window.view" id="account_analytic_line_action_entries_view_grid">
+        <field eval="2" name="sequence"/>
+        <field type="char" name="view_mode">grid</field>
+        <field ref="account_analytic_line_report_view_grid" name="view_id"/>
+        <field ref="analytic.account_analytic_line_action_entries" name="act_window_id"/>
     </record>
 
     <!-- Analytic Reporting keeps its pivot view first (the default mode). -->
-    <record id="account.action_analytic_reporting" model="ir.actions.act_window">
-        <field name="view_mode">pivot,list,kanban,form,graph,grid</field>
+    <record model="ir.actions.act_window" id="account.action_analytic_reporting">
+        <field type="char" name="view_mode">pivot,list,kanban,form,graph,grid</field>
     </record>
 
-    <record id="action_analytic_reporting_view_grid" model="ir.actions.act_window.view">
-        <field name="sequence" eval="2"/>
-        <field name="view_mode">grid</field>
-        <field name="view_id" ref="account_analytic_line_report_view_grid"/>
-        <field name="act_window_id" ref="account.action_analytic_reporting"/>
+    <record model="ir.actions.act_window.view" id="action_analytic_reporting_view_grid">
+        <field eval="2" name="sequence"/>
+        <field type="char" name="view_mode">grid</field>
+        <field ref="account_analytic_line_report_view_grid" name="view_id"/>
+        <field ref="account.action_analytic_reporting" name="act_window_id"/>
     </record>
 </odoo>

@@ -1,15 +1,21 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="view_partner_bank_form_inherit_iso20022" model="ir.ui.view">
-        <field name="name">account_iso20022.res.partner.bank.form</field>
+    <record model="ir.ui.view" id="view_partner_bank_form_inherit_iso20022">
+        <field name="name" type="char">account_iso20022.res.partner.bank.form</field>
         <field name="model">res.partner.bank</field>
-        <field name="inherit_id" ref="base.view_partner_bank_form"/>
+        <field ref="base.view_partner_bank_form" name="inherit_id"/>
         <field name="arch" type="xml">
             <field name="holder_name" position="after">
-                <field name="is_third_party"/>
-                <field name="third_party_beneficiary_id"
-                       invisible="not is_third_party"/>
+                <field name="partner_name" invisible="1"/>
+                <field
+                    name="is_third_party"
+                    invisible="not holder_name or holder_name == partner_name"
+                />
+                <field
+                    name="third_party_beneficiary_id"
+                    invisible="not is_third_party"
+                />
             </field>
         </field>
     </record>

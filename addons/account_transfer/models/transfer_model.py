@@ -1,75 +1,93 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import timedelta
+from datetime import date, timedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 from odoo.tools.safe_eval import safe_eval
 
 
-class AccountTransferModel(models.Model):
-    _name = 'account.transfer.model'
-    _description = 'Account Transfer Model'
+class CompleteTransferRule(models.Model):
+    _name = "account.transfer.model"
+    _description = "Account Transfer Model"
 
-    name = fields.Char(string='Description', required=True)
+    name = fields.Char(string="Description", required=True)
     active = fields.Boolean(default=True)
+    frequency = fields.Selection(
+        selection=[
+            ("month", "Monthly"),
+            ("quarter", "Quarterly"),
+            ("year", "Yearly"),
+        ],
+        string="Frequency",
+        required=True,
+        default="month",
+    )
+    date_start = fields.Date(
+        string="Start Date",
+        required=True,
+        default=lambda self: self.env.company.compute_fiscalyear_dates(
+            fields.Date.context_today(self))["date_from"],
+    )
+    date_stop = fields.Date(string="Stop Date")
     journal_id = fields.Many2one(
-        'account.journal',
-        string='Journal',
+        comodel_name="account.journal",
+        string="Journal",
         required=True,
         domain="[('type', '=', 'general')]",
-        default=lambda self: self.env['account.journal'].search([
-            ('type', '=', 'general'),
-            ('company_id', '=', self.env.company.id),
-        ], limit=1),
+        default=lambda self: self.env["account.journal"].search(
+            [
+                ("type", "=", "general"),
+                ("company_id", "=", self.env.company.id),
+            ],
+            limit=1,
+        ),
     )
     company_id = fields.Many2one(
-        'res.company',
-        string='Company',
-        related='journal_id.company_id',
+        comodel_name="res.company",
+        string="Company",
+        related="journal_id.company_id",
         store=True,
         readonly=True,
     )
-    date_start = fields.Date(
-        string='Start Date',
-        required=True,
-        default=lambda self: self.env.company.compute_fiscalyear_dates(
-            fields.Date.context_today(self))['date_from'],
-    )
-    date_stop = fields.Date(string='Stop Date')
-    frequency = fields.Selection([
-        ('month', 'Monthly'),
-        ('quarter', 'Quarterly'),
-        ('year', 'Yearly'),
-    ], string='Frequency', required=True, default='month')
     account_ids = fields.Many2many(
-        'account.account',
-        'account_model_rel',
-        string='Source Accounts',
+        comodel_name="account.account",
+        relation="account_model_rel",
+        string="Source Accounts",
         domain="[('account_type', '!=', 'off_balance')]",
     )
     line_ids = fields.One2many(
-        'account.transfer.model.line',
-        'transfer_model_id',
-        string='Destination Lines',
+        comodel_name="account.transfer.model.line",
+        inverse_name="transfer_model_id",
+        string="Destination Lines",
     )
     move_ids = fields.One2many(
-        'account.move',
-        'transfer_model_id',
-        string='Transfers',
+        comodel_name="account.move",
+        inverse_name="transfer_model_id",
+        string="Transfers",
     )
-    move_ids_count = fields.Integer(string='Transfers Count', compute='_compute_move_ids_count')
-    has_draft_moves = fields.Boolean(string='Has Draft Moves', compute='_compute_has_draft_moves')
+    move_ids_count = fields.Integer(
+        string="Transfers Count", compute="_compute_move_ids_count")
+    has_draft_moves = fields.Boolean(
+        string="Has Draft Moves", compute="_compute_has_draft_moves")
     total_percent = fields.Float(
-        string='Total Rate (%)', compute='_compute_total_percent', digits=(16, 6)
+        string="Total Rate (%)",
+        compute="_compute_total_percent",
+        digits=(16, 6),
     )
-    state = fields.Selection([
-        ('disabled', 'Disabled'),
-        ('in_progress', 'In Progress'),
-    ], string='Status', required=True, default='disabled', readonly=True)
+    state = fields.Selection(
+        selection=[
+            ("disabled", "Disabled"),
+            ("in_progress", "In Progress"),
+        ],
+        string="Status",
+        required=True,
+        default="disabled",
+        readonly=True,
+    )
     conditions = fields.Char(
-        string='Additional Conditions',
-        default='[]',
+        string="Additional Conditions",
+        default="[]",
         help=(
             "Python domain applied on account.move.line when computing the "
             "transfer, e.g. [('debit', '>', 0)]"
@@ -79,26 +97,26 @@ class AccountTransferModel(models.Model):
     # ------------------------------------------------------------------
     # Computes
     # ------------------------------------------------------------------
-    @api.depends('move_ids')
-    def _compute_move_ids_count(self):
+    @api.depends("move_ids")
+    def _compute_move_ids_count(self) -> None:
         for rec in self:
             rec.move_ids_count = len(rec.move_ids)
 
-    @api.depends('move_ids.state')
-    def _compute_has_draft_moves(self):
+    @api.depends("move_ids.state")
+    def _compute_has_draft_moves(self) -> None:
         for rec in self:
-            rec.has_draft_moves = any(move.state == 'draft' for move in rec.move_ids)
+            rec.has_draft_moves = any(move.state == "draft" for move in rec.move_ids)
 
-    @api.depends('line_ids.percent')
-    def _compute_total_percent(self):
+    @api.depends("line_ids.percent")
+    def _compute_total_percent(self) -> None:
         for rec in self:
-            rec.total_percent = sum(rec.line_ids.mapped('percent'))
+            rec.total_percent = sum(rec.line_ids.mapped("percent"))
 
     # ------------------------------------------------------------------
     # Constraints
     # ------------------------------------------------------------------
-    @api.constrains('line_ids')
-    def _check_total_percent(self):
+    @api.constrains("line_ids")
+    def _check_total_percent(self) -> None:
         for rec in self:
             if rec.line_ids and not (0.0 < rec.total_percent <= 100.0 + 1e-6):
                 raise ValidationError(_(
@@ -108,7 +126,7 @@ class AccountTransferModel(models.Model):
                 ))
 
     @api.ondelete(at_uninstall=False)
-    def _unlink_with_check_moves(self):
+    def _unlink_with_check_moves(self) -> None:
         if any(self.move_ids):
             raise UserError(_(
                 "You cannot delete a transfer model that already has transfers. "
@@ -117,84 +135,97 @@ class AccountTransferModel(models.Model):
     # ------------------------------------------------------------------
     # ORM overrides
     # ------------------------------------------------------------------
-    def copy(self, default=None):
+    def copy(self, default: dict | None = None) -> "CompleteTransferRule":
         data = dict(default or {})
-        data['state'] = 'disabled'
+        data["state"] = "disabled"
         new = super().copy(default=data)
         for rec, new_rec in zip(self, new, strict=False):
             # Deep-copy the source accounts links and the destination lines.
             new_rec.account_ids = rec.account_ids
             for line in rec.line_ids:
                 line.copy({
-                    'transfer_model_id': new_rec.id,
-                    'sequence': line.sequence,
+                    "transfer_model_id": new_rec.id,
+                    "sequence": line.sequence,
                 })
         return new
 
     # ------------------------------------------------------------------
     # Lifecycle
     # ------------------------------------------------------------------
-    def action_enable(self):
+    def action_enable(self) -> None:
         for rec in self:
-            rec.state = 'in_progress'
+            rec.state = "in_progress"
 
-    def action_disable(self):
+    def action_disable(self) -> None:
         for rec in self:
-            rec.state = 'disabled'
+            rec.state = "disabled"
 
-    def action_archive(self):
+    def action_archive(self) -> None:
         self.action_disable()
-        return super().action_archive()
+        super().action_archive()
 
     # ------------------------------------------------------------------
     # Engine
     # ------------------------------------------------------------------
     @api.model
-    def action_cron_auto_transfer(self):
-        models = self.search([('state', '=', 'in_progress')])
-        models.action_perform_auto_transfer()
+    def action_cron_auto_transfer(self) -> None:
+        rules = self.search([("state", "=", "in_progress")])
+        rules.action_perform_auto_transfer()
 
-    def action_perform_auto_transfer(self, date=None):
+    def action_perform_auto_transfer(self, date: date | str | None = None) -> None:
         for rec in self:
-            limit_date = date if date else fields.Date.context_today(rec)
-            end_limit = min(rec.date_stop, limit_date) if rec.date_stop else limit_date
+            today = fields.Date.to_date(date) if date else fields.Date.context_today(rec)
+            end_limit = min(rec.date_stop, today) if rec.date_stop else today
             current_date = rec._determine_start_date()
-            while current_date:
+            while current_date and current_date <= end_limit:
                 next_date = rec._get_next_move_date(current_date)
-                if not next_date or next_date <= current_date or next_date > end_limit:
+                if not next_date or next_date < current_date:
                     break
                 rec._create_or_update_move_for_period(current_date, next_date)
                 current_date = next_date + timedelta(days=1)
 
-    def _determine_start_date(self):
-        self.ensure_one()
-        posted_moves = self.move_ids.filtered(lambda m: m.state == 'posted')
-        if posted_moves:
-            last_date = max(posted_moves.mapped('date'))
-            return last_date + timedelta(days=1)
-        return self.date_start
+    def _determine_start_date(self) -> date:
+        """Effective start date: never touch a locked period (R19, A21).
 
-    def _get_next_move_date(self, start_date):
+        The effective start date is the latest among the transfer model's
+        configured start date, the first day of the fiscal-year lock month
+        and the first day of the hard lock month, so locked periods are
+        never created or modified.
+        """
         self.ensure_one()
-        if self.frequency == 'month':
-            next_date = (start_date.replace(day=1)
-                         + timedelta(days=32)).replace(day=1) - timedelta(days=1)
-        elif self.frequency == 'quarter':
+        candidates = [self.date_start]
+        company = self.company_id
+        if company.fiscalyear_lock_date:
+            candidates.append(company.fiscalyear_lock_date.replace(day=1))
+        if company.hard_lock_date:
+            candidates.append(company.hard_lock_date.replace(day=1))
+        return max(candidates)
+
+    def _get_next_move_date(self, start_date: date) -> date:
+        self.ensure_one()
+        if self.frequency == "month":
+            next_date = ((start_date.replace(day=1)
+                          + timedelta(days=32)).replace(day=1)
+                         - timedelta(days=1))
+        elif self.frequency == "quarter":
             quarter_end_month = ((start_date.month - 1) // 3 + 1) * 3
-            next_date = (start_date.replace(month=quarter_end_month, day=1)
-                         + timedelta(days=32)).replace(day=1) - timedelta(days=1)
+            next_date = ((start_date.replace(month=quarter_end_month, day=1)
+                          + timedelta(days=32)).replace(day=1)
+                         - timedelta(days=1))
         else:  # year
             next_date = start_date.replace(month=12, day=31)
         if self.date_stop and next_date > self.date_stop:
             next_date = self.date_stop
         return next_date
 
-    def _get_move_for_period(self, start_date, end_date):
+    def _get_move_for_period(self, start_date: date, end_date: date) -> models.Model:
         self.ensure_one()
         return self.move_ids.filtered(
             lambda m: m.date == end_date)
 
-    def _get_transfer_move_lines_values(self, start_date, end_date):
+    def _get_transfer_move_lines_values(
+        self, start_date: date, end_date: date
+    ) -> list[tuple[models.Model, float]]:
         """Group the posted balances of the source accounts per account.
 
         :return: list of (account.account record, net amount) where the net
@@ -202,24 +233,35 @@ class AccountTransferModel(models.Model):
         """
         self.ensure_one()
         domain = [
-            ('account_id', 'in', self.account_ids.ids),
-            ('company_id', '=', self.company_id.id),
-            ('date', '>=', start_date),
-            ('date', '<=', end_date),
-            ('parent_state', '=', 'posted'),
+            ("account_id", "in", self.account_ids.ids),
+            ("company_id", "=", self.company_id.id),
+            ("date", ">=", start_date),
+            ("date", "<=", end_date),
+            ("parent_state", "=", "posted"),
         ]
-        domain += safe_eval(self.conditions or '[]')
-        grouped = {}
-        for line in self.env['account.move.line'].search(domain):
+        domain += safe_eval(self.conditions or "[]")
+        grouped: dict[models.Model, float] = {}
+        for line in self.env["account.move.line"].search(domain):
             grouped.setdefault(line.account_id, 0.0)
             grouped[line.account_id] += line.debit - line.credit
         return [(account, amount) for account, amount in grouped.items() if amount]
 
-    def _create_or_update_move_for_period(self, start_date, end_date):
+    def _create_or_update_move_for_period(
+        self, start_date: date, end_date: date
+    ) -> models.Model:
         self.ensure_one()
         existing_move = self._get_move_for_period(start_date, end_date)
-        if existing_move.filtered(lambda m: m.state == 'posted'):
+        if existing_move.filtered(lambda m: m.state == "posted"):
             return existing_move
+        # Never create or modify an entry on or before a lock date (A21).
+        lock_dates = [
+            d for d in (
+                self.company_id.fiscalyear_lock_date,
+                self.company_id.hard_lock_date,
+            ) if d
+        ]
+        if lock_dates and end_date <= max(lock_dates):
+            return existing_move or self.env["account.move"]
 
         source_lines = self._get_transfer_move_lines_values(start_date, end_date)
         total = sum(amount for _, amount in source_lines)
@@ -310,33 +352,42 @@ class AccountTransferModel(models.Model):
         return self.env['account.move'].create(move_values)
 
 
-class AccountTransferModelLine(models.Model):
-    _name = 'account.transfer.model.line'
-    _description = 'Account Transfer Model Line'
-    _order = 'sequence, id'
+class CompleteTransferRuleLine(models.Model):
+    _name = "account.transfer.model.line"
+    _description = "Account Transfer Model Line"
+    _order = "sequence, id"
 
     transfer_model_id = fields.Many2one(
-        'account.transfer.model',
-        string='Transfer Model',
+        comodel_name="account.transfer.model",
+        string="Transfer Model",
         required=True,
+        ondelete="cascade",
         index=True,
-        ondelete='cascade',
     )
     account_id = fields.Many2one(
-        'account.account',
-        string='Destination Account',
+        comodel_name="account.account",
+        string="Destination Account",
+        required=True,
         domain="[('account_type', '!=', 'off_balance')]",
     )
-    percent = fields.Float(string='Rate (%)', required=True, default=100.0)
+    percent = fields.Float(string="Rate (%)", required=True, default=100.0)
     sequence = fields.Integer(default=10)
 
     _unique_account_per_model = models.Constraint(
-        'unique(transfer_model_id, account_id)',
-        'Each destination account can only appear once per transfer model.',
+        "unique(transfer_model_id, account_id)",
+        "Each destination account can only appear once per transfer model.",
     )
 
-    @api.constrains('account_id')
-    def _check_account_id(self):
+    @api.model_create_multi
+    def create(self, vals_list: list[dict]) -> "CompleteTransferRuleLine":
+        for vals in vals_list:
+            if not vals.get("account_id"):
+                raise ValidationError(_(
+                    "Each destination line of a transfer model must have an account."))
+        return super().create(vals_list)
+
+    @api.constrains("account_id")
+    def _check_account_id(self) -> None:
         for line in self:
             if not line.account_id:
                 raise ValidationError(_(

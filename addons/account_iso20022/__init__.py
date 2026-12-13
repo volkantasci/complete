@@ -4,7 +4,7 @@
 from . import models
 
 
-def init_initiating_party_names(env):
+def init_initiating_party_names(env) -> None:
     """Post-init hook.
 
     Backfills ``iso20022_initiating_party_name`` on all companies using
@@ -17,5 +17,6 @@ def init_initiating_party_names(env):
     )
     for company in companies:
         name = company.partner_id.name
-        if name:
-            company.iso20022_initiating_party_name = epc_sanitize_text(name)
+        if not name:
+            continue
+        company.iso20022_initiating_party_name = epc_sanitize_text(name, 70)

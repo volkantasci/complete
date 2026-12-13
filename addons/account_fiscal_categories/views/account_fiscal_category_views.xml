@@ -1,74 +1,63 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="view_account_fiscal_category_list" model="ir.ui.view">
-        <field name="name">account.fiscal.category.list</field>
+    <record model="ir.ui.view" id="view_account_fiscal_category_list">
+        <field type="char" name="name">account.fiscal.category.list</field>
         <field name="model">account.fiscal.category</field>
-        <field name="arch" type="xml">
+        <field type="xml" name="arch">
             <list>
                 <field name="code"/>
                 <field name="name"/>
-                <field name="company_id" groups="base.group_multi_company"/>
-                <field name="active" column_invisible="1"/>
+                <field groups="base.group_multi_company" name="company_id"/>
+                <field column_invisible="1" name="active"/>
             </list>
         </field>
     </record>
 
-    <record id="view_account_fiscal_category_form" model="ir.ui.view">
-        <field name="name">account.fiscal.category.form</field>
+    <record model="ir.ui.view" id="view_account_fiscal_category_form">
+        <field type="char" name="name">account.fiscal.category.form</field>
         <field name="model">account.fiscal.category</field>
-        <field name="arch" type="xml">
+        <field type="xml" name="arch">
             <form>
                 <sheet>
-                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <widget bg_color="text-bg-danger" invisible="active" name="web_ribbon" title="Archived"/>
                     <div class="oe_title">
-                        <h1><field name="name" placeholder="Category Name"/></h1>
+                        <h1>
+                            <div class="d-flex align-items-baseline gap-2">
+                                <field class="w-25" name="code" placeholder="Code"/>
+                                <field class="flex-grow-1" name="name" placeholder="Category Name"/>
+                            </div>
+                        </h1>
                     </div>
                     <group>
-                        <group>
-                            <field name="code"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
-                        </group>
-                        <group>
-                            <field name="active" invisible="1"/>
-                        </group>
+                        <field groups="base.group_multi_company" name="company_id" placeholder="All companies"/>
+                        <field name="account_ids" string="Related Account(s)" widget="many2many_tags"/>
+                        <field invisible="1" name="active"/>
                     </group>
-                    <notebook>
-                        <page string="Accounts" name="accounts">
-                            <field name="account_ids">
-                                <list>
-                                    <field name="code"/>
-                                    <field name="name"/>
-                                    <field name="internal_group"/>
-                                    <field name="current_rate"/>
-                                </list>
-                            </field>
-                        </page>
-                    </notebook>
                 </sheet>
             </form>
         </field>
     </record>
 
-    <record id="view_account_fiscal_category_search" model="ir.ui.view">
-        <field name="name">account.fiscal.category.search</field>
+    <record model="ir.ui.view" id="view_account_fiscal_category_search">
+        <field type="char" name="name">account.fiscal.category.search</field>
         <field name="model">account.fiscal.category</field>
-        <field name="arch" type="xml">
+        <field type="xml" name="arch">
             <search>
                 <field name="name"/>
                 <field name="code"/>
-                <field name="company_id" groups="base.group_multi_company"/>
-                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <field groups="base.group_multi_company" name="company_id"/>
+                <filter domain="[('active', '=', False)]" name="inactive" string="Archived"/>
             </search>
         </field>
     </record>
 
-    <record id="action_account_fiscal_category_list" model="ir.actions.act_window">
-        <field name="name">Fiscal Categories</field>
-        <field name="res_model">account.fiscal.category</field>
-        <field name="view_mode">list,form</field>
-        <field name="path">fiscal-categories</field>
-        <field name="help" type="html">
+    <record model="ir.actions.act_window" id="action_account_fiscal_category_list">
+        <field type="char" name="res_model">account.fiscal.category</field>
+        <field type="char" name="view_mode">list,form</field>
+        <field type="char" name="path">fiscal-categories</field>
+        <field type="char" name="name">Fiscal Categories</field>
+        <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">
                 Create your first fiscal category
             </p>
@@ -76,10 +65,10 @@
     </record>
 
     <menuitem
-        id="menu_account_fiscal_category"
-        name="Fiscal Categories"
-        parent="account.account_account_menu"
         action="action_account_fiscal_category_list"
+        parent="account.account_account_menu"
+        sequence="100"
         groups="base.group_no_one"
-        sequence="100"/>
+        name="Fiscal Categories"
+        id="menu_account_fiscal_category"/>
 </odoo>

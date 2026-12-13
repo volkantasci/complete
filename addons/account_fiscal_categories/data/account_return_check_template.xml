@@ -1,11 +1,11 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="account_return_check_template_meal_expense_adjustment" model="account.return.check.template">
-        <field name="return_type" ref="account_reports.audit_working_file_type"/>
-        <field name="cycle_id" ref="account_reports.cycle_operating_expenses"/>
-        <field name="code">fiscal_meal_expense_adj</field>
-        <field name="name">Review fiscal expense deductions</field>
-        <field name="description">Verify accounts assigned to fiscal categories and review multi-rate deductible adjustments for the period.</field>
+    <record model="account.return.check.template" id="account_return_check_template_meal_expense_adjustment">
+        <field ref="account_reports.audit_working_file_type" name="return_type"/>
+        <field ref="account_reports.cycle_operating_expenses" name="cycle_id"/>
+        <field type="char" name="code">fiscal_meal_expense_adj</field>
+        <field type="char" name="name">Review fiscal expense deductions</field>
+        <field type="char" name="description">Verify accounts assigned to fiscal categories and review multi-rate deductible adjustments for the period.</field>
     </record>
 </odoo>

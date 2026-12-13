@@ -5,6 +5,8 @@ from odoo import api, fields, models
 from odoo.fields import Domain
 from odoo.tools import consteq
 
+from .iso20022_text import normalize_iban
+
 ISO20022_CODES = (
     "sepa_ct",
     "iso20022",
@@ -14,7 +16,7 @@ ISO20022_CODES = (
 )
 
 
-class AccountPaymentMethod(models.Model):
+class CompleteIso20022PaymentMethod(models.Model):
     _inherit = "account.payment.method"
 
     is_iso20022 = fields.Boolean(
@@ -22,29 +24,35 @@ class AccountPaymentMethod(models.Model):
     )
 
     @api.depends("code")
-    def _compute_is_iso20022(self):
+    def _compute_is_iso20022(self) -> None:
         for method in self:
             method.is_iso20022 = (
                 method.code == "sepa_ct" or method.code.startswith("iso20022")
             )
 
     @api.model
-    def _get_payment_method_information(self):
+    def _get_currency_ids(self, code: str) -> list[int]:
+        currencies = {
+            "sepa_ct": "base.EUR",
+            "iso20022_se": "base.SEK",
+            "iso20022_ch": "base.CHF",
+            "iso20022_us": "base.USD",
+        }
+        xmlid = currencies.get(code)
+        if not xmlid:
+            return []
+        currency = self.env.ref(xmlid, raise_if_not_found=False)
+        return currency.ids if currency else []
+
+    @api.model
+    def _get_payment_method_information(self) -> dict:
         res = super()._get_payment_method_information()
-        bank_dom = [("type", "=", "bank")]
-        res["sepa_ct"] = {
-            "mode": "multi", "domain": bank_dom, "currency_ids": self.env.ref("base.EUR").ids
-        }
-        res["iso20022"] = {"mode": "multi", "domain": bank_dom}
-        res["iso20022_se"] = {
-            "mode": "multi", "domain": bank_dom, "currency_ids": self.env.ref("base.SEK").ids
-        }
-        res["iso20022_ch"] = {
-            "mode": "multi", "domain": bank_dom, "currency_ids": self.env.ref("base.CHF").ids
-        }
-        res["iso20022_us"] = {
-            "mode": "multi", "domain": bank_dom, "currency_ids": self.env.ref("base.USD").ids
-        }
+        for code in ISO20022_CODES:
+            info = {"mode": "multi", "type": ("bank",)}
+            currency_ids = self._get_currency_ids(code)
+            if currency_ids:
+                info["currency_ids"] = currency_ids
+            res[code] = info
         return res
 
     @api.model
@@ -64,7 +72,7 @@ class AccountPaymentMethod(models.Model):
         return domain
 
 
-class AccountPaymentMethodLine(models.Model):
+class CompleteIso20022PaymentMethodLine(models.Model):
     _inherit = "account.payment.method.line"
 
     bank_account_id = fields.Many2one(
@@ -76,8 +84,22 @@ class AccountPaymentMethodLine(models.Model):
         compute="_compute_is_sepa_ct_payment_method",
     )
 
+    sepa_pain_version = fields.Selection(
+        selection=[
+            ("pain.001.001.03.austrian.004", "pain.001.001.03 austrian.004"),
+            ("pain.001.001.03.de", "pain.001.001.03 de"),
+            ("pain.001.001.09", "pain.001.001.09"),
+            ("pain.001.001.03", "pain.001.001.03"),
+        ],
+        compute="_compute_sepa_pain_version",
+        store=True,
+        readonly=False,
+        string="XML Version",
+        help="The version of the SEPA pain.001 xml document to generate.",
+    )
+
     @api.depends("code")
-    def _compute_is_sepa_ct_payment_method(self):
+    def _compute_is_sepa_ct_payment_method(self) -> None:
         force_sepa = (
             self.env["ir.config_parameter"]
             .sudo()
@@ -89,32 +111,13 @@ class AccountPaymentMethodLine(models.Model):
                 line.code == "iso20022_ch" and force_sepa
             )
 
-    sepa_pain_version = fields.Selection(
-        selection=[
-            ("pain.001.001.03.austrian.004", "pain.001.001.03 austrian.004"),
-            ("pain.001.001.03.de", "pain.001.001.03 de"),
-            ("pain.001.001.09", "pain.001.001.09"),
-            ("pain.001.001.03", "pain.001.001.03"),
-        ],
-        compute="_compute_sepa_pain_version",
-        store=True,
-        readonly=False,
-        help="The version of the SEPA pain.001 xml document to generate.",
-    )
-
     @api.depends("bank_account_id.account_number", "journal_id.company_id.country_id")
-    def _compute_sepa_pain_version(self):
+    def _compute_sepa_pain_version(self) -> None:
         for line in self:
-            country_code = False
-            iban = line.bank_account_id.account_number or ""
-            iban = iban.replace(" ", "").upper()
-            if len(iban) >= 2:
-                country_code = iban[:2]
-            if not country_code:
-                country_code = (
-                    line.bank_account_id.partner_id
-                    and line.bank_account_id.partner_id.country_id.code
-                )
+            iban = normalize_iban(line.bank_account_id.account_number or "")
+            country_code = iban[:2] if len(iban) >= 2 else False
+            if not country_code and line.bank_account_id.partner_id:
+                country_code = line.bank_account_id.partner_id.country_id.code
             if not country_code:
                 country_code = line.journal_id.company_id.country_id.code
             if country_code == "DE":

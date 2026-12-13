@@ -39,47 +39,67 @@ class TestAccountTransfer(TransactionCase):
             'code': 'ATF-DEST2',
             'account_type': 'expense_direct_cost',
         })
-        cls.transfer_model = cls.env['account.transfer.model'].create({
-            'name': 'Test transfer model',
+        cls.transfer_model = cls._create_transfer_model(
+            'Test transfer model',
+            source_accounts=(cls.src_account_1, cls.src_account_2),
+            dest_lines=(
+                (cls.dest_account_1, 35.0),
+                (cls.dest_account_2, 65.0),
+            ),
+        )
+
+    @classmethod
+    def _create_transfer_model(
+        cls, name, source_accounts=(), dest_lines=(), **extra_vals
+    ):
+        """Create a transfer model with the standard test setup."""
+        vals = {
+            'name': name,
             'journal_id': cls.journal.id,
             'date_start': '2026-01-01',
             'frequency': 'month',
-            'account_ids': [(6, 0, [cls.src_account_1.id, cls.src_account_2.id])],
+            'account_ids': [(6, 0, [acc.id for acc in source_accounts])],
             'line_ids': [
-                (0, 0, {'account_id': cls.dest_account_1.id, 'percent': 35.0}),
-                (0, 0, {'account_id': cls.dest_account_2.id, 'percent': 65.0}),
+                (0, 0, {'account_id': acc.id, 'percent': percent})
+                for acc, percent in dest_lines
             ],
-        })
+        }
+        vals.update(extra_vals)
+        return cls.env['account.transfer.model'].create(vals)
 
-    def _post_source_moves(self, model):
-        """Create and post a source move for the given model."""
+    def _post_source_move(self, move_date, debit_1=100.0, debit_2=200.0, ref='FILTERED'):
+        """Create and post a source move on the given date."""
         move = self.env['account.move'].create({
             'journal_id': self.journal.id,
-            'date': '2026-01-15',
-            'ref': 'FILTERED',
+            'date': move_date,
+            'ref': ref,
             'line_ids': [
                 (0, 0, {
                     'name': 'src 1',
                     'account_id': self.src_account_1.id,
-                    'debit': 100.0,
+                    'debit': debit_1,
                     'credit': 0.0,
                 }),
                 (0, 0, {
                     'name': 'src 2',
                     'account_id': self.src_account_2.id,
-                    'debit': 200.0,
+                    'debit': debit_2,
                     'credit': 0.0,
                 }),
                 (0, 0, {
                     'name': 'counterpart',
                     'account_id': self.dest_account_1.id,
                     'debit': 0.0,
-                    'credit': 300.0,
+                    'credit': debit_1 + debit_2,
                 }),
             ],
         })
         move.action_post()
         return move
+
+    def _post_source_moves(self, model):
+        """Create and post a January source move for the given model."""
+        return self._post_source_move('2026-01-15')
 
     def test_01_split_35_65_exact_balance(self):
         """The generated draft move splits 35/65 and stays balanced."""
@@ -171,11 +191,7 @@ class TestAccountTransfer(TransactionCase):
 
     def test_05_percent_constraint(self):
         """The sum of the rates must be > 0 and <= 100."""
-        model = self.env['account.transfer.model'].create({
-            'name': 'Bad percent model',
-            'journal_id': self.journal.id,
-            'date_start': '2026-01-01',
-        })
+        model = self._create_transfer_model('Bad percent model')
         with self.assertRaises(ValidationError):
             model.line_ids = [(0, 0, {
                 'account_id': self.dest_account_1.id, 'percent': 150.0})]
@@ -189,12 +205,14 @@ class TestAccountTransfer(TransactionCase):
 
     def test_06_unique_account_constraint(self):
         """Each destination account can appear only once."""
-        with self.assertRaises((psycopg2.IntegrityError, ValidationError)), self.env.cr.savepoint():
-            self.env['account.transfer.model.line'].create({
-                'transfer_model_id': self.transfer_model.id,
-                'account_id': self.dest_account_1.id,
-                'percent': 10.0,
-            })
+        vals = {
+            'transfer_model_id': self.transfer_model.id,
+            'account_id': self.dest_account_1.id,
+            'percent': 10.0,
+        }
+        with self.assertRaises((psycopg2.IntegrityError, ValidationError)):
+            with self.env.cr.savepoint():
+                self.env['account.transfer.model.line'].create(vals)
 
     def test_07_tax_on_transfer_line(self):
         """Taxes are forbidden on transfer move lines."""
@@ -229,31 +247,100 @@ class TestAccountTransfer(TransactionCase):
             self.assertNotIn(
                 line, self.transfer_model.line_ids)
 
+    def _assert_state(self, model, state):
+        self.assertEqual(model.state, state)
+
     def test_10_lifecycle_and_cron(self):
         """Enable/disable/archive lifecycle and the cron entry point."""
-        self.transfer_model.action_enable()
-        self.assertEqual(self.transfer_model.state, 'in_progress')
-        self.transfer_model.action_disable()
-        self.assertEqual(self.transfer_model.state, 'disabled')
-        self.transfer_model.action_enable()
+        model = self.transfer_model
+        model.action_enable()
+        self._assert_state(model, 'in_progress')
+        model.action_disable()
+        self._assert_state(model, 'disabled')
+        model.action_enable()
         # Cron runs without error on in-progress models.
         self.env['account.transfer.model'].action_cron_auto_transfer()
-        self.transfer_model.action_archive()
-        self.assertEqual(self.transfer_model.state, 'disabled')
-        self.assertFalse(self.transfer_model.active)
+        model.action_archive()
+        self._assert_state(model, 'disabled')
+        self.assertFalse(model.active)
 
     def test_11_determine_start_date(self):
-        """Start date moves past the last posted transfer."""
+        """The start date is floored by the company lock dates (F7.1)."""
         self.assertEqual(
             self.transfer_model._determine_start_date(), date(2026, 1, 1))
+        # Posted transfers no longer move the start date: posted and locked
+        # periods are skipped when the transfers are computed instead.
         self._post_source_moves(self.transfer_model)
         self.transfer_model._create_or_update_move_for_period(
             date(2026, 1, 1), date(2026, 1, 31))
-        move = self.transfer_model.move_ids
-        move.action_post()
+        self.transfer_model.move_ids.action_post()
         self.assertEqual(
-            self.transfer_model._determine_start_date(), date(2026, 2, 1))
+            self.transfer_model._determine_start_date(), date(2026, 1, 1))
+        company = self.env.company
+        company.fiscalyear_lock_date = date(2026, 6, 15)
+        self.assertEqual(
+            self.transfer_model._determine_start_date(), date(2026, 6, 1))
+        company.hard_lock_date = date(2026, 3, 31)
+        self.assertEqual(
+            self.transfer_model._determine_start_date(), date(2026, 6, 1))
+        company.hard_lock_date = date(2026, 9, 30)
+        self.assertEqual(
+            self.transfer_model._determine_start_date(), date(2026, 9, 1))
         # Next monthly move date respects the frequency.
         self.assertEqual(
             self.transfer_model._get_next_move_date(date(2026, 2, 1)),
             date(2026, 2, 28))
+
+    def test_12_lock_dates_skip_locked_periods(self):
+        """F7.1: locked periods are never created or modified."""
+        model = self._create_transfer_model(
+            'Lock date model',
+            source_accounts=(self.src_account_1, self.src_account_2),
+            dest_lines=((self.dest_account_1, 100.0),),
+        )
+        self._post_source_move('2026-01-15')
+        self._post_source_move('2026-05-10')
+        self._post_source_move('2026-07-10')
+        self.env.company.fiscalyear_lock_date = date(2026, 6, 15)
+        model.action_perform_auto_transfer(date=date(2026, 7, 31))
+        # Only the July period (after the lock month) produced a transfer.
+        self.assertEqual(len(model.move_ids), 1)
+        self.assertEqual(model.move_ids.date, date(2026, 7, 31))
+        self.assertEqual(
+            model.move_ids.ref, 'Lock date model: 2026-07-01 --> 2026-07-31')
+        # A direct call for a locked period (May) creates nothing either.
+        locked_move = model._create_or_update_move_for_period(
+            date(2026, 5, 1), date(2026, 5, 31))
+        self.assertFalse(locked_move)
+        self.assertEqual(len(model.move_ids), 1)
+
+    def test_13_active_open_period(self):
+        """F7.2: the open period containing the given date is computed."""
+        model = self._create_transfer_model(
+            'Open period model',
+            source_accounts=(self.src_account_1, self.src_account_2),
+            dest_lines=((self.dest_account_1, 100.0),),
+        )
+        self._post_source_move('2026-12-10')
+        model.action_perform_auto_transfer(date=date(2026, 12, 13))
+        self.assertEqual(len(model.move_ids), 1)
+        self.assertEqual(model.move_ids.date, date(2026, 12, 31))
+        self.assertEqual(
+            model.move_ids.ref,
+            'Open period model: 2026-12-01 --> 2026-12-31')
+        # Once posted, recomputing the same open period changes nothing.
+        model.move_ids.action_post()
+        model.action_perform_auto_transfer(date=date(2026, 12, 13))
+        self.assertEqual(len(model.move_ids), 1)
+        self.assertEqual(model.move_ids.state, 'posted')
+
+    def test_14_dest_line_requires_account(self):
+        """F7.3: destination lines must have a destination account."""
+        model = self._create_transfer_model('Account required model')
+        with self.assertRaises(ValidationError):
+            self.env['account.transfer.model.line'].create({
+                'transfer_model_id': model.id,
+                'percent': 50.0,
+            })
+        with self.assertRaises(ValidationError):
+            model.line_ids = [(0, 0, {'percent': 50.0})]

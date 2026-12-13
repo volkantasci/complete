@@ -3,20 +3,30 @@
 from odoo import api, fields, models
 
 
-class AccountFiscalCategory(models.Model):
+class CompleteFiscalCategory(models.Model):
     _name = 'account.fiscal.category'
     _description = 'Account Fiscal Category'
     _order = 'code, name'
 
-    name = fields.Char(string='Category Name', required=True, translate=True)
-    code = fields.Char(string='Code', required=True)
+    name = fields.Char(
+        required=True,
+        string='Category Name',
+        translate=True,
+    )
+    code = fields.Char(
+        required=True,
+        string='Code',
+    )
     active = fields.Boolean(default=True)
     company_id = fields.Many2one(
-        'res.company', string='Company',
+        comodel_name='res.company',
+        string='Company',
         default=lambda self: self.env.company,
     )
     account_ids = fields.One2many(
-        'account.account', 'fiscal_category_id', string='Accounts',
+        comodel_name='account.account',
+        inverse_name='fiscal_category_id',
+        string='Accounts',
         check_company=True,
     )
 
@@ -26,17 +36,18 @@ class AccountFiscalCategory(models.Model):
     )
 
     @api.model_create_multi
-    def create(self, vals_list):
+    def create(self, vals_list: list[dict]) -> "CompleteFiscalCategory":
         records = super().create(vals_list)
         for rec in records:
             rec._compute_display_name()
         return records
 
-    def _compute_display_name(self):
+    def _compute_display_name(self) -> None:
         for rec in self:
             rec.display_name = f'{rec.code} - {rec.name}'
 
-    def _search_display_name(self, operator, value):
+    def _search_display_name(
+            self, operator: str, value: str) -> list:
         """Prefix search on code OR pattern search on name."""
         op = operator.lstrip('=')
         if op in ('ilike', 'not ilike'):
@@ -52,18 +63,29 @@ class AccountFiscalCategory(models.Model):
         return ['|', ('code', operator, value), ('name', operator, value)]
 
 
-class AccountAccountFiscalRate(models.Model):
+class CompleteAccountFiscalRate(models.Model):
     _name = 'account.account.fiscal.rate'
     _description = 'Account Fiscal Rate'
     _order = 'date_from desc, id desc'
 
-    rate = fields.Float(string='Fiscal Rate (%)', required=True)
-    date_from = fields.Date(string='Start Date', required=True)
+    rate = fields.Float(
+        required=True,
+        string='Fiscal Rate (%)',
+    )
+    date_from = fields.Date(
+        required=True,
+        string='Start Date',
+    )
     related_account_id = fields.Many2one(
-        'account.account', string='Account', required=True,
-        index=True, ondelete='cascade',
+        comodel_name='account.account',
+        required=True,
+        string='Account',
+        index=True,
+        ondelete='cascade',
     )
     company_id = fields.Many2one(
-        'res.company', string='Company', required=True,
+        comodel_name='res.company',
+        required=True,
+        string='Company',
         default=lambda self: self.env.company,
     )

@@ -1,12 +1,12 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import timedelta
+from datetime import date, timedelta
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
-class AccountFiscalReportHandler(models.AbstractModel):
+class CompleteFiscalReportHandler(models.AbstractModel):
     _name = 'account.fiscal.report.handler'
     _inherit = 'account.report.custom.handler'
     _description = 'Fiscal Report Handler'
@@ -16,7 +16,7 @@ class AccountFiscalReportHandler(models.AbstractModel):
     # ------------------------------------------------------------------
 
     @api.model
-    def _resolve_period(self, report, options):
+    def _resolve_period(self, report, options: dict) -> tuple[date, date]:
         """Resolve the effective [date_from, date_to] of the report."""
         date_from = options.get('date_from')
         date_to = options.get('date_to')
@@ -41,13 +41,16 @@ class AccountFiscalReportHandler(models.AbstractModel):
         return fields.Date.to_date(date_from), fields.Date.to_date(date_to)
 
     @api.model
-    def _get_rate_slices(self, account, date_from, date_to):
+    def _get_rate_slices(
+            self, account, date_from: date, date_to: date) -> list[dict]:
         """Split [date_from, date_to] into effective rate slices.
 
         The rate effective on or before ``date_from`` starts the first
         slice; each rate whose ``date_from`` falls inside the period
-        ``(date_from, date_to]`` starts a new slice. When no rate applies,
-        the rate defaults to 0.0.
+        ``(date_from, date_to]`` starts a new slice. When no dated rate
+        applies on or before the journal item's date, the account is
+        considered fully deductible: the rate defaults to 100.0%
+        (deductible = 100% of the base amount).
 
         :return: list of dicts with keys 'date_from', 'date_to' (inclusive)
                  and 'rate'.
@@ -59,7 +62,9 @@ class AccountFiscalReportHandler(models.AbstractModel):
             key=lambda r: (r.date_from, r.id),
         )
         slices = []
-        current_rate = 0.0
+        # F6.1: accounts without a dated rate on or before the journal
+        # item's date default to a 100.0% (fully deductible) rate.
+        current_rate = 100.0
         current_from = date_from
         for rate in rates:
             if rate.date_from <= date_from:
@@ -134,7 +139,22 @@ class AccountFiscalReportHandler(models.AbstractModel):
             ('company_ids', 'in', [self.env.company.id]),
         ])
 
-    def _make_columns(self, report, base, rate, deductible, options=None):
+    def _format_money(self, value: float, options: dict | None = None) -> str:
+        """Format a monetary value, optionally with the company currency
+        symbol (e.g. ``$ 3,600.00``) when requested by the options."""
+        if (options or {}).get('show_currency_symbol'):
+            currency = self.env.company.currency_id
+            symbol = currency.symbol or currency.name
+            prefix = '-' if value < 0 else ''
+            text = f'{abs(value):,.2f}'
+            if currency.position == 'after':
+                return f'{prefix}{text} {symbol}'
+            return f'{prefix}{symbol} {text}'
+        return f'{value:,.2f}'
+
+    def _make_columns(
+            self, report, base: float, rate: float | None,
+            deductible: float, options: dict | None = None) -> list[dict]:
         if hasattr(report, '_make_cell') and options and options.get('main_company_id'):
             cols = options.get('columns') or [
                 {'expression_label': 'total_amount', 'figure_type': 'monetary'},
@@ -154,18 +174,23 @@ class AccountFiscalReportHandler(models.AbstractModel):
             else:
                 rate_col = {**cols[1], 'shaded': True}
                 c_rate = report._make_cell(rate, rate_col, options)
+            if rate is not None:
+                # F6.2: strictly 2-decimal rate formatting at every level.
+                c_rate['name'] = f'{float(rate):.2f}%'
             c_ded = report._make_cell(deductible, cols[2], options)
             return [c_base, c_rate, c_ded]
+        use_symbol = bool((options or {}).get('show_currency_symbol'))
         return [
             {
-                'name': f'{base:,.2f}',
+                'name': (self._format_money(base, options) if use_symbol
+                         else f'{base:,.2f}'),
                 'expression_label': 'total_amount',
                 'no_format': base,
                 'figure_type': 'monetary',
                 'is_zero': round(base, 2) == 0.0,
             },
             {
-                'name': f'{rate:.2f}%' if rate is not None else '',
+                'name': (f'{float(rate):.2f}%' if rate is not None else ''),
                 'expression_label': 'rate',
                 'no_format': rate,
                 'figure_type': 'percentage',
@@ -173,7 +198,8 @@ class AccountFiscalReportHandler(models.AbstractModel):
                 'shaded': True,
             },
             {
-                'name': f'{deductible:,.2f}',
+                'name': (self._format_money(deductible, options) if use_symbol
+                         else f'{deductible:,.2f}'),
                 'expression_label': 'deductible_amount',
                 'no_format': deductible,
                 'figure_type': 'monetary',
@@ -186,7 +212,11 @@ class AccountFiscalReportHandler(models.AbstractModel):
     # ------------------------------------------------------------------
 
     @api.model
-    def _custom_options_initializer(self, report, options, previous_options=None):
+    def _custom_options_initializer(
+            self, report, options: dict,
+            previous_options: dict | None = None) -> dict:
+        # F6.2: render currency symbols (e.g. "$ 3,600.00") on all rows.
+        options['show_currency_symbol'] = True
         options.setdefault('multi_rate_accounts', [])
         options['multi_rate_in_period'] = False
         date_from, date_to = self._resolve_period(report, options)
@@ -214,15 +244,39 @@ class AccountFiscalReportHandler(models.AbstractModel):
             })
         return warnings
 
+    def _build_account_caret_options(
+        self, account, date_from: date | None = None, date_to: date | None = None
+    ) -> list[dict]:
+        extra = {"res_id": account.id}
+        if date_from and date_to:
+            extra["date_from"] = fields.Date.to_string(date_from)
+            extra["date_to"] = fields.Date.to_string(date_to)
+        return [
+            {
+                "label": _("General Ledger"),
+                "name": _("General Ledger"),
+                "action": "open_general_ledger",
+                **extra,
+            },
+            {
+                "label": _("Journal Items"),
+                "name": _("Journal Items"),
+                "action": "open_journal_items",
+                **extra,
+            },
+        ]
+
     @api.model
-    def _caret_options_initializer(self):
+    def _caret_options_initializer(self) -> dict:
         return {
             'account.account': [
                 {
+                    'label': _('General Ledger'),
                     'name': _('General Ledger'),
                     'action': 'open_general_ledger',
                 },
                 {
+                    'label': _('Journal Items'),
                     'name': _('Journal Items'),
                     'action': 'open_journal_items',
                 },
@@ -230,7 +284,7 @@ class AccountFiscalReportHandler(models.AbstractModel):
         }
 
     @api.model
-    def _dynamic_lines_generator(self, report, options):
+    def _dynamic_lines_generator(self, report, options: dict) -> list[dict]:
         lines = []
         categories = self.env['account.fiscal.category'].search([
             ('company_id', 'in', [False, self.env.company.id]),
@@ -260,7 +314,7 @@ class AccountFiscalReportHandler(models.AbstractModel):
                     if len(slices) > 1 else None,
                     'model': 'account.account',
                     'res_id': account.id,
-                    'caret_options': 'account.account',
+                    'caret_options': self._build_account_caret_options(account),
                     'columns': self._make_columns(report, base, rate, deductible, options),
                 })
                 if len(slices) > 1 and acc_unfolded:
@@ -313,7 +367,8 @@ class AccountFiscalReportHandler(models.AbstractModel):
 
     @api.model
     def _report_expand_unfoldable_line_category_line(
-            self, report, options, line_dict_id, progress=None, offset=0):
+            self, report, options: dict, line_dict_id: str,
+            progress=None, offset: int = 0) -> list[dict]:
         category_id = int(line_dict_id.replace('fiscal_cat_', ''))
         category = self.env['account.fiscal.category'].browse(category_id)
         lines = []
@@ -331,14 +386,16 @@ class AccountFiscalReportHandler(models.AbstractModel):
                 if len(slices) > 1 else None,
                 'model': 'account.account',
                 'res_id': account.id,
-                'caret_options': 'account.account',
-                'columns': self._make_columns(report, base, rate, deductible),
+                'caret_options': self._build_account_caret_options(account),
+                'columns': self._make_columns(
+                    report, base, rate, deductible, options),
             })
         return lines
 
     @api.model
     def _report_expand_unfoldable_line_account_line(
-            self, report, options, line_dict_id, progress=None, offset=0):
+            self, report, options: dict, line_dict_id: str,
+            progress=None, offset: int = 0) -> list[dict]:
         account_id = int(line_dict_id.replace('fiscal_acc_', ''))
         account = self.env['account.account'].browse(account_id)
         date_from, date_to = self._resolve_period(report, options)
@@ -361,7 +418,9 @@ class AccountFiscalReportHandler(models.AbstractModel):
                 'expand_function': None,
                 'model': 'account.account',
                 'res_id': account.id,
-                'caret_options': 'account.account',
+                'caret_options': self._build_account_caret_options(
+                    account, s['date_from'], s['date_to']
+                ),
                 'columns': self._make_columns(
                     report, base, s['rate'], base * s['rate'] / 100.0, options),
             })
@@ -372,7 +431,7 @@ class AccountFiscalReportHandler(models.AbstractModel):
     # ------------------------------------------------------------------
 
     @api.model
-    def open_journal_items(self, report, options, params):
+    def open_journal_items(self, report, options: dict, params: dict | None) -> dict:
         params = params or {}
         account = self.env['account.account'].browse(params.get('res_id'))
         if not account:
@@ -390,6 +449,7 @@ class AccountFiscalReportHandler(models.AbstractModel):
             'name': _('Journal Items'),
             'res_model': 'account.move.line',
             'view_mode': 'list,form',
+            'views': [(False, 'list'), (False, 'form')],
             'domain': domain,
             'context': {
                 'search_default_account_id': account.id,
@@ -398,28 +458,38 @@ class AccountFiscalReportHandler(models.AbstractModel):
         }
 
     @api.model
-    def open_general_ledger(self, report, options, params):
+    def open_general_ledger(self, report, options: dict, params: dict | None) -> dict:
         params = params or {}
         account = self.env['account.account'].browse(params.get('res_id'))
         gl_action = self.env.ref(
-            'account.action_report_general_ledger', raise_if_not_found=False)
+            'account_reports.action_account_report_general_ledger',
+            raise_if_not_found=False,
+        )
+        gl_report = self.env.ref(
+            'account_reports.general_ledger_report', raise_if_not_found=False)
         if gl_action:
-            return {
-                'type': 'ir.actions.act_window',
-                'name': _('General Ledger'),
-                'res_model': gl_action.res_model or 'account.report',
-                'view_mode': 'list,form',
-                'domain': (
-                    [('account_id', '=', account.id)] if account else []
-                ),
-                'context': {
-                    'active_id': account.id if account else False,
+            ctx = {'report_id': gl_report.id} if gl_report else {}
+            if account:
+                ctx['active_id'] = account.id
+                ctx['default_account_id'] = account.id
+            action_dict = {
+                'type': 'ir.actions.client',
+                'name': gl_action.name or _('General Ledger'),
+                'tag': gl_action.tag or 'account_report',
+                'context': ctx,
+                'params': {
+                    'report_id': gl_report.id if gl_report else False,
+                    'options': {
+                        'date': (options or {}).get('date') or {},
+                        'filter_search_bar': account.code if account else '',
+                    },
                 },
             }
+            return action_dict
         return self.open_journal_items(report, options, params)
 
     @api.model
-    def open_multi_rate_accounts(self, report, options, params):
+    def open_multi_rate_accounts(self, report, options: dict, params: dict | None) -> dict:
         account_ids = options.get('multi_rate_accounts', []) or []
         return {
             'type': 'ir.actions.act_window',

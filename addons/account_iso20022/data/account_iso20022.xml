@@ -2,30 +2,30 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data noupdate="1">
-        <record id="account_payment_method_sepa_ct" model="account.payment.method">
-            <field name="code">sepa_ct</field>
-            <field name="name">SEPA Credit Transfer</field>
-            <field name="payment_type">outbound</field>
+        <record model="account.payment.method" id="account_payment_method_sepa_ct">
+            <field name="payment_type" type="char">outbound</field>
+            <field name="name" type="char">SEPA Credit Transfer</field>
+            <field name="code" type="char">sepa_ct</field>
         </record>
-        <record id="account_payment_method_iso20022" model="account.payment.method">
-            <field name="code">iso20022</field>
-            <field name="name">ISO20022</field>
-            <field name="payment_type">outbound</field>
+        <record model="account.payment.method" id="account_payment_method_iso20022">
+            <field name="payment_type" type="char">outbound</field>
+            <field name="name" type="char">ISO20022</field>
+            <field name="code" type="char">iso20022</field>
         </record>
-        <record id="account_payment_method_iso20022_se" model="account.payment.method">
-            <field name="code">iso20022_se</field>
-            <field name="name">Swedish ISO20022</field>
-            <field name="payment_type">outbound</field>
+        <record model="account.payment.method" id="account_payment_method_iso20022_se">
+            <field name="payment_type" type="char">outbound</field>
+            <field name="name" type="char">Swedish ISO20022</field>
+            <field name="code" type="char">iso20022_se</field>
         </record>
-        <record id="account_payment_method_iso20022_ch" model="account.payment.method">
-            <field name="code">iso20022_ch</field>
-            <field name="name">Swiss ISO20022</field>
-            <field name="payment_type">outbound</field>
+        <record model="account.payment.method" id="account_payment_method_iso20022_ch">
+            <field name="payment_type" type="char">outbound</field>
+            <field name="name" type="char">Swiss ISO20022</field>
+            <field name="code" type="char">iso20022_ch</field>
         </record>
-        <record id="account_payment_method_iso20022_us" model="account.payment.method">
-            <field name="code">iso20022_us</field>
-            <field name="name">U.S. ISO20022</field>
-            <field name="payment_type">outbound</field>
+        <record model="account.payment.method" id="account_payment_method_iso20022_us">
+            <field name="payment_type" type="char">outbound</field>
+            <field name="name" type="char">U.S. ISO20022</field>
+            <field name="code" type="char">iso20022_us</field>
         </record>
     </data>
 </odoo>

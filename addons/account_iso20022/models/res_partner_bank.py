@@ -4,10 +4,11 @@
 from odoo import api, fields, models
 
 
-class ResPartnerBank(models.Model):
+class CompleteIso20022PartnerBank(models.Model):
     _inherit = "res.partner.bank"
 
     is_third_party = fields.Boolean(
+        string="Third-Party Account",
         compute="_compute_is_third_party",
         store=True,
         readonly=False,
@@ -16,7 +17,7 @@ class ResPartnerBank(models.Model):
     )
     third_party_beneficiary_id = fields.Many2one(
         comodel_name="res.partner",
-        string="Third Party Beneficiary",
+        string="Third-Party Beneficiary",
         ondelete="set null",
         help="Beneficiary partner when the account holder is a third party.",
     )
@@ -26,7 +27,7 @@ class ResPartnerBank(models.Model):
     )
 
     @api.depends("holder_name", "partner_id.name")
-    def _compute_is_third_party(self):
+    def _compute_is_third_party(self) -> None:
         for account in self:
             if account.holder_name and account.partner_id.name and \
                     account.holder_name != account.partner_id.name:

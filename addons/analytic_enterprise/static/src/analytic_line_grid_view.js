@@ -4,11 +4,17 @@
 
 import { registry } from "@web/core/registry";
 import { gridView } from "@web_grid/grid_view";
-import { AnalyticLineGridModel } from "./analytic_line_grid_model";
+import { GridController } from "@web_grid/grid_controller";
+import { CompleteAnalyticGridModel } from "./analytic_line_grid_model";
 
-export const analyticLineGridView = {
+export class CompleteAnalyticGridController extends GridController {
+    static Model = CompleteAnalyticGridModel;
+}
+
+export const completeAnalyticGridView = {
     ...gridView,
-    Model: AnalyticLineGridModel,
+    Controller: CompleteAnalyticGridController,
+    Model: CompleteAnalyticGridModel,
 };
 
-registry.category("views").add("analytic_line_grid", analyticLineGridView);
+registry.category("views").add("analytic_line_grid", completeAnalyticGridView);

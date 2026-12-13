@@ -91,13 +91,25 @@ class TestReleaseToPayInvoice(TransactionCase):
         self.assertEqual(bill.release_to_pay, 'exception')
 
     def test_04_purchase_controlled(self):
-        po = self._create_purchase_order(purchase_method='purchase')
+        po = self._create_purchase_order(purchase_method='purchase', qty=10)
         po_line = po.order_line
         self.assertEqual(po_line.qty_received, 0.0)
-        bill = self._create_bill(po_line, 5, 100.0)
-        self.assertEqual(bill.release_to_pay, 'yes')
-        bill_exception = self._create_bill(po_line, 10, 100.0)
-        self.assertEqual(bill_exception.release_to_pay, 'exception')
+        bill_one = self._create_bill(po_line, 6, 100.0)
+        self.assertEqual(bill_one.release_to_pay, 'yes')
+        bill_two = self._create_bill(po_line, 4, 100.0)
+        self.assertEqual(bill_two.release_to_pay, 'yes')
+        # 10/10 already invoiced: an additional bill for 2 must not be released.
+        bill_three = self._create_bill(po_line, 2, 100.0)
+        self.assertEqual(bill_three.release_to_pay, 'no')
+
+        other_po = self._create_purchase_order(purchase_method='purchase', qty=5)
+        other_line = other_po.order_line
+        first_bill = self._create_bill(other_line, 3, 100.0)
+        self.assertEqual(first_bill.release_to_pay, 'yes')
+        # Partially over-ordered: 3 + 4 = 7 invoiced against an order of 5
+        # (7 - 4 = 3 < 5 but 7 > 5) -> exception.
+        second_bill = self._create_bill(other_line, 4, 100.0)
+        self.assertEqual(second_bill.release_to_pay, 'exception')
 
     def test_05_unlinked_bill_exception(self):
         expense_account = self.env['account.account'].search([
@@ -135,8 +147,41 @@ class TestReleaseToPayInvoice(TransactionCase):
             action_name='action_move_in_invoice_type',
             search_default_in_invoice=1,
         )
-        result = journal.open_action()
+        action = journal.open_action()
+        self.assertIsInstance(action, dict)
         expected_view = self.env.ref(
             'account_3way_match.account_invoice_filter_inherit_account_3way_match')
-        self.assertIsInstance(result, dict)
-        self.assertEqual(result.get('search_view_id'), expected_view.id)
+        self.assertEqual(action.get('search_view_id'), expected_view.id)
+
+    def test_08_empty_bill_and_zero_received_overbill(self):
+        empty_bill = self.env['account.move'].create(dict(
+            move_type='in_invoice',
+            partner_id=self.partner.id,
+            journal_id=self.journal.id,
+            currency_id=self.currency.id,
+            invoice_date=fields.Date.context_today(self),
+        ))
+        self.assertEqual(empty_bill.release_to_pay, 'no')
+
+        po = self._create_purchase_order(purchase_method='receive', qty=5)
+        po_line = po.order_line
+        self.assertEqual(po_line.qty_received, 0.0)
+        overbill = self._create_bill(po_line, 8, 100.0)
+        self.assertEqual(overbill.release_to_pay, 'exception')
+
+    def test_09_journal_dashboard_data_batched(self):
+        sale_journal = self.env['account.journal'].search([
+            ('type', '=', 'sale'),
+            ('company_id', '=', self.env.company.id),
+        ], limit=1)
+        journals = self.journal | sale_journal
+        data = journals._get_journal_dashboard_data_batched()
+        self.assertIsInstance(data, dict)
+        self.assertNotIn('error', data)
+        for journal in journals:
+            journal_data = data.get(journal.id)
+            if not isinstance(journal_data, dict):
+                journal_data = data.get(f'journal_{journal.id}', {})
+            self.assertNotIn('error', journal_data)
+            self.assertIn('number_draft', journal_data)
+            self.assertIn('number_waiting', journal_data)

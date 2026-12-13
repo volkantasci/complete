@@ -159,7 +159,7 @@ class TestInterCompanyInvoice(TransactionCase):
             .search([("auto_invoice_id", "=", inv.id), ("company_id", "=", self.co_buyer.id)])
         )
         writer = PdfWriter()
-        writer.add_blank_page(width=200, height=200)
+        writer.add_blank_page(200, 200)
         buf = io.BytesIO()
         writer.write(buf)
         minimal_pdf = buf.getvalue()
@@ -179,3 +179,90 @@ class TestInterCompanyInvoice(TransactionCase):
         self.assertTrue(mirror.message_main_attachment_id)
         self.assertEqual(mirror.message_main_attachment_id.mimetype, "application/pdf")
         self.assertTrue(mirror.message_main_attachment_id.name.endswith(".pdf"))
+
+    def _search_mirror(self, move):
+        return (
+            self.env["account.move"]
+            .sudo()
+            .search(
+                [("auto_invoice_id", "=", move.id), ("company_id", "=", self.co_buyer.id)]
+            )
+        )
+
+    def test_05_header_fields_and_default_analytic_distribution(self):
+        self.co_buyer.intercompany_document_state = "draft"
+        shared_term = self.env["account.payment.term"].create(
+            {"name": "IC Shared Term", "company_id": False}
+        )
+        private_term = self.env["account.payment.term"].create(
+            {"name": "Seller Private Term", "company_id": self.co_seller.id}
+        )
+        # Private payment terms of the source company must not be copied.
+        inv_private = self._create_seller_move("out_invoice")
+        inv_private.write(
+            {
+                "invoice_payment_term_id": private_term.id,
+                "payment_reference": "IC-REF-001",
+            }
+        )
+        inv_private.action_post()
+        mirror_private = self._search_mirror(inv_private)
+        self.assertEqual(len(mirror_private), 1)
+        self.assertEqual(mirror_private.payment_reference, "IC-REF-001")
+        self.assertIn(self.co_seller.display_name, mirror_private.invoice_origin)
+        self.assertIn(inv_private.name, mirror_private.invoice_origin)
+        self.assertFalse(mirror_private.invoice_payment_term_id)
+        # Shared (company-independent) payment terms are copied.
+        inv_shared = self._create_seller_move("out_invoice")
+        inv_shared.write({"invoice_payment_term_id": shared_term.id})
+        inv_shared.action_post()
+        mirror_shared = self._search_mirror(inv_shared)
+        self.assertEqual(mirror_shared.invoice_payment_term_id, shared_term)
+        # Analytic distribution: buyer default + shared accounts kept, seller
+        # private accounts stripped.
+        plan = self.env["account.analytic.plan"].create({"name": "IC Distribution Plan"})
+        buyer_acc = self.env["account.analytic.account"].create(
+            {"name": "Buyer Default AA", "plan_id": plan.id, "company_id": self.co_buyer.id}
+        )
+        shared_acc = self.env["account.analytic.account"].create(
+            {"name": "Shared AA", "plan_id": plan.id, "company_id": False}
+        )
+        seller_acc = self.env["account.analytic.account"].create(
+            {
+                "name": "Seller Private AA",
+                "plan_id": plan.id,
+                "company_id": self.co_seller.id,
+            }
+        )
+        self.env["account.analytic.distribution.model"].with_company(self.co_buyer).create(
+            {
+                "partner_id": self.co_seller.partner_id.id,
+                "company_id": self.co_buyer.id,
+                "analytic_distribution": {str(buyer_acc.id): 100.0},
+            }
+        )
+        inv_analytic = self._create_seller_move(
+            "out_invoice",
+            line_vals=[
+                {
+                    "name": "Analytic Consulting",
+                    "quantity": 1.0,
+                    "price_unit": 500.0,
+                    "analytic_distribution": {
+                        str(shared_acc.id): 60.0,
+                        str(seller_acc.id): 40.0,
+                    },
+                }
+            ],
+        )
+        inv_analytic.action_post()
+        mirror_analytic = self._search_mirror(inv_analytic)
+        self.assertEqual(len(mirror_analytic), 1)
+        mirror_line = mirror_analytic.invoice_line_ids.filtered(
+            lambda ln: ln.name == "Analytic Consulting"
+        )
+        self.assertEqual(len(mirror_line), 1)
+        distribution = mirror_line.analytic_distribution or {}
+        self.assertEqual(distribution.get(str(buyer_acc.id)), 100.0)
+        self.assertIn(str(shared_acc.id), distribution)
+        self.assertNotIn(str(seller_acc.id), distribution)

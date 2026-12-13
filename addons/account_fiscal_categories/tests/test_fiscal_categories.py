@@ -14,8 +14,12 @@ class FiscalReportStub:
     def __init__(self, env):
         self.env = env
 
+    def _get_amls(self, domain):
+        """Helper indirection kept out of the totals contract itself."""
+        return self.env['account.move.line'].search(domain)
+
     def _fetch_aml_totals(self, domain, options, col_group, date_scope):
-        amls = self.env['account.move.line'].search(domain)
+        amls = self._get_amls(domain)
         rows = {}
         for aml in amls:
             row = rows.setdefault(aml.account_id.id, {
@@ -46,21 +50,15 @@ class TestFiscalCategories(TransactionCase):
             'code': 'FTSTJ',
             'type': 'general',
         })
-        cls.counterpart = cls.env['account.account'].create({
-            'name': 'Fiscal Test Counterpart',
-            'code': 'FTST1010',
-            'account_type': 'asset_cash',
-        })
+        cls.counterpart = cls._create_account(
+            'Fiscal Test Counterpart', 'FTST1010', 'asset_cash')
         cls.category = cls.env['account.fiscal.category'].create({
             'name': 'Meal Expense',
             'code': 'MEAL',
         })
-        cls.account = cls.env['account.account'].create({
-            'name': 'Test Meals Expense',
-            'code': 'FTST6600',
-            'account_type': 'expense',
-            'fiscal_category_id': cls.category.id,
-        })
+        cls.account = cls._create_account(
+            'Test Meals Expense', 'FTST6600', 'expense',
+            fiscal_category_id=cls.category.id)
         cls.handler = cls.env['account.fiscal.report.handler']
         cls.report = FiscalReportStub(cls.env)
 
@@ -96,6 +94,40 @@ class TestFiscalCategories(TransactionCase):
             if c.get('expression_label') == name or c['name'] == name
         )
 
+    @classmethod
+    def _create_account(cls, name, code, account_type, **vals):
+        return cls.env['account.account'].create({
+            'name': name,
+            'code': code,
+            'account_type': account_type,
+            **vals,
+        })
+
+    def _make_rate(self, account, rate, date_from):
+        return self.env['account.account.fiscal.rate'].create({
+            'rate': rate,
+            'date_from': date_from,
+            'related_account_id': account.id,
+            'company_id': self.company.id,
+        })
+
+    def _period_options(self):
+        return {
+            'date_from': date(2026, 1, 1),
+            'date_to': date(2026, 12, 31),
+        }
+
+    def _search_amls(self, domain):
+        return self.env['account.move.line'].search(domain)
+
+    def _warnings(self, options):
+        return self.handler._customize_warnings(self.report, options, [])
+
+    def _make_split_rates(self):
+        """25% from 2025-12-01, then 50% from 2026-07-01 (multi-rate)."""
+        self._make_rate(self.account, 25.0, date(2025, 12, 1))
+        self._make_rate(self.account, 50.0, date(2026, 7, 1))
+
     # ------------------------------------------------------------------
     # Model tests
     # ------------------------------------------------------------------
@@ -126,33 +158,16 @@ class TestFiscalCategories(TransactionCase):
 
     def test_03_current_rate(self):
         today = date.today()
-        Rate = self.env['account.account.fiscal.rate']
-        Rate.create({
-            'rate': 10.0,
-            'date_from': today - timedelta(days=100),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
-        Rate.create({
-            'rate': 30.0,
-            'date_from': today - timedelta(days=10),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
+        self._make_rate(self.account, 10.0, today - timedelta(days=100))
+        self._make_rate(self.account, 30.0, today - timedelta(days=10))
         # Future rate must be ignored.
-        Rate.create({
-            'rate': 99.0,
-            'date_from': today + timedelta(days=10),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
+        self._make_rate(self.account, 99.0, today + timedelta(days=10))
         self.assertAlmostEqual(self.account.current_rate, 30.0)
-        # Account without rates -> 0.0
-        plain_account = self.env['account.account'].create({
-            'name': 'Plain Account',
-            'code': 'FTST0000',
-            'account_type': 'expense',
-        })
+        # The stored/computed display field still shows 0.0 when the
+        # account has no dated rate; the *report* default rate is 100.0%
+        # (see test_11, F6.1 / R16).
+        plain_account = self._create_account(
+            'Plain Account', 'FTST0000', 'expense')
         self.assertEqual(plain_account.current_rate, 0.0)
 
     def test_04_onchange_clears_fiscal_category(self):
@@ -176,17 +191,9 @@ class TestFiscalCategories(TransactionCase):
     # ------------------------------------------------------------------
 
     def test_05_single_rate_report(self):
-        self.env['account.account.fiscal.rate'].create({
-            'rate': 50.0,
-            'date_from': date(2025, 1, 1),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
+        self._make_rate(self.account, 50.0, date(2025, 1, 1))
         self._make_aml(self.account, date(2026, 6, 15), debit=1000.0)
-        options = {
-            'date_from': date(2026, 1, 1),
-            'date_to': date(2026, 12, 31),
-        }
+        options = self._period_options()
         lines = self.handler._dynamic_lines_generator(self.report, options)
         cat_line = lines[0]
         self.assertEqual(cat_line['level'], 1)
@@ -216,40 +223,28 @@ class TestFiscalCategories(TransactionCase):
             self._col(acc_line, 'total_amount')['no_format'], 1000.0)
         self.assertAlmostEqual(
             self._col(acc_line, 'rate')['no_format'], 50.0)
+        # F6.2: rate column strictly formatted with 2 decimals.
+        self.assertEqual(self._col(acc_line, 'rate')['name'], '50.00%')
         self.assertAlmostEqual(
             self._col(acc_line, 'deductible_amount')['no_format'], 500.0)
         # No multi-rate warning for single rate
         self.handler._custom_options_initializer(self.report, options)
         self.assertFalse(options['multi_rate_in_period'])
-        warnings = self.handler._customize_warnings(self.report, options, [])
+        self.assertTrue(options['show_currency_symbol'])
+        warnings = self._warnings(options)
         self.assertFalse(warnings)
 
     def test_06_multi_rate_report(self):
-        Rate = self.env['account.account.fiscal.rate']
-        Rate.create({
-            'rate': 25.0,
-            'date_from': date(2025, 12, 1),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
-        Rate.create({
-            'rate': 50.0,
-            'date_from': date(2026, 7, 1),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
+        self._make_split_rates()
         self._make_aml(self.account, date(2026, 3, 1), debit=1000.0)
         self._make_aml(self.account, date(2026, 9, 1), debit=2000.0)
-        options = {
-            'date_from': date(2026, 1, 1),
-            'date_to': date(2026, 12, 31),
-        }
+        options = self._period_options()
         self.handler._custom_options_initializer(self.report, options)
         self.assertTrue(options['multi_rate_in_period'])
         self.assertIn(self.account.id, options['multi_rate_accounts'])
 
         # Warning
-        warnings = self.handler._customize_warnings(self.report, options, [])
+        warnings = self._warnings(options)
         self.assertEqual(len(warnings), 1)
         warning = warnings[0]
         self.assertEqual(warning['id'], 'fiscal_multi_rate')
@@ -284,35 +279,26 @@ class TestFiscalCategories(TransactionCase):
         self.assertEqual(len(slice_lines), 2)
         first, second = slice_lines
         self.assertEqual(first['level'], 3)
-        self.assertEqual(first['caret_options'], 'account.account')
+        self.assertEqual(
+            [opt['action'] for opt in first['caret_options']],
+            ['open_general_ledger', 'open_journal_items'],
+        )
         self.assertAlmostEqual(
             self._col(first, 'total_amount')['no_format'], 1000.0)
         self.assertAlmostEqual(self._col(first, 'rate')['no_format'], 25.0)
+        self.assertEqual(self._col(first, 'rate')['name'], '25.00%')
         self.assertAlmostEqual(
             self._col(first, 'deductible_amount')['no_format'], 250.0)
         self.assertAlmostEqual(
             self._col(second, 'total_amount')['no_format'], 2000.0)
         self.assertAlmostEqual(self._col(second, 'rate')['no_format'], 50.0)
+        self.assertEqual(self._col(second, 'rate')['name'], '50.00%')
         self.assertAlmostEqual(
             self._col(second, 'deductible_amount')['no_format'], 1000.0)
 
     def test_07_open_multi_rate_accounts(self):
-        self.env['account.account.fiscal.rate'].create({
-            'rate': 25.0,
-            'date_from': date(2025, 12, 1),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
-        self.env['account.account.fiscal.rate'].create({
-            'rate': 50.0,
-            'date_from': date(2026, 7, 1),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
-        options = {
-            'date_from': date(2026, 1, 1),
-            'date_to': date(2026, 12, 31),
-        }
+        self._make_split_rates()
+        options = self._period_options()
         self.handler._custom_options_initializer(self.report, options)
         action = self.handler.open_multi_rate_accounts(
             self.report, options, None)
@@ -322,18 +308,10 @@ class TestFiscalCategories(TransactionCase):
             action['domain'], [('id', 'in', [self.account.id])])
 
     def test_08_open_journal_items(self):
-        self.env['account.account.fiscal.rate'].create({
-            'rate': 25.0,
-            'date_from': date(2026, 7, 1),
-            'related_account_id': self.account.id,
-            'company_id': self.company.id,
-        })
+        self._make_rate(self.account, 25.0, date(2026, 7, 1))
         self._make_aml(self.account, date(2026, 3, 1), debit=1000.0)
         self._make_aml(self.account, date(2026, 9, 1), debit=2000.0)
-        options = {
-            'date_from': date(2026, 1, 1),
-            'date_to': date(2026, 12, 31),
-        }
+        options = self._period_options()
         # With explicit slice dates.
         action = self.handler.open_journal_items(self.report, options, {
             'res_id': self.account.id,
@@ -342,13 +320,13 @@ class TestFiscalCategories(TransactionCase):
         })
         self.assertEqual(action['type'], 'ir.actions.act_window')
         self.assertEqual(action['res_model'], 'account.move.line')
-        amls = self.env['account.move.line'].search(action['domain'])
+        amls = self._search_amls(action['domain'])
         self.assertEqual(len(amls), 1)
         self.assertAlmostEqual(sum(amls.mapped('debit')), 2000.0)
         # Without slice dates -> full options period.
         action2 = self.handler.open_journal_items(
             self.report, options, {'res_id': self.account.id})
-        amls2 = self.env['account.move.line'].search(action2['domain'])
+        amls2 = self._search_amls(action2['domain'])
         self.assertEqual(len(amls2), 2)
 
     def test_09_caret_options(self):
@@ -370,3 +348,97 @@ class TestFiscalCategories(TransactionCase):
         self.assertEqual(
             template.cycle_id.id,
             self.env.ref('account_reports.cycle_operating_expenses').id)
+
+    # ------------------------------------------------------------------
+    # F6 regression tests
+    # ------------------------------------------------------------------
+
+    def test_11_unrated_account_defaults_full_deductible(self):
+        """F6.1 / R16: an account with no dated rate on or before the
+        journal item's date defaults to a 100.0% rate, i.e. the
+        deductible amount equals the total amount."""
+        self._make_aml(self.account, date(2026, 6, 15), debit=1000.0)
+        options = self._period_options()
+        slices = self.handler._get_rate_slices(
+            self.account, date(2026, 1, 1), date(2026, 12, 31))
+        self.assertEqual(len(slices), 1)
+        self.assertEqual(slices[0]['rate'], 100.0)
+        lines = self.handler._dynamic_lines_generator(self.report, options)
+        cat_line = lines[0]
+        account_lines = self.handler._report_expand_unfoldable_line_category_line(
+            self.report, options, cat_line['id'])
+        self.assertEqual(len(account_lines), 1)
+        acc_line = account_lines[0]
+        self.assertAlmostEqual(
+            self._col(acc_line, 'rate')['no_format'], 100.0)
+        self.assertEqual(self._col(acc_line, 'rate')['name'], '100.00%')
+        total = self._col(acc_line, 'total_amount')['no_format']
+        deductible = self._col(acc_line, 'deductible_amount')['no_format']
+        self.assertAlmostEqual(total, 1000.0)
+        self.assertEqual(deductible, total)
+        total_line = [ln for ln in lines if ln['level'] == 0][0]
+        self.assertEqual(
+            self._col(total_line, 'deductible_amount')['no_format'],
+            self._col(total_line, 'total_amount')['no_format'])
+
+    def test_12_category_line_options_and_formatting(self):
+        """F6.2: expanding a category line passes the options, monetary
+        cells carry the company currency symbol and rate cells are
+        strictly 2-decimal (e.g. '69.00%', '50.00%')."""
+        second_account = self._create_account(
+            'Test Gift Expense', 'FTST6601', 'expense',
+            fiscal_category_id=self.category.id)
+        self._make_rate(self.account, 69.0, date(2025, 6, 1))
+        self._make_rate(second_account, 50.0, date(2025, 6, 1))
+        self._make_aml(self.account, date(2026, 6, 15), debit=1000.0)
+        self._make_aml(second_account, date(2026, 6, 15), debit=1000.0)
+        options = self._period_options()
+        self.handler._custom_options_initializer(self.report, options)
+        self.assertTrue(options['show_currency_symbol'])
+        lines = self.handler._dynamic_lines_generator(self.report, options)
+        cat_line = lines[0]
+        account_lines = self.handler._report_expand_unfoldable_line_category_line(
+            self.report, options, cat_line['id'])
+        self.assertEqual(len(account_lines), 2)
+        currency = self.company.currency_id
+        symbol = currency.symbol or currency.name
+        # Accounts are sorted by code: FTST6600 (69%) then FTST6601 (50%).
+        expected_rates = ('69.00%', '50.00%')
+        for acc_line, expected in zip(
+                account_lines, expected_rates, strict=True):
+            self.assertEqual(
+                self._col(acc_line, 'rate')['name'], expected)
+            for label in ('total_amount', 'deductible_amount'):
+                money_name = self._col(acc_line, label)['name']
+                self.assertIn(symbol, money_name)
+                self.assertTrue(
+                    money_name.startswith(symbol)
+                    or money_name.endswith(symbol))
+
+    def test_13_open_general_ledger(self):
+        """F6.3: the General Ledger caret action targets Complete's
+        General Ledger report client action."""
+        gl_action = self.env.ref(
+            'account_reports.action_account_report_general_ledger')
+        gl_report = self.env.ref('account_reports.general_ledger_report')
+        options = self._period_options()
+        action = self.handler.open_general_ledger(
+            self.report, options, {'res_id': self.account.id})
+        self.assertEqual(action['type'], 'ir.actions.client')
+        self.assertEqual(action['tag'], 'account_report')
+        self.assertEqual(action['name'], gl_action.name)
+        self.assertEqual(action['params']['report_id'], gl_report.id)
+        self.assertEqual(action['context']['report_id'], gl_report.id)
+        self.assertEqual(
+            action['context']['active_id'], self.account.id)
+        self.assertEqual(
+            action['context']['default_account_id'], self.account.id)
+        self.assertEqual(
+            action['params']['options']['filter_search_bar'],
+            self.account.code)
+        # Without a res_id the action still resolves to the GL report.
+        action_noline = self.handler.open_general_ledger(
+            self.report, options, {})
+        self.assertEqual(action_noline['type'], 'ir.actions.client')
+        self.assertEqual(
+            action_noline['params']['options']['filter_search_bar'], '')

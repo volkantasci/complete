@@ -1,18 +1,18 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="account_journal_dashboard_kanban_view_inherit_account_3way_match" model="ir.ui.view">
-        <field name="name">account.journal.dashboard.kanban.inherit.account.3way.match</field>
+    <record model="ir.ui.view" id="account_journal_dashboard_kanban_view_inherit_account_3way_match">
+        <field name="name" type="char">account.journal.dashboard.kanban.inherit.account.3way.match</field>
         <field name="model">account.journal</field>
         <field name="inherit_id" ref="account.account_journal_dashboard_kanban_view"/>
         <field name="arch" type="xml">
-            <xpath expr="//a[span[@id='account_dashboard_purchase_draft']]" position="attributes">
+            <xpath position="attributes" expr="//a[span[@id='account_dashboard_purchase_draft']]">
                 <attribute name="context">{'search_default_bills_to_validate': 1}</attribute>
             </xpath>
-            <xpath expr="//a[span[@id='account_dashboard_bills_to_pay']]" position="attributes">
+            <xpath position="attributes" expr="//a[span[@id='account_dashboard_bills_to_pay']]">
                 <attribute name="context">{'search_default_bills_to_pay': 1}</attribute>
             </xpath>
-            <xpath expr="//a[span[@id='account_dashboard_bills_late']]" position="attributes">
+            <xpath position="attributes" expr="//a[span[@id='account_dashboard_bills_late']]">
                 <attribute name="context">{'search_default_late': 1}</attribute>
             </xpath>
         </field>

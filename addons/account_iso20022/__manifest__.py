@@ -1,11 +1,11 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 {
-    "name": "SEPA Credit Transfer / ISO20022",
+    "license": "AGPL-3",
+    "author": "Complete contributors",
     "version": "20.0.1.0.0",
     "category": "Accounting/Accounting",
-    "author": "Complete contributors",
-    "license": "AGPL-3",
+    "name": "SEPA Credit Transfer / ISO20022",
     "depends": ["account_batch_payment"],
     "post_init_hook": "init_initiating_party_names",
     "data": [

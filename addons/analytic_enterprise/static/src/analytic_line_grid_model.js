@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { GridModel, formatIsoDate, isoToday, parseIsoDate } from "@web_grid/grid_model";
+import * as gridModelLib from "@web_grid/grid_model";
 import { localization } from "@web/core/l10n/localization";
 
 /**
@@ -13,7 +13,7 @@ import { localization } from "@web/core/l10n/localization";
  * resolves the fiscal-year window covering the anchor date; this model turns
  * that window into one monthly column per month of the fiscal year.
  */
-export class AnalyticLineGridModel extends GridModel {
+export class CompleteAnalyticGridModel extends gridModelLib.GridModel {
     async resolveDateColumns(anchorIso, range, showWeekends) {
         if (range.span === "year" && range.step === "month") {
             const { date_from, date_to } = await this.orm.call(
@@ -22,22 +22,22 @@ export class AnalyticLineGridModel extends GridModel {
                 [anchorIso],
                 { context: this.state.context }
             );
-            const today = isoToday();
+            const today = gridModelLib.isoToday();
             const locale = (localization.code || "en-US").replace("_", "-");
             const monthYearFmt = new Intl.DateTimeFormat(locale, {
                 month: "long",
                 year: "numeric",
                 timeZone: "UTC",
             });
-            const startDt = parseIsoDate(date_from);
-            const endDt = parseIsoDate(date_to);
+            const startDt = gridModelLib.parseIsoDate(date_from);
+            const endDt = gridModelLib.parseIsoDate(date_to);
             const cols = [];
             const cursor = new Date(Date.UTC(startDt.getUTCFullYear(), startDt.getUTCMonth(), 1));
             while (cursor.getTime() <= endDt.getTime()) {
                 const mStart = new Date(cursor.getTime());
                 const mEnd = new Date(Date.UTC(cursor.getUTCFullYear(), cursor.getUTCMonth() + 1, 0));
-                const start = formatIsoDate(mStart);
-                const end = formatIsoDate(mEnd);
+                const start = gridModelLib.formatIsoDate(mStart);
+                const end = gridModelLib.formatIsoDate(mEnd);
                 const key = `${mStart.getUTCFullYear()}-${String(mStart.getUTCMonth() + 1).padStart(2, "0")}`;
                 cols.push({
                     key,

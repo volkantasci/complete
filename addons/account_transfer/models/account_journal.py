@@ -3,11 +3,11 @@
 from odoo import api, models
 
 
-class AccountJournal(models.Model):
+class CompleteTransferJournal(models.Model):
     _inherit = 'account.journal'
 
     @api.ondelete(at_uninstall=False)
-    def _unlink_cascade_transfer_model(self):
+    def _unlink_cascade_transfer_model(self) -> None:
         if self.env.context.get('force_delete'):
             transfer_models = self.env['account.transfer.model'].search([
                 ('journal_id', 'in', self.ids),

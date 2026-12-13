@@ -4,7 +4,7 @@
 from odoo import fields, models
 
 
-class ResPartner(models.Model):
+class CompleteIso20022Partner(models.Model):
     _inherit = "res.partner"
 
     iso20022_lei = fields.Char(
@@ -20,7 +20,7 @@ class ResPartner(models.Model):
              "additional identifier helpers are not available.",
     )
 
-    def _compute_iso20022_lei(self):
+    def _compute_iso20022_lei(self) -> None:
         for partner in self:
             lei = False
             get_additional = getattr(
@@ -35,7 +35,7 @@ class ResPartner(models.Model):
                 lei = partner.iso20022_lei_fallback
             partner.iso20022_lei = lei
 
-    def _inverse_iso20022_lei(self):
+    def _inverse_iso20022_lei(self) -> None:
         for partner in self:
             partner_setter = getattr(partner, "_set_additional_identifier", None)
             if callable(partner_setter):

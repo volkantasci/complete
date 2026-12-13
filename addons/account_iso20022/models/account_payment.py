@@ -14,39 +14,24 @@ SEPA_AREA_CURRENCIES = {
 }
 
 
-class AccountPayment(models.Model):
+class CompleteIso20022Payment(models.Model):
     _inherit = "account.payment"
 
     sepa_pain_version = fields.Selection(
         related="payment_method_line_id.sepa_pain_version",
         string="SEPA pain.001 Version",
     )
-    iso20022_uetr = fields.Char(
-        string="UETR",
-        copy=False,
-        compute="_compute_iso20022_uetr",
-        store=True,
-        readonly=False,
-        help="Unique End to End Transaction Reference. Automatically "
-             "generated for generic ISO20022 payments.",
-    )
     iso20022_priority = fields.Selection(
         selection=[
-            ("NORM", "Normal"),
-            ("HIGH", "High"),
-            ("URGP", "Urgent"),
-            ("SVDA", "Very urgent"),
+            ("NORM", "NORM - Normal"),
+            ("HIGH", "HIGH - High"),
+            ("URGP", "URGP - Critical urgency"),
+            ("SVDA", "SVDA - Same day"),
         ],
         compute="_compute_iso20022_priority",
         store=True,
         readonly=False,
         string="ISO20022 Priority",
-    )
-    available_iso20022_priority = fields.Json(
-        compute="_compute_available_iso20022_priority",
-    )
-    payment_method_is_iso20022 = fields.Boolean(
-        related="payment_method_id.is_iso20022",
     )
     iso20022_charge_bearer = fields.Selection(
         selection=[
@@ -61,22 +46,37 @@ class AccountPayment(models.Model):
         tracking=True,
         string="ISO20022 Charge Bearer",
     )
+    iso20022_uetr = fields.Char(
+        string="UETR",
+        copy=False,
+        compute="_compute_iso20022_uetr",
+        store=True,
+        readonly=False,
+        help="Unique End to End Transaction Reference. Automatically "
+             "generated for generic ISO20022 payments.",
+    )
+    available_iso20022_priority = fields.Json(
+        compute="_compute_available_iso20022_priority",
+    )
+    payment_method_is_iso20022 = fields.Boolean(
+        related="payment_method_id.is_iso20022",
+    )
 
     # ------------------------------------------------------------------
     # Bank account hooks
     # ------------------------------------------------------------------
     @api.model
-    def _get_method_codes_using_bank_account(self):
+    def _get_method_codes_using_bank_account(self) -> list:
         codes = super()._get_method_codes_using_bank_account()
         return codes + list(ISO20022_CODES)
 
     @api.model
-    def _get_method_codes_needing_bank_account(self):
+    def _get_method_codes_needing_bank_account(self) -> list:
         codes = super()._get_method_codes_needing_bank_account()
         return codes + list(ISO20022_CODES)
 
     @api.constrains("payment_method_line_id", "journal_id")
-    def _check_sepa_bank_account(self):
+    def _check_sepa_bank_account(self) -> None:
         for payment in self:
             if payment.payment_method_code != "sepa_ct":
                 continue
@@ -91,7 +91,7 @@ class AccountPayment(models.Model):
                 ))
 
     @api.constrains("payment_method_line_id", "currency_id")
-    def _check_sepa_currency(self):
+    def _check_sepa_currency(self) -> None:
         for payment in self:
             if payment.payment_method_code == "sepa_ct":
                 if payment.currency_id and payment.currency_id.name != "EUR":
@@ -100,7 +100,7 @@ class AccountPayment(models.Model):
                     ))
 
     @api.model
-    def _get_payment_method_codes_to_exclude(self):
+    def _get_payment_method_codes_to_exclude(self) -> list:
         excluded = super()._get_payment_method_codes_to_exclude()
         # Hide sepa_ct when the company currency is not a SEPA-area
         # currency: only sepa_ct is EUR restricted.
@@ -117,7 +117,7 @@ class AccountPayment(models.Model):
     # Computes
     # ------------------------------------------------------------------
     @api.model_create_multi
-    def create(self, vals_list):
+    def create(self, vals_list: list[dict]):
         for vals in vals_list:
             if self.env.context.get("import_file"):
                 continue
@@ -126,7 +126,7 @@ class AccountPayment(models.Model):
         return super().create(vals_list)
 
     @api.depends("payment_method_line_id.code")
-    def _compute_iso20022_uetr(self):
+    def _compute_iso20022_uetr(self) -> None:
         for payment in self:
             if payment.iso20022_uetr:
                 continue
@@ -137,7 +137,7 @@ class AccountPayment(models.Model):
                 payment.iso20022_uetr = False
 
     @api.depends("payment_method_line_id.code", "journal_id")
-    def _compute_iso20022_priority(self):
+    def _compute_iso20022_priority(self) -> None:
         for payment in self:
             code = payment.payment_method_line_id.code
             journal = payment.journal_id
@@ -152,7 +152,7 @@ class AccountPayment(models.Model):
             )
 
     @api.depends("payment_method_line_id.code")
-    def _compute_available_iso20022_priority(self):
+    def _compute_available_iso20022_priority(self) -> None:
         for payment in self:
             if payment.payment_method_line_id.code == "sepa_ct":
                 payment.available_iso20022_priority = ["NORM", "HIGH"]
@@ -162,7 +162,7 @@ class AccountPayment(models.Model):
                 ]
 
     @api.depends("payment_method_line_id.code", "journal_id")
-    def _compute_iso20022_charge_bearer(self):
+    def _compute_iso20022_charge_bearer(self) -> None:
         for payment in self:
             if payment.iso20022_charge_bearer:
                 continue
@@ -188,4 +188,4 @@ class AccountPayment(models.Model):
                         len(payment.transaction_uuid) != 32:
                     payment.transaction_uuid = uuid.uuid4().hex
             else:
-                super(AccountPayment, payment)._compute_transaction_uuid()
+                super(CompleteIso20022Payment, payment)._compute_transaction_uuid()

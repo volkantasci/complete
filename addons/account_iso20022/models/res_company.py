@@ -6,11 +6,11 @@ from odoo import api, fields, models
 from .iso20022_text import epc_sanitize_text
 
 
-class ResCompany(models.Model):
+class CompleteIso20022Company(models.Model):
     _inherit = "res.company"
 
     iso20022_orgid_id = fields.Char(
-        string="Organization Identification",
+        string="Identification",
         size=35,
         copy=False,
         compute="_compute_iso20022_orgid",
@@ -20,7 +20,7 @@ class ResCompany(models.Model):
              "originator of the credit transfer.",
     )
     iso20022_orgid_issr = fields.Char(
-        string="Organization Identification Issuer",
+        string="Issuer",
         size=35,
         copy=False,
         compute="_compute_iso20022_orgid",
@@ -28,7 +28,7 @@ class ResCompany(models.Model):
         readonly=False,
     )
     iso20022_initiating_party_name = fields.Char(
-        string="Initiating Party Name",
+        string="Your Company Name",
         size=70,
         copy=False,
         help="Name of the party initiating the credit transfer. "
@@ -41,7 +41,7 @@ class ResCompany(models.Model):
     )
 
     @api.depends("partner_id.vat", "country_id")
-    def _compute_iso20022_orgid(self):
+    def _compute_iso20022_orgid(self) -> None:
         for company in self:
             if company.country_id.code == "BE":
                 if not company.iso20022_orgid_id:
@@ -53,7 +53,7 @@ class ResCompany(models.Model):
                     company.iso20022_orgid_issr = "KBO-BCE"
 
     @api.model_create_multi
-    def create(self, vals_list):
+    def create(self, vals_list: list[dict]):
         companies = super().create(vals_list)
         for company in companies:
             if not company.iso20022_initiating_party_name:

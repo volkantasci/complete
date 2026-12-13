@@ -3,22 +3,20 @@
 from odoo import api, fields, models
 
 
-class AccountAnalyticLine(models.Model):
+class CompleteAnalyticLine(models.Model):
     _inherit = "account.analytic.line"
 
     @api.model
-    def grid_compute_year_range(self, anchor):
+    def grid_compute_year_range(self, anchor: str | None = None) -> dict[str, str]:
         """Return the fiscal-year window covering the grid anchor date.
 
         The web client calls this with the current anchor (an ISO date) when
-        the user switches the analytic reporting grid to the yearly range.
-        The returned window drives the monthly columns of the grid, so it
-        always follows the company's fiscal year rather than the calendar
-        year. When no anchor is given, today's date is used.
+        the yearly range of the analytic reporting grid is activated.
+        When no anchor is given, today's date is used.
         """
         anchor_date = fields.Date.to_date(anchor) or fields.Date.context_today(self)
-        res = self.env.company.compute_fiscalyear_dates(anchor_date)
+        bounds = self.env.company.compute_fiscalyear_dates(anchor_date)
         return {
-            "date_from": fields.Date.to_string(res["date_from"]),
-            "date_to": fields.Date.to_string(res["date_to"]),
+            "date_from": fields.Date.to_string(bounds["date_from"]),
+            "date_to": fields.Date.to_string(bounds["date_to"]),
         }

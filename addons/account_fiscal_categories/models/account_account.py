@@ -3,7 +3,7 @@
 from odoo import api, fields, models
 
 
-class AccountAccount(models.Model):
+class CompleteFiscalAccount(models.Model):
     _inherit = 'account.account'
 
     fiscal_category_id = fields.Many2one(
@@ -30,6 +30,6 @@ class AccountAccount(models.Model):
             account.current_rate = rates[0].rate if rates else 0.0
 
     @api.onchange('internal_group')
-    def _onchange_internal_group_fiscal_category(self):
-        if self.internal_group not in ('asset', 'expense', 'income'):
+    def _onchange_internal_group_fiscal_category(self) -> None:
+        if self.internal_group not in {"asset", "expense", "income"}:
             self.fiscal_category_id = False
