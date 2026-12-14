@@ -218,7 +218,14 @@ class TestFiscalCategories(TransactionCase):
         self.assertEqual(len(account_lines), 1)
         acc_line = account_lines[0]
         self.assertFalse(acc_line['unfoldable'])
-        self.assertEqual(acc_line['caret_options'], 'account.account')
+        self.assertEqual(
+            [opt['action'] for opt in acc_line['caret_options']],
+            ['open_general_ledger', 'open_journal_items'],
+        )
+        self.assertEqual(
+            [opt['label'] for opt in acc_line['caret_options']],
+            ['General Ledger', 'Journal Items'],
+        )
         self.assertAlmostEqual(
             self._col(acc_line, 'total_amount')['no_format'], 1000.0)
         self.assertAlmostEqual(
