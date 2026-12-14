@@ -136,6 +136,13 @@ COMPATIBILITY_NAMES = frozenset({
     "account_fiscal_categories",  # slice 030-wave-d2-account-core-engines
     "account_transfer",  # slice 030-wave-d2-account-core-engines
     "analytic_enterprise",  # slice 030-wave-d2-account-core-engines
+    "project_enterprise",  # slice 031-wave-d3-project-enterprise
+    "project_enterprise_hr",  # slice 031-wave-d3-project-enterprise
+    "project_forecast",  # slice 031-wave-d3-project-enterprise
+    "sale_project_enterprise",  # slice 031-wave-d3-project-enterprise
+    "sale_planning",  # slice 031-wave-d3-project-enterprise
+    "sale_project_forecast",  # slice 031-wave-d3-project-enterprise
+    "project_timesheet_forecast",  # slice 031-wave-d3-project-enterprise
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

@@ -61,10 +61,8 @@ class CompletePlanningAnalysis(models.Model):
         readonly=True,
     )
 
-    def init(self):
-        tools.drop_view_if_exists(self.env.cr, self._table)
-        sql_view = (
-            f"CREATE OR REPLACE VIEW {self._table} AS ("
+    def _select(self) -> str:
+        return (
             " SELECT"
             " s.id AS id,"
             " s.id AS slot_id,"
@@ -80,9 +78,29 @@ class CompletePlanningAnalysis(models.Model):
             " s.role_id AS role_id,"
             " s.start_datetime AS start_datetime,"
             " s.state AS state"
-            " FROM planning_slot s"
-            " WHERE s.start_datetime IS NOT NULL"
-            "   AND s.end_datetime IS NOT NULL"
+        )
+
+    def _from(self) -> str:
+        return " FROM planning_slot s"
+
+    def _join(self) -> str:
+        return ""
+
+    def _where(self) -> str:
+        return " WHERE s.start_datetime IS NOT NULL AND s.end_datetime IS NOT NULL"
+
+    def _group_by(self) -> str:
+        return ""
+
+    def init(self):
+        tools.drop_view_if_exists(self.env.cr, self._table)
+        sql_view = (
+            f"CREATE OR REPLACE VIEW {self._table} AS ("
+            f"{self._select()}"
+            f"{self._from()}"
+            f"{self._join()}"
+            f"{self._where()}"
+            f"{self._group_by()}"
             ")"
         )
         self.env.cr.execute(sql_view)
