@@ -22,6 +22,6 @@ dates:
   implemented: "2026-12-14"
   verified: "2026-12-14"
 approvals:
-  - "owner: PENDING — Track A-UX Wave D2 030-wave-d2-account-core-engines decisions Q1-Q3 approved 2026-12-13; final merge checkpoint sign-off PENDING"
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave D2 030-wave-d2-account-core-engines decisions Q1-Q3 approved 2026-12-13; final merge checkpoint approved with all 5 sign-off items (2026-12-14 UTC) incl. 6 COMPATIBILITY_NAMES in tools/check_manifests.py, Q1 account_loans deferral, Q2 complete_consolidation dedup, Q3 account_batch_payment menu_batch_payment_purchases, and web_grid resolveDateColumns hook"
   - "verifier_r3: PASS — 34/34 acceptance scenarios (A1-A34), 0 rework, 29/29 comparison screens passed (incl. Purchase Settings S8, Vendor Bill Yes S9, Forced Override S10, Filters S11, Mobile S29 with 0px overflow); F1-F10 all closed at e943e7c86a15b8aded8e580081d0ebf4e1734fdc (complete-specs commit d8144c9afaf8c3c0405b08f246e338775c4e692f, review.md sha256 9ecdad17fc8b3723ad909c210966abc78716c8a9e10e80ddd887e170e26e0a8b)"
   - "odoo_tests: PASS — dual fresh-DB full OCA co-install (d030_r2_nodemo & d030_r2_demo: 87/87 PASS, 0 failed / 0 errors; live /odoo/accounting Purchase Dashboard SQL/Query overrides verified with 0 errors)"
