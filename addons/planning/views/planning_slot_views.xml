@@ -79,6 +79,7 @@
                 </div>
 
                 <sheet>
+                    <div class="oe_button_box" name="button_box"/>
                     <div class="o_planning_template_bar mb-3" groups="planning.group_planning_manager" invisible="not can_edit">
                         <field domain="[('id', 'in', template_autocomplete_ids)]" nolabel="1" options="{'badge_limit': 4}" widget="badges_many2one" name="template_id"/>
                     </div>
