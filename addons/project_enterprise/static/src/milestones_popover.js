@@ -8,8 +8,10 @@ import { useService } from "@web/core/utils/hooks";
  * project spans and milestone deadlines served by ``project.task``'s
  * read-only ``get_all_deadlines`` RPC, flagging reached and exceeded items.
  */
-export class MilestonesPopover extends Component {
-    static template = "project_enterprise.MilestonesPopover";
+export class MilestonesPopover
+    extends Component {
+    static template =
+        "project_enterprise.MilestonesPopover";
     props = useProps({
         close: t.function().optional(),
         resModel: t.string().optional(),

@@ -3,7 +3,7 @@
 from odoo import api, fields, models, tools
 
 
-class ProjectTimesheetForecastReportAnalysis(models.Model):
+class ProjectTimesheetForecastAnalysis(models.Model):
     _name = "project.timesheet.forecast.report.analysis"
     _description = "Planning & Timesheets Analysis"
     _auto = False

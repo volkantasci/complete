@@ -316,6 +316,28 @@ class TestProjectTimesheetForecast(TransactionCase):
         blacklist = self.env(user=planner.id)["ir.ui.menu"]._load_menus_blacklist()
         self.assertNotIn(menu.id, blacklist)
 
+        # F10: a dual-group user built WITHOUT project.group_project_user still
+        # loads the menu and reads the report through the explicit approver /
+        # planning-manager ACL rules instead of an AccessError.
+        dual_user = self._make_user(
+            "PTF Dual Reader",
+            "ptf_dual_reader_test",
+            (
+                "base.group_user",
+                "planning.group_planning_manager",
+                "hr_timesheet.group_hr_timesheet_approver",
+            ),
+        )
+        self.assertFalse(dual_user.has_group("project.group_project_user"))
+        self.assertNotIn(
+            menu.id,
+            self.env(user=dual_user.id)["ir.ui.menu"]._load_menus_blacklist(),
+        )
+        dual_rows = self.env(user=dual_user.id)[
+            "project.timesheet.forecast.report.analysis"
+        ].search([])
+        self.assertEqual(dual_rows._name, "project.timesheet.forecast.report.analysis")
+
         # Multi-company isolation: Company B users see none of Company A's rows.
         monday = self._monday_of_this_week()
         wednesday = monday + timedelta(days=2)

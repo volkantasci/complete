@@ -6,7 +6,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class PlanningSlot(models.Model):
+class SalePlanningSlot(models.Model):
     _inherit = "planning.slot"
 
     sale_line_id = fields.Many2one(
@@ -14,7 +14,7 @@ class PlanningSlot(models.Model):
         string="Sales Order Item",
         index=True,
         ondelete="cascade",
-        group_expand="_group_expand_sale_line_id",
+        group_expand="_expand_sale_line_grouping",
         falsy_value_label="Non-Billable",
         help="Sales order line this shift contributes to. An unscheduled "
         "shift linked here carries the line's remaining sold hours.",
@@ -52,7 +52,7 @@ class PlanningSlot(models.Model):
         search="_search_role_ids",
     )
 
-    def _group_expand_sale_line_id(self, sale_lines, domain):
+    def _expand_sale_line_grouping(self, sale_lines, domain):
         """Expand sales order items for the Schedule by Sales Order Gantt."""
         if not self.env.context.get("planning_expand_sale_line_id"):
             return sale_lines
@@ -66,15 +66,15 @@ class PlanningSlot(models.Model):
 
     @api.depends("sale_order_id.partner_id")
     def _compute_sale_partner_id(self):
-        for slot in self:
-            slot.partner_id = slot.sale_order_id.partner_id
+        for shift in self:
+            shift.partner_id = shift.sale_order_id.partner_id
 
     def _search_sale_partner_id(self, operator, value):
         orders = self.env["sale.order"].search([("partner_id", operator, value)])
         return [("sale_order_id", "in", orders.ids)]
 
     @api.depends("role_id")
-    def _compute_role_product_ids(self):
+    def _compute_role_product_ids(self) -> None:
         for slot in self:
             slot.role_product_ids = (
                 slot.role_id.product_ids if slot.role_id
@@ -83,9 +83,9 @@ class PlanningSlot(models.Model):
 
     @api.depends("sale_line_id", "sale_line_id.product_id.planning_enabled")
     def _compute_sale_line_plannable(self):
-        for slot in self:
-            slot.sale_line_plannable = bool(
-                slot.sale_line_id.product_id.planning_enabled
+        for shift in self:
+            shift.sale_line_plannable = bool(
+                shift.sale_line_id.product_id.planning_enabled
             )
 
     @api.depends("role_id")
@@ -93,7 +93,7 @@ class PlanningSlot(models.Model):
         for slot in self:
             slot.role_ids = slot.role_id if slot.role_id else self.env["planning.role"]
 
-    def _search_role_ids(self, operator, value):
+    def _search_role_ids(self, operator, value) -> list:
         return [("role_id", operator, value)]
 
     def _compute_role_id(self):
@@ -114,7 +114,7 @@ class PlanningSlot(models.Model):
         linked = slots.filtered("sale_line_id")
         if linked:
             linked._compute_role_id()
-            linked.mapped("sale_line_id")._post_process_planning_sale_line()
+            linked.mapped("sale_line_id")._maintain_single_remainder()
         return slots
 
     def _check_duplicate_unscheduled_create(self, vals_list):
@@ -129,7 +129,7 @@ class PlanningSlot(models.Model):
             if not line:
                 continue
             existing = line.planning_slot_ids.filtered(
-                lambda slot: not (slot.start_datetime and slot.end_datetime)
+                lambda shift: not (shift.start_datetime and shift.end_datetime)
             )
             if existing:
                 raise ValidationError(_(
@@ -152,7 +152,7 @@ class PlanningSlot(models.Model):
             if lines:
                 lines.with_context(
                     planning_sale_post_process=True
-                )._post_process_planning_sale_line()
+                )._maintain_single_remainder()
         return res
 
     def _check_manual_unschedule(self, vals):
@@ -237,7 +237,7 @@ class PlanningSlot(models.Model):
         self = self.with_context(planning_merge_unscheduled=True)
         res = super().action_unschedule()
         if lines:
-            lines._post_process_planning_sale_line()
+            lines._maintain_single_remainder()
         return res
 
     def auto_plan_id(self):
@@ -258,7 +258,7 @@ class PlanningSlot(models.Model):
             }
         return super().auto_plan_id()
 
-    def _get_employee_to_assign_priority_list(self):
+    def _get_employee_to_assign_priority_list(self) -> list[str]:
         """Auto-plan candidate priorities for order-linked shifts (W3).
 
         Downstream modules such as ``sale_project_forecast`` insert additional

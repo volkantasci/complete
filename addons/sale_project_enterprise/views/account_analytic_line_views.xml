@@ -1,64 +1,58 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- ================================================================== -->
-    <!-- Margin grid bound to the sale_project Margins action                -->
-    <!-- ================================================================== -->
-    <!-- Keeps the analytic account section of the Analytic Reporting grid   -->
-    <!-- (project/account sections, screens S19) and layers the billable     -->
-    <!-- type breakdown row underneath it, before the date column.           -->
-    <record id="account_analytic_line_view_grid_inherit" model="ir.ui.view">
-        <field name="name">account.analytic.line.margin.grid</field>
-        <field name="model">account.analytic.line</field>
-        <field name="inherit_id" ref="analytic_enterprise.account_analytic_line_report_view_grid"/>
+    <!-- Margin grid bound to the sale_project Margins action: the analytic
+         account section of the Analytic Reporting grid is kept (screens
+         S19) and the billable type breakdown row is layered underneath
+         it, right before the date column. -->
+    <record model="ir.ui.view" id="account_analytic_line_view_grid_inherit">
+        <field name="name" type="char">sale.project.margin.grid</field>
+        <field name="model" type="char">account.analytic.line</field>
+        <field ref="analytic_enterprise.account_analytic_line_report_view_grid" name="inherit_id"/>
         <field name="mode">primary</field>
         <field name="arch" type="xml">
-            <xpath expr="//grid" position="attributes">
+            <grid position="attributes">
                 <attribute name="js_class">margin_analytic_line_grid</attribute>
                 <attribute name="class">o_grid_margin_grid</attribute>
-            </xpath>
-            <xpath expr="//field[@name='date']" position="before">
+            </grid>
+            <field name="date" position="before">
                 <field name="billable_type" type="row"/>
-            </xpath>
+            </field>
         </field>
     </record>
 
-    <!-- ================================================================== -->
-    <!-- Margin grid bound to the project Gross Margin action                -->
-    <!-- ================================================================== -->
-    <!-- Priority 999 fallback grid for single-project margins: the account  -->
-    <!-- row is replaced by the category report and billable type rows;      -->
-    <!-- CompleteAnalyticGridModel promotes the leading row field to the     -->
-    <!-- section, grouping the project margins by revenue vs costs.          -->
-    <record id="account_analytic_line_report_view_grid" model="ir.ui.view">
-        <field name="name">account.analytic.line.margin.report.grid</field>
-        <field name="model">account.analytic.line</field>
-        <field name="inherit_id" ref="analytic_enterprise.account_analytic_line_report_view_grid"/>
+    <!-- Priority 999 fallback grid for the project Gross Margin action:
+         the account row is replaced by the category report and the
+         billable type rows, and the margin JS grid promotes the leading
+         row field to the section heading, grouping single-project margins
+         by revenue vs costs. -->
+    <record model="ir.ui.view" id="account_analytic_line_report_view_grid">
+        <field name="name" type="char">sale.project.margin.report.grid</field>
+        <field name="model" type="char">account.analytic.line</field>
+        <field ref="analytic_enterprise.account_analytic_line_report_view_grid" name="inherit_id"/>
         <field name="mode">primary</field>
         <field name="priority">999</field>
         <field name="arch" type="xml">
-            <xpath expr="//grid" position="attributes">
+            <grid position="attributes">
                 <attribute name="js_class">margin_analytic_line_grid</attribute>
                 <attribute name="class">o_grid_margin_grid</attribute>
-            </xpath>
-            <xpath expr="//field[@name='account_id']" position="replace">
+            </grid>
+            <field name="account_id" position="replace">
                 <field name="category_report" type="row"/>
                 <field name="billable_type" type="row"/>
-            </xpath>
+            </field>
         </field>
     </record>
 
-    <!-- ================================================================== -->
-    <!-- Expose the margin grid on the sale_project Margins action           -->
-    <!-- ================================================================== -->
-    <record id="sale_project.action_analytic_reporting_inherit_sale_project" model="ir.actions.act_window">
-        <field name="view_mode">pivot,graph,list,kanban,form,grid</field>
+    <!-- Expose the margin grid on the sale_project Margins action. -->
+    <record model="ir.actions.act_window" id="sale_project.action_analytic_reporting_inherit_sale_project">
+        <field name="view_mode" type="char">pivot,graph,list,kanban,form,grid</field>
     </record>
 
-    <record id="action_view_analytic_reporting_inherit_sale_project_tree" model="ir.actions.act_window.view">
-        <field name="act_window_id" ref="sale_project.action_analytic_reporting_inherit_sale_project"/>
-        <field name="sequence" eval="60"/>
-        <field name="view_mode">grid</field>
-        <field name="view_id" ref="account_analytic_line_view_grid_inherit"/>
+    <record model="ir.actions.act_window.view" id="action_view_analytic_reporting_inherit_sale_project_tree">
+        <field ref="sale_project.action_analytic_reporting_inherit_sale_project" name="act_window_id"/>
+        <field eval="60" name="sequence"/>
+        <field name="view_mode" type="char">grid</field>
+        <field ref="account_analytic_line_view_grid_inherit" name="view_id"/>
     </record>
 </odoo>

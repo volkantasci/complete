@@ -2,45 +2,54 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { deserializeDateTime } from "@web/core/l10n/dates";
 import { TimelineModel } from "@web_gantt/timeline_model";
-import { TimelineRenderer } from "@web_gantt/timeline_renderer";
 
 /** The grouping fields whose rows carry HR contract working periods (R7). */
 const WORKING_PERIOD_FIELDS = ["user_ids", "user_id"];
 
 /**
- * Base model of the project Gantt variants: deserializes the ``working_periods``
- * answer — the contract intervals of each assignee or manager — and publishes it
- * beside the rows so the renderer can shade the cells falling outside them.
+ * Adds the contract working-period behavior to any timeline model base (R7):
+ * deserializes the ``working_periods`` answer — the contract intervals of
+ * each assignee or manager — and publishes it beside the rows so the renderer
+ * can shade the cells falling outside them. Composable, so the enterprise
+ * Task Gantt model (header markers included) can carry both answers.
  */
-export class WorkingPeriodsTimelineModel extends TimelineModel {
-    _commit(request, result) {
-        this._workingPeriods = this._parseWorkingPeriods(result);
-        super._commit(request, result);
-    }
-
-    /** ``{userId: [{start, stop}, ...]}`` with ``DateTime``s; a null stop is open-ended. */
-    _parseWorkingPeriods(result) {
-        const parsed = {};
-        for (const [id, periods] of Object.entries(result.working_periods || {})) {
-            parsed[id] = (periods || []).map(([start, stop]) => ({
-                start: start ? deserializeDateTime(start) : null,
-                stop: stop ? deserializeDateTime(stop) : null,
-            }));
+export function withWorkingPeriods(Base) {
+    return class WorkingPeriodsModel extends Base {
+        _commit(request, result) {
+            this._workingPeriods = this._parseWorkingPeriods(result);
+            super._commit(request, result);
         }
-        return parsed;
-    }
 
-    _publish() {
-        super._publish();
-        this._data.workingPeriods = this._workingPeriods || {};
-        this._data.workingPeriodsField = this._workingPeriodsField();
-    }
+        /** ``{userId: [{start, stop}, ...]}`` with ``DateTime``s; a null stop is open-ended. */
+        _parseWorkingPeriods(result) {
+            const parsed = {};
+            for (const [id, periods] of Object.entries(result.working_periods || {})) {
+                parsed[id] = (periods || []).map(([start, stop]) => ({
+                    start: start ? deserializeDateTime(start) : null,
+                    stop: stop ? deserializeDateTime(stop) : null,
+                }));
+            }
+            return parsed;
+        }
 
-    /** The grouping field the working periods are keyed by, or null when there is none. */
-    _workingPeriodsField() {
-        return WORKING_PERIOD_FIELDS.find((name) => this.groupBy.includes(name)) || null;
-    }
+        _publish() {
+            super._publish();
+            this._data.workingPeriods = this._workingPeriods || {};
+            this._data.workingPeriodsField = this._workingPeriodsField();
+        }
+
+        /** The grouping field the working periods are keyed by, or null when there is none. */
+        _workingPeriodsField() {
+            return WORKING_PERIOD_FIELDS.find((name) => this.groupBy.includes(name)) || null;
+        }
+    };
 }
+
+/**
+ * Base model of the project Gantt variants: deserializes the ``working_periods``
+ * answer and publishes it beside the rows for the contract day-off shading.
+ */
+export class WorkingPeriodsTimelineModel extends withWorkingPeriods(TimelineModel) {}
 
 /**
  * True when any working period touches the column's interval. A null bound is
@@ -106,14 +115,4 @@ export function shadeWorkingPeriodGaps(rows, data) {
         );
     }
     return rows;
-}
-
-/**
- * Base renderer of the project Gantt variants: the contract day-off shading on
- * top of the shared timeline rendering.
- */
-export class WorkingPeriodsTimelineRenderer extends TimelineRenderer {
-    _buildRows(data, unavailable, fold) {
-        return shadeWorkingPeriodGaps(super._buildRows(data, unavailable, fold), data);
-    }
 }

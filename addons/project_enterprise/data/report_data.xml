@@ -1,31 +1,43 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Landscape A4 sheet for the task schedule printout -->
-    <record id="print_tasks_format" model="report.paperformat">
+    <!-- Landscape A4 sheet carrying the task schedule printout. -->
+    <record
+        id="print_tasks_format"
+        model="report.paperformat">
         <field name="name">Project Enterprise: Task Schedule (A4 Landscape)</field>
         <field name="format">A4</field>
         <field name="orientation">Landscape</field>
-        <field name="margin_top">20</field>
-        <field name="margin_bottom">20</field>
+        <field
+            name="margin_top">20</field>
+        <field
+            name="margin_bottom">20</field>
         <field name="margin_left">15</field>
         <field name="margin_right">15</field>
         <field name="header_spacing">10</field>
         <field name="dpi">96</field>
     </record>
 
-    <!-- Export the planned start along with the other task columns -->
-    <record id="project_task_export_template_line_planned_date_begin" model="ir.exports.line">
+    <!-- The planned start rides along with the other task export columns. -->
+    <record
+        id="project_task_export_template_line_planned_date_begin"
+        model="ir.exports.line">
         <field name="export_id" ref="project.project_task_export_template"/>
-        <field name="name">planned_date_begin</field>
+        <field
+            name="name">planned_date_begin</field>
     </record>
 
-    <record id="report_tasks" model="ir.actions.report">
+    <!-- The schedule PDF action, bound to the landscape sheet above. -->
+    <record
+        id="report_tasks"
+        model="ir.actions.report">
         <field name="name">Task Schedule</field>
         <field name="model">project.task</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">project_enterprise.report_task_schedule</field>
-        <field name="paperformat_id" ref="project_enterprise.print_tasks_format"/>
+        <field
+            name="paperformat_id"
+            ref="project_enterprise.print_tasks_format"/>
         <field name="print_report_name">'Task Schedule'</field>
     </record>
 </odoo>

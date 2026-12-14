@@ -1,9 +1,9 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-// Dark-scheme parity for the contract day-off shading (R7): the same grey the
-// timeline uses for its unavailable parts in the dark scheme (gray-400). The
+// Dark-scheme parity for the contract day-off shading (R7): a dark slate
+// surface, the same shade the dark Task Gantt gives its weekend bands. The
 // dark bundle loads after the light rules, so this override wins there.
 
 :root {
-    --Gantt__DayOff-background-color: #ced4da;
+    --Gantt__DayOff-background-color: #262a36;
 }

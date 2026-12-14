@@ -14,9 +14,9 @@ import { CompleteMapController } from "@web_map/map_controller";
 export class ProjectTaskMapController extends CompleteMapController {
     setup(...args) {
         super.setup(...args);
-        const context = this.props.context || {};
-        this.compactPopup = Boolean(context.project_enterprise_map_compact);
-        this.noTitlePopup = Boolean(context.project_enterprise_map_no_title);
+        const flags = this.props.context || {};
+        this.compactPopup = Boolean(flags.project_enterprise_map_compact);
+        this.noTitlePopup = Boolean(flags.project_enterprise_map_no_title);
     }
 }
 
@@ -25,4 +25,7 @@ export const projectTaskMapView = {
     Controller: ProjectTaskMapController,
 };
 
-registry.category("views").add("project_task_map", projectTaskMapView);
+registry.category("views").add(
+    "project_task_map",
+    projectTaskMapView,
+);

@@ -17,12 +17,12 @@ class ProjectForecastProject(models.Model):
     )
     total_forecast_time = fields.Integer(
         string="Planned Hours",
-        compute="_compute_total_forecast_time",
+        compute="_compute_planned_hours_total",
         help="Rounded total of allocated hours across the project's dated planning shifts.",
     )
 
     @api.depends("planning_slot_ids.allocated_hours")
-    def _compute_total_forecast_time(self):
+    def _compute_planned_hours_total(self):
         Slot = self.env["planning.slot"]
         for project in self:
             data = Slot._read_group(
@@ -40,9 +40,7 @@ class ProjectForecastProject(models.Model):
 
     @api.constrains("company_id")
     def _check_company_id(self):
-        for project in self:
-            if not project.company_id:
-                continue
+        for project in self.filtered(lambda p: p.company_id):
             foreign = project.planning_slot_ids.filtered(
                 lambda s, comp=project.company_id: s.company_id
                 and s.company_id != comp

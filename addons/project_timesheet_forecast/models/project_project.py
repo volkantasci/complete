@@ -24,27 +24,27 @@ class ProjectTimesheetForecastProject(models.Model):
         remaining = self - forecast_projects
         if remaining:
             super(ProjectTimesheetForecastProject, remaining)._compute_timesheet_stat_values()
-        hour_factor = self.env.ref("uom.product_uom_hour").factor
+        hour_uom = self.env.ref("uom.product_uom_hour")
         for project in forecast_projects:
-            encode_uom = project.timesheet_encode_uom_id
-            uom_ratio = hour_factor / encode_uom.factor
-            planned = project.total_forecast_time * uom_ratio
-            effective = project.total_timesheet_time
-            if not planned:
+            uom = project.timesheet_encode_uom_id
+            ratio = hour_uom.factor / uom.factor
+            planned_hours = project.total_forecast_time * ratio
+            logged_hours = project.total_timesheet_time
+            if not planned_hours:
                 continue
-            success_rate = round(100 * effective / planned)
+            rate = round(100 * logged_hours / planned_hours)
+            project.stat_success_rate = rate
             project.stat_timesheet_value = _(
                 "%(effective)s / %(planned)s %(uom_name)s",
-                effective=round(effective),
-                planned=round(planned),
-                uom_name=encode_uom.name,
+                effective=round(logged_hours),
+                planned=round(planned_hours),
+                uom_name=uom.name,
             )
-            project.stat_success_rate = success_rate
-            if success_rate > 100:
-                overrun_rate = round(100 * (effective - planned) / planned)
-                project.stat_extra_time_value = _("+%(rate)s%%", rate=overrun_rate)
-            else:
+            if rate <= 100:
                 project.stat_extra_time_value = False
+                continue
+            overrun = round(100 * (logged_hours - planned_hours) / planned_hours)
+            project.stat_extra_time_value = _("+%(rate)s%%", rate=overrun)
 
     def action_project_forecast_from_project(self):
         """Keep the project binding alive across schedule view switches."""

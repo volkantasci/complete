@@ -1,7 +1,10 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Planning Analysis Search: Project & Task fields and groupings -->
+    <!--
+        Planning Analysis learns the project dimensions: Project & Task
+        become searchable fields and group-by options of the shift report.
+    -->
     <record id="project_forecast_planning_analysis_search" model="ir.ui.view">
         <field name="name">planning.analysis.report.search.project.forecast</field>
         <field name="model">planning.analysis.report</field>
@@ -9,6 +12,8 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='role_id']" position="after">
                 <field name="project_id"/>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="after">
                 <field name="task_id"/>
             </xpath>
             <xpath expr="//filter[@name='group_role']" position="after">

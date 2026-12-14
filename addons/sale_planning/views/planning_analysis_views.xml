@@ -1,46 +1,48 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Sales dimensions in the planning analysis pivot -->
-    <record id="planning_analysis_pivot_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.analysis.report.pivot.sale.planning</field>
-        <field name="model">planning.analysis.report</field>
-        <field name="inherit_id" ref="planning.complete_planning_analysis_pivot"/>
+    <!-- Sales dimensions in the planning analysis pivot. -->
+    <record model="ir.ui.view" id="planning_analysis_pivot_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.analysis.pivot</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_pivot" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="start_datetime" position="after">
+            <field position="after" name="start_datetime">
                 <field type="row" name="sale_order_id"/>
                 <field type="row" name="sale_line_id"/>
             </field>
         </field>
     </record>
 
-    <!-- Sales dimensions in the planning analysis graph -->
-    <record id="planning_analysis_graph_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.analysis.report.graph.sale.planning</field>
-        <field name="model">planning.analysis.report</field>
-        <field name="inherit_id" ref="planning.complete_planning_analysis_graph"/>
+    <!-- Sales dimensions in the planning analysis graph. -->
+    <record model="ir.ui.view" id="planning_analysis_graph_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.analysis.graph</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_graph" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="resource_ids" position="after">
+            <field position="after" name="resource_ids">
                 <field name="sale_order_id"/>
                 <field name="sale_line_id"/>
             </field>
         </field>
     </record>
 
-    <!-- Sales dimensions in the planning analysis search -->
-    <record id="planning_analysis_search_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.analysis.report.search.sale.planning</field>
-        <field name="model">planning.analysis.report</field>
-        <field name="inherit_id" ref="planning.complete_planning_analysis_search"/>
+    <!-- Sales dimensions in the planning analysis search. -->
+    <record model="ir.ui.view" id="planning_analysis_search_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.analysis.search</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_search" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="role_id" position="after">
+            <field position="after" name="role_id">
                 <field name="sale_order_id" string="Sales Order"/>
                 <field name="sale_line_id" string="Sales Order Item"/>
                 <field name="partner_id" string="Customer"/>
             </field>
             <filter name="group_role" position="after">
-                <filter name="group_sale_order" string="Sales Order" context="{'group_by': 'sale_order_id'}"/>
-                <filter name="group_sale_line" string="Sales Order Item" context="{'group_by': 'sale_line_id'}"/>
+                <filter name="group_sale_order" string="Sales Order"
+                    context="{'group_by': 'sale_order_id'}"/>
+                <filter name="group_sale_line" string="Sales Order Item"
+                    context="{'group_by': 'sale_line_id'}"/>
             </filter>
         </field>
     </record>

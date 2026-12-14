@@ -75,7 +75,7 @@ class TestSalePlanningBase(TransactionCase):
     @staticmethod
     def _undated(line):
         return line.planning_slot_ids.filtered(
-            lambda slot: not (slot.start_datetime and slot.end_datetime)
+            lambda shift: not (shift.start_datetime and shift.end_datetime)
         )
 
 
@@ -140,8 +140,9 @@ class TestSalePlanningScheduling(TestSalePlanningBase):
         order = self._create_order(qty=16.0)
         order.action_confirm()
         line = order.order_line
+        slot_model = self.env["planning.slot"]
         with self.assertRaises(ValidationError):
-            self.env["planning.slot"].create({
+            slot_model.create({
                 "sale_line_id": line.id,
                 "role_id": self.role.id,
                 "company_id": self.env.company.id,

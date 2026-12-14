@@ -2,7 +2,9 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- ========================== Project Gantt =========================== -->
-    <record id="project_project_view_gantt" model="ir.ui.view">
+    <record
+            id="project_project_view_gantt"
+            model="ir.ui.view">
         <field name="name">project.project.gantt</field>
         <field name="model">project.project</field>
         <field name="arch" type="xml">
@@ -21,6 +23,7 @@
                 <field name="milestone_count"/>
                 <field name="milestone_count_reached"/>
                 <popover>
+                    <field name="name" invisible="1"/>
                     <field name="partner_id" invisible="1"/>
                     <field name="user_id" invisible="1"/>
                     <field name="date_start" invisible="1"/>
@@ -31,6 +34,9 @@
                     <templates>
                         <t t-name="card">
                             <div class="o_pe_project_popover d-flex flex-column gap-1">
+                                <div class="fw-semibold fs-6 mb-1 pe-3">
+                                    <t t-out="record.name.value"/>
+                                </div>
                                 <div class="d-flex align-items-center gap-1"
                                      t-if="record.partner_id.raw_value">
                                     <i class="oi text-muted flex-shrink-0" data-icon="person"
@@ -65,11 +71,6 @@
                                        style="font-size: 15px;" title="Project Manager"/>
                                     <field name="user_id" widget="many2one_avatar_user"/>
                                 </div>
-                                <div class="d-flex justify-content-end mt-1">
-                                    <button name="action_view_tasks" string="View Tasks"
-                                            type="object"
-                                            class="btn btn-sm btn-secondary o_pe_view_tasks_btn"/>
-                                </div>
                             </div>
                         </t>
                     </templates>
@@ -79,10 +80,14 @@
     </record>
 
     <!-- Template projects keep the plain timeline (no enterprise controller) -->
-    <record id="project_templates_view_gantt" model="ir.ui.view">
+    <record
+            id="project_templates_view_gantt"
+            model="ir.ui.view">
         <field name="name">project.project.gantt.templates</field>
         <field name="model">project.project</field>
-        <field name="inherit_id" ref="project_enterprise.project_project_view_gantt"/>
+        <field
+            name="inherit_id"
+            ref="project_enterprise.project_project_view_gantt"/>
         <field name="mode">primary</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">

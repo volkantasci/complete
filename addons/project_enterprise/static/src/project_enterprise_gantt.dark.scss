@@ -19,3 +19,19 @@
     border-color: var(--o-gray-700, #495057);
     color: var(--o-gray-100, #f8f9fa);
 }
+
+/* Dark-scheme parity for the column header markers: the semantic hues stay,
+   while the light halo around the pins and diamonds turns dark so the markers
+   stay crisp on the dark header surface. */
+
+.o_tl_col .o_pe_project_pin {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+}
+
+.o_tl_col .o_pe_milestone_diamond {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
+
+    .o_pe_milestone_check {
+        color: #f8f9fa;
+    }
+}

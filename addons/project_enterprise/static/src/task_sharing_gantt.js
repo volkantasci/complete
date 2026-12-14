@@ -19,6 +19,7 @@ export const taskSharingGanttView = {
     ...timelineView,
     Controller: TaskSharingGanttController,
     Model: TaskSharingGanttModel,
+    // Every piece stays on the shared timeline base.
     Renderer: TaskSharingGanttRenderer,
 };
 

@@ -3,12 +3,10 @@
 from odoo import fields, models
 
 
-class PlanningRole(models.Model):
+class PlanningRoleServices(models.Model):
     _inherit = "planning.role"
 
-    product_ids = fields.One2many(
-        "product.template",
-        "planning_role_id",
+    product_ids = fields.One2many("product.template", "planning_role_id",
         string="Services",
         domain=[
             "|",

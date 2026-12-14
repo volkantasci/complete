@@ -2,7 +2,9 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- Show the planned window on shared portal task pages -->
-    <template id="portal_my_task" inherit_id="project.portal_my_task">
+    <template
+        id="portal_my_task"
+        inherit_id="project.portal_my_task">
         <xpath expr="//div[@name='portal_my_task_allocated_hours']" position="before">
             <div t-if="task.planned_date_begin"
                  class="alert alert-info d-flex align-items-center gap-2 o_pe_portal_planned_date"

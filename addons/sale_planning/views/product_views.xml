@@ -1,24 +1,31 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Inline "Plan Services" + "as Role" on sellable service products -->
-    <record id="product_template_form_view_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">product.template.form.sale.planning</field>
-        <field name="model">product.template</field>
-        <field name="inherit_id" ref="product.product_template_form_view"/>
+    <!-- "Plan Services" checkbox with the inline "as Role" selector on
+         sellable service products, laid out as a proper two-column
+         label + value cell pair with the helper caption underneath (S15). -->
+    <record model="ir.ui.view" id="product_template_form_view_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.product.form</field>
+        <field name="model" type="char">product.template</field>
+        <field ref="product.product_template_form_view" name="inherit_id"/>
         <field name="arch" type="xml">
             <field name="service_tracking" position="after">
-                <div name="planning_service_row" class="o_row w-100" invisible="type != 'service' or not sale_ok">
-                    <field name="planning_enabled" widget="boolean_checkbox" class="w-auto"/>
-                    <label for="planning_enabled"/>
-                    <span class="d-inline-flex align-items-center gap-1 ms-2" invisible="not planning_enabled">
-                        <span class="text-muted">as</span>
-                        <field name="planning_role_id" string="Role" placeholder="e.g. Systems Architect"
-                            options="{'no_create': True}" required="planning_enabled"/>
-                    </span>
-                </div>
-                <div name="planning_service_help" class="text-muted small" invisible="type != 'service' or not sale_ok">
-                    Confirmed sales orders create an unscheduled shift for each planned service line.
+                <label for="planning_enabled" string="Plan Services"
+                    invisible="type != 'service' or not sale_ok"/>
+                <div class="d-flex flex-column gap-1"
+                    invisible="type != 'service' or not sale_ok">
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <field name="planning_enabled" nolabel="1" class="mb-0"/>
+                        <span class="text-muted" invisible="not planning_enabled">as</span>
+                        <field name="planning_role_id" nolabel="1"
+                            placeholder="e.g. Systems Architect"
+                            options="{'no_create': True}"
+                            invisible="not planning_enabled" required="planning_enabled"
+                            class="oe_inline flex-grow-1"/>
+                    </div>
+                    <div class="text-muted fst-italic small">
+                        Confirmed sales orders automatically generate an open shift for this service.
+                    </div>
                 </div>
             </field>
         </field>

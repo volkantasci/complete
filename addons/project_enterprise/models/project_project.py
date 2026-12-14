@@ -2,6 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from odoo import api, models
 
+from .action_context import action_context_values
+
 
 class ProjectProject(models.Model):
     _inherit = 'project.project'
@@ -45,12 +47,58 @@ class ProjectProject(models.Model):
         if hide_map and 'map' in modes:
             modes.remove('map')
         action['view_mode'] = ','.join(modes)
-        context = dict(action.get('context') or {})
+        # ``read()`` answers the window action's context as a literal string;
+        # evaluate it before stacking the project default on top.
+        context = action_context_values(action, record_id=self.id, uid=self.env.uid)
         context['default_project_id'] = self.id
         if 'map' in modes and not self.allow_milestones:
             context['project_enterprise_map_compact'] = True
         action['context'] = context
         return action
+
+    @api.model
+    def _gantt_progress_bar(self, group_field, record_ids, period_start, period_stop):
+        """Capacity bars of the Project Gantt, grouped by project manager.
+
+        ``value`` carries the hours of the planned tasks assigned to each
+        manager that fall inside the visible period — prorated across the
+        assignees of every task, exactly like the Task Gantt bars — while
+        ``max_value`` holds the working hours the manager's calendar offers
+        over the same window. The ``__default`` entry totals both columns so
+        the total row can draw the aggregated capacity bar.
+        """
+        if group_field != 'user_id' or not record_ids:
+            return {}
+        bars = self._gantt_manager_bars(record_ids, period_start, period_stop)
+        bars['__default'] = {
+            'value': round(sum(bar['value'] for bar in bars.values()), 2),
+            'max_value': round(sum(bar['max_value'] for bar in bars.values()), 2),
+        }
+        return bars
+
+    def _gantt_manager_bars(self, record_ids, period_start, period_stop):
+        """Per-manager workload versus availability over the visible period."""
+        users = self.env['res.users'].browse(record_ids).exists()
+        users = users.filtered(lambda user: not user.share)
+        tasks = self.env['project.task'].search([
+            ('user_ids', 'in', users.ids),
+            ('planned_date_begin', '!=', False), ('date_deadline', '!=', False),
+            ('planned_date_begin', '<', period_stop),
+            ('date_deadline', '>', period_start),
+        ])
+        bars = {}
+        for user in users:
+            workload = 0.0
+            for task in tasks.filtered(lambda task, u=user: u in task.user_ids):
+                share = task.allocated_hours / max(len(task.user_ids), 1)
+                workload += share * task._visible_share(
+                    task, period_start, period_stop, user)
+            capacity = user._gantt_manager_capacity(period_start, period_stop)
+            bar = {'value': round(workload, 2), 'max_value': round(capacity, 2)}
+            if bar['value'] > bar['max_value'] > 0:
+                bar['warning'] = True
+            bars[str(user.id)] = bar
+        return bars
 
     def _get_task_map_popup_fields(self):
         """Popup keys of the Map view for this project (used by the controller)."""

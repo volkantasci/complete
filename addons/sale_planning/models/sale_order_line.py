@@ -31,7 +31,7 @@ class SaleOrderLine(models.Model):
         "planning_slot_ids.start_datetime",
         "planning_slot_ids.end_datetime",
     )
-    def _compute_planning_hours_planned(self):
+    def _compute_planning_hours_planned(self) -> None:
         for line in self:
             dated = line.planning_slot_ids.filtered(
                 lambda slot: slot.start_datetime and slot.end_datetime
@@ -44,21 +44,26 @@ class SaleOrderLine(models.Model):
         "product_id.planning_enabled",
         "planning_slot_ids",
     )
-    def _compute_planning_hours_to_plan(self):
+    def _compute_planning_hours_to_plan(self) -> None:
         hour_uom = self.env.ref("uom.product_uom_hour", raise_if_not_found=False)
         time_categ = self.env.ref("uom.uom_categ_time", raise_if_not_found=False)
-        for line in self:
-            if not (line.product_id.planning_enabled or line.planning_slot_ids):
-                line.planning_hours_to_plan = 0.0
+        for sol in self:
+            if not (sol.product_id.planning_enabled or sol.planning_slot_ids):
+                sol.planning_hours_to_plan = 0.0
                 continue
-            uom = line.product_uom_id
-            if uom and time_categ and uom.category_id == time_categ and hour_uom:
-                line.planning_hours_to_plan = uom._compute_quantity(
-                    line.product_uom_qty, hour_uom
-                )
-            else:
-                # Hour and Unit measures map one to one (R12).
-                line.planning_hours_to_plan = line.product_uom_qty
+            uom = sol.product_uom_id
+            convertible = (
+                uom and time_categ
+                and uom.category_id == time_categ
+                and hour_uom
+            )
+            # Hour and Unit measures map one to one (R12).
+            hours = (
+                uom._compute_quantity(sol.product_uom_qty, hour_uom)
+                if convertible
+                else sol.product_uom_qty
+            )
+            sol.planning_hours_to_plan = hours
 
     @api.depends(
         "order_partner_id",
@@ -88,7 +93,7 @@ class SaleOrderLine(models.Model):
                 lambda line: not line.display_type and line.order_id.state == "sale"
             )
             if confirmed:
-                confirmed.sudo()._planning_slot_generation()
+                confirmed.sudo()._create_unscheduled_shifts()
         return lines
 
     def write(self, vals):
@@ -100,10 +105,10 @@ class SaleOrderLine(models.Model):
             "planning_slot_ids",
         }
         if watched & set(vals):
-            self._post_process_planning_sale_line()
+            self._maintain_single_remainder()
         return res
 
-    def _should_generate_planning_slot(self):
+    def _needs_unscheduled_shift(self):
         """Whether this line must spawn an unscheduled remainder shift (W3)."""
         self.ensure_one()
         if self.display_type or self.order_id.state != "sale":
@@ -113,10 +118,10 @@ class SaleOrderLine(models.Model):
         if self.planning_hours_to_plan - self.planning_hours_planned <= 0:
             return False
         return not self.planning_slot_ids.filtered(
-            lambda slot: not (slot.start_datetime and slot.end_datetime)
+            lambda shift: not (shift.start_datetime and shift.end_datetime)
         )
 
-    def _planning_slot_values(self):
+    def _planning_slot_values(self) -> dict:
         """Create values for this line's unscheduled remainder shift."""
         self.ensure_one()
         remaining = max(self.planning_hours_to_plan - self.planning_hours_planned, 0.0)
@@ -129,22 +134,22 @@ class SaleOrderLine(models.Model):
             "end_datetime": False,
         }
 
-    def _planning_slot_vals_list_per_sol(self):
+    def _build_unscheduled_shift_vals(self):
         """One unscheduled-shift values dict per plannable line of ``self``."""
         return [
             line._planning_slot_values()
             for line in self
-            if line._should_generate_planning_slot()
+            if line._needs_unscheduled_shift()
         ]
 
-    def _planning_slot_generation(self):
+    def _create_unscheduled_shifts(self):
         """Entry point: create the unscheduled remainder shifts (R12/R13)."""
-        vals_list = self._planning_slot_vals_list_per_sol()
+        vals_list = self._build_unscheduled_shift_vals()
         if not vals_list:
             return self.env["planning.slot"]
         return self.env["planning.slot"].sudo().create(vals_list)
 
-    def _post_process_planning_sale_line(self):
+    def _maintain_single_remainder(self):
         """Keep the single unscheduled remainder shift of each line (R13).
 
         - Merges duplicate unscheduled shifts when the caller allows it, and
@@ -155,7 +160,7 @@ class SaleOrderLine(models.Model):
         """
         for line in self:
             undated = line.planning_slot_ids.filtered(
-                lambda slot: not (slot.start_datetime and slot.end_datetime)
+                lambda shift: not (shift.start_datetime and shift.end_datetime)
             )
             if len(undated) > 1:
                 if self.env.context.get("planning_merge_unscheduled"):

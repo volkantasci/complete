@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 access_project_timesheet_forecast_report_analysis_user,project.timesheet.forecast.report.analysis.user,project.timesheet.forecast.report.analysis,project.group_project_user,r,
+access_project_timesheet_forecast_report_analysis_approver,project.timesheet.forecast.report.analysis.approver,project.timesheet.forecast.report.analysis,hr_timesheet.group_hr_timesheet_approver,r,
+access_project_timesheet_forecast_report_analysis_planning_manager,project.timesheet.forecast.report.analysis.planning.manager,project.timesheet.forecast.report.analysis,planning.group_planning_manager,r,
 project_timesheet_forecast_multi_rule,project.timesheet.forecast.report.analysis.multi.rule,project.timesheet.forecast.report.analysis,,crud,"[('company_id', 'in', company_ids + [False])]"

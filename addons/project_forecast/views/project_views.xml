@@ -1,7 +1,13 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Project Form: Planned stat button -->
+    <!--
+        Project & Task entry points: stat buttons on both forms surface the
+        planning totals / next shift, and embedded actions place the project
+        schedule into the shipped project dashboards.
+    -->
+
+    <!-- Project form: Planned stat button -->
     <record id="project_view_form_inherit_project_forecast" model="ir.ui.view">
         <field name="name">project.project.form.project.forecast</field>
         <field name="model">project.project</field>
@@ -23,7 +29,7 @@
         </field>
     </record>
 
-    <!-- Task Form: Scheduled stat button -->
+    <!-- Task form: Scheduled stat button -->
     <record id="project_task_view_form_inherit_project_forecast" model="ir.ui.view">
         <field name="name">project.task.form.project.forecast</field>
         <field name="model">project.task</field>
@@ -48,20 +54,20 @@
 
     <!-- Embedded Planning tabs on the project dashboards -->
     <record id="project_embedded_action_planning" model="ir.embedded.actions">
-        <field name="name">Planning</field>
         <field name="parent_res_model">project.project</field>
         <field name="sequence">125</field>
+        <field name="name">Planning</field>
         <field name="parent_action_id" ref="project.act_project_project_2_project_task_all"/>
         <field name="action_id" ref="project_forecast.planning_action_schedule_project"/>
-        <field name="groups_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
+        <field name="groups_ids" eval="[(6, 0, [ref('planning.group_planning_user')])]"/>
     </record>
 
     <record id="project_embedded_action_planning_dashboard" model="ir.embedded.actions">
-        <field name="name">Planning</field>
         <field name="parent_res_model">project.project</field>
         <field name="sequence">30</field>
+        <field name="name">Planning</field>
         <field name="parent_action_id" ref="project.project_update_all_action"/>
         <field name="action_id" ref="project_forecast.planning_action_schedule_project"/>
-        <field name="groups_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
+        <field name="groups_ids" eval="[(6, 0, [ref('planning.group_planning_user')])]"/>
     </record>
 </odoo>

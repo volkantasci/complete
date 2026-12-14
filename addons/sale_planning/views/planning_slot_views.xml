@@ -1,47 +1,56 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Shift form: Sales Order stat button, order item link & cancelled warning -->
-    <record id="planning_slot_form_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.slot.form.sale.planning</field>
-        <field name="model">planning.slot</field>
-        <field name="inherit_id" ref="planning.complete_planning_slot_form"/>
+    <!-- Shift form: the Sales Order stat button joins the shared top ribbon
+         button box, and the sales order item cell carries the cancelled-order
+         warning triangle next to the field (S13, S18). -->
+    <record model="ir.ui.view" id="planning_slot_form_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.shift.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//div[contains(@class, 'o_planning_template_bar')]" position="before">
-                <div class="oe_button_box" name="button_box">
-                    <field name="sale_order_id" invisible="1"/>
-                    <field name="sale_order_state" invisible="1"/>
-                    <button name="action_view_sale_order" type="object"
-                        class="oe_stat_button" icon="request_quote" string="Sales Order"
-                        groups="sales_team.group_sale_salesperson_all"
-                        invisible="not sale_order_id"/>
-                </div>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="sale_order_id" invisible="1"/>
+                <field name="sale_order_state" invisible="1"/>
+                <button name="action_view_sale_order" type="object" class="oe_stat_button"
+                    groups="sales_team.group_sale_salesman_all_leads"
+                    invisible="not sale_order_id">
+                    <i class="oi oi-fw o_button_icon" data-icon="payments" title="Sales Order"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Sales Order</span>
+                    </div>
+                </button>
             </xpath>
-            <field name="role_id" position="after">
-                <field name="sale_line_id" string="Sales Order Item"
-                    groups="planning.group_planning_manager" readonly="not can_edit"
-                    context="{'with_planning_remaining_hours': True}"
-                    domain="[('order_id.state', '!=', 'cancel')]"/>
-                <div class="alert alert-warning d-flex align-items-center gap-2 py-1 px-2 mb-0 rounded"
-                    invisible="sale_order_state != 'cancel'" role="alert">
-                    <i class="oi" data-icon="warning" title="Warning"/>
-                    <span>The linked sales order is cancelled. Update the order link or unschedule this shift.</span>
+            <field position="after" name="role_id">
+                <label for="sale_line_id" string="Sales Order Item" groups="planning.group_planning_manager"/>
+                <div class="d-flex align-items-center gap-2" groups="planning.group_planning_manager">
+                    <field name="sale_line_id" nolabel="1" class="flex-grow-1"
+                        readonly="not can_edit"
+                        context="{'with_planning_remaining_hours': True}"
+                        domain="[('order_id.state', '!=', 'cancel')]"/>
+                    <span class="text-warning flex-shrink-0"
+                        invisible="sale_order_state != 'cancel'" role="alert"
+                        title="The linked sales order has been cancelled. Reassign the order item or unschedule this shift.">
+                        <i class="oi" data-icon="warning" style="font-size: 18px;"/>
+                    </span>
                 </div>
             </field>
         </field>
     </record>
 
-    <!-- Gantt: sold-hours capacity bars & cancelled-order danger decoration -->
-    <record id="planning_slot_gantt_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.slot.gantt.sale.planning</field>
-        <field name="model">planning.slot</field>
-        <field name="inherit_id" ref="planning.complete_planning_slot_gantt"/>
+    <!-- Gantt: sold-hours capacity bars on the order item grouping (additive
+         progress_bar keeps the base and timesheet-forecast fields) and the
+         cancelled-order danger decoration. -->
+    <record model="ir.ui.view" id="planning_slot_gantt_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.shift.gantt</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_gantt" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//gantt" position="attributes">
-                <attribute name="progress_bar">resource_ids,role_id,department_id,sale_line_id</attribute>
+            <gantt position="attributes">
+                <attribute name="progress_bar" add="sale_line_id" separator=","/>
                 <attribute name="decoration-danger">overlap_slot_count &gt; 0 or sale_order_state == 'cancel'</attribute>
-            </xpath>
-            <field name="overlap_slot_count" position="after">
+            </gantt>
+            <field position="after" name="overlap_slot_count">
                 <field invisible="1" name="sale_line_id"/>
                 <field invisible="1" name="sale_order_id"/>
                 <field invisible="1" name="sale_order_state"/>
@@ -49,45 +58,47 @@
         </field>
     </record>
 
-    <!-- List: sales order columns & cancelled-order row decoration -->
-    <record id="planning_slot_list_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.slot.list.sale.planning</field>
-        <field name="model">planning.slot</field>
-        <field name="inherit_id" ref="planning.complete_planning_slot_list"/>
+    <!-- List: sales order columns and cancelled-order row decoration. -->
+    <record model="ir.ui.view" id="planning_slot_list_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.shift.list</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_list" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//list" position="attributes">
+            <list position="attributes">
                 <attribute name="decoration-danger">sale_order_state == 'cancel'</attribute>
-            </xpath>
-            <field name="role_id" position="after">
+            </list>
+            <field position="after" name="role_id">
                 <field name="sale_order_id" optional="hide"/>
-                <field name="sale_line_id" optional="hide" context="{'with_planning_remaining_hours': True}"/>
+                <field name="sale_line_id" optional="hide"
+                    context="{'with_planning_remaining_hours': True}"/>
                 <field name="sale_order_state" column_invisible="True"/>
             </field>
         </field>
     </record>
 
-    <!-- Kanban: cancelled-order danger decoration -->
-    <record id="planning_slot_kanban_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.slot.kanban.sale.planning</field>
-        <field name="model">planning.slot</field>
-        <field name="inherit_id" ref="planning.complete_planning_slot_kanban"/>
+    <!-- Kanban: cancelled-order danger decoration. -->
+    <record model="ir.ui.view" id="planning_slot_kanban_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.shift.kanban</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_kanban" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//kanban" position="attributes">
+            <kanban position="attributes">
                 <attribute name="decoration-danger">sale_order_state == 'cancel'</attribute>
-            </xpath>
-            <field name="role_id" position="after">
+            </kanban>
+            <field position="after" name="role_id">
                 <field invisible="True" name="sale_order_state"/>
             </field>
         </field>
     </record>
 
-    <!-- Search: sales order dimensions, My Customers filter & group bys -->
-    <record id="planning_slot_search_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.slot.search.sale.planning</field>
-        <field name="model">planning.slot</field>
-        <field name="inherit_id" ref="planning.complete_planning_slot_search"/>
+    <!-- Search: sales order dimensions, the Salesperson "My Customers" filter
+         and the sales order groupings. -->
+    <record model="ir.ui.view" id="planning_slot_search_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.shift.search</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_search" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="role_id" position="after">
+            <field position="after" name="role_id">
                 <field name="sale_order_id" string="Sales Order"/>
                 <field name="sale_line_id" string="Sales Order Item"/>
                 <field name="partner_id" string="Customer"/>
@@ -95,31 +106,34 @@
             <filter name="my_roles" position="after">
                 <filter name="my_customers" string="My Customers"
                     domain="['|', ('sale_order_id.user_id', '=', uid), ('sale_line_id.order_id.user_id', '=', uid)]"
-                    groups="sales_team.group_sale_salesperson"/>
+                    groups="sales_team.group_sale_salesman"/>
             </filter>
             <filter name="group_by_role" position="after">
-                <filter name="group_by_sale_order_id" string="Sales Order" context="{'group_by': 'sale_order_id'}"/>
-                <filter name="group_by_sale_line_id" string="Sales Order Item" context="{'group_by': 'sale_line_id'}"/>
+                <filter name="group_by_sale_order_id" string="Sales Order"
+                    context="{'group_by': 'sale_order_id'}"/>
+                <filter name="group_by_sale_line_id" string="Sales Order Item"
+                    context="{'group_by': 'sale_line_id'}"/>
             </filter>
         </field>
     </record>
 
-    <!-- Schedule by Sales Order action & menu -->
-    <record id="sale_planning_action_schedule_by_sale_order" model="ir.actions.act_window">
-        <field name="path">schedule-by-sales-order</field>
+    <!-- Schedule by Sales Order action & menu: Planning User+ read visibility
+         (spec: the Schedule menu entry is open to planning users; managers keep
+         access through the implied planning.user group). -->
+    <record model="ir.actions.act_window" id="sale_planning_action_schedule_by_sale_order">
+        <field name="name" type="char">Schedule by Sales Order</field>
+        <field name="path" type="char">schedule-by-sales-order</field>
+        <field name="res_model" type="char">planning.slot</field>
+        <field name="view_mode" type="char">gantt,calendar,list,kanban,pivot,graph,form</field>
+        <field name="mobile_view_mode" type="char">calendar</field>
         <field name="context">{'search_default_group_by_sale_line_id': 1, 'planning_expand_sale_line_id': 1, 'sale_show_commercial_partner': 1}</field>
-        <field name="res_model">planning.slot</field>
-        <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
-        <field name="name">Schedule by Sales Order</field>
-        <field name="mobile_view_mode">calendar</field>
-        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
-        <field type="html" name="help">
+        <field eval="[(4, ref('planning.group_planning_user'))]" name="group_ids"/>
+        <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Plan the services you sell</p>
             <p>Track sold hours per sales order item, schedule shifts, and spot cancelled orders.</p>
         </field>
     </record>
     <menuitem id="sale_planning_menu_schedule_by_sale_order" name="By Sales Order"
-        parent="planning.planning_menu_schedule"
-        action="sale_planning_action_schedule_by_sale_order" sequence="40"
-        groups="planning.group_planning_manager"/>
+        parent="planning.planning_menu_schedule" action="sale_planning_action_schedule_by_sale_order"
+        sequence="40" groups="planning.group_planning_user"/>
 </odoo>

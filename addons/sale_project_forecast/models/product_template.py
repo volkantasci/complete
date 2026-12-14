@@ -28,7 +28,7 @@ class ProductTemplate(models.Model):
     _inherit = "product.template"
 
     @api.depends("service_policy", "planning_role_id")
-    def _compute_planning_enabled(self):
+    def _compute_planning_enabled(self) -> None:
         """Force Plan Services off for manual/milestone delivery (W3).
 
         Manual and milestone delivery services are not planned as shifts:

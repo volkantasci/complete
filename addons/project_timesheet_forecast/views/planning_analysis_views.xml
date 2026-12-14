@@ -1,7 +1,12 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Planning Analysis pivot: recorded time & progress beside allocation -->
+    <!--
+        Planning Analysis gains the timesheet side of the story: recorded time
+        and progress share the pivot and graph measures next to allocation.
+    -->
+
+    <!-- Pivot measures: recorded hours & progress beside allocated hours -->
     <record id="planning_analysis_pivot_inherit_project_timesheet_forecast" model="ir.ui.view">
         <field name="name">planning.analysis.report.pivot.project.timesheet.forecast</field>
         <field name="model">planning.analysis.report</field>
@@ -14,7 +19,7 @@
         </field>
     </record>
 
-    <!-- Planning Analysis graph: same comparison for bar renderings -->
+    <!-- Graph measures: the same comparison for bar renderings -->
     <record id="planning_analysis_graph_inherit_project_timesheet_forecast" model="ir.ui.view">
         <field name="name">planning.analysis.report.graph.project.timesheet.forecast</field>
         <field name="model">planning.analysis.report</field>

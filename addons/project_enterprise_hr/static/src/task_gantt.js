@@ -3,17 +3,23 @@
 import { registry } from "@web/core/registry";
 import {
     projectTaskGanttView,
+    ProjectTaskGanttModel,
     ProjectTaskGanttRenderer,
 } from "@project_enterprise/task_gantt";
-import { WorkingPeriodsTimelineModel, shadeWorkingPeriodGaps } from "./working_periods";
-
-/** Task Gantt model deserializing the HR contract working periods (R7). */
-export class HrTaskGanttModel extends WorkingPeriodsTimelineModel {}
+import { shadeWorkingPeriodGaps, withWorkingPeriods } from "./working_periods";
 
 /**
- * Task Gantt renderer: the enterprise pill marks on top of the contract
- * day-off shading. A class cannot multiply-inherit the two bases, so the
- * shading hook lands here on top of the enterprise renderer.
+ * Task Gantt model: the enterprise header markers (project spans and
+ * milestone deadlines) plus the HR contract working periods — both answers
+ * ride along with the published timeline data.
+ */
+export class HrTaskGanttModel extends withWorkingPeriods(ProjectTaskGanttModel) {}
+
+/**
+ * Task Gantt renderer: the enterprise pill marks, header markers and popover
+ * footer on top of the contract day-off shading. A class cannot
+ * multiply-inherit the two bases, so the shading hook lands here on top of
+ * the enterprise renderer.
  */
 export class HrTaskGanttRenderer extends ProjectTaskGanttRenderer {
     _buildRows(data, unavailable, fold) {

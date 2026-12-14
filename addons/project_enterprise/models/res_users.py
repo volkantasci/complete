@@ -71,6 +71,20 @@ class ResUsers(models.Model):
         holes = self._leave_intervals(start, end)
         return self._subtract_intervals(merged, holes) if holes else merged
 
+    def _gantt_manager_capacity(self, start, stop):
+        """Working hours this user can spend between ``start`` and ``stop``.
+
+        The instant sums ride the same calendar resolution as the scheduling
+        hooks above — the user's own resource first, the company calendars as
+        the fallback — so a manager bar and the tasks it counts agree on what
+        "available" means.
+        """
+        self.ensure_one()
+        return sum(
+            (interval_stop - interval_start).total_seconds() / 3600.0
+            for interval_start, interval_stop in self._get_valid_work_intervals(start, stop)
+        )
+
     # ------------------------------------------------------------------ helpers
 
     def _attendance_intervals(self, calendar, start, end):

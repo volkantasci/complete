@@ -66,11 +66,21 @@ class TestSaleProjectForecast(TransactionCase):
         if linked:
             # Link the line to Project Alpha and its generated task the way
             # the sale-project tracking does, before confirmation.
-            order.order_line.write({
-                "project_id": self.project.id,
-                "task_id": self.task.id,
-            })
+            link_vals = {"project_id": self.project.id, "task_id": self.task.id}
+            order.order_line.write(link_vals)
         return order
+
+    def _make_shift(self, hours=8, **extra):
+        """Create a dated 8h shift on the deterministic Monday morning."""
+        start = fields.Datetime.to_datetime(MONDAY_8AM)
+        vals = {
+            "company_id": self.env.company.id,
+            "start_datetime": start,
+            "end_datetime": start + timedelta(hours=hours),
+            **extra,
+        }
+        slot_model = self.env["planning.slot"]
+        return slot_model.create(vals)
 
     # ------------------------------------------------------------------
     # A16: delivery policy guard on Plan Services
@@ -127,7 +137,7 @@ class TestSaleProjectForecast(TransactionCase):
         order.action_confirm()
         slot = order.order_line.planning_slot_ids
         self.assertEqual(slot.task_id, self.task)
-        self.assertFalse(slot.resource_ids)
+        self.assertEqual(len(slot.resource_ids), 0)
 
     # ------------------------------------------------------------------
     # R15: project/task <-> sales order item synchronisation
@@ -138,25 +148,14 @@ class TestSaleProjectForecast(TransactionCase):
         line = order.order_line
         # Link the task to the order item the way invoicing does.
         self.task.sale_line_id = line
-        start = fields.Datetime.to_datetime(MONDAY_8AM)
-        slot = self.env["planning.slot"].create({
-            "task_id": self.task.id,
-            "company_id": self.env.company.id,
-            "start_datetime": start,
-            "end_datetime": start + timedelta(hours=8),
-        })
+        slot = self._make_shift(task_id=self.task.id)
         # The task's project and order item feed the empty shift fields.
         self.assertEqual(slot.project_id, self.project)
         self.assertEqual(slot.sale_line_id, line)
 
         # The project's own order item is the fallback source.
         self.project.sale_line_id = line
-        slot2 = self.env["planning.slot"].create({
-            "project_id": self.project.id,
-            "company_id": self.env.company.id,
-            "start_datetime": start,
-            "end_datetime": start + timedelta(hours=4),
-        })
+        slot2 = self._make_shift(hours=4, project_id=self.project.id)
         self.assertEqual(slot2.sale_line_id, line)
 
     def test_onchange_defaults_sale_line_from_task_or_project(self):
@@ -183,13 +182,7 @@ class TestSaleProjectForecast(TransactionCase):
 
     def test_allow_billable_mirrors_project(self):
         self.project.allow_billable = True
-        start = fields.Datetime.to_datetime(MONDAY_8AM)
-        slot = self.env["planning.slot"].create({
-            "project_id": self.project.id,
-            "company_id": self.env.company.id,
-            "start_datetime": start,
-            "end_datetime": start + timedelta(hours=8),
-        })
+        slot = self._make_shift(project_id=self.project.id)
         self.assertTrue(slot.allow_billable)
         self.project.allow_billable = False
         self.assertFalse(slot.allow_billable)

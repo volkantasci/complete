@@ -2,8 +2,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 // Enterprise task form, popovers and shared bits (light scheme defaults).
 
+// One line on desktop: the overlap message sits left, its action right. The
+// banner is allowed to wrap on phones only (see the media query below).
 .o_pe_form_banner {
-    flex-wrap: wrap;
     row-gap: 0.25rem;
     margin-bottom: 0.5rem;
 
@@ -47,6 +48,10 @@
 
 /* Mobile touch (390x844): every strip wraps, nothing overflows horizontally. */
 @media (max-width: 767.98px) {
+    .o_pe_form_banner {
+        flex-wrap: wrap;
+    }
+
     .o_pe_form_banner,
     .o_pe_auto_plan_btn,
     .o_pe_gantt_popover .d-flex,

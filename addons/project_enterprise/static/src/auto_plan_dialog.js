@@ -9,8 +9,10 @@ import { SelectCreateDialog } from "@web/views/view_dialogs/select_create_dialog
  * instead of placing one record by hand, it hands the whole unscheduled set
  * over to the topological scheduler on the server.
  */
-export class SelectCreateAutoPlanDialog extends SelectCreateDialog {
-    static template = "project_enterprise.SelectCreateAutoPlanDialog";
+export class SelectCreateAutoPlanDialog
+    extends SelectCreateDialog {
+    static template =
+        "project_enterprise.SelectCreateAutoPlanDialog";
 
     setup() {
         super.setup(...arguments);

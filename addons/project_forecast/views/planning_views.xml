@@ -1,7 +1,14 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Shift Form: Project & Task below Resources -->
+    <!--
+        Project-aware shift views & schedule actions: base Planning learns
+        about Project & Task in every view, and the Schedule menu opens
+        grouped hierarchically (Project > Resources), fully expanded and
+        project-scoped.
+    -->
+
+    <!-- Shift form: Project & Task below Resources -->
     <record id="project_forecast_planning_slot_form" model="ir.ui.view">
         <field name="name">planning.slot.form.project.forecast</field>
         <field name="model">planning.slot</field>
@@ -16,7 +23,7 @@
         </field>
     </record>
 
-    <!-- Shift List: Project & Task columns -->
+    <!-- Shift list: Project & Task columns -->
     <record id="project_forecast_planning_slot_list" model="ir.ui.view">
         <field name="name">planning.slot.list.project.forecast</field>
         <field name="model">planning.slot</field>
@@ -45,7 +52,7 @@
         </field>
     </record>
 
-    <!-- Shift Calendar: carry project & task fields -->
+    <!-- Shift calendar: carry project & task fields -->
     <record id="project_forecast_planning_slot_calendar" model="ir.ui.view">
         <field name="name">planning.slot.calendar.project.forecast</field>
         <field name="model">planning.slot</field>
@@ -58,7 +65,7 @@
         </field>
     </record>
 
-    <!-- Shift Kanban: show Project & Task lines on cards -->
+    <!-- Shift kanban: show Project & Task lines on cards -->
     <record id="project_forecast_planning_slot_kanban" model="ir.ui.view">
         <field name="name">planning.slot.kanban.project.forecast</field>
         <field name="model">planning.slot</field>
@@ -85,7 +92,7 @@
         </field>
     </record>
 
-    <!-- Shift Search: Project & Task fields, filters and groupings -->
+    <!-- Shift search: Project & Task fields, filters and groupings -->
     <record id="project_forecast_planning_slot_search" model="ir.ui.view">
         <field name="name">planning.slot.search.project.forecast</field>
         <field name="model">planning.slot</field>
@@ -93,6 +100,8 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='role_id']" position="after">
                 <field name="project_id"/>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="after">
                 <field name="task_id"/>
             </xpath>
             <xpath expr="//filter[@name='group_by_role']" position="after">
@@ -103,14 +112,14 @@
         </field>
     </record>
 
-    <!-- Schedule -> By Project -->
+    <!-- Schedule -> By Project: hierarchical Project > Resources grouping -->
     <record id="planning_action_schedule_by_project" model="ir.actions.act_window">
-        <field name="name">Schedule by Project</field>
         <field name="res_model">planning.slot</field>
-        <field name="path">schedule-by-project</field>
         <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
+        <field name="context">{'search_default_group_by_project': 1, 'search_default_group_by_resource': 2, 'planning_expand_project': 1, 'planning_expand_resource': 1, 'planning_expand_task': 1, 'planning_groupby_project': 1}</field>
         <field name="mobile_view_mode">calendar</field>
-        <field name="context">{'search_default_group_by_project': 1, 'planning_expand_project': 1, 'planning_expand_resource': 1, 'planning_expand_task': 1, 'planning_groupby_project': 1}</field>
+        <field name="path">schedule-by-project</field>
+        <field name="name">Schedule by Project</field>
         <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
         <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">Plan shifts project by project</p>
@@ -120,12 +129,12 @@
 
     <!-- Project-aware resource schedule (replaces the base By Resource menu action) -->
     <record id="project_forecast_action_schedule_by_employee" model="ir.actions.act_window">
-        <field name="name">Schedule by Resource</field>
         <field name="res_model">planning.slot</field>
-        <field name="path">employees-planning</field>
         <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
-        <field name="mobile_view_mode">calendar</field>
         <field name="context">{'search_default_group_by_resource': 1, 'planning_expand_resource': 1, 'planning_expand_role': 1, 'planning_expand_project': 1, 'planning_expand_task': 1}</field>
+        <field name="mobile_view_mode">calendar</field>
+        <field name="path">employees-planning</field>
+        <field name="name">Schedule by Resource</field>
         <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
         <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">Schedule your first shift</p>
@@ -135,21 +144,21 @@
 
     <!-- Planning tab embedded in project task & update dashboards -->
     <record id="planning_action_schedule_project" model="ir.actions.act_window">
-        <field name="name">Planning</field>
         <field name="res_model">planning.slot</field>
         <field name="view_mode">gantt,calendar,list,form</field>
         <field name="domain">[('project_id', '=', active_id)]</field>
         <field name="context">{'default_project_id': active_id, 'planning_expand_resource': 1, 'search_default_group_by_resource': 1}</field>
+        <field name="name">Planning</field>
         <field name="group_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
     </record>
 
     <!-- Planned stat button on the project form -->
     <record id="project_forecast_action_from_project" model="ir.actions.act_window">
-        <field name="name">Planning</field>
         <field name="res_model">planning.slot</field>
         <field name="view_mode">gantt,calendar,list,form</field>
         <field name="domain">[('project_id', '=', active_id)]</field>
         <field name="context">{'default_project_id': active_id, 'planning_expand_resource': 1}</field>
+        <field name="name">Planning</field>
         <field name="group_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
     </record>
 

@@ -6,7 +6,7 @@ from odoo import models
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
-    def _planning_slot_values(self):
+    def _planning_slot_values(self) -> dict:
         """Attach the line's project and generated task to the shift (R15).
 
         The unscheduled remainder shift created on order confirmation
@@ -15,14 +15,14 @@ class SaleOrderLine(models.Model):
         the generated task itself, so the shift lands on the right project
         planning rows right away.
         """
-        vals = super()._planning_slot_values()
+        inherit_vals = super()._planning_slot_values()
         project = (
             self.task_id.project_id
             or self.project_id
             or self.order_id.project_id
         )
         if project:
-            vals["project_id"] = project.id
+            inherit_vals["project_id"] = project.id
         if self.task_id:
-            vals["task_id"] = self.task_id.id
-        return vals
+            inherit_vals["task_id"] = self.task_id.id
+        return inherit_vals

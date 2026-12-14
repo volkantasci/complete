@@ -31,7 +31,7 @@ class SaleOrder(models.Model):
     @api.depends(
         "order_line.planning_hours_planned", "order_line.planning_hours_to_plan"
     )
-    def _compute_planning_hours(self):
+    def _compute_planning_hours(self) -> None:
         for order in self:
             planned = 0.0
             to_plan = 0.0
@@ -46,14 +46,14 @@ class SaleOrder(models.Model):
     @api.depends(
         "order_line.planning_hours_to_plan", "order_line.planning_hours_planned"
     )
-    def _compute_planning_first_sale_line_id(self):
+    def _compute_planning_first_sale_line_id(self) -> None:
         for order in self:
             order.planning_first_sale_line_id = order.order_line.filtered(
                 lambda line: line.planning_hours_to_plan or line.planning_hours_planned
             )[:1]
 
     @api.depends("order_line.planning_slot_ids.start_datetime")
-    def _compute_planning_initial_date(self):
+    def _compute_planning_initial_date(self) -> None:
         for order in self:
             starts = order.order_line.planning_slot_ids.filtered(
                 "start_datetime"
@@ -95,15 +95,15 @@ class SaleOrder(models.Model):
     def _action_confirm(self):
         res = super()._action_confirm()
         if self.env.context.get("generate_planning_slot", True):
-            self.order_line.sudo()._planning_slot_generation()
+            self.order_line.sudo()._create_unscheduled_shifts()
         return res
 
     def _action_cancel(self):
         res = super()._action_cancel()
-        self.sudo()._unplanned_shift_deletion()
+        self.sudo()._remove_open_shifts()
         return res
 
-    def _unplanned_shift_deletion(self):
+    def _remove_open_shifts(self):
         """Delete the shifts of this order that no employee is scheduled on.
 
         Cancellation removes unscheduled remainder shifts and open (unassigned)
@@ -131,7 +131,7 @@ class SaleOrder(models.Model):
                     order.display_name,
                 ))
 
-    def action_view_planning(self):
+    def action_view_planning(self) -> dict:
         """Open the order's planning shifts (To Plan / Planned stat buttons)."""
         self.ensure_one()
         context = dict(self.env.context)

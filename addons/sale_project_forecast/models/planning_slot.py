@@ -42,7 +42,7 @@ class SaleProjectForecastPlanningSlot(models.Model):
                 slot.sale_line_id = line
 
     @api.onchange("project_id", "task_id")
-    def _onchange_project_and_task(self):
+    def _onchange_project_and_task(self) -> None:
         """Default the order item from the task or the project (R15).
 
         Form-level mirror of ``_compute_sale_line_id``: choosing a project
@@ -108,11 +108,11 @@ class SaleProjectForecastPlanningSlot(models.Model):
     # Billability mirror of the linked project
     # ------------------------------------------------------------------
     @api.depends("project_id", "project_id.allow_billable")
-    def _compute_allow_billable(self):
+    def _compute_allow_billable(self) -> None:
         for slot in self:
             slot.allow_billable = bool(slot.project_id.allow_billable)
 
-    def _search_allow_billable(self, operator, value):
+    def _search_allow_billable(self, operator, value) -> list:
         """Search translation mirroring ``_compute_allow_billable``.
 
         A shift counts as billable when its project is billable; shifts
@@ -184,7 +184,7 @@ class SaleProjectForecastPlanningSlot(models.Model):
     # ------------------------------------------------------------------
     # Auto Plan: single task assignee priority (W3, A16)
     # ------------------------------------------------------------------
-    def _get_employee_to_assign_priority_list(self):
+    def _get_employee_to_assign_priority_list(self) -> list[str]:
         """Auto-plan priorities with the task assignee right after the
         previous slot (W3, A16): a single-assignee task's employee beats
         the general role-matching candidates.

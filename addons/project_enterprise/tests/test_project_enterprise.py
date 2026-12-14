@@ -513,6 +513,75 @@ class TestEnterpriseApis(TestProjectEnterpriseBase):
         self.assertIn(self.env.user.id, expanded.ids)
 
 
+class TestActionContexts(TestProjectEnterpriseBase):
+    """String-typed window action contexts must be evaluated before merging.
+
+    ``ir.actions.act_window`` stores its context as a Python literal, so
+    ``read()`` hands a string back; the enterprise drilldown actions used to
+    unpack that string and crashed the live server on every click.
+    """
+
+    def test_overlap_drilldown_merges_a_string_context(self):
+        window_action = self.env.ref('project.action_view_all_task')
+        window_action.write({'context': "{'pe_probe': 'kept'}"})
+        task = self._task(
+            'Context Drilldown',
+            planned_date_begin=self._workday(2, 9),
+            date_deadline=self._workday(2, 17),
+        )
+        context = task.action_fsm_view_overlapping_tasks()['context']
+        self.assertIsInstance(context, dict)
+        self.assertEqual(context['pe_probe'], 'kept')
+        self.assertTrue(context['search_default_conflict_task'])
+        self.assertEqual(context['group_by'], 'user_ids')
+        self.assertEqual(
+            context['gantt_start_date'],
+            fields.Datetime.to_string(task.planned_date_begin),
+        )
+
+    def test_view_tasks_merges_a_string_context(self):
+        window_action = self.env.ref('project.act_project_project_2_project_task_all')
+        window_action.write({'context': "{'pe_probe': 'kept'}"})
+        context = self.project.action_view_tasks()['context']
+        self.assertIsInstance(context, dict)
+        self.assertEqual(context['pe_probe'], 'kept')
+        self.assertEqual(context['default_project_id'], self.project.id)
+
+
+class TestProjectGanttBars(TestProjectEnterpriseBase):
+    """The project manager capacity bars of the Project Gantt."""
+
+    def test_manager_bars_carry_workload_capacity_and_default(self):
+        day = self._workday(3, 9)
+        self._task(
+            'Managed Work',
+            user_ids=[Command.link(self.assignee.id)],
+            planned_date_begin=day,
+            date_deadline=day + timedelta(hours=8),
+        )
+        period_start = day - timedelta(days=1)
+        period_stop = day + timedelta(days=2)
+        bars = self.env['project.project']._gantt_progress_bar(
+            'user_id', [self.assignee.id], period_start, period_stop)
+        entry = bars[str(self.assignee.id)]
+        # The whole 8 h task window sits inside the period and on one assignee.
+        self.assertAlmostEqual(entry['value'], 8.0, places=1)
+        # At least two of the three covered days are weekdays of the 40 h calendar.
+        self.assertGreaterEqual(entry['max_value'], 16.0)
+        self.assertIn('__default', bars)
+        self.assertAlmostEqual(bars['__default']['value'], entry['value'], places=2)
+        self.assertAlmostEqual(
+            bars['__default']['max_value'], entry['max_value'], places=2)
+
+    def test_other_group_fields_answer_nothing(self):
+        self.assertEqual(
+            self.env['project.project']._gantt_progress_bar(
+                'partner_id', [self.assignee.id],
+                fields.Datetime.now(), fields.Datetime.now() + timedelta(days=1)),
+            {},
+        )
+
+
 def Command_link(value):
     from odoo import Command
     return Command.link(value)

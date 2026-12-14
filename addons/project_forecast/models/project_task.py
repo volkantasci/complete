@@ -8,12 +8,12 @@ class ProjectForecastTask(models.Model):
 
     scheduled_datetime = fields.Datetime(
         string="Scheduled",
-        compute="_compute_scheduled_datetime",
+        compute="_compute_task_schedule_start",
         groups="planning.group_planning_user",
         help="Earliest upcoming shift start across this task and its sub-tasks.",
     )
 
-    def _compute_scheduled_datetime(self):
+    def _compute_task_schedule_start(self):
         Slot = self.env["planning.slot"].sudo()
         today = fields.Date.context_today(self)
         start_of_today = f"{today} 00:00:00"

@@ -14,7 +14,7 @@ class ResPartner(models.Model):
     )
 
     @api.depends("child_ids")
-    def _compute_scheduled_datetime(self):
+    def _compute_scheduled_datetime(self) -> None:
         slots = self.env["planning.slot"].sudo()
         start_of_today = fields.Datetime.to_datetime(
             f"{fields.Date.context_today(self)} 00:00:00"
@@ -37,7 +37,7 @@ class ResPartner(models.Model):
             )
             partner.scheduled_datetime = past.start_datetime if past else False
 
-    def action_open_planning_slots(self):
+    def action_open_planning_slots(self) -> dict:
         """Open the customer's scheduled planning shifts (stat button)."""
         self.ensure_one()
         partners = self | self.child_ids

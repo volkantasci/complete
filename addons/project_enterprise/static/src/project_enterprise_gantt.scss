@@ -45,3 +45,105 @@
         display: none; /* icon-only on phones, title tooltip remains */
     }
 }
+
+/* ---------------------------------------------------------------------------
+   Column header markers (S01, S05, S22): the green pin of a project span and
+   the teal diamond of a milestone deadline, pinned to the columns they land
+   on. Clicking a marker opens the milestone & deadline legend popover.
+   --------------------------------------------------------------------------- */
+
+.o_tl_col .o_pe_header_markers {
+    position: absolute;
+    top: 1px;
+    inset-inline: 0;
+    display: flex;
+    justify-content: center;
+    gap: 3px;
+    pointer-events: none;
+
+    .o_pe_header_marker {
+        pointer-events: auto;
+        cursor: pointer;
+    }
+}
+
+.o_tl_col .o_pe_project_pin {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #198754;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+
+    /* the stem of the pin */
+    &::after {
+        content: "";
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 2px;
+        height: 4px;
+        transform: translateX(-50%);
+        background-color: #198754;
+        border-radius: 0 0 1px 1px;
+    }
+}
+
+.o_tl_col .o_pe_milestone_diamond {
+    position: relative;
+    width: 9px;
+    height: 9px;
+    margin-top: 1px;
+    transform: rotate(45deg);
+    border-radius: 1.5px;
+    background-color: #017e84;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+
+    /* the deadline has passed without the milestone being reached */
+    &.o_pe_milestone_overdue {
+        background-color: #dc3545;
+    }
+
+    /* reached milestones carry a small check, upright inside the diamond */
+    .o_pe_milestone_check {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transform: rotate(-45deg);
+        font-size: 8px;
+        line-height: 1;
+        color: #fff;
+    }
+}
+
+/* ---------------------------------------------------------------------------
+   Total row header (S25): the aggregated capacity hours of the `__default`
+   progress entry above the green/red capacity bar.
+   --------------------------------------------------------------------------- */
+
+.o_tl_total_row .o_tl_row_header {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    gap: 2px;
+    padding-block: 2px;
+
+    .o_pe_total_line {
+        justify-content: center;
+        margin: 0;
+
+        .o_tl_progress_label {
+            padding: 0;
+            margin: 0;
+            font-size: 12px;
+        }
+    }
+
+    .o_pe_total_bar {
+        flex: none;
+        width: calc(100% - 8px);
+        margin: 0;
+    }
+}

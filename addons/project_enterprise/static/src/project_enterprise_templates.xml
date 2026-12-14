@@ -8,7 +8,8 @@
 
     <!-- Plan selection dialog extended with the Auto Plan action -->
     <t t-name="project_enterprise.SelectCreateAutoPlanDialog"
-      t-inherit="web.SelectCreateDialog" t-inherit-mode="primary">
+      t-inherit="web.SelectCreateDialog"
+      t-inherit-mode="primary">
         <xpath expr="//t[@t-set-slot='footer']" position="inside">
             <button type="button" class="btn btn-primary o_auto_plan_button me-2"
                     t-on-click="this.onAutoPlanClick">
@@ -37,6 +38,7 @@
             </button>
             <button type="button" class="btn btn-secondary o_pe_print_btn ms-2 d-print-none"
                     title="Print the schedule as a landscape PDF (week and month scales)"
+                    t-if="this.shownRange?.kind !== 'day'"
                     t-on-click="this.onPrintTasks">
                 <i class="oi" data-icon="print"/>
             </button>
@@ -44,7 +46,8 @@
     </t>
 
     <!-- Milestone & project deadline legend popover -->
-    <t t-name="project_enterprise.MilestonesPopover">
+    <t
+        t-name="project_enterprise.MilestonesPopover">
         <div class="o_pe_milestones_popover p-3 d-flex flex-column gap-2"
              style="min-width: 280px; max-width: 360px;">
             <div class="d-flex justify-content-between align-items-center gap-2">
@@ -82,5 +85,91 @@
                 </div>
             </div>
         </div>
+    </t>
+
+    <!-- Cog menu entry: print the schedule of the visible task range -->
+    <t t-name="project_enterprise.PrintTaskScheduleCogItem">
+        <DropdownItem onSelected="() => this.onPrintClick()" class="'o_menu_item'">
+            <i class="oi me-1" data-icon="print"/>
+            <span>Print</span>
+        </DropdownItem>
+    </t>
+
+    <!-- Task Gantt grid: milestone diamonds and project pins in the column
+         headers, and the aggregated capacity bar of the Total row. -->
+    <t t-name="project_enterprise.TaskGanttRenderer"
+      t-inherit="web_gantt.TimelineRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_tl_col')]" position="inside">
+            <t t-if="!column.folded">
+                <t t-set="headerMarkers" t-value="this.columnMarkersOf(column.index)"/>
+                <div t-if="headerMarkers" class="o_pe_header_markers">
+                    <span t-foreach="headerMarkers" t-as="marker" t-key="marker.key"
+                          t-att-class="'o_pe_header_marker ' + (marker.kind === 'milestone' ? 'o_pe_milestone_diamond' : 'o_pe_project_pin') + (marker.isReached ? ' o_pe_milestone_reached' : '') + (marker.isOverdue ? ' o_pe_milestone_overdue' : '')"
+                          t-att-title="marker.title"
+                          t-on-click="(ev) => this.onHeaderMarkerClick(ev)">
+                        <i t-if="marker.isReached" class="oi o_pe_milestone_check" data-icon="check"/>
+                    </span>
+                </div>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('o_tl_total_row')]//div[hasclass('o_tl_row_header')]" position="inside">
+            <t t-call="project_enterprise.TotalProgressHeader"/>
+        </xpath>
+    </t>
+
+    <!-- Project Gantt grid: the aggregated capacity bar of the Total row. -->
+    <t t-name="project_enterprise.ProjectGanttRenderer"
+      t-inherit="web_gantt.TimelineRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_tl_total_row')]//div[hasclass('o_tl_row_header')]" position="inside">
+            <t t-call="project_enterprise.TotalProgressHeader"/>
+        </xpath>
+    </t>
+
+    <!-- Capacity hours and green/red bar drawn in the Total row header -->
+    <t t-name="project_enterprise.TotalProgressHeader">
+        <t t-if="layout.total.progress">
+            <div class="o_tl_row_line o_pe_total_line">
+                <span class="o_tl_progress_label"
+                      t-att-class="{ o_tl_over: layout.total.progress.over }"
+                      t-att-data-tooltip="layout.total.progress.tooltip"
+                      t-out="layout.total.progress.label"/>
+            </div>
+            <div t-if="layout.total.progress.hasBar" class="o_tl_progress o_pe_total_bar"
+                 t-att-data-tooltip="layout.total.progress.tooltip">
+                <div t-if="layout.total.progress.fill > 0" class="o_tl_progress_fill"
+                     t-att-class="{ o_tl_over: layout.total.progress.over }"
+                     t-attf-style="width: {{layout.total.progress.fill}}%"/>
+            </div>
+        </t>
+    </t>
+
+    <!-- Task pill popover footer: Edit beside Unschedule -->
+    <t t-name="project_enterprise.TaskGanttPopover">
+        <CardPopover t-props="this.cardPopoverProps">
+            <t t-set-slot="footer">
+                <div class="d-flex justify-content-end gap-2 o_pe_popover_footer">
+                    <button type="button" class="btn btn-primary btn-sm o_tl_popover_button"
+                            t-on-click="this.onButtonClick" t-out="this.buttonLabel"/>
+                    <button t-if="this.canUnschedule" type="button"
+                            class="btn btn-outline-secondary btn-sm o_pe_popover_unschedule"
+                            t-on-click="this.onUnscheduleClick">Unschedule</button>
+                </div>
+            </t>
+        </CardPopover>
+    </t>
+
+    <!-- Project pill popover footer: Edit beside View Tasks -->
+    <t t-name="project_enterprise.ProjectGanttPopover">
+        <CardPopover t-props="this.cardPopoverProps">
+            <t t-set-slot="footer">
+                <div class="d-flex justify-content-end gap-2 o_pe_popover_footer">
+                    <button type="button" class="btn btn-primary btn-sm o_tl_popover_button"
+                            t-on-click="this.onButtonClick" t-out="this.buttonLabel"/>
+                    <button type="button"
+                            class="btn btn-outline-secondary btn-sm o_pe_view_tasks_btn"
+                            t-on-click="this.onViewTasksClick">View Tasks</button>
+                </div>
+            </t>
+        </CardPopover>
     </t>
 </templates>

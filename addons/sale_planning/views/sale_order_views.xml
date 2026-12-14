@@ -1,38 +1,41 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- To Plan / Planned smart buttons on confirmed sales orders -->
-    <record id="view_order_form_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">sale.order.form.sale.planning</field>
-        <field name="model">sale.order</field>
-        <field name="inherit_id" ref="sale.view_order_form"/>
+    <!-- To Plan / Planned smart buttons on confirmed sales orders, each with
+         a crisp ribbon icon and a cleanly stacked value + label (S16). -->
+    <record model="ir.ui.view" id="view_order_form_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.order.form</field>
+        <field name="model" type="char">sale.order</field>
+        <field ref="sale.view_order_form" name="inherit_id"/>
         <field name="priority">15</field>
         <field name="arch" type="xml">
             <button name="action_view_invoice" position="before">
                 <field name="planning_hours_to_plan" invisible="1"/>
                 <field name="planning_hours_planned" invisible="1"/>
                 <button name="action_view_planning" type="object" class="oe_stat_button"
-                    icon="timeline" string="To Plan" context="{'planning_to_plan': True}"
+                    string="To Plan" context="{'planning_to_plan': True}"
                     invisible="state != 'sale' or locked or planning_hours_to_plan &lt;= 0">
-                    <div class="o_stat_info">
-                        <div class="o_row">
-                            <span class="o_stat_value order-first">
-                                <field name="planning_hours_to_plan" widget="float_time"/>
-                            </span>
-                            <span class="o_stat_text"> To Plan</span>
-                        </div>
+                    <i class="oi oi-fw o_button_icon" data-icon="schedule" title="To Plan"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="planning_hours_to_plan" widget="float_time"/>
+                        </span>
+                        <span class="o_stat_text">
+                            To Plan
+                        </span>
                     </div>
                 </button>
                 <button name="action_view_planning" type="object" class="oe_stat_button"
-                    icon="check" string="Planned"
+                    string="Planned"
                     invisible="state not in ['sale', 'cancel'] or planning_hours_planned &lt;= 0">
-                    <div class="o_stat_info">
-                        <div class="o_row">
-                            <span class="o_stat_value order-first">
-                                <field name="planning_hours_planned" widget="float_time"/>
-                            </span>
-                            <span class="o_stat_text"> Planned</span>
-                        </div>
+                    <i class="oi oi-fw o_button_icon" data-icon="check_circle" title="Planned"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="planning_hours_planned" widget="float_time"/>
+                        </span>
+                        <span class="o_stat_text">
+                            Planned
+                        </span>
                     </div>
                 </button>
             </button>

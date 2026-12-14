@@ -1,7 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 import random
-from collections import defaultdict
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -41,7 +40,7 @@ class ProjectForecastPlanningSlot(models.Model):
         readonly=False,
         check_company=True,
         copy=True,
-        group_expand="_read_group_project_id",
+        group_expand="_expand_group_projects",
         domain=lambda self: [("is_template", "=", False)],
         help="Project this shift contributes to; kept in sync with the linked task.",
     )
@@ -54,7 +53,7 @@ class ProjectForecastPlanningSlot(models.Model):
         check_company=True,
         copy=True,
         index="btree_not_null",
-        group_expand="_read_group_task_id",
+        group_expand="_expand_group_tasks",
         domain=lambda self: [("is_template", "=", False)],
         help="Task this shift contributes to; its project is filled automatically.",
     )
@@ -78,15 +77,14 @@ class ProjectForecastPlanningSlot(models.Model):
     @api.depends("project_id", "template_id", "template_id.task_id")
     def _compute_task_id(self):
         for slot in self:
-            if slot.task_id:
-                continue
-            template = slot.template_id
-            task = template.task_id if template else False
-            if task and (not slot.project_id or task.project_id == slot.project_id):
-                slot.task_id = task
+            if not slot.task_id:
+                template = slot.template_id
+                task = template.task_id if template else False
+                if task and (not slot.project_id or task.project_id == slot.project_id):
+                    slot.task_id = task
 
     @api.model
-    def _read_group_project_id(self, projects, domain):
+    def _expand_group_projects(self, projects, domain):
         if self.env.context.get("planning_expand_project"):
             extra = self.env["project.project"].search(
                 [
@@ -98,7 +96,7 @@ class ProjectForecastPlanningSlot(models.Model):
         return projects
 
     @api.model
-    def _read_group_task_id(self, tasks, domain):
+    def _expand_group_tasks(self, tasks, domain):
         if self.env.context.get("planning_expand_task"):
             extra = self.env["project.task"].search(
                 [
@@ -120,7 +118,7 @@ class ProjectForecastPlanningSlot(models.Model):
     # ------------------------------------------------------------------
     # CRUD overrides (R8 consistency, R10 publication dirty tracking)
     # ------------------------------------------------------------------
-    def _get_fields_breaking_publication(self):
+    def _publication_breaking_fields(self):
         """Fields whose modification dirties an already published shift (R10)."""
         return {"project_id", "task_id"}
 
@@ -141,7 +139,7 @@ class ProjectForecastPlanningSlot(models.Model):
 
     def write(self, vals):
         vals = dict(vals or {})
-        breaking = set(vals) & self._get_fields_breaking_publication()
+        breaking = set(vals) & self._publication_breaking_fields()
         res = super().write(vals)
         # R8: a task always carries its own project. When the project moves away
         # from the linked task's project (or is cleared), drop the stale task.
@@ -261,7 +259,7 @@ class ProjectForecastPlanningSlot(models.Model):
             wk_end = min(end_day, week_date + timedelta(days=6))
             days = [week_date + timedelta(days=i) for i in range((wk_end - week_date).days + 1)]
             iso_wk = week_date.isocalendar()[1]
-            rows_map = defaultdict(lambda ds=days: {d.isoformat(): [] for d in ds})
+            rows_map = {}
             for slot in slots:
                 ls = _as_utc(slot.start_datetime).astimezone(tz)
                 le = _as_utc(slot.end_datetime).astimezone(tz)
@@ -292,7 +290,9 @@ class ProjectForecastPlanningSlot(models.Model):
                         "is_draft": slot.state == "1_draft",
                     }
                     for rk in row_keys:
-                        rows_map[rk][d_cur.isoformat()].append(entry)
+                        rows_map.setdefault(rk, {d.isoformat(): [] for d in days})[
+                            d_cur.isoformat()
+                        ].append(entry)
                     d_cur += timedelta(days=1)
             first_labels = (_("Open Shifts"), _("Undefined Role"))
             sorted_rows = sorted(

@@ -10,6 +10,8 @@ from odoo.addons.web_gantt.models.timeline_reschedule import LOOP_ERROR, PAST_ER
 from odoo.exceptions import UserError
 from odoo.tools import LazyTranslate
 
+from .action_context import action_context_values
+
 _pe_lt = LazyTranslate(__name__)
 
 # Gantt row expansion windows per scale, in days around the requested start.
@@ -98,7 +100,7 @@ class ProjectTask(models.Model):
         group_expand='_group_expand_partner_ids',
     )
 
-    _planned_dates_check = models.Constraint(
+    _planned_window_check = models.Constraint(
         'CHECK (planned_date_begin <= date_deadline)',
         'The planned start of a task must not fall after its deadline.',
     )
@@ -115,17 +117,19 @@ class ProjectTask(models.Model):
 
     # ---------------------------------------------------------------- computes
 
-    @api.depends('planned_date_begin', 'date_deadline')
+    @api.depends('date_deadline', 'planned_date_begin')
     def _compute_planned_date_start(self):
         for task in self:
-            task.planned_date_start = task.planned_date_begin or task.date_deadline
+            begin = task.planned_date_begin
+            task.planned_date_start = begin or task.date_deadline
 
     def _inverse_planned_date_start(self):
         for task in self:
+            value = task.planned_date_start
             if task.planned_date_begin:
-                task.planned_date_begin = task.planned_date_start
+                task.planned_date_begin = value
             else:
-                task.date_deadline = task.planned_date_start
+                task.date_deadline = value
 
     def _search_planned_date_start(self, operator, value):
         return [
@@ -175,7 +179,8 @@ class ProjectTask(models.Model):
     @api.depends('is_closed')
     def _compute_display_warning_dependency_in_gantt(self):
         for task in self:
-            task.display_warning_dependency_in_gantt = not task.is_closed
+            connectors = not task.is_closed
+            task.display_warning_dependency_in_gantt = connectors
 
     @api.depends('user_ids.name')
     def _compute_user_names(self):
@@ -271,14 +276,14 @@ class ProjectTask(models.Model):
         of their allocated hours exceeds the workable hours of that assignee
         over the combined envelope.
         """
+        now = fields.Datetime.now()
         candidates = self.search([
             ('active', '=', True),
             ('is_closed', '=', False),
             ('project_id', '!=', False),
-            ('planned_date_begin', '!=', False),
-            ('date_deadline', '!=', False),
             ('allocated_hours', '>', 0),
-            ('date_deadline', '>', fields.Datetime.now()),
+            ('date_deadline', '>', now),
+            ('planned_date_begin', '!=', False), ('date_deadline', '!=', False),
         ])
         by_user = {}
         for task in candidates:
@@ -369,10 +374,10 @@ class ProjectTask(models.Model):
         return f'<div class="o_project_enterprise_dependency_warning">{message}</div>'
 
     def _search_dependency_warning(self, operator, value):
-        warned = self.search([
-            ('planned_date_begin', '!=', False),
-            ('project_id.allow_task_dependencies', '=', True),
-        ]).filtered(lambda task: task._get_blocking_predecessors()).ids
+        dependency_enabled = ('project_id.allow_task_dependencies', '=', True)
+        planned = ('planned_date_begin', '!=', False)
+        warned = self.search([planned, dependency_enabled]).filtered(
+            lambda task: task._get_blocking_predecessors()).ids
         truthy = value in (True, 'True', 'true', 1, '1')
         negated = operator.startswith('not ') or operator in ('!', '!=')
         if truthy != negated:
@@ -417,7 +422,8 @@ class ProjectTask(models.Model):
         vals_list = super().copy_data(default=default)
         if self.env.context.get('convert_to_template'):
             for task, vals in zip(self, vals_list, strict=False):
-                vals['planned_date_begin'] = task.planned_date_begin
+                carried_begin = task.planned_date_begin
+                vals['planned_date_begin'] = carried_begin
         elif self.env.context.get('copy_from_template') \
                 and self.env.context.get('copy_from_project_template'):
             delta = self._get_template_shift_delta()
@@ -462,13 +468,15 @@ class ProjectTask(models.Model):
         action['view_id'] = self.env.ref(
             'project_enterprise.project_task_dependency_view_gantt').id
         action['domain'] = [('user_ids', 'in', self.user_ids.ids)]
-        action['context'] = {
-            **(action.get('context') or {}),
-            'search_default_conflict_task': True,
-            'group_by': 'user_ids',
+        # The window action stores its context as a literal string; merge the
+        # drilldown keys on top of the evaluated mapping, never on the raw text.
+        context = action_context_values(action, record_id=self.id, uid=self.env.uid)
+        context.update({
+            'search_default_conflict_task': True, 'group_by': 'user_ids',
             'gantt_start_date': fields.Datetime.to_string(self.planned_date_begin)
             if self.planned_date_begin else False,
-        }
+        })
+        action['context'] = context
         return action
 
     def _extend_action_view_modes(self, action, modes=('gantt', 'map')):
@@ -508,7 +516,8 @@ class ProjectTask(models.Model):
                 aligned = self._align_day_to_working_hours(begin)
                 if aligned:
                     vals.update(aligned)
-        return super().plan_task_in_calendar(vals)
+        planned = super().plan_task_in_calendar(vals)
+        return planned
 
     def _deadline_after_working_hours(self, begin, hours):
         """Instant ``hours`` of working time after ``begin`` for this task's people."""
@@ -669,8 +678,7 @@ class ProjectTask(models.Model):
             old_vals[task.id] = {
                 'planned_date_begin': fields.Datetime.to_string(task.planned_date_begin),
                 'date_deadline': fields.Datetime.to_string(task.date_deadline),
-                'allocated_hours': task.allocated_hours,
-                'user_ids': task.user_ids.ids,
+                'allocated_hours': task.allocated_hours, 'user_ids': task.user_ids.ids,
             }
             write_vals = {'planned_date_begin': begin, 'date_deadline': stop}
             if target_user_id:
@@ -790,8 +798,7 @@ class ProjectTask(models.Model):
         """Planned windows this user already committed to inside the horizon."""
         busy_tasks = self.search([
             ('user_ids', 'in', user.ids),
-            ('planned_date_begin', '!=', False),
-            ('date_deadline', '!=', False),
+            ('planned_date_begin', '!=', False), ('date_deadline', '!=', False),
             ('planned_date_begin', '<=', horizon),
             '|', ('date_deadline', '>=', floor), ('date_deadline', '=', False),
         ])
@@ -993,8 +1000,7 @@ class ProjectTask(models.Model):
         users = self.env['res.users'].browse(record_ids).exists()
         tasks = self.search([
             ('user_ids', 'in', users.ids),
-            ('planned_date_begin', '!=', False),
-            ('date_deadline', '!=', False),
+            ('planned_date_begin', '!=', False), ('date_deadline', '!=', False),
             ('planned_date_begin', '<', period_stop),
             ('date_deadline', '>', period_start),
         ])
@@ -1073,8 +1079,7 @@ class ProjectTask(models.Model):
                 'A valid start and stop range are required to print the task schedule.'))
         tasks = self.search([
             *(domain or []),
-            ('planned_date_begin', '!=', False),
-            ('date_deadline', '!=', False),
+            ('planned_date_begin', '!=', False), ('date_deadline', '!=', False),
             ('planned_date_begin', '<=', stop_utc),
             ('date_deadline', '>=', start_utc),
         ])

@@ -1,38 +1,38 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Linked services on the role form -->
-    <record id="planning_role_form_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.role.form.sale.planning</field>
-        <field name="model">planning.role</field>
-        <field name="inherit_id" ref="planning.complete_planning_role_form"/>
+    <!-- Linked services on the role form. -->
+    <record model="ir.ui.view" id="planning_role_form_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.role.form</field>
+        <field name="model" type="char">planning.role</field>
+        <field ref="planning.complete_planning_role_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="resource_ids" position="after">
+            <field position="after" name="resource_ids">
                 <field name="product_ids"
                     context="{'default_planning_role_id': id, 'default_planning_enabled': True}"/>
             </field>
         </field>
     </record>
 
-    <!-- Linked services column on the role list -->
-    <record id="planning_role_list_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.role.list.sale.planning</field>
-        <field name="model">planning.role</field>
-        <field name="inherit_id" ref="planning.complete_planning_role_list"/>
+    <!-- Linked services column on the role list. -->
+    <record model="ir.ui.view" id="planning_role_list_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.role.list</field>
+        <field name="model" type="char">planning.role</field>
+        <field ref="planning.complete_planning_role_list" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="resource_ids" position="after">
+            <field position="after" name="resource_ids">
                 <field name="product_ids" optional="hide"/>
             </field>
         </field>
     </record>
 
-    <!-- Searchable Services field on the role search -->
-    <record id="planning_role_search_inherit_sale_planning" model="ir.ui.view">
-        <field name="name">planning.role.search.sale.planning</field>
-        <field name="model">planning.role</field>
-        <field name="inherit_id" ref="planning.complete_planning_role_search"/>
+    <!-- Searchable Services field on the role search. -->
+    <record model="ir.ui.view" id="planning_role_search_inherit_sale_planning">
+        <field name="name" type="char">sale.planning.role.search</field>
+        <field name="model" type="char">planning.role</field>
+        <field ref="planning.complete_planning_role_search" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="resource_ids" position="after">
+            <field position="after" name="resource_ids">
                 <field name="product_ids" string="Services"/>
             </field>
         </field>

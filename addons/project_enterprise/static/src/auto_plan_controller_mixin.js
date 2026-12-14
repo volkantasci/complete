@@ -107,21 +107,24 @@ export class ProjectTaskGanttControllerMixin {
         if (!period?.start || !period?.stop) {
             return;
         }
-        const scale = period.kind;
-        if (scale === "day") {
+        // The day scale draws hour columns: a single-day grid carries no
+        // useful printout, so the entry warns instead of printing (the
+        // toolbar hides the button there as well).
+        if (this.data.scaleId === "day") {
             this.notification.add(
                 _t("Switch to the week or month scale to print the schedule."),
                 { type: "warning" }
             );
             return;
         }
+        const printableScale = this.data.scaleId === "week" ? "week" : "month";
         const action = await this.orm.call(
             this.props.resModel,
             "action_print_tasks",
             [
                 serializeDateTime(period.start),
                 serializeDateTime(period.stop),
-                scale,
+                printableScale,
                 this.model.domain,
             ],
             { context: this.model.context }

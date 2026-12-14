@@ -1,7 +1,13 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- ==================== Planning & Timesheets Analysis ==================== -->
+    <!--
+        Planning & Timesheets Analysis: pivot and graph readings compare the
+        planned forecast against recorded time, with saved favorites and a
+        role-grouped schedule entry point for timesheet approvers.
+    -->
+
+    <!-- Pivot: month rows, line-type & dimension columns, hour measures -->
     <record id="view_project_timesheet_forecast_report_pivot" model="ir.ui.view">
         <field name="name">project.timesheet.forecast.report.analysis.pivot</field>
         <field name="model">project.timesheet.forecast.report.analysis</field>
@@ -22,6 +28,7 @@
         </field>
     </record>
 
+    <!-- Graph: stacked bar comparison of the two line types per month -->
     <record id="view_project_timesheet_forecast_report_graph" model="ir.ui.view">
         <field name="name">project.timesheet.forecast.report.analysis.graph</field>
         <field name="model">project.timesheet.forecast.report.analysis</field>
@@ -36,6 +43,7 @@
         </field>
     </record>
 
+    <!-- Search: dimension fields, personal scopes, line-type filters, groupings -->
     <record id="view_project_timesheet_forecast_report_search" model="ir.ui.view">
         <field name="name">project.timesheet.forecast.report.analysis.search</field>
         <field name="model">project.timesheet.forecast.report.analysis</field>
@@ -73,6 +81,7 @@
                         name="group_entry_date" string="Date"/>
                     <filter context="{'group_by': 'line_type'}" name="group_line_type"
                         string="Line Type"/>
+                    <!-- groupings mirror the saved Timesheet vs Planning favorite -->
                 </group>
             </search>
         </field>
@@ -81,17 +90,20 @@
     <!-- Shared favorite: Effective Hours across Month -> Type columns -->
     <record id="ir_filter_project_timesheet_forecast" model="ir.filters">
         <field name="name">Timesheet vs Planning</field>
-        <field name="model_id">project.timesheet.forecast.report.analysis</field>
         <field name="domain">[]</field>
+        <field name="model_id">project.timesheet.forecast.report.analysis</field>
         <field name="user_ids" eval="False"/>
         <field name="context">{'group_by': ['entry_date:month', 'line_type']}</field>
     </record>
 
+    <!-- Analysis action: pivot & graph readings of the SQL report -->
     <record id="project_timesheet_forecast_report_action" model="ir.actions.act_window">
-        <field name="name">Planning &amp; Timesheets Analysis</field>
         <field name="res_model">project.timesheet.forecast.report.analysis</field>
-        <field name="path">timesheets-planning-analysis</field>
         <field name="view_mode">pivot,graph</field>
+        <field name="search_view_id"
+            ref="project_timesheet_forecast.view_project_timesheet_forecast_report_search"/>
+        <field name="path">timesheets-planning-analysis</field>
+        <field name="name">Planning &amp; Timesheets Analysis</field>
         <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">No shifts or timesheets to analyze yet</p>
             <p>Schedule shifts and log timesheets to compare planned against actual time.</p>
@@ -105,14 +117,14 @@
         action="project_timesheet_forecast_report_action"
         sequence="15"/>
 
-    <!-- ==================== Schedule -> By Role redirect ==================== -->
+    <!-- Schedule -> By Role redirect for timesheet-aware Gantt bars -->
     <record id="project_timesheet_action_schedule_by_role" model="ir.actions.act_window">
-        <field name="name">Schedule by Role</field>
         <field name="res_model">planning.slot</field>
-        <field name="path">schedule-by-role</field>
         <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
         <field name="mobile_view_mode">calendar</field>
         <field name="context">{'search_default_group_by_role': 1, 'search_default_group_by_resource': 2, 'planning_expand_role': 1}</field>
+        <field name="path">schedule-by-role</field>
+        <field name="name">Schedule by Role</field>
         <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
         <field type="html" name="help">
             <p class="o_view_nocontent_smiling_face">Plan shifts grouped by role</p>
