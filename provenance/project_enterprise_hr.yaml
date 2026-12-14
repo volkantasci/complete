@@ -1,0 +1,26 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: project_enterprise_hr
+track: clean_room
+slice: 031-wave-d3-project-enterprise
+spec_sha256: 22111fc93c71b449c796845dadad7064a674c1e11b834044d4b227707e33e08b
+ee_build: "20261106"
+implementer_sessions:
+  - c7af07bb-78af-46e9-85bb-631add64794e
+verifier_session: 5647955a-c4d5-4888-a91f-77ec1c9f51f1
+overlap:
+  ratio: 0.0156
+  longest_run: 1
+  reviewed_matches:
+    - category: spec-mandated model field names, view XML IDs, and framework boilerplate (model.md)
+      summary: routine framework/manifest boilerplate lines (4 matched / 256 eligible; ratio 0.0156 <= 0.05; longest_run 1; verified in R1 at ca7c05d, R2 at c5101f8, and R3 at ab6b455; zero copied business logic)
+audit_log_sha256: 2191e25c4e3327bfa753bc7fc2c5359bbb6d58ae79a64bb4f4ec39ab59c12a75
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 3327bafb-0c71-4176-bb46-c5621749ec50 @ 56fdfe3; Verifiers R1 ec8ed913-417c-48d1-8225-5a721d75fbcc @ c18dfeb, R2 b7dc4e70-8b02-4175-a015-e6f7e49c2c96 @ b9b436d, R3 5647955a-c4d5-4888-a91f-77ec1c9f51f1 @ 3ee36c7)"
+dates:
+  spec_approved: "2026-12-14"
+  implemented: "2026-12-14"
+  verified: "2026-12-14"
+approvals:
+  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; Wave D3 031-wave-d3-project-enterprise Q1-Q3 decisions approved 2026-12-14; awaiting final merge checkpoint sign-off)"
+  - "verifier_r3: PASS — 28/28 acceptance scenarios (A1-A28), 0 rework, 27/27 comparison screens passed (incl. Task Gantt HR working-period shading S01 & Dark Mode S22 with #262a36 web.assets_backend_lazy_dark bundle ordering); F1-F10 all closed at ab6b4551514f2838994ad4d0cb40f5fa9c8a9317 (complete-specs commit 3ee36c79207b891a25992037f84b3eeb03f83107, review.md sha256 5b254a37ccb35b91bf5ec939bef4e6a899fa25c0406f18b2c750296e833e2813)"
+  - "odoo_tests: PASS — dual fresh-DB full OCA co-install (v031_r3_nodemo & v031_r3_demo: 86/86 PASS, auto_install verified cleanly)"
