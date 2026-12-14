@@ -1,0 +1,15 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+/* Loaded only in the dark scheme: surface touch-ups for the enterprise
+   popovers, which otherwise inherit the Community card surfaces as-is. */
+
+.o_pe_gantt_popover,
+.o_pe_map_popover,
+.o_pe_project_popover,
+.o_pe_milestones_popover {
+    color-scheme: dark;
+}
+
+.o_pe_chip_meta {
+    opacity: 0.9;
+}

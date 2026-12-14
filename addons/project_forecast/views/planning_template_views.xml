@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Shift Template Form: Project & Task below Role -->
+    <record id="project_forecast_planning_tpl_form" model="ir.ui.view">
+        <field name="name">planning.slot.template.form.project.forecast</field>
+        <field name="model">planning.slot.template</field>
+        <field ref="planning.complete_planning_tpl_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="project_id" options="{'no_create': True}"/>
+                <field name="task_id" domain="[('project_id', '=', project_id)]"
+                    invisible="not project_id" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Template List: Project & Task columns -->
+    <record id="project_forecast_planning_tpl_list" model="ir.ui.view">
+        <field name="name">planning.slot.template.list.project.forecast</field>
+        <field name="model">planning.slot.template</field>
+        <field ref="planning.complete_planning_tpl_list" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="project_id" optional="show"/>
+                <field name="task_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Template Search: Project & Task fields, My Projects filter, groupings -->
+    <record id="project_forecast_planning_tpl_search" model="ir.ui.view">
+        <field name="name">planning.slot.template.search.project.forecast</field>
+        <field name="model">planning.slot.template</field>
+        <field ref="planning.complete_planning_tpl_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="project_id"/>
+                <field name="task_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='my_roles']" position="after">
+                <filter
+                    domain="[('project_id.user_id', '=', uid), ('project_id.allowed_internal_user_ids', 'in', [uid])]"
+                    groups="project.group_project_user" name="my_projects" string="My Projects"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_role']" position="after">
+                <filter context="{'group_by': 'project_id'}" name="group_project"
+                    string="Project"/>
+                <filter context="{'group_by': 'task_id'}" name="group_task" string="Task"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

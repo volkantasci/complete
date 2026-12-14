@@ -1,0 +1,61 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+// Enterprise task form, popovers and shared bits (light scheme defaults).
+
+.o_pe_form_banner {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+    margin-bottom: 0.5rem;
+
+    .o_pe_form_warning_text,
+    field {
+        min-width: 0;
+    }
+}
+
+.o_pe_planned_range {
+    font-variant-numeric: tabular-nums;
+}
+
+.o_pe_gantt_popover,
+.o_pe_map_popover,
+.o_pe_project_popover {
+    max-width: 100%;
+
+    .field,
+    span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+.o_pe_popover_unschedule,
+.o_pe_view_tasks_btn {
+    white-space: nowrap;
+}
+
+.o_pe_portal_planned_date {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+}
+
+.o_pe_milestones_popover {
+    .badge {
+        font-size: 0.7em;
+    }
+}
+
+/* Mobile touch (390x844): every strip wraps, nothing overflows horizontally. */
+@media (max-width: 767.98px) {
+    .o_pe_form_banner,
+    .o_pe_auto_plan_btn,
+    .o_pe_gantt_popover .d-flex,
+    .o_pe_map_popover .d-flex {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .o_pe_auto_plan_btn span {
+        display: none; /* icon-only on phones */
+    }
+}

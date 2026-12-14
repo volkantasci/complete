@@ -1,0 +1,15 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+// Day-off shading of the Task/Project Gantt cells falling outside an assignee's
+// HR contract working periods (R7). The token carries the muted grey of the
+// timeline's unavailable parts in the light scheme (gray-200, #e9ecef — the
+// same grey the weekend bands use); the dark bundle overrides it with the dark
+// counterpart (gray-400, #ced4da).
+
+:root {
+    --Gantt__DayOff-background-color: #e9ecef;
+}
+
+.o_tl_cell.o_user_has_no_working_periods {
+    background-color: var(--Gantt__DayOff-background-color);
+}

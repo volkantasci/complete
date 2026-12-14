@@ -1,0 +1,183 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Rename the time-tracking setting label to Timesheets -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">project.enterprise.res.config.settings.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="project.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='log_time_tasks_setting']" position="attributes">
+                <attribute name="string">Timesheets</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Hidden conflict filter activated by the overlap drilldown -->
+    <record id="view_task_search_form_project_fsm_base_inherit" model="ir.ui.view">
+        <field name="name">project.task.search.form.conflict.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form_project_fsm_base"/>
+        <field name="arch" type="xml">
+            <filter name="unassigned" position="before">
+                <filter string="Tasks in Conflict" name="conflict_task" invisible="1"
+                        context="{'highlight_conflicting_task': True}"/>
+            </filter>
+        </field>
+    </record>
+
+    <!-- List upgrade: planned range widget, overdue decoration, hidden start column -->
+    <record id="project_task_view_tree" model="ir.ui.view">
+        <field name="name">project.task.list.planned.range</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_task_view_tree_base"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="decoration-danger">date_deadline and date_deadline &lt; current_date and state not in ['1_done', '1_canceled']</attribute>
+            </list>
+            <field name="date_deadline" position="attributes">
+                <attribute name="widget">daterange</attribute>
+                <attribute name="options">{'start_date_field': 'planned_date_begin'}</attribute>
+            </field>
+            <field name="date_deadline" position="after">
+                <field name="planned_date_begin" column_invisible="True"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Enterprise list controller (highlights conflicting rows) -->
+    <record id="view_ebterprise_task_tree2" model="ir.ui.view">
+        <field name="name">project.task.list.enterprise</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="js_class">project_enterprise_task_list</attribute>
+            </list>
+        </field>
+    </record>
+
+    <!-- Task form: warning banners and the planned date range -->
+    <record id="project_task_view_form" model="ir.ui.view">
+        <field name="name">project.task.form.planning.warnings</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <t name="warning_section" position="inside">
+                <div class="alert alert-warning d-flex align-items-center justify-content-between gap-2 o_pe_form_banner"
+                     role="alert" invisible="not planning_overlap">
+                    <div class="d-flex align-items-center gap-2 flex-grow-1 me-2">
+                        <i class="oi flex-shrink-0" data-icon="shuffle" title="Planning overlap"/>
+                        <field name="planning_overlap" nolabel="1" class="flex-grow-1 mb-0"/>
+                    </div>
+                    <button type="object" name="action_fsm_view_overlapping_tasks"
+                            string="Check it out"
+                            class="btn btn-sm btn-link flex-shrink-0 text-nowrap"/>
+                </div>
+                <div class="alert alert-warning d-flex align-items-center gap-2 o_pe_form_banner"
+                     role="alert" invisible="not dependency_warning">
+                    <i class="oi flex-shrink-0" data-icon="error" title="Dependency warning"/>
+                    <field name="dependency_warning" nolabel="1" class="flex-grow-1 mb-0"/>
+                </div>
+            </t>
+            <label for="date_deadline" position="replace">
+                <label for="date_deadline" string="Deadline" invisible="not planned_date_begin"/>
+                <label for="date_deadline" string="Planned Date" invisible="planned_date_begin"/>
+            </label>
+            <xpath expr="//div[@id='date_deadline_and_recurring_task']//field[@name='date_deadline']"
+                   position="attributes">
+                <attribute name="widget">daterange</attribute>
+                <attribute name="options">{'start_date_field': 'planned_date_begin'}</attribute>
+            </xpath>
+            <div id="date_deadline_and_recurring_task" position="after">
+                <field name="planned_date_begin" invisible="1"/>
+            </div>
+            <xpath expr="//field[@name='child_ids']//field[@name='date_deadline']" position="attributes">
+                <attribute name="widget">daterange</attribute>
+                <attribute name="options">{'start_date_field': 'planned_date_begin'}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='child_ids']//field[@name='date_deadline']" position="after">
+                <field name="planned_date_begin" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='depend_on_ids']//field[@name='date_deadline']" position="attributes">
+                <attribute name="widget">daterange</attribute>
+                <attribute name="options">{'start_date_field': 'planned_date_begin'}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='depend_on_ids']//field[@name='date_deadline']" position="after">
+                <field name="planned_date_begin" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Same sheet inside the Gantt record dialog: adds Unschedule.
+         Odoo 20 forms carry no footer element, so the action rides the header
+         and stays hidden outside the Gantt dialog context. -->
+    <record id="project_task_view_form_in_gantt" model="ir.ui.view">
+        <field name="name">project.task.form.in.gantt</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.project_task_view_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_unschedule_task" string="Unschedule" type="object"
+                        class="btn btn-secondary o_pe_unschedule_btn"
+                        invisible="not context.get('is_form_gantt')"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kanban / popover cards: planned range and overlap notice -->
+    <record id="view_task_card_inherit" model="ir.ui.view">
+        <field name="name">project.task.card.planned.range</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_card"/>
+        <field name="arch" type="xml">
+            <card position="inside">
+                <field name="planned_date_begin"/>
+                <field name="date_deadline"/>
+                <field name="planning_overlap"/>
+                <field name="user_names"/>
+            </card>
+            <xpath expr="//card//templates//t[@t-name='card']//main" position="inside">
+                <div class="d-flex gap-1 align-items-baseline text-muted small"
+                     t-if="record.planned_date_begin.raw_value">
+                    <i class="oi flex-shrink-0" data-icon="calendar_today" style="font-size: 14px;"
+                       title="Planned Date"/>
+                    <field name="planned_date_begin" widget="daterange"
+                           options="{'end_date_field': 'date_deadline'}" class="text-nowrap"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Overlap notice on the cards rendered inside forms opened from the Gantt -->
+    <record id="view_task_card_inherited" model="ir.ui.view">
+        <field name="name">project.task.card.overlap.notice</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.view_task_card_inherit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//card//templates//t[@t-name='card']//main" position="inside">
+                <div class="small text-danger d-flex align-items-center gap-1"
+                     t-if="record.planning_overlap.raw_value and context.is_form_gantt">
+                    <i class="oi flex-shrink-0" data-icon="warning" style="font-size: 14px;"
+                       title="Scheduling conflict"/>
+                    <span>The planned window overlaps another task beyond the available hours.</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Calendar events span the planned window -->
+    <record id="view_task_calendar_inherited" model="ir.ui.view">
+        <field name="name">project.task.calendar.planned</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_calendar"/>
+        <field name="arch" type="xml">
+            <calendar position="attributes">
+                <attribute name="date_start">planned_date_start</attribute>
+                <attribute name="date_stop">date_deadline</attribute>
+                <attribute name="js_class">project_enterprise_task_calendar</attribute>
+            </calendar>
+        </field>
+    </record>
+</odoo>

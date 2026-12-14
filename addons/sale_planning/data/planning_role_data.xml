@@ -1,0 +1,8 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Ensure the reference Hour unit of measure exists so hour-based
+         planning conversions work even on installs with trimmed reference
+         data. The call is idempotent (planning.role._ensure_uom_hours). -->
+    <function model="planning.role" name="_ensure_uom_hours"/>
+</odoo>

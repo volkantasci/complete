@@ -1,0 +1,86 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Read-only planned range text used by the Gantt/Map popovers and cards -->
+    <t t-name="project_enterprise.PlannedRangeField">
+        <span class="o_pe_planned_range text-nowrap" t-out="this.rangeText"/>
+    </t>
+
+    <!-- Plan selection dialog extended with the Auto Plan action -->
+    <t t-name="project_enterprise.SelectCreateAutoPlanDialog"
+      t-inherit="web.SelectCreateDialog" t-inherit-mode="primary">
+        <xpath expr="//t[@t-set-slot='footer']" position="inside">
+            <button type="button" class="btn btn-primary o_auto_plan_button me-2"
+                    t-on-click="this.onAutoPlanClick">
+                Auto Plan
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Task Gantt controller: swap in the enterprise controls strip -->
+    <t t-name="project_enterprise.TaskGanttController"
+      t-inherit="web_gantt.TimelineController" t-inherit-mode="primary">
+        <xpath expr="//t[@t-call='web_gantt.TimelineControls']" position="replace">
+            <t t-call="project_enterprise.TaskGanttControls"/>
+        </xpath>
+    </t>
+
+    <!-- Enterprise controls: Print and Auto Plan beside the panel tools -->
+    <t t-name="project_enterprise.TaskGanttControls"
+      t-inherit="web_gantt.TimelineControls" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_tl_panel_tools')]" position="before">
+            <button type="button" class="btn btn-secondary o_pe_auto_plan_btn d-print-none"
+                    title="Schedule the unscheduled tasks automatically"
+                    t-on-click="this.openAutoPlanDialog">
+                <i class="oi me-1" data-icon="model_training"/>
+                <span>Auto Plan</span>
+            </button>
+            <button type="button" class="btn btn-secondary o_pe_print_btn ms-2 d-print-none"
+                    title="Print the schedule as a landscape PDF (week and month scales)"
+                    t-on-click="this.onPrintTasks">
+                <i class="oi" data-icon="print"/>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Milestone & project deadline legend popover -->
+    <t t-name="project_enterprise.MilestonesPopover">
+        <div class="o_pe_milestones_popover p-3 d-flex flex-column gap-2"
+             style="min-width: 280px; max-width: 360px;">
+            <div class="d-flex justify-content-between align-items-center gap-2">
+                <strong>Milestones &amp; Deadlines</strong>
+                <button type="button" class="btn btn-sm btn-link p-0"
+                        t-on-click="this.onCloseClick" aria-label="Close">
+                    <i class="oi" data-icon="close"/>
+                </button>
+            </div>
+            <div t-if="this.state.loading" class="text-muted small">Loading…</div>
+            <div t-else="" class="d-flex flex-column gap-2">
+                <div t-foreach="this.milestones" t-as="milestone" t-key="milestone.id"
+                     class="d-flex align-items-center gap-2 small">
+                    <i class="oi flex-shrink-0"
+                       t-attf-class="oi {{ milestone.is_reached ? 'text-success' : (milestone.is_exceeded ? 'text-danger' : 'text-info') }}"
+                       data-icon="diamond"/>
+                    <span class="flex-grow-1 text-truncate" t-out="milestone.name"/>
+                    <span class="text-muted text-nowrap" t-out="milestone.deadline"/>
+                    <span t-if="milestone.is_exceeded and not milestone.is_reached"
+                          class="badge text-bg-danger">Overdue</span>
+                    <span t-if="milestone.is_reached"
+                          class="badge text-bg-success">Reached</span>
+                </div>
+                <div t-if="!this.milestones.length" class="text-muted small">
+                    No milestone deadline in sight.
+                </div>
+                <hr class="my-1"/>
+                <div t-foreach="this.projects" t-as="project" t-key="project.id"
+                     class="d-flex align-items-center gap-2 small text-muted">
+                    <i class="oi flex-shrink-0 text-success" data-icon="location_on"/>
+                    <span class="flex-grow-1 text-truncate" t-out="project.name"/>
+                    <span class="text-nowrap">
+                        <t t-out="project.date_start or '?'"/> → <t t-out="project.date or '?'"/>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

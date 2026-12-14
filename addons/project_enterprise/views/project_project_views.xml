@@ -1,0 +1,95 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- ========================== Project Gantt =========================== -->
+    <record id="project_project_view_gantt" model="ir.ui.view">
+        <field name="name">project.project.gantt</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <gantt date_start="date_start" date_stop="date" string="Projects"
+                   js_class="project_gantt" scales="week,month,quarter,year"
+                   default_range="month" color="color"
+                   thumbnails="{'user_id': 'avatar_128'}"
+                   progress_bar="user_id" total_row="1"
+                   default_group_by="user_id">
+                <field name="name"/>
+                <field name="color"/>
+                <field name="partner_id"/>
+                <field name="user_id"/>
+                <field name="task_count"/>
+                <field name="open_task_count"/>
+                <field name="milestone_count"/>
+                <field name="milestone_count_reached"/>
+                <popover>
+                    <field name="partner_id" invisible="1"/>
+                    <field name="user_id" invisible="1"/>
+                    <field name="date_start" invisible="1"/>
+                    <field name="date" invisible="1"/>
+                    <field name="task_count" invisible="1"/>
+                    <field name="milestone_count" invisible="1"/>
+                    <field name="milestone_count_reached" invisible="1"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_pe_project_popover d-flex flex-column gap-1">
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.partner_id.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="person"
+                                       style="font-size: 15px;" title="Customer"/>
+                                    <field name="partner_id"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="calendar_today"
+                                       style="font-size: 15px;" title="Span"/>
+                                    <field name="date_start" class="text-nowrap"/>
+                                    <span class="text-muted">→</span>
+                                    <field name="date" class="text-nowrap"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.task_count.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="checklist"
+                                       style="font-size: 15px;" title="Tasks"/>
+                                    <span><t t-out="record.task_count.raw_value"/> tasks</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.milestone_count.raw_value &gt; 0">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="flag"
+                                       style="font-size: 15px;" title="Milestones"/>
+                                    <span>
+                                        <t t-out="record.milestone_count_reached.raw_value"/>/<t
+                                            t-out="record.milestone_count.raw_value"/> reached
+                                    </span>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.user_id.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="person_outline"
+                                       style="font-size: 15px;" title="Project Manager"/>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                </div>
+                                <div class="d-flex justify-content-end mt-1">
+                                    <button name="action_view_tasks" string="View Tasks"
+                                            type="object"
+                                            class="btn btn-sm btn-secondary o_pe_view_tasks_btn"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- Template projects keep the plain timeline (no enterprise controller) -->
+    <record id="project_templates_view_gantt" model="ir.ui.view">
+        <field name="name">project.project.gantt.templates</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project_enterprise.project_project_view_gantt"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <gantt position="attributes">
+                <attribute name="js_class" remove="1"/>
+            </gantt>
+        </field>
+    </record>
+
+</odoo>

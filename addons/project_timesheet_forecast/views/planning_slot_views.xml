@@ -1,0 +1,60 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Shift form: Recorded stat button on timesheet-enabled projects -->
+    <record id="planning_slot_form_inherit_project_timesheet_forecast" model="ir.ui.view">
+        <field name="name">planning.slot.form.project.timesheet.forecast</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[contains(@class, 'o_planning_template_bar')]" position="before">
+                <div class="oe_button_box" name="project_timesheet_forecast_button_box">
+                    <field name="allow_timesheets" invisible="1"/>
+                    <field name="employee_ids" invisible="1"/>
+                    <button class="oe_stat_button" name="action_open_timesheets" type="object"
+                        groups="hr_timesheet.group_hr_timesheet_approver"
+                        invisible="not allow_timesheets or not employee_ids">
+                        <i class="oi oi-fw o_button_icon" data-icon="timer" title="Recorded"/>
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Recorded</span>
+                            <span class="o_stat_value">
+                                <field name="effective_hours" widget="float_time"/>
+                            </span>
+                        </div>
+                    </button>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift list: optional Effective Time & Progress columns -->
+    <record id="planning_slot_list_inherit_project_timesheet_forecast" model="ir.ui.view">
+        <field name="name">planning.slot.list.project.timesheet.forecast</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="effective_hours" optional="hide" string="Effective Time"
+                    widget="float_time"/>
+                <field name="percentage_hours" optional="hide" string="Progress %"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Gantt: live timesheet progress fills & project capacity bars -->
+    <record id="planning_slot_gantt_inherit_project_timesheet_forecast" model="ir.ui.view">
+        <field name="name">planning.slot.gantt.project.timesheet.forecast</field>
+        <field name="model">planning.slot</field>
+        <field name="inherit_id" ref="planning.complete_planning_slot_gantt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="progress">percentage_hours</attribute>
+                <attribute name="progress_bar">resource_ids,project_id</attribute>
+            </xpath>
+            <xpath expr="//gantt/field[@name='allocated_percentage']" position="after">
+                <field invisible="1" name="percentage_hours"/>
+                <field invisible="1" name="effective_hours"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

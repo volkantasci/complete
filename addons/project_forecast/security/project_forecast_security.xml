@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!--
+      Project Planning restricts shift templates linked to private projects.
+      The permissive read rule shipped by base Planning for all internal users
+      is deactivated so the privacy-domain rules in ir.access.csv take over.
+      _uninstall_hook re-activates it when this module is removed.
+    -->
+    <data noupdate="1">
+        <record id="planning.access_planning_slot_template_user" model="ir.access">
+            <field name="active" eval="False"/>
+        </record>
+    </data>
+</odoo>

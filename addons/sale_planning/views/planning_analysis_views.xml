@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Sales dimensions in the planning analysis pivot -->
+    <record id="planning_analysis_pivot_inherit_sale_planning" model="ir.ui.view">
+        <field name="name">planning.analysis.report.pivot.sale.planning</field>
+        <field name="model">planning.analysis.report</field>
+        <field name="inherit_id" ref="planning.complete_planning_analysis_pivot"/>
+        <field name="arch" type="xml">
+            <field name="start_datetime" position="after">
+                <field type="row" name="sale_order_id"/>
+                <field type="row" name="sale_line_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Sales dimensions in the planning analysis graph -->
+    <record id="planning_analysis_graph_inherit_sale_planning" model="ir.ui.view">
+        <field name="name">planning.analysis.report.graph.sale.planning</field>
+        <field name="model">planning.analysis.report</field>
+        <field name="inherit_id" ref="planning.complete_planning_analysis_graph"/>
+        <field name="arch" type="xml">
+            <field name="resource_ids" position="after">
+                <field name="sale_order_id"/>
+                <field name="sale_line_id"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Sales dimensions in the planning analysis search -->
+    <record id="planning_analysis_search_inherit_sale_planning" model="ir.ui.view">
+        <field name="name">planning.analysis.report.search.sale.planning</field>
+        <field name="model">planning.analysis.report</field>
+        <field name="inherit_id" ref="planning.complete_planning_analysis_search"/>
+        <field name="arch" type="xml">
+            <field name="role_id" position="after">
+                <field name="sale_order_id" string="Sales Order"/>
+                <field name="sale_line_id" string="Sales Order Item"/>
+                <field name="partner_id" string="Customer"/>
+            </field>
+            <filter name="group_role" position="after">
+                <filter name="group_sale_order" string="Sales Order" context="{'group_by': 'sale_order_id'}"/>
+                <filter name="group_sale_line" string="Sales Order Item" context="{'group_by': 'sale_line_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

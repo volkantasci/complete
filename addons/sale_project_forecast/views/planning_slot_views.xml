@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!--
+        Sale Project Forecast aligns every schedule action on dated shifts
+        and enables all Gantt group-expansion flags (resources, roles,
+        projects, tasks and sales order items). The unscheduled side panel
+        strips date conditions from the action domain, so undated order
+        remainder shifts stay reachable there.
+    -->
+
+    <!-- Schedule -> By Resource (base Planning action) -->
+    <record id="planning.planning_action_schedule_by_resource" model="ir.actions.act_window">
+        <field name="domain">[('start_datetime', '!=', False)]</field>
+        <field name="context">{'search_default_group_by_resource': 1, 'planning_expand_resource': 1, 'planning_expand_role': 1, 'planning_expand_project': 1, 'planning_expand_task': 1, 'planning_expand_sale_line_id': 1}</field>
+    </record>
+
+    <!-- Schedule -> By Project (Project Planning action) -->
+    <record id="project_forecast.planning_action_schedule_by_project" model="ir.actions.act_window">
+        <field name="domain">[('start_datetime', '!=', False)]</field>
+        <field name="context">{'search_default_group_by_project': 1, 'planning_expand_project': 1, 'planning_expand_resource': 1, 'planning_expand_role': 1, 'planning_expand_task': 1, 'planning_expand_sale_line_id': 1, 'planning_groupby_project': 1}</field>
+    </record>
+
+    <!-- Schedule -> By Sales Order (Sale Planning action) -->
+    <record id="sale_planning.sale_planning_action_schedule_by_sale_order" model="ir.actions.act_window">
+        <field name="domain">[('start_datetime', '!=', False)]</field>
+        <field name="context">{'search_default_group_by_sale_line_id': 1, 'planning_expand_sale_line_id': 1, 'planning_expand_resource': 1, 'planning_expand_role': 1, 'planning_expand_project': 1, 'planning_expand_task': 1, 'sale_show_commercial_partner': 1}</field>
+    </record>
+
+    <!-- Schedule -> By Resource, project-aware variant (Project Planning action) -->
+    <record id="project_forecast.project_forecast_action_schedule_by_employee" model="ir.actions.act_window">
+        <field name="domain">[('start_datetime', '!=', False)]</field>
+        <field name="context">{'search_default_group_by_resource': 1, 'planning_expand_resource': 1, 'planning_expand_role': 1, 'planning_expand_project': 1, 'planning_expand_task': 1, 'planning_expand_sale_line_id': 1}</field>
+    </record>
+</odoo>

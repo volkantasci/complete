@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Planning Analysis Search: Project & Task fields and groupings -->
+    <record id="project_forecast_planning_analysis_search" model="ir.ui.view">
+        <field name="name">planning.analysis.report.search.project.forecast</field>
+        <field name="model">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="project_id"/>
+                <field name="task_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_role']" position="after">
+                <filter context="{'group_by': 'project_id'}" name="group_project"
+                    string="Project"/>
+                <filter context="{'group_by': 'task_id'}" name="group_task" string="Task"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

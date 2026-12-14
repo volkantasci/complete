@@ -1,0 +1,323 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- ============================ Task Gantt ============================ -->
+    <record id="project_task_view_gantt" model="ir.ui.view">
+        <field name="name">project.task.gantt</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <gantt date_start="planned_date_begin" date_stop="date_deadline"
+                   string="Tasks" js_class="task_gantt"
+                   scales="day,week,month,quarter,year" default_range="month"
+                   color="project_id" thumbnails="{'user_ids': 'avatar_128'}"
+                   progress_bar="user_ids" total_row="1" schedule="1"
+                   dependency_field="depend_on_ids" dependency_inverted_field="dependent_ids"
+                   display_unavailability="1" default_group_by="user_ids"
+                   decoration-danger="planning_overlap"
+                   form_view_id="%(project_enterprise.project_task_view_form_in_gantt)d">
+                <field name="name"/>
+                <field name="color"/>
+                <field name="partner_id"/>
+                <field name="project_id"/>
+                <field name="milestone_id"/>
+                <field name="allow_milestones"/>
+                <field name="priority"/>
+                <field name="stage_id"/>
+                <field name="user_ids"/>
+                <field name="user_names"/>
+                <field name="allocated_hours"/>
+                <field name="planning_overlap"/>
+                <field name="dependency_warning"/>
+                <field name="is_closed"/>
+                <field name="depend_on_ids"/>
+                <field name="dependent_ids"/>
+                <popover>
+                    <field name="project_id" invisible="1"/>
+                    <field name="partner_id" invisible="1"/>
+                    <field name="milestone_id" invisible="1"/>
+                    <field name="allow_milestones" invisible="1"/>
+                    <field name="planned_date_begin" invisible="1"/>
+                    <field name="date_deadline" invisible="1"/>
+                    <field name="planning_overlap" invisible="1"/>
+                    <field name="allocated_hours" invisible="1"/>
+                    <field name="priority" invisible="1"/>
+                    <field name="user_ids" invisible="1"/>
+                    <field name="stage_id" invisible="1"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_pe_gantt_popover d-flex flex-column gap-1">
+                                <div class="d-flex align-items-center gap-1 fw-semibold">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="work"
+                                       style="font-size: 15px;" title="Project"/>
+                                    <field name="project_id"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.partner_id.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="person"
+                                       style="font-size: 15px;" title="Customer"/>
+                                    <field name="partner_id"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.allow_milestones.raw_value and record.milestone_id.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="flag"
+                                       style="font-size: 15px;" title="Milestone"/>
+                                    <field name="milestone_id"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="calendar_today"
+                                       style="font-size: 15px;" title="Planned Date"/>
+                                    <field name="planned_date_begin" widget="pe_planned_range"
+                                           options="{'end_field': 'date_deadline'}"/>
+                                </div>
+                                <div class="small text-danger d-flex align-items-center gap-1"
+                                     t-if="record.planning_overlap.raw_value">
+                                    <i class="oi flex-shrink-0" data-icon="warning"
+                                       style="font-size: 14px;" title="Scheduling conflict"/>
+                                    <span>This window overlaps another task beyond the available working hours.</span>
+                                </div>
+                                <div class="d-flex align-items-center gap-1 text-success"
+                                     t-if="record.allocated_hours.raw_value &gt; 0">
+                                    <i class="oi flex-shrink-0" data-icon="hourglass_bottom"
+                                       style="font-size: 15px;" title="Allocated Time"/>
+                                    <span><t t-out="record.allocated_hours.raw_value"/>h allocated</span>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between gap-2 mt-1">
+                                    <field name="priority" widget="priority"/>
+                                    <field name="user_ids" widget="many2many_avatar_user"/>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between gap-2">
+                                    <span class="badge rounded-pill text-bg-secondary"
+                                          t-if="record.stage_id.raw_value">
+                                        <t t-out="record.stage_id.value"/>
+                                    </span>
+                                    <button name="action_unschedule_task" string="Unschedule"
+                                            type="object"
+                                            class="btn btn-sm btn-secondary o_pe_popover_unschedule"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- All Tasks: assignee grouping stays the default -->
+    <record id="view_task_gantt_inherit_all_task" model="ir.ui.view">
+        <field name="name">project.task.gantt.all.tasks</field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.project_task_view_gantt"/>
+        <field name="arch" type="xml">
+            <gantt position="attributes">
+                <attribute name="default_group_by">user_ids</attribute>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- My Tasks: grouped by project -->
+    <record id="view_task_gantt_inherit_my_task" model="ir.ui.view">
+        <field name="name">project.task.gantt.my.tasks</field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.project_task_view_gantt"/>
+        <field name="arch" type="xml">
+            <gantt position="attributes">
+                <attribute name="default_group_by">project_id</attribute>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- Dependency drilldown: task colors, sparse rows -->
+    <record id="project_task_dependency_view_gantt" model="ir.ui.view">
+        <field name="name">project.task.gantt.dependencies</field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.project_task_view_gantt"/>
+        <field name="arch" type="xml">
+            <gantt position="attributes">
+                <attribute name="display_mode">sparse</attribute>
+                <attribute name="string">Task Dependencies</attribute>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- Partner-modal variant: read-only scheduling surface -->
+    <record id="project_task_view_gantt_res_partner" model="ir.ui.view">
+        <field name="name">project.task.gantt.res.partner</field>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.project_task_view_gantt"/>
+        <field name="arch" type="xml">
+            <gantt position="attributes">
+                <attribute name="create">0</attribute>
+                <attribute name="plan">0</attribute>
+                <attribute name="cell_create">0</attribute>
+                <attribute name="default_group_by">user_ids</attribute>
+            </gantt>
+        </field>
+    </record>
+
+    <!-- ============================= Task Map ============================= -->
+    <record id="project_task_map_view" model="ir.ui.view">
+        <field name="name">project.task.map</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <map js_class="project_task_map" res_partner="partner_id" string="Tasks"
+                 routing="optimized" default_order="sequence, planned_date_begin">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="project_id"/>
+                <field name="milestone_id"/>
+                <field name="allow_milestones"/>
+                <field name="planned_date_begin"/>
+                <field name="user_names"/>
+                <popover>
+                    <field name="project_id" invisible="1"/>
+                    <field name="partner_id" invisible="1"/>
+                    <field name="milestone_id" invisible="1"/>
+                    <field name="allow_milestones" invisible="1"/>
+                    <field name="planned_date_begin" invisible="1"/>
+                    <field name="date_deadline" invisible="1"/>
+                    <field name="user_names" invisible="1"/>
+                    <templates>
+                        <t t-name="card">
+                            <div class="o_pe_map_popover d-flex flex-column gap-1">
+                                <div class="fw-semibold text-truncate" t-if="record.name.raw_value">
+                                    <t t-out="record.name.value"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.partner_id.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="person"
+                                       style="font-size: 15px;" title="Customer"/>
+                                    <field name="partner_id"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.project_id.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="work"
+                                       style="font-size: 15px;" title="Project"/>
+                                    <field name="project_id"/>
+                                </div>
+                                <div class="pe-milestone-row d-flex align-items-center gap-1"
+                                     t-if="record.allow_milestones.raw_value and record.milestone_id.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="flag"
+                                       style="font-size: 15px;" title="Milestone"/>
+                                    <field name="milestone_id"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.user_names.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="group"
+                                       style="font-size: 15px;" title="Assignees"/>
+                                    <span class="text-truncate"><t t-out="record.user_names.value"/></span>
+                                </div>
+                                <div class="d-flex align-items-center gap-1"
+                                     t-if="record.planned_date_begin.raw_value">
+                                    <i class="oi text-muted flex-shrink-0" data-icon="calendar_today"
+                                       style="font-size: 15px;" title="Date"/>
+                                    <field name="planned_date_begin" widget="pe_planned_range"
+                                           options="{'end_field': 'date_deadline'}"/>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </popover>
+            </map>
+        </field>
+    </record>
+
+    <!-- Same map without the panel title (single-project embeds) -->
+    <record id="project_task_map_view_no_title" model="ir.ui.view">
+        <field name="name">project.task.map.no.title</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.project_task_map_view"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <map position="attributes">
+                <attribute name="hide_title">1</attribute>
+            </map>
+        </field>
+    </record>
+
+    <!-- Compact map: no title and no milestone row (projects without milestones) -->
+    <record id="project_task_map_view_no_title_no_milestone" model="ir.ui.view">
+        <field name="name">project.task.map.compact</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project_enterprise.project_task_map_view_no_title"/>
+        <field name="mode">primary</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[contains(@class,'pe-milestone-row')]" position="replace"/>
+        </field>
+    </record>
+
+    <!-- ========================= Project Sharing ========================== -->
+    <record id="project_sharing_project_task_view_form_inherit" model="ir.ui.view">
+        <field name="name">project.sharing.project.task.form.planned</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_sharing_project_task_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="planned_date_begin" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project_sharing_project_task_view_card_inherit" model="ir.ui.view">
+        <field name="name">project.sharing.project.task.card.planned</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_sharing_project_task_view_card"/>
+        <field name="arch" type="xml">
+            <card position="inside">
+                <field name="planned_date_begin"/>
+            </card>
+        </field>
+    </record>
+
+    <record id="project_sharing_project_task_view_tree_inherit" model="ir.ui.view">
+        <field name="name">project.sharing.project.task.list.planned</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_sharing_project_task_view_tree"/>
+        <field name="arch" type="xml">
+            <field name="date_deadline" position="attributes">
+                <attribute name="widget">daterange</attribute>
+                <attribute name="options">{'start_date_field': 'planned_date_begin'}</attribute>
+            </field>
+            <field name="date_deadline" position="after">
+                <field name="planned_date_begin" column_invisible="True"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- Read-only timeline inside the shared portal workspace -->
+    <record id="task_sharing_gantt" model="ir.ui.view">
+        <field name="name">project.sharing.task.gantt</field>
+        <field name="model">project.task</field>
+        <field name="priority">999</field>
+        <field name="arch" type="xml">
+            <gantt date_start="planned_date_begin" date_stop="date_deadline"
+                   string="Shared Tasks" js_class="task_sharing_gantt"
+                   scales="day,week,month,quarter,year" default_range="month"
+                   color="color" create="0" edit="0" delete="0" plan="0" cell_create="0">
+                <field name="name"/>
+                <field name="color"/>
+                <field name="partner_id"/>
+                <field name="project_id"/>
+                <field name="user_ids"/>
+                <field name="user_names"/>
+                <field name="is_closed"/>
+            </gantt>
+        </field>
+    </record>
+
+    <record id="project_sharing_gantt_action_view" model="ir.actions.act_window.view">
+        <field name="act_window_id" ref="project.project_sharing_project_task_action"/>
+        <field name="view_id" ref="project_enterprise.task_sharing_gantt"/>
+        <field name="view_mode">gantt</field>
+        <field name="sequence">40</field>
+    </record>
+</odoo>

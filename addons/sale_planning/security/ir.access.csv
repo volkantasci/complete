@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+sale_planning_admin_read_all_sol,Planning Manager confirmed service lines,sale.order.line,planning.group_planning_manager,r,"[('company_id', 'in', company_ids), ('state', '=', 'sale'), ('product_id.type', '=', 'service')]"
+sale_order_planning_rule,Planning Manager sales orders,sale.order,planning.group_planning_manager,r,

@@ -1,0 +1,29 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Semantic margin coloring for the Sale Project margin grids (R19).
+// Scoped to the `o_grid_margin_grid` root class declared on the margin
+// grid views; the light/dark surface tokens come from web_grid's themes
+// (grid.scss / grid.dark.scss), so the neutral states stay crisp in both
+// color schemes.
+
+.o_grid_margin_grid {
+    // Detail leaf cells keep neutral text: the base grid paints negative
+    // leaf amounts red, which adds noise to the margin breakdown.
+    .o_grid_cell_val.o_grid_margin_leaf.text-danger {
+        color: inherit !important;
+    }
+
+    // Detail leaf row totals stay neutral (no red badge on leaf rows);
+    // keep the frosted sticky-rail background so scrolling stays occluded.
+    .o_grid_row_total.text-bg-danger {
+        background-color: var(--o-grid-sticky-bg) !important;
+        color: inherit !important;
+    }
+
+    // Zero section totals render on a neutral, theme-aware surface.
+    .o_grid_section_total.o_grid_margin_zero {
+        background-color: var(--o-grid-neutral-box-bg) !important;
+        color: var(--o-grid-text);
+    }
+}

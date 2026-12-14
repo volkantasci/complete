@@ -1,0 +1,166 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Shift Form: Project & Task below Resources -->
+    <record id="project_forecast_planning_slot_form" model="ir.ui.view">
+        <field name="name">planning.slot.form.project.forecast</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='resource_ids']" position="after">
+                <field name="project_id" options="{'no_create': True}" readonly="not can_edit"/>
+                <field name="task_id" domain="[('project_id', '=', project_id)]"
+                    invisible="not project_id" options="{'no_create': True}"
+                    readonly="not can_edit"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift List: Project & Task columns -->
+    <record id="project_forecast_planning_slot_list" model="ir.ui.view">
+        <field name="name">planning.slot.list.project.forecast</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_list" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="project_id" optional="show"/>
+                <field name="task_id" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Gantt: project-aware JS view + grouping fields -->
+    <record id="project_forecast_planning_slot_gantt" model="ir.ui.view">
+        <field name="name">planning.slot.gantt.project.forecast</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_gantt" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="js_class">forecast_gantt</attribute>
+            </xpath>
+            <xpath expr="//gantt/field[@name='role_id']" position="after">
+                <field invisible="1" name="project_id"/>
+                <field invisible="1" name="task_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Calendar: carry project & task fields -->
+    <record id="project_forecast_planning_slot_calendar" model="ir.ui.view">
+        <field name="name">planning.slot.calendar.project.forecast</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_calendar" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//calendar/field[@name='role_id']" position="after">
+                <field invisible="True" name="project_id"/>
+                <field invisible="True" name="task_id"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Kanban: show Project & Task lines on cards -->
+    <record id="project_forecast_planning_slot_kanban" model="ir.ui.view">
+        <field name="name">planning.slot.kanban.project.forecast</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_kanban" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/field[@name='role_id']" position="after">
+                <field invisible="True" name="project_id"/>
+                <field invisible="True" name="task_id"/>
+            </xpath>
+            <xpath expr="//div[@t-if='record.role_id.raw_value']" position="after">
+                <div class="d-flex align-items-center gap-1 small text-body"
+                    t-if="record.project_id.raw_value">
+                    <i class="oi text-muted" data-icon="work" style="font-size: 14px;"
+                        title="Project"/>
+                    <field name="project_id"/>
+                </div>
+                <div class="d-flex align-items-center gap-1 small text-body"
+                    t-if="record.task_id.raw_value">
+                    <i class="oi text-muted" data-icon="checklist" style="font-size: 14px;"
+                        title="Task"/>
+                    <field name="task_id"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Shift Search: Project & Task fields, filters and groupings -->
+    <record id="project_forecast_planning_slot_search" model="ir.ui.view">
+        <field name="name">planning.slot.search.project.forecast</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="project_id"/>
+                <field name="task_id"/>
+            </xpath>
+            <xpath expr="//filter[@name='group_by_role']" position="after">
+                <filter context="{'group_by': 'project_id'}" name="group_by_project"
+                    string="Project"/>
+                <filter context="{'group_by': 'task_id'}" name="group_by_task" string="Task"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Schedule -> By Project -->
+    <record id="planning_action_schedule_by_project" model="ir.actions.act_window">
+        <field name="name">Schedule by Project</field>
+        <field name="res_model">planning.slot</field>
+        <field name="path">schedule-by-project</field>
+        <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
+        <field name="mobile_view_mode">calendar</field>
+        <field name="context">{'search_default_group_by_project': 1, 'planning_expand_project': 1, 'planning_expand_resource': 1, 'planning_expand_task': 1, 'planning_groupby_project': 1}</field>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">Plan shifts project by project</p>
+            <p>Group shifts by project, watch project capacity, and publish the schedule.</p>
+        </field>
+    </record>
+
+    <!-- Project-aware resource schedule (replaces the base By Resource menu action) -->
+    <record id="project_forecast_action_schedule_by_employee" model="ir.actions.act_window">
+        <field name="name">Schedule by Resource</field>
+        <field name="res_model">planning.slot</field>
+        <field name="path">employees-planning</field>
+        <field name="view_mode">gantt,calendar,list,kanban,pivot,graph,form</field>
+        <field name="mobile_view_mode">calendar</field>
+        <field name="context">{'search_default_group_by_resource': 1, 'planning_expand_resource': 1, 'planning_expand_role': 1, 'planning_expand_project': 1, 'planning_expand_task': 1}</field>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
+        <field type="html" name="help">
+            <p class="o_view_nocontent_smiling_face">Schedule your first shift</p>
+            <p>Assign resources across the week, publish schedules, and detect conflicts.</p>
+        </field>
+    </record>
+
+    <!-- Planning tab embedded in project task & update dashboards -->
+    <record id="planning_action_schedule_project" model="ir.actions.act_window">
+        <field name="name">Planning</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">gantt,calendar,list,form</field>
+        <field name="domain">[('project_id', '=', active_id)]</field>
+        <field name="context">{'default_project_id': active_id, 'planning_expand_resource': 1, 'search_default_group_by_resource': 1}</field>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
+    </record>
+
+    <!-- Planned stat button on the project form -->
+    <record id="project_forecast_action_from_project" model="ir.actions.act_window">
+        <field name="name">Planning</field>
+        <field name="res_model">planning.slot</field>
+        <field name="view_mode">gantt,calendar,list,form</field>
+        <field name="domain">[('project_id', '=', active_id)]</field>
+        <field name="context">{'default_project_id': active_id, 'planning_expand_resource': 1}</field>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
+    </record>
+
+    <!-- Menu: Schedule -> By Project -->
+    <menuitem id="planning_menu_schedule_by_project" name="By Project"
+        parent="planning.planning_menu_schedule"
+        action="project_forecast.planning_action_schedule_by_project"
+        sequence="30" groups="planning.group_planning_manager"/>
+
+    <!-- Point the base By Resource menu at the project-aware action -->
+    <record id="planning.planning_menu_schedule_by_resource" model="ir.ui.menu">
+        <field name="action" ref="project_forecast.project_forecast_action_schedule_by_employee"/>
+    </record>
+</odoo>

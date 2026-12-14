@@ -1,0 +1,8 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Extend the Community task/project/sharing actions with the enterprise
+         view modes through a Python hook (idempotent, upgrade-safe). -->
+    <function model="ir.actions.act_window"
+              name="_project_enterprise_extend_view_modes"/>
+</odoo>
