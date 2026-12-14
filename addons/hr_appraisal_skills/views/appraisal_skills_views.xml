@@ -129,7 +129,7 @@
                     widget="many2many_tags"
                     options="{'color_field': 'color'}"
                     readonly="1"
-                    invisible="len(current_goal_skill_ids) == 0"
+                    invisible="not current_goal_skill_ids"
                 />
             </field>
         </field>

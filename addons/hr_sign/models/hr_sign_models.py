@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from __future__ import annotations
 
-from odoo import Command, api, fields, models
+from odoo import SUPERUSER_ID, Command, api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
 _EMP_ROLE_XMLID = "hr_sign.sign_item_role_employee_signatory"
@@ -121,23 +121,44 @@ class CompleteEmployeePublicSign(models.Model):
     _inherit = "hr.employee.public"
 
     sign_request_ids = fields.Many2many(
-        "sign.request", string="Signature Requests", compute="_compute_public_sign_requests"
+        "sign.request",
+        string="Signature Requests",
+        compute="_compute_public_sign_requests",
+        compute_sudo=True,
     )
     sign_request_count = fields.Integer(
-        "Signature Request Count", compute="_compute_public_sign_requests"
+        "Signature Request Count",
+        compute="_compute_public_sign_request_count",
+        compute_sudo=True,
     )
+
+    def _public_sign_caller_privileges(self):
+        # Both computes below run with compute_sudo=True, so self.env.su is
+        # always True inside them and cannot reveal the real caller. Identify
+        # the calling user via env.uid / env.user instead.
+        uid = self.env.uid
+        is_mgr = uid == SUPERUSER_ID or self.env.user.has_group(_HR_MANAGER_GROUP)
+        return is_mgr, uid
 
     @api.depends_context("uid")
     def _compute_public_sign_requests(self):
-        is_mgr = self.env.su or self.env.user.has_group(_HR_MANAGER_GROUP)
-        uid = self.env.uid
+        is_mgr, uid = self._public_sign_caller_privileges()
+        empty_reqs = self.env["sign.request"]
         for pub in self:
-            if is_mgr or (pub.user_id and pub.user_id.id == uid):
-                reqs = _deduplicated_employee_requests(pub.employee_id)
-                pub.sign_request_ids = reqs
-                pub.sign_request_count = len(reqs)
+            pub_su = pub.sudo()
+            if is_mgr or (pub_su.user_id and pub_su.user_id.id == uid):
+                pub.sign_request_ids = _deduplicated_employee_requests(pub_su.employee_id)
             else:
-                pub.sign_request_ids = self.env["sign.request"]
+                pub.sign_request_ids = empty_reqs
+
+    @api.depends_context("uid")
+    def _compute_public_sign_request_count(self):
+        is_mgr, uid = self._public_sign_caller_privileges()
+        for pub in self:
+            pub_su = pub.sudo()
+            if is_mgr or (pub_su.user_id and pub_su.user_id.id == uid):
+                pub.sign_request_count = len(_deduplicated_employee_requests(pub_su.employee_id))
+            else:
                 pub.sign_request_count = 0
 
     def open_employee_sign_requests(self) -> dict:

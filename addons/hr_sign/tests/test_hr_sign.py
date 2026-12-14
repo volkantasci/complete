@@ -186,3 +186,85 @@ class TestHrSign(TransactionCase):
         # Unauthorized peer cannot open Claire's signature requests
         with self.assertRaises(AccessError):
             self.emp.with_user(self.other_user).open_employee_sign_requests()
+
+    def test_hr_employee_public_sign_fields_non_hr_user(self):
+        # Claire gets one signature request through the HR manager wizard
+        wiz_emp = (
+            self.env["hr.contract.sign.document.wizard"]
+            .with_user(self.hr_mgr)
+            .create(
+                {
+                    "employee_ids": [Command.set([self.emp.id])],
+                    "sign_template_ids": [Command.set([self.tpl_one.id])],
+                    "employee_role_id": self.role_emp.id,
+                    "responsible_id": self.hr_mgr.id,
+                    "mail_to": "work",
+                }
+            )
+        )
+        wiz_emp.validate_signature()
+        self.emp.invalidate_recordset(["sign_request_ids", "sign_request_count"])
+        self.assertEqual(self.emp.sign_request_count, 1)
+
+        # The peer user owns an employee record that also carries a signature
+        # request, so reading the public fields exercises the "own user"
+        # branch of the computes: the branch that used to fail for non-HR
+        # users with "Failed to write field hr.employee.public.sign_request_ids".
+        peer_emp = self.env["hr.employee"].create(
+            {
+                "name": "Peer Own E4",
+                "work_email": "peer.own@example.com",
+                "user_id": self.other_user.id,
+            }
+        )
+        wiz_peer = (
+            self.env["hr.contract.sign.document.wizard"]
+            .with_user(self.hr_mgr)
+            .create(
+                {
+                    "employee_ids": [Command.set([peer_emp.id])],
+                    "sign_template_ids": [Command.set([self.tpl_one.id])],
+                    "employee_role_id": self.role_emp.id,
+                    "responsible_id": self.hr_mgr.id,
+                    "mail_to": "work",
+                }
+            )
+        )
+        wiz_peer.validate_signature()
+        peer_emp.invalidate_recordset(["sign_request_ids", "sign_request_count"])
+        self.assertEqual(peer_emp.sign_request_count, 1)
+
+        emp_public = self.env["hr.employee.public"].search([("employee_id", "=", self.emp.id)])
+        peer_public = self.env["hr.employee.public"].search([("employee_id", "=", peer_emp.id)])
+        self.assertTrue(emp_public)
+        self.assertTrue(peer_public)
+
+        # Non-HR user reading another employee's public record: no error, and
+        # Claire's request stays private (count 0, empty ids).
+        other_web = emp_public.with_user(self.other_user).web_read(
+            {"name": {}, "sign_request_count": {}}
+        )
+        self.assertEqual(other_web[0]["sign_request_count"], 0)
+        other_read = emp_public.with_user(self.other_user).read(
+            ["sign_request_count", "sign_request_ids"]
+        )
+        self.assertEqual(other_read[0]["sign_request_count"], 0)
+        self.assertEqual(other_read[0]["sign_request_ids"], [])
+
+        # Non-HR user reading their own public record: no error, own count visible.
+        own_web = peer_public.with_user(self.other_user).web_read(
+            {"name": {}, "sign_request_count": {}}
+        )
+        self.assertEqual(own_web[0]["sign_request_count"], 1)
+        own_read = peer_public.with_user(self.other_user).read(
+            ["sign_request_count", "sign_request_ids"]
+        )
+        self.assertEqual(own_read[0]["sign_request_count"], 1)
+        # The peer has no read access on sign.request records (sign ACLs), so
+        # the ORM filters the linked ids out of the read value; only the count
+        # stays visible. What must not happen is an AccessError here.
+        self.assertEqual(own_read[0]["sign_request_ids"], [])
+
+        # HR manager sees Claire's count.
+        mgr_web = emp_public.with_user(self.hr_mgr).web_read({"name": {}, "sign_request_count": {}})
+        self.assertEqual(mgr_web[0]["sign_request_count"], 1)

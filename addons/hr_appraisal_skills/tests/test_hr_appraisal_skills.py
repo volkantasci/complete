@@ -202,3 +202,17 @@ class TestHrAppraisalSkills(TransactionCase):
             .with_user(hr_other)
             .search([("employee_id", "=", emp.id)])
         )
+
+    def test_goal_form_view_uses_valid_owl_invisible_expression(self):
+        """Regression: Odoo 20 Owl rejects len() in view expressions, which broke
+        TestHrAppraisalUI.test_appraisal_views_render_without_js_errors. The goal
+        form must use 'not current_goal_skill_ids' and compile cleanly."""
+        inherit_view = self.env.ref(
+            "hr_appraisal_skills.hr_appraisal_goal_view_form_inherit_skills"
+        )
+        self.assertIn("not current_goal_skill_ids", inherit_view.arch)
+        self.assertNotIn("len(", inherit_view.arch)
+
+        view_info = self.env["hr.appraisal.goal"].get_view(view_type="form")
+        self.assertIn("not current_goal_skill_ids", view_info["arch"])
+        self.assertNotIn("len(", view_info["arch"])
