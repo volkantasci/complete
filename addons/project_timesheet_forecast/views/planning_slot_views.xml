@@ -8,9 +8,9 @@
     -->
 
     <!-- Shift form: Recorded stat button inside the shared button box -->
-    <record id="planning_slot_form_inherit_project_timesheet_forecast" model="ir.ui.view">
+    <record model="ir.ui.view" id="planning_slot_form_inherit_project_timesheet_forecast">
         <field name="name">planning.slot.form.project.timesheet.forecast</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field name="inherit_id" ref="planning.complete_planning_slot_form"/>
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
@@ -23,7 +23,7 @@
                     <div class="o_field_widget o_stat_info">
                         <span class="o_stat_text">Recorded</span>
                         <span class="o_stat_value">
-                            <field name="effective_hours" widget="float_time"/>
+                            <field widget="float_time" name="effective_hours"/>
                         </span>
                     </div>
                 </button>
@@ -32,12 +32,12 @@
     </record>
 
     <!-- Shift list: optional Effective Time & Progress columns -->
-    <record id="planning_slot_list_inherit_project_timesheet_forecast" model="ir.ui.view">
+    <record model="ir.ui.view" id="planning_slot_list_inherit_project_timesheet_forecast">
         <field name="name">planning.slot.list.project.timesheet.forecast</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field name="inherit_id" ref="planning.complete_planning_slot_list"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='role_id']" position="after">
+            <xpath position="after" expr="//field[@name='role_id']">
                 <field name="effective_hours" optional="hide" string="Effective Time"
                     widget="float_time"/>
                 <field name="percentage_hours" optional="hide" string="Progress %"/>
@@ -48,15 +48,17 @@
     <!-- Shift Gantt: live timesheet progress fills & project capacity bars.
          The progress_bar list is extended additively so it coexists with the
          resource, role, department and sales-line bars of the loaded modules. -->
-    <record id="planning_slot_gantt_inherit_project_timesheet_forecast" model="ir.ui.view">
+    <record model="ir.ui.view" id="planning_slot_gantt_inherit_project_timesheet_forecast">
         <field name="name">planning.slot.gantt.project.timesheet.forecast</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field name="inherit_id" ref="planning.complete_planning_slot_gantt"/>
         <field name="arch" type="xml">
-            <xpath expr="//gantt" position="attributes">
-                <attribute name="progress">percentage_hours</attribute>
+            <gantt position="attributes">
+                <attribute
+                    name="progress"
+                >percentage_hours</attribute>
                 <attribute name="progress_bar" add="project_id" separator=","/>
-            </xpath>
+            </gantt>
             <xpath expr="//gantt/field[@name='allocated_percentage']" position="after">
                 <field invisible="1" name="percentage_hours"/>
                 <field invisible="1" name="effective_hours"/>

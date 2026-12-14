@@ -8,7 +8,7 @@
     -->
 
     <!-- Project form: Planned stat button -->
-    <record id="project_view_form_inherit_project_forecast" model="ir.ui.view">
+    <record model="ir.ui.view" id="project_view_form_inherit_project_forecast">
         <field name="name">project.project.form.project.forecast</field>
         <field name="model">project.project</field>
         <field ref="project.edit_project" name="inherit_id"/>
@@ -19,7 +19,9 @@
                     invisible="is_template">
                     <i class="oi oi-fw o_button_icon" data-icon="schedule" title="Planned"/>
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Planned</span>
+                        <span
+                            class="o_stat_text"
+                        >Planned</span>
                         <span class="o_stat_value">
                             <field name="total_forecast_time"/> Hours
                         </span>
@@ -42,7 +44,9 @@
                     <i class="oi oi-fw o_button_icon" data-icon="event_available"
                         title="Scheduled"/>
                     <div class="o_field_widget o_stat_info">
-                        <span class="o_stat_text">Scheduled</span>
+                        <span
+                            class="o_stat_text"
+                        >Scheduled</span>
                         <span class="o_stat_value">
                             <field name="scheduled_datetime"/>
                         </span>
@@ -53,21 +57,21 @@
     </record>
 
     <!-- Embedded Planning tabs on the project dashboards -->
-    <record id="project_embedded_action_planning" model="ir.embedded.actions">
+    <record model="ir.embedded.actions" id="project_embedded_action_planning">
         <field name="parent_res_model">project.project</field>
         <field name="sequence">125</field>
         <field name="name">Planning</field>
         <field name="parent_action_id" ref="project.act_project_project_2_project_task_all"/>
-        <field name="action_id" ref="project_forecast.planning_action_schedule_project"/>
+        <field ref="project_forecast.planning_action_schedule_project" name="action_id"/>
         <field name="groups_ids" eval="[(6, 0, [ref('planning.group_planning_user')])]"/>
     </record>
 
-    <record id="project_embedded_action_planning_dashboard" model="ir.embedded.actions">
+    <record model="ir.embedded.actions" id="project_embedded_action_planning_dashboard">
         <field name="parent_res_model">project.project</field>
         <field name="sequence">30</field>
         <field name="name">Planning</field>
         <field name="parent_action_id" ref="project.project_update_all_action"/>
-        <field name="action_id" ref="project_forecast.planning_action_schedule_project"/>
+        <field ref="project_forecast.planning_action_schedule_project" name="action_id"/>
         <field name="groups_ids" eval="[(6, 0, [ref('planning.group_planning_user')])]"/>
     </record>
 </odoo>

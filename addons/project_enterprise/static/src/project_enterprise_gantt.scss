@@ -52,12 +52,17 @@
    on. Clicking a marker opens the milestone & deadline legend popover.
    --------------------------------------------------------------------------- */
 
+.o_tl_col:has(.o_pe_header_markers) {
+    padding-bottom: 11px;
+}
+
 .o_tl_col .o_pe_header_markers {
     position: absolute;
-    top: 1px;
+    bottom: 1px;
     inset-inline: 0;
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 3px;
     pointer-events: none;
 

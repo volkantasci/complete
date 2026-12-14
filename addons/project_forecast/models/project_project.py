@@ -54,7 +54,7 @@ class ProjectForecastProject(models.Model):
                     )
                 )
 
-    def action_project_forecast_from_project(self):
+    def action_project_forecast_from_project(self) -> dict:
         """Open the project's planned shifts focused on the earliest upcoming date."""
         self.ensure_one()
         act = self.env["ir.actions.actions"]._for_xml_id(

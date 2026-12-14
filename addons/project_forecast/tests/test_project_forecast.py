@@ -147,16 +147,17 @@ class TestProjectForecast(TransactionCase):
         # Open shifts keep their raw span as allocated hours, so two dated
         # shifts of 16.0h + 16.5h round up to 33 planned hours.
         monday = self._next_weekday(0)
+        project_id = self.project.id
         self.env["planning.slot"].create(
             {
-                "project_id": self.project.id,
+                "project_id": project_id,
                 "start_datetime": monday,
                 "end_datetime": monday + timedelta(hours=16),
             }
         )
         self.env["planning.slot"].create(
             {
-                "project_id": self.project.id,
+                "project_id": project_id,
                 "start_datetime": monday,
                 "end_datetime": monday + timedelta(hours=16, minutes=30),
             }

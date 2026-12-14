@@ -48,8 +48,17 @@ export class ProjectEnterpriseTaskCalendarController
     setup() {
         super.setup();
         this.notification = useService("notification");
-        this._releasePrinter = taskSchedulePrinter.register(() => this.onPrintTasks());
+        this._releasePrinter = taskSchedulePrinter.register(
+            () => this.onPrintTasks(),
+            () => this.model?.scale === "day",
+        );
         onWillUnmount(() => this._releasePrinter());
+    }
+
+    async setScale(scale) {
+        const res = super.setScale ? await super.setScale(scale) : undefined;
+        taskSchedulePrinter.notify();
+        return res;
     }
 
     async onPrintTasks() {

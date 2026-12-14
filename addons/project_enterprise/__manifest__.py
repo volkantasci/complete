@@ -48,9 +48,12 @@
             'project_enterprise/static/src/milestones_popover.js',
             'project_enterprise/static/src/project_enterprise_gantt.scss',
         ],
+        'web.assets_backend_lazy_dark': [
+            # loaded in the dark scheme after web.assets_backend_lazy
+            'project_enterprise/static/src/project_enterprise_gantt.dark.scss',
+        ],
         'web.assets_web_dark': [
             # loaded only in the dark scheme, after the light rules above
-            'project_enterprise/static/src/project_enterprise_gantt.dark.scss',
             'project_enterprise/static/src/project_enterprise.dark.scss',
         ],
     },

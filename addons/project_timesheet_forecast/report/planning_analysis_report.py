@@ -15,7 +15,9 @@ _BROKEN_STATE_PROJECT_JUNCTION = re.compile(r"\bAS state\s+s\.project_id\b")
 
 
 class ProjectTimesheetForecastPlanningAnalysis(models.Model):
-    _inherit = "planning.analysis.report"
+    _inherit = (
+        "planning.analysis.report"
+    )
 
     currency_id = fields.Many2one(
         comodel_name="res.currency",

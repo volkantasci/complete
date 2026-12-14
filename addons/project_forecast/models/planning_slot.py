@@ -27,16 +27,17 @@ def _fmt_hours_short(hours: float) -> str:
 class ProjectForecastPlanningSlot(models.Model):
     _inherit = "planning.slot"
 
-    _check_project_set_if_task_set = models.Constraint(
-        "CHECK(task_id IS NULL OR project_id IS NOT NULL)",
-        "A shift linked to a task must also carry that task's project.",
+    _check_project_set_if_task_set = (
+        models.Constraint(
+            "CHECK(task_id IS NULL OR project_id IS NOT NULL)",
+            "A shift linked to a task must also carry that task's project.",
+        )
     )
 
     project_id = fields.Many2one(
         comodel_name="project.project",
         string="Project",
-        compute="_compute_project_id",
-        store=True,
+        compute="_compute_project_id", store=True,
         readonly=False,
         check_company=True,
         copy=True,
@@ -65,8 +66,9 @@ class ProjectForecastPlanningSlot(models.Model):
     def _compute_project_id(self):
         default_project = self.env.context.get("default_project_id")
         for slot in self:
-            if slot.task_id:
-                slot.project_id = slot.task_id.project_id
+            linked_task = slot.task_id
+            if linked_task:
+                slot.project_id = linked_task.project_id
             elif not slot.project_id:
                 template = slot.template_id
                 if template and template.project_id:
@@ -197,7 +199,7 @@ class ProjectForecastPlanningSlot(models.Model):
     # ------------------------------------------------------------------
     # Export enrichments: iCalendar description & printed schedule titles
     # ------------------------------------------------------------------
-    def _get_ics_description_data(self):
+    def _get_ics_description_data(self) -> list[str]:
         """Extra description lines appended to exported shift calendar entries."""
         self.ensure_one()
         lines = []

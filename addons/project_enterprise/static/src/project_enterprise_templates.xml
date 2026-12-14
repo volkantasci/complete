@@ -66,7 +66,7 @@
                        data-icon="diamond"/>
                     <span class="flex-grow-1 text-truncate" t-out="milestone.name"/>
                     <span class="text-muted text-nowrap" t-out="milestone.deadline"/>
-                    <span t-if="milestone.is_exceeded and not milestone.is_reached"
+                    <span t-if="milestone.is_exceeded and !milestone.is_reached"
                           class="badge text-bg-danger">Overdue</span>
                     <span t-if="milestone.is_reached"
                           class="badge text-bg-success">Reached</span>
@@ -89,7 +89,7 @@
 
     <!-- Cog menu entry: print the schedule of the visible task range -->
     <t t-name="project_enterprise.PrintTaskScheduleCogItem">
-        <DropdownItem onSelected="() => this.onPrintClick()" class="'o_menu_item'">
+        <DropdownItem t-if="this.isVisible" onSelected="() => this.onPrintClick()" class="'o_menu_item'">
             <i class="oi me-1" data-icon="print"/>
             <span>Print</span>
         </DropdownItem>

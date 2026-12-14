@@ -43,7 +43,7 @@ class ProjectForecastTask(models.Model):
             )
             task.scheduled_datetime = past.start_datetime if past else False
 
-    def action_get_project_forecast_by_user(self):
+    def action_get_project_forecast_by_user(self) -> dict:
         """Open the employee schedule focused on this task and its sub-tasks."""
         self.ensure_one()
         act = self.env["ir.actions.actions"]._for_xml_id(

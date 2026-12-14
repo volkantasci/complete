@@ -46,7 +46,7 @@ class ProjectTimesheetForecastProject(models.Model):
             overrun = round(100 * (logged_hours - planned_hours) / planned_hours)
             project.stat_extra_time_value = _("+%(rate)s%%", rate=overrun)
 
-    def action_project_forecast_from_project(self):
+    def action_project_forecast_from_project(self) -> dict:
         """Keep the project binding alive across schedule view switches."""
         act = super().action_project_forecast_from_project()
         context = dict(act.get("context") or {})

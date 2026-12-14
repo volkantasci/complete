@@ -1,6 +1,6 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-import { Component, onWillStart, t, useProps, useState } from "@odoo/owl";
+import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 
 /**
@@ -19,7 +19,7 @@ export class MilestonesPopover
 
     setup() {
         this.orm = useService("orm");
-        this.state = useState({ data: null, loading: true });
+        this.state = proxy({ data: null, loading: true });
         onWillStart(async () => {
             try {
                 this.state.data = await this.orm.call(

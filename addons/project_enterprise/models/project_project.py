@@ -47,13 +47,22 @@ class ProjectProject(models.Model):
         if hide_map and 'map' in modes:
             modes.remove('map')
         action['view_mode'] = ','.join(modes)
-        # ``read()`` answers the window action's context as a literal string;
-        # evaluate it before stacking the project default on top.
+        # ``read()`` answers the window action's context and domain as literal
+        # strings referencing ``active_id``; resolve both against ``self.id``
+        # so popover clicks outside a project form never hit an unbound name.
         context = action_context_values(action, record_id=self.id, uid=self.env.uid)
         context['default_project_id'] = self.id
+        context['active_id'] = self.id
+        context['active_ids'] = [self.id]
+        context['active_model'] = 'project.project'
         if 'map' in modes and not self.allow_milestones:
             context['project_enterprise_map_compact'] = True
         action['context'] = context
+        if isinstance(action.get('domain'), str) and 'active_id' in action['domain']:
+            action['domain'] = [
+                ('project_id', '=', self.id),
+                ('display_in_project', '=', True),
+            ]
         return action
 
     @api.model

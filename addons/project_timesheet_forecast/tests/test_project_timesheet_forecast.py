@@ -66,9 +66,10 @@ class TestProjectTimesheetForecast(TransactionCase):
     def _published_shift(self, employee, start_day, end_day, hours=24.0, **vals):
         start = datetime(start_day.year, start_day.month, start_day.day, 0, 0, 0)
         end = datetime(end_day.year, end_day.month, end_day.day, 23, 59, 0)
+        project_id = self.project.id
         return self.env["planning.slot"].create(
             {
-                "project_id": self.project.id,
+                "project_id": project_id,
                 "task_id": self.task.id,
                 "resource_ids": [(6, 0, [employee.resource_id.id])],
                 "start_datetime": start,
@@ -85,13 +86,14 @@ class TestProjectTimesheetForecast(TransactionCase):
     def test_17_shift_progress_and_project_stat_overrun(self):
         monday = self._monday_of_this_week()
         wednesday = monday + timedelta(days=2)
+        project_id = self.project.id
         slot = self._published_shift(self.marcus, monday, wednesday)
 
         # 14h logged on the task (a sub-task line counts through child_of too).
         self.env["account.analytic.line"].create(
             {
                 "name": "Work on task",
-                "project_id": self.project.id,
+                "project_id": project_id,
                 "task_id": self.subtask.id,
                 "employee_id": self.marcus.id,
                 "unit_amount": 14.0,
@@ -116,7 +118,7 @@ class TestProjectTimesheetForecast(TransactionCase):
         self.env["account.analytic.line"].create(
             {
                 "name": "More work",
-                "project_id": self.project.id,
+                "project_id": project_id,
                 "task_id": self.task.id,
                 "employee_id": self.marcus.id,
                 "unit_amount": 16.0,
@@ -144,6 +146,7 @@ class TestProjectTimesheetForecast(TransactionCase):
 
     def test_18_report_prorates_planned_hours_and_variances(self):
         win_start, win_end = self._stable_past_window()
+        project_id = self.project.id
         # Custom calendar working Monday-to-Wednesday only; the remaining four
         # days of the window carry no attendance and must drop out.
         calendar = self.env["resource.calendar"].create({"name": "PTF Short Week"})
@@ -176,7 +179,7 @@ class TestProjectTimesheetForecast(TransactionCase):
         end = datetime(win_end.year, win_end.month, win_end.day, 23, 59)
         slot = self.env["planning.slot"].create(
             {
-                "project_id": self.project.id,
+                "project_id": project_id,
                 "task_id": self.task.id,
                 "resource_ids": [(6, 0, [slot_resource.id])],
                 "start_datetime": start,
@@ -190,7 +193,7 @@ class TestProjectTimesheetForecast(TransactionCase):
         self.env["account.analytic.line"].create(
             {
                 "name": "Analysis work",
-                "project_id": self.project.id,
+                "project_id": project_id,
                 "task_id": self.task.id,
                 "employee_id": analyst.id,
                 "unit_amount": 14.0,

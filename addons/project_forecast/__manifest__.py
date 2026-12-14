@@ -4,7 +4,9 @@
     "name": "Project Planning",
     "summary": "Link projects and tasks to workforce planning shifts, templates and schedules",
     "version": "20.0.1.0.0",
-    "category": "Services/Project",
+    "category": (
+        "Services/Project"
+    ),
     "author": "Complete contributors",
     "website": "https://github.com/volkantasci/complete",
     "license": "AGPL-3",

@@ -1,46 +1,39 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-import { Component } from "@odoo/owl";
+import { Component, proxy } from "@odoo/owl";
 import { browser } from "@web/core/browser/browser";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { registry } from "@web/core/registry";
 
 /**
  * Bridge between the cog menu print entry and the controller of the timeline
- * or calendar view actually on screen: a view registers its print routine
- * while it is mounted and the cog item calls whichever routine was registered
- * last. Two views never share the screen, so the stack always answers with
- * the view the user is looking at.
+ * or calendar view actually on screen. Each mounted controller registers both
+ * its print callback and a live scale predicate so switching to Day scale
+ * immediately hides the cog menu Print action without a reload.
  */
 export const taskSchedulePrinter = {
+    state: proxy({ revision: 0 }),
     current: null,
-    register(print) {
-        const previous = this.current;
+    isDayScale: null,
+    register(print, isDayScale = null) {
+        const previousPrint = this.current;
+        const previousScale = this.isDayScale;
         this.current = print;
+        this.isDayScale = isDayScale;
+        this.state.revision += 1;
         return () => {
             if (this.current === print) {
-                this.current = previous;
+                this.current = previousPrint;
+                this.isDayScale = previousScale;
+                this.state.revision += 1;
             }
         };
     },
+    notify() {
+        this.state.revision += 1;
+    },
 };
 
-/** Cog menu entry printing the visible task schedule (Gantt and calendars). */
-export class PrintTaskScheduleCogItem extends Component {
-    static template = "project_enterprise.PrintTaskScheduleCogItem";
-    static components = { DropdownItem };
-
-    onPrintClick() {
-        taskSchedulePrinter.current?.();
-    }
-}
-
-/**
- * The scale the view currently draws: calendars keep their scale under
- * `scaleOf-…`, the Gantt its range kind under `rangeOf-…`. A stored "day"
- * hides the entry — the printout works on the week and month scales only —
- * while nothing stored means the default scale, which is never the day one.
- */
 function storedScaleIsDay(env) {
     const viewId = env.config?.viewId;
     if (!viewId) {
@@ -52,12 +45,30 @@ function storedScaleIsDay(env) {
     return browser.localStorage.getItem(key) === "day";
 }
 
+/** Cog menu entry printing the visible task schedule (Gantt and calendars). */
+export class PrintTaskScheduleCogItem extends Component {
+    static template = "project_enterprise.PrintTaskScheduleCogItem";
+    static components = { DropdownItem };
+
+    get isVisible() {
+        // Touch reactive revision so Owl re-evaluates whenever controller state shifts.
+        void taskSchedulePrinter.state.revision;
+        if (typeof taskSchedulePrinter.isDayScale === "function") {
+            return !taskSchedulePrinter.isDayScale();
+        }
+        return !storedScaleIsDay(this.env);
+    }
+
+    onPrintClick() {
+        taskSchedulePrinter.current?.();
+    }
+}
+
 export const printTaskScheduleCogMenuItem = {
     Component: PrintTaskScheduleCogItem,
     isDisplayed: (env) =>
         env.searchModel?.resModel === "project.task" &&
-        ["gantt", "calendar"].includes(env.config?.viewType) &&
-        !storedScaleIsDay(env),
+        ["gantt", "calendar"].includes(env.config?.viewType),
 };
 
 const taskScheduleCogMenu = registry.category("cogMenu");

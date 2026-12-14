@@ -33,12 +33,19 @@ export class ProjectGanttPopover extends TimelinePopover {
     }
 
     async onViewTasksClick() {
+        const resId = this.props.record.resId;
         const action = await this.orm.call("project.project", "action_view_tasks", [
-            [this.props.record.resId],
+            [resId],
         ]);
         this.props.close();
         if (action) {
-            await this.action.doAction(action);
+            await this.action.doAction(action, {
+                additionalContext: {
+                    active_id: resId,
+                    active_ids: [resId],
+                    active_model: "project.project",
+                },
+            });
         }
     }
 }

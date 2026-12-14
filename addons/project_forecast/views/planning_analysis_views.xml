@@ -7,10 +7,10 @@
     -->
     <record id="project_forecast_planning_analysis_search" model="ir.ui.view">
         <field name="name">planning.analysis.report.search.project.forecast</field>
-        <field name="model">planning.analysis.report</field>
+        <field name="model" type="char">planning.analysis.report</field>
         <field ref="planning.complete_planning_analysis_search" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='role_id']" position="after">
+            <xpath position="after" expr="//field[@name='role_id']">
                 <field name="project_id"/>
             </xpath>
             <xpath expr="//field[@name='project_id']" position="after">

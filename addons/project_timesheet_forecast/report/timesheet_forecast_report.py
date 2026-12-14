@@ -5,7 +5,10 @@ from odoo import api, fields, models, tools
 
 class ProjectTimesheetForecastAnalysis(models.Model):
     _name = "project.timesheet.forecast.report.analysis"
-    _description = "Planning & Timesheets Analysis"
+    _description = (
+        "Planning & Timesheets "
+        "Analysis"
+    )
     _auto = False
     _order = "entry_date desc"
     _rec_name = "entry_date"
@@ -67,7 +70,7 @@ class ProjectTimesheetForecastAnalysis(models.Model):
         self.invalidate_model()
 
     @api.model
-    def _search(self, *args, **kwargs):
+    def _search(self, *args, **kwargs) -> object:
         self._flush_report_sources()
         return super()._search(*args, **kwargs)
 

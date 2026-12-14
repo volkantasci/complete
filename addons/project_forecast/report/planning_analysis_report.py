@@ -4,7 +4,9 @@ from odoo import fields, models
 
 
 class ProjectForecastPlanningAnalysis(models.Model):
-    _inherit = "planning.analysis.report"
+    _inherit = (
+        "planning.analysis.report"
+    )
 
     project_id = fields.Many2one(
         comodel_name="project.project",

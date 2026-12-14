@@ -47,7 +47,7 @@ class ProjectTimesheetForecastPlanningSlot(models.Model):
     def _search_allow_timesheets(self, operator, value):
         return [("project_id.allow_timesheets", operator, value)]
 
-    def _get_timesheet_domain(self):
+    def _get_timesheet_domain(self) -> list:
         """Timesheet lines counted against this shift.
 
         Matches the shift project, its assigned employees and its date window;
@@ -59,7 +59,8 @@ class ProjectTimesheetForecastPlanningSlot(models.Model):
             ("project_id", "=", self.project_id.id),
             ("employee_id", "in", self.employee_ids.ids),
         ]
-        if self.start_datetime and self.end_datetime:
+        start_dt, end_dt = self.start_datetime, self.end_datetime
+        if start_dt and end_dt:
             domain += [
                 ("date", ">=", fields.Date.to_date(self.start_datetime)),
                 ("date", "<=", fields.Date.to_date(self.end_datetime)),
@@ -75,7 +76,7 @@ class ProjectTimesheetForecastPlanningSlot(models.Model):
         return domain
 
     @api.depends("project_id", "task_id", "employee_ids", "start_datetime", "end_datetime")
-    def _compute_timesheet_ids(self):
+    def _compute_timesheet_ids(self) -> None:
         for slot in self:
             if not slot.project_id or not slot.employee_ids:
                 slot.timesheet_ids = self.env["account.analytic.line"]
@@ -90,7 +91,7 @@ class ProjectTimesheetForecastPlanningSlot(models.Model):
             slot.effective_hours = sum(slot.timesheet_ids.mapped("unit_amount"))
 
     @api.depends("effective_hours", "allocated_hours")
-    def _compute_percentage_hours(self):
+    def _compute_percentage_hours(self) -> None:
         for slot in self:
             slot.percentage_hours = (
                 slot.effective_hours / slot.allocated_hours * 100

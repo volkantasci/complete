@@ -122,7 +122,7 @@ export class ProjectTaskGanttRenderer extends CapacityBarsRenderer {
         // The milestone & deadline legend, opened from a column header marker.
         this.markerPopover = usePopover(MilestonesPopover, {
             position: "bottom",
-            closeOnClickAway: () => true,
+            closeOnClickAway: (target) => !target?.closest?.(".o_pe_header_marker"),
         });
     }
 
@@ -239,9 +239,19 @@ export class ProjectTaskGanttController extends TimelineController {
         if (searchModel?.ensureConflictHighlights) {
             searchModel.ensureConflictHighlights();
         }
-        // The cog menu print entry calls the print routine of this controller.
-        this._releasePrinter = taskSchedulePrinter.register(() => this.onPrintTasks());
+        // The cog menu print entry calls the print routine of this controller
+        // and checks the live range kind so switching to Day hides Print immediately.
+        this._releasePrinter = taskSchedulePrinter.register(
+            () => this.onPrintTasks(),
+            () => (this.shownRange?.kind || this.model?.data?.scaleId) === "day",
+        );
         onWillUnmount(() => this._releasePrinter());
+    }
+
+    async setKind(kind) {
+        const res = await super.setKind(kind);
+        taskSchedulePrinter.notify();
+        return res;
     }
 }
 Object.assign(

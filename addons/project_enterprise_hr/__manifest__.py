@@ -20,8 +20,8 @@
             'project_enterprise_hr/static/src/project_gantt.js',
             'project_enterprise_hr/static/src/project_enterprise_hr.scss',
         ],
-        'web.assets_web_dark': [
-            # loaded only in the dark scheme, after the light rules above
+        'web.assets_backend_lazy_dark': [
+            # loaded in the dark scheme after web.assets_backend_lazy
             'project_enterprise_hr/static/src/project_enterprise_hr.dark.scss',
         ],
     },

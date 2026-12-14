@@ -8,12 +8,12 @@
     -->
 
     <!-- Shift template form: Project & Task below Role -->
-    <record id="project_forecast_planning_tpl_form" model="ir.ui.view">
+    <record model="ir.ui.view" id="project_forecast_planning_tpl_form">
         <field name="name">planning.slot.template.form.project.forecast</field>
-        <field name="model">planning.slot.template</field>
+        <field name="model" type="char">planning.slot.template</field>
         <field ref="planning.complete_planning_tpl_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='role_id']" position="after">
+            <xpath position="after" expr="//field[@name='role_id']">
                 <field name="project_id" options="{'no_create': True}"/>
                 <field name="task_id" domain="[('project_id', '=', project_id)]"
                     invisible="not project_id" options="{'no_create': True}"/>
@@ -22,25 +22,25 @@
     </record>
 
     <!-- Shift template list: Project & Task columns -->
-    <record id="project_forecast_planning_tpl_list" model="ir.ui.view">
+    <record model="ir.ui.view" id="project_forecast_planning_tpl_list">
         <field name="name">planning.slot.template.list.project.forecast</field>
-        <field name="model">planning.slot.template</field>
+        <field name="model" type="char">planning.slot.template</field>
         <field ref="planning.complete_planning_tpl_list" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='role_id']" position="after">
-                <field name="project_id" optional="show"/>
-                <field name="task_id" optional="show"/>
+            <xpath position="after" expr="//field[@name='role_id']">
+                <field optional="show" name="project_id"/>
+                <field optional="show" name="task_id"/>
             </xpath>
         </field>
     </record>
 
     <!-- Shift template search: fields, My Projects filter, groupings -->
-    <record id="project_forecast_planning_tpl_search" model="ir.ui.view">
+    <record model="ir.ui.view" id="project_forecast_planning_tpl_search">
         <field name="name">planning.slot.template.search.project.forecast</field>
-        <field name="model">planning.slot.template</field>
+        <field name="model" type="char">planning.slot.template</field>
         <field ref="planning.complete_planning_tpl_search" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='role_id']" position="after">
+            <xpath position="after" expr="//field[@name='role_id']">
                 <field name="project_id"/>
             </xpath>
             <xpath expr="//field[@name='project_id']" position="after">
