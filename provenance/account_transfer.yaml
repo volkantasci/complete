@@ -1,0 +1,27 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: account_transfer
+track: clean_room
+slice: 030-wave-d2-account-core-engines
+spec_sha256: 817e41cbfd0c2e2b147ce86f0c194586623fafb9f78c71f6b7b0cd4a090f8e3b
+ee_build: "20261106"
+implementer_sessions:
+  - 2c1fd905-e692-42af-9c0a-007e7fadeb7b
+  - c7af07bb-78af-46e9-85bb-631add64794e
+verifier_session: 52725430-fe5e-4465-a827-b0f1e2dd0484
+overlap:
+  ratio: 0.0446
+  longest_run: 2
+  reviewed_matches:
+    - category: spec-mandated transfer model field names, cron XML ID, and view boilerplate (model.md)
+      summary: routine framework/manifest boilerplate lines (19 matched / 426 eligible; ratio 0.0446 <= 0.05; longest_run 2; reduced from 45/330 = 0.1364 run 2 in R1 at b757f00 to 19/426 = 0.0446 run 2 in R2 at dd9c4c7 and carried forward untouched in R3 at e943e7c; zero copied business logic)
+audit_log_sha256: 4730528c8bca4ff9b492b88536b607cce3cce3496d2792fc2ba77febf1c75d26
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst e254da10-5595-4089-9144-3691c2529328 @ 4c080be; Verifiers R1 5ce2ec29-82ba-4378-b151-6503c10962d0 @ 5c8f33f, R2 5cdd399c-b79c-4d3a-a712-95cce1c61783 @ 04a5b51, R3 52725430-fe5e-4465-a827-b0f1e2dd0484 @ d8144c9)"
+dates:
+  spec_approved: "2026-12-13"
+  implemented: "2026-12-14"
+  verified: "2026-12-14"
+approvals:
+  - "owner: PENDING — Track A-UX Wave D2 030-wave-d2-account-core-engines decisions Q1-Q3 approved 2026-12-13; final merge checkpoint sign-off PENDING"
+  - "verifier_r3: PASS — 34/34 acceptance scenarios (A1-A34), 0 rework, 29/29 comparison screens passed (incl. Transfer Models List S19, Form S20, Generated Entry S21, Mobile S28 with 0px overflow); F1-F10 all closed at e943e7c86a15b8aded8e580081d0ebf4e1734fdc (complete-specs commit d8144c9afaf8c3c0405b08f246e338775c4e692f, review.md sha256 9ecdad17fc8b3723ad909c210966abc78716c8a9e10e80ddd887e170e26e0a8b)"
+  - "odoo_tests: PASS — dual fresh-DB full OCA co-install (d030_r2_nodemo & d030_r2_demo: 87/87 PASS incl. lock-date floor, active open period computation, posted-entry preservation, and required destination account constraints)"
