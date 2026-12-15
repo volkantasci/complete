@@ -21,6 +21,6 @@ dates:
   implemented: "2026-12-14"
   verified: "2026-12-14"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; Wave D3 031-wave-d3-project-enterprise Q1-Q3 decisions approved 2026-12-14; awaiting final merge checkpoint sign-off)"
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave D3 031-wave-d3-project-enterprise Q1-Q3 decisions approved 2026-12-14; final merge checkpoint approved (2026-12-15 UTC) incl. 7 COMPATIBILITY_NAMES, Q1 complete_project_gantt retirement, planning SQL hooks & shared button_box, and web_gantt flexbox wrap fix"
   - "verifier_r3: PASS — 28/28 acceptance scenarios (A1-A28), 0 rework, 27/27 comparison screens passed (incl. Task Gantt HR working-period shading S01 & Dark Mode S22 with #262a36 web.assets_backend_lazy_dark bundle ordering); F1-F10 all closed at ab6b4551514f2838994ad4d0cb40f5fa9c8a9317 (complete-specs commit 3ee36c79207b891a25992037f84b3eeb03f83107, review.md sha256 5b254a37ccb35b91bf5ec939bef4e6a899fa25c0406f18b2c750296e833e2813)"
   - "odoo_tests: PASS — dual fresh-DB full OCA co-install (v031_r3_nodemo & v031_r3_demo: 86/86 PASS, auto_install verified cleanly)"
