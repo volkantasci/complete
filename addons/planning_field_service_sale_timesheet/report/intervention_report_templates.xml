@@ -32,8 +32,8 @@
 
     <template id="portal_field_service_detail_inherit_fsm_billing" inherit_id="planning_field_service.portal_field_service_detail" name="Field Service Portal Billing">
         <xpath expr="//h4[text()='Customer Signature']/parent::div" position="before">
-            <t t-set="billing_rows" t-value="intervention._get_report_billing_rows()[0] if hasattr(intervention, '_get_report_billing_rows') else []"/>
-            <t t-set="timesheet_rows" t-value="intervention._get_report_timesheet_rows() if hasattr(intervention, '_get_report_timesheet_rows') else []"/>
+            <t t-set="billing_rows" t-value="intervention._get_report_billing_rows()[0]"/>
+            <t t-set="timesheet_rows" t-value="intervention._get_report_timesheet_rows()"/>
             <div id="portal_billing_section" class="mb-3 o_fs_portal_billing" t-if="billing_rows">
                 <h4>Time &amp; Materials</h4>
                 <table class="table table-striped o_fs_portal_table w-100">

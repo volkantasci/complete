@@ -16,8 +16,8 @@
 
     <template id="portal_field_service_detail_inherit_fsm_worksheet" inherit_id="planning_field_service.portal_field_service_detail" name="Field Service Portal Worksheet">
         <xpath expr="//h4[text()='Customer Signature']/parent::div" position="before">
-            <t t-set="ws_props" t-value="intervention._get_props_formatted() if hasattr(intervention, '_get_props_formatted') else []"/>
-            <t t-set="ws_photos" t-value="intervention._get_report_photo_data() if hasattr(intervention, '_get_report_photo_data') else []"/>
+            <t t-set="ws_props" t-value="intervention._get_props_formatted()"/>
+            <t t-set="ws_photos" t-value="intervention._get_report_photo_data()"/>
             <div id="portal_worksheet_section" class="mb-3 o_fs_portal_worksheet" t-if="ws_props">
                 <h4>Worksheet</h4>
                 <t t-call="worksheet.worksheet_template_properties_display">

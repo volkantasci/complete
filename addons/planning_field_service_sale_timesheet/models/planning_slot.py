@@ -278,7 +278,7 @@ class FieldServiceBillingSlot(models.Model):
         if line:
             line.write({"product_uom_qty": quantity})
         elif quantity > 0:
-            line = self.env["sale.order.line"].create(
+            line = self.env["sale.order.line"].sudo().create(
                 {
                     "order_id": order.id,
                     "product_id": product.id,
@@ -381,7 +381,10 @@ class FieldServiceBillingSlot(models.Model):
             return self.env["sale.order"]
         service_product = self.role_id.product_ids.filtered("planning_enabled")[:1]
         product = service_product.product_variant_id if service_product else False
-        order = self.env["sale.order"].create(
+        # Creating the billing document on completion is a server-side step of
+        # the intervention; the caller's rights on shifts are checked before
+        # this method is reached.
+        order = self.env["sale.order"].sudo().create(
             {
                 "partner_id": self.partner_id.id,
                 "company_id": self.company_id.id,
@@ -450,7 +453,7 @@ class FieldServiceBillingSlot(models.Model):
                 vals["product_id"] = product.id
             if self.sale_line_id:
                 vals["so_line"] = self.sale_line_id.id
-            created |= Line.create(vals)
+            created |= Line.sudo().create(vals)
         self.intervention_effective_hours = sum(created.mapped("unit_amount"))
         return created
 
@@ -523,7 +526,7 @@ class FieldServiceBillingSlot(models.Model):
             vals["price_unit"] = 0.0
         else:
             vals["price_unit"] = product.list_price
-        return self.env["sale.order.line"].create(vals)
+        return self.env["sale.order.line"].sudo().create(vals)
 
     def _prepare_materials_delivery(self, timesheets):
         self.ensure_one()
