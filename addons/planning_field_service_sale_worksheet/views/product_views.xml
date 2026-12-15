@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="product_template_form_view_inherit_fsm_sale_worksheet">
+        <field name="name" type="char">field.service.sale.worksheet.product.template.form</field>
+        <field name="model" type="char">product.template</field>
+        <field ref="sale_project.product_template_form_view_invoice_policy_inherit_sale_project" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='service_policy']" position="after">
+                <div class="o_td_label d-inline-flex" invisible="not planning_enabled">
+                    <label for="worksheet_template_id"/>
+                </div>
+                <field name="worksheet_template_id"
+                    invisible="not planning_enabled"
+                    options="{'no_create': True}"
+                    nolabel="1"
+                    placeholder="None"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

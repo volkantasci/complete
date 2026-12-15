@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form_planning_fsm_billing">
+        <field name="name" type="char">field.service.settings.planning.billing</field>
+        <field name="model" type="char">res.config.settings</field>
+        <field ref="planning.res_config_settings_view_form_planning" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='allow_travel_invoice']" position="inside">
+                <div class="mt-2 d-flex flex-column gap-2" invisible="not field_service_travel_fees">
+                    <field name="field_service_travel_fees_mode" widget="radio"/>
+                    <field name="travel_time_invoicing_product_id" options="{'no_create': True}"/>
+                </div>
+            </xpath>
+            <xpath expr="//setting[@id='planning_field_service_sale_timesheet']" position="inside">
+                <div class="mt-2">
+                    <span class="text-muted">Timesheet Project:</span>
+                    <field name="planning_project_id" options="{'no_create': True}"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

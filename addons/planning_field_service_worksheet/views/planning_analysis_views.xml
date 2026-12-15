@@ -1,0 +1,37 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="planning_analysis_search_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.analysis.search</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="role_id">
+                <field name="worksheet_template_id" string="Worksheet Template"/>
+            </field>
+            <filter name="group_role" position="after">
+                <filter name="group_by_worksheet_template" string="Worksheet Template" context="{'group_by': 'worksheet_template_id'}"/>
+            </filter>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="planning_analysis_pivot_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.analysis.pivot</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_pivot" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="start_datetime">
+                <field type="row" name="worksheet_template_id"/>
+            </field>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="planning_analysis_graph_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.analysis.graph</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_graph" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="resource_ids">
+                <field name="worksheet_template_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

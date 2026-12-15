@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_production_lot_form_inherit_fsm_stock">
+        <field name="name" type="char">field.service.stock.lot.form</field>
+        <field name="model" type="char">stock.lot</field>
+        <field ref="stock.view_production_lot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field name="company_id" position="after">
+                <field name="is_equipment_enabled" invisible="1"/>
+                <field name="is_delivery_date_visible" invisible="1"/>
+                <field name="slots_count" invisible="1"/>
+            </field>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_slots" type="object" class="oe_stat_button"
+                    invisible="not is_equipment_enabled or slots_count == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="engineering" title="Interventions"/>
+                    <field name="slots_count" widget="statinfo" string="Interventions"/>
+                </button>
+            </xpath>
+            <xpath expr="//group[@name='main_group']" position="inside">
+                <field name="delivery_date" invisible="not is_delivery_date_visible"
+                    groups="planning.group_field_service_allow_equipment"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

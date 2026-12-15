@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="sale_order_form_inherit_fsm_sale_timesheet">
+        <field name="name" type="char">field.service.sale.timesheet.sale.order.form</field>
+        <field name="model" type="char">sale.order</field>
+        <field ref="sale.view_order_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="planning_slot_id" invisible="1"/>
+                <field name="intervention_count" invisible="1"/>
+                <button name="action_view_interventions" type="object" class="oe_stat_button"
+                    groups="planning.group_planning_user" invisible="intervention_count == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="engineering" title="Interventions"/>
+                    <field name="intervention_count" widget="statinfo" string="Interventions"/>
+                </button>
+            </xpath>
+            <field name="origin" position="after">
+                <field name="planning_slot_id" groups="planning.group_planning_user"/>
+            </field>
+        </field>
+    </record>
+</odoo>

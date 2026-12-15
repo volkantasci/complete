@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="planning_analysis_search_inherit_fsm_billing">
+        <field name="name" type="char">field.service.billing.analysis.search</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="role_id">
+                <field name="under_warranty" string="Under Warranty"/>
+            </field>
+            <filter name="group_role" position="after">
+                <filter name="group_by_under_warranty" string="Under Warranty" context="{'group_by': 'under_warranty'}"/>
+            </filter>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="planning_analysis_pivot_inherit_fsm_billing">
+        <field name="name" type="char">field.service.billing.analysis.pivot</field>
+        <field name="model" type="char">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_pivot" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="start_datetime">
+                <field type="row" name="under_warranty"/>
+            </field>
+        </field>
+    </record>
+</odoo>

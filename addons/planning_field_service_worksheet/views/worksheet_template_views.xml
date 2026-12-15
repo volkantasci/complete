@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="fsm_worksheets_action_settings" model="ir.actions.act_window">
+        <field name="name">Worksheet Templates</field>
+        <field name="res_model">worksheet.template</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="path">field-service-worksheet-templates</field>
+        <field name="domain" eval="&quot;[('res_model', '=', 'planning.slot')]&quot;"/>
+        <field name="context" eval="&quot;{'default_res_model': 'planning.slot'}&quot;"/>
+        <field ref="worksheet.worksheet_template_view_search" name="search_view_id"/>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a worksheet for your interventions</p>
+            <p>Combine sections and typed fields to capture what technicians check onsite.</p>
+        </field>
+    </record>
+
+    <menuitem id="fsm_worksheets_menu_settings" name="Worksheet Templates" parent="planning.planning_menu_configuration" action="fsm_worksheets_action_settings" sequence="35" groups="planning.group_planning_manager"/>
+</odoo>

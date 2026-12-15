@@ -1,0 +1,91 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="planning_slot_form_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.slot.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="photo_ids" invisible="1"/>
+                <field name="worksheet_template_id" invisible="1"/>
+                <widget name="planning_slot_photos_widget"/>
+            </xpath>
+            <field position="after" name="role_id">
+                <field name="worksheet_template_id" widget="worksheet_template_many2one"
+                    groups="planning.group_planning_manager" readonly="not can_edit"
+                    options="{'no_create': True, 'no_open': False}"
+                    string="Worksheet"/>
+                <field name="worksheet_template_id" widget="worksheet_template_many2one"
+                    groups="!planning.group_planning_manager" readonly="1"
+                    string="Worksheet"/>
+            </field>
+            <xpath expr="//notebook" position="inside">
+                <page name="worksheet" string="Worksheet" invisible="not worksheet_template_id">
+                    <field name="has_studio_worksheet_fields" invisible="1"/>
+                    <div class="o_fsm_worksheet_header d-flex align-items-center gap-2 mb-2" invisible="not worksheet_template_id">
+                        <span class="text-muted small">Worksheet:</span>
+                        <field name="worksheet_template_id" widget="worksheet_template_many2one" readonly="1" nolabel="1" class="o_fsm_worksheet_tpl"/>
+                    </div>
+                    <field nolabel="1" columns="2" widget="field_service_worksheet_properties"
+                        name="worksheet_properties" readonly="state not in ('2_published', '3_in_progress', '4_completed') and not can_edit"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_dialog_form_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.slot.dialog.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_dialog_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="photo_ids" invisible="1"/>
+                <field name="worksheet_template_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="worksheet" string="Worksheet">
+                    <field name="worksheet_template_id" widget="worksheet_template_many2one" readonly="not can_edit" string="Worksheet"/>
+                    <field nolabel="1" columns="2" widget="field_service_worksheet_properties"
+                        name="worksheet_properties" readonly="state not in ('2_published', '3_in_progress', '4_completed') and not can_edit"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_search_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.slot.search</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="role_id">
+                <field name="worksheet_template_id" string="Worksheet"/>
+            </field>
+            <filter name="group_by_role" position="after">
+                <filter name="group_by_worksheet_template" string="Worksheet" context="{'group_by': 'worksheet_template_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_list_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.slot.list</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_list" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="role_id">
+                <field name="worksheet_template_id" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_template_form_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.shift.template.form</field>
+        <field name="model" type="char">planning.slot.template</field>
+        <field ref="planning.complete_planning_tpl_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="role_id">
+                <field name="worksheet_template_id" domain="[('res_model', '=', 'planning.slot'), '|', ('company_id', '=', False), ('company_id', '=', company_id)]" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

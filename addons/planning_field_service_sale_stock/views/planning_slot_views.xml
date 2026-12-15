@@ -1,0 +1,44 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="planning_slot_form_inherit_fsm_sale_stock">
+        <field name="name" type="char">field.service.sale.stock.slot.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="deliveries_total" invisible="1"/>
+                <field name="deliveries_done" invisible="1"/>
+                <button name="action_fsm_pick_up" type="object" class="oe_stat_button"
+                    groups="planning.group_field_service_allow_material"
+                    invisible="deliveries_total == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="local_shipping" title="Deliveries"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value">
+                            <field name="deliveries_done" readonly="1"/> /
+                            <field name="deliveries_total" readonly="1"/>
+                        </span>
+                        <span class="o_stat_text">Deliveries</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="planning_slot_dialog_form_inherit_fsm_sale_stock">
+        <field name="name" type="char">field.service.sale.stock.slot.dialog.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_dialog_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="deliveries_total" invisible="1"/>
+                <field name="deliveries_done" invisible="1"/>
+                <button name="action_fsm_pick_up" type="object" class="oe_stat_button"
+                    groups="planning.group_field_service_allow_material"
+                    invisible="deliveries_total == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="local_shipping" title="Deliveries"/>
+                    <field name="deliveries_total" widget="statinfo" string="Deliveries"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
