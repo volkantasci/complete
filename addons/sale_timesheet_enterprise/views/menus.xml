@@ -1,0 +1,35 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem
+        id="menu_timesheet_billable_time"
+        name="Billable Time"
+        parent="timesheet_grid.menu_timesheet_config_dropdown"
+        sequence="20"
+        groups="hr_timesheet.group_timesheet_manager"
+    />
+    <menuitem
+        id="menu_edit_billable_time_target"
+        name="Employee Targets"
+        parent="menu_timesheet_billable_time"
+        sequence="10"
+        action="action_edit_billable_time_target"
+        groups="hr_timesheet.group_hr_timesheet_approver"
+    />
+    <menuitem
+        id="menu_hr_employee_billable_time_targets"
+        name="Employee Targets"
+        parent="menu_timesheet_billable_time"
+        sequence="10"
+        action="hr.open_view_employee_list"
+        groups="hr.group_hr_user"
+    />
+    <menuitem
+        id="menu_hr_timesheet_tip"
+        name="Tips"
+        parent="menu_timesheet_billable_time"
+        sequence="20"
+        action="action_hr_timesheet_tip"
+        groups="hr_timesheet.group_timesheet_manager"
+    />
+</odoo>

@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="timesheets_analysis_report_list_inherit_enterprise" model="ir.ui.view">
+        <field name="name">timesheets.analysis.report.list.timesheet.enterprise</field>
+        <field name="model">timesheets.analysis.report</field>
+        <field name="inherit_id" ref="timesheet_grid.timesheets_analysis_report_list_inherit_grid"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='validated']" position="after">
+                <field name="billing_target" optional="hide" sum="Total"/>
+                <field name="billing_time_target" optional="hide" sum="Total"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="timesheets_analysis_report_pivot_inherit_enterprise" model="ir.ui.view">
+        <field name="name">timesheets.analysis.report.pivot.timesheet.enterprise</field>
+        <field name="model">timesheets.analysis.report</field>
+        <field name="inherit_id" ref="hr_timesheet.timesheets_analysis_report_pivot_employee"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='unit_amount']" position="after">
+                <field name="billing_target"/>
+                <field name="billing_time_target"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

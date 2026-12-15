@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="tip_keep_it_current" model="hr.timesheet.tip">
+            <field name="name">Log your hours while the details are still fresh.</field>
+        </record>
+        <record id="tip_billable_focus" model="hr.timesheet.tip">
+            <field name="name">Link billable work to its sales order item before the week ends.</field>
+        </record>
+        <record id="tip_small_steps" model="hr.timesheet.tip">
+            <field name="name">Small, steady updates keep every target within reach.</field>
+        </record>
+    </data>
+</odoo>

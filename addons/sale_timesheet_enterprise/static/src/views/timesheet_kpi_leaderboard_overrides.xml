@@ -1,0 +1,31 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="web.ListView" t-inherit-mode="extension">
+        <xpath expr="//Layout" position="inside">
+            <TimesheetKpiLeaderboardHeader
+                t-if="this.props.context and this.props.context.is_my_timesheets"
+                dateStart="''"
+                dateStop="''"
+            />
+        </xpath>
+    </t>
+    <t t-inherit="web.KanbanView" t-inherit-mode="extension">
+        <xpath expr="//Layout" position="inside">
+            <TimesheetKpiLeaderboardHeader
+                t-if="this.props.context and this.props.context.is_my_timesheets"
+                dateStart="''"
+                dateStop="''"
+            />
+        </xpath>
+    </t>
+    <t t-inherit="web_grid.GridController" t-inherit-mode="extension">
+        <xpath expr="//Layout" position="inside">
+            <TimesheetKpiLeaderboardHeader
+                t-if="this.props.context and this.props.context.is_my_timesheets"
+                dateStart="this.model and this.model.state ? this.model.state.startDate : ''"
+                dateStop="this.model and this.model.state ? this.model.state.endDate : ''"
+            />
+        </xpath>
+    </t>
+</templates>

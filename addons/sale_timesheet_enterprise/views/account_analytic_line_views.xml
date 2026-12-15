@@ -1,0 +1,67 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_timesheet_line_search_inherit_timesheet_enterprise" model="ir.ui.view">
+        <field name="name">account.analytic.line.search.timesheet.enterprise</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='month']" position="before">
+                <separator/>
+                <filter name="billable" string="Billable" domain="[('is_billable', '=', True)]"/>
+                <filter name="non_billable" string="Non-Billable" domain="[('is_billable', '=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='groupby_task']" position="after">
+                <filter string="Billable" name="groupby_billable" domain="[]" context="{'group_by': 'is_billable_select'}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_timesheet_line_tree_inherit_timesheet_enterprise" model="ir.ui.view">
+        <field name="name">account.analytic.line.list.timesheet.enterprise</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="is_billable" optional="show" string="Billable"/>
+                <field name="is_billable_select" column_invisible="True"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_timesheet_line_form_inherit_timesheet_enterprise" model="ir.ui.view">
+        <field name="name">account.analytic.line.form.timesheet.enterprise</field>
+        <field name="model">account.analytic.line</field>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group>
+                    <field name="is_billable"/>
+                    <field name="has_available_so" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="my_timesheets_kpi_leaderboard_list" model="ir.ui.view">
+        <field name="name">account.analytic.line.my.timesheets.kpi.leaderboard.list</field>
+        <field name="model">account.analytic.line</field>
+        <field name="priority" eval="20"/>
+        <field name="inherit_id" ref="hr_timesheet.hr_timesheet_line_tree"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="is_billable_select" column_invisible="True"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="my_timesheets_kpi_leaderboard_kanban" model="ir.ui.view">
+        <field name="name">account.analytic.line.my.timesheets.kpi.leaderboard.kanban</field>
+        <field name="model">account.analytic.line</field>
+        <field name="priority" eval="20"/>
+        <field name="inherit_id" ref="hr_timesheet.view_kanban_account_analytic_line"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">my_timesheets_kpi_leaderboard_kanban</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

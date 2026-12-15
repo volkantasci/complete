@@ -1,0 +1,69 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="edit_billable_time_target_view_list" model="ir.ui.view">
+        <field name="name">edit.billable.time.target.list</field>
+        <field name="model">edit.billable.time.target</field>
+        <field name="arch" type="xml">
+            <list string="Employee Targets" create="0" delete="0" editable="bottom">
+                <field name="employee_id" readonly="1"/>
+                <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                <field name="department_id" readonly="1"/>
+                <field name="job_id" readonly="1"/>
+                <field name="timesheet_manager_id" readonly="1"/>
+                <field name="user_id" readonly="1"/>
+                <field name="billable_time_target" required="1"/>
+            </list>
+        </field>
+    </record>
+    <record id="edit_billable_time_target_view_form" model="ir.ui.view">
+        <field name="name">edit.billable.time.target.form</field>
+        <field name="model">edit.billable.time.target</field>
+        <field name="arch" type="xml">
+            <form string="Employee Target" create="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="1"/>
+                            <field name="department_id" readonly="1"/>
+                            <field name="job_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="timesheet_manager_id" readonly="1"/>
+                            <field name="work_email" readonly="1"/>
+                            <field name="billable_time_target"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="edit_billable_time_target_view_search" model="ir.ui.view">
+        <field name="name">edit.billable.time.target.search</field>
+        <field name="model">edit.billable.time.target</field>
+        <field name="arch" type="xml">
+            <search string="Employee Targets">
+                <field name="name"/>
+                <field name="department_id"/>
+                <field name="timesheet_manager_id"/>
+                <filter string="My Team" name="my_team" domain="['|', ('timesheet_manager_id', '=', uid), ('parent_id.user_id', '=', uid)]"/>
+                <group>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_edit_billable_time_target" model="ir.actions.act_window">
+        <field name="name">Employee Targets</field>
+        <field name="res_model">edit.billable.time.target</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="edit_billable_time_target_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Set a monthly billable hours target for your team
+            </p>
+        </field>
+    </record>
+</odoo>

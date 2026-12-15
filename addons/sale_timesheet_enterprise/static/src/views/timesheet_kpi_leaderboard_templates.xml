@@ -1,0 +1,116 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="sale_timesheet_enterprise.TimesheetKpiLeaderboardHeader">
+        <div
+            t-if="this.data.show_rates"
+            class="o_timesheet_kpi_leaderboard_header card border mb-2"
+        >
+            <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3 py-2 px-3">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span class="o_ts_kpi_period badge text-bg-light border" t-out="this.data.date_start"/>
+                    <TimesheetKpi
+                        dateStart="props.dateStart"
+                        dateStop="props.dateStop"
+                    />
+                </div>
+                <TimesheetLeaderboard
+                    t-if="this.data.show_leaderboard"
+                    dateStart="props.dateStart"
+                    dateStop="props.dateStop"
+                />
+            </div>
+        </div>
+    </t>
+
+    <t t-name="sale_timesheet_enterprise.TimesheetKpi">
+        <div class="o_timesheet_kpi d-flex flex-wrap align-items-center gap-3">
+            <div class="o_ts_kpi_stat">
+                <span class="o_ts_kpi_value fw-bold" t-out="this.data.hours_worked || 0"/>
+                <span class="text-muted"> hours worked</span>
+            </div>
+            <div class="o_ts_kpi_stat">
+                <span class="o_ts_kpi_value fw-bold">
+                    <t t-out="this.data.hours_billable || 0"/>
+                    <span class="text-muted"> / </span>
+                    <t t-out="this.data.billable_target || 0"/>
+                </span>
+                <span class="text-muted"> hours billable</span>
+            </div>
+            <div
+                class="o_ts_kpi_rate fw-bold"
+                t-att-class="{ 'text-danger': this.isBelowTarget }"
+            >
+                <t t-out="(this.data.billing_rate || 0).toFixed(0)"/>% billing rate
+            </div>
+        </div>
+    </t>
+
+    <t t-name="sale_timesheet_enterprise.TimesheetLeaderboard">
+        <button
+            type="button"
+            class="o_ts_leaderboard_badges btn btn-link p-0 d-flex align-items-center gap-2"
+            t-on-click="() => this.openDialog()"
+            title="Open the billable time leaderboard"
+        >
+            <t t-foreach="this.podium" t-as="entry" t-key="entry.employee_id">
+                <span
+                    class="o_ts_leaderboard_badge d-inline-flex align-items-center gap-1 rounded-pill border px-2 py-1"
+                    t-att-class="{
+                        'o_rank_1': entry_index === 0,
+                        'o_rank_2': entry_index === 1,
+                        'o_rank_3': entry_index === 2,
+                    }"
+                >
+                    <span class="fw-bold" t-out="'#' + (entry_index + 1)"/>
+                    <img
+                        class="rounded-circle"
+                        width="24"
+                        height="24"
+                        t-att-src="'/web/image/hr.employee.public/' + entry.employee_id + '/avatar_128'"
+                        t-att-alt="entry.employee_name"
+                    />
+                </span>
+            </t>
+        </button>
+    </t>
+
+    <t t-name="sale_timesheet_enterprise.TimesheetLeaderboardDialog">
+        <div class="o_ts_leaderboard_dialog">
+            <div t-if="this.tip" class="o_ts_leaderboard_tip alert alert-info mb-3">
+                <span t-out="this.tip.name"/>
+            </div>
+            <table t-if="this.ranking.length" class="table table-sm o_ts_leaderboard_table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Employee</th>
+                        <th class="text-end">Hours</th>
+                        <th class="text-end">Target</th>
+                        <th class="text-end">Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="this.ranking" t-as="entry" t-key="entry.employee_id">
+                        <td t-out="entry_index + 1"/>
+                        <td t-out="entry.employee_name"/>
+                        <td class="text-end" t-out="entry.hours"/>
+                        <td class="text-end" t-out="entry.target"/>
+                        <td class="text-end" t-out="(entry.rate || 0) + '%'"/>
+                    </tr>
+                </tbody>
+            </table>
+            <p t-else="" class="text-muted mb-0">No recorded hours for this period yet.</p>
+        </div>
+    </t>
+
+    <t t-name="sale_timesheet_enterprise.HrEmployeeChat">
+        <button
+            type="button"
+            class="btn btn-secondary btn-sm o_hr_employee_chat_btn"
+            t-on-click="() => this.openChat()"
+        >
+            Chat
+        </button>
+    </t>
+</templates>

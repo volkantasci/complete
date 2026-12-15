@@ -1,0 +1,45 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_timesheet_kpi_leaderboard_header {
+    border-radius: 8px;
+    background-color: var(--o-view-background-color, #ffffff);
+
+    .o_ts_kpi_period {
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .o_ts_kpi_value {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_ts_kpi_rate {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_ts_leaderboard_badge {
+        background-color: var(--o-gray-100, #f4f4f4);
+
+        &.o_rank_1 {
+            border-color: #d4a017 !important;
+        }
+
+        &.o_rank_2 {
+            border-color: #9aa0a6 !important;
+        }
+
+        &.o_rank_3 {
+            border-color: #b87333 !important;
+        }
+    }
+}
+
+.o_ts_leaderboard_tip {
+    font-size: 0.95rem;
+}
+
+.o_hr_employee_chat_btn {
+    white-space: nowrap;
+}

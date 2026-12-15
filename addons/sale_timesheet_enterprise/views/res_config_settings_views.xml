@@ -1,0 +1,48 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_timesheet_enterprise" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.timesheet.enterprise</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="timesheet_grid.res_config_settings_view_form_timesheet_grid"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='reminder_allow']" position="after">
+                <setting
+                    id="invoiced_timesheet_policy_setting"
+                    string="Invoicing Policy"
+                    help="Choose whether all recorded timesheets or only validated timesheets are invoiced on sales orders"
+                >
+                    <field name="invoiced_timesheet" widget="radio" class="col-lg-6 ps-0"/>
+                </setting>
+            </xpath>
+            <xpath expr="//block[@name='time_encoding_setting_container']" position="before">
+                <block title="Billable Time" name="timesheet_billable_time_block">
+                    <setting
+                        id="timesheet_show_rates_setting"
+                        string="Billable Time Targets"
+                        help="Track monthly billable hour targets and billing rates for employees"
+                    >
+                        <field name="timesheet_show_rates"/>
+                        <div class="content-group mt-2" invisible="not timesheet_show_rates">
+                            <button
+                                type="action"
+                                name="%(action_edit_billable_time_target)d"
+                                class="btn-link o_link_timesheet_targets"
+                            >
+                                Set employee targets
+                            </button>
+                        </div>
+                    </setting>
+                    <setting
+                        id="timesheet_show_leaderboard_setting"
+                        string="Billable Time Leaderboard"
+                        help="Display the billable hours leaderboard with a motivational tip"
+                        invisible="not timesheet_show_rates"
+                    >
+                        <field name="timesheet_show_leaderboard"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

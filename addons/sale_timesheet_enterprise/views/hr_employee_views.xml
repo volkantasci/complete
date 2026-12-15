@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_employee_view_form_inherit_timesheet_enterprise" model="ir.ui.view">
+        <field name="name">hr.employee.form.timesheet.enterprise</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="timesheet_grid.hr_employee_view_form_inherit_timesheet_grid"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='application_group']" position="inside">
+                <field name="billable_time_target" invisible="not show_billable_time_target"/>
+                <field name="show_billable_time_target" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_employee_public_view_form_inherit_timesheet_enterprise" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.timesheet.enterprise</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group>
+                    <field name="billable_time_target" invisible="not show_billable_time_target"/>
+                    <field name="show_billable_time_target" invisible="1"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
