@@ -12,12 +12,13 @@ overlap:
   ratio: 0.0
   longest_run: 0
   reviewed_matches: []
+  # eligible=125 matched=0 ratio=0.0000 longest_run=0 (implementer-safe provenance_check --overlap-report 2026-12-15)
 audit_log_sha256: PENDING
 escape_test: "PENDING (isolation-check-20261107)"
 dates:
   spec_approved: "2026-12-15"
   implemented: "2026-12-15"
-  verified: "2026-12-15"
+  verified: "PENDING"
 approvals:
   - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; Wave D4 032-wave-d4-field-service D1-D4 decisions approved 2026-12-15; awaiting final merge checkpoint sign-off)"
   - "verifier: PENDING"
