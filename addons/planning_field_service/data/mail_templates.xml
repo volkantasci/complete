@@ -1,0 +1,69 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="mail_template_data_intervention_details" model="mail.template">
+        <field name="name">Field Service: Shift Scheduled</field>
+        <field ref="planning.model_planning_slot" name="model_id"/>
+        <field name="subject">{{ object.company_id.name }}: Intervention scheduled - {{ object.display_name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="email_to">{{ object.partner_id.email or '' }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #212529;">
+    <p>Hello <t t-out="object.partner_name or 'there'"/>,</p>
+    <p>Your onsite intervention is now scheduled.</p>
+    <ul>
+        <li><strong>Start:</strong> <t t-out="object.start_datetime"/></li>
+        <li><strong>End:</strong> <t t-out="object.end_datetime"/></li>
+        <li t-if="object.partner_address"><strong>Address:</strong> <t t-out="object.partner_address"/></li>
+        <li t-if="object.partner_phone"><strong>Phone:</strong> <t t-out="object.partner_phone"/></li>
+    </ul>
+    <p><a t-att-href="object.get_portal_url()">View your intervention</a></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_rating_request" model="mail.template">
+        <field name="name">Field Service: Rating Request</field>
+        <field ref="planning.model_planning_slot" name="model_id"/>
+        <field name="subject">{{ object.company_id.name }}: How did we do on {{ object.display_name }}?</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="email_to">{{ object.partner_id.email or '' }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #212529;">
+    <t t-set="access_token" t-value="object._rating_get_access_token()"/>
+    <p>Hello <t t-out="object.partner_name or 'there'"/>,</p>
+    <p>Please take a moment to rate the service you received:</p>
+    <p>
+        <a t-attf-href="/rate/{{ access_token }}/5">Satisfied</a> |
+        <a t-attf-href="/rate/{{ access_token }}/3">Okay</a> |
+        <a t-attf-href="/rate/{{ access_token }}/1">Dissatisfied</a>
+    </p>
+    <p>Thank you,<br/><t t-out="object.company_id.name"/></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_send_report" model="mail.template">
+        <field name="name">Field Service: Send Report</field>
+        <field ref="planning.model_planning_slot" name="model_id"/>
+        <field name="subject">{{ object.company_id.name }}: Field Service Report - {{ object.display_name }}</field>
+        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>
+        <field name="email_to">{{ object.partner_id.email or '' }}</field>
+        <field name="partner_to">{{ object.partner_id.id or '' }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #212529;">
+    <p>Hello <t t-out="object.partner_name or 'there'"/>,</p>
+    <p>Please find your intervention report below.</p>
+    <p><a t-att-href="object.get_portal_url()">Open the Field Service Report</a></p>
+</div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="planning_field_service.FieldServiceSlotStatusBarField">
+        <div class="o_field_service_status_bar d-flex align-items-center gap-1 flex-wrap">
+            <button t-if="canSignIn" type="button"
+                    class="btn btn-primary btn-sm o_field_service_sign_in"
+                    t-on-click="onSignIn">Start</button>
+            <button t-if="canComplete" type="button"
+                    class="btn btn-primary btn-sm o_field_service_complete"
+                    t-on-click="onComplete">Complete</button>
+            <div class="d-flex align-items-center gap-1 ms-1">
+                <t t-foreach="this.steps" t-as="step" t-key="step.key">
+                    <span t-attf-class="badge #{step.active ? 'bg-primary' : 'bg-light text-muted'} #{step.done ? 'o_fs_step_done' : ''}"
+                          t-on-click="() => this.onStepClick(step)"
+                          t-out="step.label"/>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

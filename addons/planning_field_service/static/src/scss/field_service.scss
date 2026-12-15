@@ -1,0 +1,65 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_field_service_status_bar {
+    .o_field_service_sign_in,
+    .o_field_service_complete {
+        min-width: 96px;
+    }
+}
+
+.o_field_service_map {
+    .o_field_service_legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+    }
+    .o_field_service_legend_dot {
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        margin-right: 0.25rem;
+    }
+}
+
+.o_field_service_live_map {
+    .o_field_service_live_marker {
+        border: 2px solid #ffffff;
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    }
+}
+
+.o_field_service_map_timeline {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    .o_field_service_map_timeline_map {
+        flex: 1 1 50%;
+        min-height: 260px;
+    }
+    .o_field_service_map_timeline_gantt {
+        flex: 1 1 50%;
+        min-height: 220px;
+        overflow: auto;
+    }
+}
+
+.o_field_service_portal_report {
+    .o_field_service_signature {
+        max-height: 90px;
+        border-bottom: 1px solid #ced4da;
+    }
+}
+
+@media (max-width: 576px) {
+    .o_field_service_map_timeline {
+        .o_field_service_map_timeline_map {
+            min-height: 200px;
+        }
+    }
+}

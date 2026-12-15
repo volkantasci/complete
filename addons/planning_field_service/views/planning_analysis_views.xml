@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="field_service_analysis_search_view" model="ir.ui.view">
+        <field name="name">planning.field.service.analysis.search</field>
+        <field name="model">planning.analysis.report</field>
+        <field ref="planning.complete_planning_analysis_search" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//search" position="inside">
+                <field name="partner_id"/>
+                <field name="partner_zip"/>
+                <field name="partner_city"/>
+                <field name="partner_street"/>
+                <field name="partner_country_id"/>
+                <field name="partner_state_id"/>
+                <field name="priority"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter name="priority_urgent" string="Urgent" domain="[('priority', '=', '3')]"/>
+                <filter name="priority_high" string="High" domain="[('priority', '=', '2')]"/>
+                <filter name="priority_medium" string="Medium" domain="[('priority', '=', '1')]"/>
+                <filter name="priority_low" string="Low" domain="[('priority', '=', '0')]"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter name="group_by_priority" string="Priority" context="{'group_by': 'priority'}"/>
+                <filter name="group_by_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                <filter name="group_by_city" string="City" context="{'group_by': 'partner_city'}"/>
+                <filter name="group_by_zip" string="ZIP" context="{'group_by': 'partner_zip'}"/>
+                <filter name="group_by_country" string="Country" context="{'group_by': 'partner_country_id'}"/>
+                <filter name="group_by_state" string="State" context="{'group_by': 'partner_state_id'}"/>
+                <filter name="group_by_street" string="Street" context="{'group_by': 'partner_street'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

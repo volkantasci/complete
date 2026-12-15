@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_fs_slot_user_read,planning.slot.fs.user.read,planning.slot,planning.group_planning_user,r,"[('state', '!=', '1_draft')]"
+access_fs_slot_user_write,planning.slot.fs.user.write,planning.slot,planning.group_planning_user,u,"[('state', '!=', '1_draft'), ('user_ids', 'in', [user.id])]"
+access_fs_slot_manager,planning.slot.fs.manager,planning.slot,planning.group_planning_manager,crud,

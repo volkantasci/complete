@@ -1,0 +1,140 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="portal_field_service_list" name="My Field Service Interventions">
+        <t t-call="portal.portal_layout">
+            <div class="o_portal_field_service d-flex align-items-center justify-content-between mb-3">
+                <h1 class="mb-0">Field Service</h1>
+                <form method="get" action="/my/field-service" class="d-flex gap-2">
+                    <input type="text" name="search" class="form-control" placeholder="Search..." t-att-value="search"/>
+                    <button type="submit" class="btn btn-secondary">Search</button>
+                </form>
+            </div>
+            <div class="mb-3 d-flex gap-2 flex-wrap">
+                <a t-foreach="filters" t-as="f" class="btn btn-sm"
+                   t-att-class="'btn-primary' if f['active'] else 'btn-light'"
+                   t-attf-href="/my/field-service?filterby={{ f['key'] }}"
+                   t-out="f['label']"/>
+            </div>
+            <div t-if="not interventions" class="alert alert-info">No interventions found.</div>
+            <table t-if="interventions" class="table table-sm table-hover">
+                <thead>
+                    <tr>
+                        <th>Intervention</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Technician</th>
+                        <th class="text-end"/>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr t-foreach="interventions" t-as="intervention">
+                        <td>
+                            <a t-att-href="intervention.get_portal_url()"
+                               t-out="intervention.partner_address or intervention.display_name"/>
+                        </td>
+                        <td t-out="intervention.start_datetime or ''"/>
+                        <td><span class="badge bg-secondary" t-out="intervention.state"/></td>
+                        <td t-out="', '.join(intervention.resource_ids.mapped('name'))"/>
+                        <td class="text-end">
+                            <a t-att-href="intervention.get_portal_url()" class="btn btn-sm btn-primary">View report</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <t t-call="portal.pager"/>
+        </t>
+    </template>
+
+    <template id="portal_field_service_detail" name="Field Service Report">
+        <t t-call="portal.portal_layout">
+            <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                    <h1 class="mb-1">Field Service Report</h1>
+                    <div class="text-muted" t-out="intervention.company_id.name"/>
+                </div>
+                <a t-attf-href="/my/field-service/{{ intervention.id }}?access_token={{ access_token }}&amp;report_type=pdf"
+                   class="btn btn-primary">Download PDF</a>
+            </div>
+            <div class="row mb-3">
+                <div class="col-6">
+                    <h4>Technician</h4>
+                    <p t-out="', '.join(intervention.resource_ids.mapped('name')) or '-'"/>
+                </div>
+                <div class="col-6">
+                    <h4>Customer</h4>
+                    <p t-out="intervention.partner_id.name or '-'"/>
+                    <p t-out="intervention.partner_address or ''"/>
+                    <p t-out="intervention.partner_phone or ''"/>
+                </div>
+            </div>
+            <div class="mb-3">
+                <h4>Details</h4>
+                <p><strong>Start:</strong> <span t-out="intervention.start_datetime"/></p>
+                <p><strong>End:</strong> <span t-out="intervention.end_datetime"/></p>
+                <p><strong>Status:</strong> <span t-out="intervention.state"/></p>
+                <p><strong>Priority:</strong> <span t-out="intervention.priority"/></p>
+            </div>
+            <div class="mb-3">
+                <h4>Customer Signature</h4>
+                <div t-if="is_signed">
+                    <p t-out="intervention.worksheet_signed_by"/>
+                    <img t-if="intervention.worksheet_signature"
+                         t-att-src="image_data_uri(intervention.worksheet_signature)"
+                         style="max-height: 80px;" alt="Signature"/>
+                </div>
+                <div t-if="can_sign">
+                    <form id="field_service_sign_form" class="mt-2">
+                        <input type="text" name="signer_name" class="form-control mb-2" placeholder="Full name"/>
+                        <canvas id="field_service_signature_canvas" width="400" height="150"
+                                style="border: 1px solid #ccc; touch-action: none;"></canvas>
+                        <button type="submit" class="btn btn-primary mt-2">Sign report</button>
+                    </form>
+                    <script>
+                        (function () {
+                            var canvas = document.getElementById("field_service_signature_canvas");
+                            var form = document.getElementById("field_service_sign_form");
+                            if (!canvas || !form) return;
+                            var ctx = canvas.getContext("2d");
+                            var drawing = false;
+                            canvas.addEventListener("pointerdown", function (e) {
+                                drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY);
+                            });
+                            canvas.addEventListener("pointermove", function (e) {
+                                if (!drawing) return;
+                                ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke();
+                            });
+                            canvas.addEventListener("pointerup", function () { drawing = false; });
+                            form.addEventListener("submit", function (ev) {
+                                ev.preventDefault();
+                                var name = form.querySelector("input[name=signer_name]").value;
+                                var signature = canvas.toDataURL("image/png");
+                                fetch("/my/field-service/{{ intervention.id }}/sign", {
+                                    method: "POST",
+                                    headers: {"Content-Type": "application/json"},
+                                    body: JSON.stringify({
+                                        jsonrpc: "2.0", method: "call", params: {
+                                            name: name, signature: signature,
+                                            access_token: "{{ access_token }}"
+                                        }
+                                    })
+                                }).then(function (r) { return r.json(); }).then(function (res) {
+                                    if (res.result) { if (res.result.success) { window.location.reload(); } }
+                                });
+                            });
+                        })();
+                    </script>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_my_home_menu_field_service" name="Portal layout: field service menu entries"
+              inherit_id="portal.portal_breadcrumbs" priority="30">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'field_service'" class="breadcrumb-item active">
+                <span>Field Service</span>
+            </li>
+        </xpath>
+    </template>
+</odoo>
