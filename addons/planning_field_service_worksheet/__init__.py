@@ -7,6 +7,7 @@ from . import models
 
 def post_init(env):
     """Turn on the customer report feature when sales/timesheets is absent."""
+    env["planning.analysis.report"].sudo().init()
     slot_model = env["planning.slot"]
     if "under_warranty" in slot_model._fields:
         return

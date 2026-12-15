@@ -38,12 +38,18 @@ class SalePlanningAnalysisReport(models.Model):
 
     def _select(self) -> str:
         """Expose the sales dimensions of each shift row."""
-        return (
+        base = (
             super()._select()
             + ", s.sale_line_id AS sale_line_id"
             + ", s.sale_order_id AS sale_order_id"
-            + ", so.partner_id AS partner_id"
         )
+        if "partner_id" in self.env["planning.slot"]._fields and self.env[
+            "planning.slot"
+        ]._fields["partner_id"].store:
+            # A stored customer field on the shift is the canonical source
+            # (Field Service / sale_planning realignment in Wave D4).
+            return base
+        return base + ", so.partner_id AS partner_id"
 
     def _join(self) -> str:
         return (

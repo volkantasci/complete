@@ -13,3 +13,12 @@ class FieldServiceBillingAnalysis(models.Model):
         if "under_warranty" in self.env["planning.slot"]._fields:
             return super()._select() + extra
         return super()._select() + ", FALSE AS under_warranty"
+
+    def init(self):
+        self.env.cr.execute(
+            "SELECT column_name FROM information_schema.columns"
+            " WHERE table_name = 'planning_slot' AND column_name = 'under_warranty'"
+        )
+        if not self.env.cr.fetchone():
+            return
+        return super().init()

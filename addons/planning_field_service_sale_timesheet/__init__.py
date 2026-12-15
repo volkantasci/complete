@@ -7,6 +7,7 @@ from . import controllers, models
 
 def post_init(env):
     """Enable the customer report, seed travel/product defaults on companies."""
+    env["planning.analysis.report"].sudo().init()
     slot_model = env["planning.slot"]
     if "worksheet_template_id" not in slot_model._fields:
         group = env.ref(

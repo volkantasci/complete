@@ -12,3 +12,12 @@ class FieldServiceWorksheetAnalysis(models.Model):
 
     def _select(self):
         return super()._select() + ", s.worksheet_template_id AS worksheet_template_id"
+
+    def init(self):
+        self.env.cr.execute(
+            "SELECT column_name FROM information_schema.columns"
+            " WHERE table_name = 'planning_slot' AND column_name = 'worksheet_template_id'"
+        )
+        if not self.env.cr.fetchone():
+            return
+        return super().init()

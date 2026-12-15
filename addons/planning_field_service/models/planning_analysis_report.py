@@ -54,9 +54,7 @@ class FieldServicePlanningAnalysisReport(models.Model):
         return super()._join() + " LEFT JOIN res_partner p ON p.id = s.partner_id"
 
     def _group_by(self) -> str:
-        parent = super()._group_by()
-        extra = (
-            " GROUP BY s.id, s.partner_id, p.zip, p.city, p.street, p.street2,"
-            " p.country_id, p.state_id, s.priority"
-        )
-        return (parent or "") + extra
+        # Complete's base planning.analysis.report is one row per shift with
+        # no GROUP BY; adding one here would conflict with aggregations that
+        # other installed bridges rely on.
+        return super()._group_by()
