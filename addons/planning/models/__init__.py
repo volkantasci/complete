@@ -7,5 +7,6 @@ from . import (
     planning_role,
     planning_slot,
     planning_slot_template,
+    res_groups,
     resource_hr_extensions,
 )

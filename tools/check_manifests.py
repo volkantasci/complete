@@ -143,6 +143,14 @@ COMPATIBILITY_NAMES = frozenset({
     "sale_planning",  # slice 031-wave-d3-project-enterprise
     "sale_project_forecast",  # slice 031-wave-d3-project-enterprise
     "project_timesheet_forecast",  # slice 031-wave-d3-project-enterprise
+    "sale_timesheet_enterprise",  # slice 032-wave-d4-field-service
+    "planning_field_service",  # slice 032-wave-d4-field-service
+    "planning_field_service_worksheet",  # slice 032-wave-d4-field-service
+    "planning_field_service_stock",  # slice 032-wave-d4-field-service
+    "planning_field_service_sale_timesheet",  # slice 032-wave-d4-field-service
+    "planning_field_service_sale_stock",  # slice 032-wave-d4-field-service
+    "planning_field_service_sale_worksheet",  # slice 032-wave-d4-field-service
+    "planning_field_service_sale_timesheet_barcodes",  # slice 032-wave-d4-field-service
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"

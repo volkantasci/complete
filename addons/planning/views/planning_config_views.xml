@@ -29,6 +29,42 @@
                             </div>
                         </setting>
                     </block>
+                    <block title="Field Service Operations" name="planning_operations">
+                        <setting id="module_planning_field_service_worksheet" string="Worksheets" help="Attach reusable worksheet templates to interventions">
+                            <field name="module_planning_field_service_worksheet"/>
+                        </setting>
+                        <setting id="allow_customer_report_setting" string="Customer Report" help="Offer the Field Service report to customers">
+                            <field name="group_field_service_allow_customer_report"/>
+                        </setting>
+                        <setting id="allow_geolocation_setting" string="Geolocation" help="Track technician live locations while they work">
+                            <field name="group_field_service_allow_geolocation"/>
+                        </setting>
+                        <setting id="allow_equipment_setting" string="Equipment" help="Track customer equipment by lot or serial number">
+                            <field name="group_field_service_allow_equipment"/>
+                        </setting>
+                    </block>
+                    <block title="Field Service Sales &amp; Billing" name="planning_sales_and_billing">
+                        <setting id="planning_field_service_sale_timesheet" string="Billing (Time &amp; Materials)" help="Bill time, materials, and travel on interventions">
+                            <field name="module_planning_field_service_sale_timesheet"/>
+                        </setting>
+                        <setting id="allow_material_setting" string="Products" help="Let technicians add materials from a product catalog">
+                            <field name="group_field_service_allow_material"/>
+                            <div class="mt-2" invisible="!group_field_service_allow_material or !group_field_service_allow_customer_report">
+                                <field name="group_field_service_hide_price"/> <span>Hide prices on customer report</span>
+                            </div>
+                        </setting>
+                        <setting id="allow_quotations_setting" string="Quotations" help="Create extra quotations from interventions">
+                            <field name="group_field_service_allow_quotations"/>
+                        </setting>
+                        <setting id="allow_travel_invoice" string="Travel Fees" help="Invoice travel fees when finishing an intervention">
+                            <field name="field_service_travel_fees"/>
+                        </setting>
+                    </block>
+                    <block title="Field Service Analytics" name="planning_analytics">
+                        <setting id="planning_field_service_customer_ratings" string="Customer Ratings" help="Ask customers to rate completed interventions">
+                            <field name="group_field_service_allow_customer_ratings"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

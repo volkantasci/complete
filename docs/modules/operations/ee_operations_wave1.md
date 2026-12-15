@@ -31,7 +31,7 @@ close the Operations & Field Enterprise gap on Odoo 20 Community:
      Component/By-product, Update Instructions feedback loop to BOM chatter, Update
      Time Spent, Block/Unblock), hardware barcode scanner bus dispatch (`PAUS`, `NEXT`,
      `PRPL`, `CLWO`, `CLMO`), and dynamic Code128 PDF sheets.
-3. **`complete_worksheet`** (Apps Store: **Worksheets**):
+3. **`complete_worksheet`** (Apps Store: **Worksheets** — retired in Wave D4 `032-wave-d4-field-service`, superseded by canonical `worksheet` and the Field Service worksheet bridges):
    - Reusable custom worksheet templates (`complete.worksheet.template` + questions), filled
      worksheet entries (`complete.worksheet.entry`), required-question enforcement, customer
      signatures, QWeb PDF report (`report_worksheet_entry_doc`), and direct bridges onto

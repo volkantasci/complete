@@ -25,4 +25,27 @@
     <record model="res.groups" id="base.default_user_group">
         <field name="implied_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
     </record>
+
+    <!-- Field Service light feature groups (Wave D4 base alignment) -->
+    <record model="res.groups" id="group_field_service_allow_geolocation">
+        <field name="name">Field Service Geolocation</field>
+    </record>
+    <record model="res.groups" id="group_field_service_allow_customer_report">
+        <field name="name">Field Service Customer Report</field>
+    </record>
+    <record model="res.groups" id="group_field_service_allow_material">
+        <field name="name">Field Service Products</field>
+    </record>
+    <record model="res.groups" id="group_field_service_hide_price">
+        <field name="name">Hide Field Service Report Prices</field>
+    </record>
+    <record model="res.groups" id="group_field_service_allow_quotations">
+        <field name="name">Field Service Quotations</field>
+    </record>
+    <record model="res.groups" id="group_field_service_allow_customer_ratings">
+        <field name="name">Field Service Customer Ratings</field>
+    </record>
+    <record model="res.groups" id="group_field_service_allow_equipment">
+        <field name="name">Field Service Equipment</field>
+    </record>
 </odoo>

@@ -306,6 +306,7 @@ class CompletePlanningCompany(models.Model):
         required=True,
     )
     planning_self_unassign_days_before = fields.Integer(string="Days Before Shift Start", default=0)
+    field_service_travel_fees = fields.Boolean(string="Travel Fees", default=False)
 
 
 class CompletePlanningSettings(models.TransientModel):
@@ -325,6 +326,45 @@ class CompletePlanningSettings(models.TransientModel):
         string="Days Before Shift Start",
         related="company_id.planning_self_unassign_days_before",
         readonly=False,
+    )
+    field_service_travel_fees = fields.Boolean(
+        string="Travel Fees",
+        related="company_id.field_service_travel_fees",
+        readonly=False,
+    )
+    group_field_service_allow_geolocation = fields.Boolean(
+        string="Geolocation",
+        implied_group="planning.group_field_service_allow_geolocation",
+    )
+    group_field_service_allow_customer_report = fields.Boolean(
+        string="Customer Report",
+        implied_group="planning.group_field_service_allow_customer_report",
+    )
+    group_field_service_allow_material = fields.Boolean(
+        string="Products",
+        implied_group="planning.group_field_service_allow_material",
+    )
+    group_field_service_hide_price = fields.Boolean(
+        string="Hide prices on customer report",
+        implied_group="planning.group_field_service_hide_price",
+    )
+    group_field_service_allow_quotations = fields.Boolean(
+        string="Quotations",
+        implied_group="planning.group_field_service_allow_quotations",
+    )
+    group_field_service_allow_customer_ratings = fields.Boolean(
+        string="Customer Ratings",
+        implied_group="planning.group_field_service_allow_customer_ratings",
+    )
+    group_field_service_allow_equipment = fields.Boolean(
+        string="Equipment",
+        implied_group="planning.group_field_service_allow_equipment",
+    )
+    module_planning_field_service_worksheet = fields.Boolean(
+        string="Field Service Reports"
+    )
+    module_planning_field_service_sale_timesheet = fields.Boolean(
+        string="Field Service Billing"
     )
 
 

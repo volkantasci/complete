@@ -530,7 +530,7 @@ class TestPlanningUI(HttpCase):
     if (!text.includes("Shift Changes")) {
         throw new Error("Missing Shift Changes setting: " + text.slice(0, 200));
     }
-    if (text.includes("Plan your projects") || text.includes("Field Service")) {
+    if (text.includes("Plan your projects") || text.includes("upgrade_boolean")) {
         throw new Error("Found out-of-scope toggle in Planning settings");
     }
     console.log("test successful");
