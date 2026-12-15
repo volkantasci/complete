@@ -1,0 +1,10 @@
+id,name,model_id,group_id/id,operation,domain
+access_fsm_sale_stock_move_user,Field service stock moves technician read,stock.move,planning.group_planning_user,r,
+access_fsm_sale_stock_picking_user,Field service pickings technician read,stock.picking,planning.group_planning_user,r,
+access_fsm_stock_tracking_user,Field service tracking wizard technician read,field.service.stock.tracking,planning.group_planning_user,cr,
+access_fsm_stock_tracking_stock_user,Field service tracking wizard stock user,field.service.stock.tracking,stock.group_stock_user,cu,
+access_fsm_stock_tracking_line_user,Field service tracking line technician read,field.service.stock.tracking.line,planning.group_planning_user,r,
+access_fsm_stock_tracking_line_stock_user,Field service tracking line stock user,field.service.stock.tracking.line,stock.group_stock_user,cud,
+access_fsm_vehicle_warehouse_user,Vehicle warehouses technician read,planning.vehicle.warehouse,planning.group_planning_user,r,
+access_fsm_vehicle_warehouse_manager,Vehicle warehouses manager,planning.vehicle.warehouse,planning.group_planning_manager,crud,
+rule_fsm_vehicle_warehouse_company,Vehicle warehouse multi-company,planning.vehicle.warehouse,,crud,"[('company_id', 'in', company_ids + [False])]"

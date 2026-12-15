@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="stock_warehouse_form_inherit_fsm_vehicle">
+        <field name="name" type="char">field.service.stock.warehouse.form</field>
+        <field name="model" type="char">stock.warehouse</field>
+        <field ref="stock.view_warehouse" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="vehicle_mapping_ids" invisible="1"/>
+            </field>
+        </field>
+    </record>
+</odoo>

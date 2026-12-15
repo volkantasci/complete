@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_fsm_st_res_company_field,Field service travel product write,res.company,,r,
+access_fsm_st_planning_slot_salesperson,Field service intervention quotation read,planning.slot,sales_team.group_sale_salesman,r,"[('company_id', 'in', company_ids)]"
+access_fsm_st_analytic_timesheet,Field service timesheet read,account.analytic.line,hr_timesheet.group_hr_timesheet_user,r,"[('planning_slot_id', '!=', False)]"

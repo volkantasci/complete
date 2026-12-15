@@ -1,0 +1,57 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="planning_slot_form_inherit_fsm_stock">
+        <field name="name" type="char">field.service.stock.slot.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="is_planning_admin" invisible="1"/>
+                <field name="product_document_count" invisible="1"/>
+                <button name="action_open_documents" type="object" class="oe_stat_button"
+                    groups="planning.group_field_service_allow_equipment"
+                    invisible="product_document_count == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="description" title="Documents"/>
+                    <field name="product_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="equipment" string="Equipment" invisible="not partner_id">
+                <field name="lot_ids" widget="many2many_tags"
+                    context="{'default_company_id': company_id}"
+                    options="{'no_create': True, 'no_quick_create': True}"
+                    groups="planning.group_field_service_allow_equipment"
+                    placeholder="Add customer equipment..."/>
+                <div class="text-muted small mt-2" groups="planning.group_field_service_allow_equipment">
+                    Only serial and lot numbers delivered to this customer can be linked.
+                </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_dialog_form_inherit_fsm_stock">
+        <field name="name" type="char">field.service.stock.slot.dialog.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_dialog_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="product_document_count" invisible="1"/>
+                <button name="action_open_documents" type="object" class="oe_stat_button"
+                    groups="planning.group_field_service_allow_equipment"
+                    invisible="product_document_count == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="description" title="Documents"/>
+                    <field name="product_document_count" widget="statinfo" string="Documents"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="equipment" string="Equipment" invisible="not partner_id">
+                <field name="lot_ids" widget="many2many_tags"
+                    options="{'no_create': True, 'no_quick_create': True}"
+                    groups="planning.group_field_service_allow_equipment"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

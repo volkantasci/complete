@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="planning_slot_form_inherit_fsm_sale_timesheet">
+        <field name="name" type="char">field.service.sale.timesheet.slot.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="quotations_count" invisible="1"/>
+                <field name="intervention_effective_hours" invisible="1"/>
+                <field name="material_line_product_count" invisible="1"/>
+                <field name="under_warranty" invisible="1"/>
+                <button name="action_view_quotations" type="object" class="oe_stat_button"
+                    groups="planning.group_field_service_allow_quotations"
+                    invisible="quotations_count == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="request_quote" title="Quotations"/>
+                    <field name="quotations_count" widget="statinfo" string="Quotations"/>
+                </button>
+                <button name="action_open_timesheets" type="object" class="oe_stat_button"
+                    groups="hr_timesheet.group_hr_timesheet_user"
+                    invisible="intervention_effective_hours == 0">
+                    <i class="oi oi-fw o_button_icon" data-icon="timer" title="Recorded"/>
+                    <field name="intervention_effective_hours" widget="statinfo" string="Recorded"/>
+                </button>
+            </xpath>
+            <xpath expr="//header" position="inside">
+                <field name="material_line_product_count" invisible="1"/>
+                <button name="action_view_material" type="object" class="btn-secondary"
+                    groups="planning.group_field_service_allow_material"
+                    invisible="state not in ('3_in_progress', '4_completed') or material_line_product_count == 0"
+                    string="Products"/>
+            </xpath>
+            <field position="after" name="sale_line_id">
+                <field name="under_warranty" readonly="not can_edit"
+                    groups="sales_team.group_sale_salesman"/>
+            </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_dialog_form_inherit_fsm_sale_timesheet">
+        <field name="name" type="char">field.service.sale.timesheet.slot.dialog.form</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_dialog_form" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="under_warranty" invisible="1"/>
+            </xpath>
+            <field position="after" name="sale_line_id">
+                <field name="under_warranty"/>
+            </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_search_inherit_fsm_sale_timesheet">
+        <field name="name" type="char">field.service.sale.timesheet.slot.search</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_search" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="role_id">
+                <field name="under_warranty" string="Under Warranty"/>
+            </field>
+            <filter name="group_by_role" position="after">
+                <filter name="group_by_under_warranty" string="Under Warranty" context="{'group_by': 'under_warranty'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_list_inherit_fsm_sale_timesheet">
+        <field name="name" type="char">field.service.sale.timesheet.slot.list</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning.complete_planning_slot_list" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <field position="after" name="role_id">
+                <field name="under_warranty" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>

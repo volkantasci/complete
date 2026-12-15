@@ -1,0 +1,36 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="fsm_project" model="project.project">
+            <field name="name">Field Service</field>
+            <field name="allow_timesheets" eval="True"/>
+            <field name="allow_billable" eval="True"/>
+        </record>
+        <record id="field_service_technician_role" model="planning.role">
+            <field name="name">Field Service Technician</field>
+            <field name="color">4</field>
+            <field name="sequence">15</field>
+        </record>
+        <record id="field_service_product" model="product.product">
+            <field name="name">Onsite Field Service</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">delivery</field>
+            <field name="service_type">timesheet</field>
+            <field name="service_policy">delivered_timesheet</field>
+            <field name="service_tracking">no</field>
+            <field name="list_price">75.0</field>
+            <field name="planning_enabled" eval="True"/>
+            <field name="planning_role_id" ref="field_service_technician_role"/>
+        </record>
+        <record id="field_service_product_travel_invoice" model="product.template">
+            <field name="name">Travel Fees</field>
+            <field name="type">service</field>
+            <field name="invoice_policy">delivery</field>
+            <field name="service_type">manual</field>
+            <field name="service_policy">delivered_manual</field>
+            <field name="service_tracking">no</field>
+            <field name="list_price">0.0</field>
+        </record>
+    </data>
+</odoo>

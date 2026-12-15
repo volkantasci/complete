@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="planning_field_service_worksheet.PhotosWidget">
+        <button
+            type="button"
+            class="oe_stat_button o_fsm_photos_button"
+            t-on-click="openGallery"
+            t-att-disabled="photoCount === 0"
+        >
+            <i class="oi oi-fw o_button_icon" data-icon="photo_camera" title="Photos"/>
+            <div class="o_field_widget o_stat_info">
+                <span class="o_stat_value" t-out="photoCount"/>
+                <span class="o_stat_text">Photos</span>
+            </div>
+        </button>
+        <div t-if="showGallery()" class="o_fsm_photos_gallery position-fixed top-0 start-0 w-100 h-100" role="dialog">
+            <div class="o_fsm_photos_gallery_panel">
+                <div class="o_fsm_photos_gallery_header d-flex align-items-center justify-content-between p-2">
+                    <strong class="fs-5">Photos</strong>
+                    <div class="d-flex align-items-center gap-2">
+                        <label class="btn btn-primary btn-sm mb-0">
+                            <i class="oi me-1" data-icon="upload"/>
+                            <span>Upload</span>
+                            <input type="file" accept="image/*" multiple="multiple" class="d-none" t-on-change="onFilesSelected"/>
+                        </label>
+                        <button type="button" class="btn btn-secondary btn-sm" t-on-click="closeGallery">
+                            <i class="oi" data-icon="close"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="o_fsm_photos_gallery_body p-3">
+                    <div t-if="photoCount === 0" class="text-muted text-center py-5">
+                        No photos yet. Upload images to document the intervention.
+                    </div>
+                    <div class="o_fsm_photos_grid">
+                        <div t-foreach="photos()" t-as="photo" t-key="photo.id" class="o_fsm_photo_tile">
+                            <img t-att-src="photoUrl(photo.id)" t-att-alt="photo.name" class="o_fsm_photo_img"/>
+                            <span class="o_fsm_photo_caption text-truncate" t-out="photo.name"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

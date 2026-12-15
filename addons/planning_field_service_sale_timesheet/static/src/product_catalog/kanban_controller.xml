@@ -1,0 +1,9 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="FSMProductCatalogKanbanController.Buttons" t-inherit="ProductCatalogKanbanController.Buttons" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o-kanban-button-back')]" position="attributes">
+            <attribute name="t-on-click">this.backToQuotation</attribute>
+        </xpath>
+    </t>
+</templates>

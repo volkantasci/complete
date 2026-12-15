@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="field_service_product_catalog_kanban_view" model="ir.ui.view">
+        <field name="name">field.service.product.catalog.kanban</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_view_kanban_catalog"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="attributes">
+                <attribute name="js_class">field_service_product_kanban</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="field_service_product_kanban_action" model="ir.actions.act_window">
+        <field name="name">Configuration Products</field>
+        <field name="res_model">product.product</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="view_id" ref="field_service_product_catalog_kanban_view"/>
+        <field name="domain">[('sale_ok', '=', True)]</field>
+        <field name="context">{'search_default_sale': 1}</field>
+        <field name="path">field-service-products</field>
+    </record>
+
+    <menuitem id="fsm_products_menu_action" name="Products"
+        parent="planning.planning_menu_configuration"
+        action="field_service_product_kanban_action" sequence="37"
+        groups="sales_team.group_sale_salesman"/>
+</odoo>

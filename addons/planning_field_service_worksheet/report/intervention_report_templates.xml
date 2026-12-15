@@ -1,0 +1,37 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="worksheet_custom_report_inherit_fsm_worksheet" inherit_id="planning_field_service.worksheet_custom_report" name="Field Service Report Worksheet Photos">
+        <xpath expr="//t[@t-set='extra']" position="after">
+            <div t-if="extra.get('photos')" class="mt-3 o_fs_photos_section">
+                <h4>Photos</h4>
+                <div class="o_fs_photos_grid">
+                    <div t-foreach="extra['photos']" t-as="photo" class="o_fs_photo_item">
+                        <img t-att-src="photo['data_uri']" t-att-alt="photo['name']" class="o_fs_report_photo"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="portal_field_service_detail_inherit_fsm_worksheet" inherit_id="planning_field_service.portal_field_service_detail" name="Field Service Portal Worksheet">
+        <xpath expr="//h4[text()='Customer Signature']/parent::div" position="before">
+            <t t-set="ws_props" t-value="intervention._get_props_formatted() if hasattr(intervention, '_get_props_formatted') else []"/>
+            <t t-set="ws_photos" t-value="intervention._get_report_photo_data() if hasattr(intervention, '_get_report_photo_data') else []"/>
+            <div id="portal_worksheet_section" class="mb-3 o_fs_portal_worksheet" t-if="ws_props">
+                <h4>Worksheet</h4>
+                <t t-call="worksheet.worksheet_template_properties_display">
+                    <t t-set="props_formatted" t-value="ws_props"/>
+                </t>
+            </div>
+            <div id="portal_photos_section" class="mb-3 o_fs_portal_photos" t-if="ws_photos">
+                <h4>Photos</h4>
+                <div class="o_fs_photos_grid">
+                    <div t-foreach="ws_photos" t-as="photo" class="o_fs_photo_item">
+                        <img t-att-src="photo['data_uri']" t-att-alt="photo['name']" class="o_fs_portal_photo"/>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

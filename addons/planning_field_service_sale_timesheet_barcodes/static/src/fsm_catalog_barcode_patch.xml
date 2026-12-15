@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="FSMProductCatalogKanbanController.Buttons" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o-kanban-button-back')]" position="after">
+            <button
+                t-if="this.isFSM"
+                type="button"
+                class="btn btn-secondary o_fsm_catalog_scan_btn"
+                t-on-click="this.onClickScan"
+            >
+                <i class="oi me-1" data-icon="barcode" title="Scan"/>
+                <span>Scan</span>
+            </button>
+        </xpath>
+    </t>
+</templates>

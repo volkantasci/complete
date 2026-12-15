@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_fsm_worksheet_template_user,Field service worksheet templates technician read,worksheet.template,planning.group_planning_user,r,"[('res_model', '=', 'planning.slot')]"
+access_fsm_worksheet_template_manager,Field service worksheet templates manager,worksheet.template,planning.group_planning_manager,crud,"[('res_model', '=', 'planning.slot')]"

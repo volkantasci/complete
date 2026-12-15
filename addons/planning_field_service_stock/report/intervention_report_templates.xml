@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="portal_field_service_detail_inherit_fsm_stock" inherit_id="planning_field_service.portal_field_service_detail" name="Field Service Portal Equipment">
+        <xpath expr="//h4[text()='Customer Signature']/parent::div" position="before">
+            <t t-set="equipment_rows" t-value="intervention._get_report_equipment_rows() if hasattr(intervention, '_get_report_equipment_rows') else []"/>
+            <div id="portal_equipment_section" class="mb-3 o_fs_portal_equipment" t-if="equipment_rows">
+                <h4>Equipment</h4>
+                <table class="table table-striped o_fs_portal_table w-100">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Serial/Lot Number</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="equipment_rows" t-as="line">
+                            <td t-out="line['product']"/>
+                            <td t-out="line['lot']"/>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+</odoo>
