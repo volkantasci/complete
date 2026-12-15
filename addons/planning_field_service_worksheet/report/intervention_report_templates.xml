@@ -1,7 +1,7 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <template id="worksheet_custom_report_inherit_fsm_worksheet" inherit_id="planning_field_service.worksheet_custom_report" name="Field Service Report Worksheet Photos">
+    <template id="worksheet_custom_report_inherit_fsm_worksheet" inherit_id="planning_field_service.worksheet_custom" name="Field Service Report Worksheet Photos">
         <xpath expr="//t[@t-set='extra']" position="after">
             <div t-if="extra.get('photos')" class="mt-3 o_fs_photos_section">
                 <h4>Photos</h4>
