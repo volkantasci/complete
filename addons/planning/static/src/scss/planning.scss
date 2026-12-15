@@ -144,6 +144,8 @@
 
     /* Total row header: full-width label row above full-width progress bar (09) */
     .o_tl_total_row .o_tl_row_header {
+        flex-direction: row;
+        flex-wrap: wrap;
         justify-content: flex-start;
         text-align: left;
 

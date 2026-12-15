@@ -128,7 +128,7 @@
    progress entry above the green/red capacity bar.
    --------------------------------------------------------------------------- */
 
-.o_tl_total_row .o_tl_row_header {
+.o_tl_total_row .o_tl_row_header:has(.o_pe_total_line) {
     flex-direction: column;
     align-items: stretch;
     justify-content: center;
