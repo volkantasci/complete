@@ -1,0 +1,175 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Intervention form inheritance -->
+    <record id="field_service_slot_form_view" model="ir.ui.view">
+        <field name="name">planning.field.service.slot.form</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//header" position="inside">
+                <button class="btn-primary" groups="planning.group_planning_user"
+                        invisible="state != '2_published' and state != '1_draft'"
+                        name="action_sign_in" string="Start" type="object"/>
+                <button class="btn-primary" groups="planning.group_planning_user"
+                        invisible="state != '3_in_progress'"
+                        name="action_complete" string="Complete" type="object"/>
+                <button class="btn-secondary" groups="planning.group_field_service_allow_customer_report"
+                        invisible="state != '4_completed' or not show_sign_report"
+                        name="action_sign_report" string="Sign Report" type="object"/>
+                <button class="btn-secondary" groups="planning.group_field_service_allow_customer_report"
+                        invisible="not show_customer_preview"
+                        name="action_preview_worksheet" string="Customer Preview" type="object"/>
+                <button class="btn-secondary" groups="planning.group_field_service_allow_customer_report"
+                        invisible="state != '4_completed'"
+                        name="action_send_report" string="Send Report" type="object"/>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="statusbar_visible">1_draft,2_published,3_in_progress,4_completed</attribute>
+                <attribute name="widget">field_service_slot_status_bar</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button class="oe_stat_button" icon="oi-group" name="action_open_ratings"
+                        type="object" groups="planning.group_field_service_allow_customer_ratings"
+                        invisible="state != '4_completed' and state != '3_in_progress'">
+                    <field name="rating_last_value" widget="rating"/>
+                    <span class="o_stat_text">Rating</span>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="partner_id" placeholder="Select customer..."
+                       domain="[('company_id', 'in', [company_id, False])]"
+                       readonly="not can_edit"/>
+                <field name="partner_phone" placeholder="Phone" readonly="not can_edit"/>
+                <field name="partner_address" readonly="1" invisible="not partner_id"/>
+                <field name="priority" widget="priority" readonly="not can_edit"/>
+                <field name="break_time" widget="float_time"/>
+                <field name="partner_id" invisible="1"/>
+                <field name="show_customer_preview" invisible="1"/>
+                <field name="show_sign_report" invisible="1"/>
+                <field name="travel_time_in" widget="float_time" invisible="not travel_time_in"/>
+                <field name="travel_distance_in" invisible="not travel_distance_in"/>
+                <field name="travel_time_out" widget="float_time" invisible="not travel_time_out"/>
+                <field name="travel_distance_out" invisible="not travel_distance_out"/>
+                <field name="travel_times_up_to_date" invisible="1"/>
+                <field name="sequence" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="partner_details" string="Customer Details">
+                    <group>
+                        <group>
+                            <field name="partner_name" readonly="1"/>
+                            <field name="partner_street" readonly="1"/>
+                            <field name="partner_street2" readonly="1"/>
+                            <field name="partner_zip" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="partner_city" readonly="1"/>
+                            <field name="partner_state_id" readonly="1"/>
+                            <field name="partner_country_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+                <page name="signature" string="Signature"
+                      groups="planning.group_field_service_allow_customer_report">
+                    <group>
+                        <field name="worksheet_signed_by" readonly="1"/>
+                        <field name="worksheet_signature" widget="image" readonly="1"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Dialog form inheritance -->
+    <record id="field_service_slot_dialog_form_view" model="ir.ui.view">
+        <field name="name">planning.field.service.slot.dialog.form</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_dialog_form" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//sheet" position="inside">
+                <div class="d-flex gap-2 mb-2" invisible="state != '2_published' and state != '3_in_progress'">
+                    <button class="btn-primary" invisible="state != '2_published'" name="action_sign_in" string="Start" type="object"/>
+                    <button class="btn-primary" invisible="state != '3_in_progress'" name="action_complete" string="Complete" type="object"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- List view additions -->
+    <record id="field_service_slot_list_view" model="ir.ui.view">
+        <field name="name">planning.field.service.slot.list</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_list" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-success">state == '4_completed'</attribute>
+                <attribute name="decoration-warning">state == '3_in_progress'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='role_id']" position="before">
+                <field name="partner_id" optional="show"/>
+                <field name="priority" widget="priority" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Kanban view additions -->
+    <record id="field_service_slot_kanban_view" model="ir.ui.view">
+        <field name="name">planning.field.service.slot.kanban</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_kanban" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="partner_id"/>
+                <field name="partner_address"/>
+                <field name="priority"/>
+                <field name="partner_phone"/>
+            </xpath>
+            <xpath expr="//t[@t-name='card']/div" position="inside">
+                <div class="small text-body" t-if="record.partner_id.raw_value">
+                    <field name="partner_id"/>
+                </div>
+                <div class="small text-muted" t-if="record.partner_address.raw_value">
+                    <field name="partner_address"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Gantt view default display additions are kept minimal and attribute-free -->
+    <record id="field_service_slot_gantt_view" model="ir.ui.view">
+        <field name="name">planning.field.service.slot.gantt</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_gantt" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="js_class">planning_gantt</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search view additions -->
+    <record id="field_service_slot_search_view" model="ir.ui.view">
+        <field name="name">planning.field.service.slot.search</field>
+        <field name="model">planning.slot</field>
+        <field ref="planning.complete_planning_slot_search" name="inherit_id"/>
+        <field type="xml" name="arch">
+            <xpath expr="//search" position="inside">
+                <field name="partner_id"/>
+                <field name="partner_city"/>
+                <field name="priority"/>
+            </xpath>
+            <xpath expr="//filter[@name='published']" position="after">
+                <filter domain="[('state', '=', '3_in_progress')]" name="in_progress" string="In Progress"/>
+                <filter domain="[('state', '=', '4_completed')]" name="completed" string="Completed"/>
+                <filter domain="[('state', '!=', '1_draft')]" name="active_interventions" string="Active Interventions"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter context="{'group_by': 'partner_id'}" name="group_by_partner" string="Customer"/>
+                <filter context="{'group_by': 'priority'}" name="group_by_priority" string="Priority"/>
+                <filter context="{'group_by': 'partner_city'}" name="group_by_city" string="City"/>
+                <filter context="{'group_by': 'state'}" name="group_by_state" string="Status"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

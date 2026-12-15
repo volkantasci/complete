@@ -1,0 +1,121 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="worksheet_custom">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="slot" t-value="doc['slot']"/>
+                <t t-set="o" t-value="slot"/>
+                <t t-set="company" t-value="doc['company']"/>
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h2 class="mb-1">Field Service Report</h2>
+                                <div class="text-muted" t-out="doc['company'].name"/>
+                            </div>
+                            <div class="text-end">
+                                <div><strong>Report Date:</strong> <span t-out="doc['report_date']"/></div>
+                                <div t-if="slot.priority"><strong>Priority:</strong> <span t-out="slot.priority"/></div>
+                            </div>
+                        </div>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <h4>Technician</h4>
+                                <p class="mb-1" t-out="doc['technician_names'] or '-'"/>
+                            </div>
+                            <div class="col-6">
+                                <h4>Customer</h4>
+                                <p class="mb-1" t-out="doc['partner'].name or '-'"/>
+                                <p class="mb-1" t-out="doc['partner'].street or ''"/>
+                                <p class="mb-1" t-out="doc['partner'].city or ''"/>
+                                <p class="mb-1" t-out="doc['partner'].phone or ''"/>
+                            </div>
+                        </div>
+                        <t t-if="doc['note']">
+                            <div class="mb-3">
+                                <h4>Notes</h4>
+                                <p t-out="doc['note']"/>
+                            </div>
+                        </t>
+                        <t t-set="extra" t-value="doc.get('extra_sections') or {}"/>
+                        <t t-if="extra.get('worksheet_props')">
+                            <t t-call="worksheet.worksheet_template_properties_display">
+                                <t t-set="props_formatted" t-value="extra['worksheet_props']"/>
+                            </t>
+                        </t>
+                        <t t-if="extra.get('equipment_lines')">
+                            <div class="mt-3">
+                                <h4>Equipment</h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr><th>Product</th><th>Serial/Lot Number</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="extra['equipment_lines']" t-as="line">
+                                            <td t-out="line.get('product')"/>
+                                            <td t-out="line.get('lot')"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                        <t t-if="extra.get('sale_lines')">
+                            <div class="mt-3">
+                                <h4>Time &amp; Materials</h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Product</th>
+                                            <th class="text-end">Quantity</th>
+                                            <th t-if="not doc['hide_prices']" class="text-end">Unit Price</th>
+                                            <th t-if="not doc['hide_prices']" class="text-end">Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="extra['sale_lines']" t-as="line">
+                                            <td t-out="line.get('name')"/>
+                                            <td class="text-end" t-out="line.get('quantity')"/>
+                                            <td t-if="not doc['hide_prices']" class="text-end" t-out="line.get('price_unit')"/>
+                                            <td t-if="not doc['hide_prices']" class="text-end" t-out="line.get('subtotal')"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                        <t t-if="extra.get('timesheet_lines')">
+                            <div class="mt-3">
+                                <h4>Timesheets</h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr><th>Date</th><th>Technician</th><th>Description</th><th class="text-end">Time Spent</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="extra['timesheet_lines']" t-as="line">
+                                            <td t-out="line.get('date')"/>
+                                            <td t-out="line.get('employee')"/>
+                                            <td t-out="line.get('name')"/>
+                                            <td class="text-end" t-out="line.get('unit_amount')"/>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </t>
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <h4>Customer Signature</h4>
+                                <p t-if="slot.worksheet_signed_by">
+                                    <span t-out="slot.worksheet_signed_by"/>
+                                </p>
+                                <img t-if="slot.worksheet_signature"
+                                     t-att-src="image_data_uri(slot.worksheet_signature)"
+                                     style="max-height: 80px;" alt="Signature"/>
+                                <p t-else="" class="text-muted">Not signed</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
