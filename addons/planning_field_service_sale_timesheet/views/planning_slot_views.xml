@@ -8,7 +8,8 @@
         <field name="arch" type="xml">
             <xpath expr="//div[@name='button_box']" position="inside">
                 <field name="quotations_count" invisible="1"/>
-                <field name="intervention_effective_hours" invisible="1"/>
+                <field name="intervention_effective_hours" invisible="1"
+                    groups="hr_timesheet.group_hr_timesheet_user"/>
                 <field name="material_line_product_count" invisible="1"/>
                 <field name="under_warranty" invisible="1"/>
                 <button name="action_view_quotations" type="object" class="oe_stat_button"

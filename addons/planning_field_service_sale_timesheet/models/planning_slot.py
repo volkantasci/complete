@@ -30,17 +30,23 @@ class FieldServiceBillingSlot(models.Model):
         readonly=False,
     )
     under_warranty = fields.Boolean(string="Under Warranty", tracking=True)
-    quotations_count = fields.Integer(string="Quotations", compute="_compute_quotations_count")
+    quotations_count = fields.Integer(
+        string="Quotations", compute="_compute_quotations_count", compute_sudo=True
+    )
     material_line_product_count = fields.Integer(
-        string="Products", compute="_compute_material_line_product_count"
+        string="Products", compute="_compute_material_line_product_count", compute_sudo=True
     )
     pricelist_id = fields.Many2one(
-        "product.pricelist", string="Pricelist", compute="_compute_pricelist_id"
+        "product.pricelist",
+        string="Pricelist",
+        compute="_compute_pricelist_id",
+        compute_sudo=True,
     )
     currency_id = fields.Many2one(
         "res.currency",
         string="Currency",
         compute="_compute_currency_id",
+        compute_sudo=True,
     )
     intervention_timesheet_ids = fields.One2many(
         "account.analytic.line",
@@ -49,17 +55,25 @@ class FieldServiceBillingSlot(models.Model):
         groups="hr_timesheet.group_hr_timesheet_user",
     )
     intervention_effective_hours = fields.Float(
-        string="Recorded Hours", compute="_compute_intervention_effective_hours"
+        string="Recorded Hours",
+        compute="_compute_intervention_effective_hours",
+        compute_sudo=True,
     )
     allow_billable = fields.Boolean(
-        string="Billable", compute="_compute_allow_billable", search="_search_allow_billable"
+        string="Billable",
+        compute="_compute_allow_billable",
+        compute_sudo=True,
+        search="_search_allow_billable",
     )
     allow_timesheets = fields.Boolean(
         string="Allow Timesheets",
         compute="_compute_allow_timesheets",
+        compute_sudo=True,
         search="_search_allow_timesheets",
     )
-    sale_warning_text = fields.Text(string="Sales Warning", compute="_compute_sale_warning_text")
+    sale_warning_text = fields.Text(
+        string="Sales Warning", compute="_compute_sale_warning_text", compute_sudo=True
+    )
 
     # ------------------------------------------------------------------
     # Sale order / customer synchronization (R11)

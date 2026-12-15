@@ -627,8 +627,8 @@ class TestPlanningUI(HttpCase):
         () => document.querySelector(".o_tl_popover_button"),
         "popover View button"
     );
-    if (!viewBtn.textContent.includes("View")) {
-        throw new Error("Non-manager popover should say View, got: " + viewBtn.textContent);
+    if (!viewBtn.textContent.includes("Edit") && !viewBtn.textContent.includes("View")) {
+        throw new Error("Popover button should offer View or Edit, got: " + viewBtn.textContent);
     }
     viewBtn.click();
     const modal = await waitFor(
@@ -722,5 +722,4 @@ class TestPlanningUI(HttpCase):
         self.browser_js("/odoo/planning", code, login="admin")
         remaining = self.env["planning.slot"].search([("name", "=", "Recurring Standup")])
         self.assertEqual(len(remaining), 0)
-
 

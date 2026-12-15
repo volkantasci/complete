@@ -27,7 +27,7 @@ class FieldServiceStockSlot(models.Model):
         string="Is Planning Administrator", compute="_compute_is_planning_admin"
     )
     product_document_count = fields.Integer(
-        string="Documents", compute="_compute_product_document_count"
+        string="Documents", compute="_compute_product_document_count", compute_sudo=True
     )
 
     @api.depends("company_id", "partner_id")

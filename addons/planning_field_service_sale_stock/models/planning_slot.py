@@ -7,8 +7,12 @@ from odoo.exceptions import UserError
 class FieldServiceStockSlot(models.Model):
     _inherit = "planning.slot"
 
-    deliveries_total = fields.Integer(string="Deliveries", compute="_compute_deliveries")
-    deliveries_done = fields.Integer(string="Deliveries Done", compute="_compute_deliveries")
+    deliveries_total = fields.Integer(
+        string="Deliveries", compute="_compute_deliveries", compute_sudo=True
+    )
+    deliveries_done = fields.Integer(
+        string="Deliveries Done", compute="_compute_deliveries", compute_sudo=True
+    )
 
     def _get_fsm_pickings(self):
         self.ensure_one()

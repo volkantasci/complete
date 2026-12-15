@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import api, fields, models
 
 TEMPLATE_DOMAIN = (
     "[('res_model', '=', 'planning.slot'), "
@@ -19,3 +19,10 @@ class FieldServiceWorksheetShiftTemplate(models.Model):
         index=True,
         ondelete="set null",
     )
+
+    @api.depends("worksheet_template_id")
+    def _eval_template_company(self):
+        super()._eval_template_company()
+        for tpl in self:
+            if not tpl.company_id and tpl.worksheet_template_id:
+                tpl.company_id = tpl.worksheet_template_id.company_id
