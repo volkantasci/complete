@@ -1,12 +1,12 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 import { registry } from "@web/core/registry";
+import { user } from "@web/core/user";
 
 async function pushLiveLocation(env) {
     if (!navigator.geolocation) {
         return false;
     }
-    const user = env.services.user;
     const hasGroup = await user.hasGroup("planning.group_field_service_allow_geolocation");
     if (!hasGroup) {
         return false;
@@ -44,6 +44,7 @@ async function pushLiveLocation(env) {
 }
 
 export const fieldServiceGeolocationService = {
+    dependencies: ["orm"],
     start(env) {
         let timer = null;
         const tick = async () => {

@@ -1,0 +1,23 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: planning_field_service_sale_stock
+track: clean_room
+slice: 032-wave-d4-field-service
+spec_sha256: 87325a8f3dd10c35ab0d2ddf3853b85a924631f224e41e8945576e252aa39bc9
+ee_build: "20261106"
+implementer_sessions:
+  - session-f845c8fe-83c2-4ac9-a8d1-9bf741097f4c
+verifier_session: PENDING
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+audit_log_sha256: PENDING
+escape_test: "PENDING (isolation-check-20261107)"
+dates:
+  spec_approved: "2026-12-15"
+  implemented: "2026-12-15"
+  verified: "2026-12-15"
+approvals:
+  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; Wave D4 032-wave-d4-field-service D1-D4 decisions approved 2026-12-15; awaiting final merge checkpoint sign-off)"
+  - "verifier: PENDING"

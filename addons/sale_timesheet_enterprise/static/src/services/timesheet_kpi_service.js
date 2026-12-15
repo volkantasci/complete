@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { reactive } from "@odoo/owl";
+import { proxy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 
 function isoDate(d) {
@@ -15,7 +15,7 @@ function isoDate(d) {
 export const timesheetKpiService = {
     dependencies: ["orm"],
     async start(env, { orm }) {
-        const state = reactive({
+        const state = proxy({
             dateStart: "",
             dateStop: "",
             data: null,

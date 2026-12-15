@@ -41,7 +41,6 @@ export class PlanningFieldServiceMapController extends CompleteMapController {
 
     setup() {
         super.setup();
-        this.popover = PlanningFieldServiceMapPopover;
     }
 
     async onNavigateClick(record) {

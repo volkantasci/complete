@@ -18,3 +18,8 @@ Spec package: `032-wave-d4-field-service` (`model.md` 3.3). See [docs/module-aut
 ```
 make test MODULES=planning_field_service_worksheet
 ```
+
+## Screenshots
+
+![Worksheet templates](../../docs/assets/planning_field_service_worksheet/01-worksheet-templates-list.png)
+![Intervention worksheet tab](../../docs/assets/planning_field_service_worksheet/02-intervention-worksheet-tab.png)

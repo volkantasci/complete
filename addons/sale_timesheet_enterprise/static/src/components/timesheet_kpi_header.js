@@ -2,20 +2,20 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, t, useProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { TimesheetLeaderboardDialog } from "./timesheet_leaderboard_dialog";
 
 export class TimesheetKpi extends Component {
     static template = "sale_timesheet_enterprise.TimesheetKpi";
-    static props = {
-        dateStart: { type: String, optional: true },
-        dateStop: { type: String, optional: true },
-    };
+    props = useProps({
+        dateStart: t.string().optional(),
+        dateStop: t.string().optional(),
+    });
 
     setup() {
         this.kpiService = useService("timesheet_kpi");
-        this.state = useState(this.kpiService.state);
+        this.state = this.kpiService.state;
         onWillStart(async () => {
             await this.kpiService.refresh(this.props.dateStart, this.props.dateStop);
         });
@@ -35,15 +35,15 @@ export class TimesheetKpi extends Component {
 
 export class TimesheetLeaderboard extends Component {
     static template = "sale_timesheet_enterprise.TimesheetLeaderboard";
-    static props = {
-        dateStart: { type: String, optional: true },
-        dateStop: { type: String, optional: true },
-    };
+    props = useProps({
+        dateStart: t.string().optional(),
+        dateStop: t.string().optional(),
+    });
 
     setup() {
         this.dialog = useService("dialog");
         this.leaderboardService = useService("timesheet_leaderboard");
-        this.state = useState(this.leaderboardService.state);
+        this.state = this.leaderboardService.state;
         onWillStart(async () => {
             await this.leaderboardService.refresh(
                 this.props.dateStart,
@@ -74,14 +74,14 @@ export class TimesheetLeaderboard extends Component {
 export class TimesheetKpiLeaderboardHeader extends Component {
     static template = "sale_timesheet_enterprise.TimesheetKpiLeaderboardHeader";
     static components = { TimesheetKpi, TimesheetLeaderboard };
-    static props = {
-        dateStart: { type: String, optional: true },
-        dateStop: { type: String, optional: true },
-    };
+    props = useProps({
+        dateStart: t.string().optional(),
+        dateStop: t.string().optional(),
+    });
 
     setup() {
         this.kpiService = useService("timesheet_kpi");
-        this.state = useState(this.kpiService.state);
+        this.state = this.kpiService.state;
         onWillStart(async () => {
             await this.kpiService.refresh(this.props.dateStart, this.props.dateStop);
         });

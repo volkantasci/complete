@@ -682,6 +682,8 @@ class FieldServicePlanningSlot(models.Model):
     # ------------------------------------------------------------------
     # Gantt data hook: resource work locations on day scale
     # ------------------------------------------------------------------
+    @api.model
+    @api.readonly
     def get_gantt_data(
         self,
         domain,

@@ -35,8 +35,10 @@
             "planning_field_service/static/src/views/fields/field_service_status_bar/field_service_status_bar.xml",
             "planning_field_service/static/src/views/fields/field_service_status_bar/field_service_status_bar.js",
             "planning_field_service/static/src/services/geolocation_service.js",
-            "planning_field_service/static/src/views/map/field_service_map.js",
             "planning_field_service/static/src/views/patches/field_service_patches.js",
+        ],
+        "web.assets_backend_lazy": [
+            "planning_field_service/static/src/views/map/field_service_map.js",
         ],
     },
     "post_init_hook": "post_init_hook",

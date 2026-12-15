@@ -2,13 +2,16 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component } from "@odoo/owl";
+import { Component, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 
 export class HrEmployeeChat extends Component {
     static template = "sale_timesheet_enterprise.HrEmployeeChat";
-    static props = ["*"];
+    props = useProps({
+        record: t.object().optional(),
+        readonly: t.boolean().optional(),
+    });
 
     setup() {
         this.actionService = useService("action");

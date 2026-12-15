@@ -15,3 +15,7 @@ Clean-room AGPL-3.0-only Sales Timesheet Enterprise addon for Complete on Odoo 2
 - **Leaderboard Tips:** `hr.timesheet.tip` model with seeded motivational messages, list/form views, and menu entries under **Timesheets -> Configuration -> Billable Time**.
 - **Timesheet Analysis Measures:** `billing_target` and `billing_time_target` SQL columns added to `timesheets.analysis.report`.
 - **Settings:** Invoicing Policy, Billable Time Targets, and Leaderboard toggles under Timesheets Settings, with dynamic menu visibility.
+
+## Screenshots
+
+![My Timesheets](../../docs/assets/sale_timesheet_enterprise/01-my-timesheets.png)

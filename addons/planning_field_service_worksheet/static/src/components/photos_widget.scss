@@ -9,7 +9,7 @@
     justify-content: center;
 
     .o_fsm_photos_gallery_panel {
-        width: min(920px, 94vw);
+        width: 920px; max-width: 94vw;
         max-height: 88vh;
         overflow: auto;
         background-color: var(--o-view-background-color, #ffffff);

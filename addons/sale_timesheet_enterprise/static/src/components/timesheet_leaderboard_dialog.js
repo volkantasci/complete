@@ -2,21 +2,22 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onWillStart, useState } from "@odoo/owl";
+import { Component, onWillStart, t, useProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 
 export class TimesheetLeaderboardDialog extends Component {
     static template = "sale_timesheet_enterprise.TimesheetLeaderboardDialog";
-    static props = {
-        dateStart: { type: String, optional: true },
-        dateStop: { type: String, optional: true },
-        title: { type: String, optional: true },
-        close: { type: Function, optional: true },
-    };
+    props = useProps({
+        dateStart: t.string().optional(),
+        dateStop: t.string().optional(),
+        title: t.string().optional(),
+        close: t.function().optional(),
+        size: t.string().optional(),
+    });
 
     setup() {
         this.leaderboardService = useService("timesheet_leaderboard");
-        this.state = useState(this.leaderboardService.state);
+        this.state = this.leaderboardService.state;
         onWillStart(async () => {
             await this.leaderboardService.refresh(
                 this.props.dateStart,

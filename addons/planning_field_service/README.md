@@ -15,3 +15,14 @@ Core Planning-unified Field Service application for Complete.
 ## Usage
 
 Open Planning -> Maps or the intervention form to start and complete an intervention. Enable feature toggles in Planning -> Configuration -> Settings.
+
+## Screenshots
+
+![Planning schedule with Field Service interventions](../../docs/assets/planning_field_service/01-planning-schedule-gantt.png)
+![Maps by resource](../../docs/assets/planning_field_service/02-maps-by-resource.png)
+![Intervention form](../../docs/assets/planning_field_service/03-intervention-form-scheduled.png)
+![Intervention list](../../docs/assets/planning_field_service/04-intervention-list.png)
+![Intervention kanban](../../docs/assets/planning_field_service/05-intervention-kanban.png)
+![Planning settings](../../docs/assets/planning_field_service/06-planning-settings.png)
+![Intervention form dark](../../docs/assets/planning_field_service/07-intervention-form-dark.png)
+![Intervention form mobile](../../docs/assets/planning_field_service/08-intervention-form-mobile.png)
