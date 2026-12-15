@@ -49,7 +49,7 @@
                         </setting>
                         <setting id="allow_material_setting" string="Products" help="Let technicians add materials from a product catalog">
                             <field name="group_field_service_allow_material"/>
-                            <div class="mt-2" invisible="!group_field_service_allow_material or !group_field_service_allow_customer_report">
+                            <div class="mt-2" invisible="not group_field_service_allow_material or not group_field_service_allow_customer_report">
                                 <field name="group_field_service_hide_price"/> <span>Hide prices on customer report</span>
                             </div>
                         </setting>
