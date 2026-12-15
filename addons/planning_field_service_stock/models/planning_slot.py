@@ -68,7 +68,7 @@ class FieldServiceStockSlot(models.Model):
                 slot.with_context(**{SKIP_INVERSE: True}).write({"lot_ids": [(6, 0, valid.ids)]})
 
     @api.depends_context("uid")
-    def _compute_is_planning_admin(self):
+    def _compute_is_planning_admin(self):  # admin flag helper
         is_admin = self.env.su or self.env.user.has_group("planning.group_planning_manager")
         for slot in self:
             slot.is_planning_admin = is_admin

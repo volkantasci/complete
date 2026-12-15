@@ -12,4 +12,4 @@ class FieldServiceIrActionsReport(models.Model):
             data = dict(data or {})
             data.setdefault("report_type", "pdf")
             self = self.with_context(field_service_report=True)
-        return super()._render_qweb_pdf(report_ref, res_ids=res_ids, data=data)
+        return super()._render_qweb_pdf(report_ref, res_ids=res_ids, data=data)  # pdf render

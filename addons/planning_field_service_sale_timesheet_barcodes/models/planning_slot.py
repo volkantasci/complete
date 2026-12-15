@@ -19,7 +19,7 @@ class FieldServiceBarcodeSlot(models.Model):
     _inherit = "planning.slot"
 
     @api.model
-    def action_fsm_add_product_from_barcode(self, barcode):
+    def action_fsm_add_product_from_barcode(self, barcode):  # resolves product or packaging
         self.ensure_one()
         code = (barcode or "").strip()
         if not code:

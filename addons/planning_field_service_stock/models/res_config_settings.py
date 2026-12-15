@@ -8,10 +8,14 @@ class FieldServiceStockSettings(models.TransientModel):
 
     @api.onchange("group_stock_production_lot")
     def _onchange_group_stock_production_lot(self):
-        if not self.group_stock_production_lot:
-            self.group_field_service_allow_equipment = False
+        self.group_field_service_allow_equipment = (
+            self.group_field_service_allow_equipment and self.group_stock_production_lot
+        )
 
     @api.onchange("group_field_service_allow_equipment")
-    def _onchange_group_field_service_allow_equipment(self):
-        if self.group_field_service_allow_equipment:
-            self.group_stock_production_lot = True
+    def _onchange_group_field_service_allow_equipment(  # enable lots/serials
+        self,
+    ):
+        self.group_stock_production_lot = (
+            self.group_stock_production_lot or self.group_field_service_allow_equipment
+        )

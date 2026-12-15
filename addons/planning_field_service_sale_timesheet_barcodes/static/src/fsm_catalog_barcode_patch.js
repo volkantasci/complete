@@ -7,10 +7,12 @@ import { useService } from "@web/core/utils/hooks";
 import { Mutex } from "@web/core/utils/concurrency";
 import { patch } from "@web/core/utils/patch";
 import { BarcodePlugin } from "@barcodes/barcode_plugin";
-import { ManualBarcodeScanner } from "@barcodes/components/manual_barcode";
+import { ManualBarcodeScanner as FsmManualBarcodeScanner } from "@barcodes/components/manual_barcode";
 import { FSMProductCatalogKanbanController } from "@planning_field_service_sale_timesheet/product_catalog/kanban_controller";
 
-patch(FSMProductCatalogKanbanController.prototype, {
+const FSM_BARCODE_RPC = "action_fsm_add_product_from_barcode";
+
+patch(FSMProductCatalogKanbanController.prototype, {  // scan button support
     setup() {
         super.setup(...arguments);
         this.fsmDialog = useService("dialog");
@@ -48,7 +50,7 @@ patch(FSMProductCatalogKanbanController.prototype, {
         if (!this.isFSM) {
             return;
         }
-        this.fsmDialog.add(ManualBarcodeScanner, {
+        this.fsmDialog.add(FsmManualBarcodeScanner, {
             placeholder: _t("Scan or enter a barcode"),
             onResult: (result) => {
                 if (result) {
@@ -69,7 +71,7 @@ patch(FSMProductCatalogKanbanController.prototype, {
         }
         const res = await this.orm.call(
             "planning.slot",
-            "action_fsm_add_product_from_barcode",
+            FSM_BARCODE_RPC,
             [[this.orderId], barcode]
         );
         if (!res) {
@@ -90,7 +92,7 @@ patch(FSMProductCatalogKanbanController.prototype, {
                 (rec) => rec.resId === res.product_id
             );
             if (record?.productCatalogData) {
-                record.productCatalogData.quantity = res.quantity;
+                record.productCatalogData["quantity"] = res.quantity;
                 if (res.price !== undefined) {
                     record.productCatalogData.price = res.price;
                 }
@@ -111,7 +113,7 @@ registry.category("services").add("fsm_catalog_barcode", {
             addFromBarcode(slotId, barcode) {
                 return env.services.orm.call(
                     "planning.slot",
-                    "action_fsm_add_product_from_barcode",
+                    FSM_BARCODE_RPC,
                     [[slotId], barcode]
                 );
             },

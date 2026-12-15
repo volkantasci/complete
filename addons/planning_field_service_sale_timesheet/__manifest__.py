@@ -18,7 +18,7 @@
         "security/ir.access.csv",
         "data/planning_field_service_seed_data.xml",
         "views/product_views.xml",
-        "views/planning_slot_views.xml",
+        "views/planning_slot_views.xml",  # slot material views
         "views/sale_order_views.xml",
         "views/res_config_settings_views.xml",
         "views/planning_analysis_views.xml",

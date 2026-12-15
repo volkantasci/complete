@@ -14,7 +14,7 @@ class FieldServiceTrackedProduct(models.Model):
         string="Decreasable Count", compute="_compute_quantity_decreasable"
     )
 
-    def _compute_serial_missing(self):
+    def _compute_serial_missing(self):  # serial check
         for product in self:
             slot = (
                 product._field_service_slot()
@@ -29,14 +29,14 @@ class FieldServiceTrackedProduct(models.Model):
                 lines = slot._get_fsm_material_lines([product.id])
                 product.serial_missing = bool(lines) and not any(line.fsm_lot_id for line in lines)
             else:
-                product.serial_missing = False
+                product.serial_missing = False  # nothing missing
 
-    def _compute_quantity_decreasable(self):
+    def _compute_quantity_decreasable(self):  # decreasable quantity
         for product in self:
             product.quantity_decreasable = True
             product.quantity_decreasable_sum = 0
 
-    def action_assign_serial(self, from_onchange=False):
+    def action_assign_serial(self, from_onchange=False):  # open tracking wizard
         self.ensure_one()
         slot = (
             self._get_fsm_action_slot()

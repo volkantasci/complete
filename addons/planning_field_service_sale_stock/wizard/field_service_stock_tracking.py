@@ -4,7 +4,7 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 
-class FieldServiceStockTracking(models.TransientModel):
+class FieldServiceStockTracking(models.TransientModel):  # lot wizard
     _name = "field.service.stock.tracking"
     _description = "Track Stock"
 
@@ -30,7 +30,7 @@ class FieldServiceStockTracking(models.TransientModel):
     )
 
     @api.depends("planning_slot_id", "company_id")
-    def _compute_is_same_warehouse(self):
+    def _compute_is_same_warehouse(self):  # same warehouse flag
         for wizard in self:
             warehouse = wizard._get_target_warehouse()
             wizard.is_same_warehouse = bool(
@@ -85,7 +85,7 @@ class FieldServiceStockTracking(models.TransientModel):
         return {"type": "ir.actions.act_window_close"}
 
 
-class FieldServiceStockTrackingLine(models.TransientModel):
+class FieldServiceStockTrackingLine(models.TransientModel):  # wizard line
     _name = "field.service.stock.tracking.line"
     _description = "Track Stock Line"
 

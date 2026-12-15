@@ -6,7 +6,7 @@ from odoo.exceptions import ValidationError
 USER_RELATION = "planning_vehicle_warehouse_user_rel"
 
 
-class PlanningVehicleWarehouse(models.Model):
+class PlanningVehicleWarehouse(models.Model):  # vehicle mapping
     _name = "planning.vehicle.warehouse"
     _description = "Vehicle Warehouse Mapping"
     _rec_name = "warehouse_id"
@@ -56,7 +56,7 @@ class PlanningVehicleWarehouse(models.Model):
                 )
 
     @api.constrains("user_ids", "company_id")
-    def _check_unique_user_per_company(self):
+    def _check_unique_user_per_company(self):  # one per user
         for record in self:
             if not record.company_id or not record.user_ids:
                 continue

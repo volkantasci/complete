@@ -7,7 +7,7 @@ from odoo.fields import Domain
 class FieldServiceSaleWorksheetSlot(models.Model):
     _inherit = "planning.slot"
 
-    def _domain_worksheet_template_id(self):
+    def _domain_worksheet_template_id(self):  # resolves template from the sale line
         self.ensure_one()
         template = False
         sale_line = self.env.context.get("default_sale_line_id")
@@ -36,7 +36,9 @@ class FieldServiceSaleWorksheetSlot(models.Model):
                     res["worksheet_template_id"] = template.id
         return res
 
-    def _get_is_intervention_report_available_domain(self):
+    def _get_is_intervention_report_available_domain(
+        self,
+    ):
         worksheet_domain = self.env["planning.slot"]._get_worksheet_report_available_domain()
         return Domain.OR(
             [

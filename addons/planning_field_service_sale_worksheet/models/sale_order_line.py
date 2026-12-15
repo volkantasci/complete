@@ -6,7 +6,7 @@ from odoo import models
 class FieldServiceSaleWorksheetLine(models.Model):
     _inherit = "sale.order.line"
 
-    def _planning_slot_values(self):
+    def _planning_slot_values(self):  # carry worksheet template to new shifts
         values = super()._planning_slot_values()
         template = self.product_id.product_tmpl_id.with_company(
             self.company_id

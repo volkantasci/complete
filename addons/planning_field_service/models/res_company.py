@@ -7,8 +7,8 @@ class FieldServiceResCompany(models.Model):
     _inherit = "res.company"
 
     field_service_confirmation_email = fields.Boolean(string="Confirmation Email", default=True)
-    field_service_confirmation_mail_template_id = fields.Many2one(
-        comodel_name="mail.template",
+    field_service_confirmation_mail_template_id = fields.Many2one(  # confirmation template
+        "mail.template",
         string="Confirmation Email Template",
         ondelete="set null",
     )

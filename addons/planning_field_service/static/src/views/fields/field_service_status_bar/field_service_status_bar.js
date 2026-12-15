@@ -69,7 +69,7 @@ export class FieldServiceSlotStatusBarField extends Component {
 }
 
 export const fieldServiceSlotStatusBarField = {
-    component: FieldServiceSlotStatusBarField,
+    component: FieldServiceSlotStatusBarField,  // status bar widget
     supportedTypes: ["selection"],
 };
 

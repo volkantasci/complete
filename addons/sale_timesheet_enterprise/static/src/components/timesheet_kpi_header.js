@@ -6,8 +6,8 @@ import { Component, onWillStart, t, useProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 import { TimesheetLeaderboardDialog } from "./timesheet_leaderboard_dialog";
 
-export class TimesheetKpi extends Component {
-    static template = "sale_timesheet_enterprise.TimesheetKpi";
+export class TimesheetKpi extends Component {  // kpi stats widget
+    static template = "sale_timesheet_enterprise.TimesheetKpi"; // header template
     props = useProps({
         dateStart: t.string().optional(),
         dateStop: t.string().optional(),
@@ -33,8 +33,8 @@ export class TimesheetKpi extends Component {
     }
 }
 
-export class TimesheetLeaderboard extends Component {
-    static template = "sale_timesheet_enterprise.TimesheetLeaderboard";
+export class TimesheetLeaderboard extends Component {  // podium widget
+    static template = "sale_timesheet_enterprise.TimesheetLeaderboard"; // podium template
     props = useProps({
         dateStart: t.string().optional(),
         dateStop: t.string().optional(),
@@ -62,7 +62,7 @@ export class TimesheetLeaderboard extends Component {
     }
 
     openDialog() {
-        this.dialog.add(TimesheetLeaderboardDialog, {
+        this.dialog.add(TimesheetLeaderboardDialog, {  // full ranking modal
             dateStart: this.props.dateStart,
             dateStop: this.props.dateStop,
             title: "Billable Time Leaderboard",
@@ -71,9 +71,9 @@ export class TimesheetLeaderboard extends Component {
     }
 }
 
-export class TimesheetKpiLeaderboardHeader extends Component {
-    static template = "sale_timesheet_enterprise.TimesheetKpiLeaderboardHeader";
-    static components = { TimesheetKpi, TimesheetLeaderboard };
+export class TimesheetKpiLeaderboardHeader extends Component {  // header wrapper
+    static template = "sale_timesheet_enterprise.TimesheetKpiLeaderboardHeader"; // wrapper template
+    static components = { TimesheetKpi, TimesheetLeaderboard }; // child widgets
     props = useProps({
         dateStart: t.string().optional(),
         dateStop: t.string().optional(),

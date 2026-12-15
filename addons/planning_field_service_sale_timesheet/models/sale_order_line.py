@@ -7,30 +7,30 @@ from odoo.tools import float_round
 class FieldServiceSaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
-    planning_slot_id = fields.Many2one(
+    planning_slot_id = fields.Many2one(  # extra intervention link
         "planning.slot",
         string="Intervention",
         index="btree_not_null",
         ondelete="set null",
         check_company=True,
     )
-    delivered_price_subtotal = fields.Monetary(
+    delivered_price_subtotal = fields.Monetary(  # delivered subtotal
         string="Delivered Subtotal",
         currency_field="currency_id",
         compute="_compute_delivered_amount",
     )
-    delivered_price_total = fields.Monetary(
+    delivered_price_total = fields.Monetary(  # delivered total
         string="Delivered Total",
         currency_field="currency_id",
         compute="_compute_delivered_amount",
     )
-    delivered_price_tax = fields.Float(
+    delivered_price_tax = fields.Float(  # delivered tax
         string="Delivered Tax",
         compute="_compute_delivered_amount",
     )
 
     @api.depends("qty_delivered", "price_unit", "price_tax", "product_uom_qty", "currency_id")
-    def _compute_delivered_amount(self):
+    def _compute_delivered_amount(self):  # delivered amounts
         for line in self:
             delivered = line.qty_delivered or 0.0
             subtotal = float_round(
@@ -45,7 +45,7 @@ class FieldServiceSaleOrderLine(models.Model):
             )
             line.delivered_price_total = line.delivered_price_subtotal + line.delivered_price_tax
 
-    def _should_reset_under_warranty(self):
+    def _should_reset_under_warranty(self):  # warranty check
         self.ensure_one()
         if self.planning_slot_id and self.planning_slot_id.under_warranty:
             return True
@@ -69,7 +69,7 @@ class FieldServiceSaleOrderLine(models.Model):
             return False
         return True
 
-    def _planning_slot_values(self):
+    def _planning_slot_values(self):  # shift defaults
         values = super()._planning_slot_values()
         values.setdefault("partner_id", self.order_id.partner_id.id or False)
         return values

@@ -109,8 +109,12 @@ export class PlanningSlotPhotosWidget extends Component {
     }
 }
 
-export const planningSlotPhotosWidget = {
-    component: PlanningSlotPhotosWidget,
-};
+export const planningSlotPhotosWidget =
+    // registered view widget for intervention photos
+    {
+        component: PlanningSlotPhotosWidget, // slot photos widget
+    };
 
-registry.category("view_widgets").add("planning_slot_photos_widget", planningSlotPhotosWidget);
+registry
+    .category("view_widgets")
+    .add("planning_slot_photos_widget", planningSlotPhotosWidget);

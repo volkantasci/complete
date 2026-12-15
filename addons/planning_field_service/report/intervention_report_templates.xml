@@ -1,7 +1,8 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <template id="worksheet_custom">
+    <!-- intervention report body -->
+    <template id="worksheet_custom" >
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="doc">
                 <t t-set="slot" t-value="doc['slot']"/>

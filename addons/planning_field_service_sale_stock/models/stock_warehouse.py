@@ -6,7 +6,7 @@ from odoo import fields, models
 class VehicleStockWarehouse(models.Model):
     _inherit = "stock.warehouse"
 
-    vehicle_mapping_ids = fields.One2many(
+    vehicle_mapping_ids = fields.One2many(  # vehicle mappings
         "planning.vehicle.warehouse",
         "warehouse_id",
         string="Vehicle Mappings",

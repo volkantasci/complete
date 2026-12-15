@@ -5,9 +5,9 @@ import random
 from odoo import api, fields, models
 
 
-class HrTimesheetTip(models.Model):
+class HrTimesheetTip(models.Model):  # tip model
     _name = "hr.timesheet.tip"
-    _description = "Timesheets Leaderboard Tip"
+    _description = "Timesheets Leaderboard Tip"  # model label
     _order = "id asc"
 
     name = fields.Char(string="Tip", required=True, translate=True)

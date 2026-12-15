@@ -13,7 +13,7 @@ class FieldServiceResUsers(models.Model):
             return employee.resource_id
         return self.resource_ids[:1]
 
-    def update_resource_live_location(self, latitude, longitude):
+    def update_resource_live_location(self, latitude, longitude):  # rpc gps push
         self.ensure_one()
         if not self.has_group("planning.group_field_service_allow_geolocation"):
             return False
@@ -34,7 +34,7 @@ class FieldServiceResUsers(models.Model):
         )
         return True
 
-    def should_erase_live_location(self):
+    def should_erase_live_location(self):  # cleanup check
         self.ensure_one()
         resource = self._field_service_resource()
         if not resource:
@@ -53,7 +53,7 @@ class FieldServiceResUsers(models.Model):
         )
         return active == 0
 
-    def erase_resource_live_location(self):
+    def erase_resource_live_location(self):  # clear gps
         for user in self:
             resource = user._field_service_resource()
             if resource:

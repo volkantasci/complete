@@ -4,14 +4,16 @@ from odoo import fields, models, tools
 from odoo.exceptions import AccessError
 
 
-class EditBillableTimeTarget(models.Model):
-    _name = "edit.billable.time.target"
+class EditBillableTimeTarget(models.Model):  # sql view model
+    _name = "edit.billable.time.target"  # view model
     _description = "Edit Billable Time Target"
     _auto = False
     _order = "name asc"
     _rec_name = "name"
 
-    employee_id = fields.Many2one("hr.employee", string="Employee", readonly=True)
+    employee_id = fields.Many2one(
+        "hr.employee", string="Employee", readonly=True
+    )
     name = fields.Char(string="Name", readonly=True)
     resource_calendar_id = fields.Many2one(
         "resource.calendar", string="Working Hours", readonly=True
@@ -20,8 +22,8 @@ class EditBillableTimeTarget(models.Model):
     department_id = fields.Many2one("hr.department", string="Department", readonly=True)
     job_id = fields.Many2one("hr.job", string="Job Position", readonly=True)
     parent_id = fields.Many2one("hr.employee", string="Manager", readonly=True)
-    timesheet_manager_id = fields.Many2one(
-        "res.users", string="Timesheet Approver", readonly=True
+    timesheet_manager_id = fields.Many2one("res.users",
+        string="Timesheet Approver", readonly=True
     )
     work_email = fields.Char(string="Work Email", readonly=True)
     work_phone = fields.Char(string="Work Phone", readonly=True)
@@ -38,7 +40,7 @@ class EditBillableTimeTarget(models.Model):
         tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(
             f"""
-            CREATE OR REPLACE VIEW {self._table} AS (
+            CREATE OR REPLACE VIEW {self._table} AS (  -- employee target columns
                 SELECT
                     e.id AS id,
                     e.id AS employee_id,
@@ -55,7 +57,7 @@ class EditBillableTimeTarget(models.Model):
                     e.timesheet_manager_id AS timesheet_manager_id,
                     e.billable_time_target AS billable_time_target
                 FROM hr_employee e
-                LEFT JOIN hr_version v ON v.id = e.current_version_id
+                LEFT JOIN hr_version v ON v.id = e.current_version_id  -- version data
             )
             """
         )

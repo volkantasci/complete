@@ -6,7 +6,7 @@ from odoo import api, fields, models
 class FieldServiceQuotationOrder(models.Model):
     _inherit = "sale.order"
 
-    planning_slot_id = fields.Many2one(
+    planning_slot_id = fields.Many2one(  # linked shift
         "planning.slot",
         string="Intervention",
         index="btree_not_null",
@@ -25,7 +25,7 @@ class FieldServiceQuotationOrder(models.Model):
         return slots.exists()
 
     @api.depends("planning_slot_id", "order_line.planning_slot_id")
-    def _compute_intervention_count(self):
+    def _compute_intervention_count(self):  # link counts
         for order in self:
             slots = order._get_linked_interventions()
             order.intervention_count = len(slots)
@@ -35,7 +35,7 @@ class FieldServiceQuotationOrder(models.Model):
 
     @api.readonly
     def action_add_from_catalog(self):
-        return super().action_add_from_catalog()
+        return super().action_add_from_catalog()  # catalog add
 
     def _show_prices(self):
         return True
@@ -57,7 +57,7 @@ class FieldServiceQuotationOrder(models.Model):
     def _compute_invoice_status(self):
         return super()._compute_invoice_status()
 
-    def action_view_interventions(self):
+    def action_view_interventions(self):  # open linked shifts
         self.ensure_one()
         slots = self._get_linked_interventions()
         action = {

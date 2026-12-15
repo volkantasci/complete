@@ -16,14 +16,14 @@ class ResConfigSettings(models.TransientModel):
         config_parameter="sale.invoiced_timesheet",
         help="Choose whether all recorded timesheets or only validated timesheets are invoiced.",
     )
-    timesheet_show_rates = fields.Boolean(
-        string="Billable Time Targets",
-        related="company_id.timesheet_show_rates",
+    timesheet_show_rates = fields.Boolean(  # targets toggle
+        string="Billable Time Targets",  # label
+        related="company_id.timesheet_show_rates",  # company toggle
         readonly=False,
     )
-    timesheet_show_leaderboard = fields.Boolean(
-        string="Billable Time Leaderboard",
-        related="company_id.timesheet_show_leaderboard",
+    timesheet_show_leaderboard = fields.Boolean(  # leaderboard toggle
+        string="Billable Time Leaderboard",  # label
+        related="company_id.timesheet_show_leaderboard",  # company toggle
         readonly=False,
     )
 

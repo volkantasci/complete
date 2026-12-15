@@ -5,8 +5,8 @@
 import { Component, onWillStart, t, useProps } from "@odoo/owl";
 import { useService } from "@web/core/utils/hooks";
 
-export class TimesheetLeaderboardDialog extends Component {
-    static template = "sale_timesheet_enterprise.TimesheetLeaderboardDialog";
+export class TimesheetLeaderboardDialog extends Component {  // ranking dialog
+    static template = "sale_timesheet_enterprise.TimesheetLeaderboardDialog"; // dialog template
     props = useProps({
         dateStart: t.string().optional(),
         dateStop: t.string().optional(),

@@ -1,8 +1,9 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="mail_template_data_intervention_details" model="mail.template">
-        <field name="name">Field Service: Shift Scheduled</field>
+    <record model="mail.template" id="mail_template_data_intervention_details">
+        <!-- confirmation -->
+        <field name="name" type="char">Field Service: Shift Scheduled</field>
         <field ref="planning.model_planning_slot" name="model_id"/>
         <field name="subject">{{ object.company_id.name }}: Intervention scheduled - {{ object.display_name }}</field>
         <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted or '') }}</field>

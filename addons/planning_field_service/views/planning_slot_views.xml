@@ -4,9 +4,9 @@
     <!-- Intervention form inheritance -->
     <record id="field_service_slot_form_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.form</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button class="btn-primary" groups="planning.group_planning_user"
                         invisible="state != '2_published' and state != '1_draft'"
@@ -26,7 +26,7 @@
             </xpath>
             <xpath expr="//header/field[@name='state']" position="attributes">
                 <attribute name="statusbar_visible">1_draft,2_published,3_in_progress,4_completed</attribute>
-                <attribute name="widget">field_service_slot_status_bar</attribute>
+                <attribute name="widget">field_service_slot_status_bar</attribute >
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
                 <button class="oe_stat_button" icon="oi-group" name="action_open_ratings"
@@ -36,7 +36,7 @@
                     <span class="o_stat_text">Rating</span>
                 </button>
             </xpath>
-            <xpath expr="//field[@name='role_id']" position="after">
+            <xpath position="after" expr="//field[@name='role_id']">
                 <field name="partner_id" placeholder="Select customer..."
                        domain="[('company_id', 'in', [company_id, False])]"
                        readonly="not can_edit"/>
@@ -51,7 +51,7 @@
                 <field name="travel_distance_in" invisible="not travel_distance_in"/>
                 <field name="travel_time_out" widget="float_time" invisible="not travel_time_out"/>
                 <field name="travel_distance_out" invisible="not travel_distance_out"/>
-                <field name="travel_times_up_to_date" invisible="1"/>
+                <field name="travel_times_up_to_date" invisible="1" />
                 <field name="sequence" invisible="1"/>
             </xpath>
             <xpath expr="//notebook" position="inside">
@@ -84,9 +84,9 @@
     <!-- Dialog form inheritance -->
     <record id="field_service_slot_dialog_form_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.dialog.form</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_dialog_form" name="inherit_id"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
                 <div class="d-flex gap-2 mb-2" invisible="state != '2_published' and state != '3_in_progress'">
                     <button class="btn-primary" invisible="state != '2_published'" name="action_sign_in" string="Start" type="object"/>
@@ -99,11 +99,11 @@
     <!-- List view additions -->
     <record id="field_service_slot_list_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.list</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_list" name="inherit_id"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath expr="//list" position="attributes">
-                <attribute name="decoration-success">state == '4_completed'</attribute>
+                <attribute name="decoration-success">state == '4_completed'</attribute >
                 <attribute name="decoration-warning">state == '3_in_progress'</attribute>
             </xpath>
             <xpath expr="//field[@name='role_id']" position="before">
@@ -116,9 +116,9 @@
     <!-- Kanban view additions -->
     <record id="field_service_slot_kanban_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.kanban</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_kanban" name="inherit_id"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath expr="//field[@name='name']" position="after">
                 <field name="partner_id"/>
                 <field name="partner_address"/>
@@ -139,10 +139,10 @@
     <!-- Gantt view default display additions are kept minimal and attribute-free -->
     <record id="field_service_slot_gantt_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.gantt</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_gantt" name="inherit_id"/>
-        <field type="xml" name="arch">
-            <xpath expr="//gantt" position="attributes">
+        <field name="arch" type="xml">
+            <xpath position="attributes" expr="//gantt">
                 <attribute name="js_class">planning_gantt</attribute>
             </xpath>
         </field>
@@ -151,9 +151,9 @@
     <!-- Search view additions -->
     <record id="field_service_slot_search_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.search</field>
-        <field name="model">planning.slot</field>
+        <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_search" name="inherit_id"/>
-        <field type="xml" name="arch">
+        <field name="arch" type="xml">
             <xpath expr="//search" position="inside">
                 <field name="partner_id"/>
                 <field name="partner_city"/>

@@ -6,17 +6,17 @@ from odoo import api, fields, models
 class ResCompany(models.Model):
     _inherit = "res.company"
 
-    timesheet_show_rates = fields.Boolean(
-        string="Billable Time Targets",
+    timesheet_show_rates = fields.Boolean(  # targets toggle
+        string="Billable Time Targets",  # label
         help="Enable monthly billable time targets and rate indicators on timesheets.",
     )
-    timesheet_show_leaderboard = fields.Boolean(
-        string="Billable Time Leaderboard",
+    timesheet_show_leaderboard = fields.Boolean(  # leaderboard toggle
+        string="Billable Time Leaderboard",  # label
         help="Show the billable hours leaderboard on My Timesheets.",
     )
 
     @api.model
-    def _get_leaderboard_data(self, period_start, period_end):
+    def _get_leaderboard_data(self, period_start, period_end):  # ranking rows
         start = fields.Date.to_date(period_start)
         stop = fields.Date.to_date(period_end)
         employees = self.env["hr.employee"].sudo().search(
@@ -55,7 +55,7 @@ class ResCompany(models.Model):
         return ranking
 
     @api.model
-    def get_timesheet_ranking_data(self, period_start, period_end, fetch_tip=False):
+    def get_timesheet_ranking_data(self, period_start, period_end, fetch_tip=False):  # wire payload
         ranking = self._get_leaderboard_data(period_start, period_end)
         data = {
             "ranking": ranking[:3],

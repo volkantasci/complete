@@ -11,8 +11,8 @@ TEMPLATE_DOMAIN = (
 class FieldServiceWorksheetShiftTemplate(models.Model):
     _inherit = "planning.slot.template"
 
-    worksheet_template_id = fields.Many2one(
-        "worksheet.template",
+    worksheet_template_id = fields.Many2one(  # shift template worksheet
+        comodel_name="worksheet.template",
         string="Worksheet Template",
         domain=TEMPLATE_DOMAIN,
         check_company=True,

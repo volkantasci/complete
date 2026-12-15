@@ -20,7 +20,7 @@
             </xpath>
             <xpath expr="//group[@name='main_group']" position="inside">
                 <field name="delivery_date" invisible="not is_delivery_date_visible"
-                    groups="planning.group_field_service_allow_equipment"/>
+                    context="{}" groups="planning.group_field_service_allow_equipment"/>
             </xpath>
         </field>
     </record>

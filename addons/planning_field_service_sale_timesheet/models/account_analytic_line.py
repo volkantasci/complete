@@ -6,7 +6,7 @@ from odoo import _, api, fields, models
 class FieldServiceTimesheetLine(models.Model):
     _inherit = "account.analytic.line"
 
-    planning_slot_id = fields.Many2one(
+    planning_slot_id = fields.Many2one(  # timesheet shift link
         "planning.slot",
         string="Intervention",
         index="btree_not_null",
@@ -14,7 +14,7 @@ class FieldServiceTimesheetLine(models.Model):
         check_company=True,
     )
 
-    def action_view_field_service_intervention(self):
+    def action_view_field_service_intervention(self):  # open intervention
         self.ensure_one()
         slot = self.planning_slot_id
         if not slot:

@@ -6,7 +6,7 @@ import { Component, t, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 
-export class HrEmployeeChat extends Component {
+export class HrEmployeeChat extends Component {  // chat button widget
     static template = "sale_timesheet_enterprise.HrEmployeeChat";
     props = useProps({
         record: t.object().optional(),

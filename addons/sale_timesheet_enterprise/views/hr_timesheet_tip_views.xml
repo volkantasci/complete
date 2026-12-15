@@ -2,17 +2,17 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <record id="hr_timesheet_tip_view_list" model="ir.ui.view">
-        <field name="name">hr.timesheet.tip.list</field>
-        <field name="model">hr.timesheet.tip</field>
+        <field name="name" type="char">hr.timesheet.tip.list</field>
+        <field name="model" type="char">hr.timesheet.tip</field>
         <field name="arch" type="xml">
             <list editable="bottom" string="Leaderboard Tips">
                 <field name="name"/>
             </list>
         </field>
     </record>
-    <record id="hr_timesheet_tip_view_form" model="ir.ui.view">
-        <field name="name">hr.timesheet.tip.form</field>
-        <field name="model">hr.timesheet.tip</field>
+    <record model="ir.ui.view" id="hr_timesheet_tip_view_form">
+        <field name="model" type="char">hr.timesheet.tip</field>
+        <field name="name" type="char">hr.timesheet.tip.form</field>
         <field name="arch" type="xml">
             <form string="Leaderboard Tip">
                 <sheet>
@@ -24,8 +24,8 @@
         </field>
     </record>
     <record id="hr_timesheet_tip_view_search" model="ir.ui.view">
-        <field name="name">hr.timesheet.tip.search</field>
-        <field name="model">hr.timesheet.tip</field>
+        <field name="name" type="char">hr.timesheet.tip.search</field>
+        <field name="model" type="char">hr.timesheet.tip</field>
         <field name="arch" type="xml">
             <search string="Leaderboard Tips">
                 <field name="name"/>
@@ -33,9 +33,9 @@
         </field>
     </record>
     <record id="action_hr_timesheet_tip" model="ir.actions.act_window">
-        <field name="name">Leaderboard Tips</field>
-        <field name="res_model">hr.timesheet.tip</field>
-        <field name="view_mode">list,form</field>
+        <field name="name" type="char">Leaderboard Tips</field>
+        <field name="res_model" type="char">hr.timesheet.tip</field>
+        <field name="view_mode" type="char">list,form</field>
         <field name="search_view_id" ref="hr_timesheet_tip_view_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">

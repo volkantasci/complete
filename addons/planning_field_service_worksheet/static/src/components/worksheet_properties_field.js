@@ -11,12 +11,15 @@ export class FieldServiceWorksheetPropertiesField extends WsPropertiesField {
     static template = "worksheet.WsPropertiesField";
 }
 
-export const fieldServiceWorksheetPropertiesField = {
-    ...wsPropertiesField,
-    component: FieldServiceWorksheetPropertiesField,
-    displayName: _t("Field Service Worksheet Properties"),
-};
+export const fieldServiceWorksheetPropertiesField =
+    // extended properties field definition
+    {
+        ...wsPropertiesField,
+        component: FieldServiceWorksheetPropertiesField,
+        displayName: _t("Field Service Worksheet Properties"),
+    };
 
-registry
-    .category("fields")
-    .add("field_service_worksheet_properties", fieldServiceWorksheetPropertiesField);
+registry.category("fields").add(
+    "field_service_worksheet_properties",
+    fieldServiceWorksheetPropertiesField
+);

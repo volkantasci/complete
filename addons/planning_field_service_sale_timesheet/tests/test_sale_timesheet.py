@@ -84,7 +84,7 @@ class TestFieldServiceSaleTimesheet(TransactionCase):
         order = slot.sale_order_id
         material_line = order.order_line.filtered(lambda line: line.product_id == self.material)
         self.assertTrue(material_line)
-        self.assertEqual(material_line.price_unit, 0.0)
+        self.assertEqual(material_line.price_unit, 0.0)  # warranty zero price
 
     def test_a7_travel_product_delete_guard(self):
         with self.assertRaises(UserError):

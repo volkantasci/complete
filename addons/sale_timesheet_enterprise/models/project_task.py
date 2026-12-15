@@ -39,7 +39,7 @@ class ProjectTask(models.Model):
         "portal_timesheet_ids.unit_amount",
         "child_ids.portal_timesheet_ids.unit_amount",
     )
-    def _compute_project_sharing_timesheets(self):
+    def _compute_project_sharing_timesheets(self):  # portal hours
         per_task = defaultdict(float)
         lines = self.env["account.analytic.line"].sudo()
         timesheet_ids = self.portal_timesheet_ids

@@ -12,7 +12,7 @@ function isoDate(d) {
     return `${y}-${m}-${day}`;
 }
 
-export const timesheetLeaderboardService = {
+export const timesheetLeaderboardService = {  // leaderboard data service
     dependencies: ["orm"],
     async start(env, { orm }) {
         const state = proxy({
@@ -50,4 +50,4 @@ export const timesheetLeaderboardService = {
     },
 };
 
-registry.category("services").add("timesheet_leaderboard", timesheetLeaderboardService);
+registry.category("services").add("timesheet_leaderboard", timesheetLeaderboardService);  // register leaderboard

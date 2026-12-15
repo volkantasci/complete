@@ -4,7 +4,7 @@ from odoo.addons.product.controllers.catalog import ProductCatalogController
 from odoo.http import request, route
 
 
-class CatalogControllerFieldService(ProductCatalogController):
+class CatalogControllerFieldService(ProductCatalogController):  # fsm catalog route
     def _get_fsm_slot(self, order_id):
         if not order_id:
             return request.env["planning.slot"]
@@ -40,9 +40,8 @@ class CatalogControllerFieldService(ProductCatalogController):
                     "warning": product.sale_line_warn_msg or False,
                 }
             return result
-        return super().product_catalog_get_order_lines_info(
-            res_model, order_id, product_ids, **kwargs
-        )
+        return super().product_catalog_get_order_lines_info(res_model, order_id,
+            product_ids, **kwargs)
 
     @route()
     def product_catalog_update_order_line_info(
@@ -68,6 +67,5 @@ class CatalogControllerFieldService(ProductCatalogController):
                     else False
                 )
             return res
-        return super().product_catalog_update_order_line_info(
-            res_model, order_id, product_id, quantity=quantity, uom_id=uom_id, **kwargs
-        )
+        return super().product_catalog_update_order_line_info(res_model, order_id,
+            product_id, quantity=quantity, uom_id=uom_id, **kwargs)

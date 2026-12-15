@@ -8,7 +8,7 @@
         <field name="mode">primary</field>
         <field name="arch" type="xml">
             <xpath expr="//kanban" position="attributes">
-                <attribute name="js_class">field_service_product_kanban</attribute>
+                <attribute name="js_class">field_service_product_kanban</attribute >
             </xpath>
         </field>
     </record>
@@ -18,9 +18,9 @@
         <field name="res_model">product.product</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="view_id" ref="field_service_product_catalog_kanban_view"/>
-        <field name="domain">[('sale_ok', '=', True)]</field>
+        <field name="domain" type="char">[('sale_ok', '=', True)]</field>
         <field name="context">{'search_default_sale': 1}</field>
-        <field name="path">field-service-products</field>
+        <field name="path" type="char">field-service-products</field>
     </record>
 
     <menuitem id="fsm_products_menu_action" name="Products"

@@ -21,7 +21,7 @@
                     string="Worksheet"/>
             </field>
             <xpath expr="//notebook" position="inside">
-                <page name="worksheet" string="Worksheet" invisible="not worksheet_template_id">
+                <page name="worksheet" invisible="not worksheet_template_id" string="Worksheet">
                     <field name="has_studio_worksheet_fields" invisible="1"/>
                     <div class="o_fsm_worksheet_header d-flex align-items-center gap-2 mb-2" invisible="not worksheet_template_id">
                         <span class="text-muted small">Worksheet:</span>

@@ -15,7 +15,7 @@ REPORT_GROUP_XMLID = "planning.group_field_service_allow_customer_report"
 class FieldServiceWorksheetSlot(models.Model):
     _inherit = "planning.slot"
 
-    worksheet_template_id = fields.Many2one(
+    worksheet_template_id = fields.Many2one(  # slot worksheet
         "worksheet.template",
         string="Worksheet",
         domain=TEMPLATE_DOMAIN,
@@ -49,13 +49,13 @@ class FieldServiceWorksheetSlot(models.Model):
         )
 
     @api.depends("worksheet_template_id")
-    def _compute_has_studio_worksheet_fields(self):
+    def _compute_has_studio_worksheet_fields(self):  # studio fields marker
         for slot in self:
             slot.has_studio_worksheet_fields = bool(
                 slot.worksheet_template_id.sudo().worksheet_properties_definition
             )
 
-    def _get_props_formatted(self, readonly=False):
+    def _get_props_formatted(self, readonly=False):  # formatted props
         self.ensure_one()
         tpl = self.worksheet_template_id
         return tpl._read_formatted_properties(self) if tpl else []
@@ -68,15 +68,15 @@ class FieldServiceWorksheetSlot(models.Model):
             "res.groups"
         ]._is_feature_enabled(REPORT_GROUP_XMLID)
 
-    def _is_intervention_report_available(self):
+    def _is_intervention_report_available(self):  # report gating
         self.ensure_one()
         if not self._customer_report_enabled():
             return False
-        if self.worksheet_template_id:
+        if self.worksheet_template_id:  # explicit template
             return True
         return super()._is_intervention_report_available()
 
-    def _get_is_intervention_report_available_domain(self):
+    def _get_is_intervention_report_available_domain(self):  # domain gate
         domain = super()._get_is_intervention_report_available_domain()
         if domain == [("id", "=", 0)]:
             return domain
@@ -91,7 +91,7 @@ class FieldServiceWorksheetSlot(models.Model):
             values["worksheet_template_id"] = tpl.id
         return values
 
-    def _prepare_template_values(self):
+    def _prepare_template_values(self):  # template copy values
         values = {}
         if hasattr(super(), "_prepare_template_values"):
             values = super()._prepare_template_values()
@@ -120,8 +120,9 @@ class FieldServiceWorksheetSlot(models.Model):
     def create(self, vals_list):
         slots = super().create(vals_list)
         for slot in slots.filtered(lambda s: s.template_id and not s.worksheet_template_id):
-            values = slot._prepare_template_values()
+            values = slot._prepare_template_values()  # copy from template
             if values.get("worksheet_template_id"):
+                # only when set
                 slot.write(values)
         return slots
 
@@ -130,7 +131,8 @@ class FieldServiceWorksheetSlot(models.Model):
             return super().write(vals)
         res = super().write(vals)
         for slot in self.filtered(lambda s: s.template_id and not s.worksheet_template_id):
-            values = slot._prepare_template_values()
+            values = slot._prepare_template_values()  # copy from template
             if values.get("worksheet_template_id"):
+                # only when set
                 slot.write(values)
         return res

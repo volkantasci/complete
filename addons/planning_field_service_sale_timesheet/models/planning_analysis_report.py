@@ -13,7 +13,7 @@ def _fsm_column_exists(env, table, column):
 
 
 class FieldServiceBillingAnalysis(models.Model):
-    _inherit = "planning.analysis.report"
+    _inherit = "planning.analysis.report"  # warranty column
 
     under_warranty = fields.Boolean(string="Under Warranty", readonly=True)
 

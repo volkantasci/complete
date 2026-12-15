@@ -4,8 +4,8 @@
     <!-- Map view (inherit existing slot search/actions) -->
     <record id="field_service_slot_map_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.map</field>
-        <field name="model">planning.slot</field>
-        <field type="xml" name="arch">
+        <field name="model" type="char">planning.slot</field>
+        <field name="arch" type="xml">
             <map js_class="planning_field_service_map" res_partner="partner_id"
                  string="Interventions" default_group_by="resource_ids"
                  panel_title="Interventions" limit="200">
@@ -13,7 +13,7 @@
                 <field name="resource_ids"/>
                 <field name="state"/>
                 <field name="priority"/>
-                <field name="start_datetime"/>
+                <field name="start_datetime" />
                 <field name="partner_city"/>
                 <popover>
                     <field name="display_name"/>
@@ -21,7 +21,7 @@
                     <field name="partner_address" invisible="1"/>
                     <field name="start_datetime" invisible="1"/>
                     <field name="state" invisible="1"/>
-                    <field name="resource_ids" invisible="1"/>
+                    <field name="resource_ids" invisible="1" />
                 </popover>
             </map>
         </field>
@@ -29,14 +29,14 @@
 
     <record id="field_service_slot_live_map_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.live.map</field>
-        <field name="model">planning.slot</field>
-        <field type="xml" name="arch">
+        <field name="model" type="char">planning.slot</field>
+        <field name="arch" type="xml">
             <map js_class="planning_field_service_live_map" res_partner="partner_id"
                  string="Live Map" default_group_by="resource_ids" limit="200">
                 <field name="partner_id"/>
                 <field name="resource_ids"/>
                 <field name="state"/>
-                <field name="start_datetime"/>
+                <field name="start_datetime" />
                 <popover>
                     <field name="display_name"/>
                     <field name="partner_id" invisible="1"/>
@@ -49,14 +49,14 @@
 
     <record id="field_service_slot_map_timeline_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.map.timeline</field>
-        <field name="model">planning.slot</field>
-        <field type="xml" name="arch">
+        <field name="model" type="char">planning.slot</field>
+        <field name="arch" type="xml">
             <map js_class="planning_field_service_map_timeline" res_partner="partner_id"
                  string="Timeline" default_group_by="resource_ids" limit="200">
                 <field name="partner_id"/>
                 <field name="resource_ids"/>
                 <field name="state"/>
-                <field name="start_datetime"/>
+                <field name="start_datetime" />
                 <field name="end_datetime"/>
                 <popover>
                     <field name="display_name"/>
@@ -72,55 +72,55 @@
 
     <!-- Window actions for Maps -->
     <record id="action_planning_field_service_map_by_resource" model="ir.actions.act_window">
-        <field name="name">By Resource</field>
-        <field name="res_model">planning.slot</field>
+        <field name="name" type="char">By Resource</field>
+        <field name="res_model" type="char">planning.slot</field>
         <field name="view_mode">map,gantt,calendar,list,form,kanban,pivot,graph,activity</field>
         <field name="view_id" ref="field_service_slot_map_view"/>
         <field name="search_view_id" ref="planning.complete_planning_slot_search"/>
         <field name="context">{'planning_expand_resource': True, 'search_default_group_by_resource': 1}</field>
-        <field name="path">planning-map-by-resource</field>
+        <field name="path" type="char">planning-map-by-resource</field>
     </record>
 
     <record id="action_planning_field_service_live_map" model="ir.actions.act_window">
-        <field name="name">Live Map</field>
-        <field name="res_model">planning.slot</field>
+        <field name="name" type="char">Live Map</field>
+        <field name="res_model" type="char">planning.slot</field>
         <field name="view_mode">map,list,form</field>
         <field name="view_id" ref="field_service_slot_live_map_view"/>
         <field name="domain">[('resource_ids.resource_type', '=', 'user')]</field>
         <field name="context">{'planning_expand_resource': True, 'search_default_group_by_resource': 1}</field>
-        <field name="path">planning-live-map</field>
+        <field name="path" type="char">planning-live-map</field>
         <field name="group_ids" eval="[(4, ref('planning.group_field_service_allow_geolocation'))]"/>
     </record>
 
     <record id="action_planning_field_service_map_timeline" model="ir.actions.act_window">
-        <field name="name">Timeline</field>
-        <field name="res_model">planning.slot</field>
-        <field name="view_mode">map,form</field>
+        <field name="name" type="char">Timeline</field>
+        <field name="res_model" type="char">planning.slot</field>
+        <field name="view_mode" type="char">map,form</field>
         <field name="view_id" ref="field_service_slot_map_timeline_view"/>
         <field name="domain">[('resource_ids.resource_type', '=', 'user')]</field>
         <field name="context">{'planning_expand_resource': True, 'search_default_start_date_today': 1, 'search_default_group_by_resource': 1}</field>
-        <field name="path">planning-map-timeline</field>
+        <field name="path" type="char">planning-map-timeline</field>
     </record>
 
     <!-- My Map action -->
     <record id="action_planning_field_service_my_map" model="ir.actions.act_window">
-        <field name="name">My Map</field>
-        <field name="res_model">planning.slot</field>
+        <field name="name" type="char">My Map</field>
+        <field name="res_model" type="char">planning.slot</field>
         <field name="view_mode">map,list,form</field>
         <field name="view_id" ref="field_service_slot_map_view"/>
         <field name="domain">[('state', '!=', '4_completed'), ('state', '!=', '1_draft')]</field>
         <field name="context">{'search_default_my_shifts': 1, 'search_default_start_date_today': 1}</field>
-        <field name="path">my-planning-map</field>
-        <field name="group_ids" eval="[(4, ref('planning.group_planning_user'))]"/>
+        <field name="path" type="char">my-planning-map</field>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_user'))]" />
     </record>
 
     <!-- Planning User menus: My / All -->
     <menuitem id="planning_field_service_menu_maps" name="Maps" parent="planning.planning_menu_root"
-              sequence="20" groups="planning.group_planning_manager"/>
+              sequence="20" groups="planning.group_planning_manager" />
     <menuitem id="planning_field_service_menu_map_by_resource" name="By Resource"
               parent="planning_field_service_menu_maps"
               action="action_planning_field_service_map_by_resource" sequence="10"
-              groups="planning.group_planning_manager"/>
+              groups="planning.group_planning_manager" />
     <menuitem id="planning_field_service_menu_live_map" name="Live Map"
               parent="planning_field_service_menu_maps"
               action="action_planning_field_service_live_map" sequence="20"
@@ -128,29 +128,28 @@
     <menuitem id="planning_field_service_menu_map_timeline" name="Timeline"
               parent="planning_field_service_menu_maps"
               action="action_planning_field_service_map_timeline" sequence="30"
-              groups="planning.group_planning_manager"/>
+              groups="planning.group_planning_manager" />
 
     <menuitem id="planning_field_service_menu_my" name="My" parent="planning.planning_menu_planning"
-              sequence="10" groups="planning.group_planning_user"/>
+              sequence="10" groups="planning.group_planning_user" />
     <menuitem id="planning_field_service_menu_my_planning" name="Planning"
               parent="planning_field_service_menu_my"
               action="planning.planning_action_my_calendar" sequence="10"
-              groups="planning.group_planning_user"/>
+              groups="planning.group_planning_user" />
     <menuitem id="planning_field_service_menu_my_map" name="Map"
               parent="planning_field_service_menu_my"
               action="action_planning_field_service_my_map" sequence="20"
-              groups="planning.group_planning_user"/>
+              groups="planning.group_planning_user" />
     <menuitem id="planning_field_service_menu_my_planning_internal_user" name="Planning"
-              parent="planning.planning_menu_root"
               action="planning.planning_action_my_calendar" sequence="5"
-              groups="base.group_user"/>
+              parent="planning.planning_menu_root" groups="base.group_user" />
 
     <menuitem id="planning_field_service_menu_all" name="All" parent="planning.planning_menu_planning"
-              sequence="20" groups="planning.group_planning_user"/>
+              sequence="20" groups="planning.group_planning_user" />
     <menuitem id="planning_field_service_menu_all_planning" name="Planning"
               parent="planning_field_service_menu_all"
               action="planning.planning_action_schedule_by_resource" sequence="10"
-              groups="planning.group_planning_user"/>
+              groups="planning.group_planning_user" />
 
     <!-- Reporting: Customer Ratings -->
     <record id="action_planning_field_service_customer_ratings" model="ir.actions.act_window">
@@ -160,12 +159,11 @@
         <field name="domain">[('res_model', '=', 'planning.slot'), ('consumed', '=', True)]</field>
         <field name="context">{'search_default_rated_last_30_days': 1}</field>
         <field name="path">field-service-customer-ratings</field>
-        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]" />
     </record>
     <menuitem id="planning_field_service_menu_customer_ratings" name="Customer Ratings"
-              parent="planning.planning_menu_reporting"
               action="action_planning_field_service_customer_ratings" sequence="20"
-              groups="planning.group_field_service_allow_customer_ratings"/>
+              parent="planning.planning_menu_reporting" groups="planning.group_field_service_allow_customer_ratings" />
 
     <!-- Planning User description cleanup: keep base label -->
 </odoo>

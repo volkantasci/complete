@@ -3,7 +3,7 @@
 import math
 
 from odoo import _, api, fields, models
-from odoo.addons.timer.utils.timer_utils import round_time_spent
+from odoo.addons.timer.utils.timer_utils import round_time_spent  # rounding helper
 from odoo.fields import Domain
 
 MATERIAL_GROUP = "planning.group_field_service_allow_material"
@@ -16,7 +16,7 @@ class FieldServiceBillingSlot(models.Model):
     sale_order_id = fields.Many2one(
         "sale.order",
         string="Sales Order",
-        compute="_compute_sale_order_id",
+        compute="_compute_sale_order_id",  # stored computed
         related=False,
         store=True,
         copy=False,
@@ -85,7 +85,7 @@ class FieldServiceBillingSlot(models.Model):
             if slot.sale_line_id.order_id.partner_id:
                 slot.partner_id = slot.sale_line_id.order_id.partner_id
             elif slot.sale_order_id.partner_id:
-                slot.partner_id = slot.sale_order_id.partner_id
+                slot.partner_id = slot.sale_order_id.partner_id  # sync customer
             else:
                 slot.partner_id = slot.partner_id
 
@@ -106,7 +106,7 @@ class FieldServiceBillingSlot(models.Model):
             self.sale_order_id = self.sale_line_id.order_id
             self.partner_id = self.sale_line_id.order_id.partner_id
 
-    def _get_is_intervention_report_available_domain(self):
+    def _get_is_intervention_report_available_domain(self):  # union domains
         base = super()._get_is_intervention_report_available_domain()
         if base == [("id", "=", 0)]:
             return base
@@ -119,7 +119,7 @@ class FieldServiceBillingSlot(models.Model):
             domains.append(self._get_worksheet_report_available_domain())
         return Domain.OR([Domain(domain) for domain in domains] + [Domain(base)])
 
-    def _is_intervention_report_available(self):
+    def _is_intervention_report_available(self):  # report gating
         self.ensure_one()
         if not self._field_service_feature_enabled(
             "planning.group_field_service_allow_customer_report"
@@ -172,7 +172,7 @@ class FieldServiceBillingSlot(models.Model):
                 or self.env.company.currency_id
             )
 
-    def _compute_quotations_count(self):
+    def _compute_quotations_count(self):  # linked quotations
         for slot in self:
             orders = (
                 self.env["sale.order"]
@@ -188,22 +188,22 @@ class FieldServiceBillingSlot(models.Model):
             )
             slot.quotations_count = len(orders)
 
-    def _compute_material_line_product_count(self):
+    def _compute_material_line_product_count(self):  # catalog products
         for slot in self:
             slot.material_line_product_count = len(slot._get_fsm_material_lines())
 
     @api.depends("intervention_timesheet_ids.unit_amount")
-    def _compute_intervention_effective_hours(self):
+    def _compute_intervention_effective_hours(self):  # recorded hours
         for slot in self:
-            slot.intervention_effective_hours = sum(
+            slot.intervention_effective_hours = sum(  # total time
                 slot.intervention_timesheet_ids.mapped("unit_amount")
             )
 
-    def _compute_allow_billable(self):
+    def _compute_allow_billable(self):  # billable flag
         for slot in self:
             slot.allow_billable = bool(slot.partner_id)
 
-    def _search_allow_billable(self, operator, value):
+    def _search_allow_billable(self, operator, value):  # billable search
         want = bool(value) if operator in ("=", "in") else not bool(value)
         if operator in ("=", "in") and str(value).lower() in ("false", "0"):
             want = False
@@ -249,14 +249,14 @@ class FieldServiceBillingSlot(models.Model):
         self.ensure_one()
         return self._get_fsm_material_lines(product_ids)
 
-    def _get_available_product_materials_domain(self):
+    def _get_available_product_materials_domain(self):  # catalog domain
         return [
             ("sale_ok", "=", True),
             ("type", "in", ["consu", "product", "service"]),
             ("company_id", "in", [False] + self.env.companies.ids),
         ]
 
-    def _update_fsm_catalog_quantity(self, product, quantity):
+    def _update_fsm_catalog_quantity(self, product, quantity):  # update order line
         self.ensure_one()
         quantity = max(0.0, float(quantity or 0.0))
         lines = self._get_fsm_material_lines([product.id]).filtered(
@@ -293,7 +293,7 @@ class FieldServiceBillingSlot(models.Model):
         line_qty = sum(line.product_uom_qty for line in self._get_fsm_material_lines([product.id]))
         return {"quantity": line_qty, "subtotal": subtotal, "line_id": line.id if line else False}
 
-    def action_view_material(self):
+    def action_view_material(self):  # open product catalog
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id(
             "planning_field_service_sale_timesheet.field_service_product_kanban_action"
@@ -326,12 +326,12 @@ class FieldServiceBillingSlot(models.Model):
             "context": {
                 "default_partner_id": self.partner_id.id,
                 "default_planning_slot_id": self.id,
-                "default_company_id": self.company_id.id,
+                "default_company_id": self.company_id.id,  # current company
                 "default_origin": self.display_name,
             },
         }
 
-    def action_view_quotations(self):
+    def action_view_quotations(self):  # open quotations
         self.ensure_one()
         orders = (
             self.env["sale.order"]
@@ -412,18 +412,18 @@ class FieldServiceBillingSlot(models.Model):
         return order
 
     def _get_timesheet_min_duration_rounding(self):
-        icp = self.env["ir.config_parameter"].sudo()
+        icp = self.env["ir.config_parameter"].sudo()  # config params
         min_dur = icp.get_int("timesheet_grid.timesheet_min_duration", 15)
         rounding = icp.get_int("timesheet_grid.timesheet_rounding", 15)
         return min_dur, rounding
 
-    def _generate_timesheets(self):
+    def _generate_timesheets(self):  # create timesheets
         self.ensure_one()
         company = self.company_id
-        project = company.planning_project_id
+        project = company.planning_project_id  # configured project
         if not project or not project.allow_timesheets:
             return self.env["account.analytic.line"]
-        if not (self.start_datetime and self.end_datetime):
+        if not (self.start_datetime and self.end_datetime):  # missing bounds
             return self.env["account.analytic.line"]
         hours = (self.end_datetime - self.start_datetime).total_seconds() / 3600.0
         if hours <= 0:
@@ -457,7 +457,7 @@ class FieldServiceBillingSlot(models.Model):
         self.intervention_effective_hours = sum(created.mapped("unit_amount"))
         return created
 
-    def _generate_service_sale_order_lines(self, timesheets):
+    def _generate_service_sale_order_lines(self, timesheets):  # sync service line
         self.ensure_one()
         order = self._get_fsm_sale_order()
         if not order or not order.order_line:
@@ -471,7 +471,7 @@ class FieldServiceBillingSlot(models.Model):
             service_line.price_unit = 0.0
         return service_line
 
-    def _get_travel_fee_quantity(self):
+    def _get_travel_fee_quantity(self):  # travel fee qty
         self.ensure_one()
         company = self.company_id
         if not company.field_service_travel_fees:
@@ -505,7 +505,7 @@ class FieldServiceBillingSlot(models.Model):
             return 0.0
         return float(math.ceil(distance))
 
-    def _generate_travel_sol(self):
+    def _generate_travel_sol(self):  # travel order line
         self.ensure_one()
         company = self.company_id
         product = company.travel_time_invoicing_product_id
@@ -528,7 +528,7 @@ class FieldServiceBillingSlot(models.Model):
             vals["price_unit"] = product.list_price
         return self.env["sale.order.line"].sudo().create(vals)
 
-    def _prepare_materials_delivery(self, timesheets):
+    def _prepare_materials_delivery(self, timesheets):  # material delivery
         self.ensure_one()
         order = self._get_fsm_sale_order()
         if not order:
@@ -543,7 +543,7 @@ class FieldServiceBillingSlot(models.Model):
             self._validate_stock()
         return True
 
-    def _action_complete(self, from_status_bar=False):
+    def _action_complete(self, from_status_bar=False):  # completion billing
         res = super()._action_complete(from_status_bar=from_status_bar)
         self.ensure_one()
         order = self._ensure_fsm_sale_order()

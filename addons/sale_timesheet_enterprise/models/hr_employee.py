@@ -15,12 +15,12 @@ class HrEmployee(models.Model):
     )
     show_billable_time_target = fields.Boolean(
         string="Show Billable Time Target",
-        related="company_id.timesheet_show_rates",
+        related="company_id.timesheet_show_rates",  # company toggle
         readonly=True,
     )
 
     @api.model
-    def get_all_billable_time_targets(self):
+    def get_all_billable_time_targets(self):  # all targets
         employees = self.sudo().search([("billable_time_target", ">", 0.0)])
         return {
             "targets": {emp.id: emp.billable_time_target for emp in employees},
@@ -43,14 +43,16 @@ class HrEmployee(models.Model):
         return round(days * hours_per_day, 2)
 
     @api.model
-    def _get_timesheets_and_billable_working_hours_query(self, employee_ids, from_date, to_date):
+    def _get_timesheets_and_billable_working_hours_query(
+        self, employee_ids, from_date, to_date
+    ):  # query helper
         employees = self.sudo().browse(employee_ids)
         timesheets = (
             self.env["account.analytic.line"]
             .sudo()
             ._read_group(
                 [
-                    ("employee_id", "in", employee_ids),
+                    ("employee_id", "in", employee_ids),  # target employees
                     ("project_id", "!=", False),
                     ("date", ">=", fields.Date.to_date(from_date)),
                     ("date", "<=", fields.Date.to_date(to_date)),
@@ -70,11 +72,11 @@ class HrEmployee(models.Model):
         return result
 
     @api.model
-    def get_timesheet_target_show_rates_value(self):
+    def get_timesheet_target_show_rates_value(self):  # company setting
         return bool(self.env.company.timesheet_show_rates)
 
     @api.model
-    def get_timesheet_and_target_hours_for_employees(self, date_start, date_stop):
+    def get_timesheet_and_target_hours_for_employees(self, date_start, date_stop):  # wire payload
         employees = self.sudo().search([("company_id", "in", self.env.companies.ids)])
         return self._get_timesheets_and_billable_working_hours_query(
             employees.ids, date_start, date_stop
@@ -91,6 +93,6 @@ class HrEmployeePublic(models.Model):
     )
     show_billable_time_target = fields.Boolean(
         string="Show Billable Time Target",
-        related="company_id.timesheet_show_rates",
+        related="company_id.timesheet_show_rates",  # company toggle
         readonly=True,
     )

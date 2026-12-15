@@ -24,7 +24,7 @@ class FieldServiceCatalogProduct(models.Model):
         return self.env["planning.slot"].browse(int(slot_id)).exists()
 
     @api.depends_context("intervention_id", "fsm_intervention_id", "default_intervention_id")
-    def _compute_fsm_quantity(self):
+    def _compute_fsm_quantity(self):  # catalog quantity
         slot = self._field_service_slot()
         lines = slot._get_fsm_material_lines(self.ids) if slot else self.env["sale.order.line"]
         qty_by_product = {}
@@ -35,14 +35,14 @@ class FieldServiceCatalogProduct(models.Model):
         for product in self:
             product.fsm_quantity = qty_by_product.get(product.id, 0.0)
 
-    def _inverse_fsm_quantity(self):
+    def _inverse_fsm_quantity(self):  # write quantity to slot
         slot = self._field_service_slot()
         if not slot:
             return
         for product in self:
             slot._update_fsm_catalog_quantity(product, product.fsm_quantity)
 
-    def _search_fsm_quantity(self, operator, value):
+    def _search_fsm_quantity(self, operator, value):  # search by catalog
         slot = self._field_service_slot()
         if not slot:
             return [("id", "=", 0)]
@@ -60,7 +60,7 @@ class FieldServiceCatalogProduct(models.Model):
             return self.env["planning.slot"].browse(self.env.context.get("active_id"))
         return self.env["planning.slot"]
 
-    def set_fsm_quantity(self, quantity):
+    def set_fsm_quantity(self, quantity):  # set catalog qty
         slot = self._get_fsm_action_slot()
         if not slot:
             return False
@@ -76,7 +76,7 @@ class FieldServiceCatalogProduct(models.Model):
         slot._update_fsm_catalog_quantity(self, self.fsm_quantity + 1.0)
         return True
 
-    def fsm_remove_quantity(self):
+    def fsm_remove_quantity(self):  # decrement catalog qty
         self.ensure_one()
         slot = self._get_fsm_action_slot()
         if not slot:
@@ -94,7 +94,7 @@ class FieldServiceCatalogProduct(models.Model):
             "name": _("Lots / Serial Numbers"),
             "res_model": "stock.lot",
             "view_mode": "list,form",
-            "domain": [("product_id", "=", self.id)],
+            "domain": [("product_id", "=", self.id)],  # lots of this product
         }
 
     def action_product_forecast_report(self):

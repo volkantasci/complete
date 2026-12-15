@@ -6,7 +6,7 @@ from odoo import fields, models
 class FieldServiceCompany(models.Model):
     _inherit = "res.company"
 
-    field_service_travel_fees_mode = fields.Selection(
+    field_service_travel_fees_mode = fields.Selection(  # travel fee mode
         selection=[("fixed", "Fixed Fee"), ("distance", "Distance-Based")],
         string="Travel Fees Mode",
         default="fixed",
@@ -18,7 +18,7 @@ class FieldServiceCompany(models.Model):
         domain=[("type", "=", "service")],
         ondelete="restrict",
     )
-    planning_project_id = fields.Many2one(
+    planning_project_id = fields.Many2one(  # timesheet project
         "project.project",
         string="Timesheet Project",
         check_company=True,

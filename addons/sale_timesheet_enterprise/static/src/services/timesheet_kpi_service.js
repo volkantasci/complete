@@ -12,7 +12,7 @@ function isoDate(d) {
     return `${y}-${m}-${day}`;
 }
 
-export const timesheetKpiService = {
+export const timesheetKpiService = {  // kpi data service
     dependencies: ["orm"],
     async start(env, { orm }) {
         const state = proxy({
@@ -41,4 +41,4 @@ export const timesheetKpiService = {
     },
 };
 
-registry.category("services").add("timesheet_kpi", timesheetKpiService);
+registry.category("services").add("timesheet_kpi", timesheetKpiService);  // register kpi service

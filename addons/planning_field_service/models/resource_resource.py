@@ -16,18 +16,18 @@ class FieldServiceResourceResource(models.Model):
         string="Live Location Updated At", readonly=True, copy=False
     )
 
-    def _get_work_location(self, company=None):
+    def _get_work_location(self, company=None):  # work address
         self.ensure_one()
-        company = company or self.company_id or self.env.company
+        company = company or self.company_id or self.env.company  # fallback company
         employee = self.employee_id
         if employee:
             if employee.work_contact_id:
-                return employee.work_contact_id
+                return employee.work_contact_id  # work contact
             if "work_location_id" in employee._fields and employee.work_location_id:
                 return employee.work_location_id
         return company.partner_id
 
-    def _erase_resource_live_location(self):
+    def _erase_resource_live_location(self):  # clear live coords
         if self:
             self.sudo().write(
                 {
@@ -39,7 +39,7 @@ class FieldServiceResourceResource(models.Model):
         return True
 
     @api.model
-    def _cron_remove_outdated_live_location(self):
+    def _cron_remove_outdated_live_location(self):  # daily cleanup
         cutoff = fields.Datetime.now() - timedelta(hours=24)
         outdated = self.sudo().search(
             [

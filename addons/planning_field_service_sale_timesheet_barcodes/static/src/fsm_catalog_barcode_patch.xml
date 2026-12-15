@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-inherit="FSMProductCatalogKanbanController.Buttons" t-inherit-mode="extension">
-        <xpath expr="//button[hasclass('o-kanban-button-back')]" position="after">
+        <xpath position="after" expr="//button[hasclass('o-kanban-button-back')]">
             <button
                 t-if="this.isFSM"
                 type="button"

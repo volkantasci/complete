@@ -6,7 +6,7 @@
             <field name="name">Field Service: Remove Outdated Technician Live Locations</field>
             <field ref="model_resource_resource" name="model_id"/>
             <field name="state">code</field>
-            <field name="code">model._cron_remove_outdated_live_location()</field>
+            <field name="code" type="char">model._cron_remove_outdated_live_location()</field>
             <field name="interval_number">1</field>
             <field name="interval_type">days</field>
             <field name="active" eval="True"/>

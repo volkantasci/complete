@@ -8,13 +8,13 @@ class SaleOrderLine(models.Model):
     _name = "sale.order.line"
     _inherit = ["sale.order.line", "timesheet.grid.mixin"]
 
-    def get_allocated_hours_field(self):
+    def get_allocated_hours_field(self):  # allocated hours field
         return "product_uom_qty"
 
-    def get_worked_hours_fields(self):
+    def get_worked_hours_fields(self):  # worked hours fields
         return ["qty_delivered"]
 
-    def get_planned_and_worked_hours_domain(self):
+    def get_planned_and_worked_hours_domain(self):  # grid domain
         return [("id", "in", self.ids)]
 
     def _timesheet_compute_delivered_quantity_domain(self):

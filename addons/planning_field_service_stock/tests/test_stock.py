@@ -155,5 +155,5 @@ class TestFieldServiceStock(TransactionCase):
         settings._onchange_group_stock_production_lot()
         self.assertFalse(settings.group_field_service_allow_equipment)
         settings.group_field_service_allow_equipment = True
-        settings._onchange_group_field_service_allow_equipment()
+        settings._onchange_group_field_service_allow_equipment()  # toggle on
         self.assertTrue(settings.group_stock_production_lot)

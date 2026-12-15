@@ -4,15 +4,17 @@ from odoo import fields, models
 
 
 class FieldServicePlanningAnalysisReport(models.Model):
-    _inherit = "planning.analysis.report"
+    _inherit = "planning.analysis.report"  # analysis columns
 
     partner_id = fields.Many2one(comodel_name="res.partner", string="Customer", readonly=True)
     partner_zip = fields.Char(string="ZIP", readonly=True)
     partner_city = fields.Char(string="City", readonly=True)
     partner_street = fields.Char(string="Street", readonly=True)
     partner_street2 = fields.Char(string="Street2", readonly=True)
-    partner_country_id = fields.Many2one(
-        comodel_name="res.country", string="Country", readonly=True
+    partner_country_id = fields.Many2one(  # customer country
+        "res.country",
+        string="Country",
+        readonly=True,
     )
     partner_state_id = fields.Many2one(
         comodel_name="res.country.state", string="State", readonly=True

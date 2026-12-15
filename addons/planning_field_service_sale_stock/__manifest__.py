@@ -20,7 +20,7 @@
     "data": [
         "security/ir.access.csv",
         "views/planning_vehicle_warehouse_views.xml",
-        "views/planning_slot_views.xml",
+        "views/planning_slot_views.xml",  # slot material views
         "wizard/field_service_stock_tracking_views.xml",
         "views/stock_views.xml",
     ],

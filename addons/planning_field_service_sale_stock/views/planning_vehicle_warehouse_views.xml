@@ -36,7 +36,7 @@
         <field name="name" type="char">planning.vehicle.warehouse.form</field>
         <field name="model" type="char">planning.vehicle.warehouse</field>
         <field name="arch" type="xml">
-            <form string="Vehicle Warehouse">
+            <form string="Vehicle Warehouse" duplicate="0">
                 <sheet>
                     <group>
                         <group>
@@ -65,18 +65,18 @@
         </field>
     </record>
     <record id="planning_vehicle_warehouse_action" model="ir.actions.act_window">
-        <field name="name">Vehicle Warehouses</field>
-        <field name="res_model">planning.vehicle.warehouse</field>
-        <field name="view_mode">list,kanban,form</field>
-        <field name="path">field-service-vehicle-warehouses</field>
-        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]"/>
+        <field name="name" type="char">Vehicle Warehouses</field>
+        <field name="res_model" type="char">planning.vehicle.warehouse</field>
+        <field name="view_mode" type="char">list,kanban,form</field>
+        <field name="path" type="char">field-service-vehicle-warehouses</field>
+        <field name="group_ids" eval="[(4, ref('planning.group_planning_manager'))]" />
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">Set up a warehouse for each service van</p>
             <p>Map technicians to vans so materials are taken from the right stock location.</p>
         </field>
     </record>
     <menuitem id="planning_vehicle_warehouse_menu" name="Vehicle Warehouses"
+        sequence="60" action="planning_vehicle_warehouse_action"
         parent="planning.planning_menu_configuration"
-        action="planning_vehicle_warehouse_action" sequence="60"
-        groups="planning.group_planning_manager"/>
+        groups="planning.group_planning_manager" />
 </odoo>

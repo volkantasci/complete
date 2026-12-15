@@ -11,14 +11,14 @@ class AccountAnalyticLine(models.Model):
 
     is_billable = fields.Boolean(
         string="Is Billable",
-        compute="_compute_is_billable",
+        compute="_compute_is_billable",  # billable flag
         compute_sudo=True,
-        compute_sql="_sql_compute_is_billable",
-        inverse="_inverse_is_billable",
+        compute_sql="_sql_compute_is_billable",  # sql counterpart
+        inverse="_inverse_is_billable",  # billable inverse
         search="_search_is_billable",
         help="Whether this time entry is linked to a sales order item.",
     )
-    is_billable_select = fields.Selection(
+    is_billable_select = fields.Selection(  # groupable indicator
         selection=[("true", "Billable"), ("false", "Non-Billable")],
         string="Billable Status",
         compute="_compute_is_billable_select",
@@ -27,7 +27,7 @@ class AccountAnalyticLine(models.Model):
         search="_search_is_billable_select",
         help="Searchable and groupable billability indicator.",
     )
-    has_available_so = fields.Boolean(
+    has_available_so = fields.Boolean(  # available so
         string="Has Available Sales Order Item",
         compute="_compute_has_available_so",
         compute_sudo=True,
@@ -40,7 +40,7 @@ class AccountAnalyticLine(models.Model):
     )
 
     @api.depends("so_line")
-    def _compute_is_billable(self):
+    def _compute_is_billable(self):  # compute flag
         for line in self:
             line.is_billable = bool(line.so_line)
 
@@ -49,7 +49,7 @@ class AccountAnalyticLine(models.Model):
         for line in self:
             line.is_billable_select = "true" if line.so_line else "false"
 
-    def _sql_compute_is_billable(self, table):
+    def _sql_compute_is_billable(self, table):  # sql expression
         return SQL("(%s IS NOT NULL)", table.so_line)
 
     def _sql_compute_is_billable_select(self, table):
@@ -84,7 +84,7 @@ class AccountAnalyticLine(models.Model):
             return Domain("so_line", "!=" if wants else "=", False)
         return NotImplemented
 
-    def _inverse_is_billable(self):
+    def _inverse_is_billable(self):  # write inverse
         for line in self:
             if not line._is_updatable_timesheet():
                 continue
@@ -98,7 +98,7 @@ class AccountAnalyticLine(models.Model):
                 line.so_line = False
 
     @api.depends("so_line", "task_id.sale_line_id", "project_id.sale_line_id", "employee_id")
-    def _compute_has_available_so(self):
+    def _compute_has_available_so(self):  # available so flag
         for line in self:
             has_so = bool(line.so_line)
             if not has_so and line.project_id and line.project_id.allow_billable:
@@ -121,10 +121,10 @@ class AccountAnalyticLine(models.Model):
                 line.so_line = line._origin.so_line
 
     def _is_updatable_timesheet(self):
-        return super()._is_updatable_timesheet() and not self.validated
+        return super()._is_updatable_timesheet() and not self.validated  # block validated
 
     @api.model
-    def grid_update_cell(self, domain, measure_field_name, value):
+    def grid_update_cell(self, domain, measure_field_name, value):  # grid guard
         invoiced = self.sudo().search(
             Domain.AND(
                 [
@@ -143,7 +143,7 @@ class AccountAnalyticLine(models.Model):
         return super().grid_update_cell(domain, measure_field_name, value)
 
     @api.model
-    def _get_invoiced_timesheet_domain(self):
+    def _get_invoiced_timesheet_domain(self):  # invoiced entries
         return [
             ("project_id", "!=", False),
             ("reinvoice_move_id", "!=", False),
@@ -166,7 +166,7 @@ class AccountAnalyticLine(models.Model):
         for line in self:
             line.can_validate = line.user_can_validate
 
-    def action_invalidate_timesheet(self):
+    def action_invalidate_timesheet(self):  # reset to draft
         invoiced = self.filtered(
             lambda line: line.reinvoice_move_id
             and line.reinvoice_move_id.state != "cancel"
@@ -175,10 +175,10 @@ class AccountAnalyticLine(models.Model):
             raise UserError(
                 self.env._("Invoiced timesheets cannot be reset to draft.")
             )
-        return super().action_invalidate_timesheet()
+        return super().action_invalidate_timesheet()  # delegated
 
     @api.model
-    def get_kpi_data(self, date_start, date_stop):
+    def get_kpi_data(self, date_start, date_stop):  # wire kpi payload
         start = fields.Date.to_date(date_start)
         stop = fields.Date.to_date(date_stop)
         company = self.env.company

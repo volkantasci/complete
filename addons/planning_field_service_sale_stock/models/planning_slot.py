@@ -181,7 +181,7 @@ class FieldServiceStockSlot(models.Model):
             )
         return True
 
-    def _prepare_materials_delivery(self, timesheets):
+    def _prepare_materials_delivery(self, timesheets):  # delivery prep
         res = super()._prepare_materials_delivery(timesheets)
         self.ensure_one()
         if res:

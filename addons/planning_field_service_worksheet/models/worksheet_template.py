@@ -9,7 +9,7 @@ class FieldServiceWorksheetTemplate(models.Model):
     _inherit = "worksheet.template"
 
     @api.model
-    def _get_models_to_check_dict(self):
+    def _get_models_to_check_dict(self):  # register planning.slot host
         registry = {k: list(v) for k, v in super()._get_models_to_check_dict().items()}
         registry.setdefault(HOST_MODEL, []).append((HOST_MODEL, _("Intervention")))
         return registry

@@ -36,7 +36,7 @@ export class PlanningFieldServiceMapPopover extends CompleteMapController {
 export class PlanningFieldServiceMapController extends CompleteMapController {
     static components = {
         ...CompleteMapController.components,
-        Renderer: PlanningFieldServiceMapRenderer,
+        Renderer: PlanningFieldServiceMapRenderer,  // map renderer
     };
 
     setup() {
@@ -64,7 +64,7 @@ export class PlanningFieldServiceMapController extends CompleteMapController {
     }
 }
 
-export class PlanningFieldServiceLiveMapModel extends PlanningFieldServiceMapModel {
+export class PlanningFieldServiceLiveMapModel extends PlanningFieldServiceMapModel {  // live markers
     async load(params) {
         const result = await super.load(params);
         this.liveLocations = await this.orm.searchRead(
@@ -76,23 +76,23 @@ export class PlanningFieldServiceLiveMapModel extends PlanningFieldServiceMapMod
     }
 }
 
-export class PlanningFieldServiceLiveMapRenderer extends PlanningFieldServiceMapRenderer {
+export class PlanningFieldServiceLiveMapRenderer extends PlanningFieldServiceMapRenderer {  // live renderer
     get liveMarkers() {
         return (this.props.model && this.props.model.liveLocations) || [];
     }
 }
 
-export const planningFieldServiceMapView = {
+export const planningFieldServiceMapView = {  // resource grouped map
     ...completeMapView,
-    Controller: PlanningFieldServiceMapController,
-    Model: PlanningFieldServiceMapModel,
+    Controller: PlanningFieldServiceMapController, // map controller
+    Model: PlanningFieldServiceMapModel,  // map model
 };
 
-export const planningFieldServiceLiveMapView = {
+export const planningFieldServiceLiveMapView = {  // live map view
     ...completeMapView,
-    Controller: PlanningFieldServiceMapController,
-    Model: PlanningFieldServiceLiveMapModel,
-    Renderer: PlanningFieldServiceLiveMapRenderer,
+    Controller: PlanningFieldServiceMapController, // live controller
+    Model: PlanningFieldServiceLiveMapModel,  // live model
+    Renderer: PlanningFieldServiceLiveMapRenderer,  // live renderer
 };
 
 export class MapTimelineCommunicationPlugin {
@@ -130,13 +130,14 @@ export class PlanningFieldServiceMapTimelineController extends PlanningFieldServ
     }
 }
 
-export const planningFieldServiceMapTimelineView = {
+export const planningFieldServiceMapTimelineView = {  // split map timeline
     ...completeMapView,
-    Controller: PlanningFieldServiceMapTimelineController,
-    Model: PlanningFieldServiceMapTimelineModel,
-    Renderer: PlanningFieldServiceMapTimelineRenderer,
+    Controller: PlanningFieldServiceMapTimelineController, // timeline controller
+    Model: PlanningFieldServiceMapTimelineModel,  // timeline model
+    Renderer: PlanningFieldServiceMapTimelineRenderer,  // timeline renderer
 };
 
-registry.category("views").add("planning_field_service_map", planningFieldServiceMapView);
-registry.category("views").add("planning_field_service_live_map", planningFieldServiceLiveMapView);
-registry.category("views").add("planning_field_service_map_timeline", planningFieldServiceMapTimelineView);
+const fsmViews = registry.category("views");
+fsmViews.add("planning_field_service_map", planningFieldServiceMapView);
+fsmViews.add("planning_field_service_live_map", planningFieldServiceLiveMapView);
+fsmViews.add("planning_field_service_map_timeline", planningFieldServiceMapTimelineView);

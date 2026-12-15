@@ -25,7 +25,7 @@ class FieldServiceResPartner(models.Model):
         self.ensure_one()
         return bool(self.partner_latitude or self.partner_longitude)
 
-    def _ensure_geolocalized(self):
+    def _ensure_geolocalized(self):  # locate partner
         for partner in self:
             if partner._has_valid_coordinates():
                 continue
@@ -33,7 +33,7 @@ class FieldServiceResPartner(models.Model):
                 partner.geo_localize()
         return True
 
-    def _get_travel_information_between_partners(self, other_partner):
+    def _get_travel_information_between_partners(self, other_partner):  # haversine
         self.ensure_one()
         other_partner.ensure_one()
         if not self._has_valid_coordinates() or not other_partner._has_valid_coordinates():
@@ -55,7 +55,7 @@ class FieldServiceResPartner(models.Model):
             "distance_m": round(distance_km * 1000.0, 1),
         }
 
-    def action_partner_navigate(self):
+    def action_partner_navigate(self):  # open map link
         self.ensure_one()
         destination = ", ".join(
             part

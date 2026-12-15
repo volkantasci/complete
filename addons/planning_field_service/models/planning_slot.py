@@ -43,8 +43,11 @@ class FieldServicePlanningSlot(models.Model):
     partner_zip = fields.Char(string="ZIP", related="partner_id.zip", readonly=True)
     partner_street = fields.Char(string="Street", related="partner_id.street", readonly=True)
     partner_street2 = fields.Char(string="Street2", related="partner_id.street2", readonly=True)
-    partner_country_id = fields.Many2one(
-        comodel_name="res.country", string="Country", related="partner_id.country_id", readonly=True
+    partner_country_id = fields.Many2one(  # related country
+        "res.country",
+        string="Country",
+        related="partner_id.country_id",
+        readonly=True,
     )
     partner_state_id = fields.Many2one(
         comodel_name="res.country.state",
@@ -119,7 +122,7 @@ class FieldServicePlanningSlot(models.Model):
     )
 
     @api.model
-    def _group_expand_partner_id(self, partners, domain):
+    def _group_expand_partner_id(self, partners, domain):  # partner group expand
         slots = self.sudo().search([("partner_id", "!=", False)])
         slot_partners = slots.mapped("partner_id")
         return partners | slot_partners
@@ -134,7 +137,7 @@ class FieldServicePlanningSlot(models.Model):
     @api.depends("partner_id")
     def _compute_partner_phone(self):
         for slot in self:
-            slot.partner_phone = slot.partner_id.phone or False
+            slot.partner_phone = slot.partner_id.phone or False  # copy phone
 
     def _inverse_partner_phone(self):
         for slot in self:
@@ -149,7 +152,7 @@ class FieldServicePlanningSlot(models.Model):
         "partner_id.city",
         "partner_id.country_id",
     )
-    def _compute_partner_address(self):
+    def _compute_partner_address(self):  # formatted address
         for slot in self:
             partner = slot.partner_id
             if not partner:
@@ -168,16 +171,16 @@ class FieldServicePlanningSlot(models.Model):
 
     def _field_service_span_hours(self):
         self.ensure_one()
-        if not (self.start_datetime and self.end_datetime):
+        if not (self.start_datetime and self.end_datetime):  # missing bounds
             return 0.0
         return max((self.end_datetime - self.start_datetime).total_seconds() / DAY_HOURS, 0.0)
 
     @api.depends("start_datetime", "end_datetime", "allocated_hours", "resource_ids")
-    def _compute_break_time(self):
+    def _compute_break_time(self):  # break duration
         if self.env.context.get("planning_keep_break_time"):
             return
         for slot in self:
-            if not (slot.start_datetime and slot.end_datetime):
+            if not (slot.start_datetime and slot.end_datetime):  # no span yet
                 slot.break_time = slot.break_time or 0.0
                 continue
             span = slot._field_service_span_hours() * slot._field_service_resource_factor()
@@ -185,7 +188,7 @@ class FieldServicePlanningSlot(models.Model):
 
     def _inverse_break_time(self):
         for slot in self:
-            if not (slot.start_datetime and slot.end_datetime):
+            if not (slot.start_datetime and slot.end_datetime):  # no span yet
                 continue
             span = slot._field_service_span_hours() * slot._field_service_resource_factor()
             slot.with_context(planning_keep_allocated_hours=True).write(
@@ -193,13 +196,13 @@ class FieldServicePlanningSlot(models.Model):
             )
 
     @api.depends("travel_time_in", "travel_distance_in", "travel_time_out", "travel_distance_out")
-    def _compute_travel_times_up_to_date(self):
+    def _compute_travel_times_up_to_date(self):  # freshness flag
         for slot in self:
             slot.travel_times_up_to_date = any(
                 getattr(slot, key) for key in TRAVEL_ESTIMATE_KEYS
             ) or not (slot.travel_time_in or slot.travel_distance_in)
 
-    def _inverse_travel_times_up_to_date(self):
+    def _inverse_travel_times_up_to_date(self):  # no-op inverse
         return True
 
     def write(self, vals):
@@ -256,10 +259,10 @@ class FieldServicePlanningSlot(models.Model):
             slot._send_geolocation(message="start")
         return True
 
-    def action_complete(self, from_status_bar=False):
+    def action_complete(self, from_status_bar=False):  # complete intervention
         return self._action_complete(from_status_bar=from_status_bar)
 
-    def _action_complete(self, from_status_bar=False):
+    def _action_complete(self, from_status_bar=False):  # completion core
         now = self._field_service_now()
         for slot in self:
             if slot.state not in ("3_in_progress", "2_published"):
@@ -280,7 +283,7 @@ class FieldServicePlanningSlot(models.Model):
                 slot._send_intervention_rating_mail()
         return True
 
-    def action_preview_worksheet(self):
+    def action_preview_worksheet(self):  # portal preview
         self.ensure_one()
         self._portal_ensure_token()
         return {
@@ -310,7 +313,7 @@ class FieldServicePlanningSlot(models.Model):
 
     def _compute_access_url(self):
         for slot in self:
-            slot.access_url = f"/my/field-service/{slot.id}"
+            slot.access_url = f"/my/field-service/{slot.id}"  # portal link
 
     def action_sign_report(self):
         self.ensure_one()
@@ -336,7 +339,7 @@ class FieldServicePlanningSlot(models.Model):
             },
         }
 
-    def action_open_map_navigation(self):
+    def action_open_map_navigation(self):  # navigate action
         self.ensure_one()
         if self.partner_id:
             return self.partner_id.action_partner_navigate()
@@ -370,7 +373,7 @@ class FieldServicePlanningSlot(models.Model):
             "planning.group_field_service_allow_customer_report"
         )
 
-    def _is_intervention_report_available(self):
+    def _is_intervention_report_available(self):  # report availability
         self.ensure_one()
         if not self._field_service_report_condition():
             return False
@@ -379,14 +382,14 @@ class FieldServicePlanningSlot(models.Model):
             return True
         return bool(self.sudo().search_count([("id", "=", self.id)] + list(domain), limit=1))
 
-    def _get_is_intervention_report_available_domain(self):
+    def _get_is_intervention_report_available_domain(self):  # availability domain
         if not self._field_service_feature_enabled(
             "planning.group_field_service_allow_customer_report"
         ):
             return [("id", "=", 0)]
         return []
 
-    def _can_show_sign_report_button(self):
+    def _can_show_sign_report_button(self):  # sign button state
         self.ensure_one()
         return self.state == "4_completed" and self._is_intervention_report_available()
 
@@ -416,7 +419,7 @@ class FieldServicePlanningSlot(models.Model):
             )
         return template
 
-    def _send_intervention_scheduled(self):
+    def _send_intervention_scheduled(self):  # scheduled confirmation mail
         for slot in self:
             company = slot.company_id or self.env.company
             if not company.field_service_confirmation_email:
@@ -442,7 +445,7 @@ class FieldServicePlanningSlot(models.Model):
         self.ensure_one()
         return self.partner_id or self.env.user.partner_id
 
-    def _send_intervention_rating_mail(self, force_send=False):
+    def _send_intervention_rating_mail(self, force_send=False):  # rating request mail
         for slot in self:
             if not slot._field_service_feature_enabled(
                 "planning.group_field_service_allow_customer_ratings"
@@ -481,7 +484,7 @@ class FieldServicePlanningSlot(models.Model):
             if not resource:
                 continue
             partner = resource._get_work_location(company=slot.company_id)
-            partner._ensure_geolocalized()
+            partner._ensure_geolocalized()  # geolocalize work address
             if not partner._has_valid_coordinates():
                 continue
             note = _("Location capture (%(action)s): latitude %(lat).5f, longitude %(lng).5f") % {
@@ -496,7 +499,7 @@ class FieldServicePlanningSlot(models.Model):
     # Travel estimation (offline Haversine, R2/R3)
     # ------------------------------------------------------------------
     @api.model
-    def _estimate_travel_times_without_mapbox(self, locations):
+    def _estimate_travel_times_without_mapbox(self, locations):  # local haversine
         """Offline Haversine estimator for an ordered list of partners."""
         partners = [
             loc
@@ -557,7 +560,7 @@ class FieldServicePlanningSlot(models.Model):
             slots._reschedule_with_travel_times()
         return True
 
-    def _reschedule_with_travel_times(self):
+    def _reschedule_with_travel_times(self):  # travel-aware shift reschedule
         draft_slots = self.filtered(lambda s: s.state == "1_draft" and s.partner_id)
         draft_slots = draft_slots.sorted(
             key=lambda s: (s.start_datetime or fields.Datetime.now(), s.id)

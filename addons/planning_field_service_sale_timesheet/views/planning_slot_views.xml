@@ -27,9 +27,9 @@
             <xpath expr="//header" position="inside">
                 <field name="material_line_product_count" invisible="1"/>
                 <button name="action_view_material" type="object" class="btn-secondary"
-                    groups="planning.group_field_service_allow_material"
-                    invisible="state not in ('3_in_progress', '4_completed') or material_line_product_count == 0"
-                    string="Products"/>
+                    string="Products" groups="planning.group_field_service_allow_material"
+                    invisible="state not in ('3_in_progress', '4_completed')
+                        or material_line_product_count == 0" />
             </xpath>
             <field position="after" name="sale_line_id">
                 <field name="under_warranty" readonly="not can_edit"

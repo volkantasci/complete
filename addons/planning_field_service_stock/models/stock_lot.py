@@ -32,9 +32,9 @@ class FieldServiceStockLot(models.Model):
     )
 
     @api.depends("slot_ids")
-    def _compute_slots_count(self):
+    def _compute_slots_count(self):  # count linked shifts
         for lot in self:
-            lot.slots_count = len(lot.slot_ids)
+            lot.slots_count = len(lot.slot_ids)  # one per shift
 
     def _compute_equipment_visibility(self):
         enabled = self.env["res.groups"]._is_feature_enabled(EQUIPMENT_GROUP)
@@ -52,7 +52,7 @@ class FieldServiceStockLot(models.Model):
                 owners |= commercial
         return owners
 
-    def _get_customer_quantities_by_lot(self):
+    def _get_customer_quantities_by_lot(self):  # aggregate lot amounts
         self.ensure_one()
         result = {}
         for line in self._get_customer_move_lines():

@@ -83,7 +83,7 @@ class TestSaleTimesheetEnterprise(TransactionCase):
                 "name": "Validated work",
                 "project_id": cls.project.id,
                 "task_id": cls.task.id,
-                "employee_id": cls.employee.id,
+                "employee_id": cls.employee.id,  # validated entry
                 "unit_amount": 3.0,
                 "date": today,
                 "so_line": cls.sale_line.id,
@@ -96,7 +96,7 @@ class TestSaleTimesheetEnterprise(TransactionCase):
                 "name": "Draft work",
                 "project_id": cls.project.id,
                 "task_id": cls.task.id,
-                "employee_id": cls.employee.id,
+                "employee_id": cls.employee.id,  # draft entry
                 "unit_amount": 5.0,
                 "date": today,
                 "so_line": cls.sale_line.id,
@@ -130,9 +130,9 @@ class TestSaleTimesheetEnterprise(TransactionCase):
         draft = Line.create(
             {
                 "name": "Toggle draft",
-                "project_id": self.project.id,
-                "task_id": self.task.id,
-                "employee_id": self.employee.id,
+                "project_id": self.project.id,  # draft entry project
+                "task_id": self.task.id,  # toggle case
+                "employee_id": self.employee.id,  # toggle entry
                 "unit_amount": 2.0,
                 "date": self.today,
                 "so_line": self.sale_line.id,

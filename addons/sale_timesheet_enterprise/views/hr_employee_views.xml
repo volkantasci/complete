@@ -8,7 +8,7 @@
         <field name="arch" type="xml">
             <xpath expr="//group[@name='application_group']" position="inside">
                 <field name="billable_time_target" invisible="not show_billable_time_target"/>
-                <field name="show_billable_time_target" invisible="1"/>
+                <field name="show_billable_time_target" invisible="1" readonly="1"/>
             </xpath>
         </field>
     </record>
@@ -20,7 +20,7 @@
             <xpath expr="//sheet" position="inside">
                 <group>
                     <field name="billable_time_target" invisible="not show_billable_time_target"/>
-                    <field name="show_billable_time_target" invisible="1"/>
+                    <field name="show_billable_time_target" invisible="1" readonly="1"/>
                 </group>
             </xpath>
         </field>

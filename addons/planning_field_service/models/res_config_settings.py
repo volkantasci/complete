@@ -8,20 +8,20 @@ PARAM_KEY = "planning_field_service.rating_shift_request_mail_template_id"
 class FieldServiceResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    field_service_confirmation_email = fields.Boolean(
+    field_service_confirmation_email = fields.Boolean(  # confirmation toggle
         string="Confirmation Email",
         related="company_id.field_service_confirmation_email",
         readonly=False,
     )
-    field_service_confirmation_mail_template_id = fields.Many2one(
-        comodel_name="mail.template",
-        string="Confirmation Email Template",
+    field_service_confirmation_mail_template_id = fields.Many2one(  # confirmation template
+        "mail.template",
+        string="Confirmation Email Template",  # related company field
         related="company_id.field_service_confirmation_mail_template_id",
         readonly=False,
     )
-    rating_shift_request_mail_template_id = fields.Many2one(
-        comodel_name="mail.template",
-        string="Rating Email Template",
+    rating_shift_request_mail_template_id = fields.Many2one(  # rating template
+        "mail.template",
+        string="Rating Email Template",  # rating request template
     )
 
     @api.model

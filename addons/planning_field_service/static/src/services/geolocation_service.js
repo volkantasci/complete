@@ -17,7 +17,7 @@ async function pushLiveLocation(env) {
                 try {
                     await env.services.orm.call(
                         "res.users",
-                        "update_resource_live_location",
+                        "update_resource_live_location",  // rpc method
                         [[user.userId], position.coords.latitude, position.coords.longitude]
                     );
                     const shouldErase = await env.services.orm.call(
@@ -43,7 +43,7 @@ async function pushLiveLocation(env) {
     });
 }
 
-export const fieldServiceGeolocationService = {
+export const fieldServiceGeolocationService = {  // gps watcher service
     dependencies: ["orm"],
     start(env) {
         let timer = null;
@@ -76,4 +76,7 @@ export const fieldServiceGeolocationService = {
     },
 };
 
-registry.category("services").add("field_service_geolocation", fieldServiceGeolocationService);
+registry.category("services").add(
+    "field_service_geolocation",
+    fieldServiceGeolocationService
+);

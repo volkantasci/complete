@@ -23,7 +23,7 @@
         "data/planning_field_service_data.xml",
         "report/intervention_report_templates.xml",
         "report/intervention_report_views.xml",
-        "views/planning_slot_views.xml",
+        "views/planning_slot_views.xml",  # slot form views
         "views/planning_field_service_views.xml",
         "views/planning_analysis_views.xml",
         "views/res_config_settings_views.xml",

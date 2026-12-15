@@ -60,7 +60,8 @@
         <field name="mode">primary</field>
         <field name="arch" type="xml">
             <xpath expr="//kanban" position="attributes">
-                <attribute name="js_class">my_timesheets_kpi_leaderboard_kanban</attribute>
+                <!-- kpi header -->
+                <attribute name="js_class" >my_timesheets_kpi_leaderboard_kanban</attribute>
             </xpath>
         </field>
     </record>

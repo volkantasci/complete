@@ -13,10 +13,12 @@ def _fsm_column_exists(env, table, column):
 
 
 class FieldServiceWorksheetAnalysis(models.Model):
-    _inherit = "planning.analysis.report"
+    _inherit = "planning.analysis.report"  # adds worksheet column
 
-    worksheet_template_id = fields.Many2one(
-        "worksheet.template", string="Worksheet Template", readonly=True
+    worksheet_template_id = fields.Many2one(  # analysis column
+        comodel_name="worksheet.template",
+        string="Worksheet Template",
+        readonly=True,
     )
 
     def _select(self):

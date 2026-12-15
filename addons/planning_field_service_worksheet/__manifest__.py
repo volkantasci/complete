@@ -12,9 +12,9 @@
     "auto_install": True,
     "data": [
         "security/ir.access.csv",
-        "views/worksheet_template_views.xml",
-        "views/planning_slot_views.xml",
         "views/planning_analysis_views.xml",
+        "views/worksheet_template_views.xml",  # worksheet templates action
+        "views/planning_slot_views.xml",  # intervention form and search views
         "report/intervention_report_templates.xml",
     ],
     "assets": {

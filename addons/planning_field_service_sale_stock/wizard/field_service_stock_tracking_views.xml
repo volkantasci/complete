@@ -16,9 +16,9 @@
                     </div>
                     <field name="tracking" invisible="1"/>
                     <field name="tracking_line_ids" context="{'default_wizard_id': id}">
-                        <list editable="bottom" create="false">
+                        <list create="false" editable="bottom">
                             <field name="lot_id" options="{'no_create': True, 'no_open': True}"/>
-                            <field name="quantity" optional="hide"/>
+                            <field name="quantity" optional="hide" readonly="0"/>
                             <field name="warehouse_id" column_invisible="1"/>
                             <field name="sale_order_line_id" column_invisible="1"/>
                         </list>

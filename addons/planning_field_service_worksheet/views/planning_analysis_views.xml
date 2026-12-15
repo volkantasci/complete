@@ -30,7 +30,7 @@
         <field ref="planning.complete_planning_analysis_graph" name="inherit_id"/>
         <field name="arch" type="xml">
             <field position="after" name="resource_ids">
-                <field name="worksheet_template_id"/>
+                <field name="worksheet_template_id" string="Worksheet Template"/>
             </field>
         </field>
     </record>

@@ -152,7 +152,7 @@ class TestPlanningFieldServiceBackend(TransactionCase):
         slot = self._make_slot(
             start_datetime=fields.Datetime.now().replace(microsecond=0) + timedelta(hours=1),
         )
-        slot.action_planning_publish_and_send()
+        slot.action_planning_publish_and_send()  # publish and notify
         self.assertEqual(slot.state, "2_published")
         mails = (
             self.env["mail.mail"].sudo().search([("subject", "ilike", "Intervention scheduled")])
@@ -364,7 +364,7 @@ class TestPlanningFieldServiceBackend(TransactionCase):
         self.env.flush_all()
         self.env.invalidate_all()
         rows = self.env["planning.analysis.report"].search([("slot_id", "=", slot.id)])
-        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows), 1)  # single analysis row
         self.assertEqual(rows.priority, "3", rows.read(["slot_id", "priority", "partner_id"]))
         self.assertEqual(rows.partner_id, self.partner)
         self.assertEqual(rows.partner_city, "Brussels")
@@ -399,7 +399,7 @@ class TestPlanningFieldServiceBackend(TransactionCase):
 
 
 @tagged("post_install", "-at_install")
-class TestPlanningFieldServicePortal(HttpCase):
+class TestPlanningFieldServicePortal(HttpCase):  # portal tests
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -502,7 +502,7 @@ class TestPlanningFieldServicePortal(HttpCase):
         self.assertEqual(sign_res.status_code, 200)
         data = sign_res.json()
         self.assertTrue(data.get("result", {}).get("success"), data)
-        self.slot.invalidate_recordset()
+        self.slot.invalidate_recordset()  # reload signature
         self.assertEqual(self.slot.worksheet_signed_by, "Portal FS Customer")
         self.assertTrue(self.slot.worksheet_signature)
         # rating email request triggered on signature

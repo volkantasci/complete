@@ -10,7 +10,7 @@ import { ProductCatalogSearchPanel } from "@product/product_catalog/product_cata
 import { kanbanView } from "@web/views/kanban/kanban_view";
 import { rpc } from "@web/core/network/rpc";
 
-export class FSMProductCatalogKanbanController extends ProductCatalogKanbanController {
+export class FSMProductCatalogKanbanController extends ProductCatalogKanbanController {  // fsm catalog
     setup() {
         super.setup();
         this.isFSM = this.props.context.product_catalog_order_model === "planning.slot";
@@ -23,7 +23,7 @@ export class FSMProductCatalogKanbanController extends ProductCatalogKanbanContr
 
     _defineButtonContent() {
         if (this.isFSM) {
-            this.buttonString = _t("Back to Shift");
+            this.buttonString = _t("Back to Shift");  // fsm label
             return;
         }
         super._defineButtonContent();
@@ -50,7 +50,7 @@ export class FSMProductCatalogKanbanController extends ProductCatalogKanbanContr
     }
 }
 
-export class FSMProductCatalogKanbanModel extends ProductCatalogKanbanModel {
+export class FSMProductCatalogKanbanModel extends ProductCatalogKanbanModel {  // fsm model
     _getOrderLinesInfoParams(params, productIds) {
         const res = super._getOrderLinesInfoParams(params, productIds);
         if (params.context.product_catalog_order_model === "planning.slot") {
@@ -62,7 +62,7 @@ export class FSMProductCatalogKanbanModel extends ProductCatalogKanbanModel {
 }
 
 export class FSMProductCatalogKanbanRenderer extends ProductCatalogKanbanRenderer {}
-export class FSMProductCatalogKanbanRecord extends ProductCatalogKanbanRecord {
+export class FSMProductCatalogKanbanRecord extends ProductCatalogKanbanRecord {  // fsm record
     _getUpdateQuantityAndGetPriceParams() {
         const res = super._getUpdateQuantityAndGetPriceParams();
         if (this.env.orderResModel === "planning.slot") {
@@ -73,14 +73,14 @@ export class FSMProductCatalogKanbanRecord extends ProductCatalogKanbanRecord {
     }
 }
 
-export const fsmProductCatalogKanbanView = {
+export const fsmProductCatalogKanbanView = {  // view registration
     ...kanbanView,
-    Controller: FSMProductCatalogKanbanController,
-    Model: FSMProductCatalogKanbanModel,
-    Renderer: FSMProductCatalogKanbanRenderer,
+    Controller: FSMProductCatalogKanbanController, // controller
+    Model: FSMProductCatalogKanbanModel, // model
+    Renderer: FSMProductCatalogKanbanRenderer,  // fsm renderer
     Record: FSMProductCatalogKanbanRecord,
     SearchPanel: ProductCatalogSearchPanel,
     buttonTemplate: "FSMProductCatalogKanbanController.Buttons",
 };
 
-registry.category("views").add("field_service_product_kanban", fsmProductCatalogKanbanView);
+registry.category("views").add("field_service_product_kanban", fsmProductCatalogKanbanView);  // fsm catalog view

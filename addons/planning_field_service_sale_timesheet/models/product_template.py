@@ -14,7 +14,7 @@ class FieldServiceTravelProduct(models.Model):
         companies = self.env["res.company"].sudo().search([(TRAVEL_COMPANY_FIELD, "in", self.ids)])
         return bool(companies)
 
-    def _unlink_except_use_for_travel_invoice(self):
+    def _unlink_except_use_for_travel_invoice(self):  # travel fee guard
         for template in self:
             if template._is_use_for_travel_invoice():
                 companies = (

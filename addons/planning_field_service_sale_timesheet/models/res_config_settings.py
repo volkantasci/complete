@@ -6,8 +6,8 @@ from odoo import fields, models
 class FieldServiceBillingSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    field_service_travel_fees_mode = fields.Selection(
-        related="company_id.field_service_travel_fees_mode",
+    field_service_travel_fees_mode = fields.Selection(  # mode toggle
+        related="company_id.field_service_travel_fees_mode",  # company mode
         readonly=False,
         string="Travel Fee Mode",
     )
@@ -16,7 +16,7 @@ class FieldServiceBillingSettings(models.TransientModel):
         readonly=False,
         string="Travel Product",
     )
-    planning_project_id = fields.Many2one(
+    planning_project_id = fields.Many2one(  # timesheet project
         related="company_id.planning_project_id",
         readonly=False,
         string="Timesheet Project",

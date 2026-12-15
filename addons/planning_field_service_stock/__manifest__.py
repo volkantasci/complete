@@ -12,9 +12,8 @@
     "auto_install": True,
     "data": [
         "security/ir.access.csv",
-        "views/planning_slot_views.xml",
-        "views/stock_lot_views.xml",
         "report/intervention_report_templates.xml",
+        "views/stock_lot_views.xml", "views/planning_slot_views.xml",
     ],
     "post_init_hook": "post_init",
     "installable": True,
