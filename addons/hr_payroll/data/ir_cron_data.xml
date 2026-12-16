@@ -2,41 +2,41 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data noupdate="1">
-        <record id="ir_cron_update_payroll_data" model="ir.cron">
-            <field name="name">Payroll: Update data</field>
-            <field name="model_id" ref="model_hr_payslip"/>
-            <field name="state" eval="'code'"/>
-            <field name="code" eval="'model._cron_update_payroll_data()'"/>
-            <field name="interval_number" eval="1"/>
-            <field name="interval_type" eval="'days'"/>
-            <field name="active" eval="True"/>
+        <record model="ir.cron" id="ir_cron_update_payroll_data">
+            <field eval="'Payroll: Update data'" name="name" />
+            <field ref="model_hr_payslip" name="model_id" />
+            <field eval="'code'" name="state" />
+            <field eval="'model._cron_update_payroll_data()'" name="code" />
+            <field eval="1" name="interval_number" />
+            <field eval="'days'" name="interval_type" />
+            <field eval="True" name="active" />
         </record>
-        <record id="ir_cron_generate_payslip_pdfs" model="ir.cron">
-            <field name="name">Payroll: Generate pdfs</field>
-            <field name="model_id" ref="model_hr_payslip"/>
-            <field name="state" eval="'code'"/>
-            <field name="code" eval="'model._cron_generate_pdf()'"/>
-            <field name="interval_number" eval="1"/>
-            <field name="interval_type" eval="'hours'"/>
-            <field name="active" eval="True"/>
+        <record model="ir.cron" id="ir_cron_generate_payslip_pdfs">
+            <field eval="'Payroll: Generate pdfs'" name="name" />
+            <field ref="model_hr_payslip" name="model_id" />
+            <field eval="'code'" name="state" />
+            <field eval="'model._cron_generate_pdf()'" name="code" />
+            <field eval="1" name="interval_number" />
+            <field eval="'hours'" name="interval_type" />
+            <field eval="True" name="active" />
         </record>
-        <record id="ir_cron_send_payroll_warning_email_alert" model="ir.cron">
-            <field name="name">Payroll: Warning Email Alert</field>
-            <field name="model_id" ref="model_hr_payroll_warning"/>
-            <field name="state" eval="'code'"/>
-            <field name="code" eval="'model._cron_payroll_warning_email_alert()'"/>
-            <field name="interval_number" eval="1"/>
-            <field name="interval_type" eval="'days'"/>
-            <field name="active" eval="True"/>
+        <record model="ir.cron" id="ir_cron_send_payroll_warning_email_alert">
+            <field eval="'Payroll: Warning Email Alert'" name="name" />
+            <field ref="model_hr_payroll_warning" name="model_id" />
+            <field eval="'code'" name="state" />
+            <field eval="'model._cron_payroll_warning_email_alert()'" name="code" />
+            <field eval="1" name="interval_number" />
+            <field eval="'days'" name="interval_type" />
+            <field eval="True" name="active" />
         </record>
-        <record id="ir_cron_auto_post_payruns" model="ir.cron">
-            <field name="name">Payroll: Auto-Post Pay Run Cron</field>
-            <field name="model_id" ref="model_hr_payslip_run"/>
-            <field name="state" eval="'code'"/>
-            <field name="code" eval="'model._cron_auto_post_payruns()'"/>
-            <field name="interval_number" eval="1"/>
-            <field name="interval_type" eval="'days'"/>
-            <field name="active" eval="True"/>
+        <record model="ir.cron" id="ir_cron_auto_post_payruns">
+            <field eval="'Payroll: Auto-Post Pay Run Cron'" name="name" />
+            <field ref="model_hr_payslip_run" name="model_id" />
+            <field eval="'code'" name="state" />
+            <field eval="'model._cron_auto_post_payruns()'" name="code" />
+            <field eval="1" name="interval_number" />
+            <field eval="'days'" name="interval_type" />
+            <field eval="True" name="active" />
         </record>
     </data>
 </odoo>

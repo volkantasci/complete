@@ -1,68 +1,140 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
+    <t t-name="hr_payroll.SeasonMotifAutumn">
+        <svg class="o_hr_payroll_season_svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 180 80">
+            <path d="M28 58 C14 54 10 40 20 30 C30 20 46 24 48 38 C50 50 40 60 28 58 Z" />
+            <path d="M28 58 L38 74" />
+            <path d="M22 38 L34 46 M30 32 L34 42" />
+            <path d="M84 30 C96 18 120 18 132 32 C120 44 96 44 84 30 Z" />
+            <path d="M84 30 L126 30" />
+            <path d="M96 24 L102 36 M108 21 L114 34 M120 23 L126 32" />
+            <circle cx="150" cy="46" r="14" />
+            <path d="M150 32 L150 60 M138 42 C142 46 146 48 150 48 C154 48 158 46 162 42" />
+            <path d="M150 32 C146 28 144 24 146 20" />
+        </svg>
+    </t>
+    <t t-name="hr_payroll.SeasonMotifWinter">
+        <svg class="o_hr_payroll_season_svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 180 80">
+            <path d="M28 18 L28 62 M8 30 L48 62 M48 30 L8 62" />
+            <path d="M28 18 L22 24 M28 18 L34 24 M8 30 L14 28 M48 30 L42 28" />
+            <path d="M28 62 L22 56 M28 62 L34 56 M8 62 L14 64 M48 62 L42 64" />
+            <path d="M86 60 L98 24 L110 60 M90 50 L106 50" />
+            <path d="M94 60 L94 72 M100 60 L100 72" />
+            <path d="M138 26 C150 26 154 38 146 44 L146 56 L130 56 L130 44 C122 38 126 26 138 26 Z" />
+            <path d="M130 44 L146 44" />
+        </svg>
+    </t>
+    <t t-name="hr_payroll.SeasonMotifSpring">
+        <svg class="o_hr_payroll_season_svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 180 80">
+            <circle cx="46" cy="40" r="8" />
+            <circle cx="46" cy="24" r="10" />
+            <circle cx="60" cy="32" r="10" />
+            <circle cx="60" cy="48" r="10" />
+            <circle cx="46" cy="56" r="10" />
+            <circle cx="32" cy="48" r="10" />
+            <circle cx="32" cy="32" r="10" />
+            <path d="M46 62 L46 74" />
+            <path d="M112 48 C112 30 128 22 144 26 C142 44 128 54 112 48 Z" />
+            <path d="M112 48 L136 32" />
+            <path d="M140 58 L152 58 M146 52 L146 64" />
+        </svg>
+    </t>
+    <t t-name="hr_payroll.SeasonMotifSummer">
+        <svg class="o_hr_payroll_season_svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 180 80">
+            <circle cx="52" cy="38" r="14" />
+            <path d="M52 14 L52 22 M52 54 L52 62 M28 38 L36 38 M68 38 L76 38" />
+            <path d="M35 21 L41 27 M63 49 L69 55 M69 21 L63 27 M41 49 L35 55" />
+            <path d="M100 56 C110 48 120 60 130 52 C140 44 150 56 160 48" />
+            <path d="M100 38 C110 30 120 42 130 34 C140 26 150 38 160 30" />
+        </svg>
+    </t>
     <t t-name="hr_payroll.HrPayrollDashboard">
         <div class="o_hr_payroll_dashboard">
-            <div class="o_hr_payroll_dashboard_timeline">
-                <div t-if="this.state.loading" class="o_hr_payroll_dashboard_loading">
-                    Loading payroll overview...
-                </div>
-                <div t-elif="this.state.error" class="o_hr_payroll_dashboard_error">
-                    <span t-out="this.state.error"/>
-                </div>
-                <t t-else="">
-                    <div class="o_hr_payroll_date_rail">
-                        <span>Today: <t t-out="this.state.today"/></span>
-                    </div>
-                    <div t-foreach="this.state.months" t-as="month" t-key="month.label || month_index"
-                         class="o_hr_payroll_month_card">
-                        <div class="o_hr_payroll_month_label" t-out="month.label"/>
-                        <div class="o_hr_payroll_month_art" aria-hidden="true">
-                            <i class="oi" data-icon="calendar_month"/>
-                        </div>
-                    </div>
-                    <div t-foreach="this.state.warnings" t-as="warning" t-key="warning.id || warning_index"
-                         class="o_hr_payroll_warning_card"
-                         t-att-class="'o_hr_payroll_warning_' + (warning.warning_color_class || 'warning')">
-                        <div class="o_hr_payroll_warning_body">
-                            <strong class="o_hr_payroll_warning_title" t-out="warning.name"/>
-                            <span class="o_hr_payroll_warning_description"
-                                  t-out="warning.description"/>
-                        </div>
-                        <div class="o_hr_payroll_warning_actions">
-                            <button type="button" class="btn btn-secondary"
-                                    t-on-click="() => this.openWarning(warning)">
-                                See details
-                            </button>
-                            <button type="button" class="btn btn-link"
-                                    t-on-click="() => this.snoozeWarning(warning.id)">
-                                Snooze
-                            </button>
-                        </div>
-                    </div>
-                    <div t-foreach="this.state.payruns" t-as="payrun" t-key="payrun.id || payrun_index"
-                         class="o_hr_payroll_payrun_dash_card"
-                         t-att-class="payrun.state === '03_paid' ? 'o_hr_payroll_payrun_paid' : ''">
-                        <div class="o_hr_payroll_payrun_dash_body">
-                            <strong t-out="payrun.name"/>
-                            <span>
-                                <t t-out="payrun.date_start"/>
-                                -
-                                <t t-out="payrun.date_end"/>
-                                |
-                                <t t-out="payrun.employee_count"/> Employees
-                            </span>
-                            <span t-out="payrun.state_label"/>
-                        </div>
-                        <div class="o_hr_payroll_payrun_dash_actions">
-                            <button type="button" class="btn btn-primary"
-                                    t-on-click="() => this.openPayrun(payrun.id)">
-                                Continue
-                            </button>
-                        </div>
-                    </div>
-                </t>
+            <div class="o_hr_payroll_dashboard_loading" t-if="this.state.loading">
+                Loading payroll overview...
             </div>
+            <div class="o_hr_payroll_dashboard_error" t-elif="this.state.error">
+                <span t-out="this.state.error" />
+            </div>
+            <t t-else="">
+                <div class="o_hr_payroll_timeline">
+                    <t t-as="month" t-foreach="this.state.months" t-key="month.month + '-' + month.year">
+                        <div class="o_hr_payroll_timeline_row o_hr_payroll_month_row">
+                            <div class="o_hr_payroll_date_cell" />
+                            <div class="o_hr_payroll_month_card">
+                                <div class="o_hr_payroll_month_label">
+                                    <span t-out="month.label" />
+                                </div>
+                                <div aria-hidden="true" class="o_hr_payroll_month_art">
+                                    <t t-call="hr_payroll.SeasonMotifAutumn" t-if="month.season === 'autumn'" />
+                                    <t t-call="hr_payroll.SeasonMotifWinter" t-elif="month.season === 'winter'" />
+                                    <t t-call="hr_payroll.SeasonMotifSpring" t-elif="month.season === 'spring'" />
+                                    <t t-call="hr_payroll.SeasonMotifSummer" t-else="" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="o_hr_payroll_timeline_row o_hr_payroll_row_with_date" t-if="month_index === 0">
+                            <div class="o_hr_payroll_date_cell o_hr_payroll_date_primary">
+                                <span t-out="this.state.anchorStart" />
+                            </div>
+                            <div class="o_hr_payroll_onboarding_card">
+                                <div class="o_hr_payroll_onboarding_body">
+                                    <strong class="o_hr_payroll_onboarding_title">
+                                        Configure your payslip layout
+                                    </strong>
+                                    <span class="o_hr_payroll_onboarding_subtitle">
+                                        Customize your payslip style.
+                                    </span>
+                                </div>
+                                <button class="btn btn-secondary" t-on-click="() =&gt; this.openCustomizeLayout()" type="button">
+                                    Customize Layout
+                                </button>
+                            </div>
+                        </div>
+                        <t t-if="month_index === 1">
+                            <div class="o_hr_payroll_timeline_row o_hr_payroll_row_with_date" t-as="warning" t-foreach="this.state.warnings" t-key="warning.id">
+                                <div class="o_hr_payroll_date_cell o_hr_payroll_date_primary">
+                                    <span t-if="warning_first" t-out="this.state.anchorToday" />
+                                </div>
+                                <div class="o_hr_payroll_warning_card">
+                                    <div class="o_hr_payroll_warning_body">
+                                        <strong class="o_hr_payroll_warning_title">
+                                            <i class="oi" data-icon="warning" />
+                                            <span t-out="warning.name" />
+                                        </strong>
+                                        <span class="o_hr_payroll_warning_description" t-out="warning.description" />
+                                    </div>
+                                    <button class="btn btn-primary o_hr_payroll_see_details" t-on-click="() =&gt; this.openWarning(warning)" type="button">
+                                        See details
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="o_hr_payroll_timeline_row o_hr_payroll_row_with_date" t-as="payrun" t-foreach="this.state.payruns" t-key="payrun.id">
+                                <div class="o_hr_payroll_date_cell">
+                                    <span t-if="payrun_first" t-out="this.state.anchorEnd" />
+                                </div>
+                                <div class="o_hr_payroll_payrun_dash_card">
+                                    <div class="o_hr_payroll_payrun_dash_body">
+                                        <strong class="o_hr_payroll_payrun_dash_title">
+                                            <t t-out="this.state.payruns.length" />
+                                            Current Payrun:
+                                            <t t-out="payrun.name" />
+                                        </strong>
+                                        <span class="o_hr_payroll_payrun_dash_state">
+                                            State of the payrun:
+                                            <t t-out="payrun.state_label" />
+                                        </span>
+                                    </div>
+                                    <button class="btn btn-secondary" t-on-click="() =&gt; this.openPayrun(payrun.id)" type="button">
+                                        Continue
+                                    </button>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </t>
         </div>
     </t>
 </templates>

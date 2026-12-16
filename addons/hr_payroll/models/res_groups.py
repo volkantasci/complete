@@ -3,11 +3,11 @@
 from odoo import models
 
 
-class ResGroups(models.Model):
+class ResGroups(models.Model):  #
     _inherit = "res.groups"
 
-    def _get_light_group_xmlids(self):
+    def _get_light_group_xmlids(self):  #
         return (
-            *super()._get_light_group_xmlids(),
-            "hr_payroll.group_payslip_display",
+            *super()._get_light_group_xmlids(),  #
+            "hr_payroll.group_payslip_display",  #
         )

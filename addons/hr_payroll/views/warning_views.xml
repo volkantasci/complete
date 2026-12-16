@@ -1,98 +1,91 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_payroll_warning_view_form" model="ir.ui.view">
-        <field name="name">hr.payroll.warning.form</field>
-        <field name="model">hr.payroll.warning</field>
-        <field name="arch" type="xml">
+    <record model="ir.ui.view" id="hr_payroll_warning_view_form">
+        <field eval="'hr.payroll.warning.form'" name="name" />
+        <field eval="'hr.payroll.warning'" name="model" />
+        <field type="xml" name="arch">
             <form string="Payroll Warning">
                 <sheet>
                     <div class="oe_title">
-                        <h1><field name="name"/></h1>
+                        <h1><field name="name" /></h1>
                     </div>
                     <group>
                         <group string="Evaluation">
-                            <field name="warning_type"/>
-                            <field name="model_id"/>
-                            <field name="model_name" readonly="1"/>
-                            <field name="warning_domain"
-                                   invisible="warning_type != 'domain'"/>
-                            <field name="evaluation_code"
-                                   invisible="warning_type != 'python'"/>
-                            <field name="country_id"/>
-                            <field name="closing_on"/>
-                            <field name="warning_offset_days"/>
+                            <field name="warning_type" />
+                            <field name="model_id" />
+                            <field readonly="1" name="model_name" />
+                            <field invisible="warning_type != 'domain'" name="warning_domain" />
+                            <field invisible="warning_type != 'python'" name="evaluation_code" />
+                            <field name="country_id" />
+                            <field name="closing_on" />
+                            <field name="warning_offset_days" />
                         </group>
                         <group string="Behavior">
-                            <field name="visible_to"/>
-                            <field name="email_visibility_type_id"/>
-                            <field name="block_payslips"/>
-                            <field name="is_in_contract"/>
-                            <field name="warning_color_class"/>
-                            <field name="sequence"/>
-                            <field name="active"/>
-                            <field name="snooze_date"/>
+                            <field name="visible_to" />
+                            <field name="email_visibility_type_id" />
+                            <field name="block_payslips" />
+                            <field name="is_in_contract" />
+                            <field name="warning_color_class" />
+                            <field name="sequence" />
+                            <field name="active" />
+                            <field name="snooze_date" />
                         </group>
                         <group string="Dashboard &amp; Model">
-                            <field name="display_on_dashboard"/>
-                            <field name="display_on_model"/>
-                            <field name="button_name"/>
-                            <field name="button_action"/>
+                            <field name="display_on_dashboard" />
+                            <field name="display_on_model" />
+                            <field name="button_name" />
+                            <field name="button_action" />
                         </group>
                         <group string="Email Alert">
-                            <field name="email_alert_days"/>
-                            <field name="email_message"/>
+                            <field name="email_alert_days" />
+                            <field name="email_message" />
                         </group>
                     </group>
-                    <field name="description"/>
+                    <field name="description" />
                 </sheet>
             </form>
         </field>
     </record>
 
-    <record id="hr_payroll_warning_view_list" model="ir.ui.view">
-        <field name="name">hr.payroll.warning.list</field>
-        <field name="model">hr.payroll.warning</field>
-        <field name="arch" type="xml">
+    <record model="ir.ui.view" id="hr_payroll_warning_view_list">
+        <field eval="'hr.payroll.warning.list'" name="name" />
+        <field eval="'hr.payroll.warning'" name="model" />
+        <field type="xml" name="arch">
             <list string="Payroll Warnings">
-                <field name="sequence" widget="handle"/>
-                <field name="name"/>
-                <field name="warning_type"/>
-                <field name="model_name"/>
-                <field name="visible_to"/>
-                <field name="warning_color_class"/>
-                <field name="block_payslips"/>
-                <field name="display_on_dashboard"/>
-                <field name="active"/>
+                <field widget="handle" name="sequence" />
+                <field name="name" />
+                <field name="warning_type" />
+                <field name="model_name" />
+                <field name="visible_to" />
+                <field name="warning_color_class" />
+                <field name="block_payslips" />
+                <field name="display_on_dashboard" />
+                <field name="active" />
             </list>
         </field>
     </record>
 
-    <record id="hr_payroll_warning_view_search" model="ir.ui.view">
-        <field name="name">hr.payroll.warning.search</field>
-        <field name="model">hr.payroll.warning</field>
-        <field name="arch" type="xml">
+    <record model="ir.ui.view" id="hr_payroll_warning_view_search">
+        <field eval="'hr.payroll.warning.search'" name="name" />
+        <field eval="'hr.payroll.warning'" name="model" />
+        <field type="xml" name="arch">
             <search string="Payroll Warnings">
-                <field name="name"/>
-                <field name="model_id"/>
-                <filter name="filter_assistant" string="Assistant"
-                        domain="[('visible_to', '=', 'assistant')]"/>
-                <filter name="filter_officer" string="Officer"
-                        domain="[('visible_to', '=', 'officer')]"/>
-                <filter name="filter_admin" string="Administrator"
-                        domain="[('visible_to', '=', 'admin')]"/>
-                <filter name="filter_blocking" string="Blocking"
-                        domain="[('block_payslips', '=', True)]"/>
-                <filter name="filter_archived" string="Archived"
-                        domain="[('active', '=', False)]"/>
+                <field name="name" />
+                <field name="model_id" />
+                <filter domain="[('visible_to', '=', 'assistant')]" name="filter_assistant" string="Assistant" />
+                <filter domain="[('visible_to', '=', 'officer')]" name="filter_officer" string="Officer" />
+                <filter domain="[('visible_to', '=', 'admin')]" name="filter_admin" string="Administrator" />
+                <filter domain="[('block_payslips', '=', True)]" name="filter_blocking" string="Blocking" />
+                <filter domain="[('active', '=', False)]" name="filter_archived" string="Archived" />
             </search>
         </field>
     </record>
 
-    <record id="action_hr_payroll_warning" model="ir.actions.act_window">
-        <field name="name">Payroll Warnings</field>
-        <field name="res_model">hr.payroll.warning</field>
-        <field name="view_mode">list,form</field>
-        <field name="search_view_id" ref="hr_payroll_warning_view_search"/>
+    <record model="ir.actions.act_window" id="action_hr_payroll_warning">
+        <field eval="'Payroll Warnings'" name="name" />
+        <field eval="'hr.payroll.warning'" name="res_model" />
+        <field eval="'list,form'" name="view_mode" />
+        <field ref="hr_payroll_warning_view_search" name="search_view_id" />
     </record>
 </odoo>

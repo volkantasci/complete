@@ -2,35 +2,35 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data noupdate="1">
-        <record id="l10n_be_monthly_benefit" model="hr.contract.salary.benefit.type">
-            <field name="name">Monthly Benefit</field>
-            <field name="periodicity">monthly</field>
-            <field name="sequence">10</field>
+        <record model="hr.contract.salary.benefit.type" id="l10n_be_monthly_benefit">
+            <field eval="'Monthly Benefit'" name="name" />
+            <field eval="'monthly'" name="periodicity" />
+            <field eval="10" name="sequence" />
         </record>
-        <record id="l10n_be_monthly_net" model="hr.contract.salary.benefit.type">
-            <field name="name">Monthly Net</field>
-            <field name="periodicity">monthly</field>
-            <field name="sequence">20</field>
+        <record model="hr.contract.salary.benefit.type" id="l10n_be_monthly_net">
+            <field eval="'Monthly Net'" name="name" />
+            <field eval="'monthly'" name="periodicity" />
+            <field eval="20" name="sequence" />
         </record>
-        <record id="l10n_be_monthly_cash" model="hr.contract.salary.benefit.type">
-            <field name="name">Monthly Cash</field>
-            <field name="periodicity">monthly</field>
-            <field name="sequence">30</field>
+        <record model="hr.contract.salary.benefit.type" id="l10n_be_monthly_cash">
+            <field eval="'Monthly Cash'" name="name" />
+            <field eval="'monthly'" name="periodicity" />
+            <field eval="30" name="sequence" />
         </record>
-        <record id="l10n_be_yearly_cash" model="hr.contract.salary.benefit.type">
-            <field name="name">Yearly Cash</field>
-            <field name="periodicity">yearly</field>
-            <field name="sequence">40</field>
+        <record model="hr.contract.salary.benefit.type" id="l10n_be_yearly_cash">
+            <field eval="'Yearly Cash'" name="name" />
+            <field eval="'yearly'" name="periodicity" />
+            <field eval="40" name="sequence" />
         </record>
-        <record id="l10n_be_non_financial_benefits" model="hr.contract.salary.benefit.type">
-            <field name="name">Non-Financial Benefits</field>
-            <field name="periodicity">yearly</field>
-            <field name="sequence">50</field>
+        <record model="hr.contract.salary.benefit.type" id="l10n_be_non_financial_benefits">
+            <field eval="'Non-Financial Benefits'" name="name" />
+            <field eval="'yearly'" name="periodicity" />
+            <field eval="50" name="sequence" />
         </record>
-        <record id="l10n_be_daily_benefit" model="hr.contract.salary.benefit.type">
-            <field name="name">Daily Benefit</field>
-            <field name="periodicity">monthly</field>
-            <field name="sequence">60</field>
+        <record model="hr.contract.salary.benefit.type" id="l10n_be_daily_benefit">
+            <field eval="'Daily Benefit'" name="name" />
+            <field eval="'monthly'" name="periodicity" />
+            <field eval="60" name="sequence" />
         </record>
     </data>
 </odoo>

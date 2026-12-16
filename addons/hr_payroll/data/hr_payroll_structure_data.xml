@@ -2,25 +2,25 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data noupdate="1">
-        <record id="structure_type_monthly" model="hr.payroll.structure.type">
-            <field name="name">Monthly</field>
-            <field name="sequence">10</field>
-            <field name="default_schedule_pay">monthly</field>
-            <field name="wage_type">monthly</field>
-            <field name="default_work_entry_type_id" ref="hr_work_entry.generic_work_entry_type_attendance"/>
+        <record model="hr.payroll.structure.type" id="structure_type_monthly">
+            <field eval="'Monthly'" name="name" />
+            <field eval="10" name="sequence" />
+            <field eval="'monthly'" name="default_schedule_pay" />
+            <field eval="'monthly'" name="wage_type" />
+            <field ref="hr_work_entry.generic_work_entry_type_attendance" name="default_work_entry_type_id" />
         </record>
-        <record id="structure_monthly_regular_pay" model="hr.payroll.structure">
-            <field name="name">Monthly Regular Pay</field>
-            <field name="code">monthly_regular</field>
-            <field name="sequence">10</field>
-            <field name="type_id" ref="structure_type_monthly"/>
-            <field name="country_id" eval="False"/>
-            <field name="use_worked_day_lines" eval="True"/>
-            <field name="payslip_name">Payslip</field>
-            <field name="active" eval="True"/>
+        <record model="hr.payroll.structure" id="structure_monthly_regular_pay">
+            <field eval="'Monthly Regular Pay'" name="name" />
+            <field eval="'monthly_regular'" name="code" />
+            <field eval="10" name="sequence" />
+            <field ref="structure_type_monthly" name="type_id" />
+            <field eval="False" name="country_id" />
+            <field eval="True" name="use_worked_day_lines" />
+            <field eval="'Payslip'" name="payslip_name" />
+            <field eval="True" name="active" />
         </record>
-        <record id="structure_type_monthly" model="hr.payroll.structure.type">
-            <field name="default_struct_id" ref="structure_monthly_regular_pay"/>
+        <record model="hr.payroll.structure.type" id="structure_type_monthly">
+            <field ref="structure_monthly_regular_pay" name="default_struct_id" />
         </record>
     </data>
 </odoo>

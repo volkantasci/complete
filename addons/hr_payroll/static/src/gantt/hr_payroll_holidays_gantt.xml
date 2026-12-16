@@ -3,7 +3,7 @@
 <templates xml:space="preserve">
     <t t-name="hr_payroll.HrPayrollTimeOffGanttPill">
         <div class="o_hr_payroll_time_off_pill">
-            <span t-out="name"/>
+            <span t-out="name" />
         </div>
     </t>
 </templates>
