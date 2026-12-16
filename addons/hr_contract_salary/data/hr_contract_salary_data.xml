@@ -2,103 +2,103 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- Seeded refusal reasons -->
-    <record id="offer_refusal_reason_salary" model="hr.contract.salary.offer.refusal.reason">
-        <field name="name">Salary below expectations</field>
-        <field name="sequence">10</field>
+    <record id='offer_refusal_reason_salary' model='hr.contract.salary.offer.refusal.reason'>
+        <field name='name'>Salary below expectations</field>
+        <field name='sequence'>10</field>
     </record>
-    <record id="offer_refusal_reason_other_offer" model="hr.contract.salary.offer.refusal.reason">
-        <field name="name">Accepted another offer</field>
-        <field name="sequence">20</field>
+    <record id='offer_refusal_reason_other_offer' model='hr.contract.salary.offer.refusal.reason'>
+        <field name='name'>Accepted another offer</field>
+        <field name='sequence'>20</field>
     </record>
-    <record id="offer_refusal_reason_personal" model="hr.contract.salary.offer.refusal.reason">
-        <field name="name">Personal reasons</field>
-        <field name="sequence">30</field>
+    <record id='offer_refusal_reason_personal' model='hr.contract.salary.offer.refusal.reason'>
+        <field name='name'>Personal reasons</field>
+        <field name='sequence'>30</field>
     </record>
 
     <!-- Seeded salary summary categories and rows -->
-    <record id="resume_category_salary" model="hr.contract.salary.resume.category">
-        <field name="name">Salary</field>
-        <field name="sequence">10</field>
+    <record id='resume_category_salary' model='hr.contract.salary.resume.category'>
+        <field name='name'>Salary</field>
+        <field name='sequence'>10</field>
     </record>
-    <record id="resume_category_benefits" model="hr.contract.salary.resume.category">
-        <field name="name">Benefits</field>
-        <field name="sequence">20</field>
+    <record id='resume_category_benefits' model='hr.contract.salary.resume.category'>
+        <field name='name'>Benefits</field>
+        <field name='sequence'>20</field>
     </record>
-    <record id="resume_category_employer" model="hr.contract.salary.resume.category">
-        <field name="name">Employer Cost</field>
-        <field name="sequence">30</field>
+    <record id='resume_category_employer' model='hr.contract.salary.resume.category'>
+        <field name='name'>Employer Cost</field>
+        <field name='sequence'>30</field>
     </record>
-    <record id="resume_row_gross" model="hr.contract.salary.resume">
-        <field name="name">Gross</field>
-        <field name="category_id" ref="resume_category_salary"/>
-        <field name="sequence">10</field>
-        <field name="value_type">version</field>
-        <field name="code">gross</field>
-        <field name="uom">currency</field>
+    <record id='resume_row_gross' model='hr.contract.salary.resume'>
+        <field name='name'>Gross</field>
+        <field name='category_id' ref='resume_category_salary'/>
+        <field name='sequence'>10</field>
+        <field name='value_type'>version</field>
+        <field name='code'>gross</field>
+        <field name='uom'>currency</field>
     </record>
-    <record id="resume_row_net" model="hr.contract.salary.resume">
-        <field name="name">Net</field>
-        <field name="category_id" ref="resume_category_salary"/>
-        <field name="sequence">20</field>
-        <field name="value_type">version</field>
-        <field name="code">net</field>
-        <field name="uom">currency</field>
+    <record id='resume_row_net' model='hr.contract.salary.resume'>
+        <field name='name'>Net</field>
+        <field name='category_id' ref='resume_category_salary'/>
+        <field name='sequence'>20</field>
+        <field name='value_type'>version</field>
+        <field name='code'>net</field>
+        <field name='uom'>currency</field>
     </record>
-    <record id="resume_row_benefits" model="hr.contract.salary.resume">
-        <field name="name">Benefits</field>
-        <field name="category_id" ref="resume_category_benefits"/>
-        <field name="sequence">10</field>
-        <field name="value_type">sum</field>
-        <field name="code">benefits</field>
-        <field name="uom">currency</field>
+    <record id='resume_row_benefits' model='hr.contract.salary.resume'>
+        <field name='name'>Benefits</field>
+        <field name='category_id' ref='resume_category_benefits'/>
+        <field name='sequence'>10</field>
+        <field name='value_type'>sum</field>
+        <field name='code'>benefits</field>
+        <field name='uom'>currency</field>
     </record>
-    <record id="resume_row_employer_cost" model="hr.contract.salary.resume">
-        <field name="name">Company Cost</field>
-        <field name="category_id" ref="resume_category_employer"/>
-        <field name="sequence">10</field>
-        <field name="value_type">monthly_total</field>
-        <field name="code">employer_cost</field>
-        <field name="uom">currency</field>
+    <record id='resume_row_employer_cost' model='hr.contract.salary.resume'>
+        <field name='name'>Company Cost</field>
+        <field name='category_id' ref='resume_category_employer'/>
+        <field name='sequence'>10</field>
+        <field name='value_type'>monthly_total</field>
+        <field name='code'>employer_cost</field>
+        <field name='uom'>currency</field>
     </record>
 
     <!-- Seeded personal info sections -->
-    <record id="personal_info_type_identity" model="hr.contract.salary.personal.info.type">
-        <field name="name">Identity</field>
-        <field name="sequence">10</field>
+    <record id='personal_info_type_identity' model='hr.contract.salary.personal.info.type'>
+        <field name='name'>Identity</field>
+        <field name='sequence'>10</field>
     </record>
-    <record id="personal_info_type_contact" model="hr.contract.salary.personal.info.type">
-        <field name="name">Contact</field>
-        <field name="sequence">20</field>
+    <record id='personal_info_type_contact' model='hr.contract.salary.personal.info.type'>
+        <field name='name'>Contact</field>
+        <field name='sequence'>20</field>
     </record>
-    <record id="personal_info_type_bank" model="hr.contract.salary.personal.info.type">
-        <field name="name">Bank Account</field>
-        <field name="sequence">30</field>
+    <record id='personal_info_type_bank' model='hr.contract.salary.personal.info.type'>
+        <field name='name'>Bank Account</field>
+        <field name='sequence'>30</field>
     </record>
 
     <!-- Invitation email templates -->
-    <record id="email_template_salary_offer" model="mail.template">
-        <field name="name">Recruitment: Your Salary Package</field>
-        <field name="model_id" ref="model_hr_contract_salary_offer"/>
-        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
-        <field name="email_to">{{ (object.applicant_id.email_from or object.employee_id.work_email or '') }}</field>
-        <field name="subject">Your Salary Package</field>
-        <field name="body_html" type="html">
+    <record id='email_template_salary_offer' model='mail.template'>
+        <field name='name'>Recruitment: Your Salary Package</field>
+        <field name='model_id' ref='model_hr_contract_salary_offer'/>
+        <field name='email_from'>{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name='email_to'>{{ (object.applicant_id.email_from or object.employee_id.work_email or '') }}</field>
+        <field name='subject'>Your Salary Package</field>
+        <field name='body_html' type='html'>
             <p>Hello,</p>
             <p>Your salary package is ready for review. Open the configurator to adjust benefits and complete your personal information:</p>
-            <p><a t-att-href="object.url" t-out="object.url"/></p>
-            <p>This link expires on <t t-out="object.offer_end_date"/>.</p>
+            <p><a t-att-href='object.url' t-out='object.url'/></p>
+            <p>This link expires on <t t-out='object.offer_end_date'/>.</p>
         </field>
     </record>
-    <record id="email_template_employee_salary_package" model="mail.template">
-        <field name="name">Employee: Contract And Salary Package</field>
-        <field name="model_id" ref="model_hr_contract_salary_offer"/>
-        <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
-        <field name="email_to">{{ (object.employee_id.work_email or object.employee_id.private_email or '') }}</field>
-        <field name="subject">Your Contract And Salary Package</field>
-        <field name="body_html" type="html">
+    <record id='email_template_employee_salary_package' model='mail.template'>
+        <field name='name'>Employee: Contract And Salary Package</field>
+        <field name='model_id' ref='model_hr_contract_salary_offer'/>
+        <field name='email_from'>{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+        <field name='email_to'>{{ (object.employee_id.work_email or object.employee_id.private_email or '') }}</field>
+        <field name='subject'>Your Contract And Salary Package</field>
+        <field name='body_html' type='html'>
             <p>Hello,</p>
             <p>Please review your new contract and salary package using the link below:</p>
-            <p><a t-att-href="object.url" t-out="object.url"/></p>
+            <p><a t-att-href='object.url' t-out='object.url'/></p>
         </field>
     </record>
 </odoo>

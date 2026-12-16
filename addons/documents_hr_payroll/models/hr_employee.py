@@ -1,21 +1,29 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
-from odoo.addons.documents_hr.models.res_company import _ensure_group_edit_grant
+from odoo import fields as odoo_fields
+from odoo import models as odoo_models
+from odoo.addons.documents_hr.models.res_company import (
+    _ensure_group_edit_grant,
+)
 
-_PAYROLL_FOLDER_GROUPS = "base.group_system,hr_payroll.group_hr_payroll_user"
+_PAYROLL_FOLDER_GROUPS = (
+    "base.group_system,hr_payroll.group_hr_payroll_user"
+)
 _PAYROLL_SUBFOLDER_NAME = "Payroll"
 
 
-class HubHrPayrollEmployee(models.Model):
+class PayrollDocsEmployeeExtension(odoo_models.Model):
     _inherit = "hr.employee"
 
-    hr_employee_payroll_folder_id = fields.Many2one(
+    hr_employee_payroll_folder_id = odoo_fields.Many2one(
         comodel_name="documents.document",
-        string="Payroll Documents Folder",
+        string='Payroll Documents Folder',
         copy=False,
         groups=_PAYROLL_FOLDER_GROUPS,
-        domain=[("shortcut_document_id", "=", False), ("type", "=", "folder")],
+        domain=[
+            ("shortcut_document_id", "=", False),
+            ("type", "=", "folder"),
+        ],
     )
 
     def _get_reserved_employee_subfolders(self):
@@ -23,14 +31,20 @@ class HubHrPayrollEmployee(models.Model):
         reserved.add(_PAYROLL_SUBFOLDER_NAME)
         return reserved
 
-    def _generate_employee_documents_folders(self, skip_subfolders=False):
-        super()._generate_employee_documents_folders(skip_subfolders=skip_subfolders)
+    def _generate_employee_documents_folders(
+        self, skip_subfolders=False
+    ):
+        super()._generate_employee_documents_folders(
+            skip_subfolders=skip_subfolders
+        )
         self._ensure_payroll_subfolders()
 
     def _ensure_payroll_subfolders(self):
         """Create the protected private Payroll subfolder inside each employee directory."""
         doc_env = self.env["documents.document"]
-        doc_sudo = doc_env.sudo().with_context(documents_skip_audit=True, no_document=True)
+        doc_sudo = doc_env.sudo().with_context(
+            documents_skip_audit=True, no_document=True
+        )
         for emp in self.sudo():
             root = emp.hr_employee_folder_id
             if not root:
@@ -61,7 +75,9 @@ class HubHrPayrollEmployee(models.Model):
                 )
             payroll_group = company.documents_hr_payroll_group_id
             if payroll_group:
-                _ensure_group_edit_grant(self.env, folder, payroll_group)
+                _ensure_group_edit_grant(
+                    self.env, folder, payroll_group
+                )
             emp.with_context(skip_emp_folder_rename=True).write(
                 {"hr_employee_payroll_folder_id": folder.id}
             )
@@ -76,7 +92,7 @@ class HubHrPayrollEmployee(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Resend All Payslips"),
+            "name": self.env._('Resend All Payslips'),
             "res_model": "hr.payslip.send.mail",
             "view_mode": "form",
             "target": "new",

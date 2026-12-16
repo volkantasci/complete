@@ -1,29 +1,30 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import fields as odoo_fields
+from odoo import models as odoo_models
 
 
-class RefuseOfferWizard(models.TransientModel):
+class DeclineOfferTransient(odoo_models.TransientModel):
     _name = "refuse.offer.wizard"
     _description = "Refuse Salary Offer"
 
-    offer_id = fields.Many2one(
+    offer_id = odoo_fields.Many2one(
         "hr.contract.salary.offer",
-        string="Salary Offer",
+        string='Salary Offer',
         required=True,
         ondelete="cascade",
     )
-    refusal_reason_id = fields.Many2one(
+    refusal_reason_id = odoo_fields.Many2one(
         "hr.contract.salary.offer.refusal.reason",
-        string="Refusal Reason",
+        string='Refusal Reason',
         required=True,
     )
-    refusal_date = fields.Datetime(
-        string="Refusal Date",
-        default=fields.Datetime.now,
+    refusal_date = odoo_fields.Datetime(
+        string='Refusal Date',
+        default=odoo_fields.Datetime.now,
         required=True,
     )
-    note = fields.Text(string="Additional Information")
+    note = odoo_fields.Text(string='Additional Information')
 
     def action_refuse(self):
         self.ensure_one()

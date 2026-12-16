@@ -2,99 +2,99 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- Salary Offer views -->
-    <record id="hr_contract_salary_offer_view_form" model="ir.ui.view">
-        <field name="name">hr.contract.salary.offer.form</field>
-        <field name="model">hr.contract.salary.offer</field>
-        <field name="arch" type="xml">
-            <form string="Salary Offer">
+    <record id='hr_contract_salary_offer_view_form' model='ir.ui.view'>
+        <field name='name'>hr.contract.salary.offer.form</field>
+        <field name='model'>hr.contract.salary.offer</field>
+        <field name='arch' type='xml'>
+            <form string='Salary Offer'>
                 <header>
-                    <button name="action_send_by_email" string="Send By Email" type="object" class="btn-primary"/>
-                    <button name="action_open_salary_configurator" string="Salary Configurator" type="object"/>
-                    <button name="action_regenerate_token" string="Regenerate Link" type="object"/>
-                    <button name="action_refuse_offer" string="Refuse Offer" type="object" invisible="state in ('refused', 'expired', 'cancelled')"/>
-                    <field name="state" widget="statusbar" statusbar_visible="open,half_signed,full_signed"/>
+                    <button name='action_send_by_email' string='Send By Email' type='object' class='btn-primary'/>
+                    <button name='action_open_salary_configurator' string='Salary Configurator' type='object'/>
+                    <button name='action_regenerate_token' string='Regenerate Link' type='object'/>
+                    <button name='action_refuse_offer' string='Refuse Offer' type='object' invisible='state in (&apos;refused&apos;, &apos;expired&apos;, &apos;cancelled&apos;)'/>
+                    <field name='state' widget='statusbar' statusbar_visible='open,half_signed,full_signed'/>
                 </header>
                 <sheet>
-                    <div class="oe_button_box" name="button_box">
-                        <button name="action_open_salary_configurator" type="object" class="oe_stat_button" icon="link">
+                    <div class='oe_button_box' name='button_box'>
+                        <button name='action_open_salary_configurator' type='object' class='oe_stat_button' icon='link'>
                             <span>Open Configurator</span>
                         </button>
                     </div>
-                    <div class="oe_title">
+                    <div class='oe_title'>
                         <h1>
-                            <field name="display_name" readonly="1"/>
+                            <field name='display_name' readonly='1'/>
                         </h1>
                     </div>
-                    <group name="offer_main">
-                        <group name="offer_left">
-                            <field name="contract_template_id"/>
-                            <field name="sign_template_id"/>
-                            <field name="applicant_id" invisible="not applicant_id"/>
-                            <field name="employee_id" invisible="not employee_id"/>
-                            <field name="job_title"/>
-                            <field name="employee_job_id"/>
-                            <field name="department_id"/>
-                            <field name="company_id" groups="base.group_multi_company"/>
-                            <field name="currency_id" invisible="1"/>
+                    <group name='offer_main'>
+                        <group name='offer_left'>
+                            <field name='contract_template_id'/>
+                            <field name='sign_template_id'/>
+                            <field name='applicant_id' invisible='not applicant_id'/>
+                            <field name='employee_id' invisible='not employee_id'/>
+                            <field name='job_title'/>
+                            <field name='employee_job_id'/>
+                            <field name='department_id'/>
+                            <field name='company_id' groups='base.group_multi_company'/>
+                            <field name='currency_id' invisible='1'/>
                         </group>
-                        <group name="offer_right">
-                            <field name="salary_amount"/>
-                            <field name="budget_type"/>
-                            <field name="final_yearly_costs"/>
-                            <field name="resource_calendar_id"/>
-                            <field name="structure_type_id"/>
-                            <field name="structure_id"/>
-                            <field name="contract_start_date"/>
-                            <field name="contract_end_date"/>
-                            <field name="future_version_date"/>
-                            <field name="is_contract_amendment"/>
-                        </group>
-                    </group>
-                    <group name="offer_simulation" string="Salary Simulation Preview">
-                        <group>
-                            <field name="gross_wage"/>
-                            <field name="net_wage"/>
-                            <field name="monthly_benefits"/>
-                            <field name="yearly_benefits"/>
-                        </group>
-                        <group>
-                            <field name="monthly_employer_cost"/>
-                            <field name="yearly_employer_cost"/>
-                            <field name="work_time_rate"/>
-                            <field name="offer_create_date" readonly="1"/>
-                            <field name="offer_end_date" readonly="1"/>
-                            <field name="validity_days_count"/>
+                        <group name='offer_right'>
+                            <field name='salary_amount'/>
+                            <field name='budget_type'/>
+                            <field name='final_yearly_costs'/>
+                            <field name='resource_calendar_id'/>
+                            <field name='structure_type_id'/>
+                            <field name='structure_id'/>
+                            <field name='contract_start_date'/>
+                            <field name='contract_end_date'/>
+                            <field name='future_version_date'/>
+                            <field name='is_contract_amendment'/>
                         </group>
                     </group>
-                    <group name="offer_link" string="Configurator Link">
-                        <field name="url" widget="SaveAndCopyToClipboardButton" readonly="1"/>
-                        <field name="access_token" widget="HrContractSalaryCopyClipboardURL"/>
-                        <field name="is_simulation_offer"/>
+                    <group name='offer_simulation' string='Salary Simulation Preview'>
+                        <group>
+                            <field name='gross_wage'/>
+                            <field name='net_wage'/>
+                            <field name='monthly_benefits'/>
+                            <field name='yearly_benefits'/>
+                        </group>
+                        <group>
+                            <field name='monthly_employer_cost'/>
+                            <field name='yearly_employer_cost'/>
+                            <field name='work_time_rate'/>
+                            <field name='offer_create_date' readonly='1'/>
+                            <field name='offer_end_date' readonly='1'/>
+                            <field name='validity_days_count'/>
+                        </group>
+                    </group>
+                    <group name='offer_link' string='Configurator Link'>
+                        <field name='url' widget='SaveAndCopyToClipboardButton' readonly='1'/>
+                        <field name='access_token' widget='HrContractSalaryCopyClipboardURL'/>
+                        <field name='is_simulation_offer'/>
                     </group>
                     <notebook>
-                        <page string="Signatories" name="signatories">
-                            <field name="sign_template_signatories_ids">
-                                <list editable="bottom">
-                                    <field name="order"/>
-                                    <field name="sign_role_id"/>
-                                    <field name="signatory"/>
-                                    <field name="partner_id" invisible="signatory != 'partner'"/>
+                        <page string='Signatories' name='signatories'>
+                            <field name='sign_template_signatories_ids'>
+                                <list editable='bottom'>
+                                    <field name='order'/>
+                                    <field name='sign_role_id'/>
+                                    <field name='signatory'/>
+                                    <field name='partner_id' invisible='signatory != &apos;partner&apos;'/>
                                 </list>
                             </field>
                         </page>
-                        <page string="Signature Requests" name="requests">
-                            <field name="sign_request_ids" widget="many2many_tags"/>
+                        <page string='Signature Requests' name='requests'>
+                            <field name='sign_request_ids' widget='many2many_tags'/>
                         </page>
-                        <page string="Proposed Contract" name="proposed_contract">
+                        <page string='Proposed Contract' name='proposed_contract'>
                             <group>
-                                <field name="employee_version_id"/>
-                                <field name="applicant_name" invisible="not applicant_id"/>
+                                <field name='employee_version_id'/>
+                                <field name='applicant_name' invisible='not applicant_id'/>
                             </group>
                         </page>
-                        <page string="Refusal" name="refusal" invisible="state != 'refused'">
+                        <page string='Refusal' name='refusal' invisible='state != &apos;refused&apos;'>
                             <group>
-                                <field name="refusal_reason"/>
-                                <field name="refusal_date"/>
+                                <field name='refusal_reason'/>
+                                <field name='refusal_date'/>
                             </group>
                         </page>
                     </notebook>
@@ -104,50 +104,50 @@
         </field>
     </record>
 
-    <record id="hr_contract_salary_offer_view_list" model="ir.ui.view">
-        <field name="name">hr.contract.salary.offer.list</field>
-        <field name="model">hr.contract.salary.offer</field>
-        <field name="arch" type="xml">
-            <list string="Salary Offers">
-                <field name="display_name"/>
-                <field name="applicant_id" optional="show"/>
-                <field name="employee_id" optional="show"/>
-                <field name="job_title" optional="show"/>
-                <field name="contract_start_date"/>
-                <field name="salary_amount"/>
-                <field name="currency_id" column_invisible="1"/>
-                <field name="offer_end_date"/>
-                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-warning="state == 'half_signed'" decoration-success="state == 'full_signed'" decoration-danger="state in ('refused', 'expired', 'cancelled')"/>
-                <field name="url" widget="HrContractSalaryUrlField" optional="hide"/>
+    <record id='hr_contract_salary_offer_view_list' model='ir.ui.view'>
+        <field name='name'>hr.contract.salary.offer.list</field>
+        <field name='model'>hr.contract.salary.offer</field>
+        <field name='arch' type='xml'>
+            <list string='Salary Offers'>
+                <field name='display_name'/>
+                <field name='applicant_id' optional='show'/>
+                <field name='employee_id' optional='show'/>
+                <field name='job_title' optional='show'/>
+                <field name='contract_start_date'/>
+                <field name='salary_amount'/>
+                <field name='currency_id' column_invisible='1'/>
+                <field name='offer_end_date'/>
+                <field name='state' widget='badge' decoration-info='state == &apos;open&apos;' decoration-warning='state == &apos;half_signed&apos;' decoration-success='state == &apos;full_signed&apos;' decoration-danger='state in (&apos;refused&apos;, &apos;expired&apos;, &apos;cancelled&apos;)'/>
+                <field name='url' widget='HrContractSalaryUrlField' optional='hide'/>
             </list>
         </field>
     </record>
 
-    <record id="hr_contract_salary_offer_view_kanban" model="ir.ui.view">
-        <field name="name">hr.contract.salary.offer.kanban</field>
-        <field name="model">hr.contract.salary.offer</field>
-        <field name="arch" type="xml">
-            <kanban class="o_kanban_mobile" sample="1">
-                <field name="display_name"/>
-                <field name="applicant_name"/>
-                <field name="employee_id"/>
-                <field name="job_title"/>
-                <field name="salary_amount"/>
-                <field name="currency_id"/>
-                <field name="state"/>
-                <field name="offer_end_date"/>
+    <record id='hr_contract_salary_offer_view_kanban' model='ir.ui.view'>
+        <field name='name'>hr.contract.salary.offer.kanban</field>
+        <field name='model'>hr.contract.salary.offer</field>
+        <field name='arch' type='xml'>
+            <kanban class='o_kanban_mobile' sample='1'>
+                <field name='display_name'/>
+                <field name='applicant_name'/>
+                <field name='employee_id'/>
+                <field name='job_title'/>
+                <field name='salary_amount'/>
+                <field name='currency_id'/>
+                <field name='state'/>
+                <field name='offer_end_date'/>
                 <templates>
-                    <t t-name="card">
-                        <div class="d-flex justify-content-between align-items-start">
-                            <strong class="o_kanban_record_title"><field name="display_name"/></strong>
-                            <field name="state" widget="badge" decoration-info="state == 'open'" decoration-warning="state == 'half_signed'" decoration-success="state == 'full_signed'" decoration-danger="state in ('refused', 'expired', 'cancelled')"/>
+                    <t t-name='card'>
+                        <div class='d-flex justify-content-between align-items-start'>
+                            <strong class='o_kanban_record_title'><field name='display_name'/></strong>
+                            <field name='state' widget='badge' decoration-info='state == &apos;open&apos;' decoration-warning='state == &apos;half_signed&apos;' decoration-success='state == &apos;full_signed&apos;' decoration-danger='state in (&apos;refused&apos;, &apos;expired&apos;, &apos;cancelled&apos;)'/>
                         </div>
-                        <div class="text-muted small">
-                            <field name="job_title"/>
+                        <div class='text-muted small'>
+                            <field name='job_title'/>
                         </div>
-                        <div class="d-flex justify-content-between mt-2">
-                            <span><field name="salary_amount"/> <field name="currency_id" class="d-none"/></span>
-                            <span class="text-muted small"><field name="offer_end_date"/></span>
+                        <div class='d-flex justify-content-between mt-2'>
+                            <span><field name='salary_amount'/> <field name='currency_id' class='d-none'/></span>
+                            <span class='text-muted small'><field name='offer_end_date'/></span>
                         </div>
                     </t>
                 </templates>
@@ -155,115 +155,115 @@
         </field>
     </record>
 
-    <record id="hr_contract_salary_offer_view_search" model="ir.ui.view">
-        <field name="name">hr.contract.salary.offer.search</field>
-        <field name="model">hr.contract.salary.offer</field>
-        <field name="arch" type="xml">
-            <search string="Salary Offers">
-                <field name="display_name"/>
-                <field name="applicant_name"/>
-                <field name="employee_id"/>
-                <field name="job_title"/>
-                <filter name="open" string="In Progress" domain="[('state', '=', 'open')]"/>
-                <filter name="signed" string="Fully Signed" domain="[('state', '=', 'full_signed')]"/>
-                <filter name="refused" string="Refused" domain="[('state', '=', 'refused')]"/>
+    <record id='hr_contract_salary_offer_view_search' model='ir.ui.view'>
+        <field name='name'>hr.contract.salary.offer.search</field>
+        <field name='model'>hr.contract.salary.offer</field>
+        <field name='arch' type='xml'>
+            <search string='Salary Offers'>
+                <field name='display_name'/>
+                <field name='applicant_name'/>
+                <field name='employee_id'/>
+                <field name='job_title'/>
+                <filter name='open' string='In Progress' domain='[(&apos;state&apos;, &apos;=&apos;, &apos;open&apos;)]'/>
+                <filter name='signed' string='Fully Signed' domain='[(&apos;state&apos;, &apos;=&apos;, &apos;full_signed&apos;)]'/>
+                <filter name='refused' string='Refused' domain='[(&apos;state&apos;, &apos;=&apos;, &apos;refused&apos;)]'/>
                 <separator/>
-                <filter name="applicant_offers" string="Applicant Offers" domain="[('applicant_id', '!=', False)]"/>
-                <filter name="employee_offers" string="Employee Offers" domain="[('applicant_id', '=', False)]"/>
+                <filter name='applicant_offers' string='Applicant Offers' domain='[(&apos;applicant_id&apos;, &apos;!=&apos;, False)]'/>
+                <filter name='employee_offers' string='Employee Offers' domain='[(&apos;applicant_id&apos;, &apos;=&apos;, False)]'/>
                 <group>
-                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
-                    <filter name="group_job" string="Job" context="{'group_by': 'employee_job_id'}"/>
+                    <filter name='group_state' string='Status' context='{&apos;group_by&apos;: &apos;state&apos;}'/>
+                    <filter name='group_job' string='Job' context='{&apos;group_by&apos;: &apos;employee_job_id&apos;}'/>
                 </group>
             </search>
         </field>
     </record>
 
-    <record id="action_hr_contract_salary_offer" model="ir.actions.act_window">
-        <field name="name">Offers</field>
-        <field name="res_model">hr.contract.salary.offer</field>
-        <field name="view_mode">kanban,list,form</field>
-        <field name="search_view_id" ref="hr_contract_salary_offer_view_search"/>
-        <field name="context">{'search_default_group_state': 1}</field>
+    <record id='action_hr_contract_salary_offer' model='ir.actions.act_window'>
+        <field name='name'>Offers</field>
+        <field name='res_model'>hr.contract.salary.offer</field>
+        <field name='view_mode'>kanban,list,form</field>
+        <field name='search_view_id' ref='hr_contract_salary_offer_view_search'/>
+        <field name='context'>{'search_default_group_state': 1}</field>
     </record>
 
     <!-- Applicant extension -->
-    <record id="hr_applicant_view_form_salary_offer" model="ir.ui.view">
-        <field name="name">hr.applicant.form.salary.contract</field>
-        <field name="model">hr.applicant</field>
-        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button name="action_generate_offer" string="Generate Offer" type="object" class="btn-primary" groups="hr_recruitment.group_hr_recruitment_user"/>
+    <record id='hr_applicant_view_form_salary_offer' model='ir.ui.view'>
+        <field name='name'>hr.applicant.form.salary.contract</field>
+        <field name='model'>hr.applicant</field>
+        <field name='inherit_id' ref='hr_recruitment.hr_applicant_view_form'/>
+        <field name='arch' type='xml'>
+            <xpath expr='//header' position='inside'>
+                <button name='action_generate_offer' string='Generate Offer' type='object' class='btn-primary' groups='hr_recruitment.group_hr_recruitment_user'/>
             </xpath>
-            <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_show_offers" type="object" class="oe_stat_button" icon="description" icon_class="oi-filled" groups="hr_recruitment.group_hr_recruitment_user">
-                    <field name="salary_offers_count" widget="statinfo" string="Salary Offers"/>
+            <xpath expr='//div[@name=&apos;button_box&apos;]' position='inside'>
+                <button name='action_show_offers' type='object' class='oe_stat_button' icon='description' icon_class='oi-filled' groups='hr_recruitment.group_hr_recruitment_user'>
+                    <field name='salary_offers_count' widget='statinfo' string='Salary Offers'/>
                 </button>
-                <button name="action_show_proposed_contracts" type="object" class="oe_stat_button" icon="contract" icon_class="oi-filled" groups="hr_recruitment.group_hr_recruitment_user">
-                    <field name="proposed_contracts_count" widget="statinfo" string="Proposed Contracts"/>
+                <button name='action_show_proposed_contracts' type='object' class='oe_stat_button' icon='contract' icon_class='oi-filled' groups='hr_recruitment.group_hr_recruitment_user'>
+                    <field name='proposed_contracts_count' widget='statinfo' string='Proposed Contracts'/>
                 </button>
             </xpath>
         </field>
     </record>
 
     <!-- Employee extension -->
-    <record id="hr_employee_view_form_salary_offer" model="ir.ui.view">
-        <field name="name">hr.employee.form.salary.contract</field>
-        <field name="model">hr.employee</field>
-        <field name="inherit_id" ref="hr_payroll.payroll_hr_employee_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button name="action_generate_offer" string="Generate Offer" type="object" class="btn-primary" groups="hr_payroll.group_hr_payroll_user"/>
+    <record id='hr_employee_view_form_salary_offer' model='ir.ui.view'>
+        <field name='name'>hr.employee.form.salary.contract</field>
+        <field name='model'>hr.employee</field>
+        <field name='inherit_id' ref='hr_payroll.payroll_hr_employee_view_form'/>
+        <field name='arch' type='xml'>
+            <xpath expr='//header' position='inside'>
+                <button name='action_generate_offer' string='Generate Offer' type='object' class='btn-primary' groups='hr_payroll.group_hr_payroll_user'/>
             </xpath>
-            <xpath expr="//div[@name='button_box']" position="inside">
-                <button name="action_show_offers" type="object" class="oe_stat_button" icon="description" icon_class="oi-filled" groups="hr_payroll.group_hr_payroll_user" invisible="not id">
-                    <field name="salary_offers_count" widget="statinfo" string="Salary Offers"/>
+            <xpath expr='//div[@name=&apos;button_box&apos;]' position='inside'>
+                <button name='action_show_offers' type='object' class='oe_stat_button' icon='description' icon_class='oi-filled' groups='hr_payroll.group_hr_payroll_user' invisible='not id'>
+                    <field name='salary_offers_count' widget='statinfo' string='Salary Offers'/>
                 </button>
-                <button name="action_show_contract_reviews" type="object" class="oe_stat_button" icon="contract" icon_class="oi-filled" groups="hr_payroll.group_hr_payroll_user" invisible="not id">
-                    <field name="contract_reviews_count" widget="statinfo" string="Contract Reviews"/>
+                <button name='action_show_contract_reviews' type='object' class='oe_stat_button' icon='contract' icon_class='oi-filled' groups='hr_payroll.group_hr_payroll_user' invisible='not id'>
+                    <field name='contract_reviews_count' widget='statinfo' string='Contract Reviews'/>
                 </button>
             </xpath>
         </field>
     </record>
 
     <!-- Job extension -->
-    <record id="hr_job_view_form_contract_template" model="ir.ui.view">
-        <field name="name">hr.job.form.contract.template</field>
-        <field name="model">hr.job</field>
-        <field name="inherit_id" ref="hr.view_hr_job_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//group[@name='contract']" position="inside">
-                <field name="contract_template_id"/>
+    <record id='hr_job_view_form_contract_template' model='ir.ui.view'>
+        <field name='name'>hr.job.form.contract.template</field>
+        <field name='model'>hr.job</field>
+        <field name='inherit_id' ref='hr.view_hr_job_form'/>
+        <field name='arch' type='xml'>
+            <xpath expr='//group[@name=&apos;contract&apos;]' position='inside'>
+                <field name='contract_template_id'/>
             </xpath>
         </field>
     </record>
 
     <!-- Contract template (hr.version) extension -->
-    <record id="hr_contract_template_form_view_salary" model="ir.ui.view">
-        <field name="name">hr.contract.template.form.salary</field>
-        <field name="model">hr.version</field>
-        <field name="inherit_id" ref="hr.hr_contract_template_form_view"/>
-        <field name="arch" type="xml">
-            <xpath expr="//group[@name='salary_info']" position="inside">
-                <field name="sign_template_id"/>
-                <field name="contract_update_template_id" groups="hr.group_hr_manager"/>
+    <record id='hr_contract_template_form_view_salary' model='ir.ui.view'>
+        <field name='name'>hr.contract.template.form.salary</field>
+        <field name='model'>hr.version</field>
+        <field name='inherit_id' ref='hr.hr_contract_template_form_view'/>
+        <field name='arch' type='xml'>
+            <xpath expr='//group[@name=&apos;salary_info&apos;]' position='inside'>
+                <field name='sign_template_id'/>
+                <field name='contract_update_template_id' groups='hr.group_hr_manager'/>
             </xpath>
-            <xpath expr="//notebook" position="inside">
-                <page string="Signatories" name="signatories" groups="hr.group_hr_manager">
-                    <field name="sign_template_signatories_ids">
-                        <list editable="bottom">
-                            <field name="order"/>
-                            <field name="sign_role_id"/>
-                            <field name="signatory"/>
-                            <field name="partner_id" invisible="signatory != 'partner'"/>
+            <xpath expr='//notebook' position='inside'>
+                <page string='Signatories' name='signatories' groups='hr.group_hr_manager'>
+                    <field name='sign_template_signatories_ids'>
+                        <list editable='bottom'>
+                            <field name='order'/>
+                            <field name='sign_role_id'/>
+                            <field name='signatory'/>
+                            <field name='partner_id' invisible='signatory != &apos;partner&apos;'/>
                         </list>
                     </field>
-                    <field name="contract_update_signatories_ids">
-                        <list editable="bottom">
-                            <field name="order"/>
-                            <field name="sign_role_id"/>
-                            <field name="signatory"/>
-                            <field name="partner_id" invisible="signatory != 'partner'"/>
+                    <field name='contract_update_signatories_ids'>
+                        <list editable='bottom'>
+                            <field name='order'/>
+                            <field name='sign_role_id'/>
+                            <field name='signatory'/>
+                            <field name='partner_id' invisible='signatory != &apos;partner&apos;'/>
                         </list>
                     </field>
                 </page>

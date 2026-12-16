@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
+import { Component, onWillStart, proxy, t, useProps } from '@odoo/owl';
 
 export class DocumentsEmployeeDeclarationListController extends Component {
-    static template = "documents_hr_payroll.DocumentsEmployeeDeclarationList";
+    static template = 'documents_hr_payroll.DocumentsEmployeeDeclarationList';
 
     props = useProps({
         declarations: t.array(t.any()),

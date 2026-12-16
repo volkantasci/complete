@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import fields as odoo_fields
+from odoo import models as odoo_models
 
 _DISPLAY_TYPES = [
     ("always", "Always Visible"),
@@ -20,54 +21,58 @@ _UOM_TYPES = [
 ]
 
 
-class HrContractSalaryBenefit(models.Model):
+class ConfigurableSalaryBenefit(odoo_models.Model):
     _inherit = "hr.contract.salary.benefit"
 
-    _fold_res_field_required = models.Constraint(
+    _fold_res_field_required = odoo_models.Constraint(
         "CHECK(NOT folded OR fold_res_field_id IS NOT NULL)",
         "A folded benefit must define the field used to collapse it.",
     )
 
-    is_configurable_benefit = fields.Boolean(
-        string="Configurable Benefit",
+    is_configurable_benefit = odoo_fields.Boolean(
+        string='Configurable Benefit',
         default=False,
     )
-    show_name = fields.Boolean(string="Show Name", default=True)
-    folded = fields.Boolean(string="Folded", default=False)
-    fold_label = fields.Char(string="Fold Label")
-    fold_res_field_id = fields.Many2one(
+    show_name = odoo_fields.Boolean(string='Show Name', default=True)
+    folded = odoo_fields.Boolean(string='Folded', default=False)
+    fold_label = odoo_fields.Char(string='Fold Label')
+    fold_res_field_id = odoo_fields.Many2one(
         "ir.model.fields",
-        string="Fold Field",
+        string='Fold Field',
         domain=[("model", "in", ["hr.version", "hr.employee"])],
     )
-    manual_res_field_id = fields.Many2one(
+    manual_res_field_id = odoo_fields.Many2one(
         "ir.model.fields",
-        string="Manual Field",
+        string='Manual Field',
         domain=[("model", "in", ["hr.version", "hr.employee"])],
     )
-    benefit_ids = fields.Many2many(
+    benefit_ids = odoo_fields.Many2many(
         "hr.contract.salary.benefit",
         relation="hr_contract_salary_benefit_benefit_rel",
         column1="benefit_id",
         column2="child_benefit_id",
-        string="Included Benefits",
+        string='Included Benefits',
     )
-    icon = fields.Char(string="Icon")
-    display_type = fields.Selection(
+    icon = odoo_fields.Char(string='Icon')
+    display_type = odoo_fields.Selection(
         selection=_DISPLAY_TYPES,
-        string="Display Type",
+        string='Display Type',
         default="always",
         required=True,
     )
-    slider_min = fields.Float(string="Slider Minimum", default=0.0)
-    slider_max = fields.Float(string="Slider Maximum", default=100.0)
-    slider_step = fields.Float(string="Slider Step", default=1.0)
-    value_ids = fields.One2many(
+    slider_min = odoo_fields.Float(
+        string='Slider Minimum', default=0.0
+    )
+    slider_max = odoo_fields.Float(
+        string='Slider Maximum', default=100.0
+    )
+    slider_step = odoo_fields.Float(string='Slider Step', default=1.0)
+    value_ids = odoo_fields.One2many(
         "hr.contract.salary.benefit.value",
         "benefit_id",
-        string="Available Values",
+        string='Available Values',
     )
-    value_type = fields.Selection(
+    value_type = odoo_fields.Selection(
         selection=[
             ("fixed", "Fixed"),
             ("version", "Employee Version"),
@@ -75,89 +80,91 @@ class HrContractSalaryBenefit(models.Model):
             ("monthly_total", "Monthly Total"),
             ("payslip", "Payslip Line"),
         ],
-        string="Value Type",
+        string='Value Type',
         default="fixed",
     )
-    always_show_description = fields.Boolean(
-        string="Always Show Description",
+    always_show_description = odoo_fields.Boolean(
+        string='Always Show Description',
         default=False,
     )
-    requested_documents_field_ids = fields.Many2many(
+    requested_documents_field_ids = odoo_fields.Many2many(
         "ir.model.fields",
         relation="hr_contract_salary_benefit_document_field_rel",
         column1="benefit_id",
         column2="field_id",
-        string="Requested Documents",
+        string='Requested Documents',
         domain=[("ttype", "=", "binary")],
     )
-    uom = fields.Selection(
+    uom = odoo_fields.Selection(
         selection=_UOM_TYPES,
-        string="Unit of Measure",
+        string='Unit of Measure',
         default="currency",
     )
-    activity_type_id = fields.Many2one(
+    activity_type_id = odoo_fields.Many2one(
         "mail.activity.type",
-        string="Follow-up Activity",
+        string='Follow-up Activity',
     )
-    activity_creation = fields.Selection(
+    activity_creation = odoo_fields.Selection(
         selection=[
             ("none", "Do Not Create"),
             ("on_signed", "After Signing"),
             ("on_refused", "After Refusal"),
         ],
-        string="Create Activity",
+        string='Create Activity',
         default="none",
     )
-    activity_creation_type = fields.Selection(
+    activity_creation_type = odoo_fields.Selection(
         selection=[
             ("fixed", "Fixed Responsible"),
             ("employee", "Employee's Manager"),
             ("responsible", "Document Responsible"),
         ],
-        string="Activity Responsible Mode",
+        string='Activity Responsible Mode',
         default="fixed",
     )
-    activity_responsible_id = fields.Many2one(
+    activity_responsible_id = odoo_fields.Many2one(
         "res.users",
-        string="Activity Responsible",
+        string='Activity Responsible',
     )
-    sign_template_id = fields.Many2one(
+    sign_template_id = odoo_fields.Many2one(
         "sign.template",
-        string="Follow-up Sign Template",
+        string='Follow-up Sign Template',
     )
-    sign_copy_partner_id = fields.Many2one(
+    sign_copy_partner_id = odoo_fields.Many2one(
         "res.partner",
-        string="Copy Partner",
+        string='Copy Partner',
     )
-    sign_frenquency = fields.Selection(
+    sign_frenquency = odoo_fields.Selection(
         selection=[
             ("once", "Once"),
             ("yearly", "Every Year"),
         ],
-        string="Signature Frequency",
+        string='Signature Frequency',
         default="once",
     )
 
 
-class HrContractSalaryBenefitValue(models.Model):
+class ConfigurableBenefitOption(odoo_models.Model):
     _name = "hr.contract.salary.benefit.value"
     _description = "Salary Benefit Value"
     _order = "sequence, id"
 
-    benefit_id = fields.Many2one(
+    benefit_id = odoo_fields.Many2one(
         "hr.contract.salary.benefit",
-        string="Benefit",
+        string='Benefit',
         required=True,
         ondelete="cascade",
         index=True,
     )
-    name = fields.Char(string="Label", required=True, translate=True)
-    sequence = fields.Integer(default=10)
-    value = fields.Char(string="Value")
-    description = fields.Html(string="Description")
-    res_field_id = fields.Many2one(
+    name = odoo_fields.Char(
+        string='Label', required=True, translate=True
+    )
+    sequence = odoo_fields.Integer(default=10)
+    value = odoo_fields.Char(string='Value')
+    description = odoo_fields.Html(string='Description')
+    res_field_id = odoo_fields.Many2one(
         "ir.model.fields",
-        string="Linked Field",
+        string='Linked Field',
         domain=[("model", "in", ["hr.version", "hr.employee"])],
     )
-    active = fields.Boolean(default=True)
+    active = odoo_fields.Boolean(default=True)

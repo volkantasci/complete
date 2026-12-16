@@ -2,21 +2,21 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module **/
 
-import { Component, useProps } from "@odoo/owl";
-import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
-import { standardFieldProps } from "@web/views/fields/standard_field_props";
+import { Component, useProps } from '@odoo/owl';
+import { registry } from '@web/core/registry';
+import { useService } from '@web/core/utils/hooks';
+import { standardFieldProps } from '@web/views/fields/standard_field_props';
 
 export class HrContractSalaryCopyClipboardURL extends Component {
-    static template = "hr_contract_salary.HrContractSalaryCopyClipboardURL";
+    static template = 'hr_contract_salary.HrContractSalaryCopyClipboardURL';
     props = useProps({ ...standardFieldProps });
 
     setup() {
-        this.notification = useService("notification");
+        this.notification = useService('notification');
     }
 
     get displayValue() {
-        return this.props.record.data[this.props.name] || "";
+        return this.props.record.data[this.props.name] || '';
     }
 
     async copyToClipboard() {
@@ -27,20 +27,20 @@ export class HrContractSalaryCopyClipboardURL extends Component {
         if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(value);
         }
-        this.notification.add("Link copied to clipboard", { type: "success" });
+        this.notification.add('Link copied to clipboard', { type: 'success' });
     }
 }
 
 export class SaveAndCopyToClipboardButton extends Component {
-    static template = "hr_contract_salary.SaveAndCopyToClipboardButton";
+    static template = 'hr_contract_salary.SaveAndCopyToClipboardButton';
     props = useProps({ ...standardFieldProps });
 
     setup() {
-        this.notification = useService("notification");
+        this.notification = useService('notification');
     }
 
     get displayValue() {
-        return this.props.record.data[this.props.name] || "";
+        return this.props.record.data[this.props.name] || '';
     }
 
     async saveAndCopy() {
@@ -49,21 +49,21 @@ export class SaveAndCopyToClipboardButton extends Component {
         if (value && navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(value);
         }
-        this.notification.add("Saved and copied to clipboard", { type: "success" });
+        this.notification.add('Saved and copied to clipboard', { type: 'success' });
     }
 }
 
 export class HrContractSalaryUrlField extends Component {
-    static template = "hr_contract_salary.HrContractSalaryUrlField";
+    static template = 'hr_contract_salary.HrContractSalaryUrlField';
     props = useProps({ ...standardFieldProps });
 
     get url() {
-        return this.props.record.data[this.props.name] || "";
+        return this.props.record.data[this.props.name] || '';
     }
 }
 
 export class BinaryContractFile extends Component {
-    static template = "hr_contract_salary.BinaryContractFile";
+    static template = 'hr_contract_salary.BinaryContractFile';
     props = useProps({ ...standardFieldProps });
 
     get hasFile() {
@@ -77,30 +77,30 @@ export class BinaryContractFile extends Component {
         }
         const data = await new Promise((resolve, reject) => {
             const reader = new FileReader();
-            reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
-            reader.onerror = () => reject(new Error("Unable to read file"));
+            reader.onload = () => resolve(String(reader.result || '').split(',')[1] || '');
+            reader.onerror = () => reject(new Error('Unable to read file'));
             reader.readAsDataURL(file);
         });
         await this.props.record.update({ [this.props.name]: data });
     }
 }
 
-registry.category("fields").add("HrContractSalaryCopyClipboardURL", {
+registry.category('fields').add('HrContractSalaryCopyClipboardURL', {
     component: HrContractSalaryCopyClipboardURL,
-    supportedTypes: ["char"],
+    supportedTypes: ['char'],
 });
 
-registry.category("fields").add("SaveAndCopyToClipboardButton", {
+registry.category('fields').add('SaveAndCopyToClipboardButton', {
     component: SaveAndCopyToClipboardButton,
-    supportedTypes: ["char"],
+    supportedTypes: ['char'],
 });
 
-registry.category("fields").add("HrContractSalaryUrlField", {
+registry.category('fields').add('HrContractSalaryUrlField', {
     component: HrContractSalaryUrlField,
-    supportedTypes: ["char"],
+    supportedTypes: ['char'],
 });
 
-registry.category("fields").add("binaryContractFile", {
+registry.category('fields').add('binaryContractFile', {
     component: BinaryContractFile,
-    supportedTypes: ["binary"],
+    supportedTypes: ['binary'],
 });

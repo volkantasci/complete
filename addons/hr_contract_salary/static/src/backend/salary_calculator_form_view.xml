@@ -1,64 +1,101 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="hr_contract_salary.SalaryCalculatorForm">
-        <div class="o_salary_calculator_mock_backdrop">
-            <div class="o_salary_calculator_modal">
-                <div class="modal-header">
-                    <h4 class="modal-title">Salary Calculator</h4>
+<templates xml:space='preserve'>
+    <t t-name='hr_contract_salary.SalaryCalculatorForm'>
+        <div class='o_salary_calculator_mock_backdrop'>
+            <div class='o_salary_calculator_modal'>
+                <div class='modal-header'>
+                    <h4 class='modal-title'>Gross-Net Salary Calculator</h4>
+                    <button type='button' class='btn-close' aria-label='Close'
+                            t-on-click='() => this.onClose()'/>
                 </div>
-                <div class="modal-body">
-                    <div class="o_salary_calculator_grid">
-                        <div class="o_salary_calculator_inputs">
-                            <label for="o_salary_calc_employee">Employee</label>
-                            <select id="o_salary_calc_employee" t-on-change="(ev) => this.onEmployeeChange(ev)">
-                                <option value="">Select an employee</option>
-                                <t t-foreach="this.state.employees" t-as="employee" t-key="employee.id">
-                                    <option t-att-value="employee.id" t-out="employee.name"/>
-                                </t>
-                            </select>
-                            <label for="o_salary_calc_salary">Salary</label>
-                            <input id="o_salary_calc_salary" type="number" step="0.01"
-                                   t-att-value="this.state.salary" t-on-change="(ev) => this.onSalaryInput(ev)"
-                                   t-on-blur="() => this.updateMetrics()"/>
-                            <label for="o_salary_calc_structure">Pay Structure</label>
-                            <select id="o_salary_calc_structure" t-model="this.state.structureId"
-                                    t-on-change="() => this.updateMetrics()">
-                                <option value="">Select a structure</option>
-                                <t t-foreach="this.state.structures" t-as="structure" t-key="structure.id">
-                                    <option t-att-value="structure.id" t-out="structure.name"/>
-                                </t>
-                            </select>
+                <div class='modal-body'>
+                    <div class='o_salary_calculator_grid'>
+                        <div class='o_salary_calculator_inputs'>
+                            <div class='o_salary_calculator_field'>
+                                <label for='o_salary_calc_employee'>Employee</label>
+                                <select id='o_salary_calc_employee'
+                                        class='o_salary_calculator_control'
+                                        t-on-change='(ev) => this.onEmployeeChange(ev)'>
+                                    <option value=''>Select an employee</option>
+                                    <t t-foreach='this.state.employees' t-as='employee' t-key='employee.id'>
+                                        <option t-att-value='employee.id'
+                                                t-att-selected='employee.id === this.state.employeeId'
+                                                t-out='employee.name'/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class='o_salary_calculator_field'>
+                                <label for='o_salary_calc_salary'>Salary</label>
+                                <div class='o_salary_calculator_salary'>
+                                    <span class='o_salary_calculator_currency' t-out='this.state.currencySymbol'/>
+                                    <input id='o_salary_calc_salary' type='text' inputmode='decimal'
+                                           t-att-value='this.formatAmount(this.state.salary)'
+                                           t-on-change='(ev) => this.onSalaryChange(ev)'/>
+                                    <select class='o_salary_calculator_budget'
+                                            aria-label='Budget mode'
+                                            t-on-change='(ev) => this.onBudgetModeChange(ev)'>
+                                        <t t-foreach='this.budgetOptions' t-as='option' t-key='option.value'>
+                                            <option t-att-value='option.value'
+                                                    t-att-selected='option.value === this.state.budgetMode'
+                                                    t-out='option.label'/>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class='o_salary_calculator_field'>
+                                <label for='o_salary_calc_structure'>Pay Structure</label>
+                                <select id='o_salary_calc_structure'
+                                        class='o_salary_calculator_control'
+                                        t-on-change='(ev) => this.onStructureChange(ev)'>
+                                    <option value=''>Select a structure</option>
+                                    <t t-foreach='this.state.structures' t-as='structure' t-key='structure.id'>
+                                        <option t-att-value='structure.id'
+                                                t-att-selected='structure.id === this.state.structureId'
+                                                t-out='structure.name'/>
+                                    </t>
+                                </select>
+                            </div>
+                            <div class='o_salary_calculator_field'>
+                                <span class='o_salary_calculator_label'>Working Schedule</span>
+                                <span class='o_salary_calculator_schedule' t-out='this.scheduleLabel'/>
+                            </div>
                         </div>
-                        <div class="o_salary_calculator_summary">
-                            <h5>Live Summary</h5>
-                            <div class="o_salary_calculator_metric">
-                                <span>Gross</span>
-                                <strong t-out="this.formatAmount(this.state.metrics.gross)"/>
+                        <div class='o_salary_calculator_summary'>
+                            <div class='o_salary_calculator_metric'>
+                                <span class='o_salary_calculator_metric_label'>Gross (100%)</span>
+                                <strong><t t-out='this.formatCurrency(this.state.metrics.gross)'/> / month</strong>
                             </div>
-                            <div class="o_salary_calculator_metric">
-                                <span>Net</span>
-                                <strong t-out="this.formatAmount(this.state.metrics.net)"/>
+                            <div class='o_salary_calculator_metric'>
+                                <span class='o_salary_calculator_metric_label'>Net</span>
+                                <strong><t t-out='this.formatCurrency(this.state.metrics.net)'/> / month</strong>
                             </div>
-                            <div class="o_salary_calculator_metric">
-                                <span>Benefits</span>
-                                <strong t-out="this.formatAmount(this.state.metrics.benefits)"/>
+                            <div class='o_salary_calculator_metric o_salary_calculator_metric_values'>
+                                <span class='o_salary_calculator_metric_label'>Benefits</span>
+                                <div class='o_salary_calculator_value_stack'>
+                                    <strong t-out='this.formatCurrency(this.state.metrics.benefits) + &apos; / month&apos;'/>
+                                    <span t-out='this.formatCurrency(this.state.metrics.yearly_benefits) + &apos; / year&apos;'/>
+                                </div>
                             </div>
-                            <div class="o_salary_calculator_metric">
-                                <span>Company Cost</span>
-                                <strong t-out="this.formatAmount(this.state.metrics.employer_cost)"/>
-                            </div>
-                            <div class="o_salary_calculator_metric text-muted small">
-                                <span>Yearly Company Cost</span>
-                                <strong t-out="this.formatAmount(this.state.metrics.yearly_employer_cost)"/>
+                            <div class='o_salary_calculator_metric o_salary_calculator_metric_values'>
+                                <span class='o_salary_calculator_metric_label'>Company cost</span>
+                                <div class='o_salary_calculator_value_stack'>
+                                    <strong t-out='this.formatCurrency(this.state.metrics.employer_cost) + &apos; / month&apos;'/>
+                                    <span t-out='this.formatCurrency(this.state.metrics.yearly_employer_cost) + &apos; / year&apos;'/>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-primary" t-on-click="() => this.onConfigureBenefits()">Configure Benefits</button>
-                    <button type="button" class="btn btn-secondary" t-on-click="() => this.onCopyLink()">Copy Link</button>
-                    <button type="button" class="btn btn-secondary" t-on-click="() => this.onClose()">Close</button>
+                <div class='modal-footer'>
+                    <button type='button' class='btn btn-primary o_salary_calculator_configure'
+                            t-on-click='() => this.onConfigureBenefits()'>Configure Benefits</button>
+                    <button type='button' class='btn btn-primary o_salary_calculator_copy'
+                            t-on-click='() => this.onCopyLink()'>
+                        <i class='oi' data-icon='content_copy'/> Copy Link
+                    </button>
+                    <button type='button' class='btn btn-secondary o_salary_calculator_close'
+                            t-on-click='() => this.onClose()'>Close</button>
                 </div>
             </div>
         </div>

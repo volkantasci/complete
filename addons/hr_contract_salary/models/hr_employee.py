@@ -1,20 +1,28 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import (
+    api as odoo_api,
+)
+from odoo import (
+    fields as odoo_fields,
+)
+from odoo import (
+    models as odoo_models,
+)
 
 _EMPLOYEE_GROUPS = "hr.group_hr_user,hr_payroll.group_hr_payroll_user"
 
 
-class HrEmployee(models.Model):
+class OfferEmployeeBridge(odoo_models.Model):
     _inherit = "hr.employee"
 
-    salary_offers_count = fields.Integer(
-        string="Salary Offers Count",
+    salary_offers_count = odoo_fields.Integer(
+        string='Salary Offers Count',
         compute="_compute_salary_offers_count",
         groups=_EMPLOYEE_GROUPS,
     )
-    contract_reviews_count = fields.Integer(
-        string="Contract Reviews Count",
+    contract_reviews_count = odoo_fields.Integer(
+        string='Contract Reviews Count',
         compute="_compute_contract_reviews_count",
         groups=_EMPLOYEE_GROUPS,
     )
@@ -41,14 +49,15 @@ class HrEmployee(models.Model):
         offer = self.env["hr.contract.salary.offer"].create(
             {
                 "employee_id": self.id,
-                "company_id": self.company_id.id or self.env.company.id,
+                "company_id": self.company_id.id
+                or self.env.company.id,
                 "employee_job_id": self.job_id.id,
                 "department_id": self.department_id.id,
                 "job_title": self.job_title or self.job_id.name,
                 "resource_calendar_id": self.resource_calendar_id.id,
                 "structure_type_id": self.structure_type_id.id,
                 "salary_amount": self.wage,
-                "contract_start_date": fields.Date.today(),
+                "contract_start_date": odoo_fields.Date.today(),
             }
         )
         return offer._get_offer_form_action()
@@ -57,7 +66,7 @@ class HrEmployee(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Salary Offers"),
+            "name": self.env._('Salary Offers'),
             "res_model": "hr.contract.salary.offer",
             "view_mode": "kanban,list,form",
             "domain": [("employee_id", "=", self.id)],
@@ -68,7 +77,7 @@ class HrEmployee(models.Model):
         self.ensure_one()
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Contract Reviews"),
+            "name": self.env._('Contract Reviews'),
             "res_model": "hr.contract.salary.offer",
             "view_mode": "kanban,list,form",
             "domain": [
@@ -78,21 +87,21 @@ class HrEmployee(models.Model):
         }
 
 
-class HrEmployeePublic(models.Model):
+class OfferEmployeePublicBridge(odoo_models.Model):
     _inherit = "hr.employee.public"
 
-    salary_offers_count = fields.Integer(
-        string="Salary Offers Count",
+    salary_offers_count = odoo_fields.Integer(
+        string='Salary Offers Count',
         compute="_compute_public_salary_counts",
         compute_sudo=True,
     )
-    contract_reviews_count = fields.Integer(
-        string="Contract Reviews Count",
+    contract_reviews_count = odoo_fields.Integer(
+        string='Contract Reviews Count',
         compute="_compute_public_salary_counts",
         compute_sudo=True,
     )
 
-    @api.depends_context("uid")
+    @odoo_api.depends_context("uid")
     def _compute_public_salary_counts(self):
         Offer = self.env["hr.contract.salary.offer"].sudo()
         for public in self:
@@ -104,7 +113,11 @@ class HrEmployeePublic(models.Model):
             offers = Offer.search([("employee_id", "=", employee.id)])
             public.salary_offers_count = len(offers)
             public.contract_reviews_count = len(
-                offers.filtered(lambda o: o.state in ("half_signed", "full_signed"))
+                offers.filtered(
+                    lambda o: (
+                        o.state in ("half_signed", "full_signed")
+                    )
+                )
             )
 
     def action_show_offers(self):

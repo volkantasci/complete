@@ -1,17 +1,17 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<odoo noupdate="1">
+<odoo noupdate='1'>
     <!-- Payroll Dashboard warning: vehicles assigned to a driver whose employee has
          no running (open) vehicle contract. -->
-    <record model="hr.payroll.warning" id="hr_payroll_warning_vehicle_without_running_contract">
-        <field name="name">Drivers Without Running Contract</field>
-        <field name="description">Active fleet vehicles are assigned to a driver, but the driver has no running vehicle contract. Review the fleet contracts to keep the payroll driver coverage compliant.</field>
-        <field name="warning_type">domain</field>
-        <field name="model_id" ref="fleet.model_fleet_vehicle"/>
-        <field name="warning_domain">[('driver_id', '!=', False), ('driver_id.active', '=', True), ('log_contracts.state', '!=', 'open')]</field>
-        <field name="visible_to">assistant</field>
-        <field name="display_on_dashboard" eval="True"/>
-        <field name="warning_color_class">warning</field>
-        <field name="sequence">60</field>
+    <record model='hr.payroll.warning' id='hr_payroll_warning_vehicle_without_running_contract'>
+        <field name='name'>Drivers Without Running Contract</field>
+        <field name='description'>Active fleet vehicles are assigned to a driver, but the driver has no running vehicle contract. Review the fleet contracts to keep the payroll driver coverage compliant.</field>
+        <field name='warning_type'>domain</field>
+        <field name='model_id' ref='fleet.model_fleet_vehicle'/>
+        <field name='warning_domain'>[('driver_id', '!=', False), ('driver_id.active', '=', True), ('log_contracts.state', '!=', 'open')]</field>
+        <field name='visible_to'>assistant</field>
+        <field name='display_on_dashboard' eval='True'/>
+        <field name='warning_color_class'>warning</field>
+        <field name='sequence'>60</field>
     </record>
 </odoo>

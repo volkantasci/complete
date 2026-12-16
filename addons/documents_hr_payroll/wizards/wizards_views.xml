@@ -1,46 +1,46 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_payslip_send_mail_view_form" model="ir.ui.view">
-        <field name="name">hr.payslip.send.mail.form</field>
-        <field name="model">hr.payslip.send.mail</field>
-        <field name="arch" type="xml">
-            <form string="Send Payslips By Email">
+    <record id='hr_payslip_send_mail_view_form' model='ir.ui.view'>
+        <field name='name'>hr.payslip.send.mail.form</field>
+        <field name='model'>hr.payslip.send.mail</field>
+        <field name='arch' type='xml'>
+            <form string='Send Payslips By Email'>
                 <group>
-                    <field name="employee_id" invisible="not employee_id"/>
-                    <field name="payslip_ids" widget="many2many_tags" invisible="not employee_id"/>
+                    <field name='employee_id' invisible='not employee_id'/>
+                    <field name='payslip_ids' widget='many2many_tags' invisible='not employee_id'/>
                 </group>
-                <group string="Message">
-                    <field name="custom_comment" nolabel="1" colspan="2"
-                           placeholder="Add a personal comment before your payslip..."/>
+                <group string='Message'>
+                    <field name='custom_comment' nolabel='1' colspan='2'
+                           placeholder='Add a personal comment before your payslip...'/>
                 </group>
                 <footer>
-                    <button name="action_send" string="Send" type="object" class="btn-primary"/>
-                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <button name='action_send' string='Send' type='object' class='btn-primary'/>
+                    <button string='Cancel' class='btn-secondary' special='cancel'/>
                 </footer>
             </form>
         </field>
     </record>
 
-    <record id="payroll_overwrite_employee_declaration_view_form" model="ir.ui.view">
-        <field name="name">payroll.overwrite.employee.declaration.form</field>
-        <field name="model">payroll.overwrite.employee.declaration</field>
-        <field name="arch" type="xml">
-            <form string="Overwrite Posted Declaration">
+    <record id='payroll_overwrite_employee_declaration_view_form' model='ir.ui.view'>
+        <field name='name'>payroll.overwrite.employee.declaration.form</field>
+        <field name='model'>payroll.overwrite.employee.declaration</field>
+        <field name='arch' type='xml'>
+            <form string='Overwrite Posted Declaration'>
                 <group>
-                    <field name="declaration_ids" widget="many2many_tags"/>
+                    <field name='declaration_ids' widget='many2many_tags'/>
                 </group>
-                <div class="alert alert-warning" role="alert">
+                <div class='alert alert-warning' role='alert'>
                     The selected declarations already have a posted PDF. Confirming replaces
                     the archived document with a freshly generated one.
                 </div>
                 <group>
-                    <field name="confirmed"/>
+                    <field name='confirmed'/>
                 </group>
                 <footer>
-                    <button name="action_confirm" string="Overwrite" type="object"
-                            class="btn-primary"/>
-                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                    <button name='action_confirm' string='Overwrite' type='object'
+                            class='btn-primary'/>
+                    <button string='Cancel' class='btn-secondary' special='cancel'/>
                 </footer>
             </form>
         </field>

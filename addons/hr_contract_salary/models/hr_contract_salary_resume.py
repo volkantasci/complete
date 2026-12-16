@@ -1,6 +1,7 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import fields as odoo_fields
+from odoo import models as odoo_models
 
 _VALUE_TYPES = [
     ("fixed", "Fixed Value"),
@@ -18,68 +19,74 @@ _UOM_TYPES = [
 ]
 
 
-class HrContractSalaryResumeCategory(models.Model):
+class SummarySidebarGroup(odoo_models.Model):
     _name = "hr.contract.salary.resume.category"
     _description = "Salary Summary Category"
     _order = "sequence, id"
 
-    name = fields.Char(string="Name", required=True, translate=True)
-    sequence = fields.Integer(default=10)
-    active = fields.Boolean(default=True)
-    description = fields.Text(string="Description")
-    resume_ids = fields.One2many(
+    name = odoo_fields.Char(
+        string='Name', required=True, translate=True
+    )
+    sequence = odoo_fields.Integer(default=10)
+    active = odoo_fields.Boolean(default=True)
+    description = odoo_fields.Text(string='Description')
+    resume_ids = odoo_fields.One2many(
         "hr.contract.salary.resume",
         "category_id",
-        string="Summary Rows",
+        string='Summary Rows',
     )
 
 
-class HrContractSalaryResume(models.Model):
+class SummarySidebarLine(odoo_models.Model):
     _name = "hr.contract.salary.resume"
     _description = "Salary Summary Row"
     _order = "category_id, sequence, id"
 
-    name = fields.Char(string="Name", required=True, translate=True)
-    category_id = fields.Many2one(
+    name = odoo_fields.Char(
+        string='Name', required=True, translate=True
+    )
+    category_id = odoo_fields.Many2one(
         "hr.contract.salary.resume.category",
-        string="Category",
+        string='Category',
         required=True,
         ondelete="cascade",
         index=True,
     )
-    sequence = fields.Integer(default=10)
-    active = fields.Boolean(default=True)
-    value_type = fields.Selection(
+    sequence = odoo_fields.Integer(default=10)
+    active = odoo_fields.Boolean(default=True)
+    value_type = odoo_fields.Selection(
         selection=_VALUE_TYPES,
-        string="Value Type",
+        string='Value Type',
         required=True,
         default="fixed",
     )
-    code = fields.Char(string="Code")
-    fixed_value = fields.Float(string="Fixed Value", digits="Payroll")
-    res_field_id = fields.Many2one(
+    code = odoo_fields.Char(string='Code')
+    fixed_value = odoo_fields.Float(
+        string='Fixed Value', digits="Payroll"
+    )
+    res_field_id = odoo_fields.Many2one(
         "ir.model.fields",
-        string="Linked Field",
+        string='Linked Field',
         domain=[("model", "in", ["hr.version", "hr.employee"])],
     )
-    benefit_ids = fields.Many2many(
+    benefit_ids = odoo_fields.Many2many(
         "hr.contract.salary.benefit",
         relation="hr_contract_salary_resume_benefit_rel",
         column1="resume_id",
         column2="benefit_id",
-        string="Benefits",
+        string='Benefits',
     )
-    salary_rule_id = fields.Many2one(
+    salary_rule_id = odoo_fields.Many2one(
         "hr.salary.rule",
-        string="Salary Rule",
+        string='Salary Rule',
     )
-    impacts_monthly_total = fields.Boolean(
-        string="Impacts Monthly Total",
+    impacts_monthly_total = odoo_fields.Boolean(
+        string='Impacts Monthly Total',
         default=True,
     )
-    uom = fields.Selection(
+    uom = odoo_fields.Selection(
         selection=_UOM_TYPES,
-        string="Unit of Measure",
+        string='Unit of Measure',
         default="currency",
     )
-    description = fields.Html(string="Helper Text")
+    description = odoo_fields.Html(string='Helper Text')

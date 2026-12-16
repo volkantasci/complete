@@ -1,25 +1,25 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="hr_contract_salary.ResumeSidebar">
-        <aside class="o_salary_summary_sidebar">
-            <h2 class="o_salary_section_title">Salary Summary</h2>
-            <div class="o_salary_metric_cards">
-                <div class="o_salary_metric_card">
-                    <span class="o_salary_metric_label">Gross</span>
-                    <span class="o_salary_metric_value" t-out="props.metrics.gross.toFixed(2)"/>
+<templates xml:space='preserve'>
+    <t t-name='hr_contract_salary.ResumeSidebar'>
+        <aside class='o_salary_summary_sidebar'>
+            <h2 class='o_salary_section_title'>Salary Summary</h2>
+            <div class='o_salary_metric_cards'>
+                <div class='o_salary_metric_card'>
+                    <span class='o_salary_metric_label'>Gross</span>
+                    <span class='o_salary_metric_value' t-out='props.metrics.gross.toFixed(2)'/>
                 </div>
-                <div class="o_salary_metric_card">
-                    <span class="o_salary_metric_label">Net</span>
-                    <span class="o_salary_metric_value" t-out="props.metrics.net.toFixed(2)"/>
+                <div class='o_salary_metric_card'>
+                    <span class='o_salary_metric_label'>Net</span>
+                    <span class='o_salary_metric_value' t-out='props.metrics.net.toFixed(2)'/>
                 </div>
-                <div class="o_salary_metric_card">
-                    <span class="o_salary_metric_label">Benefits</span>
-                    <span class="o_salary_metric_value" t-out="props.metrics.benefits.toFixed(2)"/>
+                <div class='o_salary_metric_card'>
+                    <span class='o_salary_metric_label'>Benefits</span>
+                    <span class='o_salary_metric_value' t-out='props.metrics.benefits.toFixed(2)'/>
                 </div>
-                <div class="o_salary_metric_card">
-                    <span class="o_salary_metric_label">Employer Cost</span>
-                    <span class="o_salary_metric_value" t-out="props.metrics.employer_cost.toFixed(2)"/>
+                <div class='o_salary_metric_card'>
+                    <span class='o_salary_metric_label'>Employer Cost</span>
+                    <span class='o_salary_metric_value' t-out='props.metrics.employer_cost.toFixed(2)'/>
                 </div>
             </div>
         </aside>

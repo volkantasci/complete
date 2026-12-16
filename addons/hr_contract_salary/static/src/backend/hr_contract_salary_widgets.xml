@@ -1,32 +1,32 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="hr_contract_salary.HrContractSalaryCopyClipboardURL">
-        <span class="o_salary_copy_url d-inline-flex align-items-center gap-1">
-            <span class="o_salary_copy_url_value text-truncate" t-out="this.displayValue"/>
-            <button type="button" class="btn btn-sm btn-link o_salary_copy_btn"
-                    title="Copy Link" t-on-click="() => this.copyToClipboard()">
-                <i class="oi oi-filled" data-icon="content_copy"/>
+<templates xml:space='preserve'>
+    <t t-name='hr_contract_salary.HrContractSalaryCopyClipboardURL'>
+        <span class='o_salary_copy_url d-inline-flex align-items-center gap-1'>
+            <span class='o_salary_copy_url_value text-truncate' t-out='this.displayValue'/>
+            <button type='button' class='btn btn-sm btn-link o_salary_copy_btn'
+                    title='Copy Link' t-on-click='() => this.copyToClipboard()'>
+                <i class='oi oi-filled' data-icon='content_copy'/>
             </button>
         </span>
     </t>
-    <t t-name="hr_contract_salary.SaveAndCopyToClipboardButton">
-        <span class="o_salary_copy_url d-inline-flex align-items-center gap-1">
-            <span class="o_salary_copy_url_value text-truncate" t-out="this.displayValue"/>
-            <button type="button" class="btn btn-sm btn-secondary o_salary_save_copy_btn"
-                    t-on-click="() => this.saveAndCopy()">
-                <i class="oi" data-icon="content_copy"/> Copy link
+    <t t-name='hr_contract_salary.SaveAndCopyToClipboardButton'>
+        <span class='o_salary_copy_url d-inline-flex align-items-center gap-1'>
+            <span class='o_salary_copy_url_value text-truncate' t-out='this.displayValue'/>
+            <button type='button' class='btn btn-sm btn-secondary o_salary_save_copy_btn'
+                    t-on-click='() => this.saveAndCopy()'>
+                <i class='oi' data-icon='content_copy'/> Copy link
             </button>
         </span>
     </t>
-    <t t-name="hr_contract_salary.HrContractSalaryUrlField">
-        <a t-if="this.url" t-att-href="this.url" target="_blank" rel="noopener noreferrer"
-           class="o_salary_url_link" t-out="this.url"/>
+    <t t-name='hr_contract_salary.HrContractSalaryUrlField'>
+        <a t-if='this.url' t-att-href='this.url' target='_blank' rel='noopener noreferrer'
+           class='o_salary_url_link' t-out='this.url'/>
     </t>
-    <t t-name="hr_contract_salary.BinaryContractFile">
-        <span class="o_salary_binary_file d-inline-flex align-items-center gap-2">
-            <span t-if="this.hasFile" class="o_salary_file_badge">File attached</span>
-            <input type="file" class="o_salary_file_input" t-on-change="(ev) => this.onFileChange(ev)"/>
+    <t t-name='hr_contract_salary.BinaryContractFile'>
+        <span class='o_salary_binary_file d-inline-flex align-items-center gap-2'>
+            <span t-if='this.hasFile' class='o_salary_file_badge'>File attached</span>
+            <input type='file' class='o_salary_file_input' t-on-change='(ev) => this.onFileChange(ev)'/>
         </span>
     </t>
 </templates>
