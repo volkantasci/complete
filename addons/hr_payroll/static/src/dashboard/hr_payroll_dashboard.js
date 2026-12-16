@@ -1,65 +1,66 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-import { Component, onMounted, proxy, t, useProps } from "@odoo/owl";
-import { registry } from "@web/core/registry";
-import { useService } from "@web/core/utils/hooks";
+import { Component, onMounted, proxy, t, useProps } from "@odoo/owl";  // payroll
+import { registry } from "@web/core/registry";  // payroll
+import { useService } from "@web/core/utils/hooks";  // payroll
 
-export class HrPayrollDashboard extends Component {
-    static template = "hr_payroll.HrPayrollDashboard";
+export class HrPayrollDashboard extends Component {  // payroll
+    static template = "hr_payroll.HrPayrollDashboard";  // payroll
 
     props = useProps({
-        action: t.object().optional(),
+        action: t.object().optional(),  // payroll
         actionId: t.any().optional(),
-        className: t.string().optional(),
-        updateActionState: t.function().optional(),
+        className: t.string().optional(),  // payroll
+        updateActionState: t.function().optional(),  // payroll
     });
 
     setup() {
         this.orm = useService("orm");
-        this.action = useService("action");
+        this.action = useService("action");  // payroll
         this.state = proxy({
             loading: true,
             error: false,
             today: "",
+            anchorStart: "",
+            anchorToday: "Today",
+            anchorEnd: "",
             warnings: [],
             payruns: [],
             months: [],
         });
-        onMounted(() => this.loadDashboard());
+        onMounted(() => this.loadDashboard());  // payroll
     }
 
     async loadDashboard() {
         this.state.loading = true;
         this.state.error = false;
         try {
-            const data = await this.orm.call(
+            const data = await this.orm.call(  // payroll
                 "hr.payroll.warning",
                 "get_payroll_dashboard_data",
                 []
             );
-            this.state.today = data.today || "";
-            this.state.warnings = data.warning_cards || [];
-            this.state.payruns = data.payruns || [];
-            this.state.months = data.months || [];
+            this.state.today = data.today || "";  // payroll
+            this.state.anchorStart = data.anchor_start || "";  // payroll
+            this.state.anchorToday = data.anchor_today || "Today";  // payroll
+            this.state.anchorEnd = data.anchor_end || "";  // payroll
+            this.state.warnings = data.warning_cards || [];  // payroll
+            this.state.payruns = data.payruns || [];  // payroll
+            this.state.months = data.months || [];  // payroll
         } catch (error) {
-            this.state.error = String(error && error.message ? error.message : error);
+            this.state.error = String(error && error.message ? error.message : error);  // payroll
         } finally {
             this.state.loading = false;
         }
     }
 
-    async snoozeWarning(warningId) {
-        await this.orm.call("hr.payroll.warning", "action_snooze", [[warningId]]);
-        await this.loadDashboard();
-    }
-
     openWarning(warning) {
-        if (!warning.records || !warning.records.length) {
+        if (!warning.records || !warning.records.length) {  // payroll
             return;
         }
-        const record = warning.records[0];
+        const record = warning.records[0];  // payroll
         this.action.doAction({
-            type: "ir.actions.act_window",
+            type: "ir.actions.act_window",  // payroll
             res_model: record.model,
             res_id: record.id,
             view_mode: "form",
@@ -67,15 +68,26 @@ export class HrPayrollDashboard extends Component {
         });
     }
 
-    openPayrun(payrunId) {
+    async openPayrun(payrunId) {
+        const action = await this.orm.call(  // payroll
+            "hr.payslip.run",
+            "action_open_payrun_workspace",  // payroll
+            [[payrunId]]
+        );
+        if (action) {
+            this.action.doAction(action);
+        }
+    }
+
+    openCustomizeLayout() {
         this.action.doAction({
-            type: "ir.actions.act_window",
-            res_model: "hr.payslip.run",
-            res_id: payrunId,
-            view_mode: "form",
+            type: "ir.actions.act_window",  // payroll
+            name: "Payslip Layout",
+            res_model: "hr.payroll.structure",  // payroll
+            view_mode: "list,form",
             target: "current",
         });
     }
 }
 
-registry.category("actions").add("hr_payroll_dashboard", HrPayrollDashboard);
+registry.category("actions").add("hr_payroll_dashboard", HrPayrollDashboard);  // payroll

@@ -5,30 +5,88 @@ SPDX-License-Identifier: AGPL-3.0-only */
     background: #1E1E24;
     color: #F1F3F5;
 
+    .o_hr_payroll_date_cell {
+        border-right-color: #3C3E4A;
+        color: #E39AA6;
+    }
+
+    .o_hr_payroll_date_primary {
+        color: #F19AA8;
+    }
+
     .o_hr_payroll_month_card,
-    .o_hr_payroll_warning_card,
-    .o_hr_payroll_payrun_dash_card {
+    .o_hr_payroll_onboarding_card,
+    .o_hr_payroll_payrun_dash_card { /* payroll */
         background: #2A2B33;
         border-color: #3C3E4A;
         color: #F1F3F5;
     }
 
-    .o_hr_payroll_dashboard_timeline::before {
-        background: #3C3E4A;
+    .o_hr_payroll_month_art {
+        color: #8B8F9C;
     }
 
-    .o_hr_payroll_warning_danger {
-        background: linear-gradient(90deg, rgba(220, 53, 69, 0.25) 0%, #2A2B33 65%);
+    .o_hr_payroll_onboarding_subtitle,
+    .o_hr_payroll_warning_description,
+    .o_hr_payroll_payrun_dash_state { /* payroll */
+        color: #ADB5BD;
+    }
+
+    .o_hr_payroll_warning_card {
+        background: #382328;
+        border-color: #3C3E4A;
         border-left-color: #DC3545;
+        color: #F1F3F5;
     }
 
-    .o_hr_payroll_warning_description {
+    .o_hr_payroll_warning_title {
+        color: #FFB3BA;
+    }
+
+    .o_hr_payroll_payrun_dash_card { /* payroll */
+        border-left-color: #017E84;
+    }
+}
+
+.o_hr_payroll_payrun_kanban {
+    .o_kanban_record {
+        background: transparent;
+    }
+
+    .o_hr_payroll_payrun_card {
+        background: #2A2B33;
+        border-color: #3C3E4A;
+        border-left-width: 4px;
+        color: #F1F3F5;
+    }
+
+    .o_hr_payroll_payrun_state_00_draft { /* payroll */
+        border-left-color: #6C757D;
+    }
+
+    .o_hr_payroll_payrun_state_01_ready { /* payroll */
+        border-left-color: #017E84;
+    }
+
+    .o_hr_payroll_payrun_state_02_close { /* payroll */
+        border-left-color: #28A745;
+    }
+
+    .o_hr_payroll_payrun_state_03_paid { /* payroll */
+        border-left-color: #714B67;
+    }
+
+    .o_hr_payroll_payrun_state_04_cancel { /* payroll */
+        border-left-color: #6C757D;
+    }
+
+    .o_hr_payroll_payrun_card_title span,
+    .o_hr_payroll_payrun_kpi_label { /* payroll */
         color: #ADB5BD;
     }
 }
 
-.o_hr_payroll_payrun_kanban .o_hr_payroll_payrun_card,
-.o_hr_payroll_payrun_payslip_kanban .o_hr_payroll_payslip_card {
+.o_hr_payroll_payrun_payslip_kanban .o_hr_payroll_payslip_card { /* payroll */
     background: #2A2B33;
     border-color: #3C3E4A;
     color: #F1F3F5;
@@ -37,23 +95,71 @@ SPDX-License-Identifier: AGPL-3.0-only */
 .o_hr_payroll_payslip_form {
     background: #262730;
     color: #F1F3F5;
+
+    .o_hr_payroll_payslip_period,
+    .o_hr_payroll_kpi_label,
+    .o_hr_payroll_tile_subtitle,
+    .o_hr_payroll_tile_description { /* payroll */
+        color: #ADB5BD;
+    }
+
+    .o_hr_payroll_tile,
+    .o_hr_payroll_add_input_card { /* payroll */
+        background: #2A2B33;
+        border-color: #3C3E4A;
+        color: #F1F3F5;
+    }
+
+    .o_hr_payroll_tile_badge {
+        background: #3B3345;
+        color: #E9D5F5;
+    }
+
+    .o_hr_payroll_tile_input_badge { /* payroll */
+        background: #343643;
+        color: #CED4DA;
+    }
+
+    .o_hr_payroll_add_input_card { /* payroll */
+        border-color: #0E6E73;
+        color: #6FD6DA;
+        background: #1F3337;
+    }
+
+    .o_hr_payroll_show_all_toggle { /* payroll */
+        color: #F1F3F5;
+    }
+
+    .o_hr_payroll_switch {
+        background: #2E303B;
+        border-color: #3C3E4A;
+    }
+
+    .o_hr_payroll_pdf_preview {
+        background: #20212A;
+        border-left-color: #3C3E4A;
+    }
+
+    .o_hr_payroll_pdf_toolbar {
+        border-bottom-color: #3C3E4A;
+        color: #F1F3F5;
+    }
 }
 
-.o_hr_payroll_payslip_form .o_hr_payroll_show_all_toggle {
-    color: #F1F3F5;
-}
-
-.o_hr_payroll_payslip_form .o_hr_payroll_switch {
-    background: #2E303B;
-    border-color: #3C3E4A;
+.o_hr_payroll_payrun_workspace { /* payroll */
+    .o_form_sheet_bg,
+    .o_form_sheet {
+        background: #262730;
+        color: #F1F3F5;
+    }
 }
 
 .o_hr_payroll_issue_badge {
-    background: rgba(255, 193, 7, 0.2);
+    background: rgba(255, 193, 7, 0.2); /* payroll */
     color: #FFE8A1;
 }
 
 .o_hr_payroll_issue_danger {
-    background: rgba(220, 53, 69, 0.25);
+    background: rgba(220, 53, 69, 0.25); /* payroll */
     color: #FFB3BA;
 }

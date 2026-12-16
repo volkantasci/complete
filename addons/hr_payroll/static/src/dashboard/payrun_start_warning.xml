@@ -4,23 +4,19 @@
     <t t-name="hr_payroll.PayrunStartWarning">
         <div class="o_hr_payroll_start_warning">
             <h3>Pay Run Warnings</h3>
-            <div t-if="!this.state.warnings.length" class="alert alert-success">
+            <div class="alert alert-success" t-if="!this.state.warnings.length">
                 No blocking warning was found for this pay run.
             </div>
-            <div t-foreach="this.state.warnings" t-as="warning" t-key="warning.id || warning_index"
-                 class="o_hr_payroll_warning_card"
-                 t-att-class="'o_hr_payroll_warning_' + (warning.color || 'warning')">
+            <div class="o_hr_payroll_warning_card" t-as="warning" t-att-class="'o_hr_payroll_warning_' + (warning.color || 'warning')" t-foreach="this.state.warnings" t-key="warning.id || warning_index">
                 <div class="o_hr_payroll_warning_body">
-                    <strong t-out="warning.name"/>
-                    <span t-out="warning.description"/>
+                    <strong t-out="warning.name" />
+                    <span t-out="warning.description" />
                 </div>
-                <button type="button" class="btn btn-link"
-                        t-on-click="() => this.openWarning(warning)">
+                <button class="btn btn-link" t-on-click="() =&gt; this.openWarning(warning)" type="button">
                     See details
                 </button>
             </div>
-            <button type="button" class="btn btn-primary"
-                    t-on-click="() => this.continuePayrun()">
+            <button class="btn btn-primary" t-on-click="() =&gt; this.continuePayrun()" type="button">
                 Open Pay Run
             </button>
         </div>

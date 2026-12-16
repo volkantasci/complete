@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="hr_payslip_input_wizard_view_form">
+        <field eval="'hr.payslip.input.wizard.form'" name="name" />
+        <field eval="'hr.payslip.input.wizard'" name="model" />
+        <field type="xml" name="arch">
+            <form string="Create Payslip Inputs">
+                <field invisible="1" name="payslip_id" />
+                <group>
+                    <field options="{'no_create': True}" name="salary_rule_id" />
+                    <field placeholder="Optional description" name="description" />
+                    <field options="{'currency_field': 'currency_id'}" widget="monetary" name="amount" />
+                    <field invisible="1" name="currency_id" />
+                </group>
+                <footer>
+                    <button class="btn-primary" data-hotkey="q" name="action_save_close" string="Save &amp; Close" type="object" />
+                    <button class="btn-secondary" name="action_save_new" string="Save &amp; New" type="object" />
+                    <button class="btn-secondary" special="cancel" string="Discard" />
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -50,3 +50,4 @@ hr_payroll_warning_country_rule,Payroll warning country rule,hr.payroll.warning,
 hr_payroll_warning_visible_assistant,Payroll warning assistant visibility,hr.payroll.warning,group_hr_payroll_user,crud,"[('visible_to', '=', 'assistant')]"
 hr_payroll_warning_visible_officer,Payroll warning officer visibility,hr.payroll.warning,group_hr_payroll_officer,crud,"[('visible_to', 'in', ['assistant', 'officer'])]"
 hr_payroll_warning_visible_admin,Payroll warning admin visibility,hr.payroll.warning,group_hr_payroll_manager,crud,"[('visible_to', 'in', ['assistant', 'officer', 'admin'])]"
+access_hr_payslip_input_wizard_user,Payslip input wizard payroll user access,hr.payslip.input.wizard,group_hr_payroll_user,crud,

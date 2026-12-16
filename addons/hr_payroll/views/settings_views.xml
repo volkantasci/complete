@@ -1,72 +1,56 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="res_config_settings_view_form" model="ir.ui.view">
-        <field name="name">res.config.settings.view.form.inherit.hr_payroll</field>
-        <field name="model">res.config.settings</field>
-        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//form" position="inside">
-                <app data-string="Payroll" string="Payroll" name="hr_payroll"
-                     logo="/hr_payroll/static/description/icon.png"
-                     groups="hr_payroll.group_hr_payroll_manager">
-                    <block title="Payroll" name="payroll_settings_block">
-                        <setting id="payroll_contract_notice_setting"
-                                 string="Contract Expiration Notice Period"
-                                 help="Number of days before a contract expiration is reported.">
+    <record model="ir.ui.view" id="res_config_settings_view_form">
+        <field eval="'res.config.settings.view.form.inherit.hr_payroll'" name="name" />
+        <field eval="'res.config.settings'" name="model" />
+        <field ref="base.res_config_settings_view_form" name="inherit_id" />
+        <field type="xml" name="arch">
+            <xpath position="inside" expr="//form">
+                <app data-string="Payroll" groups="hr_payroll.group_hr_payroll_manager" logo="/hr_payroll/static/description/icon.png" name="hr_payroll" string="Payroll">
+                    <block name="payroll_settings_block" title="Payroll">
+                        <setting help="Number of days before a contract expiration is reported." id="payroll_contract_notice_setting" string="Contract Expiration Notice Period">
                             <div class="content-group mt-2 d-flex align-items-center gap-2">
-                                <field name="contract_expiration_notice_days" class="oe_inline"/>
+                                <field class="oe_inline" name="contract_expiration_notice_days" />
                                 <span>days</span>
                             </div>
                         </setting>
-                        <setting id="payroll_work_permit_notice_setting"
-                                 string="Work Permit Expiration Notice Period"
-                                 help="Number of days before a work permit expiration is reported.">
+                        <setting help="Number of days before a work permit expiration is reported." id="payroll_work_permit_notice_setting" string="Work Permit Expiration Notice Period">
                             <div class="content-group mt-2 d-flex align-items-center gap-2">
-                                <field name="work_permit_expiration_notice_days" class="oe_inline"/>
+                                <field class="oe_inline" name="work_permit_expiration_notice_days" />
                                 <span>days</span>
                             </div>
                         </setting>
-                        <setting id="payroll_ytd_reset_setting" string="YTD Reset Date"
-                                 help="Day and month at which year-to-date payroll totals reset.">
+                        <setting help="Day and month at which year-to-date payroll totals reset." id="payroll_ytd_reset_setting" string="YTD Reset Date">
                             <div class="content-group mt-2 d-flex align-items-center gap-2">
-                                <field name="ytd_reset_day" class="oe_inline"/>
+                                <field class="oe_inline" name="ytd_reset_day" />
                                 <span>/</span>
-                                <field name="ytd_reset_month" class="oe_inline"/>
+                                <field class="oe_inline" name="ytd_reset_month" />
                             </div>
                         </setting>
-                        <setting id="payroll_first_payrun_setting" string="First Payrun Date"
-                                 help="Starting month used for payroll tracking.">
-                            <field name="first_payrun_date"/>
+                        <setting help="Starting month used for payroll tracking." id="payroll_first_payrun_setting" string="First Payrun Date">
+                            <field name="first_payrun_date" />
                         </setting>
-                        <setting id="payroll_send_payslips_setting"
-                                 string="Send Payslips To Employees"
-                                 help="Choose when payslips are sent to employees.">
-                            <field name="payslip_generate_and_send_trigger"
-                                   widget="radio"/>
+                        <setting help="Choose when payslips are sent to employees." id="payroll_send_payslips_setting" string="Send Payslips To Employees">
+                            <field widget="radio" name="payslip_generate_and_send_trigger" />
                         </setting>
-                        <setting id="payroll_closing_date_setting" string="Payroll Closing Date"
-                                 help="Closing day used for monthly payroll batches.">
-                            <field name="payroll_closing_date"/>
+                        <setting help="Closing day used for monthly payroll batches." id="payroll_closing_date_setting" string="Payroll Closing Date">
+                            <field name="payroll_closing_date" />
                         </setting>
-                        <setting id="payroll_sepa_setting" string="SEPA Payments"
-                                 help="Generate SEPA pain.001 salary payment files.">
-                            <field name="module_hr_payroll_account_iso20022"/>
+                        <setting help="Generate SEPA pain.001 salary payment files." id="payroll_sepa_setting" string="SEPA Payments">
+                            <field name="module_hr_payroll_account_iso20022" />
                         </setting>
                     </block>
-                    <block title="Accounting" name="payroll_accounting_block">
-                        <setting id="payroll_accounting_hint" string="Journal Entries"
-                                 help="Payroll Accounting adds journal entry options.">
+                    <block name="payroll_accounting_block" title="Accounting">
+                        <setting help="Payroll Accounting adds journal entry options." id="payroll_accounting_hint" string="Journal Entries">
                             <div class="text-muted">
                                 Configure batch journal entries once Payroll Accounting is installed.
                             </div>
                         </setting>
                     </block>
-                    <block title="Time Off" name="payroll_time_off_block">
-                        <setting id="payroll_deferred_time_off_setting"
-                                 string="Deferred Time Off"
-                                 help="Responsible notified when approved time off overlaps a validated payslip.">
-                            <field name="deferred_time_off_manager"/>
+                    <block name="payroll_time_off_block" title="Time Off">
+                        <setting help="Responsible notified when approved time off overlaps a validated payslip." id="payroll_deferred_time_off_setting" string="Deferred Time Off">
+                            <field name="deferred_time_off_manager" />
                         </setting>
                     </block>
                 </app>
@@ -74,10 +58,10 @@
         </field>
     </record>
 
-    <record id="action_hr_payroll_settings" model="ir.actions.act_window">
-        <field name="name">Settings</field>
-        <field name="res_model">res.config.settings</field>
-        <field name="view_mode">form</field>
-        <field name="context">{'module': 'hr_payroll', 'bin_size': False}</field>
+    <record model="ir.actions.act_window" id="action_hr_payroll_settings">
+        <field eval="'Settings'" name="name" />
+        <field eval="'res.config.settings'" name="res_model" />
+        <field eval="'form'" name="view_mode" />
+        <field eval="&quot;{'module': 'hr_payroll', 'bin_size': False}&quot;" name="context" />
     </record>
 </odoo>

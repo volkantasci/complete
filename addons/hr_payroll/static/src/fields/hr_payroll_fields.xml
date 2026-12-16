@@ -2,33 +2,92 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-name="hr_payroll.PayrollFieldValue">
-        <span class="o_hr_payroll_field_value" t-out="this.displayValue"/>
+        <span class="o_hr_payroll_field_value" t-out="this.displayValue" />
     </t>
     <t t-name="hr_payroll.ActionableWarnings">
-        <div t-if="this.issues.length" class="o_hr_payroll_actionable_warnings">
-            <span t-foreach="this.issues" t-as="issue" t-key="issue.id"
-                  class="o_hr_payroll_issue_badge"
-                  t-att-class="'o_hr_payroll_issue_' + (issue.color || 'warning')">
-                <i class="oi" data-icon="warning"/>
-                <span t-out="issue.name"/>
+        <div class="o_hr_payroll_actionable_warnings" t-if="this.issues.length">
+            <span class="o_hr_payroll_issue_badge" t-as="issue" t-att-class="'o_hr_payroll_issue_' + (issue.color || 'warning')" t-foreach="this.issues" t-key="issue.id">
+                <i class="oi" data-icon="warning" />
+                <span t-out="issue.name" />
             </span>
         </div>
-        <span t-else="" class="text-muted">-</span>
+        <span class="text-muted" t-else="">-</span>
     </t>
     <t t-name="hr_payroll.PayrollConfigTimeline">
-        <span class="o_hr_payroll_config_timeline" t-out="this.displayValue"/>
+        <span class="o_hr_payroll_config_timeline" t-out="this.displayValue" />
+    </t>
+    <t t-name="hr_payroll.PayrollStatusBadge">
+        <span class="badge rounded-pill o_hr_payroll_status_pill" t-att-class="this.badgeClass" t-if="this.value" t-out="this.label" />
     </t>
     <t t-name="hr_payroll.PayslipShowAllToggle">
         <div class="o_hr_payroll_show_all_toggle">
             <span>Show all</span>
-            <button type="button" class="o_hr_payroll_switch"
-                    t-att-class="{ 'o_hr_payroll_switch_on': this.state.showAll }"
-                    t-on-click="() => this.toggle()">
-                <span class="o_hr_payroll_switch_dot"/>
+            <button class="o_hr_payroll_switch" t-att-class="{ 'o_hr_payroll_switch_on': this.state.showAll }" t-on-click="() =&gt; this.toggle()" type="button">
+                <span class="o_hr_payroll_switch_dot" />
             </button>
         </div>
     </t>
     <t t-name="hr_payroll.UnpaidItemsLink">
         <span class="o_hr_payroll_unpaid_items_link">Unpaid items</span>
+    </t>
+    <t t-name="hr_payroll.PayslipHeader">
+        <div class="o_hr_payroll_payslip_header">
+            <div class="o_hr_payroll_payslip_identity">
+                <img alt="Employee avatar" class="o_hr_payroll_payslip_avatar" t-att-src="this.avatarUrl" t-if="this.employeeId" />
+                <div class="o_hr_payroll_payslip_identity_text">
+                    <h1 class="o_hr_payroll_payslip_employee" t-out="this.employeeName" />
+                    <div class="o_hr_payroll_payslip_period" t-out="this.period" />
+                </div>
+            </div>
+            <div class="o_hr_payroll_payslip_kpis">
+                <div class="o_hr_payroll_payslip_kpi">
+                    <span class="o_hr_payroll_kpi_value" t-out="this.netSalary" />
+                    <span class="o_hr_payroll_kpi_label">Net Salary</span>
+                </div>
+                <div class="o_hr_payroll_payslip_kpi">
+                    <span class="o_hr_payroll_kpi_value" t-out="this.workedDays" />
+                    <span class="o_hr_payroll_kpi_label" t-out="this.workedHours" />
+                </div>
+            </div>
+        </div>
+    </t>
+    <t t-name="hr_payroll.PayslipTiles">
+        <div class="o_hr_payroll_tiles_grid">
+            <div class="o_hr_payroll_tile o_hr_payroll_worked_day_tile" t-as="tile" t-foreach="this.workedDays" t-key="tile.id">
+                <span class="o_hr_payroll_tile_badge" t-out="tile.badge" />
+                <div class="o_hr_payroll_tile_body">
+                    <div class="o_hr_payroll_tile_title" t-out="tile.name" />
+                    <div class="o_hr_payroll_tile_subtitle">
+                        <span t-out="tile.days" /> days · <span t-out="tile.hours" />h
+                    </div>
+                </div>
+                <span class="o_hr_payroll_tile_amount" t-out="tile.amount" />
+            </div>
+            <div class="o_hr_payroll_tile o_hr_payroll_input_tile" t-as="tile" t-foreach="this.inputs" t-key="tile.id">
+                <span class="o_hr_payroll_tile_badge o_hr_payroll_tile_input_badge">
+                    <i class="oi" data-icon="receipt_long" />
+                </span>
+                <div class="o_hr_payroll_tile_body">
+                    <div class="o_hr_payroll_tile_title" t-out="tile.name" />
+                    <div class="o_hr_payroll_tile_description" t-if="tile.description" t-out="tile.description" />
+                </div>
+                <span class="o_hr_payroll_tile_amount" t-out="tile.amount" />
+            </div>
+            <button class="o_hr_payroll_add_input_card" t-if="this.canAddInputs" t-on-click="() =&gt; this.openAddInputs()" type="button">
+                <span class="o_hr_payroll_add_input_plus">+</span>
+                <span>Add Inputs</span>
+            </button>
+        </div>
+    </t>
+    <t t-name="hr_payroll.PayslipPdfPreview">
+        <div class="o_hr_payroll_pdf_preview" t-if="this.visible">
+            <div class="o_hr_payroll_pdf_toolbar">
+                <span class="o_hr_payroll_pdf_toolbar_title">Payslip</span>
+                <button class="o_hr_payroll_pdf_toggle" t-att-aria-label="this.state.collapsed ? 'Expand preview' : 'Collapse preview'" t-on-click="() =&gt; this.toggle()" type="button">
+                    <i class="oi" t-att-data-icon="this.state.collapsed ? 'chevron_left' : 'chevron_right'" />
+                </button>
+            </div>
+            <iframe class="o_hr_payroll_pdf_iframe" t-att-src="this.pdfUrl" t-if="!this.state.collapsed" title="Payslip preview" />
+        </div>
     </t>
 </templates>

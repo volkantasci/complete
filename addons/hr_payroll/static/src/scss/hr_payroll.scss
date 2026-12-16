@@ -1,173 +1,517 @@
 /* Copyright 2026 Complete contributors
 SPDX-License-Identifier: AGPL-3.0-only */
 $o-hr-payroll-plum: #714B67;
-$o-hr-payroll-border: #DEE2E6;
+$o-hr-payroll-border: #DEE2E6; /* payroll */
 $o-hr-payroll-muted: #6C757D;
-$o-hr-payroll-canvas: #FFFFFF;
+$o-hr-payroll-canvas: #F8F9FA; /* payroll */
 $o-hr-payroll-teal: #017E84;
 
+/* Dashboard timeline */
 .o_hr_payroll_dashboard {
-    background: $o-hr-payroll-canvas;
+    background: $o-hr-payroll-canvas; /* payroll */
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
     padding: 24px 16px;
 
-    .o_hr_payroll_dashboard_timeline {
-        position: relative;
-        max-width: 680px;
+    .o_hr_payroll_timeline {
+        max-width: 800px;
         margin: 0 auto;
-        padding-left: 84px;
-
-        &::before {
-            content: "";
-            position: absolute;
-            left: 68px;
-            top: 0;
-            bottom: 0;
-            width: 1px;
-            background: #E5E7EB;
-        }
     }
 
-    .o_hr_payroll_date_rail {
+    .o_hr_payroll_timeline_row {
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1fr); /* payroll */
+        align-items: stretch;
+    }
+
+    .o_hr_payroll_date_cell {
+        position: relative;
+        display: flex;
+        justify-content: flex-end;
+        align-items: flex-start;
+        padding: 16px 12px 0 0;
+        border-right: 1px solid #E5E7EB; /* payroll */
         color: #9F1239;
-        font-size: 0.85rem;
-        margin-bottom: 12px;
+        font-size: 0.82rem;
+        text-align: right;
+    }
+
+    .o_hr_payroll_date_primary {
+        color: #B02A37;
+    }
+
+    .o_hr_payroll_month_card,
+    .o_hr_payroll_onboarding_card,
+    .o_hr_payroll_warning_card,
+    .o_hr_payroll_payrun_dash_card { /* payroll */
+        max-width: 720px;
+        margin: 0 0 12px 16px;
+        border: 1px solid $o-hr-payroll-border; /* payroll */
+        border-radius: 8px;
+        background: #FFFFFF;
+        color: #212529;
     }
 
     .o_hr_payroll_month_card {
-        position: relative;
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        border: 1px solid $o-hr-payroll-border;
-        border-radius: 8px;
+        justify-content: space-between; /* payroll */
+        gap: 16px;
+        min-height: 120px;
         padding: 16px 20px;
-        margin-bottom: 16px;
-        background: #FFFFFF;
     }
 
     .o_hr_payroll_month_label {
-        font-weight: 600;
-        font-size: 1.15rem;
+        font-size: 1.35rem;
+        font-weight: 500;
+        line-height: 1.25;
+        min-width: 160px;
     }
 
     .o_hr_payroll_month_art {
-        color: $o-hr-payroll-muted;
+        color: #9CA3AF;
+        flex: 0 1 180px;
+        max-width: 180px;
+
+        .o_hr_payroll_season_svg {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
     }
 
-    .o_hr_payroll_warning_card,
-    .o_hr_payroll_payrun_dash_card {
+    .o_hr_payroll_onboarding_card { /* payroll */
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: space-between; /* payroll */
         gap: 16px;
-        border: 1px solid $o-hr-payroll-border;
-        border-left-width: 4px;
-        border-radius: 8px;
         padding: 14px 18px;
-        margin-bottom: 12px;
-        background: #FFFFFF;
+        border-left: 4px solid $o-hr-payroll-plum; /* payroll */
     }
 
-    .o_hr_payroll_warning_primary,
-    .o_hr_payroll_warning_info {
-        border-left-color: $o-hr-payroll-plum;
-    }
-
-    .o_hr_payroll_warning_danger {
-        border-left-color: #DC3545;
-        background: linear-gradient(90deg, #FCE8E8 0%, #FFFFFF 60%);
-    }
-
-    .o_hr_payroll_warning_success,
-    .o_hr_payroll_payrun_paid {
-        border-left-color: $o-hr-payroll-plum;
-    }
-
-    .o_hr_payroll_payrun_dash_card {
-        border-left-color: $o-hr-payroll-teal;
-    }
-
+    .o_hr_payroll_onboarding_body,
     .o_hr_payroll_warning_body,
-    .o_hr_payroll_payrun_dash_body {
+    .o_hr_payroll_payrun_dash_body { /* payroll */
         display: flex;
         flex-direction: column;
         gap: 2px;
         min-width: 0;
     }
 
-    .o_hr_payroll_warning_title {
+    .o_hr_payroll_onboarding_title,
+    .o_hr_payroll_warning_title,
+    .o_hr_payroll_payrun_dash_title { /* payroll */
         font-size: 1rem;
+        font-weight: 600;
     }
 
-    .o_hr_payroll_warning_description {
+    .o_hr_payroll_onboarding_subtitle,
+    .o_hr_payroll_warning_description,
+    .o_hr_payroll_payrun_dash_state { /* payroll */
         color: $o-hr-payroll-muted;
         font-size: 0.9rem;
     }
 
-    .o_hr_payroll_warning_actions,
-    .o_hr_payroll_payrun_dash_actions {
+    .o_hr_payroll_warning_card,
+    .o_hr_payroll_payrun_dash_card { /* payroll */
         display: flex;
-        gap: 8px;
-        flex-shrink: 0;
+        align-items: center;
+        justify-content: space-between; /* payroll */
+        gap: 16px;
+        padding: 14px 18px;
+    }
+
+    .o_hr_payroll_warning_card {
+        border-left: 4px solid #DC3545; /* payroll */
+        background: #FDF2F2;
+    }
+
+    .o_hr_payroll_warning_title {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: #842029;
+    }
+
+    .o_hr_payroll_warning_title .oi { /* payroll */
+        color: #DC3545;
+    }
+
+    .o_hr_payroll_payrun_dash_card { /* payroll */
+        border-left: 4px solid $o-hr-payroll-teal; /* payroll */
+    }
+
+    .o_hr_payroll_see_details {
+        background-color: $o-hr-payroll-plum; /* payroll */
+        border-color: $o-hr-payroll-plum; /* payroll */
+    }
+
+    .o_hr_payroll_dashboard_loading,
+    .o_hr_payroll_dashboard_error { /* payroll */
+        max-width: 720px;
+        margin: 24px auto;
+        text-align: center;
+        color: $o-hr-payroll-muted;
     }
 }
 
+/* Pay Run kanban cards */
 .o_hr_payroll_payrun_kanban {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
     width: 100%;
 
-    .o_hr_payroll_payrun_card {
-        width: 100%;
-        border: 1px solid $o-hr-payroll-border;
-        border-left: 3px solid #3B82F6;
-        border-radius: 8px;
-        padding: 16px;
-        background: #FFFFFF;
+    .o_kanban_renderer {
         display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
+        flex-direction: column;
+        width: 100%;
     }
 
-    .o_hr_payroll_payrun_card_title {
+    .o_kanban_record {
+        width: 100% !important;
+        max-width: none !important;
+        margin: 6px 16px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .o_hr_payroll_payrun_card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* payroll */
+        flex-wrap: wrap;
+        gap: 16px 24px;
+        width: 100%;
+        padding: 16px 20px;
+        border: 1px solid $o-hr-payroll-border; /* payroll */
+        border-left: 4px solid #6C757D; /* payroll */
+        border-radius: 8px;
+        background: #FFFFFF;
+    }
+
+    .o_hr_payroll_payrun_state_00_draft { /* payroll */
+        border-left-color: #6C757D;
+    }
+
+    .o_hr_payroll_payrun_state_01_ready { /* payroll */
+        border-left-color: #017E84;
+    }
+
+    .o_hr_payroll_payrun_state_02_close { /* payroll */
+        border-left-color: #28A745;
+    }
+
+    .o_hr_payroll_payrun_state_03_paid { /* payroll */
+        border-left-color: #714B67;
+    }
+
+    .o_hr_payroll_payrun_state_04_cancel { /* payroll */
+        border-left-color: #6C757D;
+    }
+
+    .o_hr_payroll_payrun_card_title { /* payroll */
         display: flex;
         flex-direction: column;
         gap: 2px;
         min-width: 180px;
+        flex: 1 1 200px;
+
+        strong {
+            font-size: 1rem;
+        }
+
+        span {
+            font-size: 0.85rem;
+            color: $o-hr-payroll-muted;
+        }
     }
 
-    .o_hr_payroll_payrun_card_totals {
+    .o_hr_payroll_payrun_card_totals { /* payroll */
         display: flex;
-        gap: 24px;
-        font-variant-numeric: tabular-nums;
+        gap: 28px;
+        flex: 0 1 auto;
+        font-variant-numeric: tabular-nums; /* payroll */
     }
 
-    .o_hr_payroll_payrun_card_footer {
+    .o_hr_payroll_payrun_kpi {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .o_hr_payroll_payrun_kpi_label { /* payroll */
+            font-size: 0.78rem;
+            color: $o-hr-payroll-muted;
+        }
+
+        .o_field_widget,
+        .o_field_monetary {
+            font-size: 1.15rem;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+    }
+
+    .o_hr_payroll_payrun_card_footer { /* payroll */
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
         flex-wrap: wrap;
+        justify-content: flex-end;
     }
 }
 
+/* Status pills */
+.o_hr_payroll_status_pill {
+    display: inline-block;
+    padding: 0.25em 0.7em;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.o_hr_payroll_status_00_draft,
+.o_hr_payroll_status_03_draft { /* payroll */
+    background: #CBEAF8;
+    color: #0B5C73;
+}
+
+.o_hr_payroll_status_01_ready { /* payroll */
+    background: #CBEAF8;
+    color: #0B5C73;
+}
+
+.o_hr_payroll_status_02_close,
+.o_hr_payroll_status_04_validated { /* payroll */
+    background: #D4EDDA;
+    color: #155724;
+}
+
+.o_hr_payroll_status_03_paid,
+.o_hr_payroll_status_05_paid { /* payroll */
+    background: #E9D5F5;
+    color: #5B3A7E;
+}
+
+.o_hr_payroll_status_01_error { /* payroll */
+    background: #F8D7DA;
+    color: #842029;
+}
+
+.o_hr_payroll_status_02_warning { /* payroll */
+    background: #FFF3CD;
+    color: #664D03;
+}
+
+.o_hr_payroll_status_04_cancel,
+.o_hr_payroll_status_06_cancel { /* payroll */
+    background: #E9ECEF;
+    color: #495057;
+}
+
+/* Payslip list badges */
+.o_hr_payroll_payslip_list {
+    .text-bg-info {
+        background-color: #CBEAF8 !important; /* payroll */
+        color: #0B5C73 !important;
+    }
+
+    .text-bg-success {
+        background-color: #D4EDDA !important; /* payroll */
+        color: #155724 !important;
+    }
+
+    .text-bg-primary {
+        background-color: #E9D5F5 !important; /* payroll */
+        color: #5B3A7E !important;
+    }
+
+    .text-bg-muted,
+    .text-bg-300 {
+        background-color: #E9ECEF !important; /* payroll */
+        color: #495057 !important;
+    }
+}
+
+/* Payslip form */
 .o_hr_payroll_payslip_form {
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
 
-    .o_hr_payroll_computation_header {
+    .o_hr_payroll_payslip_header { /* payroll */
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* payroll */
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 18px;
+    }
+
+    .o_hr_payroll_payslip_identity { /* payroll */
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+    }
+
+    .o_hr_payroll_payslip_avatar { /* payroll */
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        object-fit: cover;
+        flex: 0 0 48px;
+        background: #EDE7F6;
+    }
+
+    .o_hr_payroll_payslip_identity_text { /* payroll */
+        min-width: 0;
+    }
+
+    .o_hr_payroll_payslip_employee { /* payroll */
+        margin: 0;
+        font-size: 1.7rem;
+        font-weight: 600;
+        line-height: 1.15;
+    }
+
+    .o_hr_payroll_payslip_period { /* payroll */
+        margin-top: 3px;
+        color: $o-hr-payroll-muted;
+        font-size: 0.85rem;
+    }
+
+    .o_hr_payroll_payslip_kpis {
+        display: flex;
+        align-items: flex-start;
+        gap: 36px;
+        margin-left: auto;
+        text-align: right;
+        font-variant-numeric: tabular-nums; /* payroll */
+    }
+
+    .o_hr_payroll_payslip_kpi {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .o_hr_payroll_kpi_value {
+        font-size: 1.25rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .o_hr_payroll_kpi_label {
+        color: $o-hr-payroll-muted;
+        font-size: 0.8rem;
+    }
+
+    .o_hr_payroll_tiles_grid {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .o_hr_payroll_tile {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        flex: 0 1 238px;
+        max-width: 100%;
+        min-height: 78px;
+        padding: 12px 14px;
+        border: 1px solid $o-hr-payroll-border; /* payroll */
+        border-radius: 8px;
+        background: #FFFFFF;
+    }
+
+    .o_hr_payroll_tile_badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        border-radius: 8px;
+        background: #EDE7F6;
+        color: #5B3A7E;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    .o_hr_payroll_tile_input_badge { /* payroll */
+        background: #F1F3F5;
+        color: #6C757D;
+    }
+
+    .o_hr_payroll_tile_body {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .o_hr_payroll_tile_title {
+        font-size: 0.85rem;
+        font-weight: 500;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .o_hr_payroll_tile_subtitle,
+    .o_hr_payroll_tile_description { /* payroll */
+        color: $o-hr-payroll-muted;
+        font-size: 0.76rem;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .o_hr_payroll_tile_amount {
+        margin-left: auto;
+        font-size: 0.82rem;
+        white-space: nowrap;
+    }
+
+    .o_hr_payroll_add_input_card { /* payroll */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        flex: 0 1 238px;
+        min-height: 78px;
+        padding: 12px 16px;
+        border: 1px solid #B7E4E6;
+        border-radius: 8px;
+        background: #F3FBFC;
+        color: $o-hr-payroll-teal;
+        font-weight: 500;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: #E6F4F5;
+            border-color: #8AD3D6;
+        }
+    }
+
+    .o_hr_payroll_add_input_plus { /* payroll */
+        font-size: 1.15rem;
+        line-height: 1;
+    }
+
+    .o_hr_payroll_computation_header { /* payroll */
         display: flex;
         justify-content: flex-end;
         margin-bottom: 8px;
     }
 
-    .o_hr_payroll_show_all_toggle {
+    .o_hr_payroll_show_all_toggle { /* payroll */
         display: flex;
         align-items: center;
         gap: 8px;
@@ -177,7 +521,7 @@ $o-hr-payroll-teal: #017E84;
         width: 34px;
         height: 18px;
         border-radius: 999px;
-        border: 1px solid $o-hr-payroll-border;
+        border: 1px solid $o-hr-payroll-border; /* payroll */
         background: #E9ECEF;
         position: relative;
         padding: 0;
@@ -194,15 +538,110 @@ $o-hr-payroll-teal: #017E84;
         }
 
         &.o_hr_payroll_switch_on {
-            background: $o-hr-payroll-teal;
+            background: $o-hr-payroll-teal; /* payroll */
 
             .o_hr_payroll_switch_dot {
                 left: 16px;
             }
         }
     }
+
+    .o_widget_payslip_pdf_preview:not(:has(.o_hr_payroll_pdf_preview)) { /* payroll */
+        display: none;
+    }
+
+    .o_hr_payroll_pdf_preview {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        min-height: calc(100vh - 180px); /* payroll */
+        border-left: 1px solid $o-hr-payroll-border; /* payroll */
+        background: #FFFFFF;
+    }
+
+    .o_hr_payroll_pdf_toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between; /* payroll */
+        gap: 8px;
+        padding: 8px 12px;
+        border-bottom: 1px solid $o-hr-payroll-border; /* payroll */
+        font-size: 0.85rem;
+    }
+
+    .o_hr_payroll_pdf_toggle {
+        border: 0;
+        background: transparent;
+        color: $o-hr-payroll-muted;
+        padding: 2px 6px;
+    }
+
+    .o_hr_payroll_pdf_iframe {
+        flex: 1 1 auto;
+        width: 100%;
+        min-height: 620px;
+        border: 0;
+        background: #FFFFFF;
+    }
 }
 
+@media (min-width: 1200px) {
+    .o_hr_payroll_payslip_form .o_form_renderer:has(.o_hr_payroll_pdf_preview) { /* payroll */
+        flex-wrap: wrap !important;
+        align-items: stretch;
+
+        .o_form_sheet_bg {
+            flex: 0 0 65%;
+            max-width: 65%;
+            width: 65%;
+        }
+
+        .o_widget_payslip_pdf_preview { /* payroll */
+            flex: 0 0 35%;
+            max-width: 35%;
+            width: 35%;
+            align-self: stretch;
+        }
+
+        .o-mail-Form-chatter {
+            flex: 0 0 100%;
+            max-width: 100%;
+        }
+    }
+}
+
+/* Pay Run workspace */
+.o_hr_payroll_payrun_workspace { /* payroll */
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+
+    .o_form_sheet_bg {
+        background: #FFFFFF;
+        padding: 0;
+    }
+
+    .o_form_sheet {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        box-shadow: none;
+        background: #FFFFFF;
+    }
+
+    .o_hr_payroll_workspace_list { /* payroll */
+        width: 100%;
+
+        tfoot td {
+            font-weight: 700;
+        }
+    }
+}
+
+/* Issue badges */
 .o_hr_payroll_issue_badge {
     display: inline-flex;
     align-items: center;
@@ -220,50 +659,82 @@ $o-hr-payroll-teal: #017E84;
     color: #842029;
 }
 
-.o_hr_payroll_time_off_gantt {
+/* Payroll time off gantt */
+.o_hr_payroll_time_off_gantt { /* payroll */
     width: 100%;
     max-width: 100%;
     overflow-x: hidden;
+
+    .o_tl_pill {
+        background-color: #D6C4FB !important; /* payroll */
+        color: #2B1E4A !important;
+    }
+
+    .o_tl_pill .o_tl_pill_title {
+        color: #2B1E4A !important;
+    }
 }
 
 @media (max-width: 768px) {
     .o_hr_payroll_dashboard {
         padding: 12px 8px;
 
-        .o_hr_payroll_dashboard_timeline {
-            padding-left: 0;
-            max-width: 100%;
-
-            &::before {
-                display: none;
-            }
+        .o_hr_payroll_timeline_row {
+            grid-template-columns: 56px minmax(0, 1fr); /* payroll */
         }
 
+        .o_hr_payroll_month_card,
+        .o_hr_payroll_onboarding_card,
         .o_hr_payroll_warning_card,
-        .o_hr_payroll_payrun_dash_card {
+        .o_hr_payroll_payrun_dash_card { /* payroll */
+            margin-left: 8px;
+        }
+
+        .o_hr_payroll_month_art {
+            flex-basis: 110px;
+            max-width: 110px;
+        }
+
+        .o_hr_payroll_onboarding_card,
+        .o_hr_payroll_warning_card,
+        .o_hr_payroll_payrun_dash_card { /* payroll */
             flex-direction: column;
             align-items: stretch;
         }
     }
 
     .o_hr_payroll_payrun_kanban {
+        .o_kanban_record {
+            margin: 6px 8px;
+        }
+
         .o_hr_payroll_payrun_card {
             flex-direction: column;
             align-items: stretch;
-            text-align: center;
+            text-align: left;
         }
 
-        .o_hr_payroll_payrun_card_totals {
-            justify-content: center;
+        .o_hr_payroll_payrun_card_totals { /* payroll */
+            justify-content: flex-start;
             flex-wrap: wrap;
         }
 
-        .o_hr_payroll_payrun_card_footer {
-            justify-content: center;
+        .o_hr_payroll_payrun_card_footer { /* payroll */
+            justify-content: flex-start;
         }
     }
 
     .o_hr_payroll_payslip_form {
+        .o_hr_payroll_payslip_kpis {
+            margin-left: 0;
+            text-align: left;
+        }
+
+        .o_hr_payroll_tile,
+        .o_hr_payroll_add_input_card { /* payroll */
+            flex: 1 1 100%;
+        }
+
         .o_field_widget,
         .o_form_view,
         .o_notebook,

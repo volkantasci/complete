@@ -2,103 +2,103 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data noupdate="1">
-        <record id="default_basic_salary_rule" model="hr.salary.rule">
-            <field name="name">Basic Salary</field>
-            <field name="code">BASIC</field>
-            <field name="sequence">10</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.BASIC')])]"/>
-            <field name="condition_select">none</field>
-            <field name="amount_select">code</field>
-            <field name="amount_python_compute">(version.wage * worked_days['number_of_days'] / 30.0) if worked_days['number_of_days'] else version.wage</field>
-            <field name="appears_on_payslip">always</field>
+        <record model="hr.salary.rule" id="default_basic_salary_rule">
+            <field eval="'Basic Salary'" name="name" />
+            <field eval="'BASIC'" name="code" />
+            <field eval="10" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.BASIC')])]" name="category_ids" />
+            <field eval="'none'" name="condition_select" />
+            <field eval="'code'" name="amount_select" />
+            <field eval="&quot;(version.wage * worked_days['paid_days'] / worked_days['scheduled_days']) if worked_days['scheduled_days'] else version.wage&quot;" name="amount_python_compute" />
+            <field eval="'always'" name="appears_on_payslip" />
         </record>
-        <record id="default_gross_salary_rule" model="hr.salary.rule">
-            <field name="name">Gross Salary</field>
-            <field name="code">GROSS</field>
-            <field name="sequence">20</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.GROSS')])]"/>
-            <field name="condition_select">none</field>
-            <field name="amount_select">code</field>
-            <field name="amount_python_compute">(categories['BASIC'] if 'BASIC' in categories else 0.0) + (categories['EXTRA_HOURS'] if 'EXTRA_HOURS' in categories else 0.0)</field>
-            <field name="appears_on_payslip">always</field>
+        <record model="hr.salary.rule" id="default_gross_salary_rule">
+            <field eval="'Gross Salary'" name="name" />
+            <field eval="'GROSS'" name="code" />
+            <field eval="20" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.GROSS')])]" name="category_ids" />
+            <field eval="'none'" name="condition_select" />
+            <field eval="'code'" name="amount_select" />
+            <field eval="&quot;(categories['BASIC'] if 'BASIC' in categories else 0.0) + (categories['EXTRA_HOURS'] if 'EXTRA_HOURS' in categories else 0.0)&quot;" name="amount_python_compute" />
+            <field eval="'always'" name="appears_on_payslip" />
         </record>
-        <record id="default_deduction_salary_rule" model="hr.salary.rule">
-            <field name="name">Deduction</field>
-            <field name="code">DEDUCTION</field>
-            <field name="sequence">30</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.DED')])]"/>
-            <field name="input_name">Deduction</field>
-            <field name="input_usage_payslip" eval="True"/>
-            <field name="input_section" ref="default_salary_rule_section"/>
-            <field name="condition_select">property_input</field>
-            <field name="amount_select">property_input</field>
-            <field name="appears_on_payslip">non_zero</field>
+        <record model="hr.salary.rule" id="default_deduction_salary_rule">
+            <field eval="'Deduction'" name="name" />
+            <field eval="'DEDUCTION'" name="code" />
+            <field eval="30" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.DED')])]" name="category_ids" />
+            <field eval="'Deduction'" name="input_name" />
+            <field eval="True" name="input_usage_payslip" />
+            <field ref="default_salary_rule_section" name="input_section" />
+            <field eval="'property_input'" name="condition_select" />
+            <field eval="'property_input'" name="amount_select" />
+            <field eval="'non_zero'" name="appears_on_payslip" />
         </record>
-        <record id="default_attachment_of_salary_rule" model="hr.salary.rule">
-            <field name="name">Attachment of Salary</field>
-            <field name="code">ATTACH_SALARY</field>
-            <field name="sequence">40</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.DED')])]"/>
-            <field name="input_name">Attachment of Salary</field>
-            <field name="input_usage_payslip" eval="True"/>
-            <field name="input_section" ref="default_salary_rule_section"/>
-            <field name="condition_select">property_input</field>
-            <field name="amount_select">property_input</field>
-            <field name="appears_on_payslip">non_zero</field>
+        <record model="hr.salary.rule" id="default_attachment_of_salary_rule">
+            <field eval="'Attachment of Salary'" name="name" />
+            <field eval="'ATTACH_SALARY'" name="code" />
+            <field eval="40" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.DED')])]" name="category_ids" />
+            <field eval="'Attachment of Salary'" name="input_name" />
+            <field eval="True" name="input_usage_payslip" />
+            <field ref="default_salary_rule_section" name="input_section" />
+            <field eval="'property_input'" name="condition_select" />
+            <field eval="'property_input'" name="amount_select" />
+            <field eval="'non_zero'" name="appears_on_payslip" />
         </record>
-        <record id="default_assignment_of_salary_rule" model="hr.salary.rule">
-            <field name="name">Assignment of Salary</field>
-            <field name="code">ASSIG_SALARY</field>
-            <field name="sequence">50</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.DED')])]"/>
-            <field name="input_name">Assignment of Salary</field>
-            <field name="input_usage_payslip" eval="True"/>
-            <field name="input_section" ref="default_salary_rule_section"/>
-            <field name="condition_select">property_input</field>
-            <field name="amount_select">property_input</field>
-            <field name="appears_on_payslip">non_zero</field>
+        <record model="hr.salary.rule" id="default_assignment_of_salary_rule">
+            <field eval="'Assignment of Salary'" name="name" />
+            <field eval="'ASSIG_SALARY'" name="code" />
+            <field eval="50" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.DED')])]" name="category_ids" />
+            <field eval="'Assignment of Salary'" name="input_name" />
+            <field eval="True" name="input_usage_payslip" />
+            <field ref="default_salary_rule_section" name="input_section" />
+            <field eval="'property_input'" name="condition_select" />
+            <field eval="'property_input'" name="amount_select" />
+            <field eval="'non_zero'" name="appears_on_payslip" />
         </record>
-        <record id="default_child_support" model="hr.salary.rule">
-            <field name="name">Child Support</field>
-            <field name="code">CHILD_SUPPORT</field>
-            <field name="sequence">60</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.DED')])]"/>
-            <field name="input_name">Child Support</field>
-            <field name="input_usage_payslip" eval="True"/>
-            <field name="input_section" ref="default_salary_rule_section"/>
-            <field name="condition_select">property_input</field>
-            <field name="amount_select">property_input</field>
-            <field name="appears_on_payslip">non_zero</field>
+        <record model="hr.salary.rule" id="default_child_support">
+            <field eval="'Child Support'" name="name" />
+            <field eval="'CHILD_SUPPORT'" name="code" />
+            <field eval="60" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.DED')])]" name="category_ids" />
+            <field eval="'Child Support'" name="input_name" />
+            <field eval="True" name="input_usage_payslip" />
+            <field ref="default_salary_rule_section" name="input_section" />
+            <field eval="'property_input'" name="condition_select" />
+            <field eval="'property_input'" name="amount_select" />
+            <field eval="'non_zero'" name="appears_on_payslip" />
         </record>
-        <record id="default_reimbursement_salary_rule" model="hr.salary.rule">
-            <field name="name">Reimbursement</field>
-            <field name="code">REIMBURSEMENT</field>
-            <field name="sequence">70</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.ALW')])]"/>
-            <field name="input_name">Reimbursement</field>
-            <field name="input_usage_payslip" eval="True"/>
-            <field name="input_section" ref="default_salary_rule_section"/>
-            <field name="condition_select">property_input</field>
-            <field name="amount_select">property_input</field>
-            <field name="appears_on_payslip">non_zero</field>
+        <record model="hr.salary.rule" id="default_reimbursement_salary_rule">
+            <field eval="'Reimbursement'" name="name" />
+            <field eval="'REIMBURSEMENT'" name="code" />
+            <field eval="70" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.ALW')])]" name="category_ids" />
+            <field eval="'Reimbursement'" name="input_name" />
+            <field eval="True" name="input_usage_payslip" />
+            <field ref="default_salary_rule_section" name="input_section" />
+            <field eval="'property_input'" name="condition_select" />
+            <field eval="'property_input'" name="amount_select" />
+            <field eval="'non_zero'" name="appears_on_payslip" />
         </record>
-        <record id="default_net_salary_rule" model="hr.salary.rule">
-            <field name="name">Net Salary</field>
-            <field name="code">NET</field>
-            <field name="sequence">200</field>
-            <field name="struct_ids" eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]"/>
-            <field name="category_ids" eval="[(6, 0, [ref('hr_payroll.NET')])]"/>
-            <field name="condition_select">none</field>
-            <field name="amount_select">code</field>
-            <field name="amount_python_compute">(categories['GROSS'] if 'GROSS' in categories else 0.0) - (categories['DED'] if 'DED' in categories else 0.0) + (categories['ALW'] if 'ALW' in categories else 0.0)</field>
-            <field name="appears_on_payslip">always</field>
+        <record model="hr.salary.rule" id="default_net_salary_rule">
+            <field eval="'Net Salary'" name="name" />
+            <field eval="'NET'" name="code" />
+            <field eval="200" name="sequence" />
+            <field eval="[(4, ref('hr_payroll.structure_monthly_regular_pay'))]" name="struct_ids" />
+            <field eval="[(6, 0, [ref('hr_payroll.NET')])]" name="category_ids" />
+            <field eval="'none'" name="condition_select" />
+            <field eval="'code'" name="amount_select" />
+            <field eval="&quot;(categories['GROSS'] if 'GROSS' in categories else 0.0) - (categories['DED'] if 'DED' in categories else 0.0) + (categories['ALW'] if 'ALW' in categories else 0.0)&quot;" name="amount_python_compute" />
+            <field eval="'always'" name="appears_on_payslip" />
         </record>
     </data>
 </odoo>
