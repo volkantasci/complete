@@ -5,26 +5,47 @@
     <record id="cat_tr_gross" model="hr.salary.rule.category">
         <field name="name">Türkiye Gross Wage</field>
         <field name="code">TR_GROSS</field>
+        <field name="country_id" eval="False"/>
     </record>
     <record id="cat_tr_base" model="hr.salary.rule.category">
         <field name="name">Türkiye Statutory Base</field>
         <field name="code">TR_BASE</field>
+        <field name="country_id" eval="False"/>
     </record>
     <record id="cat_tr_deduction" model="hr.salary.rule.category">
         <field name="name">Türkiye Employee Deduction</field>
         <field name="code">TR_DED</field>
+        <field name="country_id" eval="False"/>
     </record>
     <record id="cat_tr_exemption" model="hr.salary.rule.category">
         <field name="name">Türkiye Statutory Exemption</field>
         <field name="code">TR_EXEMPT</field>
+        <field name="country_id" eval="False"/>
     </record>
     <record id="cat_tr_net" model="hr.salary.rule.category">
         <field name="name">Türkiye Net Payable</field>
         <field name="code">TR_NET_CAT</field>
+        <field name="country_id" eval="False"/>
     </record>
     <record id="cat_tr_employer" model="hr.salary.rule.category">
         <field name="name">Türkiye Employer Contribution</field>
         <field name="code">TR_EMP</field>
+        <field name="country_id" eval="False"/>
+    </record>
+
+    <!-- Standard Türkiye Payroll Structure Type & Structure -->
+    <record id="structure_type_tr_standard" model="hr.payroll.structure.type">
+        <field name="name">Türkiye Standard Bordro</field>
+        <field name="default_schedule_pay">monthly</field>
+        <field name="wage_type">monthly</field>
+        <field name="country_id" eval="False"/>
+    </record>
+    <record id="structure_tr_standard" model="hr.payroll.structure">
+        <field name="name">Türkiye Standard Bordro (5510 / 193)</field>
+        <field name="code">TR_STD</field>
+        <field name="type_id" ref="structure_type_tr_standard"/>
+        <field name="country_id" eval="False"/>
+        <field name="use_worked_day_lines" eval="False"/>
     </record>
 
     <!-- Ordered Türkiye Statutory Salary Rules -->
@@ -32,27 +53,45 @@
         <field name="name">Gross Wage (Brüt Ücret)</field>
         <field name="code">TR_BRUT</field>
         <field name="sequence">10</field>
-        <field name="category_id" ref="cat_tr_gross" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_gross'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.gross</field>
     </record>
 
-    <record id="input_tr_bonus" model="hr.rule.input">
+    <record id="rule_tr_bonus_input" model="hr.salary.rule">
         <field name="name">Bonus / Premium (Prim / İkramiye)</field>
         <field name="code">TR_BONUS</field>
-        <field name="input_id" ref="rule_tr_brut" />
+        <field name="sequence">5</field>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
+        <field name="condition_select">property_input</field>
+        <field name="amount_select">property_input</field>
+        <field name="input_usage_payslip" eval="True"/>
     </record>
-    <record id="input_tr_overtime" model="hr.rule.input">
+    <record id="rule_tr_overtime_input" model="hr.salary.rule">
         <field name="name">Overtime Pay (Fazla Mesai)</field>
         <field name="code">TR_OVERTIME</field>
-        <field name="input_id" ref="rule_tr_brut" />
+        <field name="sequence">6</field>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
+        <field name="condition_select">property_input</field>
+        <field name="amount_select">property_input</field>
+        <field name="input_usage_payslip" eval="True"/>
     </record>
 
     <record id="rule_tr_sgk_matrah" model="hr.salary.rule">
         <field name="name">SGK PEK Base (SGK Matrahı)</field>
         <field name="code">TR_SGK_MATRAH</field>
         <field name="sequence">20</field>
-        <field name="category_id" ref="cat_tr_base" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_base'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.sgk_base</field>
     </record>
@@ -61,7 +100,10 @@
         <field name="name">SGK Employee Share (SGK İşçi Payı)</field>
         <field name="code">TR_SGK_ISCI</field>
         <field name="sequence">30</field>
-        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_deduction'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = -payroll.tr.sgk_employee</field>
     </record>
@@ -70,7 +112,10 @@
         <field name="name">Unemployment Employee Share (İşsizlik İşçi)</field>
         <field name="code">TR_ISSIZLIK_ISCI</field>
         <field name="sequence">40</field>
-        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_deduction'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = -payroll.tr.unemp_employee</field>
     </record>
@@ -79,7 +124,10 @@
         <field name="name">Disability Tax Relief (GVK m.31 Engellilik)</field>
         <field name="code">TR_ENGELLI_IND</field>
         <field name="sequence">50</field>
-        <field name="category_id" ref="cat_tr_exemption" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_exemption'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="condition_select">python</field>
         <field name="condition_python">result = payroll.tr.disability_deduction &gt; 0</field>
         <field name="amount_select">code</field>
@@ -90,7 +138,10 @@
         <field name="name">Income Tax Base (Gelir Vergisi Matrahı)</field>
         <field name="code">TR_GV_MATRAH</field>
         <field name="sequence">60</field>
-        <field name="category_id" ref="cat_tr_base" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_base'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.gv_base</field>
     </record>
@@ -99,8 +150,10 @@
         <field name="name">Calculated Income Tax (Hesaplanan GV)</field>
         <field name="code">TR_GV_HESAPLANAN</field>
         <field name="sequence">70</field>
-        <field name="category_id" ref="cat_tr_base" />
-        <field name="appears_on_payslip" eval="False" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_base'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.gv_computed</field>
     </record>
@@ -109,7 +162,10 @@
         <field name="name">Minimum Wage GV Exemption (7349 GV İstisnası)</field>
         <field name="code">TR_GV_ASGAR_IST</field>
         <field name="sequence">80</field>
-        <field name="category_id" ref="cat_tr_exemption" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_exemption'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.gv_exemption</field>
     </record>
@@ -118,7 +174,10 @@
         <field name="name">Payable Income Tax (Ödenecek GV)</field>
         <field name="code">TR_GV_ODENECEK</field>
         <field name="sequence">90</field>
-        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_deduction'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = -payroll.tr.gv_payable</field>
     </record>
@@ -127,8 +186,10 @@
         <field name="name">Calculated Stamp Tax (Hesaplanan DV)</field>
         <field name="code">TR_DV_HESAPLANAN</field>
         <field name="sequence">100</field>
-        <field name="category_id" ref="cat_tr_base" />
-        <field name="appears_on_payslip" eval="False" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_base'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.dv_computed</field>
     </record>
@@ -137,7 +198,10 @@
         <field name="name">Minimum Wage Stamp Tax Exemption (7349 DV İstisnası)</field>
         <field name="code">TR_DV_ASGAR_IST</field>
         <field name="sequence">110</field>
-        <field name="category_id" ref="cat_tr_exemption" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_exemption'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.dv_exemption</field>
     </record>
@@ -146,7 +210,10 @@
         <field name="name">Payable Stamp Tax (Ödenecek Damga Vergisi)</field>
         <field name="code">TR_DV_ODENECEK</field>
         <field name="sequence">120</field>
-        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_deduction'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = -payroll.tr.dv_payable</field>
     </record>
@@ -155,7 +222,10 @@
         <field name="name">BES Auto-Enrollment Deduction (BES %3)</field>
         <field name="code">TR_BES</field>
         <field name="sequence">130</field>
-        <field name="category_id" ref="cat_tr_deduction" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_deduction'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="condition_select">python</field>
         <field name="condition_python">result = payroll.tr.bes_deduction &gt; 0</field>
         <field name="amount_select">code</field>
@@ -166,7 +236,10 @@
         <field name="name">Net Payable Wage (Net Ödenecek Ücret)</field>
         <field name="code">TR_NET</field>
         <field name="sequence">150</field>
-        <field name="category_id" ref="cat_tr_net" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_net'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">always</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.net_wage</field>
     </record>
@@ -175,8 +248,10 @@
         <field name="name">SGK Employer Share (SGK İşveren Payı)</field>
         <field name="code">TR_SGK_ISVEREN</field>
         <field name="sequence">160</field>
-        <field name="category_id" ref="cat_tr_employer" />
-        <field name="appears_on_payslip" eval="False" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_employer'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.sgk_employer</field>
     </record>
@@ -185,8 +260,10 @@
         <field name="name">Unemployment Employer Share (İşsizlik İşveren)</field>
         <field name="code">TR_ISSIZLIK_ISVEREN</field>
         <field name="sequence">170</field>
-        <field name="category_id" ref="cat_tr_employer" />
-        <field name="appears_on_payslip" eval="False" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_employer'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.unemp_employer</field>
     </record>
@@ -195,8 +272,10 @@
         <field name="name">5510 Treasury Incentive (5510 Hazine Teşviki)</field>
         <field name="code">TR_SGK_TESVIK</field>
         <field name="sequence">180</field>
-        <field name="category_id" ref="cat_tr_employer" />
-        <field name="appears_on_payslip" eval="False" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_employer'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
         <field name="condition_select">python</field>
         <field name="condition_python">result = payroll.tr.sgk_incentive &gt; 0</field>
         <field name="amount_select">code</field>
@@ -207,41 +286,17 @@
         <field name="name">Total Employer Cost (Toplam İşveren Maliyeti)</field>
         <field name="code">TR_TOPLAM_MALIYET</field>
         <field name="sequence">190</field>
-        <field name="category_id" ref="cat_tr_employer" />
-        <field name="appears_on_payslip" eval="False" />
+        <field name="category_ids" eval="[(4, ref('cat_tr_employer'))]"/>
+        <field name="struct_ids" eval="[(4, ref('structure_tr_standard'))]"/>
+        <field name="country_id" eval="False"/>
+        <field name="appears_on_payslip">never</field>
+        <field name="appears_on_employee_cost_dashboard" eval="True"/>
         <field name="amount_select">code</field>
         <field name="amount_python_compute">result = payroll.tr.total_employer_cost</field>
     </record>
 
-    <!-- Standard Türkiye Payroll Structure -->
-    <record id="structure_tr_standard" model="hr.payroll.structure">
-        <field name="name">Türkiye Standard Bordro (5510 / 193)</field>
-        <field name="code">TR_STD</field>
-        <field name="parent_id" eval="False" />
-        <field
-            name="rule_ids"
-            eval="[
-                (6, 0, [
-                    ref('rule_tr_brut'),
-                    ref('rule_tr_sgk_matrah'),
-                    ref('rule_tr_sgk_isci'),
-                    ref('rule_tr_issizlik_isci'),
-                    ref('rule_tr_engelli_ind'),
-                    ref('rule_tr_gv_matrah'),
-                    ref('rule_tr_gv_hesaplanan'),
-                    ref('rule_tr_gv_asgar_ist'),
-                    ref('rule_tr_gv_odenecek'),
-                    ref('rule_tr_dv_hesaplanan'),
-                    ref('rule_tr_dv_asgar_ist'),
-                    ref('rule_tr_dv_odenecek'),
-                    ref('rule_tr_bes'),
-                    ref('rule_tr_net'),
-                    ref('rule_tr_sgk_isveren'),
-                    ref('rule_tr_issizlik_isveren'),
-                    ref('rule_tr_sgk_tesvik'),
-                    ref('rule_tr_toplam_maliyet'),
-                ])
-            ]"
-        />
-    </record>
+    <function model="hr.payroll.structure.type" name="write">
+        <value eval="[ref('structure_type_tr_standard')]"/>
+        <value eval="{'default_struct_id': ref('structure_tr_standard')}"/>
+    </function>
 </odoo>

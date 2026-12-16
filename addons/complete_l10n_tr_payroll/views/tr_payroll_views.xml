@@ -7,13 +7,13 @@
         <field name="model">complete.tr.payroll.parameter</field>
         <field name="arch" type="xml">
             <list string="Türkiye Statutory Payroll Parameters">
-                <field name="year" />
-                <field name="name" />
-                <field name="min_wage_gross" />
-                <field name="sgk_ceiling" />
-                <field name="sgk_incentive_5510_rate" />
-                <field name="severance_ceiling" />
-                <field name="company_id" groups="base.group_multi_company" optional="show" />
+                <field name="year"/>
+                <field name="name"/>
+                <field name="min_wage_gross"/>
+                <field name="sgk_ceiling"/>
+                <field name="sgk_incentive_5510_rate"/>
+                <field name="severance_ceiling"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
             </list>
         </field>
     </record>
@@ -26,43 +26,43 @@
                 <sheet>
                     <div class="oe_title">
                         <h1>
-                            <field name="name" placeholder="e.g. Türkiye 2026 Statutory Parameters" />
+                            <field name="name" placeholder="e.g. Türkiye 2026 Statutory Parameters"/>
                         </h1>
                     </div>
                     <group>
                         <group string="General &amp; Minimum Wage">
-                            <field name="year" />
-                            <field name="company_id" groups="base.group_multi_company" />
-                            <field name="min_wage_gross" />
-                            <field name="sgk_ceiling_multiplier" />
-                            <field name="sgk_ceiling" />
-                            <field name="severance_ceiling" />
-                            <field name="active" />
+                            <field name="year"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="min_wage_gross"/>
+                            <field name="sgk_ceiling_multiplier"/>
+                            <field name="sgk_ceiling"/>
+                            <field name="severance_ceiling"/>
+                            <field name="active"/>
                         </group>
                         <group string="Rates &amp; Deductions">
-                            <field name="sgk_employee_rate" />
-                            <field name="unemployment_employee_rate" />
-                            <field name="sgk_employer_rate" />
-                            <field name="unemployment_employer_rate" />
-                            <field name="sgk_incentive_5510_rate" />
-                            <field name="sgdp_employee_rate" />
-                            <field name="sgdp_employer_rate" />
-                            <field name="stamp_tax_rate" />
-                            <field name="bes_rate" />
+                            <field name="sgk_employee_rate"/>
+                            <field name="unemployment_employee_rate"/>
+                            <field name="sgk_employer_rate"/>
+                            <field name="unemployment_employer_rate"/>
+                            <field name="sgk_incentive_5510_rate"/>
+                            <field name="sgdp_employee_rate"/>
+                            <field name="sgdp_employer_rate"/>
+                            <field name="stamp_tax_rate"/>
+                            <field name="bes_rate"/>
                         </group>
                     </group>
                     <group string="GVK m.31 Disability Deductions (Monthly TRY)">
-                        <field name="disability_deduction_1" />
-                        <field name="disability_deduction_2" />
-                        <field name="disability_deduction_3" />
+                        <field name="disability_deduction_1"/>
+                        <field name="disability_deduction_2"/>
+                        <field name="disability_deduction_3"/>
                     </group>
                     <notebook>
                         <page string="Income Tax Brackets (GVK m.103)">
                             <field name="bracket_ids">
                                 <list editable="bottom">
-                                    <field name="sequence" widget="handle" />
-                                    <field name="upper_limit" />
-                                    <field name="rate_pct" />
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="upper_limit"/>
+                                    <field name="rate_pct"/>
                                 </list>
                             </field>
                         </page>
@@ -81,24 +81,42 @@
     <menuitem
         id="menu_tr_payroll_parameter"
         name="Türkiye Statutory Parameters"
-        parent="payroll.payroll_menu_configuration"
+        parent="hr_payroll.menu_hr_payroll_configuration"
         action="action_tr_payroll_parameter"
         sequence="35"
     />
 
-    <!-- Contract / Version Form Extension -->
-    <record id="view_hr_version_form_tr_payroll" model="ir.ui.view">
+    <!-- Employee Form Extension: Türkiye Statutory Payroll -->
+    <record id="view_hr_employee_form_tr_payroll" model="ir.ui.view">
+        <field name="name">hr.employee.form.tr.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr_payroll.payroll_hr_employee_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='payroll_group']" position="inside">
+                <group name="tr_payroll" string="Türkiye Statutory Payroll">
+                    <field name="tr_worker_type"/>
+                    <field name="tr_muhsgk_code"/>
+                    <field name="tr_disability_degree"/>
+                    <field name="tr_apply_5510_incentive"/>
+                    <field name="tr_bes_enrolled"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Contract Template (Employee Version) Form Extension -->
+    <record id="view_hr_contract_template_form_tr_payroll" model="ir.ui.view">
         <field name="name">hr.version.form.tr.payroll</field>
         <field name="model">hr.version</field>
-        <field name="inherit_id" ref="payroll.hr_contract_view_form" />
+        <field name="inherit_id" ref="hr_payroll.hr_contract_template_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//group[@name='contract']" position="after">
+            <xpath expr="//field[@name='structure_type_id']" position="after">
                 <group name="tr_payroll" string="Türkiye Statutory Payroll">
-                    <field name="tr_worker_type" />
-                    <field name="tr_muhsgk_code" />
-                    <field name="tr_disability_degree" />
-                    <field name="tr_apply_5510_incentive" />
-                    <field name="tr_bes_enrolled" />
+                    <field name="tr_worker_type"/>
+                    <field name="tr_muhsgk_code"/>
+                    <field name="tr_disability_degree"/>
+                    <field name="tr_apply_5510_incentive"/>
+                    <field name="tr_bes_enrolled"/>
                 </group>
             </xpath>
         </field>
@@ -108,19 +126,19 @@
     <record id="view_hr_payslip_form_tr_payroll" model="ir.ui.view">
         <field name="name">hr.payslip.form.tr.payroll</field>
         <field name="model">hr.payslip</field>
-        <field name="inherit_id" ref="payroll.hr_payslip_view_form" />
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
                 <page name="tr_payroll" string="Türkiye Statutory">
                     <group>
                         <group string="SGK &amp; Tax Base">
-                            <field name="tr_sgk_days" readonly="state != 'draft'" />
-                            <field name="tr_sgk_base" readonly="1" />
+                            <field name="tr_sgk_days" readonly="state != 'draft'"/>
+                            <field name="tr_sgk_base" readonly="1"/>
                         </group>
                         <group string="Cumulative Income Tax (GVK m.103)">
-                            <field name="tr_prior_cum_gv_base" readonly="state != 'draft'" />
-                            <field name="tr_gv_base_month" readonly="1" />
-                            <field name="tr_cum_gv_base_after" readonly="1" />
+                            <field name="tr_prior_cum_gv_base" readonly="state != 'draft'"/>
+                            <field name="tr_gv_base_month" readonly="1"/>
+                            <field name="tr_cum_gv_base_after" readonly="1"/>
                         </group>
                     </group>
                 </page>
@@ -132,7 +150,7 @@
     <record id="view_hr_payslip_run_form_tr_payroll" model="ir.ui.view">
         <field name="name">hr.payslip.run.form.tr.payroll</field>
         <field name="model">hr.payslip.run</field>
-        <field name="inherit_id" ref="payroll.hr_payslip_run_view_form" />
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_form"/>
         <field name="arch" type="xml">
             <xpath expr="//header" position="inside">
                 <button
@@ -142,8 +160,8 @@
                     class="btn-secondary"
                 />
             </xpath>
-            <xpath expr="//group[@name='other']" position="inside">
-                <field name="tr_declaration_id" readonly="1" />
+            <xpath expr="//group[@name='payrun_info']" position="inside">
+                <field name="tr_declaration_id" readonly="1"/>
             </xpath>
         </field>
     </record>

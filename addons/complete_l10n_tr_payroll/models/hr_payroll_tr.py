@@ -3,10 +3,16 @@
 from datetime import date
 
 from odoo import Command, api, fields, models
-from odoo.addons.payroll.models.base_browsable import BaseBrowsableObject
 from odoo.exceptions import UserError
 
 from .tr_payroll_engine import compute_tr_monthly_payroll, compute_tr_severance
+
+
+class _TrPayrollNamespace:
+    """Read-only attribute container exposed to Türkiye salary rule formulas."""
+
+    def __init__(self, **values):
+        self.__dict__.update(values)
 
 
 class HrVersionTr(models.Model):
@@ -19,6 +25,7 @@ class HrVersionTr(models.Model):
         ],
         string="SGK Worker Type",
         default="normal",
+        groups="hr_payroll.group_hr_payroll_user",
     )
     tr_disability_degree = fields.Selection(
         selection=[
@@ -29,14 +36,17 @@ class HrVersionTr(models.Model):
         ],
         string="Disability Tax Relief",
         default="none",
+        groups="hr_payroll.group_hr_payroll_user",
     )
     tr_apply_5510_incentive = fields.Boolean(
         string="5510 Treasury Incentive",
         default=True,
+        groups="hr_payroll.group_hr_payroll_user",
     )
     tr_bes_enrolled = fields.Boolean(
         string="BES Auto-Enrollment (%3)",
         default=False,
+        groups="hr_payroll.group_hr_payroll_user",
     )
     tr_muhsgk_code = fields.Selection(
         selection=[
@@ -45,6 +55,37 @@ class HrVersionTr(models.Model):
         ],
         string="MUHSGK Payment Code",
         default="012",
+        groups="hr_payroll.group_hr_payroll_user",
+    )
+
+
+class HrEmployeeTr(models.Model):
+    _inherit = "hr.employee"
+
+    tr_worker_type = fields.Selection(
+        related="version_id.tr_worker_type",
+        readonly=False,
+        groups="hr_payroll.group_hr_payroll_user",
+    )
+    tr_disability_degree = fields.Selection(
+        related="version_id.tr_disability_degree",
+        readonly=False,
+        groups="hr_payroll.group_hr_payroll_user",
+    )
+    tr_apply_5510_incentive = fields.Boolean(
+        related="version_id.tr_apply_5510_incentive",
+        readonly=False,
+        groups="hr_payroll.group_hr_payroll_user",
+    )
+    tr_bes_enrolled = fields.Boolean(
+        related="version_id.tr_bes_enrolled",
+        readonly=False,
+        groups="hr_payroll.group_hr_payroll_user",
+    )
+    tr_muhsgk_code = fields.Selection(
+        related="version_id.tr_muhsgk_code",
+        readonly=False,
+        groups="hr_payroll.group_hr_payroll_user",
     )
 
 
@@ -88,16 +129,19 @@ class HrPayslipTr(models.Model):
             domain = [
                 ("employee_id", "=", slip.employee_id.id),
                 ("company_id", "=", slip.company_id.id),
-                ("state", "in", ("verify", "done")),
+                ("state", "in", ("draft", "validated", "paid")),
                 ("date_from", ">=", year_start),
                 ("date_from", "<", slip.date_from),
                 ("credit_note", "=", False),
+                ("compute_date", "!=", False),
             ]
             if slip.id and isinstance(slip.id, int):
                 domain.append(("id", "!=", slip.id))
             prior_slips = self.search(domain)
             if prior_slips:
-                slip.tr_prior_cum_gv_base = round(sum(prior_slips.mapped("tr_gv_base_month")), 2)
+                slip.tr_prior_cum_gv_base = round(
+                    sum(prior_slips.mapped("tr_gv_base_month")), 2
+                )
             elif not slip.tr_prior_cum_gv_base:
                 slip.tr_prior_cum_gv_base = 0.0
 
@@ -120,7 +164,7 @@ class HrPayslipTr(models.Model):
             year, company_id=self.company_id.id
         )
         config = param.to_engine_config()
-        contract = self.contract_id
+        contract = self.version_id
         gross = contract.wage if contract else 0.0
         extra_gross = sum(
             inp.amount for inp in self.input_line_ids if inp.code in ("TR_BONUS", "TR_OVERTIME")
@@ -138,16 +182,17 @@ class HrPayslipTr(models.Model):
             bes_enrolled=contract.tr_bes_enrolled if contract else False,
         )
 
-    def get_payroll_dict(self, contracts):
-        res = super().get_payroll_dict(contracts)
-        res["tr"] = BaseBrowsableObject(self._tr_payroll_breakdown())
-        return res
+    def compute_sheet(self):
+        self._compute_tr_prior_cum_gv_base()
+        return super().compute_sheet()
 
-    def get_lines_dict(self):
-        # Refresh prior cumulative GV base before evaluating rules so multi-month batches chain
-        for slip in self:
-            slip._compute_tr_prior_cum_gv_base()
-        return super().get_lines_dict()
+    def _get_localdict(self, work_entries=None):
+        self._compute_tr_prior_cum_gv_base()
+        localdict = super()._get_localdict(work_entries=work_entries)
+        localdict["payroll"] = _TrPayrollNamespace(
+            tr=_TrPayrollNamespace(**self._tr_payroll_breakdown())
+        )
+        return localdict
 
     def compute_tr_severance_preview(
         self,
@@ -162,7 +207,7 @@ class HrPayslipTr(models.Model):
             end_date.year, company_id=self.company_id.id
         )
         pkg = gross_monthly_package if gross_monthly_package is not None else (
-            self.contract_id.wage if self.contract_id else 0.0
+            self.version_id.wage if self.version_id else 0.0
         )
         return compute_tr_severance(
             config=param.to_engine_config(),
@@ -188,11 +233,20 @@ class HrPayslipRunTr(models.Model):
         """Aggregate Türkiye payslips in this batch into a MUHSGK declaration."""
         self.ensure_one()
         slips = self.slip_ids.filtered(
-            lambda s: s.state in ("verify", "done") and not s.credit_note
+            lambda s: not s.credit_note
+            and (
+                s.state in ("validated", "paid")
+                or (
+                    s.state == "draft"
+                    and any(line.code == "TR_BRUT" for line in s.line_ids)
+                )
+            )
         )
         if not slips:
             raise UserError(
-                self.env._("No verified or done payslips found in batch '%s'.", self.name)
+                self.env._(
+                    "No validated or computed payslips found in batch '%s'.", self.name
+                )
             )
         ref_date = self.date_start or fields.Date.today()
         period_month = str(ref_date.month)
@@ -207,7 +261,7 @@ class HrPayslipRunTr(models.Model):
             gv_payable = abs(lines.get("TR_GV_ODENECEK", 0.0))
             dv_payable = abs(lines.get("TR_DV_ODENECEK", 0.0))
             total_sgk_base += lines.get("TR_SGK_MATRAH", 0.0)
-            code = slip.contract_id.tr_muhsgk_code if slip.contract_id else "012"
+            code = slip.version_id.tr_muhsgk_code if slip.version_id else "012"
             bucket = by_code.setdefault(code, {"base": 0.0, "tax": 0.0, "count": 0})
             bucket["base"] += gross
             bucket["tax"] += gv_payable

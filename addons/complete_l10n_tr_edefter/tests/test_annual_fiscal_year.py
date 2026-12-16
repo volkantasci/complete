@@ -508,6 +508,7 @@ class TestTrAnnualFiscalYearFlow(TransactionCase):
                 "name": "Mayis 2025 Bordrosu",
                 "date_start": date(2025, 5, 1),
                 "date_end": date(2025, 5, 31),
+                "structure_id": structure.id,
                 "company_id": self.company.id,
             }
         )
@@ -528,7 +529,7 @@ class TestTrAnnualFiscalYearFlow(TransactionCase):
                     "date_version": date(2025, 1, 1),
                     "contract_date_start": date(2025, 1, 1),
                     "wage": wage,
-                    "struct_id": structure.id,
+                    "structure_type_id": structure.type_id.id,
                     "tr_worker_type": "normal",
                     "tr_apply_5510_incentive": True,
                     "tr_muhsgk_code": mcode,
@@ -538,7 +539,7 @@ class TestTrAnnualFiscalYearFlow(TransactionCase):
                 {
                     "name": f"{emp_name} 2025-05",
                     "employee_id": emp.id,
-                    "contract_id": ver.id,
+                    "version_id": ver.id,
                     "struct_id": structure.id,
                     "date_from": date(2025, 5, 1),
                     "date_to": date(2025, 5, 31),

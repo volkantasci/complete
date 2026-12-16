@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="product_expense_form_view_salary_rule" model="ir.ui.view">
+        <field name="name">product.expense.form.salary.rule</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="hr_expense.product_product_expense_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Payroll Reimbursement" name="salary_rule_group">
+                    <field name="salary_rule_ids" widget="many2many_tags"
+                        options="{'no_create': True}"
+                        help="Salary rules reimbursing this expense on payslips. Only payslip input rules computed from an input value are allowed."/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_mock_account_move_wizard_user,Preview wizard: payroll user,mock.account.move.wizard,hr_payroll.group_hr_payroll_user,cru,
+access_mock_account_move_wizard_manager,Preview wizard: payroll manager,mock.account.move.wizard,hr_payroll.group_hr_payroll_manager,crud,
+access_mock_account_move_line_user,Preview line: payroll user,mock.account.move.line,hr_payroll.group_hr_payroll_user,cru,
+access_mock_account_move_line_manager,Preview line: payroll manager,mock.account.move.line,hr_payroll.group_hr_payroll_manager,crud,

@@ -1,7 +1,7 @@
 # Complete Türkiye Payroll (`complete_l10n_tr_payroll`)
 
 Türkiye statutory payroll calculation engine and MUHSGK declaration bridge for Odoo 20 Community,
-built on top of OCA `payroll`, `payroll_account`, and `complete_l10n_tr_declarations`.
+built on top of canonical `hr_payroll`, `hr_payroll_account`, and `complete_l10n_tr_declarations`.
 
 ## Statutory Coverage
 

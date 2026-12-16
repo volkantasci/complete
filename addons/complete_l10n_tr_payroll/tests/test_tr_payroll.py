@@ -45,7 +45,7 @@ class TestCompleteTrPayroll(TransactionCase):
                 "date_version": date(2025, 1, 1),
                 "contract_date_start": date(2025, 1, 1),
                 "wage": wage,
-                "struct_id": self.structure.id,
+                "structure_type_id": self.structure.type_id.id,
                 "tr_worker_type": worker_type,
                 "tr_disability_degree": disability_degree,
                 "tr_apply_5510_incentive": apply_5510,
@@ -59,7 +59,7 @@ class TestCompleteTrPayroll(TransactionCase):
         vals = {
             "name": f"{employee.name} {date_from}",
             "employee_id": employee.id,
-            "contract_id": contract.id,
+            "version_id": contract.id,
             "struct_id": self.structure.id,
             "date_from": date_from,
             "date_to": date_to,
@@ -71,10 +71,12 @@ class TestCompleteTrPayroll(TransactionCase):
             vals["input_line_ids"] = [
                 Command.create(
                     {
-                        "name": code,
-                        "code": code,
+                        "salary_rule_id": self.env.ref(
+                            "complete_l10n_tr_payroll.rule_tr_bonus_input"
+                            if code == "TR_BONUS"
+                            else "complete_l10n_tr_payroll.rule_tr_overtime_input"
+                        ).id,
                         "amount": amount,
-                        "contract_id": contract.id,
                     }
                 )
                 for code, amount in inputs
@@ -212,6 +214,7 @@ class TestCompleteTrPayroll(TransactionCase):
                 "name": "May 2025 Bordro",
                 "date_start": date(2025, 5, 1),
                 "date_end": date(2025, 5, 31),
+                "structure_id": self.structure.id,
                 "company_id": self.company.id,
             }
         )
@@ -219,8 +222,8 @@ class TestCompleteTrPayroll(TransactionCase):
         e2, c2 = self._make_employee_and_contract("Regular Staff", 90000.00, muhsgk_code="012")
         s1 = self._compute_payslip(e1, c1, date(2025, 5, 1), date(2025, 5, 31), batch=batch)
         s2 = self._compute_payslip(e2, c2, date(2025, 5, 1), date(2025, 5, 31), batch=batch)
-        self.assertEqual(s1.state, "verify")
-        self.assertEqual(s2.state, "verify")
+        self.assertEqual(s1.state, "draft")
+        self.assertEqual(s2.state, "draft")
 
         action = batch.action_populate_muhsgk_declaration()
         decl = batch.tr_declaration_id
