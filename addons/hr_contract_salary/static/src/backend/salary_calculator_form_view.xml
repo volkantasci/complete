@@ -1,0 +1,66 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_contract_salary.SalaryCalculatorForm">
+        <div class="o_salary_calculator_mock_backdrop">
+            <div class="o_salary_calculator_modal">
+                <div class="modal-header">
+                    <h4 class="modal-title">Salary Calculator</h4>
+                </div>
+                <div class="modal-body">
+                    <div class="o_salary_calculator_grid">
+                        <div class="o_salary_calculator_inputs">
+                            <label for="o_salary_calc_employee">Employee</label>
+                            <select id="o_salary_calc_employee" t-on-change="(ev) => this.onEmployeeChange(ev)">
+                                <option value="">Select an employee</option>
+                                <t t-foreach="state.employees" t-as="employee" t-key="employee.id">
+                                    <option t-att-value="employee.id" t-out="employee.name"/>
+                                </t>
+                            </select>
+                            <label for="o_salary_calc_salary">Salary</label>
+                            <input id="o_salary_calc_salary" type="number" step="0.01"
+                                   t-att-value="state.salary" t-on-change="(ev) => this.onSalaryInput(ev)"
+                                   t-on-blur="() => this.updateMetrics()"/>
+                            <label for="o_salary_calc_structure">Pay Structure</label>
+                            <select id="o_salary_calc_structure" t-model="state.structureId"
+                                    t-on-change="() => this.updateMetrics()">
+                                <option value="">Select a structure</option>
+                                <t t-foreach="state.structures" t-as="structure" t-key="structure.id">
+                                    <option t-att-value="structure.id" t-out="structure.name"/>
+                                </t>
+                            </select>
+                        </div>
+                        <div class="o_salary_calculator_summary">
+                            <h5>Live Summary</h5>
+                            <div class="o_salary_calculator_metric">
+                                <span>Gross</span>
+                                <strong t-out="this.formatAmount(state.metrics.gross)"/>
+                            </div>
+                            <div class="o_salary_calculator_metric">
+                                <span>Net</span>
+                                <strong t-out="this.formatAmount(state.metrics.net)"/>
+                            </div>
+                            <div class="o_salary_calculator_metric">
+                                <span>Benefits</span>
+                                <strong t-out="this.formatAmount(state.metrics.benefits)"/>
+                            </div>
+                            <div class="o_salary_calculator_metric">
+                                <span>Company Cost</span>
+                                <strong t-out="this.formatAmount(state.metrics.employer_cost)"/>
+                            </div>
+                            <div class="o_salary_calculator_metric text-muted small">
+                                <span>Yearly Company Cost</span>
+                                <strong t-out="this.formatAmount(state.metrics.yearly_employer_cost)"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" t-on-click="() => this.onConfigureBenefits()">Configure Benefits</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.onCopyLink()">Copy Link</button>
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.onClose()">Close</button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

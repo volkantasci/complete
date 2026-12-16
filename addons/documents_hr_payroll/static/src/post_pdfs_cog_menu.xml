@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="documents_hr_payroll.PostPdfsCogMenu">
+        <div class="o_documents_hr_payroll_cog_menu position-relative d-inline-block">
+            <button type="button" class="btn btn-link p-1" t-on-click="this.toggleMenu()"
+                    t-att-disabled="this.state.posting" title="Documents actions">
+                <i class="oi" data-icon="settings"/>
+            </button>
+            <div t-if="this.state.menuOpen" class="dropdown-menu show end-0">
+                <a class="dropdown-item" href="#" role="button"
+                   t-on-click.prevent="this.postPdfs()">
+                    <i class="oi me-1" data-icon="article"/> Post PDFs to Documents
+                </a>
+                <a t-if="this.props.onResend" class="dropdown-item" href="#" role="button"
+                   t-on-click.prevent="this.resendPdfs()">
+                    <i class="oi me-1" data-icon="mail"/> Resend by Email
+                </a>
+            </div>
+        </div>
+    </t>
+</templates>

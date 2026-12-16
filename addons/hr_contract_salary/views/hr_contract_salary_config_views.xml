@@ -1,0 +1,419 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Salary Benefits -->
+    <record id="hr_contract_salary_benefit_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.benefit.list.salary.configurator</field>
+        <field name="model">hr.contract.salary.benefit</field>
+        <field name="arch" type="xml">
+            <list string="Benefits">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="source"/>
+                <field name="benefit_type_id"/>
+                <field name="structure_type_id"/>
+                <field name="display_type"/>
+                <field name="is_configurable_benefit"/>
+                <field name="uom"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_contract_salary_benefit_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.salary.benefit.form.salary.configurator</field>
+        <field name="model">hr.contract.salary.benefit</field>
+        <field name="arch" type="xml">
+            <form string="Benefit">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Benefit name"/>
+                        </h1>
+                    </div>
+                    <group name="benefit_main">
+                        <group name="benefit_left">
+                            <field name="source"/>
+                            <field name="benefit_type_id"/>
+                            <field name="structure_type_id"/>
+                            <field name="country_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group name="benefit_right">
+                            <field name="res_field_id"/>
+                            <field name="cost_res_field_id"/>
+                            <field name="salary_rule_id"/>
+                        </group>
+                    </group>
+                    <group string="Description" name="benefit_description">
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Salary Configurator" name="benefit_configurator">
+                        <group name="configurator_left">
+                            <field name="is_configurable_benefit"/>
+                            <field name="show_name"/>
+                            <field name="display_type"/>
+                            <field name="icon"/>
+                            <field name="uom"/>
+                            <field name="value_type"/>
+                            <field name="always_show_description"/>
+                        </group>
+                        <group name="configurator_right">
+                            <field name="slider_min" invisible="display_type != 'slider'"/>
+                            <field name="slider_max" invisible="display_type != 'slider'"/>
+                            <field name="slider_step" invisible="display_type != 'slider'"/>
+                            <field name="folded"/>
+                            <field name="fold_label" invisible="not folded"/>
+                            <field name="fold_res_field_id" invisible="not folded" required="folded"/>
+                            <field name="manual_res_field_id" invisible="display_type != 'manual'"/>
+                        </group>
+                    </group>
+                    <group string="Values and Dependencies" name="benefit_values">
+                        <field name="benefit_ids" widget="many2many_tags" invisible="display_type not in ('dropdown', 'dropdown-group', 'radio')"/>
+                        <field name="requested_documents_field_ids" widget="many2many_tags"/>
+                    </group>
+                    <notebook>
+                        <page string="Available Values" name="values">
+                            <field name="value_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="value"/>
+                                    <field name="res_field_id"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Follow-up" name="follow_up">
+                            <group>
+                                <group>
+                                    <field name="activity_creation"/>
+                                    <field name="activity_type_id" invisible="activity_creation == 'none'"/>
+                                    <field name="activity_creation_type" invisible="activity_creation == 'none'"/>
+                                    <field name="activity_responsible_id" invisible="activity_creation == 'none' or activity_creation_type != 'fixed'"/>
+                                </group>
+                                <group>
+                                    <field name="sign_template_id"/>
+                                    <field name="sign_copy_partner_id"/>
+                                    <field name="sign_frenquency"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_contract_salary_benefit" model="ir.actions.act_window">
+        <field name="name">Benefits</field>
+        <field name="res_model">hr.contract.salary.benefit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Personal Info Types -->
+    <record id="hr_contract_salary_personal_info_type_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.personal.info.type.list</field>
+        <field name="model">hr.contract.salary.personal.info.type</field>
+        <field name="arch" type="xml">
+            <list string="Personal Info Sections">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="hr_contract_salary_personal_info_type_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.salary.personal.info.type.form</field>
+        <field name="model">hr.contract.salary.personal.info.type</field>
+        <field name="arch" type="xml">
+            <form string="Personal Info Section">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Fields" name="fields">
+                            <field name="info_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hr_contract_salary_personal_info_type" model="ir.actions.act_window">
+        <field name="name">Personal Info Sections</field>
+        <field name="res_model">hr.contract.salary.personal.info.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Personal Info Fields -->
+    <record id="hr_contract_salary_personal_info_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.personal.info.list</field>
+        <field name="model">hr.contract.salary.personal.info</field>
+        <field name="arch" type="xml">
+            <list string="Personal Info">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="applies_on"/>
+                <field name="display_type"/>
+                <field name="is_required"/>
+                <field name="impacts_net_salary"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="hr_contract_salary_personal_info_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.salary.personal.info.form</field>
+        <field name="model">hr.contract.salary.personal.info</field>
+        <field name="arch" type="xml">
+            <form string="Personal Info Field">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="type_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                            <field name="applies_on"/>
+                            <field name="res_field_id"/>
+                        </group>
+                        <group>
+                            <field name="display_type"/>
+                            <field name="is_required"/>
+                            <field name="impacts_net_salary"/>
+                            <field name="placeholder"/>
+                            <field name="default_value"/>
+                            <field name="country_id"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="dropdown_selection" invisible="display_type != 'dropdown'"/>
+                        <field name="parent_id" domain="[('id', '!=', id)]"/>
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                    <notebook>
+                        <page string="Specific Values" name="values" invisible="display_type != 'dropdown' or dropdown_selection != 'specific'">
+                            <field name="value_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="value"/>
+                                    <field name="active"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Conditional Fields" name="children">
+                            <field name="child_ids" readonly="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hr_contract_salary_personal_info" model="ir.actions.act_window">
+        <field name="name">Personal Info</field>
+        <field name="res_model">hr.contract.salary.personal.info</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_hr_contract_salary_personal_info_search" model="ir.ui.view">
+        <field name="name">hr.contract.salary.personal.info.search</field>
+        <field name="model">hr.contract.salary.personal.info</field>
+        <field name="arch" type="xml">
+            <search string="Personal Info">
+                <field name="name"/>
+                <field name="type_id"/>
+                <filter name="required" string="Required" domain="[('is_required', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- Resume Categories and Summary Rows -->
+    <record id="hr_contract_salary_resume_category_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.resume.category.list</field>
+        <field name="model">hr.contract.salary.resume.category</field>
+        <field name="arch" type="xml">
+            <list string="Salary Summary Categories">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="hr_contract_salary_resume_category_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.salary.resume.category.form</field>
+        <field name="model">hr.contract.salary.resume.category</field>
+        <field name="arch" type="xml">
+            <form string="Salary Summary Category">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                        <field name="description"/>
+                    </group>
+                    <notebook>
+                        <page string="Summary Rows" name="rows">
+                            <field name="resume_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="value_type"/>
+                                    <field name="code"/>
+                                    <field name="uom"/>
+                                    <field name="impacts_monthly_total"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hr_contract_salary_resume_category" model="ir.actions.act_window">
+        <field name="name">Salary Summary Categories</field>
+        <field name="res_model">hr.contract.salary.resume.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="hr_contract_salary_resume_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.resume.list</field>
+        <field name="model">hr.contract.salary.resume</field>
+        <field name="arch" type="xml">
+            <list string="Salary Summary Rows">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="value_type"/>
+                <field name="code"/>
+                <field name="uom"/>
+                <field name="impacts_monthly_total"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="hr_contract_salary_resume_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.salary.resume.form</field>
+        <field name="model">hr.contract.salary.resume</field>
+        <field name="arch" type="xml">
+            <form string="Salary Summary Row">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="category_id"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="value_type"/>
+                            <field name="code"/>
+                            <field name="fixed_value" invisible="value_type != 'fixed'"/>
+                            <field name="res_field_id" invisible="value_type != 'version'"/>
+                            <field name="salary_rule_id" invisible="value_type != 'payslip'"/>
+                            <field name="uom"/>
+                            <field name="impacts_monthly_total"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="benefit_ids" widget="many2many_tags" invisible="value_type != 'sum'"/>
+                        <field name="description" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hr_contract_salary_resume" model="ir.actions.act_window">
+        <field name="name">Salary Summary</field>
+        <field name="res_model">hr.contract.salary.resume</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Refusal Reasons -->
+    <record id="hr_contract_salary_refusal_reason_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.offer.refusal.reason.list</field>
+        <field name="model">hr.contract.salary.offer.refusal.reason</field>
+        <field name="arch" type="xml">
+            <list string="Offer Refusal Reasons" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="hr_contract_salary_refusal_reason_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.salary.offer.refusal.reason.form</field>
+        <field name="model">hr.contract.salary.offer.refusal.reason</field>
+        <field name="arch" type="xml">
+            <form string="Offer Refusal Reason">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="active"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_hr_contract_salary_refusal_reason" model="ir.actions.act_window">
+        <field name="name">Offer Refusal Reasons</field>
+        <field name="res_model">hr.contract.salary.offer.refusal.reason</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Refuse Offer Wizard -->
+    <record id="refuse_offer_wizard_view_form" model="ir.ui.view">
+        <field name="name">refuse.offer.wizard.form</field>
+        <field name="model">refuse.offer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Refuse Salary Offer">
+                <group>
+                    <field name="offer_id"/>
+                    <field name="refusal_reason_id"/>
+                    <field name="refusal_date"/>
+                    <field name="note"/>
+                </group>
+                <footer>
+                    <button name="action_refuse" string="Refuse Offer" type="object" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Salary Calculator client action -->
+    <record id="action_salary_calculator" model="ir.actions.client">
+        <field name="name">Salary Calculator</field>
+        <field name="tag">salary_calculator_form_view</field>
+    </record>
+
+    <!-- Settings -->
+    <record id="res_config_settings_view_form_hr_contract_salary" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.hr.contract.salary</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_payroll.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='payroll_settings_block']" position="inside">
+                <setting id="salary_configurator_links_setting" string="Salary Configurator Links" help="Configure how long public salary package links remain valid.">
+                    <div class="row mt8">
+                        <label for="access_token_validity" class="col-lg-4 o_light_label" string="Candidate Offer Link Validity (Days)"/>
+                        <field name="access_token_validity" class="col-lg-8"/>
+                    </div>
+                    <div class="row mt8">
+                        <label for="employee_salary_simulator_link_validity" class="col-lg-4 o_light_label" string="Employee Salary Simulator Link Validity (Days)"/>
+                        <field name="employee_salary_simulator_link_validity" class="col-lg-8"/>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

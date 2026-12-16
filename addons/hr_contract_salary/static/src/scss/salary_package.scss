@@ -1,0 +1,365 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_salary_package_public {
+    --o-salary-plum: #714b67;
+    --o-salary-amber: #f59f00;
+    --o-salary-info-bg: #ecedf1;
+    color: #1f2933;
+    background: #ffffff;
+    min-height: 100vh;
+    overflow-x: hidden;
+
+    .o_salary_package_header {
+        border-bottom: 1px solid #e5e7eb;
+        background: #ffffff;
+    }
+
+    .o_salary_package_header_inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .o_salary_package_brand {
+        font-weight: 700;
+        color: var(--o-salary-plum);
+    }
+
+    .o_salary_package_signin {
+        color: var(--o-salary-plum);
+        text-decoration: none;
+    }
+
+    .o_salary_package_container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3rem;
+        box-sizing: border-box;
+    }
+
+    .o_salary_package_title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .o_salary_package_subtitle {
+        color: #6b7280;
+        margin-bottom: 1.5rem;
+    }
+
+    .o_salary_package_layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 1.5rem;
+        align-items: start;
+    }
+
+    .o_salary_package_main {
+        min-width: 0;
+    }
+
+    .o_salary_benefit {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        margin-bottom: 1rem;
+        background: #ffffff;
+    }
+
+    .o_salary_benefit_header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.35rem;
+    }
+
+    .o_salary_benefit_name {
+        font-size: 1rem;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    .o_salary_benefit_description,
+    .o_salary_benefit_helper,
+    .o_salary_info_description {
+        color: #6b7280;
+        font-size: 0.875rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .o_salary_benefit_slider {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    input[type="range"].o_salary_benefit_range {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 999px;
+        background: #e9d5f5;
+        outline: none;
+        accent-color: var(--o-salary-plum);
+
+        &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--o-salary-plum);
+            border: 2px solid #ffffff;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+        }
+
+        &::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--o-salary-plum);
+            border: 2px solid #ffffff;
+            cursor: pointer;
+        }
+    }
+
+    .o_salary_benefit_bounds {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+    }
+
+    .o_salary_bound_chip {
+        background: #fff4e0;
+        color: #b45309;
+        border: 1px solid #fbd38d;
+        border-radius: 999px;
+        padding: 0.1rem 0.55rem;
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .o_salary_value_display {
+        color: var(--o-salary-plum);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .o_salary_package_personal_info,
+    .o_salary_personal_info {
+        background: var(--o-salary-info-bg);
+        border-radius: 8px;
+        padding: 1.25rem;
+        margin-top: 1.5rem;
+    }
+
+    .o_salary_personal_info_grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+    }
+
+    .o_salary_personal_info_field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        min-width: 0;
+
+        label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.15rem;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #cbd2d9;
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+            background: #ffffff;
+            color: #1f2933;
+        }
+    }
+
+    .o_salary_required {
+        color: #dc3545;
+        margin-left: 2px;
+    }
+
+    .o_salary_summary_sidebar {
+        position: sticky;
+        top: 1rem;
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1.25rem;
+        background: #ffffff;
+        min-width: 0;
+    }
+
+    .o_salary_section_title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .o_salary_metric_cards {
+        display: grid;
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+    }
+
+    .o_salary_metric_card {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        border-bottom: 1px dashed #e5e7eb;
+        padding-bottom: 0.4rem;
+    }
+
+    .o_salary_metric_label {
+        color: #6b7280;
+        font-size: 0.85rem;
+    }
+
+    .o_salary_metric_value {
+        font-weight: 700;
+        color: var(--o-salary-plum);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+    }
+
+    .o_salary_metric_yearly {
+        display: block;
+        width: 100%;
+        text-align: right;
+        font-size: 0.75rem;
+        color: #6b7280;
+    }
+
+    .o_salary_resume_category {
+        margin-top: 1rem;
+
+        h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 0.4rem;
+        }
+    }
+
+    .o_salary_resume_row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+        padding: 0.15rem 0;
+    }
+
+    .o_salary_resume_value {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_salary_actions {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1.25rem;
+
+        .btn {
+            width: 100%;
+        }
+    }
+
+    .o_salary_error {
+        margin-top: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 6px;
+        background: #fce8e8;
+        color: #a61e2a;
+        font-size: 0.85rem;
+    }
+
+    .o_salary_refusal_modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 1050;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .o_salary_refusal_dialog {
+        background: #ffffff;
+        border-radius: 10px;
+        padding: 1.25rem;
+        width: min(480px, 100%);
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-sizing: border-box;
+
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #cbd2d9;
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+        }
+    }
+
+    .o_salary_refusal_actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_salary_package_public {
+        .o_salary_package_layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .o_salary_summary_sidebar {
+            position: static;
+        }
+
+        .o_salary_personal_info_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .o_salary_package_title {
+            font-size: 1.5rem;
+        }
+
+        .o_salary_benefit {
+            padding: 0.85rem 0.9rem;
+        }
+
+        .o_salary_benefit_bounds {
+            flex-wrap: wrap;
+        }
+
+        .o_salary_package_container {
+            padding-left: 0.75rem;
+            padding-right: 0.75rem;
+        }
+    }
+}

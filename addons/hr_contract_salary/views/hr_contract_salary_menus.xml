@@ -1,0 +1,43 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_hr_contract_salary_config"
+              name="Salary Package Configurator"
+              parent="hr_payroll.menu_hr_payroll_configuration"
+              sequence="90"/>
+    <menuitem id="menu_hr_contract_salary_personal_info"
+              name="Personal Info"
+              parent="menu_hr_contract_salary_config"
+              action="action_hr_contract_salary_personal_info"
+              sequence="10"/>
+    <menuitem id="menu_hr_contract_salary_resume"
+              name="Salary Summary"
+              parent="menu_hr_contract_salary_config"
+              action="action_hr_contract_salary_resume"
+              sequence="20"/>
+    <menuitem id="menu_hr_contract_salary_offers"
+              name="Offers"
+              parent="menu_hr_contract_salary_config"
+              action="action_hr_contract_salary_offer"
+              sequence="30"/>
+    <menuitem id="menu_hr_contract_salary_calculator"
+              name="Salary Calculator"
+              parent="hr_payroll.menu_hr_payroll_employees_root"
+              action="action_salary_calculator"
+              sequence="90"/>
+    <menuitem id="menu_hr_contract_salary_report"
+              name="Offer Analysis"
+              parent="hr_recruitment.report_hr_recruitment"
+              action="action_hr_contract_recruitment_report"
+              sequence="40"/>
+    <menuitem id="menu_hr_contract_salary_report_payroll"
+              name="Offer Analysis"
+              parent="hr_payroll.menu_hr_payroll_report"
+              action="action_hr_contract_recruitment_report"
+              sequence="90"/>
+    <menuitem id="menu_hr_contract_salary_refusal_reason"
+              name="Offer Refusal Reasons"
+              parent="hr_recruitment.menu_hr_recruitment_config_applications"
+              action="action_hr_contract_salary_refusal_reason"
+              sequence="90"/>
+</odoo>

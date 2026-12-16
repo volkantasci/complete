@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Payroll Dashboard warning: attendance-based employees with unapproved
+         draft attendances overlapping the current period. -->
+    <record model="hr.payroll.warning" id="hr_payroll_warning_attendance_discrepancies">
+        <field name="name">Attendance Discrepancies</field>
+        <field name="description">Attendance-based employees have draft attendances without check-out or unapproved time entries. Review the attendances before validating the payslips of the period.</field>
+        <field name="warning_type">domain</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="warning_domain">[('attendance_based', '=', True), ('active', '=', True)]</field>
+        <field name="visible_to">assistant</field>
+        <field name="display_on_dashboard" eval="True"/>
+        <field name="warning_color_class">warning</field>
+        <field name="sequence">50</field>
+    </record>
+</odoo>

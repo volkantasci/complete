@@ -1,0 +1,3 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_payslip_send_mail_user,Send Payslip By Email User,hr.payslip.send.mail,hr_payroll.group_hr_payroll_user,cru,
+access_payroll_overwrite_employee_declaration_user,Overwrite Employee Declaration User,payroll.overwrite.employee.declaration,hr_payroll.group_hr_payroll_user,cru,
