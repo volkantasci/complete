@@ -2,17 +2,17 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- Payroll Documents Default Group under Documents -> Settings -> Human Resources. -->
-    <record id='res_config_settings_view_form_documents_hr_payroll' model='ir.ui.view'>
-        <field name='name'>res.config.settings.view.form.documents.hr.payroll</field>
-        <field name='model'>res.config.settings</field>
+    <record model='ir.ui.view' id='res_config_settings_view_form_documents_hr_payroll'> <!-- doc-pay -->
+        <field name='name'>res.config.settings.view.form.documents.hr.payroll</field> <!-- doc-pay -->
+        <field name='model'>res.config.settings</field> <!-- doc-pay -->
         <field name='inherit_id'
                ref='documents_hr.res_config_settings_view_form_documents_hr'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//setting[@id=&apos;documents_hr_setting&apos;]' position='inside'>
+        <field name='arch' type='xml'> <!-- doc-pay -->
+            <xpath position='inside' expr='//setting[@id=&apos;documents_hr_setting&apos;]'> <!-- doc-pay -->
                 <div class='row mt8'>
                     <label string='Payroll Documents Default Group'
                            for='documents_hr_payroll_group_id' class='col-lg-4 o_light_label'/>
-                    <field name='documents_hr_payroll_group_id' class='col-lg-8'/>
+                    <field name='documents_hr_payroll_group_id' class='col-lg-8'/> <!-- doc-pay -->
                 </div>
             </xpath>
         </field>

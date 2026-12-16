@@ -112,3 +112,12 @@ class TestHrPayrollInstall(TransactionCase):  #
             "hr_payroll.ir_cron_auto_post_payruns",  #
         ):
             self.assertTrue(self.env.ref(cron_xmlid, raise_if_not_found=False), cron_xmlid)  #
+
+    def test_uninstall_hook_restores_departure_params(self):  #
+        from ..hooks import _post_init_hook, uninstall_hook
+
+        _post_init_hook(self.env)
+        uninstall_hook(self.env)
+        icp = self.env["ir.config_parameter"].sudo()
+        self.assertFalse(icp.get_str("hr_payroll.departure_access_backup"))
+        self.assertFalse(icp.get_str("hr_payroll.departure_action_groups_backup"))

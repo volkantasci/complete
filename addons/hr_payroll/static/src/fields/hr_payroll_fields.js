@@ -288,6 +288,7 @@ export class PayslipTiles extends Component {  // payroll
                 name: "Create Payslip Inputs",
                 res_model: "hr.payslip.input.wizard",
                 view_mode: "form",
+                views: [[false, "form"]],
                 target: "new",
                 context: { default_payslip_id: this.props.record.resId },
             },
@@ -344,6 +345,10 @@ export class PayslipShowAllToggle extends Component {  // payroll
 
     toggle() {
         this.state.showAll = !this.state.showAll;  // payroll
+        const formEl = document.querySelector(".o_hr_payroll_payslip_form");
+        if (formEl) {
+            formEl.classList.toggle("o_hr_payroll_show_all_lines", this.state.showAll);
+        }
     }
 }
 

@@ -90,7 +90,7 @@ def uninstall_hook(env) -> None:  #
     raw_access = icp.get_str(_DEPARTURE_ACCESS_PARAM)  #
     if access and raw_access:
         _restore_access(access, json.loads(raw_access))  #
-        icp.delete_value(_DEPARTURE_ACCESS_PARAM)  #
+        icp.search([("key", "=", _DEPARTURE_ACCESS_PARAM)]).unlink()  #
     raw_action = icp.get_str(_DEPARTURE_ACTION_PARAM)  #
     if action and raw_action:
         group_ids = json.loads(raw_action)  #
@@ -98,4 +98,4 @@ def uninstall_hook(env) -> None:  #
         if hr_user and hr_user.id not in group_ids:  #
             group_ids.append(hr_user.id)
         action.write({"group_ids": [Command.set(group_ids)]})  #
-        icp.delete_value(_DEPARTURE_ACTION_PARAM)  #
+        icp.search([("key", "=", _DEPARTURE_ACTION_PARAM)]).unlink()  #

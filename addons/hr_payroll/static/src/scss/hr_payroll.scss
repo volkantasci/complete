@@ -664,6 +664,12 @@ $o-hr-payroll-teal: #017E84;
     color: #842029;
 }
 
+.o_hr_payroll_payslip_form:not(.o_hr_payroll_show_all_lines) {
+    [name="line_ids"] tbody tr.text-muted {
+        display: none;
+    }
+}
+
 /* Payroll time off gantt */
 .o_hr_payroll_time_off_gantt { /* payroll */
     width: 100%;

@@ -92,7 +92,8 @@
                                 <widget name="payslip_show_all_toggle" />
                             </div>
                             <field widget="payslip_lines_2many" name="line_ids">
-                                <list editable="bottom">
+                                <list editable="bottom" decoration-muted="appears_on_payslip == 'hidden'">
+                                    <field column_invisible="True" name="appears_on_payslip" />
                                     <field widget="handle" name="sequence" />
                                     <field name="salary_rule_id" />
                                     <field string="Name" name="name" />

@@ -2,12 +2,12 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- Payslip form: open the employee private Payroll folder. -->
-    <record id='view_hr_payslip_form_hr_payroll_documents_payroll' model='ir.ui.view'>
-        <field name='name'>hr.payslip.form.payroll.documents</field>
-        <field name='model'>hr.payslip</field>
-        <field name='inherit_id' ref='hr_payroll.view_hr_payslip_form'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//div[@name=&apos;button_box&apos;]' position='inside'>
+    <record model='ir.ui.view' id='view_hr_payslip_form_hr_payroll_documents_payroll'> <!-- doc-pay -->
+        <field name='name'>hr.payslip.form.payroll.documents</field> <!-- doc-pay -->
+        <field name='model'>hr.payslip</field> <!-- doc-pay -->
+        <field name='inherit_id' ref='hr_payroll.view_hr_payslip_form'/> <!-- doc-pay -->
+        <field name='arch' type='xml'> <!-- doc-pay -->
+            <xpath position='inside' expr='//div[@name=&apos;button_box&apos;]'> <!-- doc-pay -->
                 <button
                     type='object'
                     name='action_open_payroll_folder'
@@ -20,23 +20,23 @@
                     <span>Payroll Folder</span>
                 </button>
             </xpath>
-            <xpath expr='//page[@name=&apos;account_info&apos;]' position='inside'>
-                <group string='Documents' name='payroll_documents_group'>
-                    <field name='document_access_url' widget='url'/>
+            <xpath position='inside' expr='//page[@name=&apos;account_info&apos;]'> <!-- doc-pay -->
+                <group string='Documents' name='payroll_documents_group'> <!-- doc-pay -->
+                    <field name='document_access_url' widget='url'/> <!-- doc-pay -->
                 </group>
             </xpath>
         </field>
     </record>
 
     <!-- Employee declaration list: posted document tracking columns. -->
-    <record id='hr_payroll_employee_declaration_view_tree_hr_payroll_documents' model='ir.ui.view'>
-        <field name='name'>hr.payroll.employee.declaration.tree.documents</field>
-        <field name='model'>hr.payroll.employee.declaration</field>
-        <field name='inherit_id' ref='hr_payroll.hr_payroll_employee_declaration_view_tree'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//list' position='inside'>
-                <field name='documents_count' optional='show'/>
-                <field name='pdf_to_post' optional='hide'/>
+    <record model='ir.ui.view' id='hr_payroll_employee_declaration_view_tree_hr_payroll_documents'> <!-- doc-pay -->
+        <field name='name'>hr.payroll.employee.declaration.tree.documents</field> <!-- doc-pay -->
+        <field name='model'>hr.payroll.employee.declaration</field> <!-- doc-pay -->
+        <field name='inherit_id' ref='hr_payroll.hr_payroll_employee_declaration_view_tree'/> <!-- doc-pay -->
+        <field name='arch' type='xml'> <!-- doc-pay -->
+            <xpath position='inside' expr='//list'> <!-- doc-pay -->
+                <field name='documents_count' optional='show'/> <!-- doc-pay -->
+                <field name='pdf_to_post' optional='hide'/> <!-- doc-pay -->
                 <button
                     type='object'
                     name='action_post_in_documents'

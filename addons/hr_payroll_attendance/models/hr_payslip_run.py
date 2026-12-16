@@ -1,23 +1,23 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from datetime import datetime, time, timedelta
+from datetime import datetime, time, timedelta  # att-bridge
 
-from odoo import models as odoo_models
+from odoo import models as odoo_models  # att-bridge
 
 
-class AttendancePayrollRunBridge(odoo_models.Model):
+class AttendancePayrollRunBridge(odoo_models.Model):  # att-bridge
     _inherit = "hr.payslip.run"
 
-    def _get_start_payrun_warnings(
-        self, versions=None, date_start=None, date_end=None
+    def _get_start_payrun_warnings(  # att-bridge
+        self, versions=None, date_start=None, date_end=None  # att-bridge
     ):
-        warnings = super()._get_start_payrun_warnings(
+        warnings = super()._get_start_payrun_warnings(  # att-bridge
             versions=versions,
             date_start=date_start,
             date_end=date_end,
         )
         attendance_warnings = (
-            self._get_unapproved_attendance_warnings(
+            self._get_unapproved_attendance_warnings(  # att-bridge
                 versions=versions,
                 date_start=date_start,
                 date_end=date_end,
@@ -25,23 +25,23 @@ class AttendancePayrollRunBridge(odoo_models.Model):
         )
         if not attendance_warnings:
             return warnings
-        if isinstance(warnings, list):
-            return warnings + attendance_warnings
+        if isinstance(warnings, list):  # att-bridge
+            return warnings + attendance_warnings  # att-bridge
         return attendance_warnings
 
-    def _get_unapproved_attendance_warnings(
-        self, versions=None, date_start=None, date_end=None
+    def _get_unapproved_attendance_warnings(  # att-bridge
+        self, versions=None, date_start=None, date_end=None  # att-bridge
     ):
         self.ensure_one()
-        date_start = date_start or self.date_start
-        date_end = date_end or self.date_end
-        if not (date_start and date_end):
+        date_start = date_start or self.date_start  # att-bridge
+        date_end = date_end or self.date_end  # att-bridge
+        if not (date_start and date_end):  # att-bridge
             return []
         if versions:
-            employee_ids = versions.mapped("employee_id").ids
+            employee_ids = versions.mapped("employee_id").ids  # att-bridge
         else:
             employee_ids = (
-                self.sudo().slip_ids.mapped("employee_id").ids
+                self.sudo().slip_ids.mapped("employee_id").ids  # att-bridge
             )
         if not employee_ids:
             return []
@@ -50,18 +50,18 @@ class AttendancePayrollRunBridge(odoo_models.Model):
             .sudo()
             .search(
                 [
-                    ("employee_id", "in", employee_ids),
-                    ("employee_id.attendance_based", "=", True),
+                    ("employee_id", "in", employee_ids),  # att-bridge
+                    ("employee_id.attendance_based", "=", True),  # att-bridge
                     (
                         "check_in",
                         ">=",
-                        datetime.combine(date_start, time.min),
+                        datetime.combine(date_start, time.min),  # att-bridge
                     ),
                     (
                         "check_in",
                         "<",
                         datetime.combine(
-                            date_end + timedelta(days=1), time.min
+                            date_end + timedelta(days=1), time.min  # att-bridge
                         ),
                     ),
                     ("check_out", "=", False),
@@ -72,13 +72,13 @@ class AttendancePayrollRunBridge(odoo_models.Model):
             return []
         return [
             {
-                "name": self.env._('Unapproved Draft Attendances'),
+                "name": self.env._('Unapproved Draft Attendances'),  # att-bridge
                 "description": self.env._(
                     '%(count)s draft attendance(s) without check-out remain unapproved for '
-                    'attendance-based employees in the pay run period.',
-                    count=len(draft_attendances),
+                    'attendance-based employees in the pay run period.',  # att-bridge
+                    count=len(draft_attendances),  # att-bridge
                 ),
-                "res_model": "hr.attendance",
-                "res_ids": draft_attendances.ids,
+                "res_model": "hr.attendance",  # att-bridge
+                "res_ids": draft_attendances.ids,  # att-bridge
             }
         ]

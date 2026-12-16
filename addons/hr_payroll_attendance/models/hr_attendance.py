@@ -9,40 +9,40 @@ from odoo import (
 from odoo import (
     models as odoo_models,
 )
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError  # att-bridge
 
-_PAYROLL_GROUPS = "hr_payroll.group_hr_payroll_user"
+_PAYROLL_GROUPS = "hr_payroll.group_hr_payroll_user"  # att-bridge
 
 
-class AttendancePayrollBridge(odoo_models.Model):
+class AttendancePayrollBridge(odoo_models.Model):  # att-bridge
     _inherit = "hr.attendance"
 
-    category_options_ids = odoo_fields.Many2many(
+    category_options_ids = odoo_fields.Many2many(  # att-bridge
         "hr.salary.rule.category",
         string='Payroll Options',
         groups=_PAYROLL_GROUPS,
         help='Premium pay categories applied to this attendance when computing payslips.',
     )
-    payslip_id = odoo_fields.Many2one(
+    payslip_id = odoo_fields.Many2one(  # att-bridge
         "hr.payslip",
         string='Payslip',
-        compute="_compute_payslip_id",
+        compute="_compute_payslip_id",  # att-bridge
         store=True,
         groups=_PAYROLL_GROUPS,
     )
 
     @odoo_api.depends("employee_id", "check_in", "check_out")
-    def _compute_payslip_id(self):
-        payslip_sudo = self.env["hr.payslip"].sudo()
+    def _compute_payslip_id(self):  # att-bridge
+        payslip_sudo = self.env["hr.payslip"].sudo()  # att-bridge
         for attendance in self:
-            attendance.payslip_id = payslip_sudo
-            employee = attendance.employee_id
-            if not employee or not attendance.check_in:
+            attendance.payslip_id = payslip_sudo  # att-bridge
+            employee = attendance.employee_id  # att-bridge
+            if not employee or not attendance.check_in:  # att-bridge
                 continue
             slip = payslip_sudo.search(
                 [
-                    ("employee_id", "=", employee.id),
-                    ("state", "in", ("validated", "paid")),
+                    ("employee_id", "=", employee.id),  # att-bridge
+                    ("state", "in", ("validated", "paid")),  # att-bridge
                     (
                         "date_from",
                         "<=",
@@ -51,25 +51,25 @@ class AttendancePayrollBridge(odoo_models.Model):
                             or attendance.check_in
                         ).date(),
                     ),
-                    ("date_to", ">=", attendance.check_in.date()),
+                    ("date_to", ">=", attendance.check_in.date()),  # att-bridge
                 ],
                 limit=1,
             )
-            attendance.payslip_id = slip
+            attendance.payslip_id = slip  # att-bridge
 
-    def action_open_payslip(self):
+    def action_open_payslip(self):  # att-bridge
         self.ensure_one()
         if not self.payslip_id:
             raise UserError(
                 self.env._(
-                    'No validated payslip covers this attendance period.'
+                    'No validated payslip covers this attendance period.'  # att-bridge
                 )
             )
         return {
-            "type": "ir.actions.act_window",
-            "name": self.env._('Payslip'),
+            "type": "ir.actions.act_window",  # att-bridge
+            "name": self.env._('Payslip'),  # att-bridge
             "res_model": "hr.payslip",
             "view_mode": "form",
-            "res_id": self.payslip_id.id,
+            "res_id": self.payslip_id.id,  # att-bridge
             "target": "current",
         }

@@ -2,39 +2,39 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- Attendance form: Payroll Options (Premium Pay categories) -->
-    <record id='hr_attendance_view_form_hr_payroll_attendance' model='ir.ui.view'>
-        <field name='name'>hr.attendance.view.form.payroll</field>
-        <field name='model'>hr.attendance</field>
-        <field name='inherit_id' ref='hr_attendance.hr_attendance_view_form'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//sheet' position='inside'>
+    <record model='ir.ui.view' id='hr_attendance_view_form_hr_payroll_attendance'> <!-- att-bridge -->
+        <field name='name'>hr.attendance.view.form.payroll</field> <!-- att-bridge -->
+        <field name='model'>hr.attendance</field> <!-- att-bridge -->
+        <field name='inherit_id' ref='hr_attendance.hr_attendance_view_form'/> <!-- att-bridge -->
+        <field name='arch' type='xml'> <!-- att-bridge -->
+            <xpath position='inside' expr='//sheet'> <!-- att-bridge -->
                 <group string='Payroll Options' name='payroll_options_group'
                         groups='hr_payroll.group_hr_payroll_user'>
-                    <field name='category_options_ids' widget='many2many_tags' colspan='2'/>
+                    <field name='category_options_ids' widget='many2many_tags' colspan='2'/> <!-- att-bridge -->
                 </group>
             </xpath>
         </field>
     </record>
 
     <!-- Attendance list: payroll options column -->
-    <record id='view_attendance_tree_hr_payroll_attendance' model='ir.ui.view'>
-        <field name='name'>hr.attendance.view.tree.payroll</field>
-        <field name='model'>hr.attendance</field>
-        <field name='inherit_id' ref='hr_attendance.view_attendance_tree'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//list' position='inside'>
-                <field name='category_options_ids' widget='many2many_tags' optional='hide'/>
+    <record model='ir.ui.view' id='view_attendance_tree_hr_payroll_attendance'> <!-- att-bridge -->
+        <field name='name'>hr.attendance.view.tree.payroll</field> <!-- att-bridge -->
+        <field name='model'>hr.attendance</field> <!-- att-bridge -->
+        <field name='inherit_id' ref='hr_attendance.view_attendance_tree'/> <!-- att-bridge -->
+        <field name='arch' type='xml'> <!-- att-bridge -->
+            <xpath position='inside' expr='//list'> <!-- att-bridge -->
+                <field name='category_options_ids' widget='many2many_tags' optional='hide'/> <!-- att-bridge -->
             </xpath>
         </field>
     </record>
 
     <!-- Attendance search: attendance-based filter -->
-    <record id='hr_attendance_view_filter_hr_payroll_attendance' model='ir.ui.view'>
-        <field name='name'>hr.attendance.view.search.payroll</field>
-        <field name='model'>hr.attendance</field>
-        <field name='inherit_id' ref='hr_attendance.hr_attendance_view_filter'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//search' position='inside'>
+    <record model='ir.ui.view' id='hr_attendance_view_filter_hr_payroll_attendance'> <!-- att-bridge -->
+        <field name='name'>hr.attendance.view.search.payroll</field> <!-- att-bridge -->
+        <field name='model'>hr.attendance</field> <!-- att-bridge -->
+        <field name='inherit_id' ref='hr_attendance.hr_attendance_view_filter'/> <!-- att-bridge -->
+        <field name='arch' type='xml'> <!-- att-bridge -->
+            <xpath position='inside' expr='//search'> <!-- att-bridge -->
                 <filter string='Attendance Based' name='filter_attendance_based'
                         domain='[(&apos;employee_id.attendance_based&apos;, &apos;=&apos;, True)]'/>
             </xpath>
@@ -42,36 +42,36 @@
     </record>
 
     <!-- My attendance calendar: payroll options on the event -->
-    <record id='hr_attendance_my_calendar_view_hr_payroll_attendance' model='ir.ui.view'>
-        <field name='name'>hr.attendance.calendar.payroll</field>
-        <field name='model'>hr.attendance</field>
-        <field name='inherit_id' ref='hr_attendance.hr_attendance_my_calendar_view'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//calendar' position='inside'>
-                <field name='category_options_ids'/>
+    <record model='ir.ui.view' id='hr_attendance_my_calendar_view_hr_payroll_attendance'> <!-- att-bridge -->
+        <field name='name'>hr.attendance.calendar.payroll</field> <!-- att-bridge -->
+        <field name='model'>hr.attendance</field> <!-- att-bridge -->
+        <field name='inherit_id' ref='hr_attendance.hr_attendance_my_calendar_view'/> <!-- att-bridge -->
+        <field name='arch' type='xml'> <!-- att-bridge -->
+            <xpath position='inside' expr='//calendar'> <!-- att-bridge -->
+                <field name='category_options_ids'/> <!-- att-bridge -->
             </xpath>
         </field>
     </record>
 
     <!-- Attendance timeline (gantt): payroll options on the timeline bars -->
-    <record id='hr_attendance_gantt_view_hr_payroll_attendance' model='ir.ui.view'>
-        <field name='name'>hr.attendance.gantt.payroll</field>
-        <field name='model'>hr.attendance</field>
-        <field name='inherit_id' ref='hr_attendance_gantt.hr_attendance_gantt_view'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//gantt' position='inside'>
-                <field name='category_options_ids'/>
+    <record model='ir.ui.view' id='hr_attendance_gantt_view_hr_payroll_attendance'> <!-- att-bridge -->
+        <field name='name'>hr.attendance.gantt.payroll</field> <!-- att-bridge -->
+        <field name='model'>hr.attendance</field> <!-- att-bridge -->
+        <field name='inherit_id' ref='hr_attendance_gantt.hr_attendance_gantt_view'/> <!-- att-bridge -->
+        <field name='arch' type='xml'> <!-- att-bridge -->
+            <xpath position='inside' expr='//gantt'> <!-- att-bridge -->
+                <field name='category_options_ids'/> <!-- att-bridge -->
             </xpath>
         </field>
     </record>
 
     <!-- Payslip form: Attendances smart button -->
-    <record id='view_hr_payslip_form_hr_payroll_attendance' model='ir.ui.view'>
-        <field name='name'>hr.payslip.form.payroll.attendance</field>
-        <field name='model'>hr.payslip</field>
-        <field name='inherit_id' ref='hr_payroll.view_hr_payslip_form'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//div[@name=&apos;button_box&apos;]' position='inside'>
+    <record model='ir.ui.view' id='view_hr_payslip_form_hr_payroll_attendance'> <!-- att-bridge -->
+        <field name='name'>hr.payslip.form.payroll.attendance</field> <!-- att-bridge -->
+        <field name='model'>hr.payslip</field> <!-- att-bridge -->
+        <field name='inherit_id' ref='hr_payroll.view_hr_payslip_form'/> <!-- att-bridge -->
+        <field name='arch' type='xml'> <!-- att-bridge -->
+            <xpath position='inside' expr='//div[@name=&apos;button_box&apos;]'> <!-- att-bridge -->
                 <button
                     type='object'
                     name='action_open_attendances'
@@ -81,7 +81,7 @@
                     groups='hr_payroll.group_hr_payroll_user'
                     invisible='not id'
                 >
-                    <field string='Attendances' widget='statinfo' name='attendance_count'/>
+                    <field string='Attendances' widget='statinfo' name='attendance_count'/> <!-- att-bridge -->
                 </button>
             </xpath>
         </field>
