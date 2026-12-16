@@ -552,15 +552,16 @@ class TestProjectGanttBars(TestProjectEnterpriseBase):
     """The project manager capacity bars of the Project Gantt."""
 
     def test_manager_bars_carry_workload_capacity_and_default(self):
-        day = self._workday(3, 9)
+        workdays = self._next_workdays(3, 9)
+        day = workdays[1]
         self._task(
             'Managed Work',
             user_ids=[Command.link(self.assignee.id)],
             planned_date_begin=day,
             date_deadline=day + timedelta(hours=8),
         )
-        period_start = day - timedelta(days=1)
-        period_stop = day + timedelta(days=2)
+        period_start = workdays[0]
+        period_stop = workdays[2] + timedelta(hours=8)
         bars = self.env['project.project']._gantt_progress_bar(
             'user_id', [self.assignee.id], period_start, period_stop)
         entry = bars[str(self.assignee.id)]

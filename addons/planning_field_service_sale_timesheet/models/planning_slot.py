@@ -26,6 +26,7 @@ class FieldServiceBillingSlot(models.Model):
         compute="_compute_partner_id",
         inverse="_inverse_partner_id",
         related=False,
+        search=False,
         store=True,
         readonly=False,
     )
@@ -214,14 +215,24 @@ class FieldServiceBillingSlot(models.Model):
             )
 
     def _compute_allow_billable(self):  # billable flag
+        if hasattr(super(), "_compute_allow_billable"):
+            super()._compute_allow_billable()
+        else:
+            for slot in self:
+                slot.allow_billable = False
         for slot in self:
-            slot.allow_billable = bool(slot.partner_id)
+            if not slot.allow_billable:
+                slot.allow_billable = bool(slot.partner_id)
 
     def _search_allow_billable(self, operator, value):  # billable search
-        want = bool(value) if operator in ("=", "in") else not bool(value)
-        if operator in ("=", "in") and str(value).lower() in ("false", "0"):
-            want = False
-        return [("partner_id", "!=" if want else "=", False)]
+        values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+        has_true = any(bool(v) and str(v).lower() not in ("false", "0") for v in values)
+        want = has_true if operator in ("=", "in") else not has_true
+        fsm_dom = Domain("partner_id", "!=" if want else "=", False)
+        if hasattr(super(), "_search_allow_billable"):
+            base_dom = Domain(super()._search_allow_billable(operator, value))
+            return list(Domain.OR([base_dom, fsm_dom]) if want else Domain.AND([base_dom, fsm_dom]))
+        return list(fsm_dom)
 
     def _compute_allow_timesheets(self):
         if hasattr(super(), "_compute_allow_timesheets"):
@@ -240,10 +251,14 @@ class FieldServiceBillingSlot(models.Model):
             )
 
     def _search_allow_timesheets(self, operator, value):
-        want = bool(value) if operator in ("=", "in") else not bool(value)
-        if operator in ("=", "in") and str(value).lower() in ("false", "0"):
-            want = False
-        return [("partner_id", "!=" if want else "=", False)]
+        values = list(value) if isinstance(value, (list, tuple, set)) else [value]
+        has_true = any(bool(v) and str(v).lower() not in ("false", "0") for v in values)
+        want = has_true if operator in ("=", "in") else not has_true
+        fsm_dom = Domain("partner_id", "!=" if want else "=", False)
+        if hasattr(super(), "_search_allow_timesheets"):
+            base_dom = Domain(super()._search_allow_timesheets(operator, value))
+            return list(Domain.OR([base_dom, fsm_dom]) if want else Domain.AND([base_dom, fsm_dom]))
+        return list(fsm_dom)
 
     def _compute_sale_warning_text(self):
         for slot in self:
@@ -464,7 +479,7 @@ class FieldServiceBillingSlot(models.Model):
         Line = self.env["account.analytic.line"]
         created = Line
         for employee in employees:
-            product = employee.timesheet_product_id or (
+            product = employee.sudo().timesheet_product_id or (
                 self.sale_line_id.product_id if self.sale_line_id else False
             )
             vals = {
