@@ -224,8 +224,15 @@ class FieldServiceBillingSlot(models.Model):
         return [("partner_id", "!=" if want else "=", False)]
 
     def _compute_allow_timesheets(self):
+        if hasattr(super(), "_compute_allow_timesheets"):
+            super()._compute_allow_timesheets()
+        else:
+            for slot in self:
+                slot.allow_timesheets = False
         project = self.env.company.planning_project_id
         for slot in self:
+            if slot.allow_timesheets:
+                continue
             slot.allow_timesheets = bool(
                 slot.partner_id
                 and (slot.company_id.planning_project_id or project)
@@ -372,6 +379,12 @@ class FieldServiceBillingSlot(models.Model):
 
     def action_open_timesheets(self):
         self.ensure_one()
+        if (
+            hasattr(super(), "action_open_timesheets")
+            and not self.partner_id
+            and not self.intervention_timesheet_ids
+        ):
+            return super().action_open_timesheets()
         action = self.env["ir.actions.actions"]._for_xml_id("hr_timesheet.act_hr_timesheet_line")
         action.update(
             {
