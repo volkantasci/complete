@@ -7,17 +7,17 @@ spec_sha256: b666e12bf906dd94d9095ff6e42ca3aa6588f99e5cc740b00814fa039d30a9a1
 ee_build: "20261106"
 implementer_sessions:
   - session-f77b44dfe391
-verifier_session: PENDING
+verifier_session: e613b181-86be-4925-a1e3-5a635a4f50f6
 overlap:
-  ratio: 0.0
-  longest_run: 0
+  ratio: 0.018
+  longest_run: 2
   reviewed_matches: []
-audit_log_sha256: PENDING
-escape_test: "PENDING (isolation-check-20261107)"
+audit_log_sha256: a5dc1b0aada20981a86e70eda9cac7099fcbdb3fc4325c2ed221e90fe4635421
+escape_test: "PASS (isolation-check-20261107; R4 zero canary hits)"
 dates:
   spec_approved: "2026-12-16"
   implemented: "2026-12-16"
-  verified: "PENDING"
+  verified: "2026-12-16"
 approvals:
   - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D5 033-wave-d5-hr-payroll Q1-Q4 & Step 7 merge/push sign-off)"
-  - "verifier: PENDING"
+  - "verifier: PASS (e613b181-86be-4925-a1e3-5a635a4f50f6 @ complete-specs 4e4ea72, 2026-12-16; 21/21 scenarios, 29/29 screens, 12/12 overlap PASS)"
