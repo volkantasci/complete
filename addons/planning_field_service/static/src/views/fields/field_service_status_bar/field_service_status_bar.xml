@@ -2,20 +2,37 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-name="planning_field_service.FieldServiceSlotStatusBarField">
-        <div class="o_field_service_status_bar d-flex align-items-center gap-1 flex-wrap">
-            <button t-if="this.canSignIn" type="button"
-                    class="btn btn-primary btn-sm o_field_service_sign_in"
-                    t-on-click="this.onSignIn">Start</button>
-            <button t-if="this.canComplete" type="button"
-                    class="btn btn-primary btn-sm o_field_service_complete"
-                    t-on-click="this.onComplete">Complete</button>
-            <div class="d-flex align-items-center gap-1 ms-1">
-                <t t-foreach="this.steps" t-as="step" t-key="step.key">
-                    <span t-attf-class="badge #{step.active ? 'bg-primary' : 'bg-light text-muted'} #{step.done ? 'o_fs_step_done' : ''}"
-                          t-on-click="() => this.onStepClick(step)"
-                          t-out="step.label"/>
+        <div t-if="this.isSmall" class="o_statusbar_status o_field_service_status_bar">
+            <Dropdown>
+                <button type="button" class="btn btn-light border dropdown-toggle o_fs_status_dropdown_btn">
+                    <i class="oi me-1" data-icon="chevron_right"/>
+                    <span t-out="this.currentStepLabel"/>
+                </button>
+                <t t-set-slot="content">
+                    <DropdownItem
+                        t-foreach="this.steps"
+                        t-as="step"
+                        t-key="step.key"
+                        class="step.active ? 'active fw-semibold' : ''"
+                        onSelected="() => this.onStepClick(step)"
+                    >
+                        <t t-out="step.label"/>
+                    </DropdownItem>
                 </t>
-            </div>
+            </Dropdown>
+        </div>
+        <div t-else="" class="o_statusbar_status o_field_service_status_bar d-flex align-items-center">
+            <button
+                t-foreach="this.steps"
+                t-as="step"
+                t-key="step.key"
+                type="button"
+                class="btn o_arrow_button"
+                t-att-class="step.active ? 'o_arrow_button_current' : 'btn-light'"
+                t-att-aria-current="step.active ? 'step' : undefined"
+                t-on-click="() => this.onStepClick(step)"
+                t-out="step.label"
+            />
         </div>
     </t>
 </templates>

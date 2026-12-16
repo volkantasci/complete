@@ -18,6 +18,8 @@ import { CompleteMapRenderer } from "./map_renderer";
 
 export class CompleteMapController extends Component {
     static template = "web_map.MapView";
+    static Model = CompleteMapModel;
+    static Renderer = CompleteMapRenderer;
     static components = {
         CogMenu,
         CompleteMapRenderer,
@@ -43,7 +45,7 @@ export class CompleteMapController extends Component {
         const actionId =
             (this.env.config && this.env.config.actionId) || 0;
 
-        this.model = new CompleteMapModel({
+        this.model = new this.constructor.Model({
             orm: this.orm,
             notification: this.notification,
             resModel: this.props.resModel,

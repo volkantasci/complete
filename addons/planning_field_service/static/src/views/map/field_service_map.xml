@@ -1,0 +1,307 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <!-- Field Service Pin List with Live Locate Crosshair -->
+    <t t-name="planning_field_service.PinListContent" t-inherit="web_map.PinListContent" t-inherit-mode="primary">
+        <xpath expr="//button[hasclass('o_map_group_gmaps_btn')]" position="before">
+            <button
+                t-if="this.getLiveLocationForGroup(grp)"
+                type="button"
+                class="o_fsm_live_locate_btn btn btn-link btn-sm p-0 me-1"
+                title="Locate technician on map"
+                aria-label="Locate technician on map"
+                t-on-click.stop="() => this.onLocateLiveTechnician(grp)"
+            >
+                <i class="oi" data-icon="my_location"/>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Field Service Map Renderer: Live Avatar Markers + Structured Popover -->
+    <t t-name="planning_field_service.MapRenderer" t-inherit="web_map.MapRenderer" t-inherit-mode="primary">
+        <xpath expr="//div[hasclass('o_map_markers_layer')]" position="inside">
+            <t t-foreach="this.projectedLiveMarkers" t-as="lm" t-key="lm.id">
+                <button
+                    type="button"
+                    class="o_map_pin_btn o_fsm_live_avatar_marker"
+                    t-att-title="lm.title"
+                    t-attf-style="left: {{ lm.px }}px; top: {{ lm.py }}px;"
+                    t-on-click.stop="() => this.onLiveMarkerClick(lm)"
+                >
+                    <img
+                        t-att-src="lm.avatarUrl"
+                        t-att-alt="lm.name"
+                        class="o_fsm_live_avatar_img"
+                    />
+                </button>
+            </t>
+        </xpath>
+
+        <xpath expr="//div[hasclass('o_map_popover') and not(hasclass('o_map_user_popover'))]" position="replace">
+            <div
+                t-if="this.selectedPinObj"
+                class="o_map_popover o_fsm_map_popover card shadow"
+                t-att-style="this.popoverCardStyle"
+                t-on-click.stop="() => {}"
+            >
+                <div class="d-flex justify-content-end px-2 pt-2">
+                    <button
+                        type="button"
+                        class="o_map_popover_close"
+                        aria-label="Close"
+                        t-on-click="this.onClosePopover"
+                    >
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <t t-set="fsPop" t-value="this.selectedFieldServiceInfo"/>
+                <div class="o_fsm_map_popover_body px-3 pb-2 d-flex flex-column gap-1">
+                    <div t-if="fsPop.scheduleLine" class="d-flex align-items-center gap-2 small fw-semibold text-body">
+                        <i class="oi text-muted flex-shrink-0" data-icon="calendar_today" style="font-size: 15px;"/>
+                        <span t-out="fsPop.scheduleLine"/>
+                    </div>
+                    <div t-if="fsPop.partnerName or fsPop.address" class="d-flex align-items-start gap-2 small text-body">
+                        <i class="oi text-muted flex-shrink-0 mt-1" data-icon="person" style="font-size: 15px;"/>
+                        <div class="d-flex flex-column">
+                            <span t-if="fsPop.partnerName" class="fw-medium" t-out="fsPop.partnerName"/>
+                            <span t-if="fsPop.address" class="text-muted" t-out="fsPop.address"/>
+                        </div>
+                    </div>
+                    <div t-if="fsPop.phone" class="d-flex align-items-center gap-2 small text-body">
+                        <i class="oi text-muted flex-shrink-0" data-icon="phone" style="font-size: 15px;"/>
+                        <span t-out="fsPop.phone"/>
+                    </div>
+                    <div t-if="fsPop.roleName" class="d-flex align-items-center gap-2 small text-body">
+                        <i class="oi text-muted flex-shrink-0" data-icon="verified" style="font-size: 15px;"/>
+                        <span t-out="fsPop.roleName"/>
+                    </div>
+                    <div t-if="fsPop.worksheetName" class="d-flex align-items-center gap-2 small text-body">
+                        <i class="oi text-muted flex-shrink-0" data-icon="build" style="font-size: 15px;"/>
+                        <span t-out="fsPop.worksheetName"/>
+                    </div>
+                    <div t-if="fsPop.note" class="d-flex align-items-start gap-2 small text-muted">
+                        <i class="oi flex-shrink-0 mt-1" data-icon="chat_bubble_outline" style="font-size: 14px;"/>
+                        <span class="text-truncate" t-out="fsPop.note"/>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between pt-1">
+                        <div class="o_fsm_popover_stars d-inline-flex align-items-center gap-1" title="Priority">
+                            <t t-foreach="[1, 2, 3]" t-as="starIdx" t-key="starIdx">
+                                <i
+                                    class="oi"
+                                    t-att-class="starIdx &lt;= fsPop.priorityNum ? 'text-warning oi-filled' : 'text-muted'"
+                                    t-att-data-icon="starIdx &lt;= fsPop.priorityNum ? 'star' : 'star_border'"
+                                    style="font-size: 16px;"
+                                />
+                            </t>
+                        </div>
+                        <button
+                            t-if="this.props.canEdit"
+                            type="button"
+                            class="btn btn-link btn-sm text-body p-0 o_fsm_quick_assign_btn"
+                            title="Edit / Assign technician"
+                            t-on-click="this.onPopoverOpenRecord"
+                        >
+                            <i class="oi" data-icon="person_add" style="font-size: 17px;"/>
+                        </button>
+                    </div>
+                </div>
+                <div class="o_map_popover_footer d-flex flex-wrap align-items-center gap-1 px-3 py-2 border-top">
+                    <button
+                        type="button"
+                        class="btn btn-primary btn-sm o_map_popover_open_btn"
+                        t-on-click="this.onPopoverOpenRecord"
+                        t-on-auxclick="this.onPopoverAuxOpen"
+                        t-out="this.selectedPinActionLabel"
+                    />
+                    <a
+                        class="btn btn-secondary btn-sm o_map_popover_nav_btn"
+                        target="_blank"
+                        rel="noopener"
+                        t-att-href="this.getSelectedNavigateUrl()"
+                    >Navigate</a>
+                    <button
+                        t-if="fsPop.canStart"
+                        type="button"
+                        class="btn btn-secondary btn-sm o_fsm_map_start_btn"
+                        t-on-click="() => this.onFieldServiceAction('start')"
+                    >Start</button>
+                    <button
+                        t-if="fsPop.canComplete"
+                        type="button"
+                        class="btn btn-secondary btn-sm o_fsm_map_complete_btn"
+                        t-on-click="() => this.onFieldServiceAction('complete')"
+                    >Complete</button>
+                    <button
+                        t-if="fsPop.canUnschedule"
+                        type="button"
+                        class="btn btn-secondary btn-sm o_fsm_map_unschedule_btn"
+                        t-on-click="() => this.onFieldServiceAction('unschedule')"
+                    >Unschedule</button>
+                    <button
+                        t-if="fsPop.canDelete"
+                        type="button"
+                        class="btn btn-outline-danger btn-sm ms-auto o_fsm_map_delete_btn"
+                        title="Delete"
+                        aria-label="Delete"
+                        t-on-click="() => this.onFieldServiceAction('delete')"
+                    >
+                        <i class="oi" data-icon="delete" style="font-size: 16px;"/>
+                    </button>
+                </div>
+            </div>
+        </xpath>
+
+        <xpath expr="//t[@t-call='web_map.PinListContent'][1]" position="replace">
+            <t t-call="planning_field_service.PinListContent"/>
+        </xpath>
+        <xpath expr="//t[@t-call='web_map.PinListContent'][1]" position="replace">
+            <t t-call="planning_field_service.PinListContent"/>
+        </xpath>
+    </t>
+
+    <!-- Split Map + Day Gantt Timeline View -->
+    <t t-name="planning_field_service.MapView" t-inherit="web_map.MapView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-component='this.constructor.Renderer']" position="attributes">
+            <attribute name="onFieldServiceAction.bind">this.onFieldServiceAction</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="planning_field_service.MapTimelineView" t-inherit="web_map.MapView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-component='this.constructor.Renderer']" position="replace">
+            <div class="o_fsm_timeline_split d-flex flex-column flex-grow-1 overflow-hidden h-100">
+                <div class="o_fsm_timeline_map_pane d-flex flex-column overflow-hidden">
+                    <t t-component="this.constructor.Renderer"
+                        model="this.model"
+                        archInfo="this.props.archInfo"
+                        fields="this.props.fields"
+                        isMobile="this.isMobile"
+                        canEdit="this.canEdit"
+                        onOpenRecord.bind="this.onOpenRecord"
+                        onOpenMultiRecords.bind="this.onOpenMultiRecords"
+                        onOpenUnlocatedModal.bind="this.onOpenUnlocatedModal"
+                        onOpenSettings.bind="this.onOpenSettings"
+                        communication="this.communication"
+                        onFieldServiceAction.bind="this.onFieldServiceAction"
+                    />
+                </div>
+                <div class="o_fsm_timeline_gantt_pane border-top d-flex overflow-hidden">
+                    <MapTimelineDayGantt
+                        model="this.model"
+                        communication="this.communication"
+                        onOpenRecord.bind="this.onOpenRecord"
+                        onScheduleSlot.bind="this.onScheduleSlotFromPanel"
+                    />
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Synchronized Bottom Day Gantt + To Schedule Side Panel -->
+    <t t-name="planning_field_service.MapTimelineDayGantt">
+        <div class="o_fsm_tl_gantt_wrap d-flex flex-grow-1 overflow-hidden h-100">
+            <div class="o_fsm_tl_gantt_main flex-grow-1 overflow-auto">
+                <div class="o_fsm_tl_header d-flex border-bottom sticky-top">
+                    <div class="o_fsm_tl_res_col px-3 py-2 fw-semibold border-end flex-shrink-0">Schedule</div>
+                    <div class="o_fsm_tl_hours_row d-flex flex-grow-1">
+                        <div
+                            t-foreach="this.hours"
+                            t-as="hr"
+                            t-key="hr.hour"
+                            class="o_fsm_tl_hour_cell text-center small text-muted py-2 border-end"
+                            t-out="hr.label"
+                        />
+                    </div>
+                </div>
+                <div class="o_fsm_tl_rows">
+                    <div
+                        t-foreach="this.ganttRows"
+                        t-as="row"
+                        t-key="row.key"
+                        class="o_fsm_tl_row d-flex border-bottom"
+                        t-on-dragover.prevent="(ev) => this.onRowDragOver(ev, row)"
+                        t-on-drop.prevent="(ev) => this.onRowDrop(ev, row)"
+                    >
+                        <div class="o_fsm_tl_res_col px-3 py-2 border-end flex-shrink-0 d-flex flex-column justify-content-center">
+                            <div class="d-flex align-items-center justify-content-between gap-2">
+                                <div class="d-flex align-items-center gap-2 text-truncate">
+                                    <img
+                                        t-if="row.avatarUrl"
+                                        t-att-src="row.avatarUrl"
+                                        t-att-alt="row.label"
+                                        class="o_fsm_tl_avatar rounded"
+                                    />
+                                    <span class="text-truncate small fw-medium" t-out="row.label"/>
+                                </div>
+                                <span t-if="row.hoursLabel" class="small text-muted flex-shrink-0" t-out="row.hoursLabel"/>
+                            </div>
+                            <div t-if="row.hasBar" class="o_fsm_tl_progress mt-1">
+                                <div class="o_fsm_tl_progress_fill" t-attf-style="width: {{ row.progressPct }}%;"/>
+                            </div>
+                        </div>
+                        <div class="o_fsm_tl_track position-relative flex-grow-1">
+                            <div class="o_fsm_tl_grid_bg d-flex h-100 w-100">
+                                <div t-foreach="this.hours" t-as="hr" t-key="hr.hour" class="o_fsm_tl_hour_bg border-end"/>
+                            </div>
+                            <t t-foreach="row.pills" t-as="pill" t-key="pill.id">
+                                <div
+                                    t-if="pill.travelStyle"
+                                    class="o_fsm_tl_travel_bar"
+                                    t-att-style="pill.travelStyle"
+                                    t-att-title="pill.travelTitle"
+                                />
+                                <button
+                                    type="button"
+                                    class="o_fsm_tl_pill text-truncate"
+                                    t-att-class="{ 'o_fsm_pill_synced': this.isPillSynced(pill.id) }"
+                                    t-att-style="pill.style"
+                                    t-att-title="pill.label"
+                                    t-on-mouseenter="() => this.onPillEnter(pill)"
+                                    t-on-mouseleave="() => this.onPillLeave()"
+                                    t-on-click="() => this.onPillClick(pill)"
+                                    t-on-dblclick="() => this.props.onOpenRecord(pill.id)"
+                                    t-out="pill.label"
+                                />
+                            </t>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <aside
+                class="o_fsm_tl_side_panel border-start flex-shrink-0 d-flex flex-column"
+                t-att-class="this.panelState.collapsed ? 'o_fsm_tl_panel_collapsed' : ''"
+            >
+                <div class="d-flex align-items-center justify-content-between px-2 py-2 border-bottom">
+                    <span t-if="!this.panelState.collapsed" class="small fw-semibold text-muted">
+                        <t t-if="this.panelState.unscheduled.length"><t t-out="this.panelState.unscheduled.length"/> to schedule</t>
+                        <t t-else="">Nothing to schedule</t>
+                    </span>
+                    <button
+                        type="button"
+                        class="btn btn-link btn-sm text-muted p-0"
+                        title="Toggle To Schedule panel"
+                        t-on-click="() => this.togglePanel()"
+                    >
+                        <i class="oi" t-att-data-icon="this.panelState.collapsed ? 'left_panel_open' : 'right_panel_close'"/>
+                    </button>
+                </div>
+                <div t-if="!this.panelState.collapsed" class="p-2 overflow-auto flex-grow-1 d-flex flex-column gap-2">
+                    <div t-if="!this.panelState.unscheduled.length" class="small text-muted px-1 py-2">
+                        Nothing to schedule
+                    </div>
+                    <div
+                        t-foreach="this.panelState.unscheduled"
+                        t-as="us"
+                        t-key="us.id"
+                        class="o_fsm_unscheduled_card border rounded p-2 small"
+                        draggable="true"
+                        t-on-dragstart="(ev) => this.onCardDragStart(ev, us)"
+                        t-on-click="() => this.props.onOpenRecord(us.id)"
+                    >
+                        <div class="fw-medium text-truncate" t-out="us.label"/>
+                        <div t-if="us.roleName" class="text-muted text-truncate" t-out="us.roleName"/>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </t>
+</templates>

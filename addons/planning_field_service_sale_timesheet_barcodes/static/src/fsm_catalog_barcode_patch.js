@@ -101,6 +101,7 @@ patch(FSMProductCatalogKanbanController.prototype, {  // scan button support
                 }
             }
             this.model.notify();
+            this.refreshOrderSummary?.();
         }
         return res;
     },

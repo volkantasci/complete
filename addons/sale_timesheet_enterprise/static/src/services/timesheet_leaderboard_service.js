@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { proxy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 
 function isoDate(d) {
@@ -12,42 +11,48 @@ function isoDate(d) {
     return `${y}-${m}-${day}`;
 }
 
+function monthBounds(anchorDate) {
+    const base = anchorDate ? new Date(`${anchorDate}T00:00:00`) : new Date();
+    const valid = Number.isNaN(base.getTime()) ? new Date() : base;
+    return {
+        start: isoDate(new Date(valid.getFullYear(), valid.getMonth(), 1)),
+        stop: isoDate(new Date(valid.getFullYear(), valid.getMonth() + 1, 0)),
+    };
+}
+
 export const timesheetLeaderboardService = {  // leaderboard data service
     dependencies: ["orm"],
-    async start(env, { orm }) {
-        const state = proxy({
-            dateStart: "",
-            dateStop: "",
-            ranking: [],
-            tip: null,
-            loading: false,
-        });
-        async function refresh(dateStart, dateStop, fetchTip = false) {
-            const now = new Date();
-            const start = dateStart || isoDate(new Date(now.getFullYear(), now.getMonth(), 1));
-            const stop = dateStop || isoDate(new Date(now.getFullYear(), now.getMonth() + 1, 0));
-            state.dateStart = start;
-            state.dateStop = stop;
-            state.loading = true;
-            try {
-                const data = await orm.call(
-                    "res.company",
-                    "get_timesheet_ranking_data",
-                    [start, stop, fetchTip],
-                    { context: { allowed_company_ids: env.services.company?.availableCompanies ? env.services.company.availableCompanies : undefined } }
-                );
-                state.ranking = (data && data.ranking) || [];
-                state.tip = (data && data.tip) || null;
-            } catch {
-                state.ranking = [];
-                state.tip = null;
-            } finally {
-                state.loading = false;
+    start(env, { orm }) {
+        const inflight = new Map();
+        async function fetchRanking(dateStart, dateStop, fetchTip = false) {
+            const bounds = monthBounds(dateStart);
+            const start = bounds.start;
+            const stop = bounds.stop;
+            const key = `${start}|${stop}|${fetchTip ? 1 : 0}`;
+            if (inflight.has(key)) {
+                return inflight.get(key);
             }
-            return state;
+            const companyIds = Array.isArray(env.services.company?.activeCompanyIds)
+                ? env.services.company.activeCompanyIds
+                : undefined;
+            const kwargs = companyIds ? { context: { allowed_company_ids: companyIds } } : {};
+            const promise = orm
+                .call("res.company", "get_timesheet_ranking_data", [start, stop, fetchTip], kwargs)
+                .then((data) => ({
+                    ranking: (data && data.ranking) || [],
+                    allRanking: (data && (data.all_ranking || data.ranking)) || [],
+                    tip: (data && data.tip) || null,
+                    showLeaderboard: Boolean(data && data.show_leaderboard),
+                }))
+                .catch(() => ({ ranking: [], allRanking: [], tip: null, showLeaderboard: false }))
+                .finally(() => {
+                    inflight.delete(key);
+                });
+            inflight.set(key, promise);
+            return promise;
         }
-        return { state, refresh };
+        return { fetchRanking, refresh: fetchRanking };
     },
 };
 
-registry.category("services").add("timesheet_leaderboard", timesheetLeaderboardService);  // register leaderboard
+registry.category("services").add("timesheet_leaderboard", timesheetLeaderboardService);

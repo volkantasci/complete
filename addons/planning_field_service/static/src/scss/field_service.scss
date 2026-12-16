@@ -1,54 +1,210 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+// Deduplicate Recorded stat button when co-installed with project_timesheet_forecast
+.o-form-buttonbox:has(.o_fsm_recorded_btn) .o_ptf_recorded_btn,
+.oe_button_box:has(.o_fsm_recorded_btn) .o_ptf_recorded_btn {
+    display: none !important;
+}
+
+// Tight Allocated Time & Address spacing without flex stretch gaps
+.o_fsm_customer_address .d-flex > * {
+    flex: 0 0 auto !important;
+    width: auto !important;
+}
+
+.o_fsm_allocated_row {
+    > * {
+        flex: 0 0 auto !important;
+        width: auto !important;
+    }
+    > .o_field_widget {
+        margin-right: 4px;
+    }
+
+    .o_fsm_alloc_pct {
+        white-space: nowrap;
+        > *,
+        .o_field_widget,
+        .o_field_widget > * {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: 0;
+            display: inline-block;
+            margin: 0;
+        }
+        input {
+            width: 4.8ch !important;
+            max-width: 56px !important;
+            text-align: right;
+            padding-left: 2px;
+            padding-right: 2px;
+        }
+    }
+}
+
+// Day Gantt translucent role-tinted travel-time lead-in bars
+.o_fsm_travel_bar {
+    position: absolute;
+    height: 15px;
+    border-radius: 6px 0 0 6px;
+    opacity: 0.48;
+    pointer-events: none;
+    z-index: 1;
+}
+
+// Statusbar compact mobile dropdown & desktop pills
 .o_field_service_status_bar {
-    .o_field_service_sign_in,
-    .o_field_service_complete {
-        min-width: 96px;
+    .o_fs_status_dropdown_btn {
+        white-space: nowrap;
+    }
+    .o_arrow_button_current {
+        background-color: #e6f4f4 !important;
+        color: #017e84 !important;
+        font-weight: 600;
     }
 }
 
-.o_field_service_map {
-    .o_field_service_legend {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.5rem;
-        padding: 0.5rem 0.75rem;
-    }
-    .o_field_service_legend_dot {
-        display: inline-block;
-        width: 10px;
-        height: 10px;
-        border-radius: 50%;
-        margin-right: 0.25rem;
+// Live Map technician avatar markers & sidebar locate crosshair
+.o_fsm_live_avatar_marker {
+    width: 30px !important;
+    height: 30px !important;
+    margin-left: -15px !important;
+    margin-top: -15px !important;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid #ffffff !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    z-index: 25 !important;
+
+    .o_fsm_live_avatar_img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
     }
 }
 
-.o_field_service_live_map {
-    .o_field_service_live_marker {
-        border: 2px solid #ffffff;
-        border-radius: 50%;
-        width: 28px;
-        height: 28px;
-        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+.o_fsm_live_locate_btn {
+    color: var(--o-map-text, #212529);
+    line-height: 1;
+    &:hover {
+        color: #017e84;
     }
 }
 
-.o_field_service_map_timeline {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    .o_field_service_map_timeline_map {
-        flex: 1 1 50%;
-        min-height: 260px;
-    }
-    .o_field_service_map_timeline_gantt {
-        flex: 1 1 50%;
-        min-height: 220px;
-        overflow: auto;
+// Structured Field Service Map Popover
+.o_fsm_map_popover {
+    .o_fsm_map_popover_body {
+        line-height: 1.35;
     }
 }
 
+// Maps -> Timeline split-screen layout (Map top + synchronized Day Gantt bottom)
+.o_fsm_timeline_split {
+    .o_fsm_timeline_map_pane {
+        flex: 1 1 54%;
+        min-height: 280px;
+        .o_map_renderer {
+            min-height: 0 !important;
+            height: 100%;
+        }
+    }
+
+    .o_fsm_timeline_gantt_pane {
+        flex: 1 1 46%;
+        min-height: 230px;
+        background-color: var(--o-view-background-color, #ffffff);
+    }
+}
+
+.o_fsm_tl_gantt_wrap {
+    .o_fsm_tl_header {
+        background-color: var(--o-view-background-color, #ffffff);
+        z-index: 4;
+    }
+
+    .o_fsm_tl_res_col {
+        width: 210px;
+        min-width: 210px;
+    }
+
+    .o_fsm_tl_hour_cell,
+    .o_fsm_tl_hour_bg {
+        flex: 1 1 0;
+        min-width: 58px;
+    }
+
+    .o_fsm_tl_row {
+        min-height: 46px;
+    }
+
+    .o_fsm_tl_avatar {
+        width: 22px;
+        height: 22px;
+        object-fit: cover;
+    }
+
+    .o_fsm_tl_progress {
+        height: 4px;
+        border-radius: 2px;
+        background-color: var(--o-gray-200, #e9ecef);
+        overflow: hidden;
+    }
+
+    .o_fsm_tl_progress_fill {
+        height: 100%;
+        background-color: #28a745;
+    }
+
+    .o_fsm_tl_travel_bar {
+        position: absolute;
+        top: 15px;
+        height: 14px;
+        border-radius: 6px 0 0 6px;
+        opacity: 0.48;
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .o_fsm_tl_pill {
+        position: absolute;
+        top: 9px;
+        height: 26px;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 5px;
+        padding: 0 8px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #1f2429;
+        text-align: left;
+        z-index: 2;
+        cursor: pointer;
+        transition: box-shadow 120ms ease, transform 120ms ease;
+
+        &:hover,
+        &.o_fsm_pill_synced {
+            box-shadow: 0 0 0 2px #017e84;
+            z-index: 5;
+        }
+    }
+
+    .o_fsm_tl_side_panel {
+        width: 220px;
+        background-color: var(--o-view-background-color, #ffffff);
+
+        &.o_fsm_tl_panel_collapsed {
+            width: 36px;
+        }
+    }
+
+    .o_fsm_unscheduled_card {
+        cursor: grab;
+        background-color: var(--o-gray-100, #f8f9fa);
+    }
+}
+
+// Portal report signature sizing
 .o_field_service_portal_report {
     .o_field_service_signature {
         max-height: 90px;
@@ -56,10 +212,7 @@
     }
 }
 
-@media (max-width: 576px) {
-    .o_field_service_map_timeline {
-        .o_field_service_map_timeline_map {
-            min-height: 200px;
-        }
-    }
+// Product Catalog Order Summary dark & light compatibility
+.o_fsm_catalog_summary {
+    background-color: var(--o-view-background-color, #ffffff);
 }

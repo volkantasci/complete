@@ -1,7 +1,25 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <!-- Map view (inherit existing slot search/actions) -->
+    <!-- Activity view for 8-way Schedule and 6-way My Planning view switchers -->
+    <record id="field_service_slot_activity_view" model="ir.ui.view">
+        <field name="name">planning.field.service.slot.activity</field>
+        <field name="model" type="char">planning.slot</field>
+        <field name="arch" type="xml">
+            <activity string="Interventions">
+                <templates>
+                    <div t-name="activity-box">
+                        <div class="flex-grow-1">
+                            <field name="display_name" display="full" class="o_text_block"/>
+                            <field name="partner_id" muted="1" display="full" class="o_text_block"/>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- Map views -->
     <record id="field_service_slot_map_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.map</field>
         <field name="model" type="char">planning.slot</field>
@@ -10,18 +28,23 @@
                  string="Interventions" default_group_by="resource_ids"
                  panel_title="Interventions" limit="200">
                 <field name="partner_id"/>
+                <field name="partner_phone"/>
+                <field name="partner_address"/>
+                <field name="partner_city"/>
+                <field name="role_id"/>
                 <field name="resource_ids"/>
                 <field name="state"/>
                 <field name="priority"/>
-                <field name="start_datetime" />
-                <field name="partner_city"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="allocated_hours"/>
+                <field name="break_time"/>
+                <field name="break_time_label"/>
+                <field name="travel_time_in"/>
+                <field name="color"/>
+                <field name="name"/>
                 <popover>
                     <field name="display_name"/>
-                    <field name="partner_id" invisible="1"/>
-                    <field name="partner_address" invisible="1"/>
-                    <field name="start_datetime" invisible="1"/>
-                    <field name="state" invisible="1"/>
-                    <field name="resource_ids" invisible="1" />
                 </popover>
             </map>
         </field>
@@ -34,14 +57,20 @@
             <map js_class="planning_field_service_live_map" res_partner="partner_id"
                  string="Live Map" default_group_by="resource_ids" limit="200">
                 <field name="partner_id"/>
+                <field name="partner_phone"/>
+                <field name="partner_address"/>
+                <field name="role_id"/>
                 <field name="resource_ids"/>
                 <field name="state"/>
-                <field name="start_datetime" />
+                <field name="priority"/>
+                <field name="start_datetime"/>
+                <field name="end_datetime"/>
+                <field name="allocated_hours"/>
+                <field name="break_time_label"/>
+                <field name="color"/>
+                <field name="name"/>
                 <popover>
                     <field name="display_name"/>
-                    <field name="partner_id" invisible="1"/>
-                    <field name="partner_address" invisible="1"/>
-                    <field name="state" invisible="1"/>
                 </popover>
             </map>
         </field>
@@ -54,27 +83,42 @@
             <map js_class="planning_field_service_map_timeline" res_partner="partner_id"
                  string="Timeline" default_group_by="resource_ids" limit="200">
                 <field name="partner_id"/>
+                <field name="partner_phone"/>
+                <field name="partner_address"/>
+                <field name="role_id"/>
                 <field name="resource_ids"/>
                 <field name="state"/>
-                <field name="start_datetime" />
+                <field name="priority"/>
+                <field name="start_datetime"/>
                 <field name="end_datetime"/>
+                <field name="allocated_hours"/>
+                <field name="break_time_label"/>
+                <field name="travel_time_in"/>
+                <field name="color"/>
+                <field name="name"/>
                 <popover>
                     <field name="display_name"/>
-                    <field name="partner_id" invisible="1"/>
-                    <field name="partner_address" invisible="1"/>
-                    <field name="start_datetime" invisible="1"/>
-                    <field name="end_datetime" invisible="1"/>
-                    <field name="state" invisible="1"/>
                 </popover>
             </map>
         </field>
+    </record>
+
+    <!-- Extend base Planning actions with Map & Activity switchers -->
+    <record id="planning.planning_action_schedule_by_resource" model="ir.actions.act_window">
+        <field name="view_mode">gantt,map,calendar,list,kanban,pivot,graph,activity,form</field>
+    </record>
+    <record id="planning.planning_action_schedule_by_role" model="ir.actions.act_window">
+        <field name="view_mode">gantt,map,calendar,list,kanban,pivot,graph,activity,form</field>
+    </record>
+    <record id="planning.planning_action_my_calendar" model="ir.actions.act_window">
+        <field name="view_mode">calendar,map,gantt,list,kanban,activity,form</field>
     </record>
 
     <!-- Window actions for Maps -->
     <record id="action_planning_field_service_map_by_resource" model="ir.actions.act_window">
         <field name="name" type="char">By Resource</field>
         <field name="res_model" type="char">planning.slot</field>
-        <field name="view_mode">map,gantt,calendar,list,form,kanban,pivot,graph,activity</field>
+        <field name="view_mode">map,gantt,calendar,list,kanban,pivot,graph,activity,form</field>
         <field name="view_id" ref="field_service_slot_map_view"/>
         <field name="search_view_id" ref="planning.complete_planning_slot_search"/>
         <field name="context">{'planning_expand_resource': True, 'search_default_group_by_resource': 1}</field>
@@ -84,7 +128,7 @@
     <record id="action_planning_field_service_live_map" model="ir.actions.act_window">
         <field name="name" type="char">Live Map</field>
         <field name="res_model" type="char">planning.slot</field>
-        <field name="view_mode">map,list,form</field>
+        <field name="view_mode">map,gantt,calendar,list,kanban,pivot,graph,activity,form</field>
         <field name="view_id" ref="field_service_slot_live_map_view"/>
         <field name="domain">[('resource_ids.resource_type', '=', 'user')]</field>
         <field name="context">{'planning_expand_resource': True, 'search_default_group_by_resource': 1}</field>
@@ -164,6 +208,4 @@
     <menuitem id="planning_field_service_menu_customer_ratings" name="Customer Ratings"
               action="action_planning_field_service_customer_ratings" sequence="20"
               parent="planning.planning_menu_reporting" groups="planning.group_field_service_allow_customer_ratings" />
-
-    <!-- Planning User description cleanup: keep base label -->
 </odoo>

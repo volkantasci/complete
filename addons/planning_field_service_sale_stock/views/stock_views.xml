@@ -11,4 +11,26 @@
             </field>
         </field>
     </record>
+    <record model="ir.ui.view" id="field_service_product_catalog_kanban_stock_inherit">
+        <field name="name" type="char">field.service.product.catalog.kanban.stock</field>
+        <field name="model" type="char">product.product</field>
+        <field ref="planning_field_service_sale_timesheet.field_service_product_catalog_kanban_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/field[@name='id']" position="after">
+                <field name="is_storable"/>
+                <field name="qty_available"/>
+                <field name="free_qty"/>
+            </xpath>
+            <xpath expr="//div[@name='o_kanban_price']" position="after">
+                <div class="o_fsm_catalog_stock small text-muted" t-if="record.is_storable.raw_value">
+                    <t t-if="record.free_qty.raw_value !== record.qty_available.raw_value">
+                        <span class="fw-medium text-body" t-out="record.free_qty.value"/>
+                        <span> Available / </span>
+                    </t>
+                    <span class="fw-medium text-body" t-out="record.qty_available.value"/>
+                    <span> On Hand</span>
+                </div>
+            </xpath>
+        </field>
+    </record>
 </odoo>

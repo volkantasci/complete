@@ -16,7 +16,7 @@
                     <field name="product_document_count" widget="statinfo" string="Documents"/>
                 </button>
             </xpath>
-            <xpath expr="//notebook" position="inside">
+            <xpath expr="//notebook/page[@name='note']" position="before">
                 <page name="equipment" string="Equipment" invisible="not partner_id">
                 <field name="lot_ids"
                     widget="many2many_tags"
@@ -47,7 +47,7 @@
                     <field name="product_document_count" widget="statinfo" string="Documents"/>
                 </button>
             </xpath>
-            <xpath expr="//notebook" position="inside">
+            <xpath expr="//notebook/page[@name='note']" position="before">
                 <page name="equipment" string="Equipment" invisible="not partner_id">
                 <field name="lot_ids" widget="many2many_tags"
                     options="{'no_create': True, 'no_quick_create': True}"

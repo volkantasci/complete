@@ -47,7 +47,7 @@
                     <t t-component="this.searchBarToggler.component" t-props="this.searchBarToggler.props"/>
                 </t>
 
-                <CompleteMapRenderer
+                <t t-component="this.constructor.Renderer"
                     model="this.model"
                     archInfo="this.props.archInfo"
                     fields="this.props.fields"

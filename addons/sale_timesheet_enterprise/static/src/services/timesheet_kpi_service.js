@@ -2,7 +2,6 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { proxy } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 
 function isoDate(d) {
@@ -12,33 +11,38 @@ function isoDate(d) {
     return `${y}-${m}-${day}`;
 }
 
+function monthBounds(anchorDate) {
+    const base = anchorDate ? new Date(`${anchorDate}T00:00:00`) : new Date();
+    const valid = Number.isNaN(base.getTime()) ? new Date() : base;
+    return {
+        start: isoDate(new Date(valid.getFullYear(), valid.getMonth(), 1)),
+        stop: isoDate(new Date(valid.getFullYear(), valid.getMonth() + 1, 0)),
+    };
+}
+
 export const timesheetKpiService = {  // kpi data service
     dependencies: ["orm"],
-    async start(env, { orm }) {
-        const state = proxy({
-            dateStart: "",
-            dateStop: "",
-            data: null,
-            loading: false,
-        });
-        async function refresh(dateStart, dateStop) {
-            const now = new Date();
-            const start = dateStart || isoDate(new Date(now.getFullYear(), now.getMonth(), 1));
-            const stop = dateStop || isoDate(new Date(now.getFullYear(), now.getMonth() + 1, 0));
-            state.dateStart = start;
-            state.dateStop = stop;
-            state.loading = true;
-            try {
-                state.data = await orm.call("account.analytic.line", "get_kpi_data", [start, stop]);
-            } catch {
-                state.data = null;
-            } finally {
-                state.loading = false;
+    start(env, { orm }) {
+        const inflight = new Map();
+        async function fetchKpi(dateStart, dateStop) {
+            const bounds = monthBounds(dateStart);
+            const start = bounds.start;
+            const stop = bounds.stop;
+            const key = `${start}|${stop}`;
+            if (inflight.has(key)) {
+                return inflight.get(key);
             }
-            return state.data;
+            const promise = orm
+                .call("account.analytic.line", "get_kpi_data", [start, stop])
+                .catch(() => null)
+                .finally(() => {
+                    inflight.delete(key);
+                });
+            inflight.set(key, promise);
+            return promise;
         }
-        return { state, refresh };
+        return { fetchKpi, refresh: fetchKpi };
     },
 };
 
-registry.category("services").add("timesheet_kpi", timesheetKpiService);  // register kpi service
+registry.category("services").add("timesheet_kpi", timesheetKpiService);

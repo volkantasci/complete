@@ -14,7 +14,7 @@
     </record>
 
     <record id="field_service_product_kanban_action" model="ir.actions.act_window">
-        <field name="name">Configuration Products</field>
+        <field name="name">Add Products</field>
         <field name="res_model">product.product</field>
         <field name="view_mode">kanban,list,form</field>
         <field name="view_id" ref="field_service_product_catalog_kanban_view"/>

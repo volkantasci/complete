@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="planning.PlanningGanttPopover" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('o_tl_popover_button')]" position="after">
+            <button
+                t-if="this.hasPartner"
+                type="button"
+                class="btn btn-secondary btn-sm o_fsm_popover_navigate"
+                t-on-click="this.onNavigateClick"
+            >Navigate</button>
+            <button
+                t-if="this.canStart"
+                type="button"
+                class="btn btn-secondary btn-sm o_fsm_popover_start"
+                t-on-click="this.onStartClick"
+            >Start</button>
+            <button
+                t-if="this.canComplete"
+                type="button"
+                class="btn btn-secondary btn-sm o_fsm_popover_complete"
+                t-on-click="this.onCompleteClick"
+            >Complete</button>
+        </xpath>
+    </t>
+
+    <t t-inherit="planning.PlanningGanttRenderer" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_tl_pill')]" position="before">
+            <div
+                t-if="pill.travelStyle"
+                class="o_fsm_travel_bar"
+                t-att-class="pill.travelClassName"
+                t-att-style="pill.travelStyle"
+                t-att-title="pill.travelTitle"
+            />
+        </xpath>
+    </t>
+</templates>

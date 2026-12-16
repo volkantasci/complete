@@ -29,7 +29,10 @@
                             </div>
                         </setting>
                     </block>
-                    <block title="Field Service Operations" name="planning_operations">
+                    <block title="Operations" name="planning_operations">
+                        <setting id="module_planning_field_service" string="Field Service" help="Schedule onsite interventions, invoice time and materials, and complete custom worksheets">
+                            <field name="module_planning_field_service"/>
+                        </setting>
                         <setting id="module_planning_field_service_worksheet" string="Worksheets" help="Attach reusable worksheet templates to interventions">
                             <field name="module_planning_field_service_worksheet"/>
                         </setting>
@@ -43,7 +46,7 @@
                             <field name="group_field_service_allow_equipment"/>
                         </setting>
                     </block>
-                    <block title="Field Service Sales &amp; Billing" name="planning_sales_and_billing">
+                    <block title="Sales &amp; Billing" name="planning_sales_and_billing">
                         <setting id="planning_field_service_sale_timesheet" string="Billing (Time &amp; Materials)" help="Bill time, materials, and travel on interventions">
                             <field name="module_planning_field_service_sale_timesheet"/>
                         </setting>
@@ -60,7 +63,7 @@
                             <field name="field_service_travel_fees"/>
                         </setting>
                     </block>
-                    <block title="Field Service Analytics" name="planning_analytics">
+                    <block title="Analytics" name="planning_analytics">
                         <setting id="planning_field_service_customer_ratings" string="Customer Ratings" help="Ask customers to rate completed interventions">
                             <field name="group_field_service_allow_customer_ratings"/>
                         </setting>

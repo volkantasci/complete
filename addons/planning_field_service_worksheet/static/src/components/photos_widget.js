@@ -38,6 +38,11 @@ export class PlanningSlotPhotosWidget extends Component {
         return this.props.record?.resId;
     }
 
+    get isVisible() {
+        const state = this.props.record?.data?.state;
+        return Boolean(this.slotId) && (state === "3_in_progress" || state === "4_completed");
+    }
+
     get photoCount() {
         return this.photos().length;
     }

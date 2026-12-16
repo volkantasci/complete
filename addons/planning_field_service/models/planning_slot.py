@@ -73,6 +73,12 @@ class FieldServicePlanningSlot(models.Model):
     show_sign_report = fields.Boolean(
         string="Show Sign Report", compute="_compute_show_report_buttons"
     )
+    rating_last_label = fields.Char(
+        string="Rating Label", compute="_compute_rating_last_label", compute_sudo=True
+    )
+    break_time_label = fields.Char(
+        string="Break Duration", compute="_compute_break_time_label"
+    )
     priority = fields.Selection(
         [
             ("0", "Low"),
@@ -391,7 +397,10 @@ class FieldServicePlanningSlot(models.Model):
 
     def _can_show_sign_report_button(self):  # sign button state
         self.ensure_one()
-        return self.state == "4_completed" and self._is_intervention_report_available()
+        return (
+            self.state in ("3_in_progress", "4_completed")
+            and self._is_intervention_report_available()
+        )
 
     def _can_sign_report(self):
         self.ensure_one()
@@ -405,6 +414,28 @@ class FieldServicePlanningSlot(models.Model):
             can_show = slot._can_show_sign_report_button()
             slot.show_customer_preview = available and slot.state == "4_completed"
             slot.show_sign_report = can_show and not slot.worksheet_signed_by
+
+    @api.depends("rating_last_value", "rating_count")
+    def _compute_rating_last_label(self):
+        for slot in self:
+            if not slot.rating_count:
+                slot.rating_last_label = ""
+            elif slot.rating_last_value >= 4.0:
+                slot.rating_last_label = _("Happy")
+            elif slot.rating_last_value >= 2.5:
+                slot.rating_last_label = _("Okay")
+            else:
+                slot.rating_last_label = _("Dissatisfied")
+
+    @api.depends("break_time")
+    def _compute_break_time_label(self):
+        for slot in self:
+            minutes = int(round((slot.break_time or 0.0) * 60))
+            if minutes <= 0:
+                slot.break_time_label = ""
+            else:
+                hrs, mins = divmod(minutes, 60)
+                slot.break_time_label = f"+ {hrs}h {mins:02d}m break" if mins else f"+ {hrs}h break"
 
     # ------------------------------------------------------------------
     # Emails & geolocation
@@ -531,7 +562,7 @@ class FieldServicePlanningSlot(models.Model):
         )
         by_resource = {}
         for slot in slots:
-            if slot.state not in ("1_draft", "2_published"):
+            if slot.state not in ("1_draft", "2_published", "3_in_progress"):
                 continue
             resources = slot.resource_ids.filtered(lambda r: r.resource_type == "user")
             key = resources[:1].id or 0
@@ -559,6 +590,39 @@ class FieldServicePlanningSlot(models.Model):
         if reschedule:
             slots._reschedule_with_travel_times()
         return True
+
+    @api.model
+    def get_day_travel_estimates(self, slot_ids):
+        """Pure-read Haversine travel-time estimates (in hours) for Day Gantt bars."""
+        slots = self.sudo().browse([int(sid) for sid in (slot_ids or []) if sid]).exists()
+        slots = slots.sorted(key=lambda s: (s.start_datetime or fields.Datetime.now(), s.id))
+        estimates = {}
+        by_res_day = {}
+        for slot in slots:
+            if slot.travel_time_in and slot.travel_time_in > 0:
+                estimates[str(slot.id)] = round(float(slot.travel_time_in), 4)
+                continue
+            if not slot.partner_id:
+                continue
+            resources = slot.resource_ids.filtered(lambda r: r.resource_type == "user")
+            res_id = resources[:1].id or 0
+            day_key = slot.start_datetime.date().isoformat() if slot.start_datetime else ""
+            by_res_day.setdefault((res_id, day_key), []).append(slot)
+        for (res_id, _day), day_slots in by_res_day.items():
+            resource = self.env["resource.resource"].sudo().browse(res_id) if res_id else None
+            prev_partner = (
+                resource._get_work_location(company=day_slots[0].company_id)
+                if resource
+                else day_slots[0].company_id.partner_id
+            )
+            for slot in day_slots:
+                cur = slot.partner_id
+                if prev_partner and cur:
+                    info = prev_partner._get_travel_information_between_partners(cur)
+                    if info and info.get("time"):
+                        estimates[str(slot.id)] = round(float(info["time"]), 4)
+                prev_partner = cur or prev_partner
+        return estimates
 
     def _reschedule_with_travel_times(self):  # travel-aware shift reschedule
         draft_slots = self.filtered(lambda s: s.state == "1_draft" and s.partner_id)

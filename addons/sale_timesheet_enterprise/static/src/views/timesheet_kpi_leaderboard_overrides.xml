@@ -2,29 +2,29 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-inherit="web.ListView" t-inherit-mode="extension">
-        <xpath expr="//Layout" position="inside">
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="before">
             <TimesheetKpiLeaderboardHeader
-                t-if="this.props.context and this.props.context.is_my_timesheets"
+                t-if="this.props.resModel === 'account.analytic.line' &amp;&amp; ((this.props.context &amp;&amp; this.props.context.is_my_timesheets) || (this.env.searchModel &amp;&amp; this.env.searchModel.globalContext &amp;&amp; this.env.searchModel.globalContext.is_my_timesheets))"
                 dateStart="''"
                 dateStop="''"
             />
         </xpath>
     </t>
     <t t-inherit="web.KanbanView" t-inherit-mode="extension">
-        <xpath expr="//Layout" position="inside">
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="before">
             <TimesheetKpiLeaderboardHeader
-                t-if="this.props.context and this.props.context.is_my_timesheets"
+                t-if="this.props.resModel === 'account.analytic.line' &amp;&amp; ((this.props.context &amp;&amp; this.props.context.is_my_timesheets) || (this.env.searchModel &amp;&amp; this.env.searchModel.globalContext &amp;&amp; this.env.searchModel.globalContext.is_my_timesheets))"
                 dateStart="''"
                 dateStop="''"
             />
         </xpath>
     </t>
     <t t-inherit="web_grid.GridController" t-inherit-mode="extension">
-        <xpath expr="//Layout" position="inside">
+        <xpath expr="//t[@t-component='this.constructor.Renderer']" position="before">
             <TimesheetKpiLeaderboardHeader
-                t-if="this.props.context and this.props.context.is_my_timesheets"
-                dateStart="this.model and this.model.state ? this.model.state.startDate : ''"
-                dateStop="this.model and this.model.state ? this.model.state.endDate : ''"
+                t-if="this.props.resModel === 'account.analytic.line' &amp;&amp; ((this.props.context &amp;&amp; this.props.context.is_my_timesheets) || (this.env.searchModel &amp;&amp; this.env.searchModel.globalContext &amp;&amp; this.env.searchModel.globalContext.is_my_timesheets))"
+                dateStart="this.model &amp;&amp; this.model.state ? this.model.state.startDate : ''"
+                dateStop="this.model &amp;&amp; this.model.state ? this.model.state.endDate : ''"
             />
         </xpath>
     </t>

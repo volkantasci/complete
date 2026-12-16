@@ -7,76 +7,106 @@
         <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button class="btn-primary" groups="planning.group_planning_user"
-                        invisible="state != '2_published' and state != '1_draft'"
+            <xpath expr="//header/field[@name='state']" position="before">
+                <button class="btn-secondary" groups="planning.group_planning_user"
+                        invisible="state != '2_published'"
                         name="action_sign_in" string="Start" type="object"/>
                 <button class="btn-primary" groups="planning.group_planning_user"
                         invisible="state != '3_in_progress'"
                         name="action_complete" string="Complete" type="object"/>
                 <button class="btn-secondary" groups="planning.group_field_service_allow_customer_report"
-                        invisible="state != '4_completed' or not show_sign_report"
+                        invisible="not show_sign_report"
                         name="action_sign_report" string="Sign Report" type="object"/>
                 <button class="btn-secondary" groups="planning.group_field_service_allow_customer_report"
-                        invisible="not show_customer_preview"
-                        name="action_preview_worksheet" string="Customer Preview" type="object"/>
-                <button class="btn-secondary" groups="planning.group_field_service_allow_customer_report"
-                        invisible="state != '4_completed'"
+                        invisible="state != '4_completed' or not show_customer_preview"
                         name="action_send_report" string="Send Report" type="object"/>
             </xpath>
             <xpath expr="//header/field[@name='state']" position="attributes">
                 <attribute name="statusbar_visible">1_draft,2_published,3_in_progress,4_completed</attribute>
-                <attribute name="widget">field_service_slot_status_bar</attribute >
+                <attribute name="widget">field_service_slot_status_bar</attribute>
             </xpath>
             <xpath expr="//div[@name='button_box']" position="inside">
-                <button class="oe_stat_button" icon="oi-group" name="action_open_ratings"
-                        type="object" groups="planning.group_field_service_allow_customer_ratings"
-                        invisible="state != '4_completed' and state != '3_in_progress'">
-                    <field name="rating_last_value" widget="rating"/>
-                    <span class="o_stat_text">Rating</span>
-                </button>
-            </xpath>
-            <xpath position="after" expr="//field[@name='role_id']">
-                <field name="partner_id" placeholder="Select customer..."
-                       domain="[('company_id', 'in', [company_id, False])]"
-                       readonly="not can_edit"/>
-                <field name="partner_phone" placeholder="Phone" readonly="not can_edit"/>
-                <field name="partner_address" readonly="1" invisible="not partner_id"/>
-                <field name="priority" widget="priority" readonly="not can_edit"/>
-                <field name="break_time" widget="float_time"/>
-                <field name="partner_id" invisible="1"/>
                 <field name="show_customer_preview" invisible="1"/>
                 <field name="show_sign_report" invisible="1"/>
+                <field name="rating_count" invisible="1"/>
+                <field name="rating_last_value" invisible="1"/>
+                <button class="oe_stat_button" name="action_preview_worksheet"
+                        type="object" groups="planning.group_field_service_allow_customer_report"
+                        invisible="not show_customer_preview">
+                    <i class="oi oi-fw o_button_icon" data-icon="public" title="Customer Preview"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Customer Preview</span>
+                    </div>
+                </button>
+                <button class="oe_stat_button" name="action_open_ratings"
+                        type="object" groups="planning.group_field_service_allow_customer_ratings"
+                        invisible="rating_count == 0">
+                    <i class="oi oi-fw o_button_icon text-success" data-icon="sentiment_satisfied" invisible="rating_last_value &lt; 4" title="Rating"/>
+                    <i class="oi oi-fw o_button_icon text-warning" data-icon="sentiment_neutral" invisible="rating_last_value &gt;= 4 or rating_last_value &lt; 2.5" title="Rating"/>
+                    <i class="oi oi-fw o_button_icon text-danger" data-icon="sentiment_dissatisfied" invisible="rating_last_value &gt;= 2.5" title="Rating"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Rating</span>
+                        <span class="o_stat_value">
+                            <field name="rating_last_label" readonly="1"/>
+                        </span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='resource_ids']" position="after">
+                <label for="partner_id" string="Customer"/>
+                <div class="o_fsm_customer_block">
+                    <div class="d-flex align-items-center gap-1">
+                        <field name="partner_id" nolabel="1" class="flex-grow-1"
+                               placeholder="Select customer..."
+                               domain="[('company_id', 'in', [company_id, False])]"
+                               readonly="not can_edit"/>
+                        <button type="object" name="action_open_map_navigation"
+                                class="btn btn-link btn-sm p-1 o_fsm_navigate_pin"
+                                title="Navigate to customer" invisible="not partner_id">
+                            <i class="oi text-primary" data-icon="location_on"/>
+                        </button>
+                    </div>
+                    <div class="text-muted small mt-1 o_fsm_customer_address" invisible="not partner_id">
+                        <div invisible="not partner_street"><field name="partner_street" readonly="1" nolabel="1"/></div>
+                        <div invisible="not partner_street2"><field name="partner_street2" readonly="1" nolabel="1"/></div>
+                        <div class="d-flex gap-1" invisible="not partner_city and not partner_zip">
+                            <field name="partner_city" readonly="1" nolabel="1"/>
+                            <field name="partner_state_id" readonly="1" nolabel="1" options="{'no_open': True}"/>
+                            <field name="partner_zip" readonly="1" nolabel="1"/>
+                        </div>
+                        <div invisible="not partner_country_id"><field name="partner_country_id" readonly="1" nolabel="1" options="{'no_open': True}"/></div>
+                    </div>
+                </div>
+                <field name="partner_phone" widget="phone" placeholder="Phone" readonly="not can_edit"/>
+            </xpath>
+            <xpath expr="//label[@for='allocated_hours']/following-sibling::div[1]" position="replace">
+                <div class="o_row d-flex flex-wrap align-items-center gap-2 o_fsm_allocated_row">
+                    <field class="oe_inline" readonly="not can_edit" widget="float_time" name="allocated_hours"/>
+                    <span class="d-inline-flex align-items-center gap-1 text-muted">
+                        <span>+</span>
+                        <field class="oe_inline" nolabel="1" widget="float_time" name="break_time" readonly="not can_edit"/>
+                        <span>break</span>
+                    </span>
+                    <span class="d-inline-flex align-items-center text-muted small o_fsm_alloc_pct" invisible="allocated_percentage == 100">
+                        <span>(</span>
+                        <field class="oe_inline w-auto" nolabel="1" readonly="not can_edit" name="allocated_percentage"/>
+                        <span>%)</span>
+                    </span>
+                </div>
+            </xpath>
+            <xpath position="after" expr="//field[@name='role_id']">
+                <field name="priority" widget="priority" readonly="not can_edit"/>
+                <field name="partner_address" invisible="1"/>
+                <field name="break_time_label" invisible="1"/>
                 <field name="travel_time_in" widget="float_time" invisible="not travel_time_in"/>
-                <field name="travel_distance_in" invisible="not travel_distance_in"/>
-                <field name="travel_time_out" widget="float_time" invisible="not travel_time_out"/>
-                <field name="travel_distance_out" invisible="not travel_distance_out"/>
-                <field name="travel_times_up_to_date" invisible="1" />
+                <field name="travel_distance_in" invisible="1"/>
+                <field name="travel_time_out" invisible="1"/>
+                <field name="travel_distance_out" invisible="1"/>
+                <field name="travel_times_up_to_date" invisible="1"/>
                 <field name="sequence" invisible="1"/>
             </xpath>
-            <xpath expr="//notebook" position="inside">
-                <page name="partner_details" string="Customer Details">
-                    <group>
-                        <group>
-                            <field name="partner_name" readonly="1"/>
-                            <field name="partner_street" readonly="1"/>
-                            <field name="partner_street2" readonly="1"/>
-                            <field name="partner_zip" readonly="1"/>
-                        </group>
-                        <group>
-                            <field name="partner_city" readonly="1"/>
-                            <field name="partner_state_id" readonly="1"/>
-                            <field name="partner_country_id" readonly="1"/>
-                        </group>
-                    </group>
-                </page>
-                <page name="signature" string="Signature"
-                      groups="planning.group_field_service_allow_customer_report">
-                    <group>
-                        <field name="worksheet_signed_by" readonly="1"/>
-                        <field name="worksheet_signature" widget="image" readonly="1"/>
-                    </group>
-                </page>
+            <xpath expr="//sheet" position="after">
+                <chatter/>
             </xpath>
         </field>
     </record>
@@ -103,11 +133,15 @@
         <field ref="planning.complete_planning_slot_list" name="inherit_id"/>
         <field name="arch" type="xml">
             <xpath expr="//list" position="attributes">
-                <attribute name="decoration-success">state == '4_completed'</attribute >
+                <attribute name="decoration-success">state == '4_completed'</attribute>
                 <attribute name="decoration-warning">state == '3_in_progress'</attribute>
+            </xpath>
+            <xpath expr="//field[@name='start_datetime']" position="after">
+                <field name="break_time_label" string="Break" optional="show"/>
             </xpath>
             <xpath expr="//field[@name='role_id']" position="before">
                 <field name="partner_id" optional="show"/>
+                <field name="partner_city" string="City" optional="show"/>
                 <field name="priority" widget="priority" optional="show"/>
             </xpath>
         </field>
@@ -121,22 +155,69 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='name']" position="after">
                 <field name="partner_id"/>
+                <field name="partner_street"/>
+                <field name="partner_city"/>
+                <field name="partner_state_id"/>
+                <field name="partner_zip"/>
+                <field name="partner_country_id"/>
                 <field name="partner_address"/>
                 <field name="priority"/>
                 <field name="partner_phone"/>
+                <field name="break_time"/>
+                <field name="break_time_label"/>
             </xpath>
-            <xpath expr="//t[@t-name='card']/div" position="inside">
-                <div class="small text-body" t-if="record.partner_id.raw_value">
-                    <field name="partner_id"/>
-                </div>
-                <div class="small text-muted" t-if="record.partner_address.raw_value">
-                    <field name="partner_address"/>
-                </div>
+            <xpath expr="//t[@t-name='card']" position="replace">
+                <t class="o_planning_shift_card o_fsm_kanban_card" t-name="card">
+                    <div class="d-flex flex-column gap-1" name="fsm_card_body">
+                        <div class="d-flex align-items-center gap-1 fw-semibold text-body flex-wrap">
+                            <i class="oi text-muted flex-shrink-0" data-icon="calendar_today" style="font-size: 14px;" title="Planned Date"/>
+                            <field options="{'end_date_field': 'end_datetime'}" widget="planned_date_range_with_allocated_hours" name="start_datetime"/>
+                            <span class="text-muted small fw-normal" t-if="record.break_time_label.raw_value" t-out="record.break_time_label.raw_value"/>
+                        </div>
+                        <div class="d-flex align-items-start gap-1 small text-body" t-if="record.partner_id.raw_value">
+                            <i class="oi text-muted flex-shrink-0 mt-1" data-icon="person" style="font-size: 14px;" title="Customer"/>
+                            <div class="d-flex flex-column">
+                                <span class="fw-medium"><field name="partner_id"/></span>
+                                <span class="text-muted" t-if="record.partner_street.raw_value" t-out="record.partner_street.raw_value"/>
+                                <span class="text-muted" t-if="record.partner_city.raw_value or record.partner_zip.raw_value">
+                                    <t t-out="record.partner_city.raw_value || ''"/>
+                                    <t t-if="record.partner_state_id.raw_value"> <t t-out="record.partner_state_id.value"/></t>
+                                    <t t-if="record.partner_zip.raw_value"> <t t-out="record.partner_zip.raw_value"/></t>
+                                </span>
+                                <span class="text-muted" t-if="record.partner_country_id.raw_value" t-out="record.partner_country_id.value"/>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-1 small text-body" t-if="record.partner_phone.raw_value">
+                            <i class="oi text-muted flex-shrink-0" data-icon="phone" style="font-size: 14px;" title="Phone"/>
+                            <field name="partner_phone"/>
+                        </div>
+                        <div class="d-flex align-items-center gap-1 small text-body" t-if="record.role_id.raw_value" name="fsm_card_role">
+                            <i class="oi text-muted flex-shrink-0" data-icon="verified" style="font-size: 14px;" title="Role"/>
+                            <field name="role_id"/>
+                        </div>
+                        <div class="d-flex align-items-start gap-1 small text-muted" t-if="record.name.raw_value" name="fsm_card_note">
+                            <i class="oi mt-1 flex-shrink-0" data-icon="chat_bubble_outline" style="font-size: 14px;" title="Note"/>
+                            <span class="text-truncate"><field name="name"/></span>
+                        </div>
+                        <footer class="d-flex align-items-center justify-content-between pt-2 mt-1 border-top">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="priority" widget="priority"/>
+                                <button type="object" name="action_sign_in"
+                                        class="btn btn-link btn-sm text-primary p-0 o_fsm_kanban_action"
+                                        invisible="state != '2_published'">Start</button>
+                                <button type="object" name="action_complete"
+                                        class="btn btn-link btn-sm text-primary p-0 o_fsm_kanban_action"
+                                        invisible="state != '3_in_progress'">Complete</button>
+                            </div>
+                            <field readonly="True" widget="planning_many2many_avatar_resource" name="resource_ids"/>
+                        </footer>
+                    </div>
+                </t>
             </xpath>
         </field>
     </record>
 
-    <!-- Gantt view default display additions are kept minimal and attribute-free -->
+    <!-- Gantt view additions (popover + customer/field-service fields) -->
     <record id="field_service_slot_gantt_view" model="ir.ui.view">
         <field name="name">planning.field.service.slot.gantt</field>
         <field name="model" type="char">planning.slot</field>
@@ -144,6 +225,42 @@
         <field name="arch" type="xml">
             <xpath position="attributes" expr="//gantt">
                 <attribute name="js_class">planning_gantt</attribute>
+            </xpath>
+            <xpath expr="//gantt/field[@name='name']" position="after">
+                <field invisible="1" name="partner_id"/>
+                <field invisible="1" name="partner_address"/>
+                <field invisible="1" name="partner_phone"/>
+                <field invisible="1" name="priority"/>
+                <field invisible="1" name="break_time"/>
+                <field invisible="1" name="break_time_label"/>
+                <field invisible="1" name="travel_time_in"/>
+                <field invisible="1" name="travel_distance_in"/>
+            </xpath>
+            <xpath expr="//popover/field[@name='name']" position="after">
+                <field invisible="1" name="partner_id"/>
+                <field invisible="1" name="partner_address"/>
+                <field invisible="1" name="partner_phone"/>
+                <field invisible="1" name="priority"/>
+                <field invisible="1" name="break_time_label"/>
+                <field invisible="1" name="state"/>
+            </xpath>
+            <xpath expr="//popover//div[hasclass('o_planning_popover_card')]/div[1]" position="after">
+                <div class="d-flex align-items-start gap-1 small text-body" t-if="record.partner_id.raw_value">
+                    <i class="oi text-muted flex-shrink-0 mt-1" data-icon="person" style="font-size: 14px;" title="Customer"/>
+                    <div class="d-flex flex-column">
+                        <span class="fw-medium"><field name="partner_id"/></span>
+                        <span class="text-muted" t-if="record.partner_address.raw_value" t-out="record.partner_address.raw_value"/>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-1 small text-body" t-if="record.partner_phone.raw_value">
+                    <i class="oi text-muted flex-shrink-0" data-icon="phone" style="font-size: 14px;" title="Phone"/>
+                    <field name="partner_phone"/>
+                </div>
+            </xpath>
+            <xpath expr="//popover//div[hasclass('o_planning_popover_card')]/div[last()]" position="before">
+                <div class="d-flex align-items-center gap-2 mt-1" t-if="record.priority.raw_value and record.priority.raw_value !== '0'">
+                    <field name="priority" widget="priority"/>
+                </div>
             </xpath>
         </field>
     </record>

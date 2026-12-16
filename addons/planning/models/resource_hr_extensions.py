@@ -360,6 +360,9 @@ class CompletePlanningSettings(models.TransientModel):
         string="Equipment",
         implied_group="planning.group_field_service_allow_equipment",
     )
+    module_planning_field_service = fields.Boolean(
+        string="Field Service",
+    )
     module_planning_field_service_worksheet = fields.Boolean(
         string="Field Service Reports"
     )

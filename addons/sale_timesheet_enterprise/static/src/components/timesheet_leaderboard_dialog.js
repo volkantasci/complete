@@ -2,11 +2,13 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, onWillStart, t, useProps } from "@odoo/owl";
+import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
+import { Dialog } from "@web/core/dialog/dialog";
 import { useService } from "@web/core/utils/hooks";
 
 export class TimesheetLeaderboardDialog extends Component {  // ranking dialog
-    static template = "sale_timesheet_enterprise.TimesheetLeaderboardDialog"; // dialog template
+    static template = "sale_timesheet_enterprise.TimesheetLeaderboardDialog";
+    static components = { Dialog };
     props = useProps({
         dateStart: t.string().optional(),
         dateStop: t.string().optional(),
@@ -17,13 +19,20 @@ export class TimesheetLeaderboardDialog extends Component {  // ranking dialog
 
     setup() {
         this.leaderboardService = useService("timesheet_leaderboard");
-        this.state = this.leaderboardService.state;
+        this.state = proxy({
+            ranking: [],
+            tip: null,
+            loading: true,
+        });
         onWillStart(async () => {
-            await this.leaderboardService.refresh(
+            const res = await this.leaderboardService.fetchRanking(
                 this.props.dateStart,
                 this.props.dateStop,
                 true
             );
+            this.state.ranking = res.allRanking || res.ranking || [];
+            this.state.tip = res.tip || null;
+            this.state.loading = false;
         });
     }
 

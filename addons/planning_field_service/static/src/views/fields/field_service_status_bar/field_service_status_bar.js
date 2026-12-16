@@ -1,6 +1,8 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Component, useProps } from "@odoo/owl";
+import { Dropdown } from "@web/core/dropdown/dropdown";
+import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
@@ -15,23 +17,25 @@ const STEPS = [
 
 export class FieldServiceSlotStatusBarField extends Component {
     static template = "planning_field_service.FieldServiceSlotStatusBarField";
+    static components = { Dropdown, DropdownItem };
     props = useProps({ ...standardFieldProps });
 
     setup() {
         this.orm = useService("orm");
-        this.notification = useService("notification");
+        this.ui = useService("ui");
     }
 
     get state() {
         return this.props.record.data.state || "1_draft";
     }
 
-    get canSignIn() {
-        return this.state === "2_published";
+    get isSmall() {
+        return Boolean(this.ui.isSmall);
     }
 
-    get canComplete() {
-        return this.state === "3_in_progress";
+    get currentStepLabel() {
+        const found = STEPS.find((s) => s.key === this.state);
+        return found ? found.label : _t("Draft");
     }
 
     get steps() {
@@ -43,19 +47,16 @@ export class FieldServiceSlotStatusBarField extends Component {
         }));
     }
 
-    async onSignIn() {
-        await this._call("action_sign_in");
-    }
-
-    async onComplete() {
-        await this._call("action_complete", [true]);
-    }
-
     async onStepClick(step) {
-        if (step.key === "2_published" && this.canSignIn) {
-            await this.onSignIn();
-        } else if (step.key === "4_completed" && this.canComplete) {
-            await this.onComplete();
+        if (!step || step.key === this.state || !this.props.record.resId) {
+            return;
+        }
+        if (step.key === "3_in_progress" && this.state === "2_published") {
+            await this._call("action_sign_in");
+        } else if (step.key === "4_completed" && this.state === "3_in_progress") {
+            await this._call("action_complete", [true]);
+        } else if (step.key === "2_published" && this.state === "1_draft") {
+            await this._call("action_send");
         }
     }
 
@@ -69,7 +70,7 @@ export class FieldServiceSlotStatusBarField extends Component {
 }
 
 export const fieldServiceSlotStatusBarField = {
-    component: FieldServiceSlotStatusBarField,  // status bar widget
+    component: FieldServiceSlotStatusBarField,
     supportedTypes: ["selection"],
 };
 

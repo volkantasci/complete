@@ -4,6 +4,7 @@
 .o_timesheet_kpi_leaderboard_header {
     border-radius: 8px;
     background-color: var(--o-view-background-color, #ffffff);
+    flex-shrink: 0;
 
     .o_ts_kpi_period {
         font-size: 11px;
@@ -11,27 +12,38 @@
         text-transform: uppercase;
     }
 
-    .o_ts_kpi_value {
-        font-variant-numeric: tabular-nums;
+    .o_ts_kpi_sublabel {
+        font-size: 11px;
     }
 
+    .o_ts_kpi_value,
     .o_ts_kpi_rate {
         font-variant-numeric: tabular-nums;
+        line-height: 1.1;
     }
 
     .o_ts_leaderboard_badge {
-        background-color: var(--o-gray-100, #f4f4f4);
+        color: #ffffff;
+
+        .o_ts_rank_num {
+            font-size: 12px;
+        }
+
+        .o_ts_rank_avatar {
+            object-fit: cover;
+            display: block;
+        }
 
         &.o_rank_1 {
-            border-color: #d4a017 !important;
+            background-color: #e5a50a;
         }
 
         &.o_rank_2 {
-            border-color: #9aa0a6 !important;
+            background-color: #9ea4ab;
         }
 
         &.o_rank_3 {
-            border-color: #b87333 !important;
+            background-color: #b5651d;
         }
     }
 }

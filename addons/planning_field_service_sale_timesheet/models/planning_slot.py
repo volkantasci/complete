@@ -314,6 +314,7 @@ class FieldServiceBillingSlot(models.Model):
         )
         action.update(
             {
+                "name": _("Add Products"),
                 "domain": self._get_available_product_materials_domain(),
                 "context": {
                     **self.env.context,
@@ -585,7 +586,7 @@ class FieldServiceBillingSlot(models.Model):
                     "product": line.product_id.display_name,
                     "quantity": line.product_uom_qty,
                     "price_unit": line.price_unit,
-                    "taxes": ", ".join(line.tax_id.mapped("name")),
+                    "taxes": ", ".join(line.tax_ids.mapped("name")),
                     "subtotal": line.price_subtotal,
                 }
             )

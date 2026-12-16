@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 
 from odoo import Command
 from odoo.exceptions import UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import HttpCase, TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
@@ -108,3 +108,66 @@ class TestFieldServiceSaleTimesheet(TransactionCase):
         action = slot.action_view_quotations()
         self.assertEqual(action["res_model"], "sale.order")
         self.assertIn(order.id, action["domain"][0][2])
+
+    def test_a11_billing_rows_include_tax_names(self):  # regression for F1
+        tax = self.env["account.tax"].create(
+            {
+                "name": "FSM VAT 15%",
+                "amount": 15.0,
+                "type_tax_use": "sale",
+            }
+        )
+        self.material.taxes_id = [(6, 0, [tax.id])]
+        slot = self._create_slot()
+        slot._update_fsm_catalog_quantity(self.material, 2.0)
+        slot.action_complete()
+        rows, total = slot._get_report_billing_rows()
+        self.assertTrue(rows)
+        mat_rows = [r for r in rows if self.material.name in r["product"]]
+        self.assertTrue(mat_rows)
+        self.assertIn("FSM VAT 15%", mat_rows[0]["taxes"])
+        self.assertGreater(total, 0.0)
+
+
+@tagged("post_install", "-at_install")
+class TestFieldServiceSaleTimesheetPortal(HttpCase):  # F1 portal HTML/PDF test
+    def test_a11_portal_html_and_pdf_with_taxed_materials(self):
+        self.authenticate("admin", "admin")
+        customer = self.env["res.partner"].create({"name": "Portal Tax Customer"})
+        tax = self.env["account.tax"].create(
+            {"name": "FSM Portal Tax 10%", "amount": 10.0, "type_tax_use": "sale"}
+        )
+        material = self.env["product.product"].create(
+            {
+                "name": "Condenser Relay",
+                "type": "consu",
+                "sale_ok": True,
+                "list_price": 50.0,
+                "taxes_id": [(6, 0, [tax.id])],
+            }
+        )
+        role = self.env["planning.role"].create({"name": "Portal Tech"})
+        start = datetime(2026, 12, 16, 9, 0, 0)
+        stop = start + timedelta(hours=2)
+        slot = self.env["planning.slot"].create(
+            {
+                "name": "Portal Billable Job",
+                "partner_id": customer.id,
+                "role_id": role.id,
+                "start_datetime": start,
+                "end_datetime": stop,
+                "allocated_hours": 2.0,
+                "state": "3_in_progress",
+            }
+        )
+        slot._update_fsm_catalog_quantity(material, 1.0)
+        slot.action_complete()
+        resp_html = self.url_open(f"/my/field-service/{slot.id}")
+        self.assertEqual(resp_html.status_code, 200)
+        self.assertIn("Condenser Relay", resp_html.text)
+        self.assertIn("FSM Portal Tax 10%", resp_html.text)
+        resp_pdf = self.url_open(f"/my/field-service/{slot.id}?report_type=pdf")
+        self.assertEqual(resp_pdf.status_code, 200)
+        self.assertTrue(
+            resp_pdf.content.startswith(b"%PDF-") or b"Field Service Report" in resp_pdf.content
+        )

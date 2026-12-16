@@ -191,3 +191,10 @@ class FieldServiceStockSlot(models.Model):
         if res:
             self._validate_stock()
         return res
+
+    def action_view_material(self):
+        action = super().action_view_material()
+        wh = self._get_target_warehouse_id()
+        if wh and isinstance(action.get("context"), dict):
+            action["context"]["warehouse_id"] = wh.id
+        return action

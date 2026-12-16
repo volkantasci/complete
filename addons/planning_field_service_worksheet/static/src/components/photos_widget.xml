@@ -3,16 +3,13 @@
 <templates xml:space="preserve">
     <t t-name="planning_field_service_worksheet.PhotosWidget">
         <button
+            t-if="this.isVisible"
             type="button"
-            class="oe_stat_button o_fsm_photos_button"
+            class="btn btn-secondary o_fsm_photos_button"
             t-on-click="this.openGallery"
-            t-att-disabled="this.photoCount === 0"
         >
-            <i class="oi oi-fw o_button_icon" data-icon="photo_camera" title="Photos"/>
-            <div class="o_field_widget o_stat_info">
-                <span class="o_stat_value" t-out="this.photoCount"/>
-                <span class="o_stat_text">Photos</span>
-            </div>
+            <t t-if="this.photoCount &gt; 0"><t t-out="this.photoCount"/> </t>
+            <span>Photos</span>
         </button>
         <div t-if="this.showGallery()" class="o_fsm_photos_gallery position-fixed top-0 start-0 w-100 h-100" role="dialog">
             <div class="o_fsm_photos_gallery_panel">

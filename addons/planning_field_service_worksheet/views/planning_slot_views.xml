@@ -6,12 +6,12 @@
         <field name="model" type="char">planning.slot</field>
         <field ref="planning.complete_planning_slot_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <xpath expr="//div[@name='button_box']" position="inside">
+            <xpath expr="//header/field[@name='state']" position="before">
                 <field name="photo_ids" invisible="1"/>
                 <field name="worksheet_template_id" invisible="1"/>
                 <widget name="planning_slot_photos_widget"/>
             </xpath>
-            <field position="after" name="role_id">
+            <xpath expr="//field[@name='partner_phone']" position="after">
                 <field name="worksheet_template_id" widget="worksheet_template_many2one"
                     groups="planning.group_planning_manager" readonly="not can_edit"
                     options="{'no_create': True, 'no_open': False}"
@@ -19,8 +19,8 @@
                 <field name="worksheet_template_id" widget="worksheet_template_many2one"
                     groups="!planning.group_planning_manager" readonly="1"
                     string="Worksheet"/>
-            </field>
-            <xpath expr="//notebook" position="inside">
+            </xpath>
+            <xpath expr="//notebook/page[1]" position="before">
                 <page name="worksheet" invisible="not worksheet_template_id" string="Worksheet">
                     <field name="has_studio_worksheet_fields" invisible="1"/>
                     <div class="o_fsm_worksheet_header d-flex align-items-center gap-2 mb-2" invisible="not worksheet_template_id">
@@ -78,6 +78,43 @@
         </field>
     </record>
 
+    <record model="ir.ui.view" id="planning_slot_kanban_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.slot.kanban</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning_field_service.field_service_slot_kanban_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="worksheet_template_id"/>
+            </xpath>
+            <xpath expr="//div[@name='fsm_card_role']" position="after">
+                <div class="d-flex align-items-center gap-1 small text-body" t-if="record.worksheet_template_id.raw_value">
+                    <i class="oi text-muted flex-shrink-0" data-icon="build" style="font-size: 14px;" title="Worksheet"/>
+                    <field name="worksheet_template_id"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_gantt_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.slot.gantt</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning_field_service.field_service_slot_gantt_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//gantt/field[@name='partner_id']" position="after">
+                <field invisible="1" name="worksheet_template_id"/>
+            </xpath>
+            <xpath expr="//popover/field[@name='partner_id']" position="after">
+                <field invisible="1" name="worksheet_template_id"/>
+            </xpath>
+            <xpath expr="//popover//field[@name='role_id']/parent::div" position="after">
+                <div class="d-flex align-items-center gap-1 small text-body" t-if="record.worksheet_template_id.raw_value">
+                    <i class="oi text-muted flex-shrink-0" data-icon="build" style="font-size: 14px;" title="Worksheet"/>
+                    <field name="worksheet_template_id"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
     <record model="ir.ui.view" id="planning_template_form_inherit_fsm_worksheet">
         <field name="name" type="char">field.service.worksheet.shift.template.form</field>
         <field name="model" type="char">planning.slot.template</field>
@@ -86,6 +123,17 @@
             <field position="after" name="role_id">
                 <field name="worksheet_template_id" domain="[('res_model', '=', 'planning.slot'), '|', ('company_id', '=', False), ('company_id', '=', company_id)]" options="{'no_create': True}"/>
             </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_map_inherit_fsm_worksheet">
+        <field name="name" type="char">field.service.worksheet.slot.map</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning_field_service.field_service_slot_map_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//map/field[@name='partner_id']" position="after">
+                <field name="worksheet_template_id"/>
+            </xpath>
         </field>
     </record>
 </odoo>

@@ -18,24 +18,31 @@
                     <i class="oi oi-fw o_button_icon" data-icon="request_quote" title="Quotations"/>
                     <field name="quotations_count" widget="statinfo" string="Quotations"/>
                 </button>
-                <button name="action_open_timesheets" type="object" class="oe_stat_button"
+                <button name="action_open_timesheets" type="object" class="oe_stat_button o_fsm_recorded_btn"
                     groups="hr_timesheet.group_hr_timesheet_user"
-                    invisible="intervention_effective_hours == 0">
+                    invisible="not partner_id and intervention_effective_hours == 0">
                     <i class="oi oi-fw o_button_icon" data-icon="timer" title="Recorded"/>
-                    <field name="intervention_effective_hours" widget="statinfo" string="Recorded"/>
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Recorded</span>
+                        <span class="o_stat_value">
+                            <field name="intervention_effective_hours" widget="float_time"/>
+                        </span>
+                    </div>
                 </button>
             </xpath>
-            <xpath expr="//header" position="inside">
+            <xpath expr="//header/field[@name='state']" position="before">
                 <field name="material_line_product_count" invisible="1"/>
-                <button name="action_view_material" type="object" class="btn-secondary"
-                    string="Products" groups="planning.group_field_service_allow_material"
-                    invisible="state not in ('3_in_progress', '4_completed')
-                        or material_line_product_count == 0" />
+                <button name="action_view_material" type="object" class="btn-secondary o_fsm_products_btn"
+                    groups="planning.group_field_service_allow_material"
+                    invisible="state not in ('3_in_progress', '4_completed')">
+                    <field name="material_line_product_count" nolabel="1" invisible="material_line_product_count == 0" class="me-1"/>
+                    <span>Products</span>
+                </button>
             </xpath>
-            <field position="after" name="sale_line_id">
+            <xpath expr="//field[@name='sale_line_id']/parent::div" position="after">
                 <field name="under_warranty" readonly="not can_edit"
                     groups="sales_team.group_sale_salesman"/>
-            </field>
+            </xpath>
         </field>
     </record>
 
@@ -75,6 +82,23 @@
             <field position="after" name="role_id">
                 <field name="under_warranty" optional="hide"/>
             </field>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="planning_slot_kanban_inherit_fsm_sale_timesheet">
+        <field name="name" type="char">field.service.sale.timesheet.slot.kanban</field>
+        <field name="model" type="char">planning.slot</field>
+        <field ref="planning_field_service.field_service_slot_kanban_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='role_id']" position="after">
+                <field name="sale_line_id"/>
+            </xpath>
+            <xpath expr="//div[@name='fsm_card_note']" position="before">
+                <div class="d-flex align-items-center gap-1 small text-body" t-if="record.sale_line_id.raw_value">
+                    <i class="oi text-muted flex-shrink-0" data-icon="attach_money" style="font-size: 14px;" title="Sales Order"/>
+                    <span class="text-truncate"><field name="sale_line_id"/></span>
+                </div>
+            </xpath>
         </field>
     </record>
 </odoo>

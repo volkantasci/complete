@@ -6,4 +6,85 @@
             <attribute name="t-on-click">this.backToQuotation</attribute>
         </xpath>
     </t>
+
+    <t t-name="FSMProductCatalogKanbanView" t-inherit="web.KanbanView" t-inherit-mode="primary">
+        <xpath expr="//t[@t-component='this.props.Renderer']" position="replace">
+            <div t-if="this.model.isReady()" class="o_fsm_catalog_workspace d-flex flex-column flex-md-row h-100 w-100">
+                <FSMCatalogOrderSummary
+                    t-if="this.isFSMOrder"
+                    summary="this.orderSummary"
+                    onAddSection="() => this.onAddSection()"
+                />
+                <div class="o_fsm_catalog_grid flex-grow-1 overflow-auto">
+                    <t t-component="this.props.Renderer"
+                        list="this.model.root"
+                        archInfo="this.props.archInfo"
+                        Compiler="this.props.Compiler"
+                        readonly="this.props.readonly"
+                        forceGlobalClick="this.props.forceGlobalClick"
+                        deleteRecord.bind="this.deleteRecord"
+                        openRecord.bind="this.openRecord"
+                        noContentHelp="this.props.info.noContentHelp"
+                        scrollTop.bind="this.scrollTop"
+                        canQuickCreate="this.canQuickCreate"
+                        quickCreateState="this.quickCreateState"
+                        progressBarState="this.progressBarState"
+                    />
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="FSMProductCatalog.OrderSummary">
+        <div t-if="this.isSmall" class="o_fsm_catalog_summary_mobile px-2 pt-2">
+            <button type="button" class="btn btn-light border btn-sm o_fsm_summary_toggle"
+                    t-on-click="() => this.toggleMobile()" title="Toggle Order Summary">
+                <i class="oi" data-icon="left_panel_open"/>
+            </button>
+            <div t-if="this.state.mobileOpen" class="card mt-2 p-3 o_fsm_summary_drawer">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <strong t-out="this.props.summary.order_name || 'Order'"/>
+                    <button type="button" class="btn btn-light border btn-sm" t-on-click="() => this.props.onAddSection()">Add Section</button>
+                </div>
+                <div class="d-flex flex-column gap-1 mb-2" t-if="this.props.summary.lines and this.props.summary.lines.length">
+                    <div t-foreach="this.props.summary.lines" t-as="line" t-key="line.id" class="d-flex justify-content-between small">
+                        <span class="text-truncate me-2"><t t-out="line.quantity"/> × <t t-out="line.name"/></span>
+                        <span class="text-nowrap" t-out="this.formatLineTotal(line.subtotal)"/>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between border-top pt-2 fw-semibold">
+                    <span>Total</span>
+                    <span t-out="this.totalFormatted"/>
+                </div>
+            </div>
+        </div>
+        <aside t-else="" class="o_fsm_catalog_summary border-end flex-shrink-0"
+               t-att-class="this.state.collapsed ? 'o_fsm_summary_collapsed p-2' : 'p-3'"
+               t-att-style="this.state.collapsed ? 'width: 44px;' : 'width: 240px;'">
+            <div class="d-flex justify-content-end mb-2">
+                <button type="button" class="btn btn-link btn-sm text-muted p-0 o_fsm_summary_toggle"
+                        t-on-click="() => this.toggleCollapse()" title="Toggle Order Summary">
+                    <i class="oi" t-att-data-icon="this.state.collapsed ? 'left_panel_open' : 'left_panel_close'"/>
+                </button>
+            </div>
+            <t t-if="!this.state.collapsed">
+                <div class="d-flex align-items-center justify-content-between gap-2 pb-3 border-bottom">
+                    <strong class="text-truncate" t-out="this.props.summary.order_name || 'Order'"/>
+                    <button type="button" class="btn btn-light border btn-sm text-nowrap" t-on-click="() => this.props.onAddSection()">
+                        Add Section
+                    </button>
+                </div>
+                <div class="d-flex flex-column gap-1 py-2 border-bottom" t-if="this.props.summary.lines and this.props.summary.lines.length">
+                    <div t-foreach="this.props.summary.lines" t-as="line" t-key="line.id" class="d-flex justify-content-between small">
+                        <span class="text-truncate me-2"><t t-out="line.quantity"/> × <t t-out="line.name"/></span>
+                        <span class="text-nowrap text-muted" t-out="this.formatLineTotal(line.subtotal)"/>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center py-3 border-bottom">
+                    <span class="fw-medium">Total</span>
+                    <strong t-out="this.totalFormatted"/>
+                </div>
+            </t>
+        </aside>
+    </t>
 </templates>
