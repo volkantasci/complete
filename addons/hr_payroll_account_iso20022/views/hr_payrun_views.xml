@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_payroll_payment_report_view_form_iso20022" model="ir.ui.view">
+        <field name="name">hr.payroll.payment.report.wizard.form.iso20022</field>
+        <field name="model">hr.payroll.payment.report.wizard</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payroll_payment_report_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='export_format']" position="after">
+                <field name="journal_id" invisible="export_format != 'sepa'"/>
+                <field name="payment_method_line_id" invisible="export_format != 'sepa'"/>
+                <field name="sepa_priority" widget="radio" invisible="export_format != 'sepa'"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_payrun_payslip_kanban_card_view_iso20022" model="ir.ui.view">
+        <field name="name">hr.payslip.kanban.card.iso20022</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payrun_payslip_kanban_card_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban" position="inside">
+                <field name="iso20022_uetr" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

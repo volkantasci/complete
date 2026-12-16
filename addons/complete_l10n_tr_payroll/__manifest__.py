@@ -9,8 +9,8 @@
     "website": "https://github.com/volkantasci/complete",
     "license": "AGPL-3",
     "depends": [
-        "payroll",
-        "payroll_account",
+        "hr_payroll",
+        "hr_payroll_account",
         "complete_l10n_tr_declarations",
     ],
     "data": [

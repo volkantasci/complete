@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="mock_account_move_wizard_form_view" model="ir.ui.view">
+        <field name="name">mock.account.move.wizard.form</field>
+        <field name="model">mock.account.move.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Preview of Journal Entry">
+                <group>
+                    <group>
+                        <field name="reference"/>
+                        <field name="date"/>
+                    </group>
+                    <group>
+                        <field name="journal_id" options="{'no_create': True}"/>
+                        <field name="payslip_ids" invisible="1"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="Journal Items" name="journal_items">
+                        <field name="line_ids" readonly="1">
+                            <list create="false" delete="false" editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="account_id" options="{'no_create': True}"/>
+                                <field name="account_code" optional="show"/>
+                                <field name="partner_id" optional="show"/>
+                                <field name="name"/>
+                                <field name="debit" sum="Total"/>
+                                <field name="credit" sum="Total"/>
+                                <field name="currency_id" column_invisible="1"/>
+                            </list>
+                        </field>
+                        <group class="oe_right">
+                            <field name="total_debit" widget="monetary"/>
+                            <field name="total_credit" widget="monetary"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </page>
+                </notebook>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_mock_account_move_wizard" model="ir.actions.act_window">
+        <field name="name">Preview of Journal Entry</field>
+        <field name="res_model">mock.account.move.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,19 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+from odoo import models
+
+
+class HrEmployeePayrollHelper(models.Model):
+    _inherit = "hr.employee"
+
+    def _get_payroll_bank_account(self):
+        """Return the employee salary bank account, if configured."""
+        for field_name in ("bank_account_id", "personal_bank_account_id"):
+            if field_name in self._fields:
+                account = self[field_name]
+                if account:
+                    return account
+        partner = self.address_home_id or self.work_contact_id
+        if partner:
+            return partner.bank_ids[:1]
+        return self.env["res.partner.bank"].browse()

@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo noupdate="1">
+    <!-- Seeded payroll warning: payslip whose structure lacks a salary journal -->
+    <record id="hr_payroll_warning_no_journal" model="hr.payroll.warning">
+        <field name="name">No Journal</field>
+        <field name="description">The pay structure of these payslips has no salary journal. Set a salary journal on the pay structure before validating the payslips, otherwise no journal entry can be posted.</field>
+        <field name="model_id" ref="base.model_hr_payslip"/>
+        <field name="warning_domain">[('struct_id.journal_id', '=', False)]</field>
+        <field name="sequence">10</field>
+    </record>
+</odoo>

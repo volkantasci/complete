@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_hr_payslip_form_account" model="ir.ui.view">
+        <field name="name">hr.payslip.form.account</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field invisible="1" name="move_id"/>
+                <field invisible="1" name="move_state"/>
+                <button type="object" class="oe_stat_button" icon="account_balance_wallet" name="action_open_move" invisible="not move_id">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_text">Journal Entry</span>
+                        <span class="o_stat_value small text-muted"><field name="move_state"/></span>
+                    </div>
+                </button>
+                <button type="object" class="oe_stat_button" icon="preview" name="action_preview_account_move" invisible="state != 'draft'">
+                    <div class="o_form_field o_stat_info">
+                        <span class="o_stat_text">Preview Entry</span>
+                    </div>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='account_info']" position="inside">
+                <group string="Accounting">
+                    <group>
+                        <field name="date"/>
+                        <field name="journal_id"/>
+                    </group>
+                    <group>
+                        <field name="move_id"/>
+                        <field name="move_state"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
