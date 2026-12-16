@@ -1,33 +1,33 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-import { _t } from "@web/core/l10n/translation";
-import { patch } from "@web/core/utils/patch";
-import { ListController } from "@web/views/list/list_controller";
+import { _t as translate } from "@web/core/l10n/translation";
+import { patch as patchView } from "@web/core/utils/patch";
+import { ListController as PayrollListController } from "@web/views/list/list_controller";
 
-patch(ListController.prototype, {
+patchView(PayrollListController.prototype, {
     getStaticActionMenuItems() {
-        const items = super.getStaticActionMenuItems(...arguments);
+        const actionItems = super.getStaticActionMenuItems(...arguments);
         if (this.props.resModel !== "hr.expense") {
-            return items;
+            return actionItems;
         }
-        items.reportInNextPayslip = {
+        actionItems.reportInNextPayslip = {
             isAvailable: () => Boolean(this.model?.root?.selection?.length),
             sequence: 20,
             icon: "receipt_long",
-            description: _t("Report in Next Payslip"),
+            description: translate("Report in Next Payslip"),
             callback: async () => {
-                const resIds = await this.model.root.getResIds(true);
-                if (!resIds.length) {
+                const selectedIds = await this.model.root.getResIds(true);
+                if (!selectedIds.length) {
                     return;
                 }
                 await this.orm.call(
                     "hr.expense",
                     "action_report_in_next_payslip",
-                    [resIds]
+                    [selectedIds]
                 );
                 await this.model.root.load();
             },
         };
-        return items;
+        return actionItems;
     },
 });

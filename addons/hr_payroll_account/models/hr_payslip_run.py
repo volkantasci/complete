@@ -6,38 +6,46 @@ from odoo import fields, models
 class HrPayslipRunAccount(models.Model):
     _inherit = "hr.payslip.run"
 
-    move_id = fields.Many2one(
-        comodel_name="account.move",
-        string="Journal Entry",
-        readonly=True,
-        copy=False,
-        index=True,
+    move_id = (
+        fields.Many2one(
+            comodel_name="account.move",
+            string="Journal Entry",
+            readonly=True,
+            copy=False,
+            index=True,
+        )
     )
-    move_state = fields.Selection(
-        related="move_id.state",
-        string="Entry Status",
+    move_state = (
+        fields.Selection(
+            related="move_id.state",
+            string="Entry Status",
+        )
     )
-    batch_payroll_move_lines = fields.Boolean(
-        related="company_id.batch_payroll_move_lines",
-        string="Batch Payroll Journal Items",
+    batch_payroll_move_lines = (
+        fields.Boolean(
+            related="company_id.batch_payroll_move_lines",
+            string="Batch Payroll Journal Items",
+        )
     )
 
     def action_validate(self):
-        res = super().action_validate()
-        # Batch mode posts one consolidated journal entry for the whole run.
+        outcome = super().action_validate()
+        # Batch mode creates one consolidated entry for the whole run.
         for run in self:
             if run.move_id or not run.company_id.batch_payroll_move_lines:
                 continue
-            slips = run.slip_ids.filtered(
+            done_slips = run.slip_ids.filtered(
                 lambda slip: slip.state in ("validated", "paid")
             )
-            if not slips:
+            if not done_slips:
                 continue
-            vals = slips._get_account_move_vals(name=run.name or None)
-            move = self.env["account.move"].create(vals)
+            move_values = done_slips._get_account_move_vals(
+                name=run.name or None
+            )
+            move = self.env["account.move"].create(move_values)
             run.move_id = move.id
-            slips.write({"move_id": move.id})
-        return res
+            done_slips.write({"move_id": move.id})
+        return outcome
 
     def action_open_move(self):
         self.ensure_one()

@@ -1,13 +1,17 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_payroll_structure_view_form_account" model="ir.ui.view">
-        <field name="name">hr.payroll.structure.form.account</field>
-        <field name="model">hr.payroll.structure</field>
-        <field name="inherit_id" ref="hr_payroll.hr_payroll_structure_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='schedule_pay']" position="after">
-                <field name="journal_id" options="{'no_create': True}"/>
+    <record model="ir.ui.view" id="hr_payroll_structure_view_form_account">
+        <field
+            name="name">hr.payroll.structure.form.account</field>
+        <field
+            name="model">hr.payroll.structure</field>
+        <field ref="hr_payroll.hr_payroll_structure_view_form" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="after" expr="//field[@name='schedule_pay']">
+                <field options="{'no_create': True}" name="journal_id"/>
             </xpath>
         </field>
     </record>

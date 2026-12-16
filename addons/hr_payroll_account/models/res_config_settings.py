@@ -6,10 +6,12 @@ from odoo import fields, models
 class ResConfigSettingsPayroll(models.TransientModel):
     _inherit = "res.config.settings"
 
-    batch_payroll_move_lines = fields.Boolean(
-        string="Anonymize Journal Entries",
-        related="company_id.batch_payroll_move_lines",
-        readonly=False,
-        help="Post one consolidated journal entry per pay run instead of "
-        "one entry per payslip.",
+    batch_payroll_move_lines = (
+        fields.Boolean(
+            string="Anonymize Journal Entries",
+            related="company_id.batch_payroll_move_lines",
+            readonly=False,
+            help="Consolidate a whole pay run into one journal entry rather "
+            "than posting each payslip separately.",
+        )
     )

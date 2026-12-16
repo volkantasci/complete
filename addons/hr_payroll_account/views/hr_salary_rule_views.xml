@@ -1,28 +1,39 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_salary_rule_view_form_account" model="ir.ui.view">
-        <field name="name">hr.salary.rule.form.account</field>
-        <field name="model">hr.salary.rule</field>
-        <field name="inherit_id" ref="hr_payroll.hr_salary_rule_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//notebook" position="inside">
-                <page string="Accounting" name="accounting">
+    <record model="ir.ui.view" id="hr_salary_rule_view_form_account">
+        <field
+            name="name">hr.salary.rule.form.account</field>
+        <field
+            name="model">hr.salary.rule</field>
+        <field ref="hr_payroll.hr_salary_rule_view_form" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="inside" expr="//notebook">
+                <page name="accounting" string="Accounting">
                     <group>
                         <group string="Accounts">
                             <field name="account_debit"/>
-                            <field name="account_credit"/>
-                            <field name="analytic_distribution" widget="analytic_distribution"/>
+                            <field
+                                name="account_credit"/>
+                            <field invisible="1" name="analytic_precision"/>
+                            <field widget="analytic_distribution"
+                                   name="analytic_distribution"/>
                         </group>
                         <group string="Journal Entries">
-                            <field name="not_computed_in_net"/>
-                            <field name="split_move_lines"/>
-                            <field name="employee_move_line"/>
-                            <field name="batch_payroll_move_lines"/>
+                            <field
+                                name="not_computed_in_net"/>
+                            <field
+                                name="split_move_lines"/>
+                            <field
+                                name="employee_move_line"/>
+                            <field
+                                name="batch_payroll_move_lines"/>
                         </group>
                         <group string="Account Tags">
-                            <field name="debit_tag_ids" widget="many2many_tags"/>
-                            <field name="credit_tag_ids" widget="many2many_tags"/>
+                            <field widget="many2many_tags" name="debit_tag_ids"/>
+                            <field widget="many2many_tags" name="credit_tag_ids"/>
                         </group>
                     </group>
                 </page>
