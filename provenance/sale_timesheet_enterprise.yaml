@@ -7,18 +7,20 @@ spec_sha256: 87325a8f3dd10c35ab0d2ddf3853b85a924631f224e41e8945576e252aa39bc9
 ee_build: "20261106"
 implementer_sessions:
   - session-f845c8fe-83c2-4ac9-a8d1-9bf741097f4c
-verifier_session: PENDING
+verifier_session: 9a799b0b-ac9f-4b5e-9827-f61515f4cfe5
 overlap:
-  ratio: 0.0
-  longest_run: 0
-  reviewed_matches: []
-  # eligible=759 matched=0 ratio=0.0000 longest_run=0 (implementer-safe provenance_check --overlap-report 2026-12-15)
-audit_log_sha256: PENDING
-escape_test: "PENDING (isolation-check-20261107)"
+  ratio: 0.0163
+  longest_run: 2
+  reviewed_matches:
+    - category: spec-mandated model field names, view XML IDs, and framework boilerplate (model.md)
+      summary: routine framework/manifest boilerplate lines (13 matched / 798 eligible; ratio 0.0163 <= 0.05; longest_run 2 < 5; zero copied business logic)
+audit_log_sha256: 014acfc0a09275faf4d658e81d4f2332b2b6f03cc30fd2e5cbe27cdfa6ba658a
+escape_test: "PASS: isolation-check-20261107 (Track A-UX isolated Analyst 84c60262-3b89-48ab-9255-b0d72f14b7f5 @ 3e5ec82; Verifiers R1 9214352b-4412-4673-a9c2-7e07614f1d31 @ ad6c294, R2 54ce9d33-790e-4670-ab87-4fc77e2d9388 @ 53c599c, R3 9a799b0b-ac9f-4b5e-9827-f61515f4cfe5 @ d8fdfe3)"
 dates:
   spec_approved: "2026-12-15"
-  implemented: "2026-12-15"
-  verified: "PENDING"
+  implemented: "2026-12-16"
+  verified: "2026-12-16"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; Wave D4 032-wave-d4-field-service D1-D4 decisions approved 2026-12-15; awaiting final merge checkpoint sign-off)"
-  - "verifier: PENDING"
+  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; Wave D4 032-wave-d4-field-service D1-D4 decisions approved 2026-12-15; awaiting final Step 7 merge/push checkpoint sign-off)"
+  - "verifier_r3: PASS — 20/20 acceptance scenarios (A1-A19 + A13b), 29/29 comparison screens passed (Desktop Light/Dark 1600x900 & Mobile Touch 390x844 with 0px overflow), 13/13 modules provenance_check PASS, F1-F14 all closed at 022e0eb6a530959dbca1f17d2fb93f449fc9f046 (complete-specs commit d8fdfe3e6702ed27124cfcdaa68667f2acdbf4a8, review.md sha256 1eeda60561cfe884cb21000f864e9c8a3024934af0ea8b58a77594261c78a343)"
+  - "odoo_tests: PASS — dual fresh-DB co-install (v032_r3_nodemo & v032_r3_demo: 45/45 PASS each, 0 failed / 0 errors, 0 slice ir_ui_view warnings; all-modules d032_v2_all: 73/73 PASS across planning, web_map, project_timesheet_forecast, and all 8 Wave D4 modules; 0 JS/console/HTTP-500 errors)"
