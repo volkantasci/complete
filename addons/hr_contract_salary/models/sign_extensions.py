@@ -1,17 +1,18 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models
+from odoo import fields as odoo_fields
+from odoo import models as odoo_models
 
 
-class SignTemplate(models.Model):
+class OfferSignTemplateExtension(odoo_models.Model):
     _inherit = "sign.template"
 
-    salary_offer_count = fields.Integer(
-        string="Salary Offers",
+    salary_offer_count = odoo_fields.Integer(
+        string='Salary Offers',
         compute="_compute_salary_usage_counts",
     )
-    contract_template_count = fields.Integer(
-        string="Contract Templates",
+    contract_template_count = odoo_fields.Integer(
+        string='Contract Templates',
         compute="_compute_salary_usage_counts",
     )
 
@@ -27,27 +28,27 @@ class SignTemplate(models.Model):
             )
 
 
-class SignItem(models.Model):
+class OfferSignItemExtension(odoo_models.Model):
     _inherit = "sign.item"
 
-    salary_package_benefit_id = fields.Many2one(
+    salary_package_benefit_id = odoo_fields.Many2one(
         "hr.contract.salary.benefit",
-        string="Salary Benefit",
+        string='Salary Benefit',
         ondelete="set null",
     )
-    salary_package_personal_info_id = fields.Many2one(
+    salary_package_personal_info_id = odoo_fields.Many2one(
         "hr.contract.salary.personal.info",
-        string="Personal Info Field",
+        string='Personal Info Field',
         ondelete="set null",
     )
 
 
-class SignRequest(models.Model):
+class OfferSignRequestExtension(odoo_models.Model):
     _inherit = "sign.request"
 
-    salary_offer_id = fields.Many2one(
+    salary_offer_id = odoo_fields.Many2one(
         "hr.contract.salary.offer",
-        string="Salary Offer",
+        string='Salary Offer',
         index=True,
         copy=False,
     )
@@ -60,29 +61,29 @@ class SignRequest(models.Model):
         return result
 
 
-class SignRequestItem(models.Model):
+class OfferSignRequestItemExtension(odoo_models.Model):
     _inherit = "sign.request.item"
 
-    salary_offer_id = fields.Many2one(
+    salary_offer_id = odoo_fields.Many2one(
         related="sign_request_id.salary_offer_id",
-        string="Salary Offer",
+        string='Salary Offer',
         readonly=True,
     )
 
 
-class HrContractSignDocumentWizard(models.TransientModel):
+class OfferSignDocumentWizard(odoo_models.TransientModel):
     _inherit = "hr.contract.sign.document.wizard"
 
-    salary_offer_id = fields.Many2one(
+    salary_offer_id = odoo_fields.Many2one(
         "hr.contract.salary.offer",
-        string="Salary Offer",
+        string='Salary Offer',
     )
 
     def validate_signature(self):
         result = super().validate_signature()
         offer = self.salary_offer_id
         if offer:
-            if isinstance(result, models.BaseModel):
+            if isinstance(result, odoo_models.BaseModel):
                 result.sudo().write({"salary_offer_id": offer.id})
             if not isinstance(result, dict):
                 offer._sync_state_from_sign_requests()

@@ -1,44 +1,44 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="fleet_vehicle_model_view_form_hr_payroll_fleet" model="ir.ui.view">
-        <field name="name">fleet.vehicle.model.view.form.payroll</field>
-        <field name="model">fleet.vehicle.model</field>
-        <field name="inherit_id" ref="fleet.fleet_vehicle_model_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//sheet" position="inside">
-                <group string="Salary" name="salary_group">
+    <record id='fleet_vehicle_model_view_form_hr_payroll_fleet' model='ir.ui.view'>
+        <field name='name'>fleet.vehicle.model.view.form.payroll</field>
+        <field name='model'>fleet.vehicle.model</field>
+        <field name='inherit_id' ref='fleet.fleet_vehicle_model_view_form'/>
+        <field name='arch' type='xml'>
+            <xpath expr='//sheet' position='inside'>
+                <group string='Salary' name='salary_group'>
                     <group>
-                        <field name="can_be_requested"/>
+                        <field name='can_be_requested'/>
                     </group>
                     <group>
-                        <field name="default_car_value"/>
+                        <field name='default_car_value'/>
                     </group>
                 </group>
             </xpath>
         </field>
     </record>
 
-    <record id="fleet_vehicle_model_view_tree_hr_payroll_fleet" model="ir.ui.view">
-        <field name="name">fleet.vehicle.model.view.tree.payroll</field>
-        <field name="model">fleet.vehicle.model</field>
-        <field name="inherit_id" ref="fleet.fleet_vehicle_model_view_tree"/>
-        <field name="arch" type="xml">
-            <xpath expr="//list" position="inside">
-                <field name="can_be_requested" optional="show"/>
-                <field name="default_car_value" optional="show"/>
+    <record id='fleet_vehicle_model_view_tree_hr_payroll_fleet' model='ir.ui.view'>
+        <field name='name'>fleet.vehicle.model.view.tree.payroll</field>
+        <field name='model'>fleet.vehicle.model</field>
+        <field name='inherit_id' ref='fleet.fleet_vehicle_model_view_tree'/>
+        <field name='arch' type='xml'>
+            <xpath expr='//list' position='inside'>
+                <field name='can_be_requested' optional='show'/>
+                <field name='default_car_value' optional='show'/>
             </xpath>
         </field>
     </record>
 
-    <record id="fleet_vehicle_model_view_search_hr_payroll_fleet" model="ir.ui.view">
-        <field name="name">fleet.vehicle.model.view.search.payroll</field>
-        <field name="model">fleet.vehicle.model</field>
-        <field name="inherit_id" ref="fleet.fleet_vehicle_model_view_search"/>
-        <field name="arch" type="xml">
-            <xpath expr="//search" position="inside">
-                <filter string="Can be requested" name="filter_can_be_requested"
-                        domain="[('can_be_requested', '=', True)]"/>
+    <record id='fleet_vehicle_model_view_search_hr_payroll_fleet' model='ir.ui.view'>
+        <field name='name'>fleet.vehicle.model.view.search.payroll</field>
+        <field name='model'>fleet.vehicle.model</field>
+        <field name='inherit_id' ref='fleet.fleet_vehicle_model_view_search'/>
+        <field name='arch' type='xml'>
+            <xpath expr='//search' position='inside'>
+                <filter string='Can be requested' name='filter_can_be_requested'
+                        domain='[(&apos;can_be_requested&apos;, &apos;=&apos;, True)]'/>
             </xpath>
         </field>
     </record>

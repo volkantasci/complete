@@ -13,11 +13,15 @@ def _documents_hr_payroll_post_init(env) -> None:
         .with_context(active_test=False)
         .search([])
     )
-    folderless = employees.filtered(lambda emp: not emp.hr_employee_folder_id)
+    folderless = employees.filtered(
+        lambda emp: not emp.hr_employee_folder_id
+    )
     if folderless:
         folderless._generate_employee_documents_folders()
     employees._ensure_payroll_subfolders()
     for company in companies:
         company._grant_payroll_folder_edit_rights(
-            employees.filtered(lambda emp, company=company: emp.company_id == company)
+            employees.filtered(
+                lambda emp, company=company: emp.company_id == company
+            )
         )

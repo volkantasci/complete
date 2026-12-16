@@ -2,18 +2,21 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 from datetime import datetime, time
 
-from odoo import fields
+from odoo import fields as odoo_fields
 from odoo.exceptions import UserError
 from odoo.tests.common import TransactionCase, tagged
 
 
-@tagged('post_install', '-at_install')
-class TestHrPayrollAttendance(TransactionCase):
+@tagged("post_install", "-at_install")
+class AttendancePayrollCase(TransactionCase):
     def setUp(self):
         super().setUp()
-        self.today = fields.Date.context_today(self)
-        self.employee = self.env['hr.employee'].create(
-            {"name": "Attendance Bridge Employee", "attendance_based": True}
+        self.today = odoo_fields.Date.context_today(self)
+        self.employee = self.env["hr.employee"].create(
+            {
+                "name": "Attendance Bridge Employee",
+                "attendance_based": True,
+            }
         )
 
     def _make_attendance(self, check_out=True):
@@ -54,7 +57,9 @@ class TestHrPayrollAttendance(TransactionCase):
             }
         )
         # Without linked versions or payslips the helper returns no warnings.
-        warnings = run._get_unapproved_attendance_warnings(versions=None)
+        warnings = run._get_unapproved_attendance_warnings(
+            versions=None
+        )
         self.assertEqual(warnings, [])
 
     def test_attendance_discrepancies_warning_seeded(self):

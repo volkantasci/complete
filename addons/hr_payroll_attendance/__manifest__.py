@@ -10,7 +10,11 @@
     ),
     "author": "Complete contributors",
     "license": "AGPL-3",
-    "depends": ["hr_attendance_gantt", "hr_holidays_attendance", "hr_payroll"],
+    "depends": [
+        "hr_attendance_gantt",
+        "hr_holidays_attendance",
+        "hr_payroll",
+    ],
     "data": [
         "data/hr_payroll_attendance_data.xml",
         "views/hr_payroll_attendance_views.xml",

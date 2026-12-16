@@ -1,30 +1,37 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, fields, models
+from odoo import (
+    api as odoo_api,
+)
+from odoo import (
+    fields as odoo_fields,
+)
+from odoo import (
+    models as odoo_models,
+)
 from odoo.exceptions import UserError
 
 _PAYROLL_GROUPS = "hr_payroll.group_hr_payroll_user"
 
 
-class HrAttendance(models.Model):
+class AttendancePayrollBridge(odoo_models.Model):
     _inherit = "hr.attendance"
 
-    category_options_ids = fields.Many2many(
+    category_options_ids = odoo_fields.Many2many(
         "hr.salary.rule.category",
-        string="Payroll Options",
+        string='Payroll Options',
         groups=_PAYROLL_GROUPS,
-        help=
-            "Premium pay categories applied to this attendance when computing payslips.",
+        help='Premium pay categories applied to this attendance when computing payslips.',
     )
-    payslip_id = fields.Many2one(
+    payslip_id = odoo_fields.Many2one(
         "hr.payslip",
-        string="Payslip",
+        string='Payslip',
         compute="_compute_payslip_id",
         store=True,
         groups=_PAYROLL_GROUPS,
     )
 
-    @api.depends("employee_id", "check_in", "check_out")
+    @odoo_api.depends("employee_id", "check_in", "check_out")
     def _compute_payslip_id(self):
         payslip_sudo = self.env["hr.payslip"].sudo()
         for attendance in self:
@@ -36,7 +43,14 @@ class HrAttendance(models.Model):
                 [
                     ("employee_id", "=", employee.id),
                     ("state", "in", ("validated", "paid")),
-                    ("date_from", "<=", (attendance.check_out or attendance.check_in).date()),
+                    (
+                        "date_from",
+                        "<=",
+                        (
+                            attendance.check_out
+                            or attendance.check_in
+                        ).date(),
+                    ),
                     ("date_to", ">=", attendance.check_in.date()),
                 ],
                 limit=1,
@@ -47,11 +61,13 @@ class HrAttendance(models.Model):
         self.ensure_one()
         if not self.payslip_id:
             raise UserError(
-                self.env._("No validated payslip covers this attendance period.")
+                self.env._(
+                    'No validated payslip covers this attendance period.'
+                )
             )
         return {
             "type": "ir.actions.act_window",
-            "name": self.env._("Payslip"),
+            "name": self.env._('Payslip'),
             "res_model": "hr.payslip",
             "view_mode": "form",
             "res_id": self.payslip_id.id,

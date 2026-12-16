@@ -10,7 +10,13 @@
     ),
     "author": "Complete contributors",
     "license": "AGPL-3",
-    "depends": ["hr_sign", "http_routing", "hr_recruitment", "sign", "hr_payroll"],
+    "depends": [
+        "hr_sign",
+        "http_routing",
+        "hr_recruitment",
+        "sign",
+        "hr_payroll",
+    ],
     "data": [
         "security/ir.access.csv",
         "data/hr_contract_salary_data.xml",

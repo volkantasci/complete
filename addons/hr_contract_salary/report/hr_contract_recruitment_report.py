@@ -1,6 +1,14 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import fields, models, tools
+from odoo import (
+    fields as odoo_fields,
+)
+from odoo import (
+    models as odoo_models,
+)
+from odoo import (
+    tools as odoo_tools,
+)
 
 _OFFER_STATES = [
     ("open", "In Progress"),
@@ -12,47 +20,53 @@ _OFFER_STATES = [
 ]
 
 
-class HrContractRecruitmentReport(models.Model):
+class OfferAnalysisReport(odoo_models.Model):
     _name = "hr.contract.recruitment.report"
     _description = "Salary Offer Analysis"
     _auto = False
     _order = "offer_create_date desc, id desc"
 
-    offer_id = fields.Many2one(
+    offer_id = odoo_fields.Many2one(
         "hr.contract.salary.offer",
-        string="Salary Offer",
+        string='Salary Offer',
         readonly=True,
     )
-    applicant_id = fields.Many2one(
+    applicant_id = odoo_fields.Many2one(
         "hr.applicant",
-        string="Applicant",
+        string='Applicant',
         readonly=True,
     )
-    job_id = fields.Many2one(
+    job_id = odoo_fields.Many2one(
         "hr.job",
-        string="Job",
+        string='Job',
         readonly=True,
     )
-    company_id = fields.Many2one(
+    company_id = odoo_fields.Many2one(
         "res.company",
-        string="Company",
+        string='Company',
         readonly=True,
     )
-    offer_state = fields.Selection(
+    offer_state = odoo_fields.Selection(
         selection=_OFFER_STATES,
-        string="Offer Status",
+        string='Offer Status',
         readonly=True,
     )
-    offer_create_date = fields.Datetime(
-        string="Offer Date",
+    offer_create_date = odoo_fields.Datetime(
+        string='Offer Date',
         readonly=True,
     )
-    in_progress = fields.Integer(string="In Progress", readonly=True)
-    partially_signed = fields.Integer(string="Partially Signed", readonly=True)
-    fully_signed = fields.Integer(string="Fully Signed", readonly=True)
-    refused = fields.Integer(string="Refused", readonly=True)
-    expired = fields.Integer(string="Expired", readonly=True)
-    cancelled = fields.Integer(string="Cancelled", readonly=True)
+    in_progress = odoo_fields.Integer(
+        string='In Progress', readonly=True
+    )
+    partially_signed = odoo_fields.Integer(
+        string='Partially Signed', readonly=True
+    )
+    fully_signed = odoo_fields.Integer(
+        string='Fully Signed', readonly=True
+    )
+    refused = odoo_fields.Integer(string='Refused', readonly=True)
+    expired = odoo_fields.Integer(string='Expired', readonly=True)
+    cancelled = odoo_fields.Integer(string='Cancelled', readonly=True)
 
     def _select(self):
         return """
@@ -73,7 +87,7 @@ class HrContractRecruitmentReport(models.Model):
         """
 
     def init(self):
-        tools.drop_view_if_exists(self.env.cr, self._table)
+        odoo_tools.drop_view_if_exists(self.env.cr, self._table)
         self.env.cr.execute(
             f"""
             CREATE OR REPLACE VIEW {self._table} AS (

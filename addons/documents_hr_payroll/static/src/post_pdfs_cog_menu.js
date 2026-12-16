@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 /** @odoo-module */
 
-import { Component, proxy, t, useProps } from "@odoo/owl";
+import { Component, proxy, t, useProps } from '@odoo/owl';
 
 export class PostPdfsCogMenu extends Component {
-    static template = "documents_hr_payroll.PostPdfsCogMenu";
+    static template = 'documents_hr_payroll.PostPdfsCogMenu';
 
     props = useProps({
         declarations: t.array(t.any()),

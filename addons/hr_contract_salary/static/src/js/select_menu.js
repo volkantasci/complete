@@ -17,13 +17,13 @@ export class HrContractSalarySelectMenu {
             }
         };
         if (this.select) {
-            this.select.classList.add("o_hr_contract_salary_select");
-            this.select.addEventListener("change", this._listener);
+            this.select.classList.add('o_hr_contract_salary_select');
+            this.select.addEventListener('change', this._listener);
         }
     }
 
     get value() {
-        return this.select ? this.select.value : "";
+        return this.select ? this.select.value : '';
     }
 
     set value(nextValue) {
@@ -34,7 +34,7 @@ export class HrContractSalarySelectMenu {
 
     destroy() {
         if (this.select && this._listener) {
-            this.select.removeEventListener("change", this._listener);
+            this.select.removeEventListener('change', this._listener);
         }
     }
 }

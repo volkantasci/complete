@@ -2,14 +2,19 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import json
 
-from odoo import http
+from odoo import http as odoo_http
 from odoo.exceptions import ValidationError
 from odoo.http import request
 
 
-class SalaryPackageController(http.Controller):
+class OfferPortalController(odoo_http.Controller):
     def _get_offer(self, offer_id, token=None):
-        offer = request.env["hr.contract.salary.offer"].sudo().browse(offer_id).exists()
+        offer = (
+            request.env["hr.contract.salary.offer"]
+            .sudo()
+            .browse(offer_id)
+            .exists()
+        )
         if not offer:
             raise request.not_found()
         offer._check_access_token(token)
@@ -28,11 +33,13 @@ class SalaryPackageController(http.Controller):
                     "hr.contract.salary.offer.refusal.reason"
                 ]
                 .sudo()
-                .search([("active", "=", True)], order="sequence, id"),
+                .search(
+                    [("active", "=", True)], order="sequence, id"
+                ),
             },
         )
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/simulation/offer/<int:offer_id>",
         type="http",
         auth="public",
@@ -43,15 +50,22 @@ class SalaryPackageController(http.Controller):
         offer = self._get_offer(offer_id, token)
         return self._render_portal(offer)
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/simulation/version/<int:version_id>",
         type="http",
         auth="public",
         website=True,
         sitemap=False,
     )
-    def salary_package_version(self, version_id, token=None, **kwargs):
-        version = request.env["hr.version"].sudo().browse(version_id).exists()
+    def salary_package_version(
+        self, version_id, token=None, **kwargs
+    ):
+        version = (
+            request.env["hr.version"]
+            .sudo()
+            .browse(version_id)
+            .exists()
+        )
         if not version:
             raise request.not_found()
         offer = (
@@ -59,7 +73,9 @@ class SalaryPackageController(http.Controller):
             or version.originated_offer_id
             or request.env["hr.contract.salary.offer"]
             .sudo()
-            .search([("employee_version_id", "=", version.id)], limit=1)
+            .search(
+                [("employee_version_id", "=", version.id)], limit=1
+            )
         )
         if not offer or not token or token != offer.access_token:
             raise request.not_found()
@@ -67,15 +83,22 @@ class SalaryPackageController(http.Controller):
             f"/salary_package/simulation/offer/{offer.id}?token={offer.access_token}"
         )
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/thank_you/<int:offer_id>",
         type="http",
         auth="public",
         website=True,
         sitemap=False,
     )
-    def salary_package_thank_you(self, offer_id, token=None, **kwargs):
-        offer = request.env["hr.contract.salary.offer"].sudo().browse(offer_id).exists()
+    def salary_package_thank_you(
+        self, offer_id, token=None, **kwargs
+    ):
+        offer = (
+            request.env["hr.contract.salary.offer"]
+            .sudo()
+            .browse(offer_id)
+            .exists()
+        )
         if not offer or not token or token != offer.access_token:
             raise request.not_found()
         return request.render(
@@ -86,14 +109,16 @@ class SalaryPackageController(http.Controller):
             },
         )
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/update_salary",
         type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,
     )
-    def salary_package_update_salary(self, offer_id=None, token=None, values=None, **kwargs):
+    def salary_package_update_salary(
+        self, offer_id=None, token=None, values=None, **kwargs
+    ):
         offer = self._get_offer(offer_id, token)
         values = values or {}
         return {
@@ -101,19 +126,21 @@ class SalaryPackageController(http.Controller):
             "currency_symbol": offer.currency_id.symbol or "",
         }
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/onchange_benefit",
         type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,
     )
-    def salary_package_onchange_benefit(self, offer_id=None, token=None, payload=None, **kwargs):
+    def salary_package_onchange_benefit(
+        self, offer_id=None, token=None, payload=None, **kwargs
+    ):
         offer = self._get_offer(offer_id, token)
         payload = payload or {}
         return offer._onchange_benefit(payload)
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/onchange_personal_info",
         type="jsonrpc",
         auth="public",
@@ -127,22 +154,27 @@ class SalaryPackageController(http.Controller):
         payload = payload or {}
         return offer._onchange_personal_info(payload)
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/submit",
         type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,
     )
-    def salary_package_submit(self, offer_id=None, token=None, payload=None, **kwargs):
+    def salary_package_submit(
+        self, offer_id=None, token=None, payload=None, **kwargs
+    ):
         offer = self._get_offer(offer_id, token)
         payload = payload or {}
         try:
             return offer._submit_salary_package(payload)
         except ValidationError as error:
-            return {"success": False, "error": str(error.args[0] if error.args else error)}
+            return {
+                "success": False,
+                "error": str(error.args[0] if error.args else error),
+            }
 
-    @http.route(
+    @odoo_http.route(
         "/salary_package/post_feedback",
         type="jsonrpc",
         auth="public",

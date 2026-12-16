@@ -1,12 +1,12 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="documents_hr_payroll.DocumentsEmployeeDeclarationList">
-        <div class="o_documents_hr_payroll_declaration_list">
-            <div t-if="this.state.loading" class="text-center p-3">
-                <i class="oi" data-icon="progress_activity"/>
+<templates xml:space='preserve'>
+    <t t-name='documents_hr_payroll.DocumentsEmployeeDeclarationList'>
+        <div class='o_documents_hr_payroll_declaration_list'>
+            <div t-if='this.state.loading' class='text-center p-3'>
+                <i class='oi' data-icon='progress_activity'/>
             </div>
-            <table t-else="" class="table table-sm align-middle">
+            <table t-else='' class='table table-sm align-middle'>
                 <thead>
                     <tr>
                         <th>Employee</th>
@@ -17,21 +17,21 @@
                     </tr>
                 </thead>
                 <tbody>
-                    <tr t-foreach="this.state.rows" t-as="declaration" t-key="declaration.id">
-                        <td t-out="declaration.employee_name || ''"/>
-                        <td t-out="declaration.year || ''"/>
-                        <td t-out="declaration.state || ''"/>
-                        <td t-out="declaration.documents_count || 0"/>
-                        <td class="text-end">
-                            <button type="button" class="btn btn-link p-1"
-                                    t-on-click="() => this.seeDocuments(declaration)"
-                                    title="See documents">
-                                <i class="oi" data-icon="folder"/>
+                    <tr t-foreach='this.state.rows' t-as='declaration' t-key='declaration.id'>
+                        <td t-out='declaration.employee_name || &apos;&apos;'/>
+                        <td t-out='declaration.year || &apos;&apos;'/>
+                        <td t-out='declaration.state || &apos;&apos;'/>
+                        <td t-out='declaration.documents_count || 0'/>
+                        <td class='text-end'>
+                            <button type='button' class='btn btn-link p-1'
+                                    t-on-click='() => this.seeDocuments(declaration)'
+                                    title='See documents'>
+                                <i class='oi' data-icon='folder'/>
                             </button>
-                            <button type="button" class="btn btn-link p-1"
-                                    t-on-click="() => this.postDeclaration(declaration)"
-                                    title="Post PDF to Documents">
-                                <i class="oi" data-icon="article"/>
+                            <button type='button' class='btn btn-link p-1'
+                                    t-on-click='() => this.postDeclaration(declaration)'
+                                    title='Post PDF to Documents'>
+                                <i class='oi' data-icon='article'/>
                             </button>
                         </td>
                     </tr>
