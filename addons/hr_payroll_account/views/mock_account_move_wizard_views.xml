@@ -1,10 +1,14 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="mock_account_move_wizard_form_view" model="ir.ui.view">
-        <field name="name">mock.account.move.wizard.form</field>
-        <field name="model">mock.account.move.wizard</field>
-        <field name="arch" type="xml">
+    <record model="ir.ui.view" id="mock_account_move_wizard_form_view">
+        <field
+            name="name">mock.account.move.wizard.form</field>
+        <field
+            name="model">mock.account.move.wizard</field>
+        <field
+            type="xml"
+            name="arch">
             <form string="Preview of Journal Entry">
                 <group>
                     <group>
@@ -12,28 +16,31 @@
                         <field name="date"/>
                     </group>
                     <group>
-                        <field name="journal_id" options="{'no_create': True}"/>
-                        <field name="payslip_ids" invisible="1"/>
+                        <field options="{'no_create': True}" name="journal_id"/>
+                        <field invisible="1" name="payslip_ids"/>
                     </group>
                 </group>
                 <notebook>
-                    <page string="Journal Items" name="journal_items">
+                    <page name="journal_items" string="Journal Items">
                         <field name="line_ids" readonly="1">
-                            <list create="false" delete="false" editable="bottom">
-                                <field name="sequence" widget="handle"/>
-                                <field name="account_id" options="{'no_create': True}"/>
-                                <field name="account_code" optional="show"/>
-                                <field name="partner_id" optional="show"/>
+                            <list
+                                create="false"
+                                delete="false"
+                                editable="bottom">
+                                <field widget="handle" name="sequence"/>
+                                <field options="{'no_create': True}" name="account_id"/>
+                                <field optional="show" name="account_code"/>
+                                <field optional="show" name="partner_id"/>
                                 <field name="name"/>
-                                <field name="debit" sum="Total"/>
-                                <field name="credit" sum="Total"/>
-                                <field name="currency_id" column_invisible="1"/>
+                                <field sum="Total" name="debit"/>
+                                <field sum="Total" name="credit"/>
+                                <field column_invisible="1" name="currency_id"/>
                             </list>
                         </field>
                         <group class="oe_right">
-                            <field name="total_debit" widget="monetary"/>
-                            <field name="total_credit" widget="monetary"/>
-                            <field name="currency_id" invisible="1"/>
+                            <field widget="monetary" name="total_debit"/>
+                            <field widget="monetary" name="total_credit"/>
+                            <field invisible="1" name="currency_id"/>
                         </group>
                     </page>
                 </notebook>
@@ -44,10 +51,14 @@
         </field>
     </record>
 
-    <record id="action_mock_account_move_wizard" model="ir.actions.act_window">
-        <field name="name">Preview of Journal Entry</field>
-        <field name="res_model">mock.account.move.wizard</field>
-        <field name="view_mode">form</field>
-        <field name="target">new</field>
+    <record model="ir.actions.act_window" id="action_mock_account_move_wizard">
+        <field
+            name="name">Preview of Journal Entry</field>
+        <field
+            name="res_model">mock.account.move.wizard</field>
+        <field
+            name="view_mode">form</field>
+        <field
+            name="target">new</field>
     </record>
 </odoo>

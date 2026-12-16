@@ -1,17 +1,21 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="view_account_payment_register_form_payslip" model="ir.ui.view">
-        <field name="name">account.payment.register.form.payslip</field>
-        <field name="model">account.payment.register</field>
-        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//div[@role='alert'][1]" position="before">
-                <field name="is_already_paid_through_a_payslip" invisible="1"/>
-                <div role="alert" class="alert alert-warning mb-2"
-                    invisible="not is_already_paid_through_a_payslip">
-                    This bill is already reimbursed through a payslip. Paying
-                    it separately here would reimburse the employee twice.
+    <record model="ir.ui.view" id="view_account_payment_register_form_payslip">
+        <field
+            name="name">account.payment.register.form.payslip</field>
+        <field
+            name="model">account.payment.register</field>
+        <field ref="account.view_account_payment_register_form" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="before" expr="//div[@role='alert'][1]">
+                <field invisible="1" name="is_already_paid_through_a_payslip"/>
+                <div invisible="not is_already_paid_through_a_payslip"
+                     role="alert" class="alert alert-warning mb-2">
+                    This bill has already been reimbursed on a payslip. Settling
+                    it here as well would pay the employee twice.
                 </div>
             </xpath>
         </field>

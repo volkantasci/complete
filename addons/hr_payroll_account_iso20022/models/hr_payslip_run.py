@@ -7,4 +7,5 @@ class HrPayslipRunIso20022(models.Model):
     _inherit = "hr.payslip.run"
 
     def action_payment_report(self, export_format="sepa"):
-        return super().action_payment_report(export_format=export_format or "sepa")
+        chosen = export_format or "sepa"
+        return super().action_payment_report(export_format=chosen)

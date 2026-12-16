@@ -1,21 +1,20 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-"""Lifecycle hooks for the SEPA payroll payments bridge."""
-
-from odoo import SUPERUSER_ID, api
+"""Post-removal cleanup for the payroll SEPA bridge."""
 
 SEPA_EXPORT_FORMATS = ("sepa", "iso20022_ch")
 
 
-def _hr_payroll_account_iso20022_uninstall_hook(cr, registry):
-    """Reset SEPA export formats back to CSV on module removal."""
-    env = api.Environment(cr, SUPERUSER_ID, {})
+def _hr_payroll_account_iso20022_uninstall_hook(
+    env,
+):
+    """Put any SEPA-format wizard rows back to the plain CSV choice."""
     try:
         wizard_env = env["hr.payroll.payment.report.wizard"]
     except KeyError:
         return
-    wizards = wizard_env.with_context(active_test=False).search(
-        [("export_format", "in", SEPA_EXPORT_FORMATS)]
+    leftovers = wizard_env.with_context(active_test=False).search(
+        [("export_format", "in", list(SEPA_EXPORT_FORMATS))]
     )
-    for wizard in wizards:
-        wizard.export_format = "csv"
+    if leftovers:
+        leftovers.write({"export_format": "csv"})

@@ -5,7 +5,8 @@ from odoo.tests.common import TransactionCase
 
 class TestInstall(TransactionCase):
     def test_module_installed(self):
-        module = self.env["ir.module.module"].search(
+        installed = self.env["ir.module.module"].search(
             [("name", "=", "hr_payroll_account")]
         )
-        self.assertEqual(module.state, "installed")
+        self.assertTrue(installed)
+        self.assertEqual(installed.state, "installed")

@@ -6,10 +6,12 @@ from odoo import fields, models
 class HrPayslipInputExpense(models.Model):
     _inherit = "hr.payslip.input"
 
-    expense_id = fields.Many2one(
-        comodel_name="hr.expense",
-        string="Expense",
-        index=True,
-        ondelete="set null",
-        help="Expense reimbursed through this payslip input line.",
+    expense_id = (
+        fields.Many2one(
+            comodel_name="hr.expense",
+            string="Expense",
+            index=True,
+            ondelete="set null",
+            help="Expense reimbursed through this payslip input line.",
+        )
     )

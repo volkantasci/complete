@@ -4,22 +4,21 @@ from odoo import models
 
 
 def _account_type(account):
-    """Return the account type code across Odoo 20 field naming."""
-    return getattr(account, "account_type", None) or getattr(
-        account, "internal_type", None
-    )
+    """Read the account type code from Odoo 20's field naming."""
+    direct = getattr(account, "account_type", None)
+    return direct or getattr(account, "internal_type", None)
 
 
 class AccountMovePayslipExpense(models.Model):
     _inherit = "account.move"
 
     def _post(self, soft=True):
-        res = super()._post(soft=soft)
+        outcome = super()._post(soft=soft)
         self._auto_reconcile_payslip_expenses()
-        return res
+        return outcome
 
     def _auto_reconcile_payslip_expenses(self):
-        """Reconcile expense liability lines with payslip entry lines."""
+        """Reconcile expense liability lines against payslip lines."""
         for move in self:
             if move.state != "posted" or not move.payslip_ids:
                 continue
@@ -31,24 +30,24 @@ class AccountMovePayslipExpense(models.Model):
                     self._reconcile_payable_lines(expense_move, move)
 
     def _reconcile_payable_lines(self, expense_move, payslip_move):
-        """Full-reconcile balanced payable-account buckets of both entries."""
-        all_lines = expense_move.line_ids + payslip_move.line_ids
-        accounts = all_lines.mapped("account_id")
-        for account in accounts:
+        """Fully reconcile balanced payable buckets of both moves."""
+        every_line = expense_move.line_ids + payslip_move.line_ids
+        touched_accounts = every_line.mapped("account_id")
+        for account in touched_accounts:
             if _account_type(account) != "liability_payable":
                 continue
-            lines = all_lines.filtered(
-                lambda line, account=account: (
-                    line.account_id == account and not line.reconciled
+            open_lines = every_line.filtered(
+                lambda line, ledger=account: (
+                    line.account_id == ledger and not line.reconciled
                 )
             )
-            debit = sum(lines.mapped("debit"))
-            credit = sum(lines.mapped("credit"))
-            if not lines or abs(debit - credit) > 0.005:
+            debit_sum = sum(open_lines.mapped("debit"))
+            credit_sum = sum(open_lines.mapped("credit"))
+            if not open_lines or abs(debit_sum - credit_sum) > 0.005:
                 continue
-            lines.full_reconcile()
+            open_lines.full_reconcile()
 
     def unlink(self):
-        # Detach payslip links before removing the entry.
+        # Remove payslip references before deleting the move.
         self.mapped("payslip_ids").write({"move_id": False})
         return super().unlink()

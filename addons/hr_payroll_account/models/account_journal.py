@@ -9,15 +9,17 @@ class AccountJournalPayroll(models.Model):
 
     def unlink(self):
         for journal in self:
-            structure = self.env["hr.payroll.structure"].search(
+            linked = self.env["hr.payroll.structure"].search(
                 [("journal_id", "=", journal.id)], limit=1
             )
-            if structure:
-                raise UserError(_(
-                    "You cannot delete the journal '%(journal)s' because "
-                    "the pay structure '%(structure)s' still uses it. Set "
-                    "another salary journal on the structure first.",
-                    journal=journal.display_name,
-                    structure=structure.display_name,
-                ))
+            if linked:
+                raise UserError(
+                    _(
+                        "Journal '%(journal)s' is still the salary journal of "
+                        "pay structure '%(structure)s'; pick another journal "
+                        "on that structure before deleting it.",
+                        journal=journal.display_name,
+                        structure=linked.display_name,
+                    )
+                )
         return super().unlink()

@@ -1,22 +1,28 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_expense_view_form_payslip" model="ir.ui.view">
-        <field name="name">hr.expense.form.payslip</field>
-        <field name="model">hr.expense</field>
-        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//header" position="inside">
-                <button name="action_open_payslip" type="object" string="Open Payslip"
-                    class="btn-secondary" invisible="not payslip_id"/>
-                <button name="action_remove_from_payslip" type="object"
-                    string="Remove from Payslip" confirm="Remove this expense from the payslip? It goes back to the reimbursable pool."
-                    class="btn-secondary" invisible="not payslip_id"/>
+    <record model="ir.ui.view" id="hr_expense_view_form_payslip">
+        <field
+            name="name">hr.expense.form.payslip</field>
+        <field
+            name="model">hr.expense</field>
+        <field ref="hr_expense.hr_expense_view_form" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="inside" expr="//header">
+                <button type="object" name="action_open_payslip" string="Open Payslip"
+                        class="btn-secondary" invisible="not payslip_id"/>
+                <button type="object" name="action_remove_from_payslip"
+                        string="Remove from Payslip"
+                        confirm="Remove this expense from the payslip? It goes back to the reimbursable pool."
+                        class="btn-secondary" invisible="not payslip_id"/>
             </xpath>
-            <xpath expr="//sheet" position="inside">
-                <group string="Payslip Reimbursement" name="payslip_reimbursement">
+            <xpath position="inside" expr="//sheet">
+                <group name="payslip_reimbursement" string="Payslip Reimbursement">
                     <group>
-                        <field name="refund_in_payslip" invisible="payment_mode != 'payslip_account'"/>
+                        <field invisible="payment_mode != 'payslip_account'"
+                               name="refund_in_payslip"/>
                         <field name="payslip_id"/>
                     </group>
                 </group>
@@ -24,28 +30,38 @@
         </field>
     </record>
 
-    <record id="hr_expense_view_search_payslip" model="ir.ui.view">
-        <field name="name">hr.expense.view.search.payslip</field>
-        <field name="model">hr.expense</field>
-        <field name="inherit_id" ref="hr_expense.hr_expense_view_search"/>
-        <field name="arch" type="xml">
-            <xpath expr="//search" position="inside">
-                <filter string="Linked to a Payslip" name="filter_payslip_linked"
-                    domain="[('payslip_id', '!=', False)]"/>
-                <filter string="Reimburse in Next Payslip" name="filter_refund_in_payslip"
-                    domain="[('refund_in_payslip', '=', True), ('payslip_id', '=', False)]"/>
+    <record model="ir.ui.view" id="hr_expense_view_search_payslip">
+        <field
+            name="name">hr.expense.view.search.payslip</field>
+        <field
+            name="model">hr.expense</field>
+        <field ref="hr_expense.hr_expense_view_search" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="inside" expr="//search">
+                <filter name="filter_payslip_linked" string="Linked to a Payslip"
+                        domain="[('payslip_id', '!=', False)]"/>
+                <filter name="filter_refund_in_payslip"
+                        string="Reimburse in Next Payslip"
+                        domain="[('refund_in_payslip', '=', True), ('payslip_id', '=', False)]"/>
             </xpath>
         </field>
     </record>
 
-    <record id="hr_expense_view_expenses_analysis_tree_payslip" model="ir.ui.view">
-        <field name="name">hr.expense.view.expenses.analysis.tree.payslip</field>
-        <field name="model">hr.expense</field>
-        <field name="inherit_id" ref="hr_expense.hr_expense_view_expenses_analysis_tree"/>
-        <field name="arch" type="xml">
-            <xpath expr="//list" position="inside">
-                <field name="refund_in_payslip" optional="show"/>
-                <field name="payslip_id" optional="show"/>
+    <record model="ir.ui.view"
+            id="hr_expense_view_expenses_analysis_tree_payslip">
+        <field
+            name="name">hr.expense.view.expenses.analysis.tree.payslip</field>
+        <field
+            name="model">hr.expense</field>
+        <field ref="hr_expense.hr_expense_view_expenses_analysis_tree" name="inherit_id"/>
+        <field
+            type="xml"
+            name="arch">
+            <xpath position="inside" expr="//list">
+                <field optional="show" name="refund_in_payslip"/>
+                <field optional="show" name="payslip_id"/>
             </xpath>
         </field>
     </record>
