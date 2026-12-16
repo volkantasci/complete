@@ -1,6 +1,14 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
+:root {
+    --o-fsm-surface: var(--bs-body-bg, #ffffff);
+    --o-fsm-surface-alt: var(--bs-tertiary-bg, #f8f9fa);
+    --o-fsm-border: var(--bs-border-color, #dee2e6);
+    --o-fsm-text: var(--bs-body-color, #212529);
+    --o-fsm-muted: var(--bs-secondary-color, #6c757d);
+}
+
 // Deduplicate Recorded stat button when co-installed with project_timesheet_forecast
 .o-form-buttonbox:has(.o_fsm_recorded_btn) .o_ptf_recorded_btn,
 .oe_button_box:has(.o_fsm_recorded_btn) .o_ptf_recorded_btn {
@@ -14,12 +22,35 @@
 }
 
 .o_fsm_allocated_row {
+    column-gap: 8px;
+    row-gap: 4px;
+
     > * {
         flex: 0 0 auto !important;
         width: auto !important;
+        margin: 0 !important;
     }
-    > .o_field_widget {
-        margin-right: 4px;
+
+    .o_field_widget {
+        display: inline-flex !important;
+        align-items: center;
+        width: auto !important;
+        min-width: 0 !important;
+        margin: 0 !important;
+        white-space: nowrap;
+
+        input {
+            width: 7.5ch !important;
+            min-width: 62px;
+            max-width: 86px;
+            text-align: left;
+            padding-left: 2px;
+            padding-right: 2px;
+        }
+    }
+
+    .o_fsm_break_wrap {
+        white-space: nowrap;
     }
 
     .o_fsm_alloc_pct {
@@ -34,9 +65,10 @@
             margin: 0;
         }
         input {
-            width: 4.8ch !important;
-            max-width: 56px !important;
-            text-align: right;
+            width: 5.5ch !important;
+            min-width: 48px !important;
+            max-width: 64px !important;
+            text-align: center;
             padding-left: 2px;
             padding-right: 2px;
         }
@@ -114,13 +146,15 @@
     .o_fsm_timeline_gantt_pane {
         flex: 1 1 46%;
         min-height: 230px;
-        background-color: var(--o-view-background-color, #ffffff);
+        background-color: var(--o-fsm-surface);
+        color: var(--o-fsm-text);
     }
 }
 
 .o_fsm_tl_gantt_wrap {
     .o_fsm_tl_header {
-        background-color: var(--o-view-background-color, #ffffff);
+        background-color: var(--o-fsm-surface);
+        color: var(--o-fsm-text);
         z-index: 4;
     }
 
@@ -148,7 +182,7 @@
     .o_fsm_tl_progress {
         height: 4px;
         border-radius: 2px;
-        background-color: var(--o-gray-200, #e9ecef);
+        background-color: var(--o-fsm-border);
         overflow: hidden;
     }
 
@@ -191,7 +225,8 @@
 
     .o_fsm_tl_side_panel {
         width: 220px;
-        background-color: var(--o-view-background-color, #ffffff);
+        background-color: var(--o-fsm-surface);
+        color: var(--o-fsm-text);
 
         &.o_fsm_tl_panel_collapsed {
             width: 36px;
@@ -200,7 +235,9 @@
 
     .o_fsm_unscheduled_card {
         cursor: grab;
-        background-color: var(--o-gray-100, #f8f9fa);
+        background-color: var(--o-fsm-surface-alt);
+        color: var(--o-fsm-text);
+        border-color: var(--o-fsm-border) !important;
     }
 }
 
@@ -214,5 +251,6 @@
 
 // Product Catalog Order Summary dark & light compatibility
 .o_fsm_catalog_summary {
-    background-color: var(--o-view-background-color, #ffffff);
+    background-color: var(--o-fsm-surface);
+    color: var(--o-fsm-text);
 }

@@ -19,10 +19,8 @@
             <t t-set="ws_props" t-value="intervention._get_props_formatted()"/>
             <t t-set="ws_photos" t-value="intervention._get_report_photo_data()"/>
             <div id="portal_worksheet_section" class="mb-3 o_fs_portal_worksheet" t-if="ws_props">
-                <h4>Worksheet</h4>
-                <t t-call="worksheet.worksheet_template_properties_display">
-                    <t t-set="props_formatted" t-value="ws_props"/>
-                </t>
+                <t t-set="props_formatted" t-value="ws_props"/>
+                <t t-call="worksheet.worksheet_template_properties_display"/>
             </div>
             <div id="portal_photos_section" class="mb-3 o_fs_portal_photos" t-if="ws_photos">
                 <h4>Photos</h4>

@@ -34,7 +34,7 @@
                                t-out="intervention.partner_address or intervention.display_name"/>
                         </td>
                         <td t-out="intervention.start_datetime or ''"/>
-                        <td><span class="badge bg-secondary" t-out="intervention.state"/></td>
+                        <td><span class="badge bg-secondary" t-out="dict(intervention._fields['state'].selection).get(intervention.state, intervention.state)"/></td>
                         <td t-out="', '.join(intervention.resource_ids.mapped('name'))"/>
                         <td class="text-end">
                             <a t-att-href="intervention.get_portal_url()" class="btn btn-sm btn-primary">View report</a>
@@ -72,8 +72,8 @@
                 <h4>Details</h4>
                 <p><strong>Start:</strong> <span t-out="intervention.start_datetime"/></p>
                 <p><strong>End:</strong> <span t-out="intervention.end_datetime"/></p>
-                <p><strong>Status:</strong> <span t-out="intervention.state"/></p>
-                <p><strong>Priority:</strong> <span t-out="intervention.priority"/></p>
+                <p><strong>Status:</strong> <span t-out="dict(intervention._fields['state'].selection).get(intervention.state, intervention.state)"/></p>
+                <p><strong>Priority:</strong> <span t-out="dict(intervention._fields['priority'].selection).get(intervention.priority, intervention.priority)"/></p>
             </div>
             <div class="mb-3">
                 <h4>Customer Signature</h4>

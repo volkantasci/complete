@@ -3,7 +3,7 @@
 
 .o_timesheet_kpi_leaderboard_header {
     border-radius: 8px;
-    background-color: var(--o-view-background-color, #ffffff);
+    background-color: var(--bs-body-bg, #ffffff);
     flex-shrink: 0;
 
     .o_ts_kpi_period {

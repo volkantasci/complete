@@ -1,0 +1,30 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+:root {
+    --o-fsm-surface: #25262b;
+    --o-fsm-surface-alt: #2e3038;
+    --o-fsm-border: #3a3d47;
+    --o-fsm-text: #e6e8ec;
+    --o-fsm-muted: #9aa0ac;
+}
+
+.o_field_service_status_bar .o_arrow_button_current {
+    background-color: rgba(1, 160, 157, 0.22) !important;
+    color: #5bd2cf !important;
+}
+
+.o_fsm_timeline_gantt_pane,
+.o_fsm_tl_gantt_wrap .o_fsm_tl_header,
+.o_fsm_tl_gantt_wrap .o_fsm_tl_side_panel,
+.o_fsm_catalog_summary {
+    background-color: var(--o-fsm-surface) !important;
+    color: var(--o-fsm-text) !important;
+    border-color: var(--o-fsm-border) !important;
+}
+
+.o_fsm_tl_gantt_wrap .o_fsm_unscheduled_card {
+    background-color: var(--o-fsm-surface-alt) !important;
+    color: var(--o-fsm-text) !important;
+    border-color: var(--o-fsm-border) !important;
+}

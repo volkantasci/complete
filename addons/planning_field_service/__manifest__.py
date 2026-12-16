@@ -42,6 +42,12 @@
             "planning_field_service/static/src/views/map/field_service_map.xml",
             "planning_field_service/static/src/views/map/field_service_map.js",
         ],
+        "web.assets_web_dark": [
+            "planning_field_service/static/src/scss/field_service.dark.scss",
+        ],
+        "web.assets_backend_lazy_dark": [
+            "planning_field_service/static/src/scss/field_service.dark.scss",
+        ],
     },
     "post_init_hook": "post_init_hook",
     "uninstall_hook": "uninstall_hook",

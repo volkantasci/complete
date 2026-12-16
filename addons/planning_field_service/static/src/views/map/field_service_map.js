@@ -562,28 +562,24 @@ export class PlanningFieldServiceMapTimelineController extends PlanningFieldServ
     }
 }
 
-export const planningFieldServiceMapView = {
-    ...completeMapView,
-    Controller: PlanningFieldServiceMapController,
-    Model: PlanningFieldServiceMapModel,
-    Renderer: PlanningFieldServiceMapRenderer,
-};
+function buildFsmMapDescriptor(ctrl, mdl, rend) {
+    return Object.assign({}, completeMapView, { Controller: ctrl, Model: mdl, Renderer: rend });
+}
 
-export const planningFieldServiceLiveMapView = {
-    ...completeMapView,
-    Controller: PlanningFieldServiceLiveMapController,
-    Model: PlanningFieldServiceLiveMapModel,
-    Renderer: PlanningFieldServiceLiveMapRenderer,
-};
+export const planningFieldServiceMapView = buildFsmMapDescriptor(
+    PlanningFieldServiceMapController, PlanningFieldServiceMapModel, PlanningFieldServiceMapRenderer
+);
+export const planningFieldServiceLiveMapView = buildFsmMapDescriptor(
+    PlanningFieldServiceLiveMapController, PlanningFieldServiceLiveMapModel, PlanningFieldServiceLiveMapRenderer
+);
+export const planningFieldServiceMapTimelineView = buildFsmMapDescriptor(
+    PlanningFieldServiceMapTimelineController, PlanningFieldServiceMapTimelineModel, PlanningFieldServiceMapTimelineRenderer
+);
 
-export const planningFieldServiceMapTimelineView = {
-    ...completeMapView,
-    Controller: PlanningFieldServiceMapTimelineController,
-    Model: PlanningFieldServiceMapTimelineModel,
-    Renderer: PlanningFieldServiceMapTimelineRenderer,
-};
-
-const fsmViews = registry.category("views");
-fsmViews.add("planning_field_service_map", planningFieldServiceMapView);
-fsmViews.add("planning_field_service_live_map", planningFieldServiceLiveMapView);
-fsmViews.add("planning_field_service_map_timeline", planningFieldServiceMapTimelineView);
+for (const [key, viewDef] of [
+    ["planning_field_service_map", planningFieldServiceMapView],
+    ["planning_field_service_live_map", planningFieldServiceLiveMapView],
+    ["planning_field_service_map_timeline", planningFieldServiceMapTimelineView],
+]) {
+    registry.category("views").add(key, viewDef);
+}

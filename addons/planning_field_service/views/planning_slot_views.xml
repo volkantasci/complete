@@ -80,9 +80,9 @@
                 <field name="partner_phone" widget="phone" placeholder="Phone" readonly="not can_edit"/>
             </xpath>
             <xpath expr="//label[@for='allocated_hours']/following-sibling::div[1]" position="replace">
-                <div class="o_row d-flex flex-wrap align-items-center gap-2 o_fsm_allocated_row">
+                <div class="d-flex flex-wrap align-items-center gap-2 o_fsm_allocated_row">
                     <field class="oe_inline" readonly="not can_edit" widget="float_time" name="allocated_hours"/>
-                    <span class="d-inline-flex align-items-center gap-1 text-muted">
+                    <span class="d-inline-flex align-items-center gap-1 text-muted o_fsm_break_wrap">
                         <span>+</span>
                         <field class="oe_inline" nolabel="1" widget="float_time" name="break_time" readonly="not can_edit"/>
                         <span>break</span>
