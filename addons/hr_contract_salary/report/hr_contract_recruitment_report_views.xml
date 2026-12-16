@@ -1,0 +1,76 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_contract_recruitment_report_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.recruitment.report.list</field>
+        <field name="model">hr.contract.recruitment.report</field>
+        <field name="arch" type="xml">
+            <list string="Offer Analysis">
+                <field name="offer_id"/>
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="offer_state"/>
+                <field name="offer_create_date"/>
+                <field name="in_progress" sum="Total"/>
+                <field name="partially_signed" sum="Total"/>
+                <field name="fully_signed" sum="Total"/>
+                <field name="refused" sum="Total"/>
+                <field name="expired" sum="Total"/>
+                <field name="cancelled" sum="Total"/>
+            </list>
+        </field>
+    </record>
+    <record id="hr_contract_recruitment_report_view_pivot" model="ir.ui.view">
+        <field name="name">hr.contract.recruitment.report.pivot</field>
+        <field name="model">hr.contract.recruitment.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Offer Analysis">
+                <field name="job_id" type="row"/>
+                <field name="offer_state" type="col"/>
+                <field name="in_progress" type="measure"/>
+                <field name="partially_signed" type="measure"/>
+                <field name="fully_signed" type="measure"/>
+                <field name="refused" type="measure"/>
+                <field name="expired" type="measure"/>
+                <field name="cancelled" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="hr_contract_recruitment_report_view_graph" model="ir.ui.view">
+        <field name="name">hr.contract.recruitment.report.graph</field>
+        <field name="model">hr.contract.recruitment.report</field>
+        <field name="arch" type="xml">
+            <graph string="Offer Analysis" type="bar">
+                <field name="job_id"/>
+                <field name="in_progress" type="measure"/>
+                <field name="fully_signed" type="measure"/>
+                <field name="refused" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    <record id="hr_contract_recruitment_report_view_search" model="ir.ui.view">
+        <field name="name">hr.contract.recruitment.report.search</field>
+        <field name="model">hr.contract.recruitment.report</field>
+        <field name="arch" type="xml">
+            <search string="Offer Analysis">
+                <field name="offer_id"/>
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="offer_state"/>
+                <filter name="open" string="In Progress" domain="[('offer_state', '=', 'open')]"/>
+                <filter name="signed" string="Fully Signed" domain="[('offer_state', '=', 'full_signed')]"/>
+                <filter name="refused" string="Refused" domain="[('offer_state', '=', 'refused')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_job" string="Job" context="{'group_by': 'job_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'offer_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_hr_contract_recruitment_report" model="ir.actions.act_window">
+        <field name="name">Offer Analysis</field>
+        <field name="res_model">hr.contract.recruitment.report</field>
+        <field name="view_mode">list,pivot,graph</field>
+        <field name="search_view_id" ref="hr_contract_recruitment_report_view_search"/>
+    </record>
+</odoo>

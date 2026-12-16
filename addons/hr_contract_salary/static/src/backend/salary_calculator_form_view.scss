@@ -1,0 +1,87 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_salary_calculator_mock_backdrop {
+    background: rgba(15, 23, 42, 0.35);
+    min-height: 100%;
+    padding: 1.5rem 1rem;
+
+    .o_salary_calculator_modal {
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+        margin: 0 auto;
+        max-width: 760px;
+        overflow: hidden;
+        color: #1f2933;
+    }
+
+    .o_salary_calculator_grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+    }
+
+    .o_salary_calculator_inputs {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+
+        label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-top: 0.4rem;
+        }
+
+        input,
+        select {
+            width: 100%;
+            border: 1px solid #cbd2d9;
+            border-radius: 6px;
+            padding: 0.45rem 0.65rem;
+            background: #ffffff;
+            color: #1f2933;
+        }
+    }
+
+    .o_salary_calculator_summary {
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 1rem;
+        background: #fafafa;
+
+        h5 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+    }
+
+    .o_salary_calculator_metric {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 0.5rem;
+        padding: 0.35rem 0;
+        border-bottom: 1px dashed #e5e7eb;
+        font-variant-numeric: tabular-nums;
+
+        strong {
+            color: #714b67;
+        }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .o_salary_calculator_mock_backdrop {
+        .o_salary_calculator_grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .modal-footer {
+            flex-wrap: wrap;
+            gap: 0.35rem;
+        }
+    }
+}

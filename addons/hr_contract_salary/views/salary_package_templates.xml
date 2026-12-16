@@ -1,0 +1,241 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="salary_package_portal" name="Salary Package Configurator">
+        <t t-set="title">Our Offer</t>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <t t-call-assets="web.assets_frontend"/>
+        </t>
+        <t t-call="web.layout">
+            <div id="salary_package_root"
+                 class="o_salary_package_public"
+                 t-att-data-offer-id="offer.id"
+                 t-att-data-token="offer.access_token"
+                 t-att-data-currency="payload['currency_symbol']">
+                <script type="application/json" id="salary_package_payload"><t t-out="payload_json"/></script>
+                <header class="o_salary_package_header">
+                    <div class="o_salary_package_header_inner">
+                        <span class="o_salary_package_brand" t-out="payload['company_name']"/>
+                        <a href="/web/login" class="o_salary_package_signin">Sign in</a>
+                    </div>
+                </header>
+                <main class="o_salary_package_container">
+                    <h1 class="o_salary_package_title">Our Offer</h1>
+                    <p class="o_salary_package_subtitle">
+                        <t t-out="payload['applicant_name']"/>
+                        <t t-if="payload['job_title']"> - <t t-out="payload['job_title']"/></t>
+                    </p>
+                    <t t-if="offer.state in ('expired', 'refused', 'cancelled')">
+                        <div class="o_salary_package_unavailable alert alert-warning">
+                            This salary package is no longer available.
+                        </div>
+                    </t>
+                    <div class="o_salary_package_layout">
+                        <div class="o_salary_package_main">
+                            <section class="o_salary_package_benefits">
+                                <t t-foreach="payload['benefits']" t-as="benefit">
+                                    <div class="o_salary_benefit"
+                                         t-att-data-benefit-id="benefit['id']"
+                                         t-att-data-display-type="benefit['display_type']"
+                                         t-att-data-uom="benefit['uom']">
+                                        <div class="o_salary_benefit_header">
+                                            <h3 class="o_salary_benefit_name" t-out="benefit['name']"/>
+                                            <span class="o_salary_benefit_icon">
+                                                <i class="oi oi-filled" t-att-data-icon="benefit['icon']"/>
+                                            </span>
+                                        </div>
+                                        <p t-if="benefit['description']"
+                                           class="o_salary_benefit_description"
+                                           t-out="benefit['description']"/>
+                                        <t t-if="benefit['display_type'] == 'slider'">
+                                            <div class="o_salary_benefit_slider">
+                                                <input type="range"
+                                                       class="o_salary_benefit_range"
+                                                       t-att-id="'salary_benefit_' + str(benefit['id'])"
+                                                       t-att-data-benefit-id="benefit['id']"
+                                                       t-att-min="benefit['slider_min']"
+                                                       t-att-max="benefit['slider_max']"
+                                                       t-att-step="benefit['slider_step']"
+                                                       value="0"/>
+                                                <div class="o_salary_benefit_bounds">
+                                                    <span class="o_salary_bound_chip o_salary_bound_min" t-out="benefit['slider_min']"/>
+                                                    <span class="o_salary_value_display" t-att-data-benefit-id="benefit['id']">0</span>
+                                                    <span class="o_salary_bound_chip o_salary_bound_max" t-out="benefit['slider_max']"/>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        <t t-elif="benefit['display_type'] in ('dropdown', 'dropdown-group')">
+                                            <select class="o_salary_benefit_select"
+                                                    t-att-data-benefit-id="benefit['id']">
+                                                <option value="">Select an option</option>
+                                                <t t-foreach="benefit['values']" t-as="option">
+                                                    <option t-att-value="option['value']" t-out="option['name']"/>
+                                                </t>
+                                            </select>
+                                        </t>
+                                        <t t-elif="benefit['display_type'] == 'radio'">
+                                            <div class="o_salary_benefit_radio_group">
+                                                <t t-foreach="benefit['values']" t-as="option">
+                                                    <label class="o_salary_radio_option">
+                                                        <input type="radio"
+                                                               t-att-name="'salary_benefit_radio_' + str(benefit['id'])"
+                                                               t-att-value="option['value']"
+                                                               t-att-data-benefit-id="benefit['id']"/>
+                                                        <span t-out="option['name']"/>
+                                                    </label>
+                                                </t>
+                                            </div>
+                                        </t>
+                                        <t t-elif="benefit['display_type'] in ('manual', 'text')">
+                                            <input type="text"
+                                                   class="o_salary_benefit_manual"
+                                                   t-att-data-benefit-id="benefit['id']"
+                                                   placeholder="Enter a value"/>
+                                        </t>
+                                        <t t-else="">
+                                            <input type="checkbox"
+                                                   class="o_salary_benefit_checkbox"
+                                                   t-att-data-benefit-id="benefit['id']"/>
+                                        </t>
+                                        <p t-if="benefit['always_show_description'] and benefit['description']"
+                                           class="o_salary_benefit_helper"
+                                           t-out="benefit['description']"/>
+                                    </div>
+                                </t>
+                            </section>
+                            <section class="o_salary_personal_info" id="o_salary_personal_info">
+                                <h2 class="o_salary_section_title">Your Personal Information</h2>
+                                <div class="o_salary_personal_info_grid">
+                                    <t t-foreach="payload['personal_infos']" t-as="info">
+                                        <div class="o_salary_personal_info_field"
+                                             t-att-data-personal-info-id="info['id']"
+                                             t-att-data-parent-id="info['parent_id'] or ''"
+                                             t-att-data-display-type="info['display_type']">
+                                            <label t-att-for="'salary_personal_info_' + str(info['id'])">
+                                                <t t-out="info['name']"/>
+                                                <span t-if="info['is_required']" class="o_salary_required">*</span>
+                                            </label>
+                                            <t t-if="info['display_type'] == 'radio'">
+                                                <div class="o_salary_info_radio_group">
+                                                    <t t-foreach="info['options']" t-as="option">
+                                                        <label class="o_salary_radio_option">
+                                                            <input type="radio"
+                                                                   t-att-name="'salary_personal_info_' + str(info['id'])"
+                                                                   t-att-value="option['value']"
+                                                                   t-att-data-personal-info-id="info['id']"/>
+                                                            <span t-out="option['name']"/>
+                                                        </label>
+                                                    </t>
+                                                </div>
+                                            </t>
+                                            <t t-elif="info['display_type'] == 'dropdown'">
+                                                <select t-att-id="'salary_personal_info_' + str(info['id'])"
+                                                        t-att-data-personal-info-id="info['id']">
+                                                    <option value="">Select an option</option>
+                                                    <t t-foreach="info['options']" t-as="option">
+                                                        <option t-att-value="option['value']" t-out="option['name']"/>
+                                                    </t>
+                                                </select>
+                                            </t>
+                                            <t t-elif="info['display_type'] == 'checkbox'">
+                                                <input type="checkbox"
+                                                       t-att-id="'salary_personal_info_' + str(info['id'])"
+                                                       t-att-data-personal-info-id="info['id']"/>
+                                            </t>
+                                            <t t-else="">
+                                                <input t-att-type="'date' if info['display_type'] == 'date' else ('email' if info['display_type'] == 'email' else ('number' if info['display_type'] == 'integer' else ('file' if info['display_type'] == 'document' else 'text')))"
+                                                       t-att-id="'salary_personal_info_' + str(info['id'])"
+                                                       t-att-data-personal-info-id="info['id']"
+                                                       t-att-placeholder="info['placeholder']"
+                                                       t-att-value="info['default_value']"/>
+                                            </t>
+                                            <p t-if="info['description']"
+                                               class="o_salary_info_description"
+                                               t-out="info['description']"/>
+                                        </div>
+                                    </t>
+                                </div>
+                            </section>
+                        </div>
+                        <aside class="o_salary_summary_sidebar" id="o_salary_summary_sidebar">
+                            <h2 class="o_salary_section_title">Salary Summary</h2>
+                            <div class="o_salary_metric_cards">
+                                <div class="o_salary_metric_card">
+                                    <span class="o_salary_metric_label">Gross</span>
+                                    <span class="o_salary_metric_value" data-metric="gross">0</span>
+                                </div>
+                                <div class="o_salary_metric_card">
+                                    <span class="o_salary_metric_label">Net</span>
+                                    <span class="o_salary_metric_value" data-metric="net">0</span>
+                                </div>
+                                <div class="o_salary_metric_card">
+                                    <span class="o_salary_metric_label">Benefits</span>
+                                    <span class="o_salary_metric_value" data-metric="benefits">0</span>
+                                </div>
+                                <div class="o_salary_metric_card">
+                                    <span class="o_salary_metric_label">Employer Cost</span>
+                                    <span class="o_salary_metric_value" data-metric="employer_cost">0</span>
+                                    <span class="o_salary_metric_yearly" data-metric="yearly_employer_cost">0</span>
+                                </div>
+                            </div>
+                            <t t-foreach="payload['resume_categories']" t-as="category">
+                                <div class="o_salary_resume_category">
+                                    <h3 t-out="category['name']"/>
+                                    <t t-foreach="category['rows']" t-as="row">
+                                        <div class="o_salary_resume_row">
+                                            <span t-out="row['name']"/>
+                                            <span class="o_salary_resume_value" t-att-data-resume-row-id="row['id']">0</span>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                            <div class="o_salary_actions">
+                                <button type="button" class="btn btn-primary o_salary_submit" id="o_salary_submit">Submit</button>
+                                <button type="button" class="btn btn-outline-secondary o_salary_decline" id="o_salary_decline">Decline</button>
+                            </div>
+                            <div class="o_salary_error" id="o_salary_error" role="alert" style="display:none"></div>
+                        </aside>
+                    </div>
+                    <div class="o_salary_refusal_modal" id="o_salary_refusal_modal" style="display:none">
+                        <div class="o_salary_refusal_dialog">
+                            <h3>Decline Offer</h3>
+                            <label for="o_salary_refusal_reason">Reason</label>
+                            <select id="o_salary_refusal_reason">
+                                <option value="">Select a reason</option>
+                                <t t-foreach="refusal_reasons" t-as="reason">
+                                    <option t-att-value="reason.id" t-out="reason.name"/>
+                                </t>
+                            </select>
+                            <textarea id="o_salary_refusal_note" rows="3" placeholder="Additional information"></textarea>
+                            <div class="o_salary_refusal_actions">
+                                <button type="button" class="btn btn-danger" id="o_salary_confirm_decline">Decline</button>
+                                <button type="button" class="btn btn-secondary" id="o_salary_cancel_decline">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </t>
+    </template>
+
+    <template id="salary_package_thank_you" name="Salary Package Thank You">
+        <t t-set="title">Thank You</t>
+        <t t-set="head">
+            <meta name="viewport" content="width=device-width, initial-scale=1"/>
+            <t t-call-assets="web.assets_frontend"/>
+        </t>
+        <t t-call="web.layout">
+            <div class="container o_salary_package_thank_you">
+                <div class="card shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <h1 class="h3">Thank You</h1>
+                        <p class="text-muted mb-0">
+                            Your response for <strong t-out="offer_name"/> has been recorded.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

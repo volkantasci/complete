@@ -1,0 +1,47 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_web_client:has(.o_salary_calculator_modal),
+.o_salary_calculator_mock_backdrop {
+    background: #1e1e24;
+    color: #e5e7eb;
+
+    .o_salary_calculator_modal {
+        background: #262730;
+        border: 1px solid #3c3e4a;
+        color: #e5e7eb;
+        border-radius: 10px;
+        max-width: 760px;
+        margin: 2rem auto;
+    }
+
+    .o_salary_calculator_summary {
+        background: #2a2b33;
+        border: 1px solid #3c3e4a;
+        border-radius: 8px;
+        padding: 1rem;
+        color: #f8fafc;
+    }
+
+    .o_salary_metric_value {
+        color: #c9a8bf;
+    }
+
+    .o_salary_summary_sidebar,
+    .o_salary_benefit {
+        background: #2a2b33;
+        border-color: #3c3e4a;
+    }
+
+    .o_salary_personal_info {
+        background: #2e303b;
+    }
+
+    input,
+    select,
+    textarea {
+        background: #1e1e24;
+        border-color: #4b5563;
+        color: #e5e7eb;
+    }
+}

@@ -1,0 +1,53 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Payslip form: open the employee private Payroll folder. -->
+    <record id="view_hr_payslip_form_hr_payroll_documents_payroll" model="ir.ui.view">
+        <field name="name">hr.payslip.form.payroll.documents</field>
+        <field name="model">hr.payslip</field>
+        <field name="inherit_id" ref="hr_payroll.view_hr_payslip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button
+                    type="object"
+                    name="action_open_payroll_folder"
+                    class="oe_stat_button"
+                    icon="article"
+                    icon_class="oi-filled"
+                    groups="hr_payroll.group_hr_payroll_user"
+                    invisible="not id"
+                >
+                    <span>Payroll Folder</span>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='account_info']" position="inside">
+                <group string="Documents" name="payroll_documents_group">
+                    <field name="document_access_url" widget="url"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employee declaration list: posted document tracking columns. -->
+    <record id="hr_payroll_employee_declaration_view_tree_hr_payroll_documents" model="ir.ui.view">
+        <field name="name">hr.payroll.employee.declaration.tree.documents</field>
+        <field name="model">hr.payroll.employee.declaration</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payroll_employee_declaration_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <field name="documents_count" optional="show"/>
+                <field name="pdf_to_post" optional="hide"/>
+                <button
+                    type="object"
+                    name="action_post_in_documents"
+                    title="Post PDF to Documents"
+                    groups="hr_payroll.group_hr_payroll_user"
+                >
+                    <i class="oi" data-icon="article"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Employee form: Resend All Payslips action anchor (server action target). -->
+</odoo>

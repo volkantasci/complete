@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_sign_template_list_salary_configurator" model="ir.ui.view">
+        <field name="name">complete.sign.template.list.salary.configurator</field>
+        <field name="model">sign.template</field>
+        <field name="inherit_id" ref="sign.view_sign_template_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="inside">
+                <field name="salary_offer_count" optional="show"/>
+                <field name="contract_template_count" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

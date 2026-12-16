@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_contract_salary.Brut2NetModal">
+        <div class="o_salary_brut2net_modal">
+            <div class="modal-header">
+                <h4 class="modal-title">Gross to Net Simulator</h4>
+            </div>
+            <div class="modal-body">
+                <div class="o_salary_calculator_inputs">
+                    <label for="o_brut2net_budget">Budget</label>
+                    <input id="o_brut2net_budget" type="number" step="0.01"
+                           t-att-value="props.budget" t-on-change="(ev) => this.onBudgetChange(ev)"/>
+                </div>
+                <div class="o_salary_calculator_summary">
+                    <div><span>Gross</span><strong t-out="props.metrics.gross"/></div>
+                    <div><span>Net</span><strong t-out="props.metrics.net"/></div>
+                    <div><span>Employer Cost</span><strong t-out="props.metrics.employer_cost"/></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" t-on-click="() => this.onApply()">Apply</button>
+                <button class="btn btn-secondary" t-on-click="() => this.onClose()">Close</button>
+            </div>
+        </div>
+    </t>
+</templates>

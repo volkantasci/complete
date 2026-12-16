@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <!-- Bulk Send By Email on payslips. -->
+    <record id="ir_actions_server_send_payslip_by_email" model="ir.actions.server">
+        <field name="name">Send By Email</field>
+        <field name="model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="binding_model_id" ref="hr_payroll.model_hr_payslip"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+action = env['hr.payslip.send.mail'].with_context(
+active_model='hr.payslip', active_ids=records.ids
+).create({})
+        </field>
+    </record>
+
+    <!-- Employee-level Resend All Payslips. -->
+    <record id="ir_actions_server_resend_all_payslips" model="ir.actions.server">
+        <field name="name">Resend All Payslips</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_model_id" ref="hr.model_hr_employee"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+for employee in records:
+    action = employee.action_resend_payslips()
+        </field>
+    </record>
+</odoo>
