@@ -1,0 +1,150 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="paperformat_payslip" model="report.paperformat">
+        <field name="name">Payslip</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">20</field>
+        <field name="margin_bottom">20</field>
+        <field name="margin_left">10</field>
+        <field name="margin_right">10</field>
+        <field name="header_line" eval="False"/>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_payslip" model="ir.actions.report">
+        <field name="name">Payslip</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll.report_payslip_lang</field>
+        <field name="report_file">hr_payroll.report_payslip_lang</field>
+        <field name="paperformat_id" ref="paperformat_payslip"/>
+        <field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <record id="structure_monthly_regular_pay" model="hr.payroll.structure">
+        <field name="report_id" ref="action_report_payslip"/>
+    </record>
+
+    <template id="report_payslip_lang">
+        <t t-name="hr_payroll.report_payslip_lang">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page o_hr_payslip_report">
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <h2 class="mb-1" t-out="doc.employee_id.name"/>
+                                    <div t-out="doc.employee_id.job_id.name"/>
+                                    <div t-out="doc.employee_id.department_id.name"/>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <div><strong t-out="doc.company_id.name"/></div>
+                                    <div t-out="doc.payslip_run_id.name"/>
+                                    <div>
+                                        <span t-out="doc.date_from"/>
+                                        -
+                                        <span t-out="doc.date_to"/>
+                                    </div>
+                                    <div t-out="doc.struct_id.payslip_name or doc.struct_id.name"/>
+                                </div>
+                            </div>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Worked Days</th>
+                                        <th class="text-end">Days</th>
+                                        <th class="text-end">Hours</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc._get_report_worked_days()" t-as="worked_day">
+                                        <td t-out="worked_day.name"/>
+                                        <td class="text-end" t-out="worked_day.number_of_days"/>
+                                        <td class="text-end" t-out="worked_day.number_of_hours"/>
+                                        <td class="text-end" t-out="worked_day.amount"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table t-if="doc._get_report_inputs()" class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Other Inputs</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc._get_report_inputs()" t-as="input_line">
+                                        <td t-out="input_line.name"/>
+                                        <td class="text-end" t-out="input_line.amount"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="table table-sm o_hr_payslip_computation">
+                                <thead>
+                                    <tr>
+                                        <th>Description</th>
+                                        <th class="text-end">Quantity</th>
+                                        <th class="text-end">Rate</th>
+                                        <th class="text-end">Amount</th>
+                                        <th class="text-end">Total</th>
+                                        <th class="text-end">Year To Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc._get_report_lines()" t-as="line">
+                                        <td>
+                                            <span t-if="line.bold" style="font-weight:bold">
+                                                <span t-out="line.name"/>
+                                            </span>
+                                            <span t-else="" t-out="line.name"/>
+                                            <div t-if="line.explanation" class="text-muted small"
+                                                 t-out="line.explanation"/>
+                                        </td>
+                                        <td class="text-end" t-out="line.quantity"/>
+                                        <td class="text-end" t-out="line.rate"/>
+                                        <td class="text-end" t-out="line.amount"/>
+                                        <td class="text-end" t-out="line.total"/>
+                                        <td class="text-end" t-out="line.ytd"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="row mt-3">
+                                <div class="col-6">
+                                    <div>
+                                        <strong>Net Salary: </strong>
+                                        <span t-out="doc.net_wage"/>
+                                        <span t-out="doc.currency_id.symbol"/>
+                                    </div>
+                                    <div>
+                                        <strong>Total Year To Date: </strong>
+                                        <span t-out="doc._get_report_ytd_total()"/>
+                                    </div>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <div>
+                                        <strong>Bank Account: </strong>
+                                        <span t-out="doc._get_masked_bank_account()"/>
+                                    </div>
+                                    <div>
+                                        <strong>Employer Cost: </strong>
+                                        <span t-out="doc.employer_cost"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_payslip">
+        <t t-name="hr_payroll.report_payslip">
+            <t t-call="hr_payroll.report_payslip_lang"/>
+        </t>
+    </template>
+</odoo>

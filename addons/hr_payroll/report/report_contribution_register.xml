@@ -1,0 +1,50 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_report_register" model="ir.actions.report">
+        <field name="name">Contribution Registers</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll.contribution_register</field>
+        <field name="report_file">hr_payroll.contribution_register</field>
+    </record>
+
+    <template id="contribution_register">
+        <t t-name="hr_payroll.contribution_register">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page o_hr_contribution_register">
+                            <h2>Contribution Registers</h2>
+                            <div>
+                                <span t-out="doc.company_id.name"/>
+                                -
+                                <span t-out="doc.date_from"/>
+                                -
+                                <span t-out="doc.date_to"/>
+                            </div>
+                            <table class="table table-sm mt-3">
+                                <thead>
+                                    <tr>
+                                        <th>Partner</th>
+                                        <th>Salary Rule</th>
+                                        <th>Code</th>
+                                        <th class="text-end">Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr t-foreach="doc._get_contribution_register_rows()" t-as="row">
+                                        <td t-out="row['partner']"/>
+                                        <td t-out="row['rule']"/>
+                                        <td t-out="row['code']"/>
+                                        <td class="text-end" t-out="row['amount']"/>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

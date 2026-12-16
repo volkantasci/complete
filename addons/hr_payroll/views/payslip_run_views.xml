@@ -1,0 +1,246 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_payslip_run_form" model="ir.ui.view">
+        <field name="name">hr.payslip.run.form</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <form string="Pay Run" js_class="hr_payslip_batch_form"
+                  class="o_hr_payroll_payrun_form">
+                <header>
+                    <button name="action_validate" string="Validate" type="object"
+                            class="btn-primary"
+                            invisible="state not in ['00_draft', '01_ready']"/>
+                    <button name="action_paid" string="Mark as Paid" type="object"
+                            class="btn-secondary" invisible="state != '02_close'"/>
+                    <button name="action_unpaid" string="Mark as Unpaid" type="object"
+                            class="btn-secondary" invisible="state != '03_paid'"/>
+                    <button name="action_draft" string="Set to Draft" type="object"
+                            class="btn-secondary" invisible="state != '01_ready'"/>
+                    <button name="action_payment_report" string="Payment Report"
+                            type="object" class="btn-secondary"
+                            invisible="state != '02_close' and state != '03_paid'"/>
+                    <button name="action_generate_payslips_pdf" string="Generate PDFs"
+                            type="object" class="btn-secondary"
+                            invisible="state != '02_close' and state != '03_paid'"/>
+                    <button name="action_correct" string="Correct" type="object"
+                            class="btn-secondary"
+                            invisible="state != '02_close' and state != '03_paid'"/>
+                    <button name="action_add_employees" string="Add Employees"
+                            type="object" class="btn-secondary"
+                            invisible="state not in ['00_draft', '01_ready']"/>
+                    <button name="action_start_payrun_with_warnings" string="Start Pay Run"
+                            type="object" class="btn-secondary"
+                            invisible="state != '00_draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="00_draft,01_ready,02_close,03_paid"/>
+                </header>
+                <sheet>
+                    <div name="button_box">
+                        <button name="action_open_payslips" type="object"
+                                class="oe_stat_button">
+                            <field name="payslip_count" widget="statinfo" string="Payslips"/>
+                        </button>
+                        <button name="action_open_payslips" type="object"
+                                class="oe_stat_button" invisible="not payslips_with_warnings">
+                            <field name="payslips_with_warnings" widget="statinfo"
+                                   string="With Warnings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Monthly Pay Run"/>
+                        </h1>
+                    </div>
+                    <group name="payrun_info">
+                        <group string="Period">
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Structure">
+                            <field name="structure_id"/>
+                            <field name="use_worked_day_lines"/>
+                            <field name="employee_type_ids" widget="many2many_tags"/>
+                            <field name="payslip_generate_and_send_trigger"/>
+                        </group>
+                        <group string="Totals">
+                            <field name="employee_count"/>
+                            <field name="total_employer_cost" widget="payrun_kpi"/>
+                            <field name="gross_sum"/>
+                            <field name="net_sum"/>
+                            <field name="payment_report_format"/>
+                            <field name="payment_report_filename"/>
+                            <field name="payment_report" widget="payrun_binary"
+                                   invisible="not payment_report_filename"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="payslips" string="Payslips">
+                            <field name="slip_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="employee_id"
+                                           widget="many2one_avatar_employee_payroll"/>
+                                    <field name="sum_worked_paid_days"/>
+                                    <field name="employer_cost"/>
+                                    <field name="basic_wage"/>
+                                    <field name="net_wage"/>
+                                    <field name="state_display"
+                                           widget="dropdown_selection_badge"/>
+                                    <field name="warning_count"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <field name="payslips_with_errors" invisible="1"/>
+                    <field name="empty_payslips" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_run_tree" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <list string="Pay Runs" js_class="payslip_run_list">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="structure_id"/>
+                <field name="employee_count"/>
+                <field name="payslip_count"/>
+                <field name="total_employer_cost"/>
+                <field name="net_sum"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="payslip_run_kanban_view" model="ir.ui.view">
+        <field name="name">hr.payslip.run.kanban</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <kanban string="Pay Runs" js_class="payslip_run_kanban"
+                    class="o_hr_payroll_payrun_kanban" default_order="date_start desc">
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="employee_count"/>
+                <field name="total_employer_cost"/>
+                <field name="net_sum"/>
+                <field name="state"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_hr_payroll_payrun_card">
+                            <div class="o_hr_payroll_payrun_card_title">
+                                <field name="name"/>
+                                <span>
+                                    <field name="date_start"/>
+                                    - <field name="date_end"/>
+                                    | <field name="employee_count"/> Employees
+                                </span>
+                            </div>
+                            <div class="o_hr_payroll_payrun_card_totals">
+                                <div>
+                                    <span>Total Cost</span>
+                                    <field name="total_employer_cost" widget="payrun_kpi"/>
+                                </div>
+                                <div>
+                                    <span>Net</span>
+                                    <field name="net_sum" widget="payrun_kpi"/>
+                                </div>
+                            </div>
+                            <div class="o_hr_payroll_payrun_card_footer">
+                                <field name="state" widget="dropdown_selection_badge"/>
+                                <button name="action_validate" type="object"
+                                        string="Validate" class="btn btn-primary"
+                                        invisible="state not in ['00_draft', '01_ready']"/>
+                                <button name="action_unpaid" type="object"
+                                        string="Mark as Unpaid" class="btn btn-secondary"
+                                        invisible="state != '03_paid'"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_run_search" model="ir.ui.view">
+        <field name="name">hr.payslip.run.search</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <search string="Pay Runs">
+                <field name="name"/>
+                <field name="structure_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="filter_draft" string="Draft"
+                        domain="[('state', '=', '00_draft')]"/>
+                <filter name="filter_ready" string="Ready"
+                        domain="[('state', '=', '01_ready')]"/>
+                <filter name="filter_done" string="Done"
+                        domain="[('state', '=', '02_close')]"/>
+                <filter name="filter_paid" string="Paid"
+                        domain="[('state', '=', '03_paid')]"/>
+                <group>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_structure" string="Structure"
+                            context="{'group_by': 'structure_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="pay_run_calendar_view" model="ir.ui.view">
+        <field name="name">hr.payslip.run.calendar</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <calendar string="Pay Runs" js_class="pay_run_calendar"
+                      date_start="date_start" date_stop="date_end"
+                      color="state" mode="month">
+                <field name="name"/>
+                <field name="employee_count"/>
+                <field name="net_sum"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_run_pivot" model="ir.ui.view">
+        <field name="name">hr.payslip.run.pivot</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <pivot string="Pay Runs Analysis">
+                <field name="structure_id" type="row"/>
+                <field name="date_start" interval="month" type="col"/>
+                <field name="total_employer_cost" type="measure"/>
+                <field name="net_sum" type="measure"/>
+                <field name="payslip_count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_run_graph" model="ir.ui.view">
+        <field name="name">hr.payslip.run.graph</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="arch" type="xml">
+            <graph string="Pay Runs Analysis" type="bar">
+                <field name="structure_id"/>
+                <field name="date_start" interval="month"/>
+                <field name="total_employer_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_hr_payslip_run" model="ir.actions.act_window">
+        <field name="name">Pay Runs</field>
+        <field name="res_model">hr.payslip.run</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph</field>
+        <field name="search_view_id" ref="view_hr_payslip_run_search"/>
+    </record>
+</odoo>

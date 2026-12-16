@@ -1,0 +1,131 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_salary_attachment_view_form" model="ir.ui.view">
+        <field name="name">hr.salary.attachment.form</field>
+        <field name="model">hr.salary.attachment</field>
+        <field name="arch" type="xml">
+            <form string="Payslip Adjustment">
+                <header>
+                    <button name="action_close" string="Close" type="object"
+                            class="btn-secondary" invisible="state != '1_open'"/>
+                    <button name="action_open" string="Reopen" type="object"
+                            class="btn-secondary" invisible="state != '2_close'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="1_open,2_close"/>
+                </header>
+                <sheet>
+                    <div name="button_box">
+                        <button name="action_open_payslips" type="object"
+                                class="oe_stat_button">
+                            <field name="payslip_count" widget="statinfo" string="Payslips"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="description" placeholder="e.g. Attachment of Salary"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Employee &amp; Rule">
+                            <field name="employee_id"
+                                   widget="many2one_avatar_employee_payroll"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="structure_type_id" readonly="1"/>
+                            <field name="salary_rule_id"/>
+                            <field name="salary_rule_warning" invisible="not salary_rule_warning"/>
+                            <field name="is_seized" readonly="1"/>
+                            <field name="user_instructions"/>
+                        </group>
+                        <group string="Amount &amp; Period">
+                            <field name="amount"/>
+                            <field name="paid_amount" readonly="1"/>
+                            <field name="remaining_amount" readonly="1"/>
+                            <field name="remaining_time" readonly="1"/>
+                            <field name="is_recurring"/>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="date_estimated_end"/>
+                            <field name="state"/>
+                            <field name="has_similar_attachment_warning"
+                                   invisible="not has_similar_attachment_warning"/>
+                        </group>
+                    </group>
+                    <group string="Out Of Payroll Payment">
+                        <field name="allow_out_payment"/>
+                        <field name="beneficiary_bank_account_id"
+                               widget="many2one_bank_partner"/>
+                        <field name="attachment" filename="attachment_name"/>
+                        <field name="attachment_name" invisible="1"/>
+                    </group>
+                    <notebook>
+                        <page name="payslips" string="Payslips">
+                            <field name="payslip_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="net_wage"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_salary_attachment_view_list" model="ir.ui.view">
+        <field name="name">hr.salary.attachment.list</field>
+        <field name="model">hr.salary.attachment</field>
+        <field name="arch" type="xml">
+            <list string="Payslip Adjustments" multi_edit="1">
+                <field name="sequence" widget="handle"/>
+                <field name="employee_id" widget="many2one_avatar_employee_payroll"/>
+                <field name="is_recurring"/>
+                <field name="date_start"/>
+                <field name="description"/>
+                <field name="salary_rule_id"/>
+                <field name="amount"/>
+                <field name="remaining_amount"/>
+                <field name="state" widget="dropdown_selection_badge"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_salary_attachment_view_search" model="ir.ui.view">
+        <field name="name">hr.salary.attachment.search</field>
+        <field name="model">hr.salary.attachment</field>
+        <field name="arch" type="xml">
+            <search string="Payslip Adjustments">
+                <field name="employee_id"/>
+                <field name="description"/>
+                <field name="salary_rule_id"/>
+                <filter name="filter_running" string="Running"
+                        domain="[('state', '=', '1_open')]"/>
+                <filter name="filter_done" string="Done"
+                        domain="[('state', '=', '2_close')]"/>
+                <filter name="filter_recurring" string="Repeating"
+                        domain="[('is_recurring', '=', True)]"/>
+                <group>
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_salary_attachment" model="ir.actions.act_window">
+        <field name="name">Payslip Adjustments</field>
+        <field name="res_model">hr.salary.attachment</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_salary_attachment_view_search"/>
+    </record>
+</odoo>

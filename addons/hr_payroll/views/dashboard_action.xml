@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="action_hr_payroll_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">hr_payroll_dashboard</field>
+    </record>
+    <record id="action_hr_payroll_payrun_start_warning" model="ir.actions.client">
+        <field name="name">Pay Run Warnings</field>
+        <field name="tag">hr_payroll.payrun_start_warning</field>
+    </record>
+</odoo>

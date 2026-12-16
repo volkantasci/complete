@@ -1,0 +1,84 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr_payroll</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Payroll" string="Payroll" name="hr_payroll"
+                     logo="/hr_payroll/static/description/icon.png"
+                     groups="hr_payroll.group_hr_payroll_manager">
+                    <block title="Payroll" name="payroll_settings_block">
+                        <setting id="payroll_contract_notice_setting"
+                                 string="Contract Expiration Notice Period"
+                                 help="Number of days before a contract expiration is reported.">
+                            <div class="content-group mt-2 d-flex align-items-center gap-2">
+                                <field name="contract_expiration_notice_days" class="oe_inline"/>
+                                <span>days</span>
+                            </div>
+                        </setting>
+                        <setting id="payroll_work_permit_notice_setting"
+                                 string="Work Permit Expiration Notice Period"
+                                 help="Number of days before a work permit expiration is reported.">
+                            <div class="content-group mt-2 d-flex align-items-center gap-2">
+                                <field name="work_permit_expiration_notice_days" class="oe_inline"/>
+                                <span>days</span>
+                            </div>
+                        </setting>
+                        <setting id="payroll_ytd_reset_setting" string="YTD Reset Date"
+                                 help="Day and month at which year-to-date payroll totals reset.">
+                            <div class="content-group mt-2 d-flex align-items-center gap-2">
+                                <field name="ytd_reset_day" class="oe_inline"/>
+                                <span>/</span>
+                                <field name="ytd_reset_month" class="oe_inline"/>
+                            </div>
+                        </setting>
+                        <setting id="payroll_first_payrun_setting" string="First Payrun Date"
+                                 help="Starting month used for payroll tracking.">
+                            <field name="first_payrun_date"/>
+                        </setting>
+                        <setting id="payroll_send_payslips_setting"
+                                 string="Send Payslips To Employees"
+                                 help="Choose when payslips are sent to employees.">
+                            <field name="payslip_generate_and_send_trigger"
+                                   widget="radio"/>
+                        </setting>
+                        <setting id="payroll_closing_date_setting" string="Payroll Closing Date"
+                                 help="Closing day used for monthly payroll batches.">
+                            <field name="payroll_closing_date"/>
+                        </setting>
+                        <setting id="payroll_sepa_setting" string="SEPA Payments"
+                                 help="Generate SEPA pain.001 salary payment files.">
+                            <field name="module_hr_payroll_account_iso20022"/>
+                        </setting>
+                    </block>
+                    <block title="Accounting" name="payroll_accounting_block">
+                        <setting id="payroll_accounting_hint" string="Journal Entries"
+                                 help="Payroll Accounting adds journal entry options.">
+                            <div class="text-muted">
+                                Configure batch journal entries once Payroll Accounting is installed.
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Time Off" name="payroll_time_off_block">
+                        <setting id="payroll_deferred_time_off_setting"
+                                 string="Deferred Time Off"
+                                 help="Responsible notified when approved time off overlaps a validated payslip.">
+                            <field name="deferred_time_off_manager"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_hr_payroll_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">inline</field>
+        <field name="context">{'module': 'hr_payroll', 'bin_size': False}</field>
+    </record>
+</odoo>

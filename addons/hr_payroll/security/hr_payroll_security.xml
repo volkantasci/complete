@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="0">
+        <record model="res.groups.privilege" id="res_groups_privilege_payroll">
+            <field name="name">Payroll</field>
+            <field name="category_id" ref="base.module_category_human_resources"/>
+            <field name="sequence" eval="19"/>
+        </record>
+
+        <record model="res.groups" id="group_hr_payroll_user">
+            <field name="name">Assistant: Prepare and view payslips</field>
+            <field name="sequence" eval="5"/>
+            <field name="privilege_id" ref="res_groups_privilege_payroll"/>
+            <field name="implied_ids" eval="[Command.link(ref('hr.group_hr_user'))]"/>
+            <field name="comment">Draft payslips and pay runs, manage payslip adjustments, run headcount snapshots, and view assistant-level dashboard warnings.</field>
+        </record>
+
+        <record model="res.groups" id="group_hr_payroll_officer">
+            <field name="name">Officer: Validate and pay</field>
+            <field name="sequence" eval="10"/>
+            <field name="privilege_id" ref="res_groups_privilege_payroll"/>
+            <field name="implied_ids" eval="[Command.link(ref('group_hr_payroll_user'))]"/>
+            <field name="comment">Validate payslips and pay runs, run corrections, export payment reports, and mark pay runs as paid.</field>
+        </record>
+
+        <record model="res.groups" id="group_hr_payroll_manager">
+            <field name="name">Administrator</field>
+            <field name="sequence" eval="20"/>
+            <field name="privilege_id" ref="res_groups_privilege_payroll"/>
+            <field name="implied_ids" eval="[Command.link(ref('group_hr_payroll_officer')), Command.link(ref('hr.group_hr_manager'))]"/>
+            <field name="user_ids" eval="[Command.link(ref('base.user_root')), Command.link(ref('base.user_admin'))]"/>
+            <field name="comment">Configure salary rules, rule parameters, work entry types, payroll warnings, benefits, and payroll settings.</field>
+        </record>
+
+        <record model="res.groups" id="group_payslip_display">
+            <field name="name">Display payslip PDF</field>
+            <field name="comment">Controls the inline PDF preview pane on payslip forms.</field>
+        </record>
+
+        <!-- Internal users may display payslip PDFs of records they can access. -->
+        <record id="base.group_user" model="res.groups">
+            <field name="implied_ids" eval="[Command.link(ref('hr_payroll.group_payslip_display'))]"/>
+        </record>
+    </data>
+</odoo>

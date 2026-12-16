@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_payroll.PayrunStartWarning">
+        <div class="o_hr_payroll_start_warning">
+            <h3>Pay Run Warnings</h3>
+            <div t-if="!this.state.warnings.length" class="alert alert-success">
+                No blocking warning was found for this pay run.
+            </div>
+            <div t-foreach="this.state.warnings" t-as="warning"
+                 class="o_hr_payroll_warning_card"
+                 t-att-class="'o_hr_payroll_warning_' + (warning.color || 'warning')">
+                <div class="o_hr_payroll_warning_body">
+                    <strong t-out="warning.name"/>
+                    <span t-out="warning.description"/>
+                </div>
+                <button type="button" class="btn btn-link"
+                        t-on-click="() => this.openWarning(warning)">
+                    See details
+                </button>
+            </div>
+            <button type="button" class="btn btn-primary"
+                    t-on-click="() => this.continuePayrun()">
+                Open Pay Run
+            </button>
+        </div>
+    </t>
+</templates>

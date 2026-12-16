@@ -1,0 +1,165 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_payroll_payment_report_view_form" model="ir.ui.view">
+        <field name="name">hr.payroll.payment.report.wizard.form</field>
+        <field name="model">hr.payroll.payment.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Payment Report">
+                <group>
+                    <field name="payslip_run_id" invisible="1"/>
+                    <field name="payslip_ids" invisible="1"/>
+                    <field name="export_format"/>
+                    <field name="effective_date"/>
+                    <field name="include_unpaid"/>
+                    <field name="unpaid_payslips" widget="many2many_tags" readonly="1"
+                           invisible="not include_unpaid"/>
+                    <field name="payment_report_filename" readonly="1"
+                           invisible="not payment_report_filename"/>
+                    <field name="payment_report" filename="payment_report_filename"
+                           readonly="1" invisible="not payment_report"/>
+                </group>
+                <footer>
+                    <button name="mark_as_paid" string="Mark as Paid" type="object"
+                            class="btn-primary"/>
+                    <button name="download_report" string="Download" type="object"
+                            class="btn-secondary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_correction_wizard_form" model="ir.ui.view">
+        <field name="name">hr.payslip.correction.wizard.form</field>
+        <field name="model">hr.payslip.correction.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Correct Payslip">
+                <group>
+                    <field name="correction_choice"/>
+                    <field name="employee_ids" widget="many2many_tags"
+                           invisible="payslip_ids"/>
+                    <field name="payslip_ids" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_revert_payslips" string="Revert Payslips"
+                            type="object" class="btn-secondary"/>
+                    <button name="action_correct_payslips" string="Create Corrected Payslips"
+                            type="object" class="btn-primary"/>
+                    <button name="action_keep_wrong_version" string="Keep Current Version"
+                            type="object" class="btn-secondary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_payroll_salary_increase_form" model="ir.ui.view">
+        <field name="name">hr.payroll.salary.increase.form</field>
+        <field name="model">hr.payroll.salary.increase</field>
+        <field name="arch" type="xml">
+            <form string="Salary Increase">
+                <group>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                    <field name="increase_date"/>
+                    <field name="increase_rate"/>
+                    <field name="applied_on"/>
+                    <field name="capped_wage" invisible="applied_on != 'capped'"/>
+                    <field name="extra_amount"/>
+                    <field name="state" readonly="1"/>
+                    <field name="affected_payslip_ids" readonly="1"
+                           invisible="not affected_payslip_ids"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" string="Apply Increase" type="object"
+                            class="btn-primary"/>
+                    <button name="action_correct_payslips" string="Correct Payslips"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'correction'"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_payroll_set_schedule_wizard_form" model="ir.ui.view">
+        <field name="name">hr.payroll.set.schedule.wizard.form</field>
+        <field name="model">hr.payroll.set.schedule.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Payroll Schedule">
+                <group>
+                    <field name="company_id" invisible="1"/>
+                    <field name="first_payrun_date"/>
+                    <field name="payroll_closing_date"/>
+                    <field name="resource_calendar_id"/>
+                </group>
+                <footer>
+                    <button name="action_save" string="Save" type="object"
+                            class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_salary_attachment_generate_multi_wizard_form" model="ir.ui.view">
+        <field name="name">hr.salary.attachment.generate.multi.wizard.form</field>
+        <field name="model">hr.salary.attachment.generate.multi.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate Payslip Adjustments">
+                <group>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                    <field name="salary_rule_id"/>
+                    <field name="description"/>
+                    <field name="amount"/>
+                    <field name="is_recurring"/>
+                    <field name="date_start"/>
+                    <field name="date_end"/>
+                    <field name="date_estimated_end"/>
+                </group>
+                <footer>
+                    <button name="action_generate_salary_adjustments" string="Generate"
+                            type="object" class="btn-primary"/>
+                    <button string="Discard" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_payroll_payment_report_wizard" model="ir.actions.act_window">
+        <field name="name">Payment Report</field>
+        <field name="res_model">hr.payroll.payment.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_hr_payslip_correction_wizard" model="ir.actions.act_window">
+        <field name="name">Correct Payslip</field>
+        <field name="res_model">hr.payslip.correction.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_hr_payroll_salary_increase" model="ir.actions.act_window">
+        <field name="name">Salary Increase</field>
+        <field name="res_model">hr.payroll.salary.increase</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_hr_payroll_set_schedule_wizard" model="ir.actions.act_window">
+        <field name="name">Payroll Schedule</field>
+        <field name="res_model">hr.payroll.set.schedule.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_hr_salary_attachment_generate_multi_wizard" model="ir.actions.act_window">
+        <field name="name">Generate Payslip Adjustments</field>
+        <field name="res_model">hr.salary.attachment.generate.multi.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

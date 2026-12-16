@@ -1,0 +1,59 @@
+/* Copyright 2026 Complete contributors
+SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_hr_payroll_dashboard {
+    background: #1E1E24;
+    color: #F1F3F5;
+
+    .o_hr_payroll_month_card,
+    .o_hr_payroll_warning_card,
+    .o_hr_payroll_payrun_dash_card {
+        background: #2A2B33;
+        border-color: #3C3E4A;
+        color: #F1F3F5;
+    }
+
+    .o_hr_payroll_dashboard_timeline::before {
+        background: #3C3E4A;
+    }
+
+    .o_hr_payroll_warning_danger {
+        background: linear-gradient(90deg, rgba(220, 53, 69, 0.25) 0%, #2A2B33 65%);
+        border-left-color: #DC3545;
+    }
+
+    .o_hr_payroll_warning_description {
+        color: #ADB5BD;
+    }
+}
+
+.o_hr_payroll_payrun_kanban .o_hr_payroll_payrun_card,
+.o_hr_payroll_payrun_payslip_kanban .o_hr_payroll_payslip_card {
+    background: #2A2B33;
+    border-color: #3C3E4A;
+    color: #F1F3F5;
+}
+
+.o_hr_payroll_payslip_form {
+    background: #262730;
+    color: #F1F3F5;
+}
+
+.o_hr_payroll_payslip_form .o_hr_payroll_show_all_toggle {
+    color: #F1F3F5;
+}
+
+.o_hr_payroll_payslip_form .o_hr_payroll_switch {
+    background: #2E303B;
+    border-color: #3C3E4A;
+}
+
+.o_hr_payroll_issue_badge {
+    background: rgba(255, 193, 7, 0.2);
+    color: #FFE8A1;
+}
+
+.o_hr_payroll_issue_danger {
+    background: rgba(220, 53, 69, 0.25);
+    color: #FFB3BA;
+}
