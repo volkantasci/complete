@@ -19,10 +19,6 @@ _EXPECTED_WAVE_E4 = [
 ]
 _FORBIDDEN_WAVE_E4 = [
     "spreadsheet_dashboard_hr_appraisal",
-    "hr_payroll",
-    "hr_payroll_account",
-    "documents_hr_payroll",
-    "hr_contract_salary",
     "sign_ai",
     "sign_itsme",
     "sign_emsigner",

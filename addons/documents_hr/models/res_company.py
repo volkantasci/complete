@@ -50,6 +50,10 @@ class HubHrCompany(models.Model):
         check_company=True,
     )
 
+    def _get_documents_employee_folders_editor_groups(self):
+        self.ensure_one()
+        return self.documents_hr_group_id
+
     def _generate_missing_documents_hr_groups(self) -> None:
         FuncGroup = self.env["res.group.functional"].sudo()
         hr_group = self.env.ref("hr.group_hr_user", raise_if_not_found=False)
@@ -91,9 +95,8 @@ class HubHrCompany(models.Model):
             if not company.documents_hr_group_id:
                 company._generate_missing_documents_hr_groups()
             if company.documents_employee_folder_id:
-                _ensure_group_edit_grant(
-                    self.env, company.documents_employee_folder_id, company.documents_hr_group_id
-                )
+                for grp in company._get_documents_employee_folders_editor_groups():
+                    _ensure_group_edit_grant(self.env, company.documents_employee_folder_id, grp)
                 continue
             folder_name = f"Employees - {company.name}"
             folder = Doc.with_context(active_test=False).search(
@@ -120,7 +123,8 @@ class HubHrCompany(models.Model):
                 )
             elif not folder.active:
                 folder.write({"active": True})
-            _ensure_group_edit_grant(self.env, folder, company.documents_hr_group_id)
+            for grp in company._get_documents_employee_folders_editor_groups():
+                _ensure_group_edit_grant(self.env, folder, grp)
             company.with_context(skip_hr_folder_sync=True).write(
                 {"documents_employee_folder_id": folder.id}
             )

@@ -44,7 +44,7 @@ class HubHrEmployee(models.Model):
     def _get_reserved_employee_subfolders(self) -> set[str]:
         return set()
 
-    def _generate_employee_documents_folders(self) -> None:
+    def _generate_employee_documents_folders(self, skip_subfolders: bool = False) -> None:
         Doc = self.env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True, no_document=True)
         for emp in self.sudo():
             company = emp.company_id or self.env.company
@@ -69,15 +69,16 @@ class HubHrEmployee(models.Model):
                         "res_id": emp.id,
                     }
                 )
-                _ensure_group_edit_grant(self.env, folder, company.documents_hr_group_id)
+                for grp in company._get_documents_employee_folders_editor_groups():
+                    _ensure_group_edit_grant(self.env, folder, grp)
                 emp.with_context(skip_emp_folder_rename=True).write(
                     {"hr_employee_folder_id": folder.id}
                 )
             else:
-                _ensure_group_edit_grant(
-                    self.env, emp.hr_employee_folder_id, company.documents_hr_group_id
-                )
-            emp._generate_employee_documents_subfolders()
+                for grp in company._get_documents_employee_folders_editor_groups():
+                    _ensure_group_edit_grant(self.env, emp.hr_employee_folder_id, grp)
+            if not skip_subfolders:
+                emp._generate_employee_documents_subfolders()
 
     def _generate_employee_documents_subfolders(self) -> None:
         Doc = self.env[_DOC_MODEL].sudo().with_context(documents_skip_audit=True, no_document=True)

@@ -151,6 +151,14 @@ COMPATIBILITY_NAMES = frozenset({
     "planning_field_service_sale_stock",  # slice 032-wave-d4-field-service
     "planning_field_service_sale_worksheet",  # slice 032-wave-d4-field-service
     "planning_field_service_sale_timesheet_barcodes",  # slice 032-wave-d4-field-service
+    "hr_payroll",  # slice 033-wave-d5-hr-payroll
+    "hr_payroll_account",  # slice 033-wave-d5-hr-payroll
+    "hr_contract_salary",  # slice 033-wave-d5-hr-payroll
+    "hr_payroll_attendance",  # slice 033-wave-d5-hr-payroll
+    "hr_payroll_expense",  # slice 033-wave-d5-hr-payroll
+    "hr_payroll_fleet",  # slice 033-wave-d5-hr-payroll
+    "hr_payroll_account_iso20022",  # slice 033-wave-d5-hr-payroll
+    "documents_hr_payroll",  # slice 033-wave-d5-hr-payroll
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
