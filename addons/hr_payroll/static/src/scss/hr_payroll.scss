@@ -163,13 +163,18 @@ $o-hr-payroll-teal: #017E84;
     .o_kanban_renderer {
         display: flex;
         flex-direction: column;
+        align-content: flex-start !important;
+        justify-content: flex-start !important;
+        gap: 10px;
         width: 100%;
     }
 
     .o_kanban_record {
         width: 100% !important;
         max-width: none !important;
-        margin: 6px 16px;
+        flex: 0 0 auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
         padding: 0;
         border: 0;
         background: transparent;

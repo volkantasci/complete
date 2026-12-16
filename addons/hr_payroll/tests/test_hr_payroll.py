@@ -54,7 +54,8 @@ class TestHrPayroll(TransactionCase):  #
         employee = employee or self.employee  #
         version = version or employee.version_ids[:1]  #
         date_from = date(2026, month, 1)  #
-        date_to = date(2026, month + 1, 1) - timedelta(days=1)  #
+        next_m = date(2027, 1, 1) if month == 12 else date(2026, month + 1, 1)
+        date_to = next_m - timedelta(days=1)  #
         return self.env["hr.payslip"].create({  #
             "employee_id": employee.id,
             "version_id": version.id,

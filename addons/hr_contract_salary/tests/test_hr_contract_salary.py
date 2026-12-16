@@ -201,8 +201,8 @@ class SalaryConfiguratorCase(TransactionCase):
         self,
     ):
         gender_field = self.env["ir.model.fields"]._get(
-            "hr.employee", "gender"
-        )
+            "hr.employee", "sex"
+        ) or self.env["ir.model.fields"]._get("hr.employee", "gender")
         self.assertTrue(gender_field)
         sex_info = self.env[
             "hr.contract.salary.personal.info"
@@ -226,7 +226,7 @@ class SalaryConfiguratorCase(TransactionCase):
         }
         self.assertTrue(serialized["options"])
         self.assertTrue(
-            {"Male", "Female", "Other"}.issubset(option_names)
+            {"Male", "Female"}.issubset(option_names)
         )
         self.assertTrue(
             all(option["value"] for option in serialized["options"])

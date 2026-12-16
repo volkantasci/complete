@@ -509,10 +509,14 @@ class SalaryOfferRecord(odoo_models.Model):
                 for value in explicit_values
             ]
         field_ref = info.res_field_id
-        if not field_ref or field_ref.model not in self.env:
+        model_name = field_ref.model if field_ref and field_ref.model in self.env else None
+        field_name = field_ref.name if field_ref else None
+        if not model_name and (info.name or "").strip().lower() in ("sex", "gender"):
+            model_name = "hr.employee"
+            field_name = "sex" if "sex" in self.env["hr.employee"]._fields else "gender"
+        if not model_name or not field_name:
             return []
-        model_name = field_ref.model
-        field_def = self.env[model_name]._fields.get(field_ref.name)
+        field_def = self.env[model_name]._fields.get(field_name)
         selection = (
             getattr(field_def, "selection", None)
             if field_def

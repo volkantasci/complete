@@ -1,6 +1,6 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
-import { Component, proxy, t, useProps } from "@odoo/owl";  // payroll
+import { Component, onWillStart, onWillUpdateProps, proxy, t, useProps } from "@odoo/owl";  // payroll
 import { registry } from "@web/core/registry";  // payroll
 import { formatDate } from "@web/core/l10n/dates";  // payroll
 import { useService } from "@web/core/utils/hooks";  // payroll
@@ -88,6 +88,37 @@ export class PayslipHeader extends Component {  // payroll
 
     props = useProps({ record: t.object(), readonly: t.boolean().optional() });  // payroll
 
+    setup() {
+        this.orm = useService("orm");
+        this.state = proxy({ fetchedEmployeeName: "" });
+        this._fetchedEmpId = null;
+        onWillStart(async () => {
+            await this._ensureEmployeeName(this.props.record);
+        });
+        onWillUpdateProps(async (nextProps) => {
+            await this._ensureEmployeeName(nextProps.record);
+        });
+    }
+
+    async _ensureEmployeeName(record) {
+        const emp = record?.data?.employee_id;
+        const empId = Array.isArray(emp) ? emp[0] : emp?.id;
+        const known = Array.isArray(emp) ? emp[1] : (emp?.display_name || emp?.name || "");
+        if (known) {
+            this.state.fetchedEmployeeName = known;
+            this._fetchedEmpId = empId;
+            return;
+        }
+        if (!empId || this._fetchedEmpId === empId) {
+            return;
+        }
+        this._fetchedEmpId = empId;
+        const rows = await this.orm.read("hr.employee", [empId], ["name"]).catch(() => []);
+        if (rows && rows[0]?.name) {
+            this.state.fetchedEmployeeName = rows[0].name;
+        }
+    }
+
     get data() {
         return this.props.record.data;  // payroll
     }
@@ -97,11 +128,20 @@ export class PayslipHeader extends Component {  // payroll
     }
 
     get employeeId() {
-        return this.employee ? this.employee.id : false;  // payroll
+        if (!this.employee) {
+            return false;
+        }
+        return Array.isArray(this.employee) ? this.employee[0] : this.employee.id;  // payroll
     }
 
     get employeeName() {
-        return this.employee ? this.employee.display_name : "";  // payroll
+        if (this.state.fetchedEmployeeName) {
+            return this.state.fetchedEmployeeName;
+        }
+        if (Array.isArray(this.employee) && this.employee[1]) {
+            return this.employee[1];
+        }
+        return this.employee?.display_name || this.employee?.name || this.data.name || "";  // payroll
     }
 
     get avatarUrl() {
@@ -138,6 +178,43 @@ export class PayslipTiles extends Component {  // payroll
 
     setup() {
         this.action = useService("action");  // payroll
+        this.orm = useService("orm");  // payroll
+        this.state = proxy({ workedDays: [], inputs: [] });  // payroll
+        this._loadedKey = null;  // payroll
+        onWillStart(async () => {
+            await this._loadTiles(this.props.record);
+        });
+        onWillUpdateProps(async (nextProps) => {
+            await this._loadTiles(nextProps.record);
+        });
+    }
+
+    async _loadTiles(record) {
+        const slipId = record?.resId;
+        const stateKey = `${slipId || 0}|${record?.data?.state || ""}|${record?.data?.net_wage || 0}|${record?.data?.sum_worked_days || 0}`;
+        if (!slipId) {
+            this.state.workedDays = [];
+            this.state.inputs = [];
+            return;
+        }
+        if (this._loadedKey === stateKey) {
+            return;
+        }
+        this._loadedKey = stateKey;
+        const [wdRows, inRows] = await Promise.all([
+            this.orm.searchRead(
+                "hr.payslip.worked_days",
+                [["payslip_id", "=", slipId]],
+                ["name", "code", "work_entry_type_id", "number_of_days", "number_of_hours", "amount"]
+            ).catch(() => []),
+            this.orm.searchRead(
+                "hr.payslip.input",
+                [["payslip_id", "=", slipId]],
+                ["name", "code", "salary_rule_id", "custom_name", "amount"]
+            ).catch(() => []),
+        ]);
+        this.state.workedDays = wdRows || [];
+        this.state.inputs = inRows || [];
     }
 
     get data() {
@@ -149,32 +226,30 @@ export class PayslipTiles extends Component {  // payroll
     }
 
     get workedDays() {
-        const collection = this.data.worked_days_line_ids;  // payroll
-        const records = collection?.records || [];  // payroll
-        return records.map((line) => {  // payroll
-            const name = line.data.name || line.data.work_entry_type_id?.display_name || "";  // payroll
+        return (this.state.workedDays || []).map((row) => {  // payroll
+            const wetName = Array.isArray(row.work_entry_type_id) ? row.work_entry_type_id[1] : "";
+            const name = row.name || wetName || row.code || "Work";  // payroll
             return {
-                id: line.resId,
+                id: row.id,
                 name,
                 badge: this.badgeFor(name),
-                days: this.formatNumber(line.data.number_of_days),  // payroll
-                hours: this.formatNumber(line.data.number_of_hours),  // payroll
-                amount: formatMonetary(line.data.amount || 0, { currencyId: this.currencyId }),  // payroll
+                days: this.formatNumber(row.number_of_days),  // payroll
+                hours: this.formatNumber(row.number_of_hours),  // payroll
+                amount: formatMonetary(row.amount || 0, { currencyId: this.currencyId }),  // payroll
             };
         });
     }
 
     get inputs() {
-        const collection = this.data.input_line_ids;  // payroll
-        const records = collection?.records || [];  // payroll
-        return records.map((line) => {  // payroll
-            const ruleName = line.data.salary_rule_id?.display_name || line.data.name || "";  // payroll
-            const custom = line.data.custom_name || "";  // payroll
+        return (this.state.inputs || []).map((row) => {  // payroll
+            const ruleLabel = Array.isArray(row.salary_rule_id) ? row.salary_rule_id[1] : "";
+            const ruleName = ruleLabel || row.name || row.code || "Input";  // payroll
+            const custom = row.custom_name || "";  // payroll
             return {
-                id: line.resId,
+                id: row.id,
                 name: ruleName,
                 description: custom && custom !== ruleName ? custom : "",  // payroll
-                amount: formatMonetary(line.data.amount || 0, { currencyId: this.currencyId }),  // payroll
+                amount: formatMonetary(row.amount || 0, { currencyId: this.currencyId }),  // payroll
             };
         });
     }
@@ -217,7 +292,11 @@ export class PayslipTiles extends Component {  // payroll
                 context: { default_payslip_id: this.props.record.resId },
             },
             {
-                onClose: () => this.props.record.model.load(),
+                onClose: async () => {
+                    this._loadedKey = null;
+                    await this.props.record.model.load();
+                    await this._loadTiles(this.props.record);
+                },
             }
         );
     }
@@ -234,15 +313,16 @@ export class PayslipPdfPreview extends Component {  // payroll
     }
 
     get visible() {
+        const st = this.props.record.data.state;
         return Boolean(
             this.props.record.resId &&
-            this.props.record.data.pdf_preview &&  // payroll
+            (this.props.record.data.pdf_preview || st === "validated" || st === "paid") &&  // payroll
             !this.ui.isSmall
         );
     }
 
     get pdfUrl() {
-        return `/print/payslips?list_ids=${this.props.record.resId}`;  // payroll
+        return `/report/html/hr_payroll.report_payslip_lang/${this.props.record.resId}`;  // payroll
     }
 
     toggle() {
@@ -277,7 +357,6 @@ export class UnpaidItemsLink extends Component {  // payroll
 }
 
 const FIELD_WIDGETS = {
-    payslip_lines_2many: ["one2many"],  // payroll
     salary_rule_style: ["selection"],  // payroll
     salary_attachment_2many: ["many2many"],  // payroll
     payrun_binary: ["binary"],
@@ -302,6 +381,10 @@ for (const [widgetName, supportedTypes] of Object.entries(FIELD_WIDGETS)) {  // 
 }
 
 const fieldsRegistry = registry.category("fields");  // payroll
+const one2manyField = fieldsRegistry.get("one2many");  // payroll
+if (one2manyField) {
+    fieldsRegistry.add("payslip_lines_2many", one2manyField);  // payroll
+}
 
 fieldsRegistry.add("actionable_warnings", {  // payroll
     component: ActionableWarningsField,  // payroll
