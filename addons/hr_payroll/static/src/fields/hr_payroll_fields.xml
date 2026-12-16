@@ -20,9 +20,9 @@
         <span class="badge rounded-pill o_hr_payroll_status_pill" t-att-class="this.badgeClass" t-if="this.value" t-out="this.label" />
     </t>
     <t t-name="hr_payroll.PayslipShowAllToggle">
-        <div class="o_hr_payroll_show_all_toggle">
+        <div class="o_hr_payroll_show_all_toggle" t-on-click="() =&gt; this.toggle()" style="cursor: pointer;">
             <span>Show all</span>
-            <button class="o_hr_payroll_switch" t-att-class="{ 'o_hr_payroll_switch_on': this.state.showAll }" t-on-click="() =&gt; this.toggle()" type="button">
+            <button class="o_hr_payroll_switch" t-att-class="{ 'o_hr_payroll_switch_on': this.state.showAll }" t-att-aria-pressed="this.state.showAll ? 'true' : 'false'" type="button">
                 <span class="o_hr_payroll_switch_dot" />
             </button>
         </div>
