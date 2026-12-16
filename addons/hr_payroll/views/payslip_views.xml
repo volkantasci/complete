@@ -1,0 +1,259 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_hr_payslip_tree" model="ir.ui.view">
+        <field name="name">hr.payslip.list</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <list string="Employee Payslips" js_class="hr_payroll_payslip_list" multi_edit="0">
+                <field name="employee_id" widget="many2one_avatar_employee_payroll"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="payslip_run_id"/>
+                <field name="sum_worked_paid_days"/>
+                <field name="employer_cost"/>
+                <field name="basic_wage"/>
+                <field name="net_wage"/>
+                <field name="state_display" widget="dropdown_selection_badge"/>
+                <field name="issues" widget="actionable_warnings" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_form" model="ir.ui.view">
+        <field name="name">hr.payslip.form</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <form string="Payslip" class="o_hr_payroll_payslip_form">
+                <header>
+                    <button name="compute_sheet" string="Compute" type="object"
+                            class="btn-secondary" invisible="state != 'draft'"/>
+                    <button name="action_payslip_done" string="Validate" type="object"
+                            class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_print_payslip" string="Print" type="object"
+                            class="btn-secondary" invisible="state == 'cancel'"/>
+                    <button name="action_send_by_email" string="Send By Email" type="object"
+                            class="btn-secondary"
+                            invisible="state != 'validated' and state != 'paid'"/>
+                    <button name="action_correct_payslip" string="Correct" type="object"
+                            class="btn-secondary"
+                            invisible="state != 'validated' and state != 'paid'"/>
+                    <button name="action_payslip_payment_report" string="Payment Report"
+                            type="object" class="btn-secondary"
+                            invisible="state != 'validated' and state != 'paid'"/>
+                    <button name="action_payslip_unpaid" string="Mark Unpaid" type="object"
+                            class="btn-secondary" invisible="state != 'paid'"/>
+                    <button name="action_payslip_cancel" string="Cancel" type="object"
+                            class="btn-secondary"
+                            invisible="state == 'cancel' or state == 'paid'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,validated,paid"/>
+                </header>
+                <sheet>
+                    <div name="button_box">
+                        <button name="action_open_salary_attachments" type="object"
+                                class="oe_stat_button">
+                            <i class="oi" data-icon="receipt_long" role="img" aria-label="Adjustments"/>
+                            <field name="salary_attachment_count" widget="statinfo"
+                                   string="Payslip Adjustments"/>
+                        </button>
+                        <button name="action_open_leaves" type="object" class="oe_stat_button">
+                            <i class="oi" data-icon="event" role="img" aria-label="Time Off"/>
+                            <span class="o_stat_text">Time Off</span>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Employee">
+                            <field name="employee_id"
+                                   widget="many2one_avatar_employee_payroll"/>
+                            <field name="version_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group string="Period &amp; Pay">
+                            <field name="date_from" readonly="state != 'draft'"/>
+                            <field name="date_to" readonly="1"/>
+                            <field name="struct_id" readonly="state != 'draft'"/>
+                            <field name="payslip_run_id" readonly="1"/>
+                            <field name="state_display" widget="dropdown_selection_badge"/>
+                        </group>
+                        <group string="Summary">
+                            <field name="sum_worked_paid_days"/>
+                            <field name="sum_worked_paid_hours"/>
+                            <field name="basic_wage"/>
+                            <field name="gross_wage"/>
+                            <field name="net_wage" widget="payslip_summary_figure"/>
+                            <field name="employer_cost"/>
+                            <field name="issues" widget="actionable_warnings" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Worked Days &amp; Inputs">
+                        <field name="worked_days_line_ids" nolabel="1" colspan="2">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="work_entry_type_id" widget="work_entry_type_tile"/>
+                                <field name="number_of_days"/>
+                                <field name="number_of_hours"/>
+                                <field name="amount"/>
+                                <field name="is_paid"/>
+                            </list>
+                        </field>
+                        <field name="input_line_ids" nolabel="1" colspan="2">
+                            <list editable="bottom">
+                                <field name="sequence" widget="handle"/>
+                                <field name="salary_rule_id"/>
+                                <field name="name"/>
+                                <field name="amount" widget="input_unit_tile"/>
+                            </list>
+                        </field>
+                    </group>
+                    <notebook>
+                        <page name="salary_computation" string="Salary Computation">
+                            <div class="o_hr_payroll_computation_header">
+                                <widget name="payslip_show_all_toggle"/>
+                            </div>
+                            <field name="line_ids" widget="payslip_lines_2many">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="salary_rule_id"/>
+                                    <field name="name"/>
+                                    <field name="quantity"/>
+                                    <field name="rate"/>
+                                    <field name="amount"/>
+                                    <field name="total"/>
+                                    <field name="ytd"/>
+                                    <field name="explanation" widget="explanation_tooltip"
+                                           optional="show"/>
+                                    <field name="category_ids" widget="many2many_tags"
+                                           optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="account_info" string="Other Info">
+                            <group name="other_info">
+                                <group string="Payroll Information">
+                                    <field name="struct_id" readonly="1"/>
+                                    <field name="struct_type_id"/>
+                                    <field name="version_id" readonly="1"/>
+                                    <field name="payroll_config_id"
+                                           widget="payroll_config_timeline"/>
+                                    <field name="department_id"/>
+                                    <field name="job_id"/>
+                                    <field name="employee_type_id"/>
+                                    <field name="wage_type"/>
+                                    <field name="wage"/>
+                                    <field name="hourly_wage"/>
+                                    <field name="schedule_pay"/>
+                                </group>
+                                <group string="Dates &amp; Accounting">
+                                    <field name="paid_date"/>
+                                    <field name="done_date"/>
+                                    <field name="compute_date"/>
+                                    <field name="payment_report_filename"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page name="payslip_adjustments" string="Payslip Adjustments">
+                            <field name="salary_attachment_ids"
+                                   widget="salary_attachment_2many">
+                                <list>
+                                    <field name="employee_id"/>
+                                    <field name="salary_rule_id"/>
+                                    <field name="description"/>
+                                    <field name="amount"/>
+                                    <field name="paid_amount"/>
+                                    <field name="remaining_amount"/>
+                                    <field name="state"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <field name="warning_count" invisible="1"/>
+                    <field name="error_count" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_payslip_search" model="ir.ui.view">
+        <field name="name">hr.payslip.search</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <search string="Payslips">
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="payslip_run_id"/>
+                <field name="struct_id"/>
+                <filter name="filter_draft" string="Draft"
+                        domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_validated" string="Validated"
+                        domain="[('state', '=', 'validated')]"/>
+                <filter name="filter_paid" string="Paid"
+                        domain="[('state', '=', 'paid')]"/>
+                <separator/>
+                <filter name="filter_cancelled" string="Cancelled"
+                        domain="[('state', '=', 'cancel')]"/>
+                <group>
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_state" string="Status"
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_date" string="Start Date"
+                            context="{'group_by': 'date_from'}"/>
+                    <filter name="group_payrun" string="Pay Run"
+                            context="{'group_by': 'payslip_run_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_payrun_payslip_kanban_card_view" model="ir.ui.view">
+        <field name="name">hr.payslip.kanban.payrun.card</field>
+        <field name="model">hr.payslip</field>
+        <field name="arch" type="xml">
+            <kanban string="Payslips" class="o_hr_payroll_payrun_payslip_kanban">
+                <field name="employee_id"/>
+                <field name="net_wage"/>
+                <field name="state_display"/>
+                <field name="currency_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_hr_payroll_payslip_card">
+                            <div class="o_hr_payroll_payslip_card_header">
+                                <field name="employee_id"
+                                       widget="many2one_avatar_employee_payroll"/>
+                                <field name="state_display"/>
+                            </div>
+                            <div class="o_hr_payroll_payslip_card_totals">
+                                <field name="net_wage" widget="payslip_summary_figure"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_hr_payslip" model="ir.actions.act_window">
+        <field name="name">Payslips</field>
+        <field name="res_model">hr.payslip</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_hr_payslip_search"/>
+        <field name="context">{'search_default_group_employee': 1}</field>
+    </record>
+
+    <record id="action_hr_payslip_new_off_cycle" model="ir.actions.act_window">
+        <field name="name">New Off-Cycle Payslip</field>
+        <field name="res_model">hr.payslip</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'default_state': 'draft'}</field>
+    </record>
+</odoo>

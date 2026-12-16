@@ -1,0 +1,433 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_salary_rule_view_form" model="ir.ui.view">
+        <field name="name">hr.salary.rule.form</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="arch" type="xml">
+            <form string="Salary Rule" js_class="salary_rule_form">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Net Salary"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Rule">
+                            <field name="code"/>
+                            <field name="sequence"/>
+                            <field name="struct_ids" widget="many2many_tags"/>
+                            <field name="category_ids" widget="many2many_tags"/>
+                            <field name="country_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Payslip Display">
+                            <field name="appears_on_payslip" widget="salary_rule_style"/>
+                            <field name="appears_on_employee_cost_dashboard"/>
+                            <field name="partner_id"/>
+                            <field name="round_of_computation"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="general" string="General">
+                            <group string="Condition">
+                                <field name="condition_select"/>
+                                <field name="condition_python"
+                                       invisible="condition_select != 'python'"/>
+                                <field name="condition_domain"
+                                       invisible="condition_select != 'domain'"/>
+                            </group>
+                            <group string="Computation">
+                                <field name="amount_select"/>
+                                <field name="amount_fix" invisible="amount_select != 'fix'"/>
+                                <field name="amount_percentage"
+                                       invisible="amount_select != 'percentage'"/>
+                                <field name="amount_percentage_base"
+                                       invisible="amount_select != 'percentage'"/>
+                                <field name="amount_python_compute"
+                                       invisible="amount_select != 'code'"/>
+                                <field name="quantity"/>
+                                <field name="explanation_template"/>
+                            </group>
+                            <group string="Payslip Input">
+                                <field name="input_name"/>
+                                <field name="input_usage_employee"/>
+                                <field name="input_usage_payslip"/>
+                                <field name="input_selected_by_default"/>
+                                <field name="input_section"/>
+                                <field name="input_default_value"
+                                       widget="salary_rule_unit_tile"/>
+                                <field name="input_suffix"/>
+                                <field name="input_used_in_definition"/>
+                                <field name="user_instructions"/>
+                            </group>
+                            <field name="note"/>
+                        </page>
+                        <page name="display" string="Display">
+                            <group string="PDF Typography">
+                                <field name="title"/>
+                                <field name="color"/>
+                                <field name="bold"/>
+                                <field name="underline"/>
+                                <field name="italic"/>
+                                <field name="indented"/>
+                                <field name="space_above"/>
+                                <field name="hide_amount"/>
+                                <field name="display_in_pdf_extra_info"/>
+                            </group>
+                            <group string="Audit">
+                                <field name="modified_by_user"/>
+                                <field name="created_by_user"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_salary_rule_view_list" model="ir.ui.view">
+        <field name="name">hr.salary.rule.list</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="arch" type="xml">
+            <list string="Salary Rules" js_class="salary_rule_list">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_ids" widget="many2many_tags"/>
+                <field name="struct_ids" widget="many2many_tags"/>
+                <field name="appears_on_payslip" widget="salary_rule_style"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_salary_rule_view_search" model="ir.ui.view">
+        <field name="name">hr.salary.rule.search</field>
+        <field name="model">hr.salary.rule</field>
+        <field name="arch" type="xml">
+            <search string="Salary Rules">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="category_ids"/>
+                <field name="struct_ids"/>
+                <filter name="filter_input_payslip" string="Payslip Inputs"
+                        domain="[('input_usage_payslip', '=', True)]"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category"
+                            context="{'group_by': 'category_ids'}"/>
+                    <filter name="group_struct" string="Pay Structure"
+                            context="{'group_by': 'struct_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_salary_rule_category_view_form" model="ir.ui.view">
+        <field name="name">hr.salary.rule.category.form</field>
+        <field name="model">hr.salary.rule.category</field>
+        <field name="arch" type="xml">
+            <form string="Salary Rule Category">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Category">
+                            <field name="code"/>
+                            <field name="parent_id"/>
+                            <field name="country_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Premium Pay">
+                            <field name="is_premium_pay"/>
+                            <field name="parent_is_premium_pay"/>
+                            <field name="premium_amount_per_hour"/>
+                            <field name="premium_amount_per_day"/>
+                            <field name="premium_percentage_hourly_rate"/>
+                        </group>
+                    </group>
+                    <group string="Options">
+                        <field name="optional_on_work_entry_type_ids"
+                               widget="many2many_tags"/>
+                    </group>
+                    <notebook>
+                        <page name="rules" string="Salary Rules">
+                            <field name="salary_rule_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="note" string="Notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_salary_rule_category_view_list" model="ir.ui.view">
+        <field name="name">hr.salary.rule.category.list</field>
+        <field name="model">hr.salary.rule.category</field>
+        <field name="arch" type="xml">
+            <list string="Salary Rule Categories">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="parent_id"/>
+                <field name="is_premium_pay"/>
+                <field name="country_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_salary_rule_section_view_list" model="ir.ui.view">
+        <field name="name">hr.salary.rule.section.list</field>
+        <field name="model">hr.salary.rule.section</field>
+        <field name="arch" type="xml">
+            <list string="Salary Input Sections" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="struct_ids" widget="many2many_tags"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_rule_parameter_view_form" model="ir.ui.view">
+        <field name="name">hr.rule.parameter.form</field>
+        <field name="model">hr.rule.parameter</field>
+        <field name="arch" type="xml">
+            <form string="Rule Parameter">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_salary_rules" type="object"
+                                class="oe_stat_button">
+                            <field name="salary_rule_count" widget="statinfo"
+                                   string="Salary Rules"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group string="Parameter">
+                            <field name="code"/>
+                            <field name="country_id"/>
+                            <field name="valid_since"/>
+                            <field name="current_value_one_line"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Audit">
+                            <field name="modified_by_user"/>
+                            <field name="created_by_user"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                    <notebook>
+                        <page name="versions" string="Values">
+                            <field name="parameter_version_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="date_from"/>
+                                    <field name="parameter_value"/>
+                                    <field name="country_id"/>
+                                    <field name="modified_by_user"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="rules" string="Used By">
+                            <field name="salary_rule_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_rule_parameter_view_list" model="ir.ui.view">
+        <field name="name">hr.rule.parameter.list</field>
+        <field name="model">hr.rule.parameter</field>
+        <field name="arch" type="xml">
+            <list string="Rule Parameters">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="valid_since"/>
+                <field name="current_value_one_line"/>
+                <field name="country_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_rule_parameter_view_search" model="ir.ui.view">
+        <field name="name">hr.rule.parameter.search</field>
+        <field name="model">hr.rule.parameter</field>
+        <field name="arch" type="xml">
+            <search string="Rule Parameters">
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_salary_rule" model="ir.actions.act_window">
+        <field name="name">Salary Rules</field>
+        <field name="res_model">hr.salary.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_salary_rule_view_search"/>
+        <field name="context">{'search_default_group_category': 1}</field>
+    </record>
+
+    <record id="action_hr_salary_rule_category" model="ir.actions.act_window">
+        <field name="name">Salary Rule Categories</field>
+        <field name="res_model">hr.salary.rule.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_hr_salary_rule_section" model="ir.actions.act_window">
+        <field name="name">Salary Input Sections</field>
+        <field name="res_model">hr.salary.rule.section</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_hr_rule_parameter" model="ir.actions.act_window">
+        <field name="name">Rule Parameters</field>
+        <field name="res_model">hr.rule.parameter</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_rule_parameter_view_search"/>
+    </record>
+    <record id="hr_contract_salary_benefit_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.benefit.list</field>
+        <field name="model">hr.contract.salary.benefit</field>
+        <field name="arch" type="xml">
+            <list string="Salary Benefits">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="benefit_type_id"/>
+                <field name="structure_type_id"/>
+                <field name="source"/>
+                <field name="salary_rule_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_contract_salary_benefit_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.salary.benefit.form</field>
+        <field name="model">hr.contract.salary.benefit</field>
+        <field name="arch" type="xml">
+            <form string="Salary Benefit">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Benefit">
+                            <field name="benefit_type_id"/>
+                            <field name="structure_type_id"/>
+                            <field name="source"/>
+                            <field name="res_field_id" invisible="source != 'field'"/>
+                            <field name="cost_res_field_id" invisible="source != 'field'"/>
+                            <field name="field" invisible="source != 'field'"/>
+                            <field name="cost_field" invisible="source != 'field'"/>
+                            <field name="salary_rule_id" invisible="source != 'rule'"/>
+                            <field name="salary_rule_ids" widget="many2many_tags"
+                                   invisible="source != 'rule'"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Display">
+                            <field name="country_id"/>
+                            <field name="view_ids" widget="many2many_tags"/>
+                            <field name="description"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_contract_salary_benefit_type_view_list" model="ir.ui.view">
+        <field name="name">hr.contract.salary.benefit.type.list</field>
+        <field name="model">hr.contract.salary.benefit.type</field>
+        <field name="arch" type="xml">
+            <list string="Benefit Types" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="periodicity"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_work_entry_type_view_list" model="ir.ui.view">
+        <field name="name">hr.work.entry.type.list.payroll</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="arch" type="xml">
+            <list string="Work Entry Types">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="display_hours"/>
+                <field name="round_days_type"/>
+                <field name="category_ids" widget="many2many_tags"/>
+                <field name="optional_category_ids" widget="many2many_tags"/>
+                <field name="is_extra_hours"/>
+                <field name="modified_by_user"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_work_entry_type_view_form" model="ir.ui.view">
+        <field name="name">hr.work.entry.type.form.payroll</field>
+        <field name="model">hr.work.entry.type</field>
+        <field name="arch" type="xml">
+            <form string="Work Entry Type">
+                <sheet>
+                    <group>
+                        <group string="Identification">
+                            <field name="name"/>
+                            <field name="code"/>
+                        </group>
+                        <group string="Payroll">
+                            <field name="display_hours"/>
+                            <field name="round_days_type"/>
+                            <field name="is_extra_hours" readonly="1"/>
+                            <field name="modified_by_user" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Salary Rule Categories">
+                        <field name="category_ids" widget="many2many_tags"/>
+                        <field name="optional_category_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_hr_contract_salary_benefit" model="ir.actions.act_window">
+        <field name="name">Benefits</field>
+        <field name="res_model">hr.contract.salary.benefit</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_hr_work_entry_type_payroll" model="ir.actions.act_window">
+        <field name="name">Work Entry Types</field>
+        <field name="res_model">hr.work.entry.type</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('hr_work_entry_type_view_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('hr_work_entry_type_view_form')}),
+        ]"/>
+    </record>
+</odoo>

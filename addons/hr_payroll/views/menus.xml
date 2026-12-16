@@ -1,0 +1,111 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_hr_payroll_root" name="Payroll" sequence="55"
+              web_icon="hr_payroll,static/description/icon.png"
+              groups="hr_payroll.group_hr_payroll_user"/>
+
+    <menuitem id="menu_hr_payroll_dashboard" name="Dashboard"
+              parent="menu_hr_payroll_root" action="action_hr_payroll_dashboard"
+              sequence="1" groups="hr_payroll.group_hr_payroll_user"/>
+
+    <menuitem id="menu_hr_payroll_employees_root" name="Employees"
+              parent="menu_hr_payroll_root" sequence="2"
+              groups="hr_payroll.group_hr_payroll_user"/>
+    <menuitem id="menu_hr_payroll_employees" name="Employees"
+              parent="menu_hr_payroll_employees_root" action="action_hr_payroll_employee"
+              sequence="10"/>
+    <menuitem id="menu_hr_payroll_employee_records" name="Employee Records"
+              parent="menu_hr_payroll_employees_root" action="action_hr_version_payroll"
+              sequence="20" groups="base.group_no_one"/>
+    <menuitem id="menu_hr_payroll_salary_adjustments" name="Payslip Adjustments"
+              parent="menu_hr_payroll_employees_root" action="action_hr_salary_attachment"
+              sequence="30"/>
+    <menuitem id="menu_hr_payroll_salary_increase" name="Salary Increase"
+              parent="menu_hr_payroll_employees_root" action="action_hr_payroll_salary_increase"
+              sequence="40"/>
+
+    <menuitem id="menu_hr_payroll_time_offs" name="Time Offs"
+              parent="menu_hr_payroll_root"
+              action="hr_holidays_gantt.action_hr_payroll_time_off_gantt"
+              sequence="3" groups="hr_payroll.group_hr_payroll_user"/>
+
+    <menuitem id="menu_hr_payroll_payslips" name="Payslips"
+              parent="menu_hr_payroll_root" sequence="4"
+              groups="hr_payroll.group_hr_payroll_user"/>
+    <menuitem id="menu_hr_payroll_payslips_list" name="Payslips"
+              parent="menu_hr_payroll_payslips" action="action_hr_payslip" sequence="10"/>
+    <menuitem id="menu_hr_payroll_payslips_new_off_cycle" name="New Off-Cycle Payslip"
+              parent="menu_hr_payroll_payslips" action="action_hr_payslip_new_off_cycle"
+              sequence="20"/>
+    <menuitem id="menu_hr_payroll_payruns" name="Pay Runs"
+              parent="menu_hr_payroll_payslips" action="action_hr_payslip_run"
+              sequence="30"/>
+
+    <menuitem id="menu_hr_payroll_report" name="Reporting"
+              parent="menu_hr_payroll_root" sequence="5"
+              groups="hr_payroll.group_hr_payroll_user"/>
+    <menuitem id="menu_hr_payroll_reporting_payslip" name="Payslip"
+              parent="menu_hr_payroll_report" sequence="10"/>
+    <menuitem id="menu_hr_payroll_reporting_payslip_lines" name="Payslip Lines"
+              parent="menu_hr_payroll_reporting_payslip"
+              action="action_hr_payslip_line_report" sequence="10"/>
+    <menuitem id="menu_hr_payroll_reporting_working_days" name="Working Days"
+              parent="menu_hr_payroll_reporting_payslip"
+              action="action_hr_payslip_worked_days_report" sequence="20"/>
+    <menuitem id="menu_hr_payroll_reporting_other_inputs" name="Other Inputs"
+              parent="menu_hr_payroll_reporting_payslip"
+              action="action_hr_payslip_input_report" sequence="30"/>
+    <menuitem id="menu_hr_payroll_reporting_logs" name="Logs"
+              parent="menu_hr_payroll_report" sequence="20"/>
+    <menuitem id="menu_hr_payroll_reporting_audit_trail" name="Audit Trail"
+              parent="menu_hr_payroll_reporting_logs"
+              action="action_hr_payroll_audit_trail" sequence="10"/>
+    <menuitem id="menu_hr_payroll_reporting_headcount" name="Headcount"
+              parent="menu_hr_payroll_report"
+              action="action_hr_payroll_headcount" sequence="30"/>
+
+    <menuitem id="menu_hr_payroll_configuration" name="Configuration"
+              parent="menu_hr_payroll_root" sequence="6"
+              groups="hr_payroll.group_hr_payroll_user"/>
+    <menuitem id="menu_hr_payroll_config_settings" name="Settings"
+              parent="menu_hr_payroll_configuration" action="action_hr_payroll_settings"
+              sequence="10" groups="hr_payroll.group_hr_payroll_manager"/>
+    <menuitem id="menu_hr_payroll_config_employee_types" name="Employee Types"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_employee_type_payroll" sequence="20"/>
+    <menuitem id="menu_hr_payroll_config_structure_types" name="Structure Types"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_payroll_structure_type" sequence="30"/>
+    <menuitem id="menu_hr_payroll_config_structures" name="Structures"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_payroll_structure" sequence="40"/>
+    <menuitem id="menu_hr_payroll_config_rules" name="Rules"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_salary_rule" sequence="50"/>
+    <menuitem id="menu_hr_payroll_config_rule_categories" name="Rule Categories"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_salary_rule_category" sequence="60"/>
+    <menuitem id="menu_hr_payroll_config_rule_parameters" name="Rule Parameters"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_rule_parameter" sequence="70"/>
+    <menuitem id="menu_hr_payroll_config_sections" name="Salary Input Sections"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_salary_rule_section" sequence="80"
+              groups="base.group_no_one"/>
+    <menuitem id="menu_hr_payroll_config_warnings" name="Payroll Warnings"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_payroll_warning" sequence="90"/>
+    <menuitem id="menu_hr_payroll_config_declarations" name="Employee Declarations"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_payroll_employee_declaration" sequence="100"/>
+    <menuitem id="menu_hr_payroll_config_contract_templates" name="Contract Templates"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_contract_template" sequence="15"/>
+    <menuitem id="menu_hr_payroll_config_work_entry_types" name="Work Entry Types"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_work_entry_type_payroll" sequence="65"/>
+    <menuitem id="menu_hr_payroll_config_benefits" name="Benefits"
+              parent="menu_hr_payroll_configuration"
+              action="action_hr_contract_salary_benefit" sequence="75"/>
+</odoo>

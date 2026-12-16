@@ -1,0 +1,282 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="payroll_hr_employee_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.form.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="mode">primary</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_payslips" type="object"
+                        class="oe_stat_button"
+                        groups="hr_payroll.group_hr_payroll_user"
+                        invisible="payslip_count == 0">
+                    <field name="payslip_count" widget="statinfo" string="Payslips"/>
+                </button>
+                <button name="action_open_salary_attachments" type="object"
+                        class="oe_stat_button"
+                        groups="hr_payroll.group_hr_payroll_user"
+                        invisible="salary_attachment_count == 0">
+                    <field name="salary_attachment_count" widget="statinfo"
+                           string="Payslip Adjustments"/>
+                </button>
+            </xpath>
+            <xpath expr="//page[@name='work_information']" position="inside">
+                <group name="payroll_group" string="Payroll"
+                       groups="hr_payroll.group_hr_payroll_user">
+                    <group string="Contract &amp; Wage">
+                        <field name="registration_number" groups="hr.group_hr_user"/>
+                        <field name="external_code"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="structure_type_id"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="structure_id"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="schedule_pay"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="wage_type"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="wage" groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="hourly_wage"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="work_time_rate"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="final_yearly_costs"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                    </group>
+                    <group string="Review &amp; Issues">
+                        <field name="review_state"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="date_to_review"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="off_cycle_invisible"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="disabled"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="issues" widget="actionable_warnings"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                        <field name="payroll_properties"
+                               groups="hr_payroll.group_hr_payroll_user"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="payroll_hr_employee_view_list" model="ir.ui.view">
+        <field name="name">hr.employee.list.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <list string="Employees" js_class="hr_payroll_employee_list">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <field name="work_email" optional="show"/>
+                <field name="wage" groups="hr_payroll.group_hr_payroll_user"/>
+                <field name="structure_type_id" groups="hr_payroll.group_hr_payroll_user"/>
+                <field name="payslip_count" groups="hr_payroll.group_hr_payroll_user"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="payroll_hr_employee_view_search" model="ir.ui.view">
+        <field name="name">hr.employee.search.payroll</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <search string="Employees">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="department_id"/>
+                <filter name="filter_active" string="Active"
+                        domain="[('active', '=', True)]"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_department" string="Department"
+                            context="{'group_by': 'department_id'}"/>
+                    <filter name="group_job" string="Job Position"
+                            context="{'group_by': 'job_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_contract_template_view_form" model="ir.ui.view">
+        <field name="name">hr.version.form.payroll.template</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <form string="Contract Template">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Standard Contract"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Employee &amp; Company">
+                            <field name="employee_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="department_id"/>
+                            <field name="job_id"/>
+                            <field name="employee_type_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Dates">
+                            <field name="date_version"/>
+                            <field name="contract_date_start"/>
+                            <field name="contract_date_end"/>
+                        </group>
+                        <group string="Payroll">
+                            <field name="structure_type_id"/>
+                            <field name="structure_id" readonly="1"/>
+                            <field name="wage_type"/>
+                            <field name="schedule_pay" readonly="1"/>
+                            <field name="wage"/>
+                            <field name="hourly_wage"/>
+                            <field name="work_time_rate"/>
+                            <field name="final_yearly_costs"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="is_non_resident"/>
+                            <field name="disabled"/>
+                             <field name="company_currency_id" invisible="1"/>
+                        </group>
+                        <group string="Issues">
+                            <field name="payroll_properties"/>
+                            <field name="issues"/>
+                            <field name="holidays"/>
+                            <field name="payroll_config_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_hr_version_payroll_list" model="ir.ui.view">
+        <field name="name">hr.version.list.payroll</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <list string="Employee Records" js_class="hr_version_payrun_list">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="date_version"/>
+                <field name="contract_date_start"/>
+                <field name="contract_date_end"/>
+                <field name="structure_type_id"/>
+                <field name="wage"/>
+                <field name="schedule_pay"/>
+                <field name="wage_type"/>
+                <field name="active"/>
+                <field name="company_currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_hr_version_payroll_search" model="ir.ui.view">
+        <field name="name">hr.version.search.payroll</field>
+        <field name="model">hr.version</field>
+        <field name="arch" type="xml">
+            <search string="Employee Records">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="structure_type_id"/>
+                <filter name="filter_active" string="Active"
+                        domain="[('active', '=', True)]"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_employee" string="Employee"
+                            context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_structure_type" string="Structure Type"
+                            context="{'group_by': 'structure_type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_employee_type_view_list" model="ir.ui.view">
+        <field name="name">hr.employee.type.list.payroll</field>
+        <field name="model">hr.employee.type</field>
+        <field name="arch" type="xml">
+            <list string="Employee Types" editable="bottom">
+                <field name="name"/>
+                <field name="payroll_closing_date"/>
+                <field name="payroll_auto_post"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_employee_type_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.type.form.payroll</field>
+        <field name="model">hr.employee.type</field>
+        <field name="arch" type="xml">
+            <form string="Employee Type">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="payroll_closing_date"/>
+                        <field name="payroll_auto_post"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_leave_gantt_view_payroll" model="ir.ui.view">
+        <field name="name">hr.leave.gantt.payroll.manager</field>
+        <field name="model">hr.leave</field>
+        <field name="inherit_id" ref="hr_holidays_gantt.hr_leave_gantt_view_payroll"/>
+        <field name="mode">extension</field>
+        <field name="arch" type="xml">
+            <xpath expr="//gantt" position="attributes">
+                <attribute name="js_class">hr_payroll_holidays_gantt_manager</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_hr_payroll_employee" model="ir.actions.act_window">
+        <field name="name">Employees</field>
+        <field name="res_model">hr.employee</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="payroll_hr_employee_view_search"/>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('payroll_hr_employee_view_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('payroll_hr_employee_view_form')}),
+        ]"/>
+    </record>
+
+    <record id="action_hr_version_payroll" model="ir.actions.act_window">
+        <field name="name">Employee Records</field>
+        <field name="res_model">hr.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_hr_version_payroll_search"/>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_hr_version_payroll_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('hr_contract_template_view_form')}),
+        ]"/>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="action_hr_employee_type_payroll" model="ir.actions.act_window">
+        <field name="name">Employee Types</field>
+        <field name="res_model">hr.employee.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_hr_contract_template" model="ir.actions.act_window">
+        <field name="name">Contract Templates</field>
+        <field name="res_model">hr.version</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('employee_id', '=', False)]</field>
+        <field name="view_ids" eval="[
+            Command.clear(),
+            Command.create({'view_mode': 'list', 'view_id': ref('view_hr_version_payroll_list')}),
+            Command.create({'view_mode': 'form', 'view_id': ref('hr_contract_template_view_form')}),
+        ]"/>
+    </record>
+</odoo>

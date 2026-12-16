@@ -1,0 +1,73 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="paperformat_payslip_light" model="report.paperformat">
+        <field name="name">Payslip Light</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">0</field>
+        <field name="margin_bottom">0</field>
+        <field name="margin_left">0</field>
+        <field name="margin_right">0</field>
+        <field name="header_line" eval="False"/>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_light_payslip" model="ir.actions.report">
+        <field name="name">Payslip (Light)</field>
+        <field name="model">hr.payslip</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">hr_payroll.report_light_payslip_lang</field>
+        <field name="report_file">hr_payroll.report_light_payslip_lang</field>
+        <field name="paperformat_id" ref="paperformat_payslip_light"/>
+        <field name="binding_model_id" ref="model_hr_payslip"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_light_payslip_lang">
+        <t t-name="hr_payroll.report_light_payslip_lang">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="o_hr_light_payslip" style="padding: 18px;">
+                        <div style="display: flex; justify-content: space-between;">
+                            <div>
+                                <strong t-out="doc.employee_id.name"/>
+                                <div t-out="doc.company_id.name"/>
+                            </div>
+                            <div style="text-align: right;">
+                                <div t-out="doc.date_from"/>
+                                <div t-out="doc.date_to"/>
+                            </div>
+                        </div>
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                            <tbody>
+                                <tr t-foreach="doc._get_report_lines()" t-as="line">
+                                    <td style="padding: 3px 0;" t-out="line.name"/>
+                                    <td style="padding: 3px 0; text-align: right;" t-out="line.quantity"/>
+                                    <td style="padding: 3px 0; text-align: right;" t-out="line.total"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="display: flex; justify-content: space-between; margin-top: 16px;">
+                            <div>
+                                <strong>Net Salary</strong>
+                                <span t-out="doc.net_wage"/>
+                                <span t-out="doc.currency_id.symbol"/>
+                            </div>
+                            <div>
+                                <strong>Bank Account</strong>
+                                <span t-out="doc._get_masked_bank_account()"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_light_payslip">
+        <t t-name="hr_payroll.report_light_payslip">
+            <t t-call="hr_payroll.report_light_payslip_lang"/>
+        </t>
+    </template>
+</odoo>

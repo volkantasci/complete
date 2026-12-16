@@ -1,0 +1,52 @@
+id,name,model_id,group_id/id,operation,domain
+access_hr_payslip_user,Payslip payroll user access,hr.payslip,group_hr_payroll_user,crud,
+access_hr_payslip_line_user,Payslip line payroll user access,hr.payslip.line,group_hr_payroll_user,crud,
+access_hr_payslip_input_user,Payslip input payroll user access,hr.payslip.input,group_hr_payroll_user,crud,
+access_hr_payslip_worked_days_user,Payslip worked days payroll user access,hr.payslip.worked_days,group_hr_payroll_user,crud,
+access_hr_payslip_run_user,Pay run payroll user access,hr.payslip.run,group_hr_payroll_user,crud,
+access_hr_payroll_structure_user,Pay structure payroll user access,hr.payroll.structure,group_hr_payroll_user,crud,
+access_hr_payroll_structure_type_user,Pay structure type payroll user access,hr.payroll.structure.type,group_hr_payroll_user,crud,
+access_hr_salary_rule_category_user,Salary rule category payroll user access,hr.salary.rule.category,group_hr_payroll_user,crud,
+access_hr_salary_rule_section_user,Salary rule section payroll user read,hr.salary.rule.section,group_hr_payroll_user,read,
+access_hr_salary_attachment_user,Payslip adjustment payroll user access,hr.salary.attachment,group_hr_payroll_user,crud,
+access_hr_payroll_headcount_user,Headcount payroll user access,hr.payroll.headcount,group_hr_payroll_user,crud,
+access_hr_payroll_headcount_line_user,Headcount line payroll user access,hr.payroll.headcount.line,group_hr_payroll_user,crud,
+access_hr_payroll_headcount_working_rate_user,Headcount working rate payroll user read,hr.payroll.headcount.working.rate,group_hr_payroll_user,read,
+access_hr_payroll_employee_declaration_user,Employee declaration payroll user access,hr.payroll.employee.declaration,group_hr_payroll_user,crud,
+access_hr_contract_salary_benefit_user,Salary benefit payroll user access,hr.contract.salary.benefit,group_hr_payroll_user,crud,
+access_hr_contract_salary_benefit_type_user,Salary benefit type payroll user read,hr.contract.salary.benefit.type,group_hr_payroll_user,read,
+access_payroll_config_settings_user,Payroll config payroll user access,payroll.config.settings,group_hr_payroll_user,crud,
+access_hr_payroll_payment_report_wizard_user,Payment report wizard payroll user,hr.payroll.payment.report.wizard,group_hr_payroll_user,cru,
+access_hr_payslip_correction_wizard_user,Correction wizard payroll user,hr.payslip.correction.wizard,group_hr_payroll_user,cru,
+access_hr_payroll_salary_increase_wizard_user,Salary increase wizard payroll user,hr.payroll.salary.increase,group_hr_payroll_user,cru,
+access_hr_payroll_set_schedule_wizard_user,Set schedule wizard payroll user,hr.payroll.set.schedule.wizard,group_hr_payroll_user,cru,
+access_hr_salary_attachment_generate_multi_wizard_user,Generate adjustments wizard payroll user,hr.salary.attachment.generate.multi.wizard,group_hr_payroll_user,cru,
+access_hr_salary_rule_user_read,Salary rule payroll user read,hr.salary.rule,group_hr_payroll_user,read,
+access_hr_salary_rule_manager,Salary rule payroll manager access,hr.salary.rule,group_hr_payroll_manager,crud,
+access_hr_rule_parameter_user_read,Rule parameter payroll user read,hr.rule.parameter,group_hr_payroll_user,read,
+access_hr_rule_parameter_manager,Rule parameter payroll manager access,hr.rule.parameter,group_hr_payroll_manager,crud,
+access_hr_rule_parameter_value_user_read,Rule parameter value payroll user read,hr.rule.parameter.value,group_hr_payroll_user,read,
+access_hr_rule_parameter_value_manager,Rule parameter value payroll manager access,hr.rule.parameter.value,group_hr_payroll_manager,crud,
+access_hr_work_entry_type_user_read,Work entry type payroll user read,hr.work.entry.type,group_hr_payroll_user,read,
+access_hr_work_entry_type_manager,Work entry type payroll manager access,hr.work.entry.type,group_hr_payroll_manager,crud,
+access_hr_payroll_warning_user_read,Payroll warning payroll user read,hr.payroll.warning,group_hr_payroll_user,read,
+access_hr_payroll_warning_manager,Payroll warning payroll manager access,hr.payroll.warning,group_hr_payroll_manager,crud,
+access_hr_payroll_structure_hr_user_read,Pay structure HR user read,hr.payroll.structure,hr.group_hr_user,read,
+access_hr_rule_parameter_hr_user_read,Rule parameter HR user read,hr.rule.parameter,hr.group_hr_user,read,
+access_hr_rule_parameter_value_hr_user_read,Rule parameter value HR user read,hr.rule.parameter.value,hr.group_hr_user,read,
+hr_payslip_comp_rule,Payslip multi-company rule,hr.payslip,,crud,"[('company_id', 'in', company_ids)]"
+hr_payslip_line_comp_rule,Payslip line multi-company rule,hr.payslip.line,,crud,"[('company_id', 'in', company_ids)]"
+hr_payslip_run_comp_rule,Pay run multi-company rule,hr.payslip.run,,crud,"[('company_id', 'in', company_ids)]"
+hr_salary_attachment_comp_rule,Payslip adjustment multi-company rule,hr.salary.attachment,,crud,"[('company_id', 'in', company_ids)]"
+hr_payroll_headcount_comp_rule,Headcount multi-company rule,hr.payroll.headcount,,crud,"[('company_id', 'in', company_ids)]"
+hr_payroll_employee_declaration_comp_rule,Employee declaration multi-company rule,hr.payroll.employee.declaration,,crud,"[('company_id', 'in', company_ids)]"
+payroll_config_settings_comp_rule,Payroll config multi-company rule,payroll.config.settings,,crud,"[('company_id', 'in', company_ids)]"
+hr_payroll_structure_country_rule,Pay structure country rule,hr.payroll.structure,,crud,"['|', ('country_id', '=', False), ('country_id', 'in', user.env.companies.mapped('country_id').ids)]"
+hr_salary_rule_country_rule,Salary rule country rule,hr.salary.rule,,crud,"['|', ('country_id', '=', False), ('country_id', 'in', user.env.companies.mapped('country_id').ids)]"
+hr_salary_rule_category_country_rule,Salary rule category country rule,hr.salary.rule.category,,crud,"['|', ('country_id', '=', False), ('country_id', 'in', user.env.companies.mapped('country_id').ids)]"
+hr_rule_parameter_country_rule,Rule parameter country rule,hr.rule.parameter,,crud,"['|', ('country_id', '=', False), ('country_id', 'in', user.env.companies.mapped('country_id').ids)]"
+hr_rule_parameter_value_country_rule,Rule parameter value country rule,hr.rule.parameter.value,,crud,"['|', ('country_id', '=', False), ('country_id', 'in', user.env.companies.mapped('country_id').ids)]"
+hr_payroll_warning_country_rule,Payroll warning country rule,hr.payroll.warning,,crud,"['|', ('country_id', '=', False), ('country_id', 'in', user.env.companies.mapped('country_id').ids)]"
+hr_payroll_warning_visible_assistant,Payroll warning assistant visibility,hr.payroll.warning,group_hr_payroll_user,crud,"[('visible_to', '=', 'assistant')]"
+hr_payroll_warning_visible_officer,Payroll warning officer visibility,hr.payroll.warning,group_hr_payroll_officer,crud,"[('visible_to', 'in', ['assistant', 'officer'])]"
+hr_payroll_warning_visible_admin,Payroll warning admin visibility,hr.payroll.warning,group_hr_payroll_manager,crud,"[('visible_to', 'in', ['assistant', 'officer', 'admin'])]"

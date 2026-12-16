@@ -1,0 +1,161 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_payroll_payslip_line_pivot_view" model="ir.ui.view">
+        <field name="name">hr.payslip.line.pivot</field>
+        <field name="model">hr.payslip.line</field>
+        <field name="arch" type="xml">
+            <pivot string="Payslip Lines Analysis">
+                <field name="employee_id" type="row"/>
+                <field name="code" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="total" type="measure"/>
+                <field name="ytd" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="hr_payroll_payslip_line_graph_view" model="ir.ui.view">
+        <field name="name">hr.payslip.line.graph</field>
+        <field name="model">hr.payslip.line</field>
+        <field name="arch" type="xml">
+            <graph string="Payslip Lines Analysis" type="bar">
+                <field name="code"/>
+                <field name="date_from" interval="month"/>
+                <field name="total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="hr_payroll_payslip_line_list_view" model="ir.ui.view">
+        <field name="name">hr.payslip.line.list</field>
+        <field name="model">hr.payslip.line</field>
+        <field name="arch" type="xml">
+            <list string="Payslip Lines">
+                <field name="employee_id"/>
+                <field name="date_from"/>
+                <field name="salary_rule_id"/>
+                <field name="code"/>
+                <field name="quantity"/>
+                <field name="rate"/>
+                <field name="amount"/>
+                <field name="total"/>
+                <field name="ytd"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_payroll_working_days_pivot_view" model="ir.ui.view">
+        <field name="name">hr.payslip.worked.days.pivot</field>
+        <field name="model">hr.payslip.worked_days</field>
+        <field name="arch" type="xml">
+            <pivot string="Working Days Analysis">
+                <field name="employee_id" type="row"/>
+                <field name="code" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="number_of_days" type="measure"/>
+                <field name="number_of_hours" type="measure"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="hr_payroll_working_days_graph_view" model="ir.ui.view">
+        <field name="name">hr.payslip.worked.days.graph</field>
+        <field name="model">hr.payslip.worked_days</field>
+        <field name="arch" type="xml">
+            <graph string="Working Days Analysis" type="bar">
+                <field name="code"/>
+                <field name="date_from" interval="month"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="hr_payroll_working_days_list_view" model="ir.ui.view">
+        <field name="name">hr.payslip.worked.days.list</field>
+        <field name="model">hr.payslip.worked_days</field>
+        <field name="arch" type="xml">
+            <list string="Working Days">
+                <field name="employee_id"/>
+                <field name="date_from"/>
+                <field name="work_entry_type_id"/>
+                <field name="code"/>
+                <field name="number_of_days"/>
+                <field name="number_of_hours"/>
+                <field name="fte"/>
+                <field name="is_paid"/>
+                <field name="amount"/>
+                <field name="ytd"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_payroll_other_inputs_pivot_view" model="ir.ui.view">
+        <field name="name">hr.payslip.input.pivot</field>
+        <field name="model">hr.payslip.input</field>
+        <field name="arch" type="xml">
+            <pivot string="Other Inputs Analysis">
+                <field name="employee_id" type="row"/>
+                <field name="salary_rule_id" type="row"/>
+                <field name="date_from" interval="month" type="col"/>
+                <field name="amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="hr_payroll_other_inputs_graph_view" model="ir.ui.view">
+        <field name="name">hr.payslip.input.graph</field>
+        <field name="model">hr.payslip.input</field>
+        <field name="arch" type="xml">
+            <graph string="Other Inputs Analysis" type="bar">
+                <field name="salary_rule_id"/>
+                <field name="date_from" interval="month"/>
+                <field name="amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="hr_payroll_other_inputs_list_view" model="ir.ui.view">
+        <field name="name">hr.payslip.input.list</field>
+        <field name="model">hr.payslip.input</field>
+        <field name="arch" type="xml">
+            <list string="Other Inputs">
+                <field name="employee_id"/>
+                <field name="date_from"/>
+                <field name="salary_rule_id"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="amount"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_payslip_line_report" model="ir.actions.act_window">
+        <field name="name">Payslip Lines</field>
+        <field name="res_model">hr.payslip.line</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+        <field name="context">{'search_default_group_employee': 1}</field>
+    </record>
+
+    <record id="action_hr_payslip_worked_days_report" model="ir.actions.act_window">
+        <field name="name">Working Days</field>
+        <field name="res_model">hr.payslip.worked_days</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+    </record>
+
+    <record id="action_hr_payslip_input_report" model="ir.actions.act_window">
+        <field name="name">Other Inputs</field>
+        <field name="res_model">hr.payslip.input</field>
+        <field name="view_mode">pivot,graph,list,form</field>
+    </record>
+
+    <record id="action_hr_payroll_audit_trail" model="ir.actions.act_window">
+        <field name="name">Audit Trail</field>
+        <field name="res_model">mail.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('model', 'in', ['hr.payslip', 'hr.payslip.run', 'hr.employee', 'hr.version', 'hr.leave'])]</field>
+        <field name="context">{'create': False}</field>
+    </record>
+</odoo>

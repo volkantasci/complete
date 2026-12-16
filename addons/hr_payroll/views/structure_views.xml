@@ -1,0 +1,147 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_payroll_structure_view_form" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.form</field>
+        <field name="model">hr.payroll.structure</field>
+        <field name="arch" type="xml">
+            <form string="Pay Structure">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="e.g. Monthly Regular Pay"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="General">
+                            <field name="type_id"/>
+                            <field name="employee_type_ids" widget="many2many_tags"/>
+                            <field name="use_worked_day_lines"/>
+                            <field name="ytd_computation"/>
+                            <field name="country_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Document &amp; Schedule">
+                            <field name="report_id"/>
+                            <field name="payslip_name"/>
+                            <field name="hide_basic_on_pdf"/>
+                            <field name="schedule_pay" readonly="1"/>
+                            <field name="code"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page name="rules" string="Salary Rules">
+                            <field name="rule_ids" nolabel="1">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="code"/>
+                                    <field name="category_ids" widget="many2many_tags"/>
+                                    <field name="partner_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page name="note" string="Notes">
+                            <field name="note"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_payroll_structure_view_list" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.list</field>
+        <field name="model">hr.payroll.structure</field>
+        <field name="arch" type="xml">
+            <list string="Pay Structures">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="type_id"/>
+                <field name="schedule_pay"/>
+                <field name="country_id"/>
+                <field name="employee_type_ids" widget="many2many_tags"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_payroll_structure_view_search" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.search</field>
+        <field name="model">hr.payroll.structure</field>
+        <field name="arch" type="xml">
+            <search string="Pay Structures">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="type_id"/>
+                <filter name="filter_archived" string="Archived"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_type" string="Structure Type"
+                            context="{'group_by': 'type_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_payroll_structure_type_view_form" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.type.form</field>
+        <field name="model">hr.payroll.structure.type</field>
+        <field name="arch" type="xml">
+            <form string="Pay Structure Type">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Configuration">
+                            <field name="sequence"/>
+                            <field name="default_schedule_pay"/>
+                            <field name="wage_type"/>
+                            <field name="default_work_entry_type_id"/>
+                            <field name="default_struct_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Statistics">
+                            <field name="struct_type_count"/>
+                            <field name="allowed_work_entry_type_ids" readonly="1"
+                                   widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_payroll_structure_type_view_list" model="ir.ui.view">
+        <field name="name">hr.payroll.structure.type.list</field>
+        <field name="model">hr.payroll.structure.type</field>
+        <field name="arch" type="xml">
+            <list string="Pay Structure Types">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="default_schedule_pay"/>
+                <field name="wage_type"/>
+                <field name="default_struct_id"/>
+                <field name="struct_type_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_hr_payroll_structure" model="ir.actions.act_window">
+        <field name="name">Pay Structures</field>
+        <field name="res_model">hr.payroll.structure</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="hr_payroll_structure_view_search"/>
+    </record>
+
+    <record id="action_hr_payroll_structure_type" model="ir.actions.act_window">
+        <field name="name">Pay Structure Types</field>
+        <field name="res_model">hr.payroll.structure.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

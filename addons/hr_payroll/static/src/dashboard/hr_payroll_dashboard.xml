@@ -1,0 +1,68 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_payroll.HrPayrollDashboard">
+        <div class="o_hr_payroll_dashboard">
+            <div class="o_hr_payroll_dashboard_timeline">
+                <div t-if="this.state.loading" class="o_hr_payroll_dashboard_loading">
+                    Loading payroll overview...
+                </div>
+                <div t-elif="this.state.error" class="o_hr_payroll_dashboard_error">
+                    <span t-out="this.state.error"/>
+                </div>
+                <t t-else="">
+                    <div class="o_hr_payroll_date_rail">
+                        <span>Today: <t t-out="this.state.today"/></span>
+                    </div>
+                    <div t-foreach="this.state.months" t-as="month"
+                         class="o_hr_payroll_month_card">
+                        <div class="o_hr_payroll_month_label" t-out="month.label"/>
+                        <div class="o_hr_payroll_month_art" aria-hidden="true">
+                            <i class="oi" data-icon="calendar_month"/>
+                        </div>
+                    </div>
+                    <div t-foreach="this.state.warnings" t-as="warning"
+                         class="o_hr_payroll_warning_card"
+                         t-att-class="'o_hr_payroll_warning_' + (warning.warning_color_class || 'warning')">
+                        <div class="o_hr_payroll_warning_body">
+                            <strong class="o_hr_payroll_warning_title" t-out="warning.name"/>
+                            <span class="o_hr_payroll_warning_description"
+                                  t-out="warning.description"/>
+                        </div>
+                        <div class="o_hr_payroll_warning_actions">
+                            <button type="button" class="btn btn-secondary"
+                                    t-on-click="() => this.openWarning(warning)">
+                                See details
+                            </button>
+                            <button type="button" class="btn btn-link"
+                                    t-on-click="() => this.snoozeWarning(warning.id)">
+                                Snooze
+                            </button>
+                        </div>
+                    </div>
+                    <div t-foreach="this.state.payruns" t-as="payrun"
+                         class="o_hr_payroll_payrun_dash_card"
+                         t-att-class="payrun.state === '03_paid' ? 'o_hr_payroll_payrun_paid' : ''">
+                        <div class="o_hr_payroll_payrun_dash_body">
+                            <strong t-out="payrun.name"/>
+                            <span>
+                                <t t-out="payrun.date_start"/>
+                                -
+                                <t t-out="payrun.date_end"/>
+                                |
+                                <t t-out="payrun.employee_count"/> Employees
+                            </span>
+                            <span t-out="payrun.state_label"/>
+                        </div>
+                        <div class="o_hr_payroll_payrun_dash_actions">
+                            <button type="button" class="btn btn-primary"
+                                    t-on-click="() => this.openPayrun(payrun.id)">
+                                Continue
+                            </button>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>

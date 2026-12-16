@@ -1,0 +1,454 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+import calendar
+from datetime import timedelta
+
+from odoo import api, fields, models
+from odoo.tools import date_utils
+
+
+class HrPayslipCompute(models.Model):
+    _name = "hr.payslip"
+    _description = "Payslip Computation"
+
+    @api.depends("employee_id", "date_from")
+    def _compute_name(self):
+        for slip in self:
+            if slip.employee_id and slip.date_from:
+                slip.name = f"{slip.employee_id.name} {slip.date_from.strftime('%m/%Y')}"
+            else:
+                slip.name = self.env._("Draft Payslip")
+
+    @api.depends("employee_id", "date_from", "version_id")
+    def _compute_version_id(self):
+        for slip in self:
+            current = slip.version_id
+            if current and current.employee_id == slip.employee_id:
+                if not slip.date_from or not current.date_version or \
+                        current.date_version <= slip.date_from:
+                    continue
+            versions = slip.employee_id.version_ids.filtered(
+                lambda v, slip=slip: not v.date_version
+                or v.date_version <= (slip.date_from or v.date_version)
+            )
+            if not versions:
+                versions = slip.employee_id.version_ids
+            ordered = versions.sorted("date_version", reverse=True)
+            slip.version_id = ordered[:1] if ordered else slip.env["hr.version"]
+
+    @api.depends("employee_id", "employee_id.version_ids")
+    def _compute_allowed_version_ids(self):
+        for slip in self:
+            slip.allowed_version_ids = slip.employee_id.version_ids
+
+    @api.depends("version_id", "version_id.structure_id", "struct_id")
+    def _compute_struct_id(self):
+        for slip in self:
+            if slip.struct_id:
+                continue
+            structure = slip.version_id.structure_id if slip.version_id else \
+                slip.env["hr.payroll.structure"]
+            slip.struct_id = structure
+
+    @api.depends("employee_id", "employee_id.department_id", "employee_id.job_id")
+    def _compute_org_dimensions(self):
+        for slip in self:
+            version = slip.version_id if slip.version_id.exists() else False
+            department = getattr(version, "department_id", False) if version else False
+            job = getattr(version, "job_id", False) if version else False
+            slip.department_id = department or slip.employee_id.department_id
+            slip.job_id = job or slip.employee_id.job_id
+            employee_type = getattr(version, "employee_type_id", False) if version else False
+            slip.employee_type_id = employee_type
+
+    @api.depends("employee_id", "employee_id.company_id", "version_id")
+    def _compute_company_id(self):
+        for slip in self:
+            version = slip.version_id
+            company = (version.company_id if version else False) or \
+                slip.employee_id.company_id
+            if not company:
+                company = self.env.company
+            slip.company_id = company
+            slip.currency_id = company.currency_id
+
+    @api.depends("company_id", "date_from", "company_id.payroll_config_ids")
+    def _compute_payroll_config_id(self):
+        for slip in self:
+            if not slip.company_id:
+                slip.payroll_config_id = False
+                continue
+            candidates = slip.company_id.payroll_config_ids.filtered(
+                lambda c, slip=slip: not c.date_version
+                or c.date_version <= (slip.date_from or c.date_version)
+            ).sorted("date_version", reverse=True)
+            slip.payroll_config_id = candidates[:1]
+
+    @api.depends("date_from", "schedule_pay")
+    def _compute_date_to(self):
+        for slip in self:
+            if not slip.date_from:
+                slip.date_to = False
+                continue
+            slip.date_to = slip._get_period_end(slip.date_from, slip.schedule_pay)
+
+    def _get_period_end(self, date_from, schedule_pay):
+        self.ensure_one()
+        if schedule_pay == "weekly":
+            return date_from + timedelta(days=6)
+        if schedule_pay == "bi-weekly":
+            return date_from + timedelta(days=13)
+        if schedule_pay == "semi-monthly":
+            if date_from.day <= 15:
+                return date_from.replace(day=15)
+            last_day = calendar.monthrange(date_from.year, date_from.month)[1]
+            return date_from.replace(day=last_day)
+        if schedule_pay == "quarterly":
+            return date_utils.end_of(date_from, "quarter")
+        if schedule_pay in ("annually", "semi-annually"):
+            return date_utils.end_of(date_from, "year" if schedule_pay == "annually" else "half")
+        # monthly and other schedules default to the calendar month
+        last_day = calendar.monthrange(date_from.year, date_from.month)[1]
+        return date_from.replace(day=last_day)
+
+    @api.depends("state", "error_count", "warning_count", "credit_note")
+    def _compute_state_display(self):
+        for slip in self:
+            if slip.state == "cancel":
+                slip.state_display = "06_cancel"
+            elif slip.state == "paid":
+                slip.state_display = "05_paid"
+            elif slip.state == "validated":
+                slip.state_display = "04_validated"
+            elif slip.error_count:
+                slip.state_display = "01_error"
+            elif slip.warning_count:
+                slip.state_display = "02_warning"
+            else:
+                slip.state_display = "03_draft"
+
+    @api.depends("state")
+    def _compute_paid(self):
+        for slip in self:
+            slip.paid = slip.state == "paid"
+
+    @api.depends("salary_attachment_ids")
+    def _compute_salary_attachment_count(self):
+        for slip in self:
+            slip.salary_attachment_count = len(slip.salary_attachment_ids)
+
+    @api.depends("worked_days_line_ids", "worked_days_line_ids.number_of_days",
+                 "worked_days_line_ids.number_of_hours", "worked_days_line_ids.is_paid")
+    def _compute_worked_totals(self):
+        for slip in self:
+            lines = slip.worked_days_line_ids
+            slip.sum_worked_days = sum(lines.mapped("number_of_days"))
+            slip.sum_worked_hours = sum(lines.mapped("number_of_hours"))
+            paid = lines.filtered("is_paid")
+            slip.sum_worked_paid_days = sum(paid.mapped("number_of_days"))
+            slip.sum_worked_paid_hours = sum(paid.mapped("number_of_hours"))
+
+    @api.depends("line_ids", "line_ids.amount", "line_ids.salary_rule_id",
+                 "line_ids.salary_rule_id.category_ids", "struct_id")
+    def _compute_totals(self):
+        for slip in self:
+            basic = gross = net = employer = 0.0
+            for line in slip.line_ids:
+                codes = {cat.code for cat in line.salary_rule_id.category_ids}
+                amount = line.total
+                if "BASIC" in codes:
+                    basic += amount
+                if "GROSS" in codes:
+                    gross += amount
+                if "NET" in codes:
+                    net += amount
+                if line.salary_rule_id.appears_on_employee_cost_dashboard:
+                    employer += amount
+            slip.basic_wage = basic
+            slip.gross_wage = gross
+            slip.net_wage = net
+            slip.employer_cost = employer
+
+    @api.depends("net_wage", "struct_id")
+    def _compute_negative_net(self):
+        for slip in self:
+            slip.has_negative_net_to_report = slip.net_wage < 0
+            slip.negative_net_to_report = slip.net_wage < 0
+
+    @api.depends("issues", "error_count")
+    def _compute_issue_counts(self):
+        for slip in self:
+            issues = slip.issues or []
+            slip.error_count = sum(1 for issue in issues if issue.get("severity") == "error")
+            slip.warning_count = sum(1 for issue in issues if issue.get("severity") != "error")
+
+    @api.depends("version_id", "employee_id", "date_from", "date_to", "payslip_run_id")
+    def _compute_wrong_data_flags(self):
+        for slip in self:
+            version = slip.version_id
+            slip.is_wrong_version = bool(version and version.active is False)
+            slip.is_wrong_company_version = bool(
+                version and slip.company_id and version.company_id
+                and version.company_id != slip.company_id
+            )
+            slip.has_wrong_leaves = False
+            slip.has_wrong_data = bool(
+                slip.error_count or slip.is_wrong_version or slip.is_wrong_company_version
+            )
+
+    @api.depends("is_correction_payslip", "origin_payslip_id", "line_ids", "line_ids.total")
+    def _compute_correction_net_delta(self):
+        for slip in self:
+            if not slip.is_correction_payslip or not slip.origin_payslip_id:
+                slip.correction_net_delta = 0.0
+                continue
+            slip.correction_net_delta = slip.net_wage - slip.origin_payslip_id.net_wage
+
+    @api.depends("related_payslip_ids")
+    def _compute_related_payslip_count(self):
+        for slip in self:
+            slip.related_payslip_count = len(slip.related_payslip_ids)
+
+    # ------------------------------------------------------------------
+    # Computation engine (multi-round evaluation, localdict, YTD)
+    # ------------------------------------------------------------------
+
+    def compute_sheet(self):
+        """Compute salary rules for the given payslips in chronological order."""
+        for slip in self.sorted(key=lambda s: (s.employee_id.id, s.date_from)):
+            slip._compute_sheet_single()
+        return True
+
+    def _compute_sheet_single(self):
+        self.ensure_one()
+        if self.struct_id:
+            self._sync_worked_days()
+        self.line_ids.unlink()
+        if not self.struct_id:
+            return
+        localdict = self._get_localdict()
+        rules = self.struct_id.rule_ids.filtered("active").sorted(
+            key=lambda r: (r.round_of_computation, r.sequence)
+        )
+        for rule in rules:
+            # reset per-rule evaluation values
+            localdict["result_rules"].pop(rule.code, None)
+            if not rule._satisfy_condition(localdict):
+                continue
+            amount = rule._compute_rule(localdict)
+            inputs_by_code = localdict.get("input_records") or {}
+            input_lines = inputs_by_code.get(rule.code)
+            if rule.amount_select == "property_input" and input_lines and len(input_lines) > 1:
+                # one payslip line per input line sharing the same code
+                for input_line in input_lines:
+                    self._create_payslip_line(
+                        rule, input_line.amount, localdict,
+                        explanation=self._get_rule_explanation(rule, input_line.amount),
+                    )
+            else:
+                self._create_payslip_line(
+                    rule, amount, localdict,
+                    explanation=self._get_rule_explanation(rule, amount),
+                )
+        self.write({"compute_date": fields.Date.context_today(self)})
+
+    def _get_localdict(self, work_entries=None):
+        """Evaluation context shared by every rule of the payslip."""
+        self.ensure_one()
+        worked_days = {}
+        for line in self.worked_days_line_ids.sorted("sequence"):
+            worked_days[line.code] = line
+        worked_days["number_of_days"] = self.sum_worked_days
+        worked_days["number_of_hours"] = self.sum_worked_hours
+        inputs = {}
+        input_records = {}
+        for input_line in self.input_line_ids.sorted("sequence"):
+            inputs[input_line.code] = inputs.get(input_line.code, 0.0) + input_line.amount
+            input_records.setdefault(input_line.code, self.env["hr.payslip.input"])
+            input_records[input_line.code] |= input_line
+        localdict = {
+            "employee": self.employee_id,
+            "version": self.version_id,
+            "payslip": self,
+            "company": self.company_id,
+            "payroll_config": self.payroll_config_id,
+            "worked_days": worked_days,
+            "inputs": inputs,
+            "input_records": input_records,
+            "categories": {},
+            "result_rules": {},
+        }
+        if work_entries is not None:
+            localdict["work_entries"] = work_entries
+        return localdict
+
+    def _create_payslip_line(self, rule, amount, localdict, explanation=""):
+        self.ensure_one()
+        ytd = 0.0
+        if self.ytd_computation:
+            ytd = self._get_ytd_amount(rule.code, amount)
+        values = {
+            "slip_id": self.id,
+            "salary_rule_id": rule.id,
+            "version_id": self.version_id.id if self.version_id else False,
+            "employee_id": self.employee_id.id,
+            "sequence": rule.sequence,
+            "rate": rule.amount_percentage if rule.amount_select == "percentage" else 100.0,
+            "quantity": 1.0,
+            "amount": amount,
+            "ytd": ytd,
+            "explanation": explanation,
+        }
+        return self.env["hr.payslip.line"].create(values)
+
+    def _get_rule_explanation(self, rule, amount):
+        self.ensure_one()
+        template = rule.explanation_template
+        if not template:
+            return ""
+        from odoo.tools.safe_eval import safe_eval
+
+        localdict = self._get_localdict()
+        localdict["result"] = amount
+        try:
+            return str(safe_eval(template, localdict))
+        except Exception:
+            return template
+
+    def _get_ytd_amount(self, code, current_amount=0.0):
+        self.ensure_one()
+        if not self.ytd_computation or not self.version_id:
+            return 0.0
+        year_start = self._get_ytd_year_start()
+        prior = self.env["hr.payslip.line"].search([
+            ("employee_id", "=", self.employee_id.id),
+            ("code", "=", code),
+            ("slip_id.state", "in", ("validated", "paid")),
+            ("slip_id.id", "!=", self.id),
+            ("slip_id.date_from", ">=", year_start),
+            ("slip_id.date_from", "<", self.date_from),
+        ])
+        return sum(prior.mapped("total")) + (current_amount or 0.0)
+
+    def _get_ytd_year_start(self):
+        self.ensure_one()
+        company = self.company_id
+        day = getattr(company, "ytd_reset_day", 1) or 1
+        month = getattr(company, "ytd_reset_month", 1) or 1
+        year = self.date_from.year
+        if (self.date_from.month, self.date_from.day) < (month, day):
+            year -= 1
+        try:
+            return self.date_from.replace(year=year, month=month, day=day)
+        except ValueError:
+            return self.date_from.replace(year=year, month=12, day=31)
+
+    def _get_payslip_lines(self, forced_category_map=None):
+        """Return the computed lines grouped for reports and dashboards."""
+        self.ensure_one()
+        lines = self.line_ids.sorted(key=lambda line: (line.sequence, line.id))
+        if forced_category_map:
+            return lines, forced_category_map
+        return lines, {}
+
+    def action_refresh_from_work_entries(self):
+        """Regenerate worked day lines from the employee's work entries."""
+        for slip in self:
+            slip._sync_worked_days()
+        return True
+
+    def _get_worked_day_lines(self, versions=None, work_entries=None, out_of_contract=False):
+        """Build worked day line values for the given versions/intervals."""
+        self.ensure_one()
+        if work_entries is None:
+            work_entries = self._get_period_work_entries()
+        grouped = {}
+        for entry in work_entries:
+            work_entry_type = getattr(entry, "work_entry_type_id", False)
+            if not work_entry_type:
+                continue
+            hours = getattr(entry, "duration", 0.0) or 0.0
+            if not hours:
+                date_start = getattr(entry, "date_start", False)
+                date_stop = getattr(entry, "date_stop", False)
+                if date_start and date_stop:
+                    hours = (date_stop - date_start).total_seconds() / 3600.0
+            grouped[work_entry_type] = grouped.get(work_entry_type, 0.0) + hours
+        lines = []
+        for work_entry_type, hours in grouped.items():
+            lines.append({
+                "work_entry_type_id": work_entry_type.id,
+                "number_of_days": hours / 8.0 if hours else 0.0,
+                "number_of_hours": hours,
+                "period_start_date": self.date_from,
+                "period_end_date": self.date_to,
+                "category_options_ids": [
+                    (6, 0, work_entry_type.optional_category_ids.ids)
+                ],
+            })
+        return lines
+
+    def _get_period_work_entries(self):
+        self.ensure_one()
+        try:
+            work_entry_model = self.env["hr.work.entry"]
+        except KeyError:
+            return []
+        entries = work_entry_model.sudo().search([
+            ("employee_id", "=", self.employee_id.id),
+            ("date_start", "<=", self.date_to),
+            ("date_stop", ">=", self.date_from),
+        ])
+        return entries.filtered(
+            lambda entry: getattr(entry, "state", "valid")
+            not in ("cancel", "cancelled", "draft")
+        )
+
+    def _sync_worked_days(self):
+        """Regenerate worked days from approved time off in the payslip period."""
+        self.ensure_one()
+        if self.ignore_worked_day_lines or not self.struct_id.use_worked_day_lines:
+            self.worked_days_line_ids.unlink()
+            return
+        self.worked_days_line_ids.unlink()
+        if not self.version_id:
+            return True
+        lines_values = self._get_worked_day_lines(
+            work_entries=self._get_period_work_entries()
+        )
+        if not lines_values:
+            leaves = self.env["hr.leave"].search([
+                ("employee_id", "=", self.employee_id.id),
+                ("state", "=", "validate"),
+                ("date_from", "<=", self.date_to),
+                ("date_to", ">=", self.date_from),
+            ])
+            for leave in leaves:
+                work_entry_type = getattr(leave, "work_entry_type_id", False)
+                if not work_entry_type:
+                    continue
+                number_of_days = leave.number_of_days or 0.0
+                number_of_hours = getattr(leave, "number_of_hours", 0.0) or 0.0
+                if not number_of_hours and number_of_days:
+                    number_of_hours = number_of_days * 8.0
+                options = getattr(leave, "category_options_ids", False)
+                lines_values.append({
+                    "work_entry_type_id": work_entry_type.id,
+                    "number_of_days": number_of_days,
+                    "number_of_hours": number_of_hours,
+                    "period_start_date": self.date_from,
+                    "period_end_date": self.date_to,
+                    "category_options_ids": [
+                        (6, 0, options.ids if options else [])
+                    ],
+                })
+        sequence = 10
+        for values in lines_values:
+            values.update({
+                "payslip_id": self.id,
+                "version_id": self.version_id.id,
+                "sequence": sequence,
+            })
+            self.env["hr.payslip.worked_days"].create(values)
+            sequence += 1
+        return True

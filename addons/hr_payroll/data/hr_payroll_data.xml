@@ -1,0 +1,95 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="decimal_precision_payroll" model="decimal.precision">
+            <field name="name">Payroll</field>
+            <field name="digits">2</field>
+        </record>
+        <record id="decimal_precision_payroll_rate" model="decimal.precision">
+            <field name="name">Payroll Rate</field>
+            <field name="digits">4</field>
+        </record>
+
+        <record id="BASIC" model="hr.salary.rule.category">
+            <field name="name">Basic</field>
+            <field name="code">BASIC</field>
+        </record>
+        <record id="ALW" model="hr.salary.rule.category">
+            <field name="name">Allowance</field>
+            <field name="code">ALW</field>
+        </record>
+        <record id="GROSS" model="hr.salary.rule.category">
+            <field name="name">Gross</field>
+            <field name="code">GROSS</field>
+        </record>
+        <record id="DED" model="hr.salary.rule.category">
+            <field name="name">Deduction</field>
+            <field name="code">DED</field>
+        </record>
+        <record id="NET" model="hr.salary.rule.category">
+            <field name="name">Net</field>
+            <field name="code">NET</field>
+        </record>
+        <record id="COMP" model="hr.salary.rule.category">
+            <field name="name">Company Contribution</field>
+            <field name="code">COMP</field>
+        </record>
+        <record id="EXTRA_HOURS" model="hr.salary.rule.category">
+            <field name="name">Extra Hours</field>
+            <field name="code">EXTRA_HOURS</field>
+            <field name="is_premium_pay" eval="True"/>
+        </record>
+
+        <record id="default_salary_rule_section" model="hr.salary.rule.section">
+            <field name="name">Inputs</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <record id="mail_template_new_payslip" model="mail.template">
+            <field name="name">Payroll: New Payslip</field>
+            <field name="model_id" ref="model_hr_payslip"/>
+            <field name="subject">{{ object.employee_id.name }} - Payslip</field>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="email_to">{{ object.employee_id.work_email }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Hello,</p>
+                    <p>Your payslip is available in your employee documents.</p>
+                    <p>Regards,<br/><span t-out="object.company_id.name"/></p>
+                </div>
+            </field>
+        </record>
+
+        <record id="mail_template_payroll_warning_alert" model="mail.template">
+            <field name="name">Payroll: Warning Alert</field>
+            <field name="model_id" ref="model_hr_payroll_warning"/>
+            <field name="subject">Payroll warning: {{ object.name }}</field>
+            <field name="email_from">{{ (object.env.company.email_formatted or user.email_formatted) }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+                <div style="margin: 0px; padding: 0px;">
+                    <p>The payroll warning <strong t-out="object.name"/> needs attention.</p>
+                    <p t-out="object.description"/>
+                </div>
+            </field>
+        </record>
+
+        <record id="mail_activity_type_negative_net" model="mail.activity.type">
+            <field name="name">Negative Net to Report</field>
+            <field name="icon">payments</field>
+            <field name="res_model">hr.payslip</field>
+        </record>
+        <record id="mail_activity_type_leave_to_defer" model="mail.activity.type">
+            <field name="name">Leave to Defer</field>
+            <field name="icon">event</field>
+            <field name="res_model">hr.leave</field>
+        </record>
+        <record id="mt_payroll_change" model="mail.message.subtype">
+            <field name="name">Payroll Change</field>
+            <field name="res_model">hr.employee</field>
+            <field name="default" eval="False"/>
+        </record>
+    </data>
+</odoo>

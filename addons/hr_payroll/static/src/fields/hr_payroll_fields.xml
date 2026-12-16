@@ -1,0 +1,34 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_payroll.PayrollFieldValue">
+        <span class="o_hr_payroll_field_value" t-out="this.displayValue"/>
+    </t>
+    <t t-name="hr_payroll.ActionableWarnings">
+        <div t-if="this.issues.length" class="o_hr_payroll_actionable_warnings">
+            <span t-foreach="this.issues" t-as="issue" t-key="issue.id"
+                  class="o_hr_payroll_issue_badge"
+                  t-att-class="'o_hr_payroll_issue_' + (issue.color || 'warning')">
+                <i class="oi" data-icon="warning"/>
+                <span t-out="issue.name"/>
+            </span>
+        </div>
+        <span t-else="" class="text-muted">-</span>
+    </t>
+    <t t-name="hr_payroll.PayrollConfigTimeline">
+        <span class="o_hr_payroll_config_timeline" t-out="this.displayValue"/>
+    </t>
+    <t t-name="hr_payroll.PayslipShowAllToggle">
+        <div class="o_hr_payroll_show_all_toggle">
+            <span>Show all</span>
+            <button type="button" class="o_hr_payroll_switch"
+                    t-att-class="{ 'o_hr_payroll_switch_on': this.state.showAll }"
+                    t-on-click="() => this.toggle()">
+                <span class="o_hr_payroll_switch_dot"/>
+            </button>
+        </div>
+    </t>
+    <t t-name="hr_payroll.UnpaidItemsLink">
+        <span class="o_hr_payroll_unpaid_items_link">Unpaid items</span>
+    </t>
+</templates>

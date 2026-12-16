@@ -1,0 +1,59 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="payroll_warning_contract_ending" model="hr.payroll.warning">
+            <field name="name">Contract Expiring Soon</field>
+            <field name="description">The employee contract ends within the next 30 days.</field>
+            <field name="warning_type">python</field>
+            <field name="model_id" ref="model_hr_version"/>
+            <field name="visible_to">assistant</field>
+            <field name="warning_color_class">warning</field>
+            <field name="closing_on">contract_end</field>
+            <field name="evaluation_code">bool(record.contract_date_end and 0 &lt;= (record.contract_date_end - today).days &lt;= 30)</field>
+            <field name="sequence">5</field>
+            <field name="display_on_dashboard" eval="True"/>
+            <field name="display_on_model" eval="True"/>
+        </record>
+        <record id="payroll_warning_missing_structure" model="hr.payroll.warning">
+            <field name="name">Missing Pay Structure</field>
+            <field name="description">The employee version has no pay structure type configured.</field>
+            <field name="warning_type">domain</field>
+            <field name="model_id" ref="model_hr_version"/>
+            <field name="warning_domain">[('structure_type_id', '=', False)]</field>
+            <field name="visible_to">assistant</field>
+            <field name="warning_color_class">warning</field>
+            <field name="closing_on">contract_start</field>
+            <field name="sequence">10</field>
+            <field name="display_on_dashboard" eval="True"/>
+            <field name="display_on_model" eval="True"/>
+        </record>
+        <record id="payroll_warning_employee_without_version" model="hr.payroll.warning">
+            <field name="name">Employee Without Contract</field>
+            <field name="description">The employee has no active contract version.</field>
+            <field name="warning_type">domain</field>
+            <field name="model_id" ref="model_hr_employee"/>
+            <field name="warning_domain">[('version_id', '=', False)]</field>
+            <field name="visible_to">officer</field>
+            <field name="warning_color_class">warning</field>
+            <field name="closing_on">today</field>
+            <field name="sequence">15</field>
+            <field name="display_on_dashboard" eval="True"/>
+            <field name="display_on_model" eval="True"/>
+        </record>
+        <record id="payroll_warning_negative_net" model="hr.payroll.warning">
+            <field name="name">Negative Net Salary</field>
+            <field name="description">The payslip net salary is negative and must be reviewed.</field>
+            <field name="warning_type">domain</field>
+            <field name="model_id" ref="model_hr_payslip"/>
+            <field name="warning_domain">[('net_wage', '&lt;', 0)]</field>
+            <field name="visible_to">officer</field>
+            <field name="block_payslips" eval="True"/>
+            <field name="warning_color_class">danger</field>
+            <field name="closing_on">next_payslip</field>
+            <field name="sequence">20</field>
+            <field name="display_on_dashboard" eval="True"/>
+            <field name="display_on_model" eval="True"/>
+        </record>
+    </data>
+</odoo>
