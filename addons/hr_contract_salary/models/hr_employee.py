@@ -19,7 +19,6 @@ class HrEmployee(models.Model):
         groups=_EMPLOYEE_GROUPS,
     )
 
-    @api.depends("id")
     def _compute_salary_offers_count(self):
         Offer = self.env["hr.contract.salary.offer"].sudo()
         for employee in self:
@@ -27,7 +26,6 @@ class HrEmployee(models.Model):
                 [("employee_id", "=", employee.id)]
             )
 
-    @api.depends("id")
     def _compute_contract_reviews_count(self):
         Offer = self.env["hr.contract.salary.offer"].sudo()
         for employee in self:

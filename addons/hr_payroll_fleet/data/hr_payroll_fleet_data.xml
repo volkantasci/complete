@@ -8,7 +8,7 @@
         <field name="description">Active fleet vehicles are assigned to a driver, but the driver has no running vehicle contract. Review the fleet contracts to keep the payroll driver coverage compliant.</field>
         <field name="warning_type">domain</field>
         <field name="model_id" ref="fleet.model_fleet_vehicle"/>
-        <field name="warning_domain">[('driver_id', '!=', False), ('driver_id.active', '=', True), ('contract_ids.state', '!=', 'open')]</field>
+        <field name="warning_domain">[('driver_id', '!=', False), ('driver_id.active', '=', True), ('log_contracts.state', '!=', 'open')]</field>
         <field name="visible_to">assistant</field>
         <field name="display_on_dashboard" eval="True"/>
         <field name="warning_color_class">warning</field>

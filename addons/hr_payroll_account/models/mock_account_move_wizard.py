@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -67,7 +67,16 @@ class MockAccountMoveWizard(models.TransientModel):
         move_vals = slips._get_account_move_vals(
             date=vals["date"], journal=journal or False
         )
-        vals["line_ids"] = [command[2] for command in move_vals["line_ids"]]
+        vals["line_ids"] = [
+            Command.create({
+                "account_id": command[2].get("account_id"),
+                "partner_id": command[2].get("partner_id") or False,
+                "name": command[2].get("name") or "",
+                "debit": command[2].get("debit", 0.0),
+                "credit": command[2].get("credit", 0.0),
+            })
+            for command in move_vals["line_ids"]
+        ]
         return vals
 
     @api.onchange("date", "journal_id")
@@ -78,8 +87,17 @@ class MockAccountMoveWizard(models.TransientModel):
             date=self.date, journal=self.journal_id or False
         )
         self.line_ids = [
-            models.Command.clear(),
-            *[models.Command.create(command[2]) for command in move_vals["line_ids"]],
+            Command.clear(),
+            *[
+                Command.create({
+                    "account_id": command[2].get("account_id"),
+                    "partner_id": command[2].get("partner_id") or False,
+                    "name": command[2].get("name") or "",
+                    "debit": command[2].get("debit", 0.0),
+                    "credit": command[2].get("credit", 0.0),
+                })
+                for command in move_vals["line_ids"]
+            ],
         ]
 
     @api.depends("line_ids.debit", "line_ids.credit")

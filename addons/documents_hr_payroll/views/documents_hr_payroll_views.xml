@@ -34,17 +34,16 @@
         <field name="model">hr.payroll.employee.declaration</field>
         <field name="inherit_id" ref="hr_payroll.hr_payroll_employee_declaration_view_tree"/>
         <field name="arch" type="xml">
-            <xpath expr="//tree" position="inside">
+            <xpath expr="//list" position="inside">
                 <field name="documents_count" optional="show"/>
                 <field name="pdf_to_post" optional="hide"/>
                 <button
                     type="object"
                     name="action_post_in_documents"
+                    string="Post PDF"
                     title="Post PDF to Documents"
                     groups="hr_payroll.group_hr_payroll_user"
-                >
-                    <i class="oi" data-icon="article"/>
-                </button>
+                />
             </xpath>
         </field>
     </record>

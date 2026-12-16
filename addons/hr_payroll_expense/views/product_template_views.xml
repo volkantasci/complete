@@ -3,7 +3,7 @@
 <odoo>
     <record id="product_expense_form_view_salary_rule" model="ir.ui.view">
         <field name="name">product.expense.form.salary.rule</field>
-        <field name="model">product.template</field>
+        <field name="model">product.product</field>
         <field name="inherit_id" ref="hr_expense.product_product_expense_form_view"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">

@@ -5,7 +5,7 @@
     <record id="hr_payroll_warning_employee_no_country" model="hr.payroll.warning">
         <field name="name">Missing country on employee address</field>
         <field name="description">These employees have no country set on their address. SEPA payment exports need a valid country to validate IBANs; set the country on the employee address before generating payment files.</field>
-        <field name="model_id" ref="base.model_hr_employee"/>
+        <field name="model_id" ref="hr.model_hr_employee"/>
         <field name="warning_domain">[('work_contact_id.country_id', '=', False)]</field>
         <field name="sequence">20</field>
     </record>

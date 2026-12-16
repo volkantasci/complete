@@ -62,7 +62,7 @@ def _post_init_hook(env) -> None:
     # keep the departure action for payroll administrators only.
     access, action = _get_departure_records(env)
     if access:
-        env["ir.config_parameter"].sudo().set_param(
+        env["ir.config_parameter"].sudo().set_str(
             _DEPARTURE_ACCESS_PARAM, json.dumps(_snapshot_access(access))
         )
         if access._name == "ir.access":
@@ -75,7 +75,7 @@ def _post_init_hook(env) -> None:
                 "perm_unlink": False,
             })
     if action:
-        env["ir.config_parameter"].sudo().set_param(
+        env["ir.config_parameter"].sudo().set_str(
             _DEPARTURE_ACTION_PARAM, json.dumps(action.group_ids.ids)
         )
         payroll_manager = env.ref("hr_payroll.group_hr_payroll_manager")
@@ -87,11 +87,11 @@ def uninstall_hook(env) -> None:
     """Restore the Community departure access rights captured on install."""
     icp = env["ir.config_parameter"].sudo()
     access, action = _get_departure_records(env)
-    raw_access = icp.get_param(_DEPARTURE_ACCESS_PARAM)
+    raw_access = icp.get_str(_DEPARTURE_ACCESS_PARAM)
     if access and raw_access:
         _restore_access(access, json.loads(raw_access))
         icp.delete_value(_DEPARTURE_ACCESS_PARAM)
-    raw_action = icp.get_param(_DEPARTURE_ACTION_PARAM)
+    raw_action = icp.get_str(_DEPARTURE_ACTION_PARAM)
     if action and raw_action:
         group_ids = json.loads(raw_action)
         hr_user = env.ref("hr.group_hr_user", raise_if_not_found=False)

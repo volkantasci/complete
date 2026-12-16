@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import _, api, fields, models
+from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
 
 
@@ -124,7 +124,10 @@ class HrPayslipAccount(models.Model):
             "company_id": first.company_id.id,
             "date": date,
             "ref": name,
-            "line_ids": [models.Command.create(line) for line in lines],
+            "line_ids": [
+                Command.create({k: v for k, v in line.items() if not k.startswith("_")})
+                for line in lines
+            ],
         }
 
     def _get_account_move_name(self):

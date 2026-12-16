@@ -134,16 +134,19 @@ class HrRuleParameter(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        parameters = super().create(vals_list)
-        for parameter in parameters:
-            parameter.created_by_user = True
-        return parameters
+        prepared = []
+        for vals in vals_list:
+            item = dict(vals)
+            item.setdefault("created_by_user", True)
+            prepared.append(item)
+        return super().create(prepared)
 
     def write(self, vals):
-        res = super().write(vals)
-        for parameter in self:
-            parameter.modified_by_user = True
-            parameter._invalidate_parameter_cache()
+        new_vals = dict(vals)
+        if "modified_by_user" not in new_vals:
+            new_vals["modified_by_user"] = True
+        res = super().write(new_vals)
+        self._invalidate_parameter_cache()
         return res
 
     def _invalidate_parameter_cache(self):

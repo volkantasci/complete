@@ -9,7 +9,6 @@ class HrVersionAccount(models.Model):
     analytic_distribution = fields.Json(
         string="Analytic Distribution",
         groups="hr.group_hr_user",
-        widget="analytic_distribution",
         help="Analytic distribution copied from the salary rule onto the "
         "journal entry lines generated for this employee version.",
     )

@@ -3,7 +3,7 @@
 from odoo import fields, models
 
 
-class ResConfigSettingsPayroll(models.Model):
+class ResConfigSettingsPayroll(models.TransientModel):
     _inherit = "res.config.settings"
 
     batch_payroll_move_lines = fields.Boolean(

@@ -402,7 +402,7 @@
         <field name="model">res.config.settings</field>
         <field name="inherit_id" ref="hr_payroll.res_config_settings_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//block[@id='payroll_settings_block']" position="inside">
+            <xpath expr="//block[@name='payroll_settings_block']" position="inside">
                 <setting id="salary_configurator_links_setting" string="Salary Configurator Links" help="Configure how long public salary package links remain valid.">
                     <div class="row mt8">
                         <label for="access_token_validity" class="col-lg-4 o_light_label" string="Candidate Offer Link Validity (Days)"/>

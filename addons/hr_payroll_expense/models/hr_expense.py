@@ -15,6 +15,7 @@ class HrExpensePayslip(models.Model):
 
     payment_mode = fields.Selection(
         selection_add=[("payslip_account", "Employee (Payslip)")],
+        ondelete={"payslip_account": "set default"},
     )
     refund_in_payslip = fields.Boolean(
         string="Reimburse In Next Payslip",
@@ -65,10 +66,12 @@ class HrExpensePayslip(models.Model):
     def _get_payslip_amount(self):
         """Amount reimbursed through the payslip input line."""
         self.ensure_one()
-        if "total" in self._fields:
-            return self.total
+        for field_name in ("total_amount", "total_amount_currency", "total"):
+            if field_name in self._fields and self[field_name]:
+                return self[field_name]
         quantity = self.quantity if "quantity" in self._fields else 1.0
-        return self.unit_amount * (quantity or 1.0)
+        price = self.price_unit if "price_unit" in self._fields else 0.0
+        return price * (quantity or 1.0)
 
     def _get_expense_account_move(self):
         """Return the expense's own journal entry, if any."""

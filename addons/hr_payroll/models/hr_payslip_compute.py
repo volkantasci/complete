@@ -3,13 +3,12 @@
 import calendar
 from datetime import timedelta
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 from odoo.tools import date_utils
 
 
 class HrPayslipCompute(models.Model):
-    _name = "hr.payslip"
-    _description = "Payslip Computation"
+    _inherit = "hr.payslip"
 
     @api.depends("employee_id", "date_from")
     def _compute_name(self):
@@ -222,8 +221,12 @@ class HrPayslipCompute(models.Model):
     def _compute_sheet_single(self):
         self.ensure_one()
         if self.struct_id:
-            self._sync_worked_days()
-        self.line_ids.unlink()
+            if self.id:
+                self._sync_worked_days()
+        if self.id:
+            self.line_ids.unlink()
+        else:
+            self.line_ids = [Command.clear()]
         if not self.struct_id:
             return
         localdict = self._get_localdict()
@@ -250,7 +253,10 @@ class HrPayslipCompute(models.Model):
                     rule, amount, localdict,
                     explanation=self._get_rule_explanation(rule, amount),
                 )
-        self.write({"compute_date": fields.Date.context_today(self)})
+        if self.id:
+            self.write({"compute_date": fields.Date.context_today(self)})
+        else:
+            self.compute_date = fields.Date.context_today(self)
 
     def _get_localdict(self, work_entries=None):
         """Evaluation context shared by every rule of the payslip."""
@@ -288,7 +294,7 @@ class HrPayslipCompute(models.Model):
         if self.ytd_computation:
             ytd = self._get_ytd_amount(rule.code, amount)
         values = {
-            "slip_id": self.id,
+            "slip_id": self.id if isinstance(self.id, int) else False,
             "salary_rule_id": rule.id,
             "version_id": self.version_id.id if self.version_id else False,
             "employee_id": self.employee_id.id,
@@ -299,6 +305,11 @@ class HrPayslipCompute(models.Model):
             "ytd": ytd,
             "explanation": explanation,
         }
+        if not isinstance(self.id, int):
+            values.pop("slip_id", None)
+            line = self.env["hr.payslip.line"].new(values)
+            self.line_ids |= line
+            return line
         return self.env["hr.payslip.line"].create(values)
 
     def _get_rule_explanation(self, rule, amount):

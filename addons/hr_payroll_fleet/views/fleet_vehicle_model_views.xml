@@ -24,7 +24,7 @@
         <field name="model">fleet.vehicle.model</field>
         <field name="inherit_id" ref="fleet.fleet_vehicle_model_view_tree"/>
         <field name="arch" type="xml">
-            <xpath expr="//tree" position="inside">
+            <xpath expr="//list" position="inside">
                 <field name="can_be_requested" optional="show"/>
                 <field name="default_car_value" optional="show"/>
             </xpath>

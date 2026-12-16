@@ -17,6 +17,13 @@ class TestHrPayroll(TransactionCase):
         cls.company = cls.env.company
         cls.structure = cls.env.ref("hr_payroll.structure_monthly_regular_pay")
         cls.structure_type = cls.env.ref("hr_payroll.structure_type_monthly")
+        if "journal_id" in cls.structure._fields and not cls.structure.journal_id:
+            journal = cls.env["account.journal"].search(
+                [("company_id", "=", cls.company.id), ("type", "=", "general")],
+                limit=1,
+            )
+            if journal:
+                cls.structure.journal_id = journal
         cls.employee = cls._make_employee("Payroll Core Employee", 3000.0)
         cls.version = cls.employee.version_ids[:1]
 
@@ -168,7 +175,7 @@ class TestHrPayroll(TransactionCase):
         blocking_warning = self.env["hr.payroll.warning"].create({
             "name": "A4 Blocking Warning",
             "warning_type": "domain",
-            "model_id": self.env.ref("model_hr_payslip").id,
+        "model_id": self.env.ref("hr_payroll.model_hr_payslip").id,
             "warning_domain": f"[('employee_id', '=', {self.employee.id})]",
             "block_payslips": True,
             "visible_to": "officer",
@@ -259,7 +266,7 @@ class TestHrPayroll(TransactionCase):
             "company_ids": [Command.set([self.company.id])],
             "group_ids": [Command.set([base_user_group.id, officer_group.id])],
         })
-        version_model = self.env.ref("model_hr_version")
+        version_model = self.env.ref("hr.model_hr_version")
         assistant_warning = self.env["hr.payroll.warning"].create({
             "name": "A6 Assistant Warning",
             "warning_type": "domain",

@@ -7,7 +7,7 @@
             <div t-if="!this.state.warnings.length" class="alert alert-success">
                 No blocking warning was found for this pay run.
             </div>
-            <div t-foreach="this.state.warnings" t-as="warning"
+            <div t-foreach="this.state.warnings" t-as="warning" t-key="warning.id || warning_index"
                  class="o_hr_payroll_warning_card"
                  t-att-class="'o_hr_payroll_warning_' + (warning.color || 'warning')">
                 <div class="o_hr_payroll_warning_body">

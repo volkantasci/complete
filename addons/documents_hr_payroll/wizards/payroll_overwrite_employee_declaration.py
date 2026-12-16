@@ -10,6 +10,7 @@ class PayrollOverwriteEmployeeDeclaration(models.TransientModel):
 
     declaration_ids = fields.Many2many(
         "hr.payroll.employee.declaration",
+        relation="payroll_overwrite_decl_rel",
         string="Declarations",
         required=True,
     )

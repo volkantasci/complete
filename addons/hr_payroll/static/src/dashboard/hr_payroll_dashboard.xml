@@ -14,14 +14,14 @@
                     <div class="o_hr_payroll_date_rail">
                         <span>Today: <t t-out="this.state.today"/></span>
                     </div>
-                    <div t-foreach="this.state.months" t-as="month"
+                    <div t-foreach="this.state.months" t-as="month" t-key="month.label || month_index"
                          class="o_hr_payroll_month_card">
                         <div class="o_hr_payroll_month_label" t-out="month.label"/>
                         <div class="o_hr_payroll_month_art" aria-hidden="true">
                             <i class="oi" data-icon="calendar_month"/>
                         </div>
                     </div>
-                    <div t-foreach="this.state.warnings" t-as="warning"
+                    <div t-foreach="this.state.warnings" t-as="warning" t-key="warning.id || warning_index"
                          class="o_hr_payroll_warning_card"
                          t-att-class="'o_hr_payroll_warning_' + (warning.warning_color_class || 'warning')">
                         <div class="o_hr_payroll_warning_body">
@@ -40,7 +40,7 @@
                             </button>
                         </div>
                     </div>
-                    <div t-foreach="this.state.payruns" t-as="payrun"
+                    <div t-foreach="this.state.payruns" t-as="payrun" t-key="payrun.id || payrun_index"
                          class="o_hr_payroll_payrun_dash_card"
                          t-att-class="payrun.state === '03_paid' ? 'o_hr_payroll_payrun_paid' : ''">
                         <div class="o_hr_payroll_payrun_dash_body">

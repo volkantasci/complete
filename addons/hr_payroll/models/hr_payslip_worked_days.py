@@ -74,10 +74,11 @@ class HrPayslipWorkedDays(models.Model):
                     scheduled = 0.0
             line.fte = (line.number_of_hours / scheduled) if scheduled else 0.0
 
-    @api.depends("work_entry_type_id", "work_entry_type_id.is_paid")
+    @api.depends("work_entry_type_id", "work_entry_type_id.amount_rate")
     def _compute_is_paid(self):
         for line in self:
-            line.is_paid = bool(getattr(line.work_entry_type_id, "is_paid", True))
+            rate = getattr(line.work_entry_type_id, "amount_rate", 1.0)
+            line.is_paid = bool(rate is None or rate > 0.0)
 
     @api.depends("number_of_days", "number_of_hours", "is_paid", "payslip_id")
     def _compute_amount(self):

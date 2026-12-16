@@ -3,7 +3,7 @@
 from odoo import api, fields, models
 
 
-class AccountPaymentRegisterPayslip(models.Model):
+class AccountPaymentRegisterPayslip(models.TransientModel):
     _inherit = "account.payment.register"
 
     is_already_paid_through_a_payslip = fields.Boolean(

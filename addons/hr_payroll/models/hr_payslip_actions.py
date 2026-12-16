@@ -9,8 +9,7 @@ _logger = logging.getLogger(__name__)
 
 
 class HrPayslipActions(models.Model):
-    _name = "hr.payslip"
-    _description = "Payslip State Transitions"
+    _inherit = "hr.payslip"
 
     def action_payslip_draft(self):
         """Reset validated or cancelled payslips back to draft."""

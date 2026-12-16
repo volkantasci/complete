@@ -11,6 +11,7 @@ export class GenericPayrollField extends Component {
 
     get displayValue() {
         const value = this.props.record.data[this.props.name];
+        const fieldDef = this.props.record.fields?.[this.props.name];
         if (Array.isArray(value)) {
             return value.length;
         }
@@ -21,6 +22,15 @@ export class GenericPayrollField extends Component {
             if (value.id !== undefined) {
                 return value.id;
             }
+        }
+        if (fieldDef?.type === "selection" && Array.isArray(fieldDef.selection)) {
+            const found = fieldDef.selection.find(([key]) => key === value);
+            if (found) {
+                return found[1];
+            }
+        }
+        if ((fieldDef?.type === "monetary" || fieldDef?.type === "float") && typeof value === "number") {
+            return value.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         }
         if (this.props.type === "binary" && this.props.record.data[this.props.name]) {
             return this.props.record.data.payment_report_filename || "Download";

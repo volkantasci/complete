@@ -38,27 +38,27 @@ class HubHrPayrollEmployee(models.Model):
             company = emp.company_id or self.env.company
             folder = doc_sudo.search(
                 [
-                ("folder_id", "=", root.id),
-                ("name", "=", _PAYROLL_SUBFOLDER_NAME),
-                ("type", "=", "folder"),
-                ("active", "!=", False),
-            ],
-            limit=1,
-        )
-        if not folder:
-            folder = doc_sudo.create(
-                {
-                    "name": _PAYROLL_SUBFOLDER_NAME,
-                    "type": "folder",
-                    "folder_id": root.id,
-                    "sequence": 5,
-                    "access_internal": "none",
-                    "access_via_link": "none",
-                    "is_access_via_link_hidden": True,
-                    "company_id": company.id,
-                    "owner_id": False,
-                }
+                    ("folder_id", "=", root.id),
+                    ("name", "=", _PAYROLL_SUBFOLDER_NAME),
+                    ("type", "=", "folder"),
+                    ("active", "!=", False),
+                ],
+                limit=1,
             )
+            if not folder:
+                folder = doc_sudo.create(
+                    {
+                        "name": _PAYROLL_SUBFOLDER_NAME,
+                        "type": "folder",
+                        "folder_id": root.id,
+                        "sequence": 5,
+                        "access_internal": "none",
+                        "access_via_link": "none",
+                        "is_access_via_link_hidden": True,
+                        "company_id": company.id,
+                        "owner_id": False,
+                    }
+                )
             payroll_group = company.documents_hr_payroll_group_id
             if payroll_group:
                 _ensure_group_edit_grant(self.env, folder, payroll_group)

@@ -51,6 +51,11 @@ class TestPayrollAccount(TransactionCase):
 
     @classmethod
     def _new_account(cls, code, name, account_type, reconcile=False):
+        existing = cls.env["account.account"].sudo().with_company(cls.company).search(
+            [("code", "=", code), ("company_ids", "in", cls.company.ids)], limit=1
+        )
+        if existing:
+            return existing
         return cls.env["account.account"].sudo().with_company(cls.company).create({
             "code": code,
             "name": name,
@@ -198,4 +203,3 @@ class TestPayrollAccount(TransactionCase):
         slip = self._create_payslip(date(2025, 3, 1), date(2025, 3, 31))
         with self.assertRaises(UserError):
             slip._get_account_move_vals()
-

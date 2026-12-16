@@ -62,12 +62,11 @@ class HrSalaryRuleAccount(models.Model):
     analytic_distribution = fields.Json(
         string="Analytic Distribution",
         groups="hr.group_hr_user",
-        widget="analytic_distribution",
         help="Analytic distribution applied to the journal entry lines "
         "generated from this salary rule.",
     )
 
-    @api.depends("company_id")
+    @api.depends_context("company")
     def _compute_batch_payroll_move_lines(self):
         batch = bool(self.env.company.batch_payroll_move_lines)
         for rule in self:

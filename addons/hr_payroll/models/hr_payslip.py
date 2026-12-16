@@ -64,6 +64,8 @@ class HrPayslip(models.Model):
         index=True,
         compute="_compute_company_id",
         store=True,
+        precompute=True,
+        default=lambda self: self.env.company,
         readonly=False,
     )
     country_id = fields.Many2one(
@@ -75,6 +77,8 @@ class HrPayslip(models.Model):
         required=True,
         compute="_compute_company_id",
         store=True,
+        precompute=True,
+        default=lambda self: self.env.company.currency_id,
         readonly=False,
     )
     payroll_config_id = fields.Many2one(

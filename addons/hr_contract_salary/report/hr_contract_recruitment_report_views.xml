@@ -60,7 +60,7 @@
                 <filter name="open" string="In Progress" domain="[('offer_state', '=', 'open')]"/>
                 <filter name="signed" string="Fully Signed" domain="[('offer_state', '=', 'full_signed')]"/>
                 <filter name="refused" string="Refused" domain="[('offer_state', '=', 'refused')]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_job" string="Job" context="{'group_by': 'job_id'}"/>
                     <filter name="group_state" string="Status" context="{'group_by': 'offer_state'}"/>
                 </group>

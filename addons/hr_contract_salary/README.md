@@ -28,3 +28,8 @@ salary calculator for Payroll and Recruitment.
 ## Dependencies
 
 `hr_sign`, `http_routing`, `hr_recruitment`, `sign`, `hr_payroll`.
+
+## Screenshots
+
+- [Salary Configurator Portal](../../docs/assets/hr_contract_salary/salary_configurator.png)
+- [Mobile Salary Configurator](../../docs/assets/hr_contract_salary/salary_configurator_mobile.png)

@@ -6,7 +6,10 @@ from odoo.tests.common import TransactionCase, tagged
 @tagged('post_install', '-at_install')
 class TestHrPayrollFleet(TransactionCase):
     def test_vehicle_model_salary_fields(self):
-        model = self.env["fleet.vehicle.model"].create({"name": "Payroll Fleet Model"})
+        brand = self.env["fleet.vehicle.model.brand"].create({"name": "Payroll Fleet Brand"})
+        model = self.env["fleet.vehicle.model"].create(
+            {"name": "Payroll Fleet Model", "brand_id": brand.id}
+        )
         self.assertFalse(model.can_be_requested)
         self.assertEqual(model.default_car_value, 0.0)
         model.write({"can_be_requested": True, "default_car_value": 46500.0})

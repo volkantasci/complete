@@ -75,11 +75,19 @@ class HrPayrollSalaryIncrease(models.TransientModel):
                 )
                 version_date = getattr(version, "date_version", False)
                 if version_date and wizard.increase_date > version_date:
-                    version = version.copy({
-                        "date_version": wizard.increase_date,
-                        "contract_date_start": wizard.increase_date,
-                        "wage": new_wage,
-                    })
+                    if hasattr(employee, "create_version"):
+                        version = employee.create_version({
+                            "date_version": wizard.increase_date,
+                            "wage": new_wage,
+                        })
+                        version.write({"wage": new_wage})
+                    else:
+                        version = version.copy({
+                            "employee_id": employee.id,
+                            "date_version": wizard.increase_date,
+                            "wage": new_wage,
+                        })
+                        version.write({"wage": new_wage})
                 else:
                     version.write({"wage": new_wage})
                 slips = wizard.env["hr.payslip"].search([

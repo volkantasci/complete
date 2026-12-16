@@ -48,3 +48,10 @@ headcount, and role isolation.
 ## License
 
 AGPL-3.0-only. Copyright 2026 Complete contributors.
+
+## Screenshots
+
+- [Payroll Dashboard](../../docs/assets/hr_payroll/dashboard.png)
+- [Pay Runs](../../docs/assets/hr_payroll/pay_runs.png)
+- [Payslips List](../../docs/assets/hr_payroll/payslips_list.png)
+- [Payroll Settings](../../docs/assets/hr_payroll/settings.png)

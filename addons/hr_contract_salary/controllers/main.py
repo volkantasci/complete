@@ -88,7 +88,7 @@ class SalaryPackageController(http.Controller):
 
     @http.route(
         "/salary_package/update_salary",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,
@@ -103,7 +103,7 @@ class SalaryPackageController(http.Controller):
 
     @http.route(
         "/salary_package/onchange_benefit",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,
@@ -115,7 +115,7 @@ class SalaryPackageController(http.Controller):
 
     @http.route(
         "/salary_package/onchange_personal_info",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,
@@ -129,7 +129,7 @@ class SalaryPackageController(http.Controller):
 
     @http.route(
         "/salary_package/submit",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,
@@ -144,7 +144,7 @@ class SalaryPackageController(http.Controller):
 
     @http.route(
         "/salary_package/post_feedback",
-        type="json",
+        type="jsonrpc",
         auth="public",
         website=True,
         sitemap=False,

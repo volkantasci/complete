@@ -124,8 +124,8 @@ class HubHrEmployeeSkills(models.Model):
                 {"hr_employee_certificate_folder_id": found.id}
             )
 
-    def _generate_employee_documents_folders(self) -> None:
-        super()._generate_employee_documents_folders()
+    def _generate_employee_documents_folders(self, skip_subfolders: bool = False) -> None:
+        super()._generate_employee_documents_folders(skip_subfolders=skip_subfolders)
         self._generate_employee_certificate_folder()
 
 

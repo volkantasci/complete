@@ -4,6 +4,7 @@ from odoo import api, fields, models
 
 
 class HubHrPayrollPayslip(models.Model):
+    _name = "hr.payslip"
     _inherit = ["hr.payslip", "documents.mixin"]
 
     document_access_url = fields.Char(

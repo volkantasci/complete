@@ -5,8 +5,7 @@ from odoo.tools.safe_eval import safe_eval
 
 
 class HrSalaryRuleCompute(models.Model):
-    _name = "hr.salary.rule"
-    _description = "Salary Rule Evaluation"
+    _inherit = "hr.salary.rule"
 
     def _satisfy_condition(self, localdict):
         """Return whether the rule applies for the current evaluation context."""
@@ -31,7 +30,12 @@ class HrSalaryRuleCompute(models.Model):
             matched = self.env["hr.version"].sudo().search(domain or [])
             return version in matched
         if self.condition_select == "python":
-            return bool(safe_eval(self.condition_python or "True", dict(localdict)))
+            code = (self.condition_python or "True").strip()
+            ctx = dict(localdict)
+            if "result" in code and "=" in code:
+                safe_eval(code, ctx, mode="exec")
+                return bool(ctx.get("result"))
+            return bool(safe_eval(code, ctx))
         return True
 
     def _compute_rule(self, localdict):
@@ -50,7 +54,13 @@ class HrSalaryRuleCompute(models.Model):
             records = input_records.get(self.code) or self.env["hr.payslip.input"]
             amount = sum(records.mapped("amount"))
         elif self.amount_select == "code":
-            amount = safe_eval(self.amount_python_compute or "0", dict(localdict)) or 0.0
+            code = (self.amount_python_compute or "0").strip()
+            ctx = dict(localdict)
+            if "result" in code and "=" in code:
+                safe_eval(code, ctx, mode="exec")
+                amount = float(ctx.get("result") or 0.0)
+            else:
+                amount = float(safe_eval(code, ctx) or 0.0)
         result_rules = localdict.setdefault("result_rules", {})
         result_rules[self.code] = amount
         self.category_ids._sum_salary_rule_category(localdict, amount)

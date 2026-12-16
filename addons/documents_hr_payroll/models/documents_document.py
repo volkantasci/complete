@@ -21,7 +21,7 @@ class HubHrPayrollDocument(models.Model):
         if employees:
             raise UserError(
                 self.env._(
-                    "The employee Payroll folder '%(folder)s' of '%(employee)s' is reserved",
+                    "The employee Payroll folder '%(folder)s' of '%(employee)s' is reserved "
                     "and cannot be deleted.",
                     folder=employees[0].hr_employee_payroll_folder_id.name,
                     employee=employees[0].name,

@@ -22,20 +22,17 @@ class HrVersion(models.Model):
         "hr.payroll.structure",
         related="structure_type_id.default_struct_id",
         store=True,
+        precompute=True,
         readonly=True,
         string="Pay Structure",
     )
     schedule_pay = fields.Selection(
-        selection=lambda self: self.env[
-            "hr.payroll.structure.type"
-        ]._get_selection_schedule_pay(),
         related="structure_type_id.default_schedule_pay",
         store=True,
         readonly=True,
         string="Scheduled Pay",
     )
     wage_type = fields.Selection(
-        selection=[("monthly", "Monthly"), ("hourly", "Hourly")],
         related="structure_type_id.wage_type",
         store=True,
         readonly=True,

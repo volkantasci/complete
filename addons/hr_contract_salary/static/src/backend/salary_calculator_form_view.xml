@@ -13,19 +13,19 @@
                             <label for="o_salary_calc_employee">Employee</label>
                             <select id="o_salary_calc_employee" t-on-change="(ev) => this.onEmployeeChange(ev)">
                                 <option value="">Select an employee</option>
-                                <t t-foreach="state.employees" t-as="employee" t-key="employee.id">
+                                <t t-foreach="this.state.employees" t-as="employee" t-key="employee.id">
                                     <option t-att-value="employee.id" t-out="employee.name"/>
                                 </t>
                             </select>
                             <label for="o_salary_calc_salary">Salary</label>
                             <input id="o_salary_calc_salary" type="number" step="0.01"
-                                   t-att-value="state.salary" t-on-change="(ev) => this.onSalaryInput(ev)"
+                                   t-att-value="this.state.salary" t-on-change="(ev) => this.onSalaryInput(ev)"
                                    t-on-blur="() => this.updateMetrics()"/>
                             <label for="o_salary_calc_structure">Pay Structure</label>
-                            <select id="o_salary_calc_structure" t-model="state.structureId"
+                            <select id="o_salary_calc_structure" t-model="this.state.structureId"
                                     t-on-change="() => this.updateMetrics()">
                                 <option value="">Select a structure</option>
-                                <t t-foreach="state.structures" t-as="structure" t-key="structure.id">
+                                <t t-foreach="this.state.structures" t-as="structure" t-key="structure.id">
                                     <option t-att-value="structure.id" t-out="structure.name"/>
                                 </t>
                             </select>
@@ -34,23 +34,23 @@
                             <h5>Live Summary</h5>
                             <div class="o_salary_calculator_metric">
                                 <span>Gross</span>
-                                <strong t-out="this.formatAmount(state.metrics.gross)"/>
+                                <strong t-out="this.formatAmount(this.state.metrics.gross)"/>
                             </div>
                             <div class="o_salary_calculator_metric">
                                 <span>Net</span>
-                                <strong t-out="this.formatAmount(state.metrics.net)"/>
+                                <strong t-out="this.formatAmount(this.state.metrics.net)"/>
                             </div>
                             <div class="o_salary_calculator_metric">
                                 <span>Benefits</span>
-                                <strong t-out="this.formatAmount(state.metrics.benefits)"/>
+                                <strong t-out="this.formatAmount(this.state.metrics.benefits)"/>
                             </div>
                             <div class="o_salary_calculator_metric">
                                 <span>Company Cost</span>
-                                <strong t-out="this.formatAmount(state.metrics.employer_cost)"/>
+                                <strong t-out="this.formatAmount(this.state.metrics.employer_cost)"/>
                             </div>
                             <div class="o_salary_calculator_metric text-muted small">
                                 <span>Yearly Company Cost</span>
-                                <strong t-out="this.formatAmount(state.metrics.yearly_employer_cost)"/>
+                                <strong t-out="this.formatAmount(this.state.metrics.yearly_employer_cost)"/>
                             </div>
                         </div>
                     </div>

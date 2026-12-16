@@ -3,7 +3,7 @@
 from odoo import fields, models
 
 
-def payroll_closing_date_selection():
+def payroll_closing_date_selection(_self=None):
     selection = [(str(day), str(day)) for day in range(1, 32)]
     selection.append(("last_day", "Last day of the pay month"))
     return selection

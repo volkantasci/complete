@@ -219,7 +219,7 @@ class HrContractSalaryOffer(models.Model):
                 f"Salary Offer - {label}" if label else f"Salary Offer #{offer.id}"
             )
 
-    @api.depends("id")
+    @api.depends("offer_create_date")
     def _compute_access_token(self):
         for offer in self:
             if offer.access_token:
@@ -228,7 +228,7 @@ class HrContractSalaryOffer(models.Model):
 
     @api.model
     def _get_link_validity_days(self, parameter):
-        raw = self.env["ir.config_parameter"].sudo().get_param(parameter) or "30"
+        raw = self.env["ir.config_parameter"].sudo().get_str(parameter) or "30"
         try:
             return max(1, int(raw))
         except (TypeError, ValueError):
@@ -243,7 +243,7 @@ class HrContractSalaryOffer(models.Model):
     def _inverse_validity_days_count(self):
         for offer in self:
             if offer.validity_days_count and offer.validity_days_count > 0:
-                self.env["ir.config_parameter"].sudo().set_param(
+                self.env["ir.config_parameter"].sudo().set_str(
                     "hr_contract_salary.access_token_validity",
                     str(offer.validity_days_count),
                 )
@@ -268,7 +268,7 @@ class HrContractSalaryOffer(models.Model):
 
     @api.depends("access_token")
     def _compute_url(self):
-        base_url = self.env["ir.config_parameter"].sudo().get_param("web.base.url")
+        base_url = self.env["ir.config_parameter"].sudo().get_str("web.base.url")
         for offer in self:
             if offer.access_token:
                 offer.url = (

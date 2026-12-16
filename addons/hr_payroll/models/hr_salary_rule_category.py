@@ -33,8 +33,8 @@ class HrSalaryRuleCategory(models.Model):
     optional_on_work_entry_type_ids = fields.Many2many(
         "hr.work.entry.type",
         "hr_work_entry_type_category_rel",
-        "work_entry_type_id",
         "category_id",
+        "work_entry_type_id",
         string="Optional On Work Entry Types",
         help="Work entry types that may attach this category as a payroll option.",
     )

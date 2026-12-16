@@ -170,7 +170,7 @@
                 <separator/>
                 <filter name="applicant_offers" string="Applicant Offers" domain="[('applicant_id', '!=', False)]"/>
                 <filter name="employee_offers" string="Employee Offers" domain="[('applicant_id', '=', False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
                     <filter name="group_job" string="Job" context="{'group_by': 'employee_job_id'}"/>
                 </group>

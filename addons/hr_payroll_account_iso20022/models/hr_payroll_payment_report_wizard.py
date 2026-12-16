@@ -226,7 +226,7 @@ class HrPayrollPaymentReportWizardIso20022(models.TransientModel):
             return super().generate_payment_report()
         self.ensure_one()
         xml_bytes = self._create_sepa_binary()
-        encoded = base64.b64encode(xml_bytes)
+        encoded = base64.b64encode(xml_bytes).decode("ascii")
         filename = self._get_sepa_filename()
         values = {
             "payment_report": encoded,

@@ -13,7 +13,9 @@ class HrEmployeePayrollHelper(models.Model):
                 account = self[field_name]
                 if account:
                     return account
-        partner = self.address_home_id or self.work_contact_id
+        if "bank_account_ids" in self._fields and self.bank_account_ids:
+            return self.bank_account_ids[:1]
+        partner = self.work_contact_id
         if partner:
             return partner.bank_ids[:1]
         return self.env["res.partner.bank"].browse()

@@ -33,7 +33,7 @@ class HrPayslipRun(models.Model):
         store=True,
         index=True,
     )
-    color = fields.Integer(compute="_compute_state", string="Color Index")
+    color = fields.Integer(compute="_compute_color", string="Color Index")
     date_start = fields.Date(
         required=True, compute="_compute_dates", inverse="_inverse_dates",
         store=True, string="Start Date",
@@ -111,13 +111,6 @@ class HrPayslipRun(models.Model):
 
     @api.depends("slip_ids.state")
     def _compute_state(self):
-        colors = {
-            "00_draft": 0,
-            "01_ready": 1,
-            "02_close": 10,
-            "03_paid": 7,
-            "04_cancel": 8,
-        }
         for run in self:
             states = run.slip_ids.mapped("state")
             if not states:
@@ -130,6 +123,17 @@ class HrPayslipRun(models.Model):
                 run.state = "02_close"
             else:
                 run.state = "01_ready"
+
+    @api.depends("state")
+    def _compute_color(self):
+        colors = {
+            "00_draft": 0,
+            "01_ready": 1,
+            "02_close": 10,
+            "03_paid": 7,
+            "04_cancel": 8,
+        }
+        for run in self:
             run.color = colors.get(run.state, 0)
 
     @api.depends("date_start", "date_end")

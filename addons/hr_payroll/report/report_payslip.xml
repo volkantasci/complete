@@ -18,7 +18,6 @@
         <field name="model">hr.payslip</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">hr_payroll.report_payslip_lang</field>
-        <field name="report_file">hr_payroll.report_payslip_lang</field>
         <field name="paperformat_id" ref="paperformat_payslip"/>
         <field name="binding_model_id" ref="model_hr_payslip"/>
         <field name="binding_type">report</field>

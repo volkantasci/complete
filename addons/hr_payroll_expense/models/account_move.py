@@ -13,8 +13,8 @@ def _account_type(account):
 class AccountMovePayslipExpense(models.Model):
     _inherit = "account.move"
 
-    def _post(self):
-        res = super()._post()
+    def _post(self, soft=True):
+        res = super()._post(soft=soft)
         self._auto_reconcile_payslip_expenses()
         return res
 
