@@ -21,6 +21,6 @@ dates:
   implemented: "2026-12-16"
   verified: "2026-12-16"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; Wave D4 032-wave-d4-field-service D1-D4 decisions approved 2026-12-15; awaiting final Step 7 merge/push checkpoint sign-off)"
+  - "owner: Track A-UX Visual & UX Parity protocol approved (2026-11-30); Wave D4 032-wave-d4-field-service D1-D4 decisions approved (2026-12-15); final Step 7 merge/push checkpoint approved (2026-12-16 UTC) incl. 8 COMPATIBILITY_NAMES, D1 complete_worksheet retirement, D2 oca/fieldservice* co-installability, D3 planning delta, web_map subclass hook, and project_timesheet_forecast Recorded dedup"
   - "verifier_r3: PASS — 20/20 acceptance scenarios (A1-A19 + A13b), 29/29 comparison screens passed (Desktop Light/Dark 1600x900 & Mobile Touch 390x844 with 0px overflow), 13/13 modules provenance_check PASS, F1-F14 all closed at 022e0eb6a530959dbca1f17d2fb93f449fc9f046 (complete-specs commit d8fdfe3e6702ed27124cfcdaa68667f2acdbf4a8, review.md sha256 1eeda60561cfe884cb21000f864e9c8a3024934af0ea8b58a77594261c78a343)"
   - "odoo_tests: PASS — dual fresh-DB co-install (v032_r3_nodemo & v032_r3_demo: 45/45 PASS each, 0 failed / 0 errors, 0 slice ir_ui_view warnings; all-modules d032_v2_all: 73/73 PASS across planning, web_map, project_timesheet_forecast, and all 8 Wave D4 modules; 0 JS/console/HTTP-500 errors)"
