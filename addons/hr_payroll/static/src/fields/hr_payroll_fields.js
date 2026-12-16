@@ -5,7 +5,9 @@ import { registry } from "@web/core/registry";  // payroll
 import { formatDate } from "@web/core/l10n/dates";  // payroll
 import { useService } from "@web/core/utils/hooks";  // payroll
 import { formatMonetary } from "@web/views/fields/formatters";  // payroll
+import { monetaryField as coreMonetaryField } from "@web/views/fields/monetary/monetary_field";  // payroll
 import { standardFieldProps } from "@web/views/fields/standard_field_props";  // payroll
+import { x2ManyField as coreX2ManyField } from "@web/views/fields/x2many/x2many_field";  // payroll
 
 export class GenericPayrollField extends Component {  // payroll
     static template = "hr_payroll.PayrollFieldValue";  // payroll
@@ -386,7 +388,7 @@ for (const [widgetName, supportedTypes] of Object.entries(FIELD_WIDGETS)) {  // 
 }
 
 const fieldsRegistry = registry.category("fields");  // payroll
-const one2manyField = fieldsRegistry.get("one2many");  // payroll
+const one2manyField = fieldsRegistry.get("one2many", null) || coreX2ManyField;  // payroll
 if (one2manyField) {
     fieldsRegistry.add("payslip_lines_2many", one2manyField);  // payroll
 }
@@ -406,7 +408,7 @@ fieldsRegistry.add("dropdown_selection_badge", {  // payroll
     supportedTypes: ["selection"],  // payroll
 });
 
-const avatarEmployeeField = fieldsRegistry.get("many2one_avatar_employee");  // payroll
+const avatarEmployeeField = fieldsRegistry.get("many2one_avatar_employee", null);  // payroll
 fieldsRegistry.add(
     "many2one_avatar_employee_payroll",  // payroll
     avatarEmployeeField || {
@@ -415,7 +417,7 @@ fieldsRegistry.add(
     }
 );
 
-const monetaryField = fieldsRegistry.get("monetary");  // payroll
+const monetaryField = fieldsRegistry.get("monetary", null) || coreMonetaryField;  // payroll
 for (const alias of ["payrun_kpi", "payslip_summary_figure"]) {  // payroll
     fieldsRegistry.add(
         alias,

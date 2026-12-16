@@ -8,8 +8,10 @@
         <field name='inherit_id' ref='hr_attendance.hr_attendance_view_form'/> <!-- att-bridge -->
         <field name='arch' type='xml'> <!-- att-bridge -->
             <xpath position='inside' expr='//sheet'> <!-- att-bridge -->
+                <field name='show_payroll_options' invisible='1' groups='hr_payroll.group_hr_payroll_user'/> <!-- att-bridge -->
                 <group string='Payroll Options' name='payroll_options_group'
-                        groups='hr_payroll.group_hr_payroll_user'>
+                        groups='hr_payroll.group_hr_payroll_user'
+                        invisible='not show_payroll_options'>
                     <field name='category_options_ids' widget='many2many_tags' colspan='2'/> <!-- att-bridge -->
                 </group>
             </xpath>

@@ -22,10 +22,10 @@ class AttendancePayrollCase(TransactionCase):  # att-bridge
     def _make_attendance(self, check_out=True):  # att-bridge
         vals = {
             "employee_id": self.employee.id,  # att-bridge
-            "check_in": datetime.combine(self.today, time.min),  # att-bridge
+            "check_in": datetime.combine(self.today, time(9, 0)),  # att-bridge
         }
         if check_out:
-            vals["check_out"] = datetime.combine(self.today, time.max)  # att-bridge
+            vals["check_out"] = datetime.combine(self.today, time(17, 0))  # att-bridge
         return self.env["hr.attendance"].create(vals)  # att-bridge
 
     def test_attendance_open_payslip_without_covering_slip(self):  # att-bridge

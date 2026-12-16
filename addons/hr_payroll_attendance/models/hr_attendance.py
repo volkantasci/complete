@@ -30,6 +30,17 @@ class AttendancePayrollBridge(odoo_models.Model):  # att-bridge
         store=True,
         groups=_PAYROLL_GROUPS,
     )
+    show_payroll_options = odoo_fields.Boolean(  # att-bridge
+        compute="_compute_show_payroll_options",  # att-bridge
+        groups=_PAYROLL_GROUPS,
+    )
+
+    @odoo_api.depends("category_options_ids", "employee_id.attendance_based")
+    def _compute_show_payroll_options(self):  # att-bridge
+        for rec in self:
+            rec.show_payroll_options = bool(
+                rec.category_options_ids or rec.employee_id.sudo().attendance_based
+            )
 
     @odoo_api.depends("employee_id", "check_in", "check_out")
     def _compute_payslip_id(self):  # att-bridge

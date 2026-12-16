@@ -1,10 +1,7 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 import { registry } from "@web/core/registry";  // payroll
-
-const timeOffLeaveView = registry  // payroll
-    .category("views")
-    .get("hr_holidays_gantt_manager_hr_leave");  // payroll
+import { timeOffLeaveView } from "@hr_holidays_gantt/time_off_view";  // payroll
 
 export const hrPayrollHolidaysGanttManager = {  // payroll
     ...timeOffLeaveView,
