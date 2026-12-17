@@ -319,6 +319,8 @@ class TestStockEnterprise(TransactionCase):
         self.assertIn("date_done", cohort_arch)
         self.assertIn('interval="day"', cohort_arch)
         self.assertIn('mode="churn"', cohort_arch)
+        perf_action = self.env.ref("stock_enterprise.stock_report_action_performance")
+        self.assertIn("cohort", perf_action.view_mode.split(","))
         for xmlid in (
             "stock.action_picking_tree_waiting",
             "stock.action_picking_tree_all",

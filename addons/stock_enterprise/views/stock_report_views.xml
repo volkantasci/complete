@@ -132,7 +132,7 @@
     <record model="ir.actions.act_window" id="stock_report_action_performance">
         <field name="name">Warehouse Analysis</field>
         <field name="res_model">stock.report</field>
-        <field name="view_mode">graph,pivot</field>
+        <field name="view_mode">graph,pivot,cohort,list,form</field>
         <field name="domain">[('picking_type_code', '!=', False)]</field>
         <field name="context">{'search_default_done_deliveries': 1, 'search_default_filter_date_done': 1}</field>
         <field name="search_view_id" ref="stock_report_search_view"/>
