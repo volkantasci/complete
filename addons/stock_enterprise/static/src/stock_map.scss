@@ -1,0 +1,44 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_map_view {
+    .o_map_popover.o_se_marker_popup {
+        display: flex;
+        flex-direction: column;
+        max-height: 300px;
+        max-width: calc(100vw - 24px);
+        box-sizing: border-box;
+        overflow: hidden;
+
+        .o_map_popover_header {
+            flex: 0 0 auto;
+        }
+    }
+
+    .o_se_marker_popup_list {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding: 0 14px;
+    }
+
+    .o_se_marker_popup_card {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--o-map-border, #dee2e6);
+        overflow-wrap: anywhere;
+
+        &:last-child {
+            border-bottom: none;
+        }
+    }
+
+    .o_se_marker_popup_actions {
+        flex-wrap: wrap;
+    }
+
+    .o_se_marker_open_btn,
+    .o_se_marker_nav_btn {
+        white-space: nowrap;
+    }
+}

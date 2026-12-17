@@ -1,0 +1,24 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_map_view {
+    .o_map_popover.o_se_marker_popup {
+        background-color: var(--o-map-popover-bg);
+        border-color: var(--o-map-border);
+        color: var(--o-map-text);
+    }
+
+    .o_se_marker_popup_card {
+        border-bottom-color: var(--o-map-border);
+    }
+
+    .o_se_marker_popup_date {
+        color: var(--o-map-muted) !important;
+    }
+
+    .o_se_marker_nav_btn {
+        background-color: transparent;
+        border-color: var(--o-map-border);
+        color: var(--o-map-text);
+    }
+}

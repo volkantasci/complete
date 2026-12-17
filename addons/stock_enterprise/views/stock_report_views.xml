@@ -1,0 +1,146 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="stock_report_search_view">
+        <field name="name">stock.report.search</field>
+        <field name="model">stock.report</field>
+        <field name="arch" type="xml">
+            <search string="Warehouse Analysis">
+                <field name="reference"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter string="Done Deliveries" name="done_deliveries"
+                        domain="[('state', '=', 'done'), ('picking_type_code', '=', 'outgoing')]"/>
+                <filter string="Done Receipts" name="done_receipts"
+                        domain="[('state', '=', 'done'), ('picking_type_code', '=', 'incoming')]"/>
+                <separator/>
+                <filter string="Completed On" name="filter_date_done"
+                        date="date_done" default_period="month"/>
+                <group>
+                    <filter string="Operation Type" name="group_operation_type"
+                            context="{'group_by': 'operation_type_id'}"/>
+                    <filter string="Product Category" name="group_categ"
+                            context="{'group_by': 'categ_id'}"/>
+                    <filter string="Product" name="group_product"
+                            context="{'group_by': 'product_id'}"/>
+                    <filter string="Partner" name="group_partner"
+                            context="{'group_by': 'partner_id'}"/>
+                    <filter string="Company" name="group_company"
+                            context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="stock_report_graph_view">
+        <field name="name">stock.report.graph</field>
+        <field name="model">stock.report</field>
+        <field name="arch" type="xml">
+            <graph string="Warehouse Analysis" type="line" sample="1">
+                <field name="date_done" interval="week"/>
+                <field name="cycle_time" type="measure"/>
+                <field name="delay" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="stock_report_pivot_view">
+        <field name="name">stock.report.pivot</field>
+        <field name="model">stock.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Warehouse Analysis" display_quantity="1" sample="1">
+                <field type="col" name="operation_type_id"/>
+                <field type="row" name="categ_id"/>
+                <field type="measure" name="cycle_time"/>
+                <field type="measure" name="delay"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="stock_report_cohort_view">
+        <field name="name">stock.report.cohort</field>
+        <field name="model">stock.report</field>
+        <field name="arch" type="xml">
+            <cohort string="Warehouse Analysis" date_start="creation_date" date_stop="date_done"
+                    interval="day" mode="churn" sample="1"/>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="stock_report_tree_view">
+        <field name="name">stock.report.list</field>
+        <field name="model">stock.report</field>
+        <field name="arch" type="xml">
+            <list string="Transfer Performance" create="0" edit="0" delete="0">
+                <field name="date_done"/>
+                <field name="scheduled_date"/>
+                <field name="delay"/>
+                <field name="cycle_time"/>
+                <field name="is_late"/>
+                <field name="is_backorder"/>
+                <field name="picking_name"/>
+                <field name="reference"/>
+                <field name="operation_type_id"/>
+                <field name="product_id"/>
+                <field name="categ_id"/>
+                <field name="product_qty"/>
+                <field name="state"/>
+                <field name="company_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="stock_report_form_view">
+        <field name="name">stock.report.form</field>
+        <field name="model">stock.report</field>
+        <field name="arch" type="xml">
+            <form string="Transfer Performance" create="0" edit="0" delete="0">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="picking_name"/>
+                            <field name="reference"/>
+                            <field name="operation_type_id"/>
+                            <field name="state"/>
+                            <field name="picking_id"/>
+                            <field name="company_id"/>
+                        </group>
+                        <group>
+                            <field name="creation_date"/>
+                            <field name="scheduled_date"/>
+                            <field name="date_done"/>
+                            <field name="delay"/>
+                            <field name="cycle_time"/>
+                            <field name="is_late"/>
+                            <field name="is_backorder"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group>
+                            <field name="product_id"/>
+                            <field name="categ_id"/>
+                            <field name="product_qty"/>
+                        </group>
+                        <group>
+                            <field name="partner_id"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="stock_report_action_performance">
+        <field name="name">Warehouse Analysis</field>
+        <field name="res_model">stock.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="domain">[('picking_type_code', '!=', False)]</field>
+        <field name="context">{'search_default_done_deliveries': 1, 'search_default_filter_date_done': 1}</field>
+        <field name="search_view_id" ref="stock_report_search_view"/>
+        <field name="path">warehouse-analysis</field>
+    </record>
+
+    <menuitem id="stock_dashboard_menuitem" name="Performance"
+              parent="stock.menu_warehouse_report"
+              action="stock_report_action_performance"
+              sequence="300" groups="base.group_no_one"/>
+</odoo>
