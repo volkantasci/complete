@@ -16,18 +16,24 @@ class HrLeave(models.Model):
         default="normal",
         tracking=True,
     )
-    payslip_count = fields.Integer(compute="_compute_payslip_count")  #
+    payslip_count = fields.Integer(  #
+        compute="_compute_payslip_count",
+        groups="hr_payroll.group_hr_payroll_user",
+    )
     category_options_ids = fields.Many2many(  #
         "hr.salary.rule.category",
         "hr_leave_category_rel",
         "leave_id",
         "category_id",
         string="Payroll Options",
+        groups="hr_payroll.group_hr_payroll_user",
+        copy=False,
     )
     options_on_work_entry_type_ids = fields.Many2many(  #
         "hr.salary.rule.category",
         compute="_compute_options_on_work_entry_type_ids",  #
         string="Options On Work Entry Type",  #
+        groups="hr_payroll.group_hr_payroll_user",
     )
     issues = fields.Json(string="Issues", default=list, store=True)  #
 
