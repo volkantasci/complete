@@ -5,6 +5,7 @@
 import {
     Component,
     onWillStart,
+    onWillUpdateProps,
     proxy,
     signal,
     t,
@@ -13,7 +14,7 @@ import {
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
 import { registry } from "@web/core/registry";
 import { download } from "@web/core/network/download";
-import { useService } from "@web/core/utils/hooks";
+import { useBus, useService } from "@web/core/utils/hooks";
 import { _t } from "@web/core/l10n/translation";
 import { WithSearch } from "@web/search/with_search/with_search";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
@@ -24,12 +25,7 @@ import { MrpMpsSearchModel } from "./mrp_mps_search_model";
 import "./mrp_mps_import_menu";
 import "./mrp_mps_selection";
 
-/**
- * Grid body of the Master Production Schedule workspace.
- *
- * Renders the sticky product column and one period column per date, with
- * inline forecast and replenishment editing, row ordering and selection.
- */
+/** Grid body of the Master Production Schedule workspace. */
 export class MainComponent extends Component {
     static template = "mrp_mps.MainComponent";
     static components = { MrpMpsControlPanel, MpsLineComponent };
@@ -58,9 +54,30 @@ export class MainComponent extends Component {
             domain: this.props.domain || [],
             context: this.props.context || {},
         });
+        this.loadedDomain = JSON.stringify(this.props.domain || []);
+        onWillUpdateProps(async (nextProps) => {
+            await this.reloadForDomain(nextProps.domain);
+        });
+        if (this.env.searchModel) {
+            useBus(this.env.searchModel, "update", async () => {
+                const currentDomain =
+                    this.env.searchModel?.domain || this.props.domain || [];
+                await this.reloadForDomain(currentDomain);
+            });
+        }
         onWillStart(async () => {
             await this.model.load();
         });
+    }
+
+    async reloadForDomain(domain) {
+        const nextDomain = Array.isArray(domain) ? domain : [];
+        const key = JSON.stringify(nextDomain);
+        if (key === this.loadedDomain) {
+            return;
+        }
+        this.loadedDomain = key;
+        await this.model.load(nextDomain);
     }
 
     get revision() {
@@ -113,7 +130,9 @@ export class MainComponent extends Component {
     get allSelected() {
         return (
             this.schedules.length > 0 &&
-            this.schedules.every((schedule) => this.model.selectedIds.has(schedule.id))
+            this.schedules.every((schedule) =>
+                this.model.selectedIds.has(schedule.id)
+            )
         );
     }
 
@@ -137,11 +156,17 @@ export class MainComponent extends Component {
         await this.model.toggleGroup(key, value);
     }
 
+    _notifyError(error) {
+        this.notificationService.add(String(error.message || error), {
+            type: "danger",
+        });
+    }
+
     async onEditForecast(scheduleId, dateIndex, value) {
         try {
             await this.model.setForecastQty(scheduleId, dateIndex, value);
         } catch (error) {
-            this.notificationService.add(String(error.message || error), { type: "danger" });
+            this._notifyError(error);
         }
     }
 
@@ -149,7 +174,7 @@ export class MainComponent extends Component {
         try {
             await this.model.setReplenishQty(scheduleId, dateIndex, value);
         } catch (error) {
-            this.notificationService.add(String(error.message || error), { type: "danger" });
+            this._notifyError(error);
         }
     }
 
@@ -172,30 +197,38 @@ export class MainComponent extends Component {
         }
     }
 
+    _reloadOnClose() {
+        return {
+            onClose: async () => {
+                await this.model.load();
+            },
+        };
+    }
+
     async onSuggestForecast(scheduleId) {
         const action = await this.model.updateForecasts([scheduleId]);
         if (action) {
-            this.actionService.doAction(action);
+            await this.actionService.doAction(action, this._reloadOnClose());
         }
     }
 
     async onAddProduct() {
-        this.actionService.doAction("mrp_mps.action_mrp_mps_form_view", {
-            onClose: async () => {
-                await this.model.load();
-            },
-        });
+        await this.actionService.doAction(
+            "mrp_mps.action_mrp_mps_form_view",
+            this._reloadOnClose()
+        );
     }
 
     async onOpenScheduleForm(scheduleId) {
-        this.actionService.doAction({
+        const action = {
             type: "ir.actions.act_window",
             res_model: "mrp.production.schedule",
             res_id: scheduleId,
             views: [[false, "form"]],
             view_mode: "form",
             target: "new",
-        });
+        };
+        await this.actionService.doAction(action, this._reloadOnClose());
     }
 
     async onOpenActualDemand(scheduleId, row) {
@@ -206,7 +239,7 @@ export class MainComponent extends Component {
             { context: this.props.context || {} }
         );
         if (action) {
-            this.actionService.doAction(action);
+            await this.actionService.doAction(action);
         }
     }
 
@@ -218,7 +251,7 @@ export class MainComponent extends Component {
             { context: this.props.context || {} }
         );
         if (action) {
-            this.actionService.doAction(action);
+            await this.actionService.doAction(action);
         }
     }
 
@@ -242,7 +275,10 @@ export class MainComponent extends Component {
         } else if (key === "update") {
             const action = await this.model.updateForecasts(ids);
             if (action) {
-                this.actionService.doAction(action);
+                await this.actionService.doAction(
+                    action,
+                    this._reloadOnClose()
+                );
             }
         } else if (key === "export") {
             await this.exportSelected(ids);
@@ -261,9 +297,18 @@ export class MainComponent extends Component {
                     fields: [
                         { name: "product_id", label: _t("Product") },
                         { name: "warehouse_id", label: _t("Warehouse") },
-                        { name: "forecast_target_qty", label: _t("Safety Stock Target") },
-                        { name: "min_to_replenish_qty", label: _t("Minimum to Replenish") },
-                        { name: "replenish_trigger", label: _t("Replenishment Trigger") },
+                        {
+                            name: "forecast_target_qty",
+                            label: _t("Safety Stock Target"),
+                        },
+                        {
+                            name: "min_to_replenish_qty",
+                            label: _t("Minimum to Replenish"),
+                        },
+                        {
+                            name: "replenish_trigger",
+                            label: _t("Replenishment Trigger"),
+                        },
                     ],
                     groupby: [],
                     ids: false,
@@ -284,6 +329,9 @@ export class MainComponentAction extends Component {
     props = useProps(standardActionServiceProps);
 
     setup() {
+        if (this.env.config) {
+            this.env.config.mpsImportRecords = true;
+        }
         this.actionService = useService("action");
         this.viewService = useService("view");
         this.state = proxy({
@@ -308,7 +356,9 @@ export class MainComponentAction extends Component {
             this.state.searchViewArch = result.views.search.arch;
             this.state.searchViewFields = result.fields;
         } catch (error) {
-            this.state.error = String(error && error.message ? error.message : error);
+            this.state.error = String(
+                error && error.message ? error.message : error
+            );
         } finally {
             this.state.ready = true;
         }
@@ -329,4 +379,3 @@ export class MainComponentAction extends Component {
 }
 
 registry.category("actions").add("mrp_mps_client_action", MainComponentAction);
-

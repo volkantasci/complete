@@ -1,149 +1,154 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="mrp_mps.MainComponentAction">
-        <WithSearch t-if="this.state.ready" t-props="this.withSearchProps" t-slot-scope="search">
+<templates xml:space='preserve'>
+    <!-- mps client action shell -->
+    <t t-name='mrp_mps.MainComponentAction'>
+        <WithSearch t-if='this.state.ready' t-props='this.withSearchProps' t-slot-scope='search'>
             <MainComponent
-                action="this.props.action"
-                actionId="this.props.actionId"
-                className="this.props.className"
-                context="search.context"
-                domain="search.domain"
-                groupBy="search.groupBy"
-                orderBy="search.orderBy"
-                display="search.display"
-                searchModel="this.env.searchModel"
+                searchModel='this.env.searchModel'
+                display='search.display'
+                orderBy='search.orderBy'
+                groupBy='search.groupBy'
+                domain='search.domain'
+                context='search.context'
+                className='this.props.className'
+                actionId='this.props.actionId'
+                action='this.props.action'
             />
         </WithSearch>
     </t>
 
-    <t t-name="mrp_mps.ControlPanel">
-        <div class="o_mps_control_panel" t-ref="this.root">
-            <div class="o_mps_cp_top">
-                <div class="o_mps_cp_buttons">
-                    <button type="button" class="btn btn-primary o_mps_order_all" t-on-click="() => this.props.onOrderAll()">
+    <!-- mps control panel -->
+    <t t-name='mrp_mps.ControlPanel'>
+        <div class='o_mps_control_panel' t-ref='this.root'>
+            <div class='o_mps_cp_top'>
+                <div class='o_mps_cp_buttons'>
+                    <button t-if='this.props.editable' type='button' class='btn btn-primary o_mps_order_all' t-on-click='() => this.props.onOrderAll()'>
                         Order
                     </button>
-                    <button type="button" class="btn btn-secondary o_mps_add_product" t-on-click="() => this.props.onAddProduct()">
+                    <button type='button' class='btn btn-secondary o_mps_add_product' t-on-click='() => this.props.onAddProduct()'>
                         Add a Product
                     </button>
                     <Dropdown menuClass="'o_mps_scale_menu'">
-                        <button type="button" class="btn btn-secondary o_mps_scale_button">
-                            <span t-out="this.props.periodScale" class="text-capitalize"/>
-                            <i class="oi ms-1" data-icon="expand_more"/>
+                        <button type='button' class='btn btn-secondary o_mps_scale_button'>
+                            <span t-out='this.props.periodScale' class='text-capitalize'/>
+                            <i data-icon='expand_more' class='oi ms-1'/>
                         </button>
-                        <t t-set-slot="content">
-                            <t t-foreach="this.props.periodChoices" t-as="choice" t-key="choice.value">
+                        <t t-set-slot='content'>
+                            <t t-foreach='this.props.periodChoices' t-as='choice' t-key='choice.value'>
                                 <DropdownItem
-                                    class="{ selected: this.props.periodScale === choice.value }"
-                                    onSelected="() => this.onScaleSelect(choice.value)">
-                                    <span t-out="choice.name"/>
+                                    class='{ selected: this.props.periodScale === choice.value }'
+                                    onSelected='() => this.onScaleSelect(choice.value)'>
+                                    <span t-out='choice.name'/>
                                 </DropdownItem>
                             </t>
                         </t>
                     </Dropdown>
-                    <Dropdown t-if="this.hasSelection" menuClass="'o_mps_actions_menu'">
-                        <button type="button" class="btn btn-secondary o_mps_actions_button">
-                            <i class="oi me-1" data-icon="settings"/>
+                    <Dropdown t-if='this.hasSelection' menuClass="'o_mps_actions_menu'">
+                        <button type='button' class='btn btn-secondary o_mps_actions_button'>
+                            <i data-icon='settings' class='oi me-1'/>
                             Actions
                         </button>
-                        <t t-set-slot="content">
-                            <t t-foreach="this.selectionActions" t-as="action" t-key="action.key">
-                                <DropdownItem onSelected="() => this.onActionSelected(action.key)">
-                                    <span t-out="action.label"/>
+                        <t t-set-slot='content'>
+                            <t t-foreach='this.selectionActions' t-as='action' t-key='action.key'>
+                                <DropdownItem onSelected='() => this.onActionSelected(action.key)'>
+                                    <span t-out='action.label'/>
                                 </DropdownItem>
                             </t>
                         </t>
                     </Dropdown>
                 </div>
-                <h2 class="o_mps_title mb-0" t-out="this.props.title"/>
-                <div class="o_mps_cp_search">
-                    <SearchBar toggler="this.searchBarToggler">
-                        <t t-set-slot="search-bar-additional-menu">
-                            <div class="o_mps_rows_menu">
-                                <div class="o_mps_rows_title fw-bold">Rows</div>
-                                <MrpMpsGroupMenu groups="this.props.groups" onToggle.bind="this.onGroupToggle"/>
+                <h2 class='o_mps_title mb-0' t-out='this.props.title'/>
+                <div class='o_mps_cp_search'>
+                    <SearchBar toggler='this.searchBarToggler'>
+                        <t t-set-slot='search-bar-additional-menu'>
+                            <div class='o_mps_rows_menu'>
+                                <div class='o_mps_rows_title fw-bold'>Rows</div>
+                                <MrpMpsGroupMenu groups='this.props.groups' onToggle.bind='this.onGroupToggle'/>
                             </div>
                         </t>
                     </SearchBar>
                 </div>
-                <div class="o_mps_pager">
-                    <span class="o_mps_pager_info">
-                        <t t-out="this.pagerInfo.start"/>-<t t-out="this.pagerInfo.end"/> / <t t-out="this.pagerInfo.total"/>
+                <div class='o_mps_pager'>
+                    <span class='o_mps_pager_info'>
+                        <t t-out='this.pagerInfo.start'/>-<t t-out='this.pagerInfo.end'/> / <t t-out='this.pagerInfo.total'/>
                     </span>
-                    <div class="btn-group">
-                        <button type="button" class="btn btn-secondary oi" data-icon="chevron_left" title="Previous" t-on-click="() => this.onPager('previous')"/>
-                        <button type="button" class="btn btn-secondary oi" data-icon="chevron_right" title="Next" t-on-click="() => this.onPager('next')"/>
+                    <div class='btn-group'>
+                        <button type='button' class='btn btn-secondary oi' data-icon='chevron_left' title='Previous' t-on-click="() => this.onPager('previous')"/>
+                        <button type='button' class='btn btn-secondary oi' data-icon='chevron_right' title='Next' t-on-click="() => this.onPager('next')"/>
                     </div>
                 </div>
             </div>
         </div>
     </t>
 
-    <t t-name="mrp_mps.GroupMenu">
-        <div class="o_mps_group_menu">
-            <t t-foreach="this.items" t-as="item" t-key="item.key">
+    <!-- mps rows visibility one checkbox per group entry -->
+    <t t-name='mrp_mps.GroupMenu'>
+        <div class='o_mps_group_menu'>
+            <t t-foreach='this.items' t-as='item' t-key='item.key'>
                 <CheckBox
-                    value="this.isChecked(item.key)"
-                    onChange="(checked) => this.onToggleItem(item.key, checked)">
-                    <span t-out="item.label"/>
+                    onChange='(checked) => this.onToggleItem(item.key, checked)'
+                    value='this.isChecked(item.key)'>
+                    <span t-out='item.label'/>
                 </CheckBox>
             </t>
         </div>
     </t>
 
-    <t t-name="mrp_mps.MainComponent">
-        <div class="o_mps_workspace h-100 d-flex flex-column" t-att-data-rev="this.revision" t-ref="this.rootRef">
+    <!-- mps main workspace -->
+    <t t-name='mrp_mps.MainComponent'>
+        <div class='o_mps_workspace h-100 d-flex flex-column' t-att-data-rev='this.revision' t-ref='this.rootRef'>
             <MrpMpsControlPanel
                 title="'Master Production Schedule'"
-                display="this.props.display"
-                periodScale="this.periodScale"
-                periodChoices="this.periodChoices"
-                pagination="this.pagination"
-                selectionCount="this.selectionCount"
-                groups="this.groups"
-                onOrderAll.bind="this.onOrderAll"
-                onAddProduct.bind="this.onAddProduct"
-                onScaleChange.bind="this.onScaleChange"
-                onToggleGroup.bind="this.onToggleGroup"
-                onSelectionAction.bind="this.onSelectionAction"
-                onPagerChange.bind="this.onPagerChange"
+                display='this.props.display'
+                periodScale='this.periodScale'
+                periodChoices='this.periodChoices'
+                pagination='this.pagination'
+                selectionCount='this.selectionCount'
+                groups='this.groups'
+                editable='this.editable'
+                onOrderAll.bind='this.onOrderAll'
+                onAddProduct.bind='this.onAddProduct'
+                onScaleChange.bind='this.onScaleChange'
+                onToggleGroup.bind='this.onToggleGroup'
+                onSelectionAction.bind='this.onSelectionAction'
+                onPagerChange.bind='this.onPagerChange'
             />
-            <div class="o_mps_grid_scroll flex-grow-1">
-                <div class="o_mps_table" t-att-class="{ 'o_mps_readonly': !this.editable }">
-                    <div class="o_mps_header_row">
-                        <div class="o_mps_header_cells">
-                            <div class="o_mps_rail o_mps_sticky_left">
-                                <input type="checkbox" class="o_mps_select_all"
-                                       t-att-checked="this.allSelected"
-                                       t-on-change="(ev) => this.onToggleSelectAll(ev)"/>
+            <div class='o_mps_grid_scroll flex-grow-1'>
+                <div class='o_mps_table' t-att-class="{ 'o_mps_readonly': !this.editable }">
+                    <div class='o_mps_header_row'>
+                        <div class='o_mps_header_cells'>
+                            <div class='o_mps_rail o_mps_sticky_left'>
+                                <input type='checkbox' class='o_mps_select_all'
+                                       t-att-checked='this.allSelected'
+                                       t-on-change='(ev) => this.onToggleSelectAll(ev)'/>
                             </div>
-                            <div class="o_mps_product_label o_mps_sticky_left"/>
-                            <div class="o_mps_dates_header">
-                                <t t-foreach="this.dates" t-as="date" t-key="date.date_start">
-                                    <div class="o_mps_date_cell" t-out="date.label"/>
+                            <div class='o_mps_product_label o_mps_sticky_left'/>
+                            <div class='o_mps_dates_header'>
+                                <t t-foreach='this.dates' t-as='date' t-key='date.date_start'>
+                                    <div class='o_mps_date_cell' t-out='date.label'/>
                                 </t>
                             </div>
                         </div>
                     </div>
-                    <div class="o_mps_body">
-                        <t t-foreach="this.schedules" t-as="schedule" t-key="schedule.id">
+                    <div class='o_mps_body'>
+                        <t t-foreach='this.schedules' t-as='schedule' t-key='schedule.id'>
                             <MpsLineComponent
-                                schedule="schedule"
-                                dates="this.dates"
-                                groups="this.groups"
-                                periodScale="this.periodScale"
-                                editable="this.editable"
-                                selected="this.isSelected(schedule.id)"
-                                onToggleSelect.bind="this.onToggleSelect"
-                                onEditForecast.bind="this.onEditForecast"
-                                onEditReplenish.bind="this.onEditReplenish"
-                                onResetReplenish.bind="this.onResetReplenish"
-                                onOrderRow.bind="this.onOrderRow"
-                                onSuggestForecast.bind="this.onSuggestForecast"
-                                onOpenActualDemand.bind="this.onOpenActualDemand"
-                                onOpenReplenish.bind="this.onOpenReplenish"
-                                onOpenScheduleForm.bind="this.onOpenScheduleForm"
+                                schedule='schedule'
+                                dates='this.dates'
+                                groups='this.groups'
+                                periodScale='this.periodScale'
+                                editable='this.editable'
+                                selected='this.isSelected(schedule.id)'
+                                onToggleSelect.bind='this.onToggleSelect'
+                                onEditForecast.bind='this.onEditForecast'
+                                onEditReplenish.bind='this.onEditReplenish'
+                                onResetReplenish.bind='this.onResetReplenish'
+                                onOrderRow.bind='this.onOrderRow'
+                                onSuggestForecast.bind='this.onSuggestForecast'
+                                onOpenActualDemand.bind='this.onOpenActualDemand'
+                                onOpenReplenish.bind='this.onOpenReplenish'
+                                onOpenScheduleForm.bind='this.onOpenScheduleForm'
                             />
                         </t>
                     </div>
@@ -152,132 +157,133 @@
         </div>
     </t>
 
-    <t t-name="mrp_mps.MpsLine">
-        <div class="o_mps_line" t-att-class="{ 'o_mps_line_selected': this.props.selected }">
-            <div class="o_mps_product_row">
-                <div class="o_mps_rail o_mps_sticky_left">
-                    <input type="checkbox" class="o_mps_select_line"
-                           t-att-checked="this.props.selected"
-                           t-on-change="(ev) => this.onCheckboxChange(ev)"/>
+    <!-- mps product band + indicator rows -->
+    <t t-name='mrp_mps.MpsLine'>
+        <div class='o_mps_line' t-att-class="{ 'o_mps_line_selected': this.props.selected }">
+            <div class='o_mps_product_row'>
+                <div class='o_mps_rail o_mps_sticky_left'>
+                    <input type='checkbox' class='o_mps_select_line'
+                           t-att-checked='this.props.selected'
+                           t-on-change='(ev) => this.onCheckboxChange(ev)'/>
                 </div>
-                <div class="o_mps_product_label o_mps_sticky_left">
-                    <div class="o_mps_product_name">
-                        <a href="#" class="o_mps_product_link" t-on-click="(ev) => this.onProductLinkClick(ev)">
-                            <span t-out="this.props.schedule.product_name"/>
+                <div class='o_mps_product_label o_mps_sticky_left'>
+                    <div class='o_mps_product_name'>
+                        <a href='#' class='o_mps_product_link' t-on-click='(ev) => this.onProductLinkClick(ev)'>
+                            <span t-out='this.props.schedule.product_name'/>
                         </a>
-                        <span class="o_mps_product_uom">by <t t-out="this.props.schedule.uom_id[1]"/> - <t t-out="this.props.schedule.company_id[1]"/></span>
-                        <button type="button" class="btn btn-link p-0 ms-1 o_mps_edit_schedule" t-on-click="(ev) => this.onPencilClick(ev)" title="Edit">
-                            <i class="oi" data-icon="edit"/>
+                        <span class='o_mps_product_uom'>by <t t-out='this.props.schedule.uom_id[1]'/> - <t t-out='this.props.schedule.company_id[1]'/></span>
+                        <button type='button' class='btn btn-link p-0 ms-1 o_mps_edit_schedule' t-on-click='(ev) => this.onEditScheduleClick(ev)' title='Edit'>
+                            <i class='oi' data-icon='edit'/>
                         </button>
                     </div>
                 </div>
-                <div class="o_mps_product_values">
-                    <t t-foreach="this.rows" t-as="row" t-key="row.date_index">
-                        <div class="o_mps_value_cell" t-out="this.formatNumber(row.starting_inventory_qty)"/>
+                <div class='o_mps_product_values' t-if='this.showStartingInventory'>
+                    <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
+                        <div class='o_mps_value_cell' t-out='this.formatNumber(row.starting_inventory_qty)'/>
                     </t>
                 </div>
             </div>
-            <div class="o_mps_row o_mps_row_demand" t-if="this.showActualDemand or this.showDemandForecast">
-                <div class="o_mps_rail o_mps_sticky_left">-</div>
-                <div class="o_mps_row_label o_mps_sticky_left">
-                    <span t-if="this.showActualDemand">Actual / </span>Forecasted Demand
-                    <button type="button" class="btn btn-link p-0 ms-1 o_mps_suggest_forecast" t-on-click="(ev) => this.onPencilClick(ev)" title="Suggest forecast">
-                        <i class="oi" data-icon="edit"/>
+            <div class='o_mps_row o_mps_row_demand' t-if='this.showActualDemand or this.showDemandForecast'>
+                <div class='o_mps_rail o_mps_sticky_left'>-</div>
+                <div class='o_mps_row_label o_mps_sticky_left'>
+                    <span t-if='this.showActualDemand'>Actual / </span>Forecasted Demand
+                    <button type='button' class='btn btn-link p-0 ms-1 o_mps_suggest_forecast' t-on-click='(ev) => this.onPencilClick(ev)' title='Suggest forecast'>
+                        <i class='oi' data-icon='edit'/>
                     </button>
                 </div>
-                <div class="o_mps_row_values">
-                    <t t-foreach="this.rows" t-as="row" t-key="row.date_index">
-                        <div class="o_mps_cell o_mps_cell_demand">
-                            <t t-if="this.showActualDemand">
-                                <a href="#" class="o_mps_actual_link" t-att-class="this.demandClass(row)"
-                                   t-on-click="(ev) => this.onActualClick(row, ev)">
-                                    <span t-out="this.formatNumber(row.outgoing_qty)"/>
+                <div class='o_mps_row_values'>
+                    <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
+                        <div class='o_mps_cell o_mps_cell_demand'>
+                            <t t-if='this.showActualDemand'>
+                                <a href='#' class='o_mps_actual_link' t-att-class='this.demandClass(row)'
+                                   t-on-click='(ev) => this.onActualClick(row, ev)'>
+                                    <span t-out='this.formatNumber(row.outgoing_qty)'/>
                                 </a>
-                                <span class="o_mps_slash">/</span>
+                                <span class='o_mps_slash'>/</span>
                             </t>
-                            <input type="number" class="o_mps_input o_mps_forecast_input"
-                                   t-att-value="row.forecast_qty"
-                                   t-att-disabled="!this.props.editable"
-                                   t-on-change="(ev) => this.onForecastInput(row, ev)"/>
+                            <input type='number' class='o_mps_input o_mps_forecast_input'
+                                   t-att-value='row.forecast_qty'
+                                   t-att-disabled='!this.props.editable'
+                                   t-on-change='(ev) => this.onForecastInput(row, ev)'/>
                         </div>
                     </t>
                 </div>
             </div>
-            <div class="o_mps_row o_mps_row_actual_y1" t-if="this.showActualDemandY1">
-                <div class="o_mps_rail o_mps_sticky_left">-</div>
-                <div class="o_mps_row_label o_mps_sticky_left">Actual Demand Y-1</div>
-                <div class="o_mps_row_values">
-                    <t t-foreach="this.rows" t-as="row" t-key="row.date_index">
-                        <div class="o_mps_cell" t-out="this.formatNumber(row.outgoing_qty_year_minus_1)"/>
+            <div class='o_mps_row o_mps_row_actual_y1' t-if='this.showActualDemandY1'>
+                <div class='o_mps_rail o_mps_sticky_left'>-</div>
+                <div class='o_mps_row_label o_mps_sticky_left'>Actual Demand Y-1</div>
+                <div class='o_mps_row_values'>
+                    <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
+                        <div class='o_mps_cell' t-out='this.formatNumber(row.outgoing_qty_year_minus_1)'/>
                     </t>
                 </div>
             </div>
-            <div class="o_mps_row o_mps_row_actual_y2" t-if="this.showActualDemandY2">
-                <div class="o_mps_rail o_mps_sticky_left">-</div>
-                <div class="o_mps_row_label o_mps_sticky_left">Actual Demand Y-2</div>
-                <div class="o_mps_row_values">
-                    <t t-foreach="this.rows" t-as="row" t-key="row.date_index">
-                        <div class="o_mps_cell" t-out="this.formatNumber(row.outgoing_qty_year_minus_2)"/>
+            <div class='o_mps_row o_mps_row_actual_y2' t-if='this.showActualDemandY2'>
+                <div class='o_mps_rail o_mps_sticky_left'>-</div>
+                <div class='o_mps_row_label o_mps_sticky_left'>Actual Demand Y-2</div>
+                <div class='o_mps_row_values'>
+                    <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
+                        <div class='o_mps_cell' t-out='this.formatNumber(row.outgoing_qty_year_minus_2)'/>
                     </t>
                 </div>
             </div>
-            <div class="o_mps_row o_mps_row_indirect" t-if="this.showIndirectDemand or this.showIndirectActual">
-                <div class="o_mps_rail o_mps_sticky_left">-</div>
-                <div class="o_mps_row_label o_mps_sticky_left">
-                    <span t-if="this.showIndirectActual">Actual / </span>Indirect Demand Forecast
+            <div class='o_mps_row o_mps_row_indirect' t-if='this.showIndirectDemand or this.showIndirectActual'>
+                <div class='o_mps_rail o_mps_sticky_left'>-</div>
+                <div class='o_mps_row_label o_mps_sticky_left'>
+                    <span t-if='this.showIndirectActual'>Actual / </span>Indirect Demand Forecast
                 </div>
-                <div class="o_mps_row_values">
-                    <t t-foreach="this.rows" t-as="row" t-key="row.date_index">
-                        <div class="o_mps_cell">
-                            <t t-if="this.showIndirectActual">
-                                <span t-out="this.formatNumber(row.indirect_outgoing_qty)" class="o_mps_actual_text"/>
-                                <span class="o_mps_slash">/</span>
+                <div class='o_mps_row_values'>
+                    <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
+                        <div class='o_mps_cell'>
+                            <t t-if='this.showIndirectActual'>
+                                <span t-out='this.formatNumber(row.indirect_outgoing_qty)' class='o_mps_actual_text'/>
+                                <span class='o_mps_slash'>/</span>
                             </t>
-                            <span class="o_mps_indirect_value" t-out="this.formatNumber(row.indirect_demand_qty)"/>
+                            <span class='o_mps_indirect_value' t-out='this.formatNumber(row.indirect_demand_qty)'/>
                         </div>
                     </t>
                 </div>
             </div>
-            <div class="o_mps_row o_mps_row_replenish" t-if="this.showToReplenish or this.showActualReplenishment">
-                <div class="o_mps_rail o_mps_sticky_left">+</div>
-                <div class="o_mps_row_label o_mps_sticky_left">
-                    <span t-if="this.showActualReplenishment">Actual / </span>Replenishment:
-                    <button t-if="this.showOrderButtons" type="button" class="btn btn-sm btn-link o_mps_order_row" t-on-click="(ev) => this.onRowOrder(this.rows[0], ev)">Order</button>
+            <div class='o_mps_row o_mps_row_replenish' t-if='this.showToReplenish or this.showActualReplenishment'>
+                <div class='o_mps_rail o_mps_sticky_left'>+</div>
+                <div class='o_mps_row_label o_mps_sticky_left'>
+                    <span t-if='this.showActualReplenishment'>Actual / </span>Replenishment:
+                    <button t-if='this.showOrderButtons' type='button' class='btn btn-sm btn-link o_mps_order_row' t-on-click='(ev) => this.onRowOrder(this.rows[0], ev)'>Order</button>
                 </div>
-                <div class="o_mps_row_values">
-                    <t t-foreach="this.rows" t-as="row" t-key="row.date_index">
-                        <div class="o_mps_cell o_mps_cell_replenish">
-                            <t t-if="this.showActualReplenishment">
-                                <a href="#" class="o_mps_replenish_link" t-on-click="(ev) => this.onReplenishLinkClick(row, ev)">
-                                    <span t-out="this.formatNumber(row.incoming_qty)"/>
+                <div class='o_mps_row_values'>
+                    <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
+                        <div class='o_mps_cell o_mps_cell_replenish'>
+                            <t t-if='this.showActualReplenishment'>
+                                <a href='#' class='o_mps_replenish_link' t-on-click='(ev) => this.onReplenishLinkClick(row, ev)'>
+                                    <span t-out='this.formatNumber(row.incoming_qty)'/>
                                 </a>
-                                <span class="o_mps_slash">/</span>
+                                <span class='o_mps_slash'>/</span>
                             </t>
-                            <button t-if="row.replenish_qty_updated" type="button" class="o_mps_reset_replenish" title="Reset" t-on-click="(ev) => this.onResetClick(row, ev)">
+                            <button t-if='row.replenish_qty_updated' type='button' class='o_mps_reset_replenish' title='Reset' t-on-click='(ev) => this.onResetClick(row, ev)'>
                                 &#215;
                             </button>
-                            <input type="number" class="o_mps_input o_mps_replenish_input"
-                                   t-att-class="this.replenishClass(row)"
-                                   t-att-value="row.replenish_qty"
-                                   t-att-disabled="!this.props.editable"
-                                   t-on-change="(ev) => this.onReplenishInput(row, ev)"/>
+                            <input type='number' class='o_mps_input o_mps_replenish_input'
+                                   t-att-class='this.replenishClass(row)'
+                                   t-att-value='row.replenish_qty'
+                                   t-att-disabled='!this.props.editable'
+                                   t-on-change='(ev) => this.onReplenishInput(row, ev)'/>
                         </div>
                     </t>
                 </div>
             </div>
-            <div class="o_mps_row o_mps_row_stock" t-if="this.showSafetyStock or this.showAvailableToPromise">
-                <div class="o_mps_rail o_mps_sticky_left">=</div>
-                <div class="o_mps_row_label o_mps_sticky_left">
-                    <span t-if="this.showAvailableToPromise">ATP / </span>Forecasted Stock
+            <div class='o_mps_row o_mps_row_stock' t-if='this.showSafetyStock or this.showAvailableToPromise'>
+                <div class='o_mps_rail o_mps_sticky_left'>=</div>
+                <div class='o_mps_row_label o_mps_sticky_left'>
+                    <span t-if='this.showAvailableToPromise'>ATP / </span>Forecasted Stock
                 </div>
-                <div class="o_mps_row_values">
-                    <t t-foreach="this.rows" t-as="row" t-key="row.date_index">
-                        <div class="o_mps_cell">
-                            <t t-if="this.showAvailableToPromise">
-                                <span t-out="this.formatNumber(row.available_to_promise_qty)"/>
-                                <span class="o_mps_slash">/</span>
+                <div class='o_mps_row_values'>
+                    <t t-foreach='this.rows' t-as='row' t-key='row.date_index'>
+                        <div class='o_mps_cell'>
+                            <t t-if='this.showAvailableToPromise'>
+                                <span t-out='this.formatNumber(row.available_to_promise_qty)'/>
+                                <span class='o_mps_slash'>/</span>
                             </t>
-                            <span t-out="this.formatNumber(row.safety_stock_qty)"/>
+                            <span t-att-class='this.stockClass(row)' t-out='this.formatNumber(row.safety_stock_qty)'/>
                         </div>
                     </t>
                 </div>
@@ -285,23 +291,25 @@
         </div>
     </t>
 
-    <t t-name="mrp_mps.MpsSelection">
+    <!-- mps period selector widget -->
+    <t t-name='mrp_mps.MpsSelection'>
         <SelectMenu
-            value="this.value"
-            choices="this.choices"
-            searchable="false"
-            autoSort="false"
-            onSelect.bind="this.onSelect"
+            value='this.value'
+            choices='this.choices'
+            searchable='false'
+            autoSort='false'
+            onSelect.bind='this.onSelect'
         />
     </t>
 
-    <t t-name="mrp_mps.ImportRecordsMenu">
-        <div class="o_mps_import_menu">
-            <DropdownItem onSelected.bind="this.openImport">
-                <i class="oi oi-fw me-1" data-icon="upload"/>Import records
+    <!-- mps favorites import menu -->
+    <t t-name='mrp_mps.ImportRecordsMenu'>
+        <div class='o_mps_import_menu'>
+            <DropdownItem onSelected.bind='this.openImport'>
+                <i class='oi oi-fw me-1' data-icon='upload'/>Import records
             </DropdownItem>
-            <DropdownItem onSelected.bind="this.downloadTemplate">
-                <i class="oi oi-fw me-1" data-icon="download"/>Download import template
+            <DropdownItem onSelected.bind='this.downloadTemplate'>
+                <i class='oi oi-fw me-1' data-icon='download'/>Download import template
             </DropdownItem>
         </div>
     </t>

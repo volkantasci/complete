@@ -1,63 +1,66 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.actions.client" id="action_mrp_mps">
-        <field name="name">Master Production Schedule</field>
-        <field name="tag">mrp_mps_client_action</field>
-        <field name="res_model">mrp.production.schedule</field>
-        <field name="path">mps</field>
+    <!-- mps actions and views -->
+    <record model='ir.actions.client' id='action_mrp_mps'>
+        <field name='name'>Master Production Schedule</field>
+        <field name='tag'>mrp_mps_client_action</field>
+        <field name='res_model'>mrp.production.schedule</field>
+        <field name='path'>mps</field>
     </record>
-
-    <record model="ir.actions.act_window" id="action_mrp_mps_form_view">
-        <field name="name">Add a Product</field>
-        <field name="res_model">mrp.production.schedule</field>
-        <field name="view_mode">form</field>
-        <field name="views" eval="[(False, 'form')]"/>
-        <field name="target">new</field>
+    <!-- mps add-product modal -->
+    <record model='ir.actions.act_window' id='action_mrp_mps_form_view'>
+        <field name='name'>Add a Product</field>
+        <field name='res_model'>mrp.production.schedule</field>
+        <field name='view_mode'>form</field>
+        <field name='views' eval="[(False, 'form')]"/>
+        <field name='target'>new</field>
     </record>
-
-    <record model="ir.ui.view" id="mrp_mps_production_schedule_form_view">
-        <field name="name">mrp.production.schedule.form</field>
-        <field name="model">mrp.production.schedule</field>
-        <field name="arch" type="xml">
-            <form string="Add a Product">
+    <!-- mps schedule form -->
+    <record model='ir.ui.view' id='mrp_mps_production_schedule_form_view'>
+        <field name='model'>mrp.production.schedule</field>
+        <field name='name'>mrp.production.schedule.form</field>
+        <field name='arch' type='xml'>
+            <form string='Add a Product'>
+                <field name='product_tmpl_id' invisible='1'/>
+                <field name='is_manufacture_route' invisible='1'/>
                 <group>
                     <group>
-                        <field name="product_id" options="{'no_create': True}"/>
-                        <field name="is_indirect"/>
-                        <field name="bom_id" domain="[('product_tmpl_id', '=', product_tmpl_id), '|', ('product_id', '=', False), ('product_id', '=', product_id)]"/>
-                        <field name="warehouse_id" groups="stock.group_stock_multi_warehouses"/>
-                        <field name="specified_route_id"/>
-                        <field name="supplier_id" invisible="not supplier_id or not is_manufacture_route"/>
+                        <field name='product_id' options="{'no_create': True}"/>
+                        <field name='is_indirect'/>
+                        <field name='bom_id' placeholder="Don't Import" domain="[('product_tmpl_id', '=', product_tmpl_id), '|', ('product_id', '=', False), ('product_id', '=', product_id)]"/>
+                        <field name='warehouse_id' groups='stock.group_stock_multi_warehouses'/>
+                        <field name='specified_route_id'/>
+                        <field name='supplier_id' invisible='is_manufacture_route'/>
                     </group>
                     <group>
-                        <field name="forecast_target_qty"/>
-                        <field name="min_to_replenish_qty"/>
-                        <field name="replenish_trigger"/>
+                        <field name='forecast_target_qty'/>
+                        <field name='min_to_replenish_qty'/>
+                        <field name='replenish_trigger'/>
                     </group>
                 </group>
             </form>
         </field>
     </record>
-
-    <record model="ir.ui.view" id="mrp_mps_search_view">
-        <field name="name">mrp.production.schedule.search</field>
-        <field name="model">mrp.production.schedule</field>
-        <field name="arch" type="xml">
-            <search string="Production Schedules">
-                <field name="product_id"/>
-                <field name="product_category_id"/>
-                <field name="warehouse_id"/>
-                <field name="bom_id"/>
-                <filter name="to_forecast" string="To Forecast" domain="[('is_indirect', '=', False)]"/>
-                <filter name="to_replenish" string="To Replenish" domain="[('replenish_state', '=', 'to_replenish')]"/>
-                <filter name="indirect" string="Indirect Demand" domain="[('is_indirect', '=', True)]"/>
-                <filter name="under_replenishment" string="Replenishment Too Low" domain="[('replenish_state', '=', 'under_replenishment')]"/>
-                <filter name="excessive_replenishment" string="Replenishment Too High" domain="[('replenish_state', '=', 'excessive_replenishment')]"/>
-                <filter name="low_forecast" string="Forecast Too Low" domain="[('replenish_state', '=', 'low_forecast')]"/>
-                <filter name="manual_replenish" string="Manually Replenished" domain="[('replenish_trigger', '=', 'manual')]"/>
-                <filter name="auto_replenish" string="Automatically Replenished" domain="[('replenish_trigger', '=', 'automated')]"/>
-                <filter name="never_replenish" string="Not Replenished from MPS" domain="[('replenish_trigger', '=', 'never')]"/>
+    <!-- mps search view -->
+    <record model='ir.ui.view' id='mrp_mps_search_view'>
+        <field name='model'>mrp.production.schedule</field>
+        <field name='name'>mrp.production.schedule.search</field>
+        <field name='arch' type='xml'>
+            <search string='Production Schedules'>
+                <field name='product_id'/>
+                <field name='product_category_id'/>
+                <field name='warehouse_id'/>
+                <field name='bom_id'/>
+                <filter name='to_forecast' string='To Forecast' domain="[('is_indirect', '=', False)]"/>
+                <filter name='to_replenish' string='To Replenish' domain="[('replenish_state', '=', 'to_replenish')]"/>
+                <filter name='indirect' string='Indirect Demand' domain="[('is_indirect', '=', True)]"/>
+                <filter name='under_replenishment' string='Replenishment Too Low' domain="[('replenish_state', '=', 'under_replenishment')]"/>
+                <filter name='excessive_replenishment' string='Replenishment Too High' domain="[('replenish_state', '=', 'excessive_replenishment')]"/>
+                <filter name='low_forecast' string='Forecast Too Low' domain="[('replenish_state', '=', 'low_forecast')]"/>
+                <filter name='manual_replenish' string='Manually Replenished' domain="[('replenish_trigger', '=', 'manual')]"/>
+                <filter name='auto_replenish' string='Automatically Replenished' domain="[('replenish_trigger', '=', 'automated')]"/>
+                <filter name='never_replenish' string='Not Replenished from MPS' domain="[('replenish_trigger', '=', 'never')]"/>
             </search>
         </field>
     </record>

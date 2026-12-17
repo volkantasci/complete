@@ -19,13 +19,7 @@ export const DEFAULT_GROUPS = {
     available_to_promise: false,
 };
 
-/**
- * Data model of the Master Production Schedule workspace.
- *
- * Keeps the visible schedules, the period columns, the company row groups and
- * the pagination state. Reloads are serialized through a Mutex and every state
- * change is broadcast on the internal EventBus so the view re-renders.
- */
+/** Data model of the Master Production Schedule workspace. */
 export class MasterProductionScheduleModel {
     constructor(env, params = {}) {
         this.env = env;
@@ -61,43 +55,57 @@ export class MasterProductionScheduleModel {
     }
 
     get orderedSchedules() {
-        return this.scheduleIds.map((id) => this.schedules[id]).filter(Boolean);
+        return this.scheduleIds
+            .map((id) => this.schedules[id])
+            .filter(Boolean);
     }
 
-    async load() {
+    async load(domain = false) {
+        if (Array.isArray(domain)) {
+            this.domain = domain;
+        }
         await this.mutex.exec(() => this._reload());
         this.rev.set(this.rev() + 1);
         this.bus.trigger("update");
+    }
+
+    async _searchDomain() {
+        const searchModel = this.env.searchModel;
+        if (searchModel && searchModel._getExpandedDomain) {
+            return searchModel._getExpandedDomain();
+        }
+        return this.domain;
     }
 
     async _reload() {
         this.loading = true;
         this.error = null;
         try {
-            const searchModel = this.env.searchModel;
-            const domain = searchModel && searchModel._getExpandedDomain
-                ? await searchModel._getExpandedDomain()
-                : this.domain;
+            const domain = await this._searchDomain();
             const result = await this.orm.call(
                 "mrp.production.schedule",
                 "get_mps_view_state",
                 [domain, this.offset, this.limit, this.periodScale],
                 { context: this.context }
             );
-            this.dates = result.dates || [];
-            this.scheduleIds = result.production_schedule_ids || [];
-            this.count = result.count || 0;
-            this.groups = { ...DEFAULT_GROUPS, ...(result.groups || {}) };
-            this.defaultPeriod = result.default_period || "month";
-            this.manufacturingPeriod = result.manufacturing_period || "month";
-            this.periodChoices = result.manufacturing_period_types || [];
-            this.companyId = result.company_id || false;
+            this._applyViewState(result);
             await this._loadScheduleDetails();
         } catch (error) {
             this.error = String(error && error.message ? error.message : error);
         } finally {
             this.loading = false;
         }
+    }
+
+    _applyViewState(result) {
+        this.dates = result.dates || [];
+        this.scheduleIds = result.production_schedule_ids || [];
+        this.count = result.count || 0;
+        this.groups = { ...DEFAULT_GROUPS, ...(result.groups || {}) };
+        this.defaultPeriod = result.default_period || "month";
+        this.manufacturingPeriod = result.manufacturing_period || "month";
+        this.periodChoices = result.manufacturing_period_types || [];
+        this.companyId = result.company_id || false;
     }
 
     async _loadScheduleDetails() {
@@ -135,8 +143,13 @@ export class MasterProductionScheduleModel {
                 ["mrp_mps_show_" + key]: value,
             }]);
         } catch (_error) {
-            // keep optimistic UI; server state reconciles on the next reload
+            this._notifyBus();
         }
+    }
+
+    _notifyBus() {
+        this.rev.set(this.rev() + 1);
+        this.bus.trigger("update");
     }
 
     async setForecastQty(scheduleId, dateIndex, quantity) {
@@ -173,8 +186,7 @@ export class MasterProductionScheduleModel {
         await this.mutex.exec(async () => {
             await this._loadScheduleDetails();
         });
-        this.rev.set(this.rev() + 1);
-        this.bus.trigger("update");
+        this._notifyBus();
     }
 
     async orderSchedules(scheduleIds, dateIndex = null) {
@@ -194,8 +206,7 @@ export class MasterProductionScheduleModel {
         } else {
             this.selectedIds.delete(scheduleId);
         }
-        this.rev.set(this.rev() + 1);
-        this.bus.trigger("update");
+        this._notifyBus();
     }
 
     selectAll(selected) {
@@ -204,8 +215,7 @@ export class MasterProductionScheduleModel {
         } else {
             this.selectedIds.clear();
         }
-        this.rev.set(this.rev() + 1);
-        this.bus.trigger("update");
+        this._notifyBus();
     }
 
     async unlinkSchedules(ids) {
@@ -234,4 +244,3 @@ export class MasterProductionScheduleModel {
         await this.load();
     }
 }
-

@@ -1,5 +1,6 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
+// mps workspace styles
 
 $mps-border: #dee2e6;
 $mps-rail-width: 28px;
@@ -21,6 +22,7 @@ $mps-period-width: 140px;
     --mps-launched-bg: #e9ecef;
     --mps-link: #017e84;
 
+    flex: 1 1 auto;
     display: flex !important;
     flex-direction: column;
     height: 100%;
@@ -30,16 +32,15 @@ $mps-period-width: 140px;
     overflow: hidden;
     background: var(--mps-surface);
     color: var(--mps-text);
-    flex: 1 1 auto;
 
     .o_mps_control_panel {
         flex: 0 0 auto;
-        padding: 8px 16px;
-        border-bottom: 1px solid var(--mps-border);
-        background: var(--mps-surface);
         width: 100%;
         max-width: 100%;
         overflow: visible;
+        padding: 8px 16px;
+        border-bottom: 1px solid var(--mps-border);
+        background: var(--mps-surface);
     }
 
     .o_mps_cp_top {
@@ -58,9 +59,9 @@ $mps-period-width: 140px;
     }
 
     .o_mps_order_all {
+        color: #ffffff;
         background-color: #714b67;
         border-color: #714b67;
-        color: #ffffff;
     }
 
     .o_mps_title {
@@ -70,10 +71,10 @@ $mps-period-width: 140px;
     }
 
     .o_mps_cp_search {
+        position: relative;
         flex: 1 1 320px;
         min-width: 200px;
         max-width: 640px;
-        position: relative;
     }
 
     .o_mps_pager {
@@ -330,6 +331,11 @@ $mps-period-width: 140px;
         height: 16px;
     }
 
+    .o_mps_rows_menu {
+        min-width: 240px;
+        padding-right: 16px;
+    }
+
     .o_mps_group_menu {
         display: flex;
         flex-direction: column;
@@ -346,10 +352,14 @@ $mps-period-width: 140px;
         display: flex;
         flex-direction: column;
     }
+
+    .o_mps_negative_stock {
+        color: var(--o-danger-color, #dc3545) !important;
+    }
 }
 
-// Mobile: keep the page bounded and let the grid scroll inside its container.
-@media (max-width: 767.98px) {
+// Mobile: compact sticky columns keep the first period visible in 390px.
+@media (max-width: 768px) {
     .o_mps_workspace {
         .o_mps_control_panel {
             padding: 8px;
@@ -363,14 +373,61 @@ $mps-period-width: 140px;
             white-space: normal;
         }
         .o_mps_cp_search {
+            display: block !important;
             flex: 1 1 100%;
+            min-width: 0;
             max-width: 100%;
+            order: 10;
+        }
+        .o_mps_cp_search .o_cp_searchview {
+            display: flex !important;
+            width: 100%;
         }
         .o_mps_pager {
             margin-left: 0;
         }
         .o_mps_table {
             min-width: 100%;
+        }
+        .o_mps_rail {
+            width: 26px;
+            min-width: 26px;
+            flex: 0 0 26px;
+        }
+        .o_mps_product_label,
+        .o_mps_row_label {
+            width: 168px;
+            min-width: 168px;
+            flex: 0 0 168px;
+            font-size: 0.72rem;
+        }
+        .o_mps_row_label {
+            padding: 3px 6px 3px 8px;
+        }
+        .o_mps_product_name {
+            font-size: 0.75rem;
+            line-height: 1.15;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .o_mps_product_uom {
+            display: none;
+        }
+        .o_mps_date_cell,
+        .o_mps_value_cell,
+        .o_mps_cell {
+            width: 112px;
+            min-width: 112px;
+            flex: 0 0 112px;
+            padding: 4px 6px;
+            font-size: 0.78rem;
+        }
+        .o_mps_input {
+            height: 22px;
+            font-size: 0.76rem;
+            padding: 0 4px;
         }
     }
 }

@@ -1,7 +1,8 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <menuitem id="mrp_mps_menu_planning" name="MPS" parent="mrp.mrp_planning_menu_root" sequence="3"/>
-    <menuitem id="mrp_mps_report_menu" name="Master Production Schedule" parent="mrp_mps_menu_planning" action="action_mrp_mps" sequence="1" groups="mrp.group_mrp_manager"/>
-    <menuitem id="stock_mrp_mps_report_menu" name="Master Production Schedule" parent="stock.menu_stock_procurement" action="action_mrp_mps" sequence="20" groups="mrp.group_mrp_manager"/>
+    <!-- mps menus -->
+    <menuitem id='mrp_mps_menu_planning' name='MPS' parent='mrp.mrp_planning_menu_root' sequence='3'/>
+    <menuitem id='mrp_mps_report_menu' name='Master Production Schedule' parent='mrp_mps_menu_planning' action='action_mrp_mps' sequence='1' groups='mrp.group_mrp_manager'/>
+    <menuitem id='stock_mrp_mps_report_menu' name='Master Production Schedule' parent='stock.menu_stock_procurement' action='action_mrp_mps' sequence='20' groups='mrp.group_mrp_manager'/>
 </odoo>

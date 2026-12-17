@@ -3,16 +3,16 @@
 from odoo import models
 
 
-class MrpBom(models.Model):
-    _inherit = "mrp.bom"
+class MpsMrpBom(models.Model):
+    _inherit = 'mrp.bom'
 
     def _collect_descendant_boms(self):
         """Collect this BoM plus every recursively nested sub-assembly BoM."""
         self.ensure_one()
         seen = self.browse()
-        queue = [self]
-        while queue:
-            current = queue.pop(0)
+        pending = [self]
+        while pending:
+            current = pending.pop(0)
             if current in seen:
                 continue
             seen |= current
@@ -20,15 +20,15 @@ class MrpBom(models.Model):
             if not component_products:
                 continue
             child_boms = self.search([
-                ("id", "not in", seen.ids),
-                ("active", "=", True),
-                "|",
-                ("product_id", "in", component_products.ids),
-                "&",
-                ("product_id", "=", False),
-                ("product_tmpl_id", "in", component_products.product_tmpl_id.ids),
+                ('id', 'not in', seen.ids),
+                ('active', '=', True),
+                '|',
+                ('product_id', 'in', component_products.ids),
+                '&',
+                ('product_id', '=', False),
+                ('product_tmpl_id', 'in', component_products.product_tmpl_id.ids),
             ])
-            queue.extend(child_boms)
+            pending.extend(child_boms)
         return seen
 
     def action_open_mps_view(self):
@@ -41,8 +41,7 @@ class MrpBom(models.Model):
             else:
                 product_ids.update(bom.product_tmpl_id.product_variant_ids.ids)
             product_ids.update(bom.bom_line_ids.product_id.ids)
-        action = self.env["ir.actions.actions"]._for_xml_id("mrp_mps.action_mrp_mps")
-        action["context"] = {
-            "search_default_product_id": sorted(product_ids) or False,
-        }
+        action = self.env['ir.actions.actions']._for_xml_id('mrp_mps.action_mrp_mps')
+        sorted_ids = sorted(product_ids) or False
+        action['context'] = {'search_default_product_id': sorted_ids}
         return action
