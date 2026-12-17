@@ -19,5 +19,5 @@ dates:
   implemented: "2026-12-16"
   verified: "2026-12-16"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D5 033-wave-d5-hr-payroll Q1-Q4 & Step 7 merge/push sign-off)"
+  - "owner: APPROVED (2026-12-17 UTC; Q1 retire oca/payroll & oca/payroll_account, Q2 TR payroll/e-Defter migration, Q3 8 COMPATIBILITY_NAMES, Q4 minimal base hooks, Step 7 merge & push approved)"
   - "verifier: PASS (e613b181-86be-4925-a1e3-5a635a4f50f6 @ complete-specs 4e4ea72, 2026-12-16; 21/21 scenarios, 29/29 screens, 12/12 overlap PASS)"
