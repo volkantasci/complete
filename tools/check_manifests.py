@@ -159,6 +159,12 @@ COMPATIBILITY_NAMES = frozenset({
     "hr_payroll_fleet",  # slice 033-wave-d5-hr-payroll
     "hr_payroll_account_iso20022",  # slice 033-wave-d5-hr-payroll
     "documents_hr_payroll",  # slice 033-wave-d5-hr-payroll
+    "mrp_mps",  # slice 034-wave-d6-mrp-mps-costing
+    "mrp_account_enterprise",  # slice 034-wave-d6-mrp-mps-costing
+    "mrp_subcontracting_enterprise",  # slice 034-wave-d6-mrp-mps-costing
+    "mrp_subcontracting_account_enterprise",  # slice 034-wave-d6-mrp-mps-costing
+    "mrp_workorder_hr_account",  # slice 034-wave-d6-mrp-mps-costing
+    "stock_enterprise",  # slice 034-wave-d6-mrp-mps-costing
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
