@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="stock_enterprise.StockMapRenderer"
+       t-inherit="web_map.MapRenderer"
+       t-inherit-mode="primary">
+        <xpath expr="//div[@t-if='this.selectedPinObj']" position="replace">
+            <t t-call="stock_enterprise.markerPopup"/>
+        </xpath>
+    </t>
+
+    <t t-name="stock_enterprise.markerPopup">
+        <div t-if="this.selectedPinObj" class="o_map_popover o_se_marker_popup card shadow"
+             t-att-style="this.popoverCardStyle"
+             t-on-click.stop="() => {}">
+            <div class="o_map_popover_header d-flex align-items-center justify-content-between">
+                <span class="o_map_popover_title fw-semibold text-truncate"
+                      t-out="this.selectedPopoverTitle"/>
+                <button type="button" class="o_map_popover_close" aria-label="Close"
+                        t-on-click="this.onClosePopover">
+                    <i class="oi" data-icon="close"/>
+                </button>
+            </div>
+            <div class="o_se_marker_popup_list">
+                <t t-foreach="this.markerPopupRecords" t-as="trec" t-key="trec.id">
+                    <div class="o_se_marker_popup_card">
+                        <div class="o_se_marker_popup_ref fw-semibold"
+                             t-out="this.markerReference(trec)"/>
+                        <div class="o_se_marker_popup_date text-muted small mt-1"
+                             t-out="this.markerScheduledDate(trec)"/>
+                        <div class="o_se_marker_popup_actions d-flex align-items-center gap-2 mt-2">
+                            <button type="button"
+                                    class="btn btn-primary btn-sm o_se_marker_open_btn"
+                                    t-on-click="(ev) => this.onMarkerOpenRecord(ev, trec)"
+                                    t-on-auxclick="(ev) => this.onMarkerOpenAux(ev, trec)">Open</button>
+                            <a class="btn btn-secondary btn-sm o_se_marker_nav_btn"
+                               target="_blank" rel="noopener"
+                               t-att-href="this.markerNavigateUrl(trec)">Navigate to</a>
+                        </div>
+                    </div>
+                </t>
+            </div>
+        </div>
+    </t>
+</templates>
