@@ -1,0 +1,105 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="mrp_report_search_view" model="ir.ui.view">
+        <field name="name">mrp.report.search</field>
+        <field name="model">mrp.report</field>
+        <field name="arch" type="xml">
+            <search string="Production Analysis">
+                <field name="production_id"/>
+                <field name="product_id"/>
+                <filter name="filter_date_finished" string="End Date" date="date_finished" default_period="year"/>
+                <group>
+                    <filter name="group_product" string="Product" domain="[]" context="{'group_by': 'product_id'}"/>
+                    <filter name="group_end_date" string="End Date" domain="[]" context="{'group_by': 'date_finished'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="mrp_report_graph_view" model="ir.ui.view">
+        <field name="name">mrp.report.graph</field>
+        <field name="model">mrp.report</field>
+        <field name="arch" type="xml">
+            <graph string="Production Analysis" type="line" sample="1">
+                <field name="date_finished" interval="week"/>
+                <field name="product_id"/>
+                <field name="unit_cost" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="mrp_report_pivot_view" model="ir.ui.view">
+        <field name="name">mrp.report.pivot</field>
+        <field name="model">mrp.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Production Analysis" display_quantity="1" sample="1">
+                <field name="product_id" type="row"/>
+                <field name="unit_cost" type="measure"/>
+                <field name="unit_component_cost" type="measure"/>
+                <field name="unit_workcenter_cost" type="measure" groups="mrp.group_mrp_routings"/>
+                <field name="qty_produced" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="mrp_report_tree_view" model="ir.ui.view">
+        <field name="name">mrp.report.list</field>
+        <field name="model">mrp.report</field>
+        <field name="arch" type="xml">
+            <list string="Production Analysis" create="false" edit="false" delete="false">
+                <field name="production_id"/>
+                <field name="product_id"/>
+                <field name="date_finished"/>
+                <field name="qty_produced"/>
+                <field name="unit_cost"/>
+                <field name="component_cost"/>
+                <field name="workcenter_cost" groups="mrp.group_mrp_routings"/>
+                <field name="total_cost"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="company_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="mrp_report_form_view" model="ir.ui.view">
+        <field name="name">mrp.report.form</field>
+        <field name="model">mrp.report</field>
+        <field name="arch" type="xml">
+            <form string="Production Analysis" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="production_id"/>
+                            <field name="product_id"/>
+                            <field name="unit_cost"/>
+                            <field name="unit_component_cost"/>
+                            <field name="unit_workcenter_cost" groups="mrp.group_mrp_routings"/>
+                        </group>
+                        <group>
+                            <field name="qty_produced"/>
+                            <field name="total_cost"/>
+                            <field name="component_cost"/>
+                            <field name="workcenter_cost" groups="mrp.group_mrp_routings"/>
+                            <field name="byproduct_cost" groups="mrp.group_mrp_byproducts"/>
+                        </group>
+                    </group>
+                    <field name="date_finished" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="company_id" invisible="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mrp_report_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Production Analysis</field>
+        <field name="res_model">mrp.report</field>
+        <field name="path">production-analysis</field>
+        <field name="view_mode">graph,pivot,list,form</field>
+        <field name="search_view_id" ref="mrp_report_search_view"/>
+        <field name="context">{"search_default_filter_date_finished": 1}</field>
+    </record>
+
+    <menuitem id="mrp_dashboard_menuitem" name="Production Analysis" parent="mrp.menu_mrp_reporting" action="mrp_report_dashboard_action" sequence="20" groups="mrp.group_mrp_manager"/>
+</odoo>

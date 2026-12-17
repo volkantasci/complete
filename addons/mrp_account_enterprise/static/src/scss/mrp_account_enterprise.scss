@@ -1,0 +1,130 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+$o-mrp-report-border: #dee2e6;
+$o-mrp-report-muted: #6c757d;
+$o-mrp-report-accent: #714b67;
+
+.o_mrp_header {
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: $o-mrp-report-accent;
+    margin-bottom: 0.75rem;
+}
+
+.o_mrp_header1 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: $o-mrp-report-accent;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid $o-mrp-report-border;
+    margin-bottom: 0.5rem;
+}
+
+.o_mrp_report_page {
+    max-width: 100%;
+    padding: 1rem 1.25rem;
+    color: inherit;
+}
+
+.o_mrp_report_table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+
+    th,
+    td {
+        padding: 0.35rem 0.5rem;
+        vertical-align: top;
+    }
+
+    td.o_mrp_report_number,
+    th.o_mrp_report_number {
+        text-align: right;
+        white-space: nowrap;
+    }
+}
+
+.o_mrp_table_header {
+    background-color: rgba($o-mrp-report-accent, 0.08);
+    border-bottom: 2px solid $o-mrp-report-accent;
+    font-weight: 600;
+}
+
+.o_mrp_report_info {
+    font-size: 0.8125rem;
+    color: $o-mrp-report-muted;
+    margin-bottom: 0.5rem;
+}
+
+.o_mrp_report_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border-bottom: 2px solid $o-mrp-report-border;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.o_mrp_reports_web_action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.o_mrp_report_page .o_mrp_report_table tbody tr:nth-child(even) {
+    background-color: rgba($o-mrp-report-accent, 0.03);
+}
+
+.o_mrp_reports_page {
+    .o_mrp_header {
+        color: $o-mrp-report-accent;
+    }
+}
+
+.o_hr_report_page, .o_mrp_report_page {
+    .o_mrp_report_table {
+        th, td {
+            border-color: $o-mrp-report-border;
+        }
+    }
+}
+
+// Dark theme surfaces
+.o_web_client .o_action_manager .o_content .o_mrp_report_page {
+    color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    .o_mrp_report_page {
+        .o_mrp_report_table {
+            color: #e2e2e6;
+        }
+        .o_mrp_report_info {
+            color: #a9adb8;
+        }
+        .o_mrp_report_header {
+            border-bottom-color: #3c3f4c;
+        }
+    }
+}
+
+.o_mrp_report_page_compact {
+    padding: 0.5rem;
+}
+
+.o_mrp_report_spacer {
+    margin-top: 1rem;
+}
+
+.o_mrp_report_section {
+    margin-bottom: 1.25rem;
+}
+
+.o_mrp_report_actions {
+    display: inline-flex;
+    gap: 0.5rem;
+}
