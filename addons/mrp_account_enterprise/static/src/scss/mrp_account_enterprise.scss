@@ -1,36 +1,41 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 
-$o-mrp-report-border: #dee2e6;
-$o-mrp-report-muted: #6c757d;
-$o-mrp-report-accent: #714b67;
+/* Cost-structure report palette */
+$mrp-cost-border: #dee2e6;
+$mrp-cost-muted: #6c757d;
+$mrp-cost-accent: #714b67;
+$mrp-cost-spread: space-between;
 
+/* Primary report heading */
 .o_mrp_header {
-    font-size: 1.375rem;
-    font-weight: 600;
-    color: $o-mrp-report-accent;
     margin-bottom: 0.75rem;
-}
-
-.o_mrp_header1 {
-    font-size: 1rem;
+    color: $mrp-cost-accent;
     font-weight: 600;
-    color: $o-mrp-report-accent;
-    padding-bottom: 0.25rem;
-    border-bottom: 1px solid $o-mrp-report-border;
-    margin-bottom: 0.5rem;
+    font-size: 1.375rem;
 }
 
+/* Secondary report heading */
+.o_mrp_header1 {
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.25rem;
+    border-bottom: 1px solid $mrp-cost-border;
+    color: $mrp-cost-accent;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+/* Report page wrapper */
 .o_mrp_report_page {
-    max-width: 100%;
     padding: 1rem 1.25rem;
+    max-width: 100%;
     color: inherit;
 }
 
 .o_mrp_report_table {
     width: 100%;
-    border-collapse: collapse;
     font-size: 0.875rem;
+    border-collapse: collapse;
 
     th,
     td {
@@ -46,25 +51,25 @@ $o-mrp-report-accent: #714b67;
 }
 
 .o_mrp_table_header {
-    background-color: rgba($o-mrp-report-accent, 0.08);
-    border-bottom: 2px solid $o-mrp-report-accent;
+    background-color: rgba($mrp-cost-accent, 0.08);
+    border-bottom: 2px solid $mrp-cost-accent;
     font-weight: 600;
 }
 
 .o_mrp_report_info {
-    font-size: 0.8125rem;
-    color: $o-mrp-report-muted;
     margin-bottom: 0.5rem;
+    color: $mrp-cost-muted;
+    font-size: 0.8125rem;
 }
 
 .o_mrp_report_header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: $mrp-cost-spread;
     gap: 0.75rem;
-    border-bottom: 2px solid $o-mrp-report-border;
-    padding-bottom: 0.5rem;
     margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid $mrp-cost-border;
 }
 
 .o_mrp_reports_web_action {
@@ -75,30 +80,31 @@ $o-mrp-report-accent: #714b67;
     cursor: pointer;
 }
 
-.o_mrp_report_page .o_mrp_report_table tbody tr:nth-child(even) {
-    background-color: rgba($o-mrp-report-accent, 0.03);
-}
-
-.o_mrp_reports_page {
-    .o_mrp_header {
-        color: $o-mrp-report-accent;
+.o_mrp_report_page {
+    .o_mrp_report_table tbody tr:nth-child(even) {
+        background-color: rgba($mrp-cost-accent, 0.03);
     }
 }
 
-.o_hr_report_page, .o_mrp_report_page {
-    .o_mrp_report_table {
-        th, td {
-            border-color: $o-mrp-report-border;
-        }
+.o_mrp_reports_page .o_mrp_header {
+    color: $mrp-cost-accent;
+}
+
+.o_hr_report_page .o_mrp_report_table th,
+.o_hr_report_page .o_mrp_report_table td,
+.o_mrp_report_page .o_mrp_report_table th,
+.o_mrp_report_page .o_mrp_report_table td {
+    border-color: $mrp-cost-border;
+}
+
+/* Dark theme surfaces */
+.o_web_client {
+    .o_action_manager .o_content .o_mrp_report_page {
+        color-scheme: light dark;
     }
 }
 
-// Dark theme surfaces
-.o_web_client .o_action_manager .o_content .o_mrp_report_page {
-    color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme:dark) {
     .o_mrp_report_page {
         .o_mrp_report_table {
             color: #e2e2e6;

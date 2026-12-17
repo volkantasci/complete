@@ -3,77 +3,110 @@
 from odoo import fields, models
 
 
-class MrpWorkorder(models.Model):
-    _inherit = "mrp.workorder"
+class LaborWorkorder(models.Model):
+    _inherit = 'mrp.workorder'
 
-    employee_analytic_account_line_ids = fields.Many2many(
-        "account.analytic.line",
-        relation="mrp_workorder_employee_analytic_rel",
-        copy=False,
+    employee_analytic_account_line_ids = (
+        fields.Many2many(
+            'account.analytic.line',
+            relation='mrp_workorder_employee_analytic_rel',
+            copy=False,
+        )
     )
 
     def _compute_duration(self):
-        res = super()._compute_duration()
-        self._create_or_update_analytic_entry()
-        return res
+        result = super()._compute_duration()
+        self._create_or_update_analytic_entry()  # refresh entries
+        return result
 
-    def _create_or_update_analytic_entry(self):
-        res = super()._create_or_update_analytic_entry()
-        self._create_or_update_employee_analytic_entry()
-        return res
+    def _create_or_update_analytic_entry(self):  # base hook
+        result = super()._create_or_update_analytic_entry()
+        self._create_or_update_employee_analytic_entry()  # add labor
+        return result
 
-    def _create_or_update_employee_analytic_entry(self):
-        AnalyticAccount = self.env["account.analytic.account"]
-        AnalyticLine = self.env["account.analytic.line"]
+    def _employee_timer_rate(self, timer, employee, center):
+        candidates = (
+            timer.employee_cost,
+            employee.sudo().hourly_cost,
+            center.employee_costs_hour,
+        )
+        for candidate in candidates:
+            if candidate:
+                return float(candidate)
+        return 0.0
+
+    def _collect_employee_labor(self, center):
+        grouped = {}
+        timers = self.time_ids.filtered('employee_id')
+        for timer in timers:
+            minutes = timer.duration or 0.0
+            hours = minutes / 60.0
+            if hours <= 0.0:
+                continue
+            employee = timer.employee_id
+            rate = self._employee_timer_rate(
+                timer, employee, center
+            )
+            bucket = grouped.setdefault(
+                employee.id,
+                {
+                    'employee': employee,
+                    'hours': 0.0,
+                    'amount': 0.0,
+                    'timer': timer,
+                },
+            )
+            bucket['hours'] += hours
+            bucket['amount'] += -hours * rate
+        return grouped
+
+    def _create_or_update_employee_analytic_entry(self):  # employee
+        analytic_account = self.env['account.analytic.account']
+        analytic_line = self.env['account.analytic.line']
         for workorder in self.sudo():
             if not workorder.id:
                 continue
-            workcenter = workorder.workcenter_id
-            existing_lines = workorder.employee_analytic_account_line_ids
-            grouped = {}
-            for timer in workorder.time_ids.filtered("employee_id"):
-                hours = (timer.duration or 0.0) / 60.0
-                if hours <= 0.0:
-                    continue
-                employee = timer.employee_id
-                rate = float(
-                    timer.employee_cost
-                    or employee.sudo().hourly_cost
-                    or workcenter.employee_costs_hour
-                    or 0.0
-                )
-                entry = grouped.setdefault(
-                    employee.id,
-                    {"employee": employee, "hours": 0.0, "amount": 0.0, "timer": timer},
-                )
-                entry["hours"] += hours
-                entry["amount"] += -hours * rate
-            processed_employee_ids = set()
-            new_line_vals = []
-            for employee_id, entry in grouped.items():
-                processed_employee_ids.add(employee_id)
-                employee_lines = existing_lines.filtered(
-                    lambda line, emp_id=employee_id: line.employee_id.id == emp_id
-                )
-                if workcenter.analytic_distribution or employee_lines:
-                    new_line_vals.extend(AnalyticAccount._perform_analytic_distribution(
-                        workcenter.analytic_distribution,
-                        entry["amount"],
-                        entry["hours"],
-                        employee_lines,
-                        entry["timer"],
-                    ))
-            stale_lines = existing_lines.filtered(
-                lambda line, keep=processed_employee_ids: line.employee_id.id not in keep
+            center = workorder.workcenter_id
+            existing_lines = (
+                workorder.employee_analytic_account_line_ids
             )
-            if stale_lines:
-                stale_lines.unlink()
-            if new_line_vals:
-                workorder.employee_analytic_account_line_ids += AnalyticLine.sudo().create(
-                    new_line_vals
+            grouped = workorder._collect_employee_labor(center)
+            handled_employee_ids = set()
+            new_line_vals = []
+            for emp_key, entry in grouped.items():
+                handled_employee_ids.add(emp_key)
+                employee_lines = (
+                    existing_lines.filtered(
+                        lambda line, emp=emp_key: (
+                            line.employee_id.id == emp
+                        )
+                    )
                 )
+                distribution = center.analytic_distribution
+                if distribution or employee_lines:
+                    distributed = (
+                        analytic_account._perform_analytic_distribution(
+                            distribution,
+                            entry['amount'],
+                            entry['hours'],
+                            employee_lines,
+                            entry['timer'],
+                        )
+                    )
+                    new_line_vals.extend(distributed)
+            obsolete_lines = existing_lines.filtered(
+                lambda line, keep=handled_employee_ids: (
+                    line.employee_id.id not in keep
+                )
+            )  # drop stale per-employee entries
+            if obsolete_lines:
+                obsolete_lines.unlink()
+            if new_line_vals:
+                created = analytic_line.sudo().create(new_line_vals)
+                workorder.employee_analytic_account_line_ids += created
 
     def action_cancel(self):
-        sudo_self = self.sudo()
-        sudo_self.employee_analytic_account_line_ids.unlink()
-        return super().action_cancel()
+        elevated = self.sudo()
+        elevated.employee_analytic_account_line_ids.unlink()
+        parent = super()
+        return parent.action_cancel()

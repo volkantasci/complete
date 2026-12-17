@@ -3,21 +3,30 @@
 from odoo import models
 
 
-class MrpWorkcenterProductivity(models.Model):
-    _inherit = "mrp.workcenter.productivity"
+class LaborWorkcenterProductivity(models.Model):
+    _inherit = 'mrp.workcenter.productivity'
 
-    def _prepare_analytic_line_values(self, account_field_values, amount, unit_amount):
+    def _prepare_analytic_line_values(
+        self, account_field_values, amount, unit_amount
+    ):
         self.ensure_one()
-        if not self.workorder_id:
-            return super()._prepare_analytic_line_values(account_field_values, amount, unit_amount)
-        values = self.workorder_id._prepare_analytic_line_values(
-            account_field_values, amount, unit_amount,
+        workorder = self.workorder_id
+        if not workorder:
+            parent = super()
+            return parent._prepare_analytic_line_values(
+                account_field_values, amount, unit_amount
+            )
+        values = workorder._prepare_analytic_line_values(
+            account_field_values,
+            amount,
+            unit_amount,
+        )
+        label_parts = (
+            f"[EMPL] {workorder.display_name} - ",
+            f"{self.employee_id.display_name or ''}",
         )
         values.update({
-            "name": (
-                f"[EMPL] {self.workorder_id.display_name} - "
-                f"{self.employee_id.display_name or ''}"
-            ),
-            "employee_id": self.employee_id.id,
+            'name': ''.join(label_parts),
+            'employee_id': self.employee_id.id,
         })
         return values
