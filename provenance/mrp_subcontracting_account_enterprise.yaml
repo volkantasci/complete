@@ -1,0 +1,23 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: mrp_subcontracting_account_enterprise
+track: clean_room
+slice: 034-wave-d6-mrp-mps-costing
+spec_sha256: 120b5632edd2e4af17b458596fe15334d045316f3f5901ce979ba7b951401cd8
+ee_build: "20261106"
+implementer_sessions:
+  - session-f77b44dfe391
+verifier_session: PENDING
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+audit_log_sha256: PENDING
+escape_test: "PENDING (isolation-check-20261107)"
+dates:
+  spec_approved: "2026-12-17"
+  implemented: "2026-12-17"
+  verified: "PENDING"
+approvals:
+  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D6 034-wave-d6-mrp-mps-costing Q1-Q3 & Step 7 merge/push sign-off)"
+  - "verifier: PENDING"

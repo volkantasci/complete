@@ -14,3 +14,9 @@ Interactive period-based planning workspace for Complete (Odoo 20 Community).
 ## License
 
 AGPL-3.0-only. Copyright 2026 Complete contributors.
+
+## Screenshots
+
+- [Master Production Schedule Grid](../../docs/assets/mrp_mps/mps_grid.png)
+- [Manufacturing Settings — MPS](../../docs/assets/mrp_mps/mps_settings.png)
+- [Mobile MPS Grid](../../docs/assets/mrp_mps/mps_grid.mobile.png)

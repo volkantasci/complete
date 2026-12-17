@@ -17,7 +17,7 @@
                             <field name="manufacturing_period" widget="radio" options="{'horizontal': true}"/>
                         </div>
                         <div class="col-12 col-lg-6">
-                            <label for="manufacturing_period_to_display_year" class="o_form_label">Number of Periods</label>
+                            <label for="manufacturing_period_to_display_year" string="Number of Periods" class="o_form_label"/>
                             <div class="d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="text-nowrap">Yearly</span>

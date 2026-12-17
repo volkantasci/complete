@@ -118,6 +118,7 @@
                                        t-att-checked="this.allSelected"
                                        t-on-change="(ev) => this.onToggleSelectAll(ev)"/>
                             </div>
+                            <div class="o_mps_product_label o_mps_sticky_left"/>
                             <div class="o_mps_dates_header">
                                 <t t-foreach="this.dates" t-as="date" t-key="date.date_start">
                                     <div class="o_mps_date_cell" t-out="date.label"/>
@@ -305,4 +306,3 @@
         </div>
     </t>
 </templates>
-

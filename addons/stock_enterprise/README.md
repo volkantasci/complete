@@ -26,3 +26,8 @@ make test MODULES=stock_enterprise
 ```
 
 In a guarded session use the podman command described in the [isolation guide](../../docs/isolation.md).
+
+## Screenshots
+
+- [Warehouse Analysis](../../docs/assets/stock_enterprise/warehouse_analysis.png)
+- [Transfers Map View](../../docs/assets/stock_enterprise/transfers_map.png)
