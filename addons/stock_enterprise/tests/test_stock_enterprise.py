@@ -152,7 +152,7 @@ class TestStockEnterprise(TransactionCase):
         action = self.env.ref("stock_enterprise.stock_report_action_performance")
         self.assertEqual(action.name, "Warehouse Analysis")
         self.assertEqual(action.res_model, "stock.report")
-        self.assertEqual(action.view_mode, "graph,pivot")
+        self.assertEqual(action.view_mode, "graph,pivot,cohort,list,form")
         self.assertIn("search_default_done_deliveries", action.context)
         self.assertIn("search_default_filter_date_done", action.context)
         self.assertIn("picking_type_code", action.domain)
