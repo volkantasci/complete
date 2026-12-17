@@ -1,0 +1,45 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_config_settings_view_form">
+        <field name="name">res.config.settings.view.form.mps</field>
+        <field ref="mrp.res_config_settings_view_form" name="inherit_id"/>
+        <field name="model">res.config.settings</field>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='mrp_mps']//field[@name='module_mrp_mps']" position="attributes">
+                <attribute name="widget"/>
+            </xpath>
+            <xpath expr="//setting[@id='mrp_mps']" position="inside">
+                <div class="content-group" invisible="not module_mrp_mps">
+                    <div class="row">
+                        <div class="col-12 col-lg-6">
+                            <label for="manufacturing_period"/>
+                            <field name="manufacturing_period" widget="radio" options="{'horizontal': true}"/>
+                        </div>
+                        <div class="col-12 col-lg-6">
+                            <label for="manufacturing_period_to_display_year" class="o_form_label">Number of Periods</label>
+                            <div class="d-flex flex-column gap-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-nowrap">Yearly</span>
+                                    <field name="manufacturing_period_to_display_year"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-nowrap">Monthly</span>
+                                    <field name="manufacturing_period_to_display_month"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-nowrap">Weekly</span>
+                                    <field name="manufacturing_period_to_display_week"/>
+                                </div>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-nowrap">Daily</span>
+                                    <field name="manufacturing_period_to_display_day"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

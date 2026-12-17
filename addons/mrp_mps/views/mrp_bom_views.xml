@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="mrp_bom_form_view_inherit_mps">
+        <field name="name">mrp.bom.form.mps</field>
+        <field ref="mrp.mrp_bom_form_view" name="inherit_id"/>
+        <field name="model">mrp.bom</field>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='%(mrp.action_report_mrp_bom)d']" position="after">
+                <button name="action_open_mps_view" type="object" class="oe_stat_button" icon="area_chart" groups="mrp.group_mrp_manager">
+                    <div class="o_stat_info">
+                        <span class="o_stat_text">Schedules</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

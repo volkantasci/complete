@@ -1,0 +1,376 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+$mps-border: #dee2e6;
+$mps-rail-width: 28px;
+$mps-product-width: 300px;
+$mps-period-width: 140px;
+
+.o_mps_workspace {
+    --mps-bg: var(--o-view-background-color, #f8f9fa);
+    --mps-surface: var(--o-view-background-color, #ffffff);
+    --mps-text: var(--body-color, #212529);
+    --mps-muted: #6c757d;
+    --mps-border: #dee2e6;
+    --mps-rail-bg: #f8f9fa;
+    --mps-forecast-bg: #e8e3e7;
+    --mps-ready-bg: #d1e7dd;
+    --mps-under-bg: #fff3cd;
+    --mps-excessive-bg: #f8d7da;
+    --mps-manual-bg: #cfe2ff;
+    --mps-launched-bg: #e9ecef;
+    --mps-link: #017e84;
+
+    display: flex !important;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--mps-surface);
+    color: var(--mps-text);
+    flex: 1 1 auto;
+
+    .o_mps_control_panel {
+        flex: 0 0 auto;
+        padding: 8px 16px;
+        border-bottom: 1px solid var(--mps-border);
+        background: var(--mps-surface);
+        width: 100%;
+        max-width: 100%;
+        overflow: visible;
+    }
+
+    .o_mps_cp_top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .o_mps_cp_buttons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex: 0 0 auto;
+    }
+
+    .o_mps_order_all {
+        background-color: #714b67;
+        border-color: #714b67;
+        color: #ffffff;
+    }
+
+    .o_mps_title {
+        font-size: 1.05rem;
+        font-weight: 500;
+        white-space: nowrap;
+    }
+
+    .o_mps_cp_search {
+        flex: 1 1 320px;
+        min-width: 200px;
+        max-width: 640px;
+        position: relative;
+    }
+
+    .o_mps_pager {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: auto;
+        font-size: 0.85rem;
+        color: var(--mps-muted);
+        white-space: nowrap;
+    }
+
+    .o_mps_grid_scroll {
+        overflow-x: auto;
+        overflow-y: auto;
+        width: 100%;
+        max-width: 100%;
+        min-height: 0;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .o_mps_table {
+        width: max-content;
+        min-width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+        background: var(--mps-surface);
+    }
+
+    .o_mps_header_row {
+        position: sticky;
+        top: 0;
+        z-index: 4;
+        background: var(--mps-surface);
+        border-bottom: 1px solid var(--mps-border);
+    }
+
+    .o_mps_header_cells {
+        display: flex;
+        align-items: stretch;
+        min-height: 44px;
+    }
+
+    .o_mps_sticky_left {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: var(--mps-rail-bg);
+    }
+
+    .o_mps_header_row .o_mps_sticky_left {
+        z-index: 6;
+    }
+
+    .o_mps_rail {
+        width: $mps-rail-width;
+        min-width: $mps-rail-width;
+        flex: 0 0 $mps-rail-width;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--mps-muted);
+        border-right: 1px solid var(--mps-border);
+    }
+
+    .o_mps_dates_header {
+        display: flex;
+        flex: 1 1 auto;
+    }
+
+    .o_mps_date_cell {
+        width: $mps-period-width;
+        min-width: $mps-period-width;
+        flex: 0 0 $mps-period-width;
+        padding: 6px 8px;
+        text-align: right;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .o_mps_line {
+        border-bottom: 1px solid var(--mps-border);
+    }
+
+    .o_mps_line_selected {
+        background: rgba(113, 75, 103, 0.04);
+    }
+
+    .o_mps_product_row,
+    .o_mps_row {
+        display: flex;
+        align-items: stretch;
+        min-height: 34px;
+        border-bottom: 1px solid #f0f2f4;
+    }
+
+    .o_mps_product_row {
+        min-height: 44px;
+    }
+
+    .o_mps_product_label {
+        width: $mps-product-width;
+        min-width: $mps-product-width;
+        flex: 0 0 $mps-product-width;
+        padding: 4px 8px 4px 6px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-right: 1px solid var(--mps-border);
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+    }
+
+    .o_mps_row_label {
+        width: $mps-product-width;
+        min-width: $mps-product-width;
+        flex: 0 0 $mps-product-width;
+        padding: 4px 8px 4px 20px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-right: 1px solid var(--mps-border);
+        background: #fbfbfc;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .o_mps_product_link {
+        color: var(--mps-link);
+        font-weight: 500;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+    }
+
+    .o_mps_product_link:hover {
+        text-decoration: underline;
+    }
+
+    .o_mps_product_uom {
+        color: var(--mps-muted);
+        font-size: 0.78rem;
+        white-space: nowrap;
+        margin-left: 4px;
+    }
+
+    .o_mps_product_values,
+    .o_mps_row_values {
+        display: flex;
+        flex: 1 1 auto;
+    }
+
+    .o_mps_value_cell,
+    .o_mps_cell {
+        width: $mps-period-width;
+        min-width: $mps-period-width;
+        flex: 0 0 $mps-period-width;
+        padding: 4px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 4px;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_mps_value_cell {
+        justify-content: flex-end;
+    }
+
+    .o_mps_input {
+        width: 100%;
+        min-width: 0;
+        height: 24px;
+        padding: 0 6px;
+        border: 1px solid var(--mps-border);
+        border-radius: 3px;
+        text-align: right;
+        font-size: 0.82rem;
+        background: #ffffff;
+        color: inherit;
+        appearance: textfield;
+        -moz-appearance: textfield;
+    }
+
+    .o_mps_input::-webkit-outer-spin-button,
+    .o_mps_input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+
+    .o_mps_forecast_input {
+        background: var(--mps-forecast-bg);
+    }
+
+    .o_mps_cell_ready {
+        background: var(--mps-ready-bg);
+    }
+
+    .o_mps_cell_under {
+        background: var(--mps-under-bg);
+    }
+
+    .o_mps_cell_excessive {
+        background: var(--mps-excessive-bg);
+    }
+
+    .o_mps_cell_manual {
+        background: var(--mps-manual-bg);
+    }
+
+    .o_mps_cell_launched {
+        background: var(--mps-launched-bg);
+    }
+
+    .o_mps_reset_replenish {
+        border: 0;
+        background: transparent;
+        color: #0d9488;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 0 2px;
+        cursor: pointer;
+    }
+
+    .o_mps_slash {
+        color: var(--mps-muted);
+    }
+
+    .o_mps_actual_link,
+    .o_mps_replenish_link {
+        color: var(--mps-link);
+        text-decoration: none;
+    }
+
+    .o_mps_order_row {
+        padding: 0 6px;
+        height: 22px;
+        line-height: 1;
+        border: 1px solid var(--mps-border);
+        border-radius: 4px;
+        font-size: 0.75rem;
+        white-space: nowrap;
+    }
+
+    .o_mps_readonly .o_mps_order_row {
+        display: none;
+    }
+
+    .o_mps_select_all,
+    .o_mps_select_line {
+        width: 16px;
+        height: 16px;
+    }
+
+    .o_mps_group_menu {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 190px;
+        padding: 4px 8px;
+    }
+
+    .o_mps_rows_title {
+        margin-bottom: 4px;
+    }
+
+    .o_mps_import_menu {
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+// Mobile: keep the page bounded and let the grid scroll inside its container.
+@media (max-width: 767.98px) {
+    .o_mps_workspace {
+        .o_mps_control_panel {
+            padding: 8px;
+        }
+        .o_mps_cp_top {
+            gap: 8px;
+        }
+        .o_mps_title {
+            order: -1;
+            width: 100%;
+            white-space: normal;
+        }
+        .o_mps_cp_search {
+            flex: 1 1 100%;
+            max-width: 100%;
+        }
+        .o_mps_pager {
+            margin-left: 0;
+        }
+        .o_mps_table {
+            min-width: 100%;
+        }
+    }
+}
