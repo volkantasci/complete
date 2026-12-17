@@ -149,8 +149,14 @@ class TestPlanningFieldServiceBackend(TransactionCase):
 
     def test_01_lifecycle_break_time_chatter_and_confirmation_email(self):
         # A2: Scheduled -> In Progress -> Completed, break time, chatter, email
+        now = fields.Datetime.now()
+        days_ahead = (7 - now.weekday()) % 7 or 7
+        monday_morning = (now + timedelta(days=days_ahead)).replace(
+            hour=9, minute=0, second=0, microsecond=0
+        )
         slot = self._make_slot(
-            start_datetime=fields.Datetime.now().replace(microsecond=0) + timedelta(hours=1),
+            start_datetime=monday_morning,
+            end_datetime=monday_morning + timedelta(hours=2),
         )
         slot.action_planning_publish_and_send()  # publish and notify
         self.assertEqual(slot.state, "2_published")

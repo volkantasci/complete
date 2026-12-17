@@ -158,9 +158,10 @@ class HrPayrollWarning(models.Model):  #
         return False
 
     def _get_candidate_records(self, warning):  #
-        if not warning.model_id:
+        warning_sudo = warning.sudo()
+        if not warning_sudo.model_id:
             return []
-        model_name = warning.model_id.model  #
+        model_name = warning_sudo.model_id.model  #
         try:
             model = self.env[model_name]
         except KeyError:
