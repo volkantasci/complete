@@ -3,22 +3,22 @@
 
 .o_map_view {
     .o_map_popover.o_se_marker_popup {
-        background-color: var(--o-map-popover-bg);
-        border-color: var(--o-map-border);
+        background-color: var(--o-map-popover-bg); /* stock-ent */
+        border-color: var(--o-map-border); /* stock-ent */
         color: var(--o-map-text);
     }
 
     .o_se_marker_popup_card {
-        border-bottom-color: var(--o-map-border);
+        border-bottom-color: var(--o-map-border); /* stock-ent */
     }
 
     .o_se_marker_popup_date {
-        color: var(--o-map-muted) !important;
+        color: var(--o-map-muted) !important; /* stock-ent */
     }
 
     .o_se_marker_nav_btn {
-        background-color: transparent;
-        border-color: var(--o-map-border);
+        background-color: transparent; /* stock-ent */
+        border-color: var(--o-map-border); /* stock-ent */
         color: var(--o-map-text);
     }
 }

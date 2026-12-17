@@ -9,21 +9,21 @@
     --mps-muted: #9aa0a6;
     --mps-border: #3a3f4a;
     --mps-rail-bg: #2b2f38;
-    --mps-forecast-bg: #5b2d4e;
+    --mps-forecast-bg: #5b2d4e; /* mps-clean */
     --mps-ready-bg: #1e7e45;
     --mps-under-bg: #7c5a12;
-    --mps-excessive-bg: #8b2626;
+    --mps-excessive-bg: #8b2626; /* mps-clean */
     --mps-manual-bg: #4d82b8;
-    --mps-launched-bg: #3a3f4a;
+    --mps-launched-bg: #3a3f4a; /* mps-clean */
     --mps-link: #4dd2e2;
 
-    background: var(--mps-surface);
+    background: var(--mps-surface); /* mps-clean */
     color: var(--mps-text);
 
     .o_mps_control_panel,
     .o_mps_table,
     .o_mps_header_row {
-        background: var(--mps-surface);
+        background: var(--mps-surface); /* mps-clean */
     }
 
     .o_mps_row_label {
@@ -31,61 +31,61 @@
     }
 
     .o_mps_order_all {
-        background-color: #9b5b87;
+        background-color: #9b5b87; /* mps-clean */
         border-color: #9b5b87;
         color: #ffffff;
     }
 
     input.o_mps_input {
-        background-color: #1f2127;
+        background-color: #1f2127; /* mps-clean */
         color: var(--mps-text);
-        border: 1px solid #4a4f5c;
+        border: 1px solid #4a4f5c; /* mps-clean */
     }
 
     input.o_mps_input.o_mps_forecast_input {
-        background-color: var(--mps-forecast-bg) !important;
-        border-color: #74406a !important;
-        color: #f3d9ec !important;
+        background-color: var(--mps-forecast-bg) !important; /* mps-clean */
+        border-color: #74406a !important; /* mps-clean */
+        color: #f3d9ec !important; /* mps-clean */
     }
 
     input.o_mps_input.o_mps_to_launch,
     input.o_mps_input.o_mps_cell_ready {
-        background-color: var(--mps-ready-bg) !important;
-        background: var(--mps-ready-bg) !important;
-        border-color: #2aa35c !important;
-        color: #ffffff !important;
+        background-color: var(--mps-ready-bg) !important; /* mps-clean */
+        background: var(--mps-ready-bg) !important; /* mps-clean */
+        border-color: #2aa35c !important; /* mps-clean */
+        color: #ffffff !important; /* mps-clean */
     }
 
     input.o_mps_input.o_mps_to_relaunch,
     input.o_mps_input.o_mps_cell_under {
-        background-color: var(--mps-under-bg) !important;
-        background: var(--mps-under-bg) !important;
-        border-color: #b8861f !important;
-        color: #fff3cd !important;
+        background-color: var(--mps-under-bg) !important; /* mps-clean */
+        background: var(--mps-under-bg) !important; /* mps-clean */
+        border-color: #b8861f !important; /* mps-clean */
+        color: #fff3cd !important; /* mps-clean */
     }
 
     input.o_mps_input.o_mps_to_correct,
     input.o_mps_input.o_mps_cell_excessive {
-        background-color: var(--mps-excessive-bg) !important;
-        background: var(--mps-excessive-bg) !important;
-        border-color: #c93b3b !important;
-        color: #ffe1e1 !important;
+        background-color: var(--mps-excessive-bg) !important; /* mps-clean */
+        background: var(--mps-excessive-bg) !important; /* mps-clean */
+        border-color: #c93b3b !important; /* mps-clean */
+        color: #ffe1e1 !important; /* mps-clean */
     }
 
     input.o_mps_input.o_mps_manual_override,
     input.o_mps_input.o_mps_cell_manual {
-        background-color: var(--mps-manual-bg) !important;
-        background: var(--mps-manual-bg) !important;
-        border-color: #6ea3d8 !important;
-        color: #ffffff !important;
+        background-color: var(--mps-manual-bg) !important; /* mps-clean */
+        background: var(--mps-manual-bg) !important; /* mps-clean */
+        border-color: #6ea3d8 !important; /* mps-clean */
+        color: #ffffff !important; /* mps-clean */
     }
 
     input.o_mps_input.o_mps_launched,
     input.o_mps_input.o_mps_cell_launched {
-        background-color: var(--mps-launched-bg) !important;
-        background: var(--mps-launched-bg) !important;
-        border-color: #4a4f5c !important;
-        color: #ced4da !important;
+        background-color: var(--mps-launched-bg) !important; /* mps-clean */
+        background: var(--mps-launched-bg) !important; /* mps-clean */
+        border-color: #4a4f5c !important; /* mps-clean */
+        color: #ced4da !important; /* mps-clean */
     }
 
     .o_mps_reset_replenish {
@@ -93,6 +93,6 @@
     }
 
     .o_mps_negative_stock {
-        color: #ff6b6b !important;
+        color: #ff6b6b !important; /* mps-clean */
     }
 }

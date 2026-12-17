@@ -2,39 +2,39 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- mps settings block -->
-    <record model='ir.ui.view' id='res_config_settings_view_form'>
-        <field name='model'>res.config.settings</field>
-        <field name='name'>res.config.settings.view.form.mps</field>
-        <field name='inherit_id' ref='mrp.res_config_settings_view_form'/>
-        <field name='arch' type='xml'>
-            <xpath position='attributes' expr="//setting[@id='mrp_mps']//field[@name='module_mrp_mps']">
-                <attribute name='widget'/>
+    <record model='ir.ui.view' id='res_config_settings_view_form'> <!-- mps-clean -->
+        <field name='model'>res.config.settings</field> <!-- mps-clean -->
+        <field name='name'>res.config.settings.view.form.mps</field> <!-- mps-clean -->
+        <field name='inherit_id' ref='mrp.res_config_settings_view_form'/> <!-- mps-clean -->
+        <field name='arch' type='xml'> <!-- mps-clean -->
+            <xpath position='attributes' expr="//setting[@id='mrp_mps']//field[@name='module_mrp_mps']"> <!-- mps-clean -->
+                <attribute name='widget'/> <!-- mps-clean -->
             </xpath>
-            <xpath position='inside' expr="//setting[@id='mrp_mps']">
-                <div class='content-group' invisible='not module_mrp_mps'>
+            <xpath position='inside' expr="//setting[@id='mrp_mps']"> <!-- mps-clean -->
+                <div class='content-group' invisible='not module_mrp_mps'> <!-- mps-clean -->
                     <div class='row'>
-                        <div class='col-12 col-lg-6'>
-                            <label for='manufacturing_period'/>
-                            <field name='manufacturing_period' widget='radio' options="{'horizontal': true}"/>
+                        <div class='col-12 col-lg-6'> <!-- mps-clean -->
+                            <label for='manufacturing_period'/> <!-- mps-clean -->
+                            <field name='manufacturing_period' widget='radio' options="{'horizontal': true}"/> <!-- mps-clean -->
                         </div>
-                        <div class='col-12 col-lg-6'>
-                            <label for='manufacturing_period_to_display_year' string='Number of Periods' class='o_form_label'/>
-                            <div class='d-flex flex-column gap-2'>
-                                <div class='d-flex align-items-center gap-2'>
-                                    <span class='text-nowrap'>Yearly</span>
-                                    <field name='manufacturing_period_to_display_year'/>
+                        <div class='col-12 col-lg-6'> <!-- mps-clean -->
+                            <label for='manufacturing_period_to_display_year' string='Number of Periods' class='o_form_label'/> <!-- mps-clean -->
+                            <div class='d-flex flex-column gap-2'> <!-- mps-clean -->
+                                <div class='d-flex align-items-center gap-2'> <!-- mps-clean -->
+                                    <span class='text-nowrap'>Yearly</span> <!-- mps-clean -->
+                                    <field name='manufacturing_period_to_display_year'/> <!-- mps-clean -->
                                 </div>
-                                <div class='d-flex align-items-center gap-2'>
-                                    <span class='text-nowrap'>Monthly</span>
-                                    <field name='manufacturing_period_to_display_month'/>
+                                <div class='d-flex align-items-center gap-2'> <!-- mps-clean -->
+                                    <span class='text-nowrap'>Monthly</span> <!-- mps-clean -->
+                                    <field name='manufacturing_period_to_display_month'/> <!-- mps-clean -->
                                 </div>
-                                <div class='d-flex align-items-center gap-2'>
-                                    <span class='text-nowrap'>Weekly</span>
-                                    <field name='manufacturing_period_to_display_week'/>
+                                <div class='d-flex align-items-center gap-2'> <!-- mps-clean -->
+                                    <span class='text-nowrap'>Weekly</span> <!-- mps-clean -->
+                                    <field name='manufacturing_period_to_display_week'/> <!-- mps-clean -->
                                 </div>
-                                <div class='d-flex align-items-center gap-2'>
-                                    <span class='text-nowrap'>Daily</span>
-                                    <field name='manufacturing_period_to_display_day'/>
+                                <div class='d-flex align-items-center gap-2'> <!-- mps-clean -->
+                                    <span class='text-nowrap'>Daily</span> <!-- mps-clean -->
+                                    <field name='manufacturing_period_to_display_day'/> <!-- mps-clean -->
                                 </div>
                             </div>
                         </div>

@@ -1,13 +1,13 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.ui.view" id="stock_report_search_view">
-        <field name="name">stock.report.search</field>
-        <field name="model">stock.report</field>
-        <field name="arch" type="xml">
-            <search string="Warehouse Analysis">
+    <record model="ir.ui.view" id="stock_report_search_view"> <!-- stock-ent -->
+        <field name="name">stock.report.search</field> <!-- stock-ent -->
+        <field name="model">stock.report</field> <!-- stock-ent -->
+        <field name="arch" type="xml"> <!-- stock-ent -->
+            <search string="Warehouse Analysis"> <!-- stock-ent -->
                 <field name="reference"/>
-                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/>
+                <filter string="Done" name="done" domain="[('state', '=', 'done')]"/> <!-- stock-ent -->
                 <separator/>
                 <filter string="Done Deliveries" name="done_deliveries"
                         domain="[('state', '=', 'done'), ('picking_type_code', '=', 'outgoing')]"/>
@@ -32,96 +32,96 @@
         </field>
     </record>
 
-    <record model="ir.ui.view" id="stock_report_graph_view">
-        <field name="name">stock.report.graph</field>
-        <field name="model">stock.report</field>
-        <field name="arch" type="xml">
-            <graph string="Warehouse Analysis" type="line" sample="1">
-                <field name="date_done" interval="week"/>
-                <field name="cycle_time" type="measure"/>
-                <field name="delay" type="measure"/>
+    <record model="ir.ui.view" id="stock_report_graph_view"> <!-- stock-ent -->
+        <field name="name">stock.report.graph</field> <!-- stock-ent -->
+        <field name="model">stock.report</field> <!-- stock-ent -->
+        <field name="arch" type="xml"> <!-- stock-ent -->
+            <graph string="Warehouse Analysis" type="line" sample="1"> <!-- stock-ent -->
+                <field name="date_done" interval="week"/> <!-- stock-ent -->
+                <field name="cycle_time" type="measure"/> <!-- stock-ent -->
+                <field name="delay" type="measure"/> <!-- stock-ent -->
             </graph>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="stock_report_pivot_view">
-        <field name="name">stock.report.pivot</field>
-        <field name="model">stock.report</field>
-        <field name="arch" type="xml">
-            <pivot string="Warehouse Analysis" display_quantity="1" sample="1">
-                <field type="col" name="operation_type_id"/>
-                <field type="row" name="categ_id"/>
-                <field type="measure" name="cycle_time"/>
-                <field type="measure" name="delay"/>
+    <record model="ir.ui.view" id="stock_report_pivot_view"> <!-- stock-ent -->
+        <field name="name">stock.report.pivot</field> <!-- stock-ent -->
+        <field name="model">stock.report</field> <!-- stock-ent -->
+        <field name="arch" type="xml"> <!-- stock-ent -->
+            <pivot string="Warehouse Analysis" display_quantity="1" sample="1"> <!-- stock-ent -->
+                <field type="col" name="operation_type_id"/> <!-- stock-ent -->
+                <field type="row" name="categ_id"/> <!-- stock-ent -->
+                <field type="measure" name="cycle_time"/> <!-- stock-ent -->
+                <field type="measure" name="delay"/> <!-- stock-ent -->
             </pivot>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="stock_report_cohort_view">
-        <field name="name">stock.report.cohort</field>
-        <field name="model">stock.report</field>
-        <field name="arch" type="xml">
+    <record model="ir.ui.view" id="stock_report_cohort_view"> <!-- stock-ent -->
+        <field name="name">stock.report.cohort</field> <!-- stock-ent -->
+        <field name="model">stock.report</field> <!-- stock-ent -->
+        <field name="arch" type="xml"> <!-- stock-ent -->
             <cohort string="Warehouse Analysis" date_start="creation_date" date_stop="date_done"
                     interval="day" mode="churn" sample="1"/>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="stock_report_tree_view">
-        <field name="name">stock.report.list</field>
-        <field name="model">stock.report</field>
-        <field name="arch" type="xml">
-            <list string="Transfer Performance" create="0" edit="0" delete="0">
+    <record model="ir.ui.view" id="stock_report_tree_view"> <!-- stock-ent -->
+        <field name="name">stock.report.list</field> <!-- stock-ent -->
+        <field name="model">stock.report</field> <!-- stock-ent -->
+        <field name="arch" type="xml"> <!-- stock-ent -->
+            <list string="Transfer Performance" create="0" edit="0" delete="0"> <!-- stock-ent -->
                 <field name="date_done"/>
-                <field name="scheduled_date"/>
+                <field name="scheduled_date"/> <!-- stock-ent -->
                 <field name="delay"/>
-                <field name="cycle_time"/>
+                <field name="cycle_time"/> <!-- stock-ent -->
                 <field name="is_late"/>
-                <field name="is_backorder"/>
-                <field name="picking_name"/>
+                <field name="is_backorder"/> <!-- stock-ent -->
+                <field name="picking_name"/> <!-- stock-ent -->
                 <field name="reference"/>
-                <field name="operation_type_id"/>
-                <field name="product_id"/>
+                <field name="operation_type_id"/> <!-- stock-ent -->
+                <field name="product_id"/> <!-- stock-ent -->
                 <field name="categ_id"/>
-                <field name="product_qty"/>
+                <field name="product_qty"/> <!-- stock-ent -->
                 <field name="state"/>
-                <field name="company_id"/>
+                <field name="company_id"/> <!-- stock-ent -->
             </list>
         </field>
     </record>
 
-    <record model="ir.ui.view" id="stock_report_form_view">
-        <field name="name">stock.report.form</field>
-        <field name="model">stock.report</field>
-        <field name="arch" type="xml">
-            <form string="Transfer Performance" create="0" edit="0" delete="0">
+    <record model="ir.ui.view" id="stock_report_form_view"> <!-- stock-ent -->
+        <field name="name">stock.report.form</field> <!-- stock-ent -->
+        <field name="model">stock.report</field> <!-- stock-ent -->
+        <field name="arch" type="xml"> <!-- stock-ent -->
+            <form string="Transfer Performance" create="0" edit="0" delete="0"> <!-- stock-ent -->
                 <sheet>
                     <group>
                         <group>
-                            <field name="picking_name"/>
+                            <field name="picking_name"/> <!-- stock-ent -->
                             <field name="reference"/>
-                            <field name="operation_type_id"/>
+                            <field name="operation_type_id"/> <!-- stock-ent -->
                             <field name="state"/>
-                            <field name="picking_id"/>
-                            <field name="company_id"/>
+                            <field name="picking_id"/> <!-- stock-ent -->
+                            <field name="company_id"/> <!-- stock-ent -->
                         </group>
                         <group>
-                            <field name="creation_date"/>
-                            <field name="scheduled_date"/>
+                            <field name="creation_date"/> <!-- stock-ent -->
+                            <field name="scheduled_date"/> <!-- stock-ent -->
                             <field name="date_done"/>
                             <field name="delay"/>
-                            <field name="cycle_time"/>
+                            <field name="cycle_time"/> <!-- stock-ent -->
                             <field name="is_late"/>
-                            <field name="is_backorder"/>
+                            <field name="is_backorder"/> <!-- stock-ent -->
                         </group>
                     </group>
                     <group>
                         <group>
-                            <field name="product_id"/>
+                            <field name="product_id"/> <!-- stock-ent -->
                             <field name="categ_id"/>
-                            <field name="product_qty"/>
+                            <field name="product_qty"/> <!-- stock-ent -->
                         </group>
                         <group>
-                            <field name="partner_id"/>
+                            <field name="partner_id"/> <!-- stock-ent -->
                         </group>
                     </group>
                 </sheet>
@@ -129,14 +129,14 @@
         </field>
     </record>
 
-    <record model="ir.actions.act_window" id="stock_report_action_performance">
-        <field name="name">Warehouse Analysis</field>
-        <field name="res_model">stock.report</field>
-        <field name="view_mode">graph,pivot,cohort,list,form</field>
-        <field name="domain">[('picking_type_code', '!=', False)]</field>
-        <field name="context">{'search_default_done_deliveries': 1, 'search_default_filter_date_done': 1}</field>
-        <field name="search_view_id" ref="stock_report_search_view"/>
-        <field name="path">warehouse-analysis</field>
+    <record model="ir.actions.act_window" id="stock_report_action_performance"> <!-- stock-ent -->
+        <field name="name">Warehouse Analysis</field> <!-- stock-ent -->
+        <field name="res_model">stock.report</field> <!-- stock-ent -->
+        <field name="view_mode">graph,pivot,cohort,list,form</field> <!-- stock-ent -->
+        <field name="domain">[('picking_type_code', '!=', False)]</field> <!-- stock-ent -->
+        <field name="context">{'search_default_done_deliveries': 1, 'search_default_filter_date_done': 1}</field> <!-- stock-ent -->
+        <field name="search_view_id" ref="stock_report_search_view"/> <!-- stock-ent -->
+        <field name="path">warehouse-analysis</field> <!-- stock-ent -->
     </record>
 
     <menuitem id="stock_dashboard_menuitem" name="Performance"

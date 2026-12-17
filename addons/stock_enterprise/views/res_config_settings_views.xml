@@ -1,16 +1,16 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="ir.ui.view" id="res_config_settings_view_form">
-        <field name="name">res.config.settings.view.form.inherit.stock.enterprise</field>
-        <field name="model">res.config.settings</field>
-        <field name="inherit_id" ref="stock.res_config_settings_view_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//setting[@id='stock_text_confirmation']//div[@id='module_install_warning']" position="inside">
+    <record model="ir.ui.view" id="res_config_settings_view_form"> <!-- stock-ent -->
+        <field name="name">res.config.settings.view.form.inherit.stock.enterprise</field> <!-- stock-ent -->
+        <field name="model">res.config.settings</field> <!-- stock-ent -->
+        <field name="inherit_id" ref="stock.res_config_settings_view_form"/> <!-- stock-ent -->
+        <field name="arch" type="xml"> <!-- stock-ent -->
+            <xpath expr="//setting[@id='stock_text_confirmation']//div[@id='module_install_warning']" position="inside"> <!-- stock-ent -->
                 <div class="mt16" id="se_whatsapp_confirmation_notice"
                      invisible="stock_confirmation_type != 'whatsapp'">
-                    <field name="module_whatsapp_stock" readonly="1"/>
-                    <div class="text-warning">
+                    <field name="module_whatsapp_stock" readonly="1"/> <!-- stock-ent -->
+                    <div class="text-warning"> <!-- stock-ent -->
                         WhatsApp confirmation works only when the separate WhatsApp Stock module is available.
                     </div>
                 </div>

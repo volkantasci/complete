@@ -2,15 +2,15 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- mps BoM form inheritance -->
-    <record model='ir.ui.view' id='mrp_bom_form_view_inherit_mps'>
-        <field name='model'>mrp.bom</field>
-        <field name='name'>mrp.bom.form.mps</field>
-        <field name='inherit_id' ref='mrp.mrp_bom_form_view'/>
-        <field name='arch' type='xml'>
-            <xpath position='after' expr="//button[@name='%(mrp.action_report_mrp_bom)d']">
-                <button name='action_open_mps_view' type='object' class='oe_stat_button' icon='area_chart' groups='mrp.group_mrp_manager'>
+    <record model='ir.ui.view' id='mrp_bom_form_view_inherit_mps'> <!-- mps-clean -->
+        <field name='model'>mrp.bom</field> <!-- mps-clean -->
+        <field name='name'>mrp.bom.form.mps</field> <!-- mps-clean -->
+        <field name='inherit_id' ref='mrp.mrp_bom_form_view'/> <!-- mps-clean -->
+        <field name='arch' type='xml'> <!-- mps-clean -->
+            <xpath position='after' expr="//button[@name='%(mrp.action_report_mrp_bom)d']"> <!-- mps-clean -->
+                <button name='action_open_mps_view' type='object' class='oe_stat_button' icon='area_chart' groups='mrp.group_mrp_manager'> <!-- mps-clean -->
                     <div class='o_stat_info'>
-                        <span class='o_stat_text'>Schedules</span>
+                        <span class='o_stat_text'>Schedules</span> <!-- mps-clean -->
                     </div>
                 </button>
             </xpath>

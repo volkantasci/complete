@@ -2,71 +2,71 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- mps replenishment details dialog -->
-    <record id='mrp_mps_forecast_details_form_view' model='ir.ui.view'>
-        <field name='model'>mrp.mps.forecast.details</field>
-        <field name='name'>mrp.mps.forecast.details.form</field>
-        <field name='arch' type='xml'>
-            <form string='Actual Replenishment'>
-                <field name='rfq_qty' invisible='1'/>
-                <field name='moves_qty' invisible='1'/>
-                <field name='manufacture_qty' invisible='1'/>
-                <div class='d-flex justify-content-between gap-3'>
+    <record model='ir.ui.view' id='mrp_mps_forecast_details_form_view'> <!-- mps-clean -->
+        <field name='model'>mrp.mps.forecast.details</field> <!-- mps-clean -->
+        <field name='name'>mrp.mps.forecast.details.form</field> <!-- mps-clean -->
+        <field name='arch' type='xml'> <!-- mps-clean -->
+            <form string='Actual Replenishment'> <!-- mps-clean -->
+                <field name='rfq_qty' invisible='1'/> <!-- mps-clean -->
+                <field name='moves_qty' invisible='1'/> <!-- mps-clean -->
+                <field name='manufacture_qty' invisible='1'/> <!-- mps-clean -->
+                <div class='d-flex justify-content-between gap-3'> <!-- mps-clean -->
                     <!-- primary button when RFQ quantity is positive -->
-                    <button name='action_open_rfq_details' type='object' class='btn flex-grow-1 btn-primary' data-action='rfq' invisible='rfq_qty == 0'>
-                        <field name='rfq_string'/>
+                    <button name='action_open_rfq_details' type='object' class='btn flex-grow-1 btn-primary' data-action='rfq' invisible='rfq_qty == 0'> <!-- mps-clean -->
+                        <field name='rfq_string'/> <!-- mps-clean -->
                     </button>
                     <!-- secondary button when RFQ quantity is zero -->
-                    <button name='action_open_rfq_details' type='object' class='btn flex-grow-1 btn-secondary' data-action='rfq' invisible='rfq_qty != 0'>
-                        <field name='rfq_string'/>
+                    <button name='action_open_rfq_details' type='object' class='btn flex-grow-1 btn-secondary' data-action='rfq' invisible='rfq_qty != 0'> <!-- mps-clean -->
+                        <field name='rfq_string'/> <!-- mps-clean -->
                     </button>
                     <!-- primary button when receipt quantity is positive -->
-                    <button name='action_open_incoming_moves_details' type='object' class='btn flex-grow-1 btn-primary' data-action='receipts' invisible='moves_qty == 0'>
-                        <field name='moves_string'/>
+                    <button name='action_open_incoming_moves_details' type='object' class='btn flex-grow-1 btn-primary' data-action='receipts' invisible='moves_qty == 0'> <!-- mps-clean -->
+                        <field name='moves_string'/> <!-- mps-clean -->
                     </button>
                     <!-- secondary button when receipt quantity is zero -->
-                    <button name='action_open_incoming_moves_details' type='object' class='btn flex-grow-1 btn-secondary' data-action='receipts' invisible='moves_qty != 0'>
-                        <field name='moves_string'/>
+                    <button name='action_open_incoming_moves_details' type='object' class='btn flex-grow-1 btn-secondary' data-action='receipts' invisible='moves_qty != 0'> <!-- mps-clean -->
+                        <field name='moves_string'/> <!-- mps-clean -->
                     </button>
                     <!-- primary button when manufacturing quantity is positive -->
-                    <button name='action_open_mo_details' type='object' class='btn flex-grow-1 btn-primary' data-action='manufacture' invisible='manufacture_qty == 0'>
-                        <field name='manufacture_string'/>
+                    <button name='action_open_mo_details' type='object' class='btn flex-grow-1 btn-primary' data-action='manufacture' invisible='manufacture_qty == 0'> <!-- mps-clean -->
+                        <field name='manufacture_string'/> <!-- mps-clean -->
                     </button>
                     <!-- secondary button when manufacturing quantity is zero -->
-                    <button name='action_open_mo_details' type='object' class='btn flex-grow-1 btn-secondary' data-action='manufacture' invisible='manufacture_qty != 0'>
-                        <field name='manufacture_string'/>
+                    <button name='action_open_mo_details' type='object' class='btn flex-grow-1 btn-secondary' data-action='manufacture' invisible='manufacture_qty != 0'> <!-- mps-clean -->
+                        <field name='manufacture_string'/> <!-- mps-clean -->
                     </button>
                 </div>
                 <footer>
-                    <button name='action_close' string='Close' type='object' class='btn-secondary'/>
+                    <button name='action_close' string='Close' type='object' class='btn-secondary'/> <!-- mps-clean -->
                 </footer>
             </form>
         </field>
     </record>
     <!-- mps suggest forecasted demand dialog -->
-    <record id='mrp_mps_forecast_suggestion_form_view' model='ir.ui.view'>
-        <field name='model'>mrp.mps.forecast.suggestion</field>
-        <field name='name'>mrp.mps.forecast.suggestion.form</field>
-        <field name='arch' type='xml'>
-            <form string='Suggest Forecasted Demand'>
-                <p class='text-muted'>Compute period demand forecasts from historical or actual demand.</p>
+    <record model='ir.ui.view' id='mrp_mps_forecast_suggestion_form_view'> <!-- mps-clean -->
+        <field name='model'>mrp.mps.forecast.suggestion</field> <!-- mps-clean -->
+        <field name='name'>mrp.mps.forecast.suggestion.form</field> <!-- mps-clean -->
+        <field name='arch' type='xml'> <!-- mps-clean -->
+            <form string='Suggest Forecasted Demand'> <!-- mps-clean -->
+                <p class='text-muted'>Compute period demand forecasts from historical or actual demand.</p> <!-- mps-clean -->
                 <group>
-                    <field name='mrp_mps_ids' invisible='1'/>
-                    <field name='period_choices_json' invisible='1'/>
-                    <field name='preview_text' invisible='1'/>
-                    <field name='quantity_before_scale' invisible='1'/>
-                    <field name='quantity' invisible='1'/>
-                    <field name='product_id' readonly='1'/>
-                    <field name='period' widget='mps_selection'/>
+                    <field name='mrp_mps_ids' invisible='1'/> <!-- mps-clean -->
+                    <field name='period_choices_json' invisible='1'/> <!-- mps-clean -->
+                    <field name='preview_text' invisible='1'/> <!-- mps-clean -->
+                    <field name='quantity_before_scale' invisible='1'/> <!-- mps-clean -->
+                    <field name='quantity' invisible='1'/> <!-- mps-clean -->
+                    <field name='product_id' readonly='1'/> <!-- mps-clean -->
+                    <field name='period' widget='mps_selection'/> <!-- mps-clean -->
                     <field name='based_on'/>
-                    <field name='percent_factor' options="{'format': 'integer'}"/>
+                    <field name='percent_factor' options="{'format': 'integer'}"/> <!-- mps-clean -->
                 </group>
-                <footer class='d-flex align-items-center justify-content-between gap-2'>
-                    <div class='d-flex gap-2'>
-                        <button name='apply_forecast_quantity_suggestion' string='Apply' type='object' class='btn-primary'/>
-                        <button string='Discard' class='btn-secondary' special='cancel'/>
+                <footer class='d-flex align-items-center justify-content-between gap-2'> <!-- mps-clean -->
+                    <div class='d-flex gap-2'> <!-- mps-clean -->
+                        <button name='apply_forecast_quantity_suggestion' string='Apply' type='object' class='btn-primary'/> <!-- mps-clean -->
+                        <button string='Discard' class='btn-secondary' special='cancel'/> <!-- mps-clean -->
                     </div>
-                    <div class='text-info text-end text-nowrap o_mps_preview_summary'>
-                        <field name='preview_text' readonly='1' class='fw-bold border-0 bg-transparent p-0 o_mps_preview_text'/>
+                    <div class='text-info text-end text-nowrap o_mps_preview_summary'> <!-- mps-clean -->
+                        <field name='preview_text' readonly='1' class='fw-bold border-0 bg-transparent p-0 o_mps_preview_text'/> <!-- mps-clean -->
                     </div>
                 </footer>
             </form>

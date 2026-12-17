@@ -2,27 +2,27 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <!-- mps product form button -->
-    <record model='ir.ui.view' id='product_normal_form_view_mps'>
-        <field name='model'>product.product</field>
-        <field name='name'>product.product.form.mps</field>
-        <field name='inherit_id' ref='product.product_normal_form_view'/>
-        <field name='arch' type='xml'>
-            <xpath position='inside' expr="//div[@name='button_box']">
-                <button name='action_open_mps_view' type='object' class='oe_stat_button' icon='area_chart' invisible='schedule_count == 0' groups='mrp.group_mrp_manager'>
-                    <field name='schedule_count' widget='statinfo' string='Schedules'/>
+    <record model='ir.ui.view' id='product_normal_form_view_mps'> <!-- mps-clean -->
+        <field name='model'>product.product</field> <!-- mps-clean -->
+        <field name='name'>product.product.form.mps</field> <!-- mps-clean -->
+        <field name='inherit_id' ref='product.product_normal_form_view'/> <!-- mps-clean -->
+        <field name='arch' type='xml'> <!-- mps-clean -->
+            <xpath position='inside' expr="//div[@name='button_box']"> <!-- mps-clean -->
+                <button name='action_open_mps_view' type='object' class='oe_stat_button' icon='area_chart' invisible='schedule_count == 0' groups='mrp.group_mrp_manager'> <!-- mps-clean -->
+                    <field name='schedule_count' widget='statinfo' string='Schedules'/> <!-- mps-clean -->
                 </button>
             </xpath>
         </field>
     </record>
     <!-- mps template form button -->
-    <record model='ir.ui.view' id='product_template_only_form_view_mps'>
-        <field name='model'>product.template</field>
-        <field name='name'>product.template.form.mps</field>
-        <field name='inherit_id' ref='product.product_template_only_form_view'/>
-        <field name='arch' type='xml'>
-            <xpath position='inside' expr="//div[@name='button_box']">
-                <button name='action_open_mps_view' type='object' class='oe_stat_button' icon='area_chart' invisible='schedule_count == 0' groups='mrp.group_mrp_manager'>
-                    <field name='schedule_count' widget='statinfo' string='Schedules'/>
+    <record model='ir.ui.view' id='product_template_only_form_view_mps'> <!-- mps-clean -->
+        <field name='model'>product.template</field> <!-- mps-clean -->
+        <field name='name'>product.template.form.mps</field> <!-- mps-clean -->
+        <field name='inherit_id' ref='product.product_template_only_form_view'/> <!-- mps-clean -->
+        <field name='arch' type='xml'> <!-- mps-clean -->
+            <xpath position='inside' expr="//div[@name='button_box']"> <!-- mps-clean -->
+                <button name='action_open_mps_view' type='object' class='oe_stat_button' icon='area_chart' invisible='schedule_count == 0' groups='mrp.group_mrp_manager'> <!-- mps-clean -->
+                    <field name='schedule_count' widget='statinfo' string='Schedules'/> <!-- mps-clean -->
                 </button>
             </xpath>
         </field>
