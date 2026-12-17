@@ -4,11 +4,7 @@
 
 import { Component, t, useProps } from "@odoo/owl";
 
-/**
- * One product band of the Master Production Schedule grid: the product header
- * row followed by every visible indicator row (forecast, indirect demand,
- * replenishment and stock). Cell edits are delegated to the parent model.
- */
+/** One product band of the MPS grid with its visible indicator rows. */
 export class MpsLineComponent extends Component {
     static template = "mrp_mps.MpsLine";
     props = useProps({
@@ -36,8 +32,7 @@ export class MpsLineComponent extends Component {
     }
 
     formatNumber(value) {
-        const numeric = Number(value || 0);
-        return this.numberFormat.format(numeric);
+        return this.numberFormat.format(Number(value || 0));
     }
 
     get rows() {
@@ -97,48 +92,71 @@ export class MpsLineComponent extends Component {
 
     replenishClass(row) {
         if (row.replenish_qty_updated) {
-            return "o_mps_cell_manual";
+            return "o_mps_cell_manual o_mps_manual_override";
         }
         if (row.to_correct) {
-            return "o_mps_cell_excessive";
+            return "o_mps_cell_excessive o_mps_to_correct";
         }
         if (row.to_relaunch) {
-            return "o_mps_cell_under";
+            return "o_mps_cell_under o_mps_to_relaunch";
         }
         if (row.to_replenish || row.to_launch) {
-            return "o_mps_cell_ready";
+            return "o_mps_cell_ready o_mps_to_launch";
         }
         if (row.launched) {
-            return "o_mps_cell_launched";
+            return "o_mps_cell_launched o_mps_launched";
         }
         return "";
     }
 
     demandClass(row) {
-        return this.formatNumber(row.outgoing_qty) > this.formatNumber(row.forecast_qty) ||
-            Number(row.outgoing_qty || 0) > Number(row.forecast_qty || 0)
-            ? "text-danger"
+        const actual = Number(row.outgoing_qty || 0);
+        const forecast = Number(row.forecast_qty || 0);
+        return actual > forecast ? "text-danger" : "";
+    }
+
+    stockClass(row) {
+        return Number(row.safety_stock_qty || 0) < 0
+            ? "text-danger fw-bold o_mps_negative_stock"
             : "";
     }
 
     onForecastInput(row, ev) {
-        const value = parseFloat(ev.target.value) || 0;
-        this.props.onEditForecast(row.date_index, value);
+        const text = String(ev.target.value ?? "").trim();
+        const quantity = Number(text);
+        if (!text || !Number.isFinite(quantity)) {
+            ev.target.value = String(Number(row.forecast_qty || 0));
+            return;
+        }
+        this.props.onEditForecast(
+            this.props.schedule.id,
+            row.date_index,
+            quantity
+        );
     }
 
     onReplenishInput(row, ev) {
-        const value = parseFloat(ev.target.value) || 0;
-        this.props.onEditReplenish(row.date_index, value);
+        const text = String(ev.target.value ?? "").trim();
+        const quantity = Number(text);
+        if (!text || !Number.isFinite(quantity)) {
+            ev.target.value = String(Number(row.replenish_qty || 0));
+            return;
+        }
+        this.props.onEditReplenish(
+            this.props.schedule.id,
+            row.date_index,
+            quantity
+        );
     }
 
     onResetClick(row, ev) {
         ev.stopPropagation();
-        this.props.onResetReplenish(row.date_index);
+        this.props.onResetReplenish(this.props.schedule.id, row.date_index);
     }
 
     onRowOrder(row, ev) {
         ev.stopPropagation();
-        this.props.onOrderRow(this.props.schedule.id, row.date_index);
+        this.props.onOrderRow(this.props.schedule.id);
     }
 
     onCheckboxChange(ev) {
@@ -160,9 +178,14 @@ export class MpsLineComponent extends Component {
         this.props.onOpenScheduleForm(this.props.schedule.id);
     }
 
+    onEditScheduleClick(ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        this.props.onOpenScheduleForm(this.props.schedule.id);
+    }
+
     onPencilClick(ev) {
         ev.stopPropagation();
         this.props.onSuggestForecast(this.props.schedule.id);
     }
 }
-

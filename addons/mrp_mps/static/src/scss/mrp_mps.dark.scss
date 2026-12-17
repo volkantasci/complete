@@ -1,5 +1,6 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
+// mps dark theme tokens
 
 .o_mps_workspace {
     --mps-bg: #1f2127;
@@ -32,19 +33,66 @@
     .o_mps_order_all {
         background-color: #9b5b87;
         border-color: #9b5b87;
+        color: #ffffff;
     }
 
-    .o_mps_input {
-        background: #1f2127;
+    input.o_mps_input {
+        background-color: #1f2127;
         color: var(--mps-text);
-        border-color: #4a4f5c;
+        border: 1px solid #4a4f5c;
     }
 
-    .o_mps_forecast_input {
-        background: var(--mps-forecast-bg);
+    input.o_mps_input.o_mps_forecast_input {
+        background-color: var(--mps-forecast-bg) !important;
+        border-color: #74406a !important;
+        color: #f3d9ec !important;
+    }
+
+    input.o_mps_input.o_mps_to_launch,
+    input.o_mps_input.o_mps_cell_ready {
+        background-color: var(--mps-ready-bg) !important;
+        background: var(--mps-ready-bg) !important;
+        border-color: #2aa35c !important;
+        color: #ffffff !important;
+    }
+
+    input.o_mps_input.o_mps_to_relaunch,
+    input.o_mps_input.o_mps_cell_under {
+        background-color: var(--mps-under-bg) !important;
+        background: var(--mps-under-bg) !important;
+        border-color: #b8861f !important;
+        color: #fff3cd !important;
+    }
+
+    input.o_mps_input.o_mps_to_correct,
+    input.o_mps_input.o_mps_cell_excessive {
+        background-color: var(--mps-excessive-bg) !important;
+        background: var(--mps-excessive-bg) !important;
+        border-color: #c93b3b !important;
+        color: #ffe1e1 !important;
+    }
+
+    input.o_mps_input.o_mps_manual_override,
+    input.o_mps_input.o_mps_cell_manual {
+        background-color: var(--mps-manual-bg) !important;
+        background: var(--mps-manual-bg) !important;
+        border-color: #6ea3d8 !important;
+        color: #ffffff !important;
+    }
+
+    input.o_mps_input.o_mps_launched,
+    input.o_mps_input.o_mps_cell_launched {
+        background-color: var(--mps-launched-bg) !important;
+        background: var(--mps-launched-bg) !important;
+        border-color: #4a4f5c !important;
+        color: #ced4da !important;
     }
 
     .o_mps_reset_replenish {
         color: #4dd2e2;
+    }
+
+    .o_mps_negative_stock {
+        color: #ff6b6b !important;
     }
 }

@@ -19,9 +19,7 @@ export const ROW_ITEMS = [
     { key: "available_to_promise", label: "Available to Promise" },
 ];
 
-/**
- * Persisted company-level row visibility checkboxes shown beside the search bar.
- */
+/** Company row visibility checkboxes rendered beside the search bar. */
 export class MrpMpsGroupMenu extends Component {
     static template = "mrp_mps.GroupMenu";
     static components = { CheckBox };
@@ -47,4 +45,3 @@ export class MrpMpsGroupMenu extends Component {
         this.props.onToggle(key, checked);
     }
 }
-

@@ -7,7 +7,7 @@ import { registry } from "@web/core/registry";
 import { SelectMenu } from "@web/core/select_menu/select_menu";
 import { standardFieldProps } from "@web/views/fields/standard_field_props";
 
-/** Period index selector widget (0 means every period, N is a 1-based period). */
+/** Period selector widget; zero means every period, N is a 1-based period. */
 export class MpsSelection extends Component {
     static template = "mrp_mps.MpsSelection";
     static components = { SelectMenu };
@@ -17,13 +17,31 @@ export class MpsSelection extends Component {
         this.state = proxy({ open: false });
     }
 
-    get choices() {
-        const rows = this.props.record?.data?.periods || [];
-        const base = [{ value: 0, label: "All periods" }];
-        for (const row of rows) {
-            base.push({ value: row.date_index + 1, label: row.period_label || `Period ${row.date_index + 1}` });
+    _parsePeriods() {
+        const raw = this.props.record?.data?.period_choices_json;
+        if (raw) {
+            try {
+                const parsed = JSON.parse(raw);
+                if (Array.isArray(parsed) && parsed.length) {
+                    return parsed;
+                }
+            } catch (_error) {
+                return this.props.record?.data?.periods || [];
+            }
         }
-        return base;
+        return this.props.record?.data?.periods || [];
+    }
+
+    get choices() {
+        const result = [{ value: 0, label: "All periods" }];
+        for (const row of this._parsePeriods()) {
+            const fallback = `Period ${row.date_index + 1}`;
+            result.push({
+                value: row.date_index + 1,
+                label: row.period_label || fallback,
+            });
+        }
+        return result;
     }
 
     get value() {
@@ -44,4 +62,3 @@ export const mpsSelectionField = {
 };
 
 registry.category("fields").add("mps_selection", mpsSelectionField);
-

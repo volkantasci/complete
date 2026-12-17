@@ -7,13 +7,7 @@ import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { registry } from "@web/core/registry";
 import { STATIC_ACTIONS_GROUP_NUMBER } from "@web/search/action_menus/action_menus";
 
-/**
- * "Import records" favorite-menu entry for the MPS workspace.
- *
- * The item is shown only when the client action configuration enables
- * ``mpsImportRecords``; clicking it opens the standard import screen for
- * production schedules.
- */
+/** Import records entry shown inside the search bar Favorites menu. */
 export class MrpMpsImportRecordsMenu extends Component {
     static template = "mrp_mps.ImportRecordsMenu";
     static components = { DropdownItem };
@@ -36,8 +30,6 @@ export class MrpMpsImportRecordsMenu extends Component {
     }
 
     downloadTemplate() {
-        const searchModel = this.env.searchModel;
-        const resModel = searchModel?.resModel || "mrp.production.schedule";
         this.env.services.action.doAction({
             type: "ir.actions.act_url",
             url: "/mrp_mps/static/xls/mps_import_template.xlsx",
@@ -55,4 +47,3 @@ export const mpsImportRecordsMenuItem = {
 registry
     .category("favoriteMenu")
     .add("mps-import-records-menu", mpsImportRecordsMenuItem, { sequence: 4 });
-

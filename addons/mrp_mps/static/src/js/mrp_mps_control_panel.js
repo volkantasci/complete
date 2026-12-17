@@ -7,17 +7,11 @@ import { _t } from "@web/core/l10n/translation";
 import { Dropdown } from "@web/core/dropdown/dropdown";
 import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { SearchBar } from "@web/search/search_bar/search_bar";
-import { useSearchBarToggler } from "@web/search/search_bar/search_bar_toggler";
 import { MrpMpsGroupMenu } from "./mrp_mps_group_menu";
 
 const DEFAULT_DISPLAY = { actions: true, buttons: true };
 
-/**
- * Control panel of the Master Production Schedule workspace.
- *
- * Hosts the Order / Add a Product / period selector / bulk actions menu,
- * the search bar with the persistent Rows menu, the title, and the pager.
- */
+/** Control panel hosting actions, period scale, search bar and pager. */
 export class MrpMpsControlPanel extends Component {
     static template = "mrp_mps.ControlPanel";
     static components = { Dropdown, DropdownItem, SearchBar, MrpMpsGroupMenu };
@@ -29,6 +23,7 @@ export class MrpMpsControlPanel extends Component {
         pagination: t.object().optional({}),
         selectionCount: t.number().optional(0),
         groups: t.object().optional({}),
+        editable: t.boolean().optional(true),
         onOrderAll: t.function().optional(() => {}),
         onAddProduct: t.function().optional(() => {}),
         onScaleChange: t.function().optional(() => {}),
@@ -38,7 +33,7 @@ export class MrpMpsControlPanel extends Component {
     });
 
     setup() {
-        this.searchBarToggler = useSearchBarToggler();
+        this.searchBarToggler = { state: proxy({ showSearchBar: true }) };
         this.root = signal.ref();
         this.state = proxy({ actionsOpen: false });
     }
@@ -85,4 +80,3 @@ export class MrpMpsControlPanel extends Component {
         this.props.onPagerChange(direction);
     }
 }
-
