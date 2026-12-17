@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,operation,domain
+access_mps_schedule_manager,MPS Schedule Manager: mrp.production.schedule,model_mrp_production_schedule,mrp.group_mrp_manager,crud,"[('company_id', 'in', company_ids)]"
+access_mps_forecast_manager,MPS Forecast Manager: mrp.product.forecast,model_mrp_product_forecast,mrp.group_mrp_manager,crud,"[('production_schedule_id.company_id', 'in', company_ids)]"
+access_mps_details_user,MPS Details User: mrp.mps.forecast.details,model_mrp_mps_forecast_details,mrp.group_mrp_user,cru,
+access_mps_suggestion_manager,MPS Suggestion Manager: mrp.mps.forecast.suggestion,model_mrp_mps_forecast_suggestion,mrp.group_mrp_manager,crud,

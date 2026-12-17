@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="product_normal_form_view_mps">
+        <field name="name">product.product.form.mps</field>
+        <field ref="product.product_normal_form_view" name="inherit_id"/>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_mps_view" type="object" class="oe_stat_button" icon="area_chart" invisible="schedule_count == 0" groups="mrp.group_mrp_manager">
+                    <field name="schedule_count" widget="statinfo" string="Schedules"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="product_template_only_form_view_mps">
+        <field name="name">product.template.form.mps</field>
+        <field ref="product.product_template_only_form_view" name="inherit_id"/>
+        <field name="model">product.template</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_mps_view" type="object" class="oe_stat_button" icon="area_chart" invisible="schedule_count == 0" groups="mrp.group_mrp_manager">
+                    <field name="schedule_count" widget="statinfo" string="Schedules"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

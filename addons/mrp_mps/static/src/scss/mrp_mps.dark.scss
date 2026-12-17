@@ -1,0 +1,50 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_mps_workspace {
+    --mps-bg: #1f2127;
+    --mps-surface: #262a32;
+    --mps-text: #e9ecef;
+    --mps-muted: #9aa0a6;
+    --mps-border: #3a3f4a;
+    --mps-rail-bg: #2b2f38;
+    --mps-forecast-bg: #5b2d4e;
+    --mps-ready-bg: #1e7e45;
+    --mps-under-bg: #7c5a12;
+    --mps-excessive-bg: #8b2626;
+    --mps-manual-bg: #4d82b8;
+    --mps-launched-bg: #3a3f4a;
+    --mps-link: #4dd2e2;
+
+    background: var(--mps-surface);
+    color: var(--mps-text);
+
+    .o_mps_control_panel,
+    .o_mps_table,
+    .o_mps_header_row {
+        background: var(--mps-surface);
+    }
+
+    .o_mps_row_label {
+        background: #2a2e36;
+    }
+
+    .o_mps_order_all {
+        background-color: #9b5b87;
+        border-color: #9b5b87;
+    }
+
+    .o_mps_input {
+        background: #1f2127;
+        color: var(--mps-text);
+        border-color: #4a4f5c;
+    }
+
+    .o_mps_forecast_input {
+        background: var(--mps-forecast-bg);
+    }
+
+    .o_mps_reset_replenish {
+        color: #4dd2e2;
+    }
+}
