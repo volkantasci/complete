@@ -3,9 +3,13 @@
 from odoo import fields, models
 
 
-class AccountAnalyticLine(models.Model):
-    _inherit = "account.analytic.line"
+class LaborAnalyticLine(models.Model):
+    _inherit = 'account.analytic.line'
 
-    employee_id = fields.Many2one(
-        "hr.employee", string="Employee", index=True,
+    employee_id = (
+        fields.Many2one(
+            'hr.employee',
+            string='Employee',
+            index=True,
+        )
     )

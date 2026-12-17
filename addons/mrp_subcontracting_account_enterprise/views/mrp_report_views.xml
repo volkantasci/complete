@@ -1,27 +1,30 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="mrp_report_pivot_view_inherit_subcontracting" model="ir.ui.view">
-        <field name="name">mrp.report.pivot.inherit.subcontracting</field>
-        <field name="model">mrp.report</field>
-        <field name="inherit_id" ref="mrp_account_enterprise.mrp_report_pivot_view"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='unit_workcenter_cost']" position="after">
-                <field name="unit_subcontracting_cost" type="measure" string="Subcontracting Cost / Unit" groups="mrp.group_mrp_routings"/>
+    <!-- Pivot: subcontracting unit measure after workcenter unit cost -->
+    <record model='ir.ui.view' id='mrp_report_pivot_view_inherit_subcontracting'>
+        <field name='name'>mrp.report.pivot.inherit.subcontracting</field>
+        <field name='model'>mrp.report</field>
+        <field name='inherit_id' ref='mrp_account_enterprise.mrp_report_pivot_view'/>
+        <field name='arch' type='xml'>
+            <!-- mrp-cost -->
+            <xpath position='after' expr="//field[@name='unit_workcenter_cost']">
+                <field name='unit_subcontracting_cost' type='measure' string='Subcontracting Cost / Unit' groups='mrp.group_mrp_routings'/>
             </xpath>
         </field>
     </record>
-
-    <record id="mrp_report_form_view_inherit_subcontracting" model="ir.ui.view">
-        <field name="name">mrp.report.form.inherit.subcontracting</field>
-        <field name="model">mrp.report</field>
-        <field name="inherit_id" ref="mrp_account_enterprise.mrp_report_form_view"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='unit_workcenter_cost']" position="after">
-                <field name="unit_subcontracting_cost"/>
+    <!-- Form: subcontracting cost and unit cost fields -->
+    <record model='ir.ui.view' id='mrp_report_form_view_inherit_subcontracting'>
+        <field name='name'>mrp.report.form.inherit.subcontracting</field>
+        <field name='model'>mrp.report</field>
+        <field name='inherit_id' ref='mrp_account_enterprise.mrp_report_form_view'/>
+        <field name='arch' type='xml'>
+            <!-- mrp-cost -->
+            <xpath position='after' expr="//field[@name='unit_workcenter_cost']">
+                <field name='unit_subcontracting_cost'/>
             </xpath>
-            <xpath expr="//field[@name='workcenter_cost']" position="after">
-                <field name="subcontracting_cost"/>
+            <xpath position='after' expr="//field[@name='workcenter_cost']">
+                <field name='subcontracting_cost'/>
             </xpath>
         </field>
     </record>

@@ -1,24 +1,27 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="mrp_workcenter_view_inherit" model="ir.ui.view">
-        <field name="name">mrp.workcenter.form.inherit.analytic</field>
-        <field name="model">mrp.workcenter</field>
-        <field name="inherit_id" ref="mrp.mrp_workcenter_view"/>
-        <field name="arch" type="xml">
-            <xpath expr="//group[@name='costing']" position="inside">
-                <field name="analytic_distribution" widget="analytic_distribution" groups="analytic.group_analytic_accounting"/>
+    <!-- Costing form: extend the costing group with analytic distribution -->
+    <record model='ir.ui.view' id='mrp_workcenter_view_inherit'>
+        <field name='name'>mrp.workcenter.form.inherit.analytic</field>
+        <field name='model'>mrp.workcenter</field>
+        <field name='inherit_id' ref='mrp.mrp_workcenter_view'/>
+        <field name='arch' type='xml'>
+            <!-- mrp-cost -->
+            <xpath position='inside' expr="//group[@name='costing']">
+                <field name='analytic_distribution' widget='analytic_distribution' groups='analytic.group_analytic_accounting'/>
             </xpath>
         </field>
     </record>
-
-    <record id="mrp_workcenter_tree_view_inherited" model="ir.ui.view">
-        <field name="name">mrp.workcenter.list.inherit.analytic</field>
-        <field name="model">mrp.workcenter</field>
-        <field name="inherit_id" ref="mrp.mrp_workcenter_tree_view"/>
-        <field name="arch" type="xml">
-            <xpath expr="//field[@name='costs_hour']" position="after">
-                <field name="analytic_distribution" optional="hide" widget="analytic_distribution" groups="analytic.group_analytic_accounting"/>
+    <!-- Costing list: optional analytic distribution column after costs_hour -->
+    <record model='ir.ui.view' id='mrp_workcenter_tree_view_inherited'>
+        <field name='name'>mrp.workcenter.list.inherit.analytic</field>
+        <field name='model'>mrp.workcenter</field>
+        <field name='inherit_id' ref='mrp.mrp_workcenter_tree_view'/>
+        <field name='arch' type='xml'>
+            <!-- mrp-cost -->
+            <xpath position='after' expr="//field[@name='costs_hour']">
+                <field name='analytic_distribution' optional='hide' widget='analytic_distribution' groups='analytic.group_analytic_accounting'/>
             </xpath>
         </field>
     </record>
