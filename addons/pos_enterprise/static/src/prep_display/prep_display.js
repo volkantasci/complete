@@ -4,6 +4,8 @@
 import { Component, onMounted, onWillUnmount, proxy, t, useProps } from "@odoo/owl";
 import { rpc } from "@web/core/network/rpc";
 import { useService } from "@web/core/utils/hooks";
+import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { _t } from "@web/core/l10n/translation";
 
 function parseColor(hex) {
     if (!hex || typeof hex !== "string") {
@@ -52,6 +54,23 @@ export class Navbar extends Component {
         return Boolean(finalStage && this.stageId === Number(finalStage.id));
     }
 
+    get isDarkMode() {
+        return document.cookie.split(";").some((c) => c.trim() === "prep_theme=dark");
+    }
+
+    get isDebugMode() {
+        if (typeof odoo === "undefined") {
+            return false;
+        }
+        return Boolean(
+            odoo.debug && (odoo.debug === true || (typeof odoo.debug === "string" && odoo.debug.length > 0))
+        );
+    }
+
+    get showRecall() {
+        return this.stageId !== null && !this.isFinalStageSelected;
+    }
+
     get canRecall() {
         return (this.service?.recallStack?.() || []).length > 0;
     }
@@ -65,8 +84,7 @@ export class Navbar extends Component {
     }
 
     async toggleTheme() {
-        const isDark = document.cookie.split(";").some((c) => c.trim() === "prep_theme=dark");
-        const nextTheme = isDark ? "light" : "dark";
+        const nextTheme = this.isDarkMode ? "light" : "dark";
         document.cookie = `prep_theme=${nextTheme}; path=/; max-age=31536000; SameSite=Lax`;
         await rpc("/pos_preparation_display/change_theme", { theme: nextTheme }).catch(() => {});
         window.location.reload();
@@ -93,7 +111,7 @@ export class Navbar extends Component {
     }
 }
 
-export class Stages extends Component {
+export class Stages extends Component { /* pdis */
     static template = "pos_preparation_display.Stages";
     props = useProps({});
 
@@ -133,7 +151,7 @@ export class Stages extends Component {
 
 Navbar.components = { Stages };
 
-export class Category extends Component {
+export class Category extends Component { /* pdis */
     static template = "pos_preparation_display.Category";
     props = useProps({ category: t.object() });
 
@@ -147,9 +165,12 @@ export class Category extends Component {
 
     get products() {
         const categoryId = Number(this.category?.id);
-        return (this.service.data?.()?.products || []).filter((product) =>
-            (product.pos_categ_ids || []).map((id) => Number(typeof id === "object" ? id.id : id)).includes(categoryId)
-        );
+        const stats = this.service.getCategoryProductStats?.(categoryId) || [];
+        return stats.sort((a, b) => b.quantity - a.quantity || a.name.localeCompare(b.name));
+    }
+
+    get count() {
+        return (this.service.getCategoryCount?.(Number(this.category?.id)) ?? 0);
     }
 
     get isSelected() {
@@ -168,8 +189,12 @@ export class Category extends Component {
         return this.service.filters().productIds.includes(Number(product.id));
     }
 
-    productCount(product) {
-        return 1;
+    productStats(product) {
+        return {
+            quantity: Number(product?.quantity || 0),
+            cancelled: Number(product?.cancelled || 0),
+            remaining: Number(product?.remaining ?? product?.quantity ?? 0),
+        };
     }
 }
 
@@ -199,12 +224,25 @@ export class SidebarContent extends Component {
     }
 
     get timeOptions() {
+        const counts = this.service.getTimeCounts?.() || {};
         return [
-            { key: "all", label: "All" },
-            { key: "today", label: "Today" },
-            { key: "tomorrow", label: "Tomorrow" },
-            { key: "next", label: "Next days" },
+            { key: "now", label: "Now", count: counts.now || 0 },
+            { key: "today", label: "Today", count: counts.today || 0 },
+            { key: "tomorrow", label: "Tomorrow", count: counts.tomorrow || 0 },
+            { key: "next", label: "Next days", count: counts.next || 0 },
         ];
+    }
+
+    get timeTotalCount() {
+        return this.service.getStageOrderCount?.() ?? 0;
+    }
+
+    get presetTotalCount() {
+        return this.service.getPresetTotalCount?.() ?? 0;
+    }
+
+    countPreset(preset) {
+        return this.service.getPresetCount?.(preset.id) ?? 0;
     }
 
     isPresetSelected(preset) {
@@ -235,10 +273,11 @@ export class Sidebar extends Component {
 
     setup() {
         this.service = useService("preparation_display");
+        this.dialog = useService("dialog");
     }
 
     get open() {
-        return this.service.sidebarOpen?.() ?? true;
+        return this.service.sidebarOpen?.() ?? false;
     }
 
     get zoom() {
@@ -246,15 +285,47 @@ export class Sidebar extends Component {
     }
 
     zoomIn() {
-        this.service.setZoom(this.zoom + 0.05);
+        this.service.setZoom(this.zoom + 0.25);
     }
 
     zoomOut() {
-        this.service.setZoom(this.zoom - 0.05);
+        this.service.setZoom(this.zoom - 0.25);
     }
 
     toggle() {
         this.service.toggleSidebar();
+    }
+
+    get hasActiveFilters() {
+        return this.service.hasActiveFilters?.() ?? false;
+    }
+
+    get showClearOrders() {
+        const stageId = this.service.currentStageId?.() ?? null;
+        return stageId !== null && (this.service.getVisibleCards?.() || []).length > 0;
+    }
+
+    clearFilters() {
+        this.service.clearFilters();
+    }
+
+    clearAllOrders() {
+        const finalStage = this.service.finalStage;
+        const stageId = this.service.currentStageId?.() ?? null;
+        const isFinal = Boolean(finalStage && stageId !== null && Number(stageId) === Number(finalStage.id));
+        const body = isFinal
+            ? _t("All visible orders will be marked as completed and cleared.")
+            : _t("All visible orders will advance to the next stage.");
+        this.dialog.add(ConfirmationDialog, {
+            title: _t("Clear All Orders"),
+            body,
+            confirmLabel: _t("Continue"),
+            cancelLabel: _t("Discard"),
+            confirm: async () => {
+                await this.service.clearAllOrders();
+            },
+            cancel: () => {},
+        });
     }
 }
 
@@ -303,7 +374,7 @@ export class Orderline extends Component {
     }
 }
 
-export class Order extends Component {
+export class Order extends Component { /* pdis */
     static template = "pos_preparation_display.Order";
     static components = { Orderline };
     props = useProps({ card: t.object() });
@@ -329,6 +400,10 @@ export class Order extends Component {
         return (this.card?.lines || []).filter((line) => !(line.cancelled > 0 && line.cancelled >= line.quantity));
     }
 
+    get isPending() {
+        return false;
+    }
+
     getLines() {
         return this.card?.lines || [];
     }
@@ -347,12 +422,49 @@ export class Order extends Component {
         );
     }
 
-    get isPending() {
-        return false;
+    get customerCount() {
+        const value = toNumberOrNull(this.order?.customer_count);
+        return value && value > 0 ? value : null;
     }
 
-    get customerCount() {
-        return toNumberOrNull(this.order?.customer_count);
+    get showStageBadge() {
+        return (this.service?.currentStageId?.() ?? null) === null && Boolean(this.stageLabel);
+    }
+
+    get customerNote() {
+        return this.order?.general_customer_note || "";
+    }
+
+    get internalNotes() {
+        const raw = this.order?.internal_note;
+        if (!raw) {
+            return [];
+        }
+        if (Array.isArray(raw)) {
+            return raw
+                .map((note) => ({ text: typeof note === "string" ? note : note?.text || "" }))
+                .filter((note) => note.text);
+        }
+        if (typeof raw === "object") {
+            return raw.text ? [{ text: String(raw.text) }] : [];
+        }
+        try {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) {
+                return parsed
+                    .map((note) => ({ text: typeof note === "string" ? note : note?.text || "" }))
+                    .filter((note) => note.text);
+            }
+            if (typeof parsed === "string") {
+                return parsed ? [{ text: parsed }] : [];
+            }
+            if (parsed && typeof parsed === "object" && parsed.text) {
+                return [{ text: String(parsed.text) }];
+            }
+        } catch (error) {
+            return [{ text: String(raw) }];
+        }
+        return [];
     }
 
     get table() {
@@ -437,7 +549,7 @@ export class Order extends Component {
     }
 
     tickLine(line) {
-        return this.service.tickLine(line);
+        return this.service.tickLine(line, this.card);
     }
 
     async advanceCard() {
@@ -464,7 +576,7 @@ function toNumberOrNull(value) {
     return Number.isNaN(parsed) ? null : parsed;
 }
 
-export class PrepDisplay extends Component {
+export class PrepDisplay extends Component { /* pdis */
     static template = "pos_preparation_display.PrepDisplay";
     static components = { Navbar, Stages, Sidebar, Order };
     props = useProps({});

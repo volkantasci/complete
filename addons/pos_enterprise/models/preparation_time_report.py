@@ -4,7 +4,7 @@ from odoo import fields, models
 from odoo.tools import SQL
 
 
-class PreparationTimeReport(models.Model):
+class PreparationTimeReport(models.Model):  # pdis
     _name = 'preparation.time.report'
     _description = 'Preparation Time Report'
     _auto = False
@@ -38,7 +38,7 @@ class PreparationTimeReport(models.Model):
         return SQL('(%s)', self._select(), to_flush=fields_to_flush)
 
     def _select(self):
-        user_tz = self.env.context.get('tz') or self.env.user.tz or 'UTC'
+        user_tz = self.env.context.get('tz') or self.env.user.tz or 'UTC'  # pdis
         return SQL(
             """
             SELECT

@@ -7,7 +7,7 @@ class PosConfig(models.Model):
     _inherit = 'pos.config'
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis
         parent = super()
         base = (
             parent._load_pos_preparation_data_fields()
@@ -19,7 +19,7 @@ class PosConfig(models.Model):
         ]
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         parent = super()
         if hasattr(parent, '_load_pos_preparation_data_domain'):
             return parent._load_pos_preparation_data_domain(data)

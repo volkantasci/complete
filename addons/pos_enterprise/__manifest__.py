@@ -8,7 +8,7 @@
     'license': 'AGPL-3',
     'author': 'Complete contributors',
     'website': 'https://github.com/volkantasci/complete',
-    'depends': ['web_enterprise', 'point_of_sale'],
+    'depends': ['web_enterprise', 'point_of_sale'],  # pdis
     'data': [
         'security/ir.access.csv',
         'data/prep_display_data.xml',
@@ -31,41 +31,41 @@
             'pos_enterprise/static/src/pos/burger_menu_patch.js',
             'pos_enterprise/static/src/pos/burger_menu_patch.xml',
         ],
-        'pos_preparation_display.assets': [
+        'pos_preparation_display.assets': [  # pdis
             ('include', 'point_of_sale.base_app'),
             ('include', 'web.icons_fonts'),
             'pos_enterprise/static/src/prep_display/**/*.js',
             'pos_enterprise/static/src/prep_display/**/*.xml',
             'pos_enterprise/static/src/prep_display/prep_display.scss',
         ],
-        'pos_preparation_display.assets_dark': [
-            ('include', 'pos_preparation_display.assets'),
+        'pos_preparation_display.assets_dark': [  # pdis
+            ('include', 'pos_preparation_display.assets'),  # pdis
             (
                 'before',
                 'web/static/src/scss/primary_variables.scss',
                 'web_enterprise/static/src/theme/roles_light.scss',
             ),
-            ('include', 'web.dark_mode_variables'),
-            'web_enterprise/static/src/**/*.dark.scss',
+            ('include', 'web.dark_mode_variables'),  # pdis
+            'web_enterprise/static/src/**/*.dark.scss',  # pdis
             'pos_enterprise/static/src/prep_display/**/*.dark.scss',
         ],
-        'point_of_sale.assets_pos_dark_styles': [
+        'point_of_sale.assets_pos_dark_styles': [  # pdis
             (
                 'before',
                 'web/static/src/scss/primary_variables.scss',
                 'web_enterprise/static/src/theme/roles_light.scss',
             ),
-            ('include', 'web.dark_mode_variables'),
-            'web_enterprise/static/src/**/*.dark.scss',
+            ('include', 'web.dark_mode_variables'),  # pdis
+            'web_enterprise/static/src/**/*.dark.scss',  # pdis
             'pos_enterprise/static/src/pos/**/*.dark.scss',
         ],
         'point_of_sale.assets_prod_dark': [
             ('include', 'point_of_sale.assets_prod'),
-            ('include', 'point_of_sale.assets_pos_dark_styles'),
+            ('include', 'point_of_sale.assets_pos_dark_styles'),  # pdis
         ],
         'point_of_sale.customer_display_assets_dark': [
             ('include', 'point_of_sale.customer_display_assets'),
-            ('include', 'point_of_sale.assets_pos_dark_styles'),
+            ('include', 'point_of_sale.assets_pos_dark_styles'),  # pdis
         ],
     },
     'auto_install': True,

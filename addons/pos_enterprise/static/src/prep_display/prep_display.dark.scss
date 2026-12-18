@@ -45,9 +45,32 @@
     border-color: #6c757d;
 }
 
-.o_pdis_card_header {
+.o_pdis_card_header:not([style*='background']) {
     background-color: #2c2d33;
     color: #f1f3f5;
+}
+
+.o_pdis_card_header[style*='background'] {
+    color: #1f2025;
+}
+
+.o_pdis_clear_filters,
+.o_pdis_clear_orders,
+.o_pdis_filter_total,
+.o_pdis_filter_count,
+.o_pdis_product_count {
+    color: #ced4da;
+}
+
+.o_pdis_order_customer_note {
+    background-color: #3d3520;
+    border-color: #b38f1f;
+    color: #ffe58a;
+}
+
+.o_pdis_order_internal_note {
+    background-color: #5a4420;
+    color: #ffd8a8;
 }
 
 .o_pdis_filter_title {

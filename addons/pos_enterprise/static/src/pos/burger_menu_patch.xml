@@ -1,16 +1,12 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space='preserve'>
-    <t t-name='pos_enterprise.BurgerMenuDarkMode' t-inherit='point_of_sale.BurgerMenuDialog' t-inherit-mode='extension'>
-        <xpath expr="//div[contains(@class, 'o_pos_burger_menu_buttons')]" position='inside'>
-            <t t-if='false'/>
-        </xpath>
-        <xpath expr="//div/div[@t-name='customer_display']" position='before'>
+    <t t-name='pos_enterprise.BurgerMenuDialog' t-inherit='point_of_sale.BurgerMenuDialog' t-inherit-mode='extension'>
+        <xpath expr="//div[hasclass('o_pos_burger_menu_buttons')]/t[@t-name='customer_display']" position='after'>
             <t t-call='point_of_sale.BurgerDialogMenuButton'
-               t-name='dark_mode_toggle'
-               dataIcon='this.themeToggleIcon'
-               onClick='() => this.toggleColorScheme()'
-               btnLabel='this.themeToggleLabel'/>
+               dataIcon="this.isDarkMode ? 'light_mode' : 'dark_mode'"
+               onClick='() => this.toggleDarkMode()'
+               btnLabel="this.isDarkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'"/>
         </xpath>
     </t>
 </templates>

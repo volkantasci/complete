@@ -8,7 +8,7 @@
             <list string='Preparation Stages' editable='bottom' default_order='sequence, id'>
                 <field name='sequence' widget='handle'/>
                 <field name='name'/>
-                <field name='color' widget='color_picker'/>
+                <field name='color' widget='color'/>
                 <field name='alert_timer'/>
                 <field name='prep_display_ids' widget='many2many_tags' optional='show'/>
             </list>
@@ -22,7 +22,7 @@
                 <sheet>
                     <group>
                         <field name='name'/>
-                        <field name='color'/>
+                        <field name='color' widget='color'/>
                         <field name='alert_timer'/>
                         <field name='sequence'/>
                         <field name='prep_display_ids' widget='many2many_tags'/>

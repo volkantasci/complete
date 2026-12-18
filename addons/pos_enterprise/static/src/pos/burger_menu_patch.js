@@ -20,4 +20,7 @@ patch(BurgerMenuDialog.prototype, {
         cookie.set("pos_color_scheme", next, { path: "/", sameSite: "Lax" });
         window.location.reload();
     },
+    toggleDarkMode() {
+        return this.toggleColorScheme();
+    },
 });

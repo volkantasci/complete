@@ -7,9 +7,9 @@ class PosCategory(models.Model):
     _inherit = 'pos.category'
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis
         return ['id', 'name', 'display_name', 'complete_name', 'color', 'sequence', 'parent_id']
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         return []

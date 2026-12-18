@@ -7,11 +7,11 @@ class IrUiView(models.Model):
     _inherit = 'ir.ui.view'
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis
         return ['id', 'key']
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         return [('key', 'in', ['point_of_sale.pos_order_change_receipt'])]
 
     @api.model

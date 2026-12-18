@@ -4,14 +4,14 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class PosPrepDisplay(models.Model):
+class PosPrepDisplay(models.Model):  # pdis
     _name = 'pos.prep.display'
     _description = 'Preparation Display'
     _inherit = ['pos.bus.mixin', 'pos.load.mixin']
 
     name = fields.Char(string='Display Name', required=True)
     company_id = fields.Many2one(
-        'res.company', string='Company', required=True,
+        'res.company', string='Company', required=True,  # pdis
         default=lambda self: self.env.company,
     )
     pos_config_ids = fields.Many2many(
@@ -45,8 +45,8 @@ class PosPrepDisplay(models.Model):
     )
     use_barcode = fields.Boolean(string='Use Barcode', default=False)
 
-    @api.constrains('clear_time_interval')
-    def _check_clear_time_interval_positive(self):
+    @api.constrains('clear_time_interval')  # pdis
+    def _check_clear_time_interval_positive(self):  # pdis
         for display in self:
             if display.clear_time_interval <= 0:
                 raise ValidationError(
@@ -93,7 +93,7 @@ class PosPrepDisplay(models.Model):
         return displays
 
     @api.depends('stage_ids', 'pos_config_ids.module_pos_restaurant')
-    def _compute_contains_bar_restaurant(self):
+    def _compute_contains_bar_restaurant(self):  # pdis
         for display in self:
             configs = display.pos_config_ids or self.env['pos.config'].search([])
             display.contains_bar_restaurant = any(
@@ -125,7 +125,7 @@ class PosPrepDisplay(models.Model):
             display.average_time = round(sum(totals) / len(totals)) if totals else 0
 
     @api.model
-    def _get_pos_config_ids(self):
+    def _get_pos_config_ids(self):  # pdis
         self.ensure_one()
         return self.pos_config_ids or self.env['pos.config'].search([])
 
@@ -160,7 +160,7 @@ class PosPrepDisplay(models.Model):
                     return True
         return False
 
-    def get_preparation_display_orders_domain(self):
+    def get_preparation_display_orders_domain(self):  # pdis
         self.ensure_one()
         stages = self.stage_ids.sorted(key=lambda stage: (stage.sequence, stage.id))
         return [
@@ -173,7 +173,7 @@ class PosPrepDisplay(models.Model):
             ('prep_order_id.pos_order_id.state', '!=', 'cancel'),
         ]
 
-    def get_preparation_display_orders(self):
+    def get_preparation_display_orders(self):  # pdis
         self.ensure_one()
         stages = self.stage_ids.sorted(key=lambda stage: (stage.sequence, stage.id))
         if not stages:
@@ -329,17 +329,17 @@ class PosPrepDisplay(models.Model):
             event_name, payload if payload is not None else {}, private=private
         )
 
-    def _send_orders_to_customer_display(self):
+    def _send_orders_to_customer_display(self):  # pdis
         return True
 
-    def _send_load_orders_message(self, sound=False, notification=None, orderId=None):
+    def _send_load_orders_message(self, sound=False, notification=None, orderId=None):  # pdis
         self.ensure_one()
         self._send_bus_message('LOAD_ORDERS', {
             'sound': bool(sound),
             'notification': notification,
             'orderId': orderId,
         })
-        self._send_orders_to_customer_display()
+        self._send_orders_to_customer_display()  # pdis
         return True
 
     def open_ui(self):
@@ -355,7 +355,7 @@ class PosPrepDisplay(models.Model):
         return {
             'type': 'ir.actions.act_window',
             'name': _('Reset Preparation Display'),
-            'res_model': 'pos.preparation.display.reset.wizard',
+            'res_model': 'pos.preparation.display.reset.wizard',  # pdis
             'view_mode': 'form',
             'target': 'new',
             'context': {
@@ -365,7 +365,7 @@ class PosPrepDisplay(models.Model):
         }
 
     @api.model
-    def pos_has_valid_product(self):
+    def pos_has_valid_product(self):  # pdis
         products = self.env['product.product'].sudo().search([
             ('available_in_pos', '=', True),
             ('lst_price', '>=', 0),
@@ -378,10 +378,10 @@ class PosPrepDisplay(models.Model):
 
     @api.model
     def _load_pos_data_fields(self, config):
-        return ['id', 'category_ids', 'write_date']
+        return ['id', 'category_ids', 'write_date']  # pdis
 
     @api.model
-    def _load_preparation_data_models(self):
+    def _load_preparation_data_models(self):  # pdis
         return [
             'pos.prep.display', 'pos.prep.stage', 'pos.config', 'pos.printer',
             'pos.category', 'pos.preset', 'resource.calendar.attendance',
@@ -393,7 +393,7 @@ class PosPrepDisplay(models.Model):
         ]
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         return []
 
     @api.model

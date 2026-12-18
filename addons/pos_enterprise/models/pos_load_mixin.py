@@ -12,7 +12,7 @@ class PosLoadMixin(models.AbstractModel):
     _inherit = 'pos.load.mixin'
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         return []
 
     @api.model
@@ -25,7 +25,7 @@ class PosLoadMixin(models.AbstractModel):
 
     @api.model
     def _load_pos_preparation_data_read(self, records, config=None):
-        fields = self._load_pos_preparation_data_fields()
+        fields = self._load_pos_preparation_data_fields()  # pdis
         if not fields:
             return []
         fields = list(fields)
@@ -34,14 +34,14 @@ class PosLoadMixin(models.AbstractModel):
         return records._filtered_access('read').read(fields, load=False) or []
 
     @api.model
-    def _load_prep_data_domain_and_dependencies(self, data):
+    def _load_prep_data_domain_and_dependencies(self, data):  # pdis
         adapted = {}
         for model_name, entry in data.items():
             if isinstance(entry, dict) and 'records' in entry:
                 adapted[model_name] = entry['records']
             else:
                 adapted[model_name] = entry
-        fields = self._load_pos_preparation_data_fields()
+        fields = self._load_pos_preparation_data_fields()  # pdis
         return {
             'domain': self._load_pos_preparation_data_domain(adapted),
             'dependencies': self._load_pos_preparation_data_dependencies(),
@@ -53,7 +53,7 @@ class PosLoadMixin(models.AbstractModel):
     def _load_prep_metadata(self, data, search_params=None):
         search_params = search_params or {}
         try:
-            result = self._load_prep_data_domain_and_dependencies(data)
+            result = self._load_prep_data_domain_and_dependencies(data)  # pdis
             domain = search_params.get('domain') or result['domain']
             data[self._name] = {
                 **result,

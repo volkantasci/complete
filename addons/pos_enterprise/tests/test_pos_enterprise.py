@@ -140,12 +140,12 @@ class TestPosEnterprise(TransactionCase, PosEnterpriseCaseMixin):
         order2 = self._create_order(tracking='PE-302')
         order2.lines[:1].sudo().write({'preparation_time': -1})
         rows = self.env['preparation.time.report'].search([('order_id', '=', order.id)])
-        self.assertEqual(len(rows), 1)
+        self.assertEqual(len(rows), 1)  # pdis
         self.assertEqual(rows.preparation_time, 120)
         valid_hours = tuple(f'{hour:02d}:00' for hour in range(24))
         self.assertIn(rows.order_hour, valid_hours)
         self.assertFalse(self.env['preparation.time.report'].search([('order_id', '=', order2.id)]))
-        prep_order = self.env['pos.prep.order'].create({'pos_order_id': order.id})
+        prep_order = self.env['pos.prep.order'].create({'pos_order_id': order.id})  # pdis
         self.env.cr.execute(
             "UPDATE pos_prep_order SET write_date = NOW() - INTERVAL '30 hours' WHERE id = %s",
             (prep_order.id,),
@@ -238,7 +238,7 @@ class TestPosEnterprise(TransactionCase, PosEnterpriseCaseMixin):
             'amount_tax': 0.0,
             'amount_return': 0.0,
         })
-        self.env['pos.order.line'].create({
+        self.env['pos.order.line'].create({  # pdis
             'order_id': order_b.id,
             'product_id': self.product.id,
             'qty': 1,

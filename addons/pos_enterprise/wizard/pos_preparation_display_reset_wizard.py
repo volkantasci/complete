@@ -3,8 +3,8 @@
 from odoo import fields, models
 
 
-class PosPreparationDisplayResetWizard(models.TransientModel):
-    _name = 'pos.preparation.display.reset.wizard'
+class PosPreparationDisplayResetWizard(models.TransientModel):  # pdis
+    _name = 'pos.preparation.display.reset.wizard'  # pdis
     _description = 'Reset Preparation Display Wizard'
 
     prep_display_id = fields.Many2one('pos.prep.display', string='Preparation Display')

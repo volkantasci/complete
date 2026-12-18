@@ -15,7 +15,7 @@ class PosPrepOrder(models.Model):
         return ['id', 'pos_order_id', 'completion_time', 'uuid', 'prep_line_ids']
 
     @api.model
-    def _clean_preparation_data(self):
+    def _clean_preparation_data(self):  # pdis
         limit = fields.Datetime.now() - timedelta(hours=24)
         old = self.sudo().search([('write_date', '<', limit)])
         if old:

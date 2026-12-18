@@ -29,8 +29,8 @@ export function formatDurationTime(value) {
     return parts.join(" ");
 }
 
-export class DurationField extends Component {
-    static template = "pos_enterprise.DurationField";
+export class DurationField extends Component { /* pdis */
+    static template = "pos_enterprise.DurationField"; /* pdis */
     props = useProps({ ...standardFieldProps });
 
     get value() {
@@ -42,11 +42,11 @@ export class DurationField extends Component {
     }
 }
 
-export const durationField = {
+export const durationField = { /* pdis */
     component: DurationField,
     displayName: "Duration",
     supportedTypes: ["integer", "float"],
 };
 
-registry.category("fields").add("duration_time", durationField);
+registry.category("fields").add("duration_time", durationField); /* pdis */
 registry.category("formatters").add("duration_time", (value) => formatDurationTime(value));

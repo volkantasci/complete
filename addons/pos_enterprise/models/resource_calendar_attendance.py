@@ -7,11 +7,11 @@ class ResourceCalendarAttendance(models.Model):
     _inherit = 'resource.calendar.attendance'
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis
         return ['id', 'dayofweek', 'hour_from', 'hour_to', 'day_period']
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         presets = data.get('pos.preset')
         if not presets:
             return []

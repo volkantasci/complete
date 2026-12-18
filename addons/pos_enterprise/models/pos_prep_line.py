@@ -47,12 +47,12 @@ class PosPrepLine(models.Model):
         'stage_id', 'todo', 'prep_order_id.pos_order_id',
         'prep_order_id.pos_order_id.config_id', 'product_id',
     )
-    def _compute_prep_display_ids(self):
+    def _compute_prep_display_ids(self):  # pdis
         for line in self:
             line.prep_display_ids = line._compute_displays_for_line()
 
     @api.depends('stage_id', 'prep_display_ids')
-    def _compute_stage_position(self):
+    def _compute_stage_position(self):  # pdis
         for line in self:
             stages = line._stage_candidates()
             line.is_first_stage = bool(stages) and line.stage_id == stages[0]
@@ -79,7 +79,7 @@ class PosPrepLine(models.Model):
         lines._set_preparation_stage()
         return lines
 
-    def _set_preparation_stage(self):
+    def _set_preparation_stage(self):  # pdis
         self._compute_prep_display_ids()
         for line in self:
             if line.combo_parent_id or not line.prep_order_id:
@@ -103,7 +103,7 @@ class PosPrepLine(models.Model):
                 line.sudo().write(vals)
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         prep_orders = data.get('pos.prep.order')
         if not prep_orders:
             return []

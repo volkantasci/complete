@@ -30,7 +30,7 @@
                     <i class='oi' data-icon='dock_to_right'/>
                 </button>
                 <button class='btn btn-light o_pdis_icon_btn' t-on-click='() => this.toggleTheme()' title='Toggle theme'>
-                    <i class='oi' data-icon='dark_mode'/>
+                    <i class='oi' t-att-data-icon="this.isDarkMode ? 'light_mode' : 'dark_mode'"/>
                 </button>
             </div>
             <div class='o_pdis_navbar_center'>
@@ -38,14 +38,21 @@
             </div>
             <div class='o_pdis_navbar_right d-none d-md-flex'>
                 <div class='o_pdis_navbar_actions' name='navbar_actions'>
-                    <button t-if='!this.isFinalStageSelected' class='btn btn-light o_pdis_navbar_btn' t-att-disabled='!this.canRecall' t-on-click='() => this.recall()' title='Recall'>
+                    <button t-if='this.showRecall' class='btn btn-light o_pdis_navbar_btn' t-att-disabled='!this.canRecall' t-on-click='() => this.recall()' title='Recall'>
                         <i class='oi me-1' data-icon='undo'/>
+                        <span>Recall</span>
                     </button>
-                    <button t-if='this.isFinalStageSelected' class='btn btn-danger o_pdis_navbar_btn' t-on-click='() => this.doneAll()' title='Done'>
-                        <i class='oi' data-icon='delete'/>
+                    <button t-if='this.isFinalStageSelected and !this.isDebugMode' class='btn btn-light o_pdis_navbar_btn' t-on-click='() => this.doneAll()' title='Done'>
+                        <i class='oi me-1' data-icon='delete'/>
+                        <span>Done</span>
+                    </button>
+                    <button t-if='this.isFinalStageSelected and this.isDebugMode' class='btn btn-danger o_pdis_navbar_btn' t-on-click='() => this.resetAll()' title='Done'>
+                        <i class='oi me-1' data-icon='delete'/>
+                        <span>Done</span>
                     </button>
                     <button class='btn btn-light o_pdis_navbar_btn' t-on-click='() => this.close()' title='Close'>
-                        <i class='oi' data-icon='logout'/>
+                        <i class='oi me-1' data-icon='logout'/>
+                        <span>Close</span>
                     </button>
                 </div>
             </div>
@@ -73,11 +80,14 @@
 
     <t t-name='pos_preparation_display.Sidebar'>
         <aside t-attf-class='o_pdis_sidebar {{ this.open ? "o_pdis_sidebar_open" : "" }}'>
-            <button class='btn btn-light o_pdis_sidebar_toggle' t-on-click='() => this.toggle()'>
-                <i class='oi' t-att-data-icon='this.open ? "close_small" : "menu"'/>
+            <button t-if='this.hasActiveFilters' class='btn btn-secondary o_pdis_clear_filters' t-on-click='() => this.clearFilters()'>
+                Clear All Filters
             </button>
             <SidebarContent/>
             <div class='o_pdis_sidebar_footer' name='sidebar_footer'>
+                <button t-if='this.showClearOrders' class='btn btn-secondary o_pdis_clear_orders' t-on-click='() => this.clearAllOrders()'>
+                    Clear All Orders
+                </button>
                 <div class='o_pdis_zoom_controls'>
                     <button class='btn btn-light' t-on-click='() => this.zoomOut()'>
                         <i class='oi' data-icon='zoom_out'/>
@@ -93,15 +103,23 @@
     <t t-name='pos_preparation_display.SidebarContent'>
         <div class='o_pdis_sidebar_body'>
             <div class='o_pdis_filter_group'>
-                <div class='o_pdis_filter_title'>Time</div>
+                <div class='o_pdis_filter_title'>
+                    <span>Time</span>
+                    <span class='o_pdis_filter_total' t-out='this.timeTotalCount'/>
+                </div>
                 <button t-foreach='this.timeOptions' t-as='option' t-key='option.key' t-attf-class='o_pdis_filter_item {{ this.timeFilter === option.key ? "o_pdis_filter_item_active" : "" }}' t-on-click='() => this.setTime(option.key)'>
-                    <t t-out='option.label'/>
+                    <span t-out='option.label'/>
+                    <span class='o_pdis_filter_count' t-out='option.count'/>
                 </button>
             </div>
             <div t-if='this.presets.length' class='o_pdis_filter_group'>
-                <div class='o_pdis_filter_title'>Preset</div>
+                <div class='o_pdis_filter_title'>
+                    <span>Preset</span>
+                    <span class='o_pdis_filter_total' t-out='this.presetTotalCount'/>
+                </div>
                 <button t-foreach='this.presets' t-as='preset' t-key='preset.id' t-attf-class='o_pdis_filter_item {{ this.isPresetSelected(preset) ? "o_pdis_filter_item_active" : "" }}' t-on-click='() => this.togglePreset(preset)'>
-                    <t t-out='preset.name'/>
+                    <span t-out='preset.name'/>
+                    <span class='o_pdis_filter_count' t-out='this.countPreset(preset)'/>
                 </button>
             </div>
             <div t-foreach='this.categories' t-as='category' t-key='category.id' class='o_pdis_filter_group'>
@@ -113,50 +131,57 @@
     <t t-name='pos_preparation_display.Category'>
         <div class='o_pdis_category'>
             <button t-attf-class='o_pdis_filter_item o_pdis_category_title {{ this.isSelected ? "o_pdis_filter_item_active" : "" }}' t-on-click='() => this.toggle()'>
-                <t t-out='this.category.name'/>
+                <span t-out='this.category.name'/>
+                <span class='o_pdis_filter_count' t-out='this.count'/>
             </button>
             <div class='o_pdis_product_list'>
                 <button t-foreach='this.products' t-as='product' t-key='product.id' t-attf-class='o_pdis_product_item {{ this.isProductSelected(product) ? "o_pdis_product_item_active" : "" }}' t-on-click='() => this.toggleProduct(product)'>
-                    <t t-out='product.name'/>
-                    <span class='o_pdis_product_count' t-out='this.productCount(product)'/>
+                    <span t-out='product.name'/>
+                    <span class='o_pdis_product_count'>
+                        <span t-attf-class='{{ this.productStats(product).cancelled > 0 ? "o_pdis_product_count_cancelled" : "" }}' t-out='this.productStats(product).quantity'/>
+                        <span t-if='this.productStats(product).cancelled > 0' class='o_pdis_product_count_remaining' t-out='" (" + this.productStats(product).remaining + ")"'/>
+                    </span>
                 </button>
             </div>
         </div>
     </t>
 
     <t t-name='pos_preparation_display.Order'>
-        <div t-attf-class='o_pdis_card {{ this.cardColor }}' t-att-style='this.isFinalStage ? "" : ""'>
+        <div t-attf-class='o_pdis_card {{ this.cardColor }}'>
             <div class='o_pdis_card_header' name='card_header' t-on-click='() => this.advanceCard()'>
                 <span class='o_pdis_order_label' t-out='this.headerLabel'/>
-                <span t-if='this.customerCount !== null' class='o_pdis_customer_count'>
+                <span t-if='this.customerCount' class='o_pdis_customer_count'>
                     <i class='oi' data-icon='group'/>
                     <t t-out='this.customerCount'/>
                 </span>
                 <span t-if='this.presetLabel' class='o_pdis_preset_badge' t-out='this.presetLabel'/>
             </div>
             <div class='o_pdis_card_badges' name='card_badges'>
-                <span t-if='this.stage' name='stage_badge' class='o_pdis_stage_badge' t-att-style='this.stageBadgeStyle' t-out='this.stageLabel'/>
+                <span t-if='this.showStageBadge' name='stage_badge' class='o_pdis_stage_badge' t-att-style='this.stageBadgeStyle' t-out='this.stageLabel'/>
                 <span t-if='this.presetTimeLabel' class='o_pdis_preset_time_badge' t-out='this.presetTimeLabel'/>
-                <span t-if='!this.isFinalStage' name='timer_badge' t-attf-class='o_pdis_timer_badge {{ this.isAlert ? "o_pdis_timer_badge_alert" : "" }}' t-out='this.displayDuration'/>
+                <span t-if='!this.isPending' name='timer_badge' t-attf-class='o_pdis_timer_badge {{ this.isAlert ? "o_pdis_timer_badge_alert" : "" }}' t-out='this.displayDuration'/>
             </div>
             <div class='o_pdis_card_body' name='card_body'>
                 <Orderline t-foreach='this.lines' t-as='line' t-key='line.id' line='line' onTick='() => this.tickLine(line)'/>
+                <div t-if='this.customerNote' class='o_pdis_order_customer_note' t-out='this.customerNote'/>
+                <div t-if='this.internalNotes.length' class='o_pdis_order_internal_notes'>
+                    <span t-foreach='this.internalNotes' t-as='note' t-key='note_index' class='o_pdis_order_internal_note' t-out='note.text'/>
+                </div>
             </div>
-            <div class='o_pdis_card_footer' name='card_footer'>
-                <t t-if='this.isFinalStage'>
-                    <div class='o_pdis_card_completion'>
-                        <span class='o_pdis_completion_time' t-out='this.displayDuration'/>
-                    </div>
-                    <div class='o_pdis_card_actions'>
-                        <button class='btn btn-light o_pdis_card_action' t-on-click='() => this.resetCard()'>
-                            <i class='oi me-1' data-icon='undo'/>
-                            Reset
-                        </button>
-                        <button class='btn btn-primary o_pdis_card_action' t-on-click='() => this.doneCard()'>
-                            Done
-                        </button>
-                    </div>
-                </t>
+            <div t-if='this.isFinalStage' class='o_pdis_card_footer' name='card_footer'>
+                <div class='o_pdis_card_completion'>
+                    <i class='oi me-1' data-icon='schedule'/>
+                    <span class='o_pdis_completion_time' t-out='this.displayDuration'/>
+                </div>
+                <div class='o_pdis_card_actions'>
+                    <button class='btn btn-light o_pdis_card_action' t-on-click='() => this.resetCard()'>
+                        <i class='oi me-1' data-icon='undo'/>
+                        Reset
+                    </button>
+                    <button class='btn btn-primary o_pdis_card_action' t-on-click='() => this.doneCard()'>
+                        Done
+                    </button>
+                </div>
             </div>
         </div>
     </t>

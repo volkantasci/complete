@@ -30,7 +30,7 @@ class PosOrder(models.Model):
             )
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis
         parent = super()
         base = (
             parent._load_pos_preparation_data_fields()
@@ -45,7 +45,7 @@ class PosOrder(models.Model):
         ]
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         parent = super()
         if hasattr(parent, '_load_pos_preparation_data_domain'):
             base = parent._load_pos_preparation_data_domain(data)
@@ -67,7 +67,7 @@ class PosOrder(models.Model):
                     order._send_order()
         return result
 
-    def _notify_prep_display_on_order_delete(self):
+    def _notify_prep_display_on_order_delete(self):  # pdis
         displays = self.env['pos.prep.display'].sudo().search([])
         for display in displays:
             if display._should_receive_order_notification(self):

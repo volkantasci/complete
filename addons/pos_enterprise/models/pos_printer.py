@@ -8,7 +8,7 @@ class PosPrinter(models.Model):
     _inherit = 'pos.printer'
 
     @api.constrains('use_type')
-    def _check_preparation_display_printer_type(self):
+    def _check_preparation_display_printer_type(self):  # pdis
         for printer in self:
             if printer.use_type == 'preparation':
                 continue
@@ -29,7 +29,7 @@ class PosPrinter(models.Model):
         ]
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         configs = data.get('pos.config')
         if not configs:
             return []

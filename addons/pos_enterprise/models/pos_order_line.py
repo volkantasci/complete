@@ -10,7 +10,7 @@ class PosOrderLine(models.Model):
     service_time = fields.Integer(string='Service Time', default=-1, readonly=True)
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis
         parent = super()
         base = (
             parent._load_pos_preparation_data_fields()

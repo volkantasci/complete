@@ -7,7 +7,7 @@ class PosPreset(models.Model):
     _inherit = 'pos.preset'
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis
         return [
             'id', 'name', 'color', 'use_timing', 'slots_per_interval',
             'interval_time', 'attendance_ids', 'resource_calendar_id',
@@ -15,7 +15,7 @@ class PosPreset(models.Model):
         ]
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         configs = data.get('pos.config')
         if not configs:
             return []

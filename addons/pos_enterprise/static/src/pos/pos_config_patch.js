@@ -15,7 +15,7 @@ patch(PosConfig.prototype, {
         }
         return set;
     },
-    get preparationDisplayCategories() {
+    get preparationDisplayCategories() { /* pdis */
         const set = new Set();
         for (const display of this.models["pos.prep.display"]?.getAll?.() || []) {
             for (const category of display.category_ids || []) {
@@ -31,7 +31,7 @@ patch(PosConfig.prototype, {
 
 patch(DataServiceOptions.prototype, {
     get dynamicModels() {
-        const models = super.dynamicModels;
+        const models = super.dynamicModels; /* pdis */
         const extra = ["pos.prep.order", "pos.prep.line"];
         return [...new Set([...models, ...extra])];
     },

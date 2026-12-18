@@ -44,6 +44,10 @@
                 <field name='average_time'/>
                 <field name='contains_bar_restaurant'/>
                 <templates>
+                    <t t-name='menu'>
+                        <a type='open' class='dropdown-item'>Configure</a>
+                        <a name='open_reset_wizard' type='object' class='dropdown-item' groups='base.group_no_one'>Reset all orders</a>
+                    </t>
                     <t t-name='card'>
                         <div class='o_kanban_card_content d-flex flex-column h-100 p-3'>
                             <div class='d-flex justify-content-between align-items-start mb-2'>
@@ -53,18 +57,13 @@
                                 <field name='stage_ids' widget='many2many_tags' class='text-muted'/>
                             </div>
                             <div class='d-flex align-items-center justify-content-between mt-auto gap-2'>
-                                <div name='card_left' class='d-flex flex-wrap gap-2'>
+                                <div name='card_left' class='d-flex flex-nowrap gap-2'>
                                     <button type='object' name='open_ui' class='btn btn-primary'>Preparation Screen</button>
                                 </div>
                                 <div class='d-flex flex-column text-end small text-muted'>
-                                    <div class='fw-semibold text-body'>In progress: <field name='order_count'/></div>
-                                    <div class='fw-semibold text-body'>Average time: <field name='average_time'/>'</div>
+                                    <div class='fw-semibold text-body text-nowrap'>In progress: <field name='order_count'/></div>
+                                    <div class='fw-semibold text-body text-nowrap'>Average time: <field name='average_time'/>'</div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class='o_kanban_card_manage_pane dropdown-menu' role='menu' groups='base.group_no_one'>
-                            <div class='o_kanban_card_manage_section'>
-                                <a class='dropdown-item' role='menuitem' name='open_reset_wizard' type='object'>Reset all orders</a>
                             </div>
                         </div>
                     </t>

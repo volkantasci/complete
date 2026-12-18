@@ -6,17 +6,43 @@ body {
     color: #e9ecef;
 }
 
+.pos {
+    background-color: #1e1f24;
+    color: #e9ecef;
+}
+
 .o_pos_primary_border,
 .pos .window,
 .pos .leftpane,
 .pos .rightpane,
+.pos .product-screen,
+.pos .pos-content,
 .pos .products-widget,
+.pos .product-list-container,
 .pos .order-info,
 .pos .payment-screen,
 .pos .product-list {
-    background-color: #2b2d34;
+    background-color: #262830;
     border-color: #3f424d;
     color: #e9ecef;
+}
+
+.pos .rightpane.bg-secondary,
+.pos .product-screen .bg-secondary,
+.pos .pos-content .bg-secondary {
+    --background-color: #262830 !important;
+    background-color: #262830 !important;
+    border-color: #3f424d;
+}
+
+.pos .pos-content.bg-100 {
+    --background-color: #1e1f24 !important;
+}
+
+.pos .rightpane .overflow-y-auto,
+.pos .rightpane > div,
+.pos .products-widget .overflow-y-auto {
+    background-color: #262830;
 }
 
 .pos .product,
@@ -33,13 +59,7 @@ body {
     color: #e9ecef;
 }
 
-.pos .btn-light {
-    background-color: #3f424d;
-    border-color: #4b4f5f;
-    color: #e9ecef;
-}
-
-.pos .btn-secondary {
+.pos :is(.btn-light, .btn-secondary):not(.mobile-scanner):not(.select-cashier):not(.login-overlay button) {
     background-color: #3f424d;
     border-color: #4b4f5f;
     color: #e9ecef;

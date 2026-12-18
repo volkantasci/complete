@@ -6,6 +6,7 @@ import { registry } from "@web/core/registry";
 import { session } from "@web/session";
 import { ORM } from "@web/core/orm_plugin";
 import { BusPlugin } from "@bus/services/bus_plugin";
+import { user } from "@web/core/user";
 
 export const PREP_EVENTS = {
     LOAD_ORDERS: "LOAD_ORDERS",
@@ -43,10 +44,10 @@ export class PrepDisplayService extends Plugin {
         this.display = session.preparation_display || { id: null, name: "", access_token: "" };
         this.data = signal({ stages: [], cards: [], categories: [], products: [], presets: [], configs: [] });
         this.currentStageId = signal(null);
-        this.sidebarOpen = signal(true);
+        this.sidebarOpen = signal(false);
         this.zoom = signal(1);
         this.recallStack = signal([]);
-        this.filters = signal({ time: "all", presetIds: [], categoryIds: [], productIds: [] });
+        this.filters = signal({ time: "now", presetIds: [], categoryIds: [], productIds: [] });
         this.loading = signal(false);
         this.lastNotification = signal(null);
         this.now = signal(Date.now());
@@ -54,6 +55,71 @@ export class PrepDisplayService extends Plugin {
         this._tick();
         this._subscribeBus();
         this._loadRecallStack();
+        this._restoreUiState();
+    }
+
+    _storageKey(suffix) {
+        const displayId = this.display?.id ?? 0;
+        const db = session?.db ?? "";
+        const userId = user?.userId ?? 0;
+        return `preparation_display_${displayId}.db_${db}.user_${userId}.${suffix}`;
+    }
+
+    _restoreUiState() {
+        try {
+            const rawFilters = window.localStorage.getItem(this._storageKey("filters"));
+            if (rawFilters) {
+                const parsed = JSON.parse(rawFilters);
+                const time = ["now", "today", "tomorrow", "next"].includes(parsed.time)
+                    ? parsed.time
+                    : "now";
+                this.filters.set({
+                    time,
+                    presetIds: Array.isArray(parsed.presetIds)
+                        ? parsed.presetIds.map(toNumber).filter((id) => id !== null)
+                        : [],
+                    categoryIds: Array.isArray(parsed.categoryIds)
+                        ? parsed.categoryIds.map(toNumber).filter((id) => id !== null)
+                        : [],
+                    productIds: Array.isArray(parsed.productIds)
+                        ? parsed.productIds.map(toNumber).filter((id) => id !== null)
+                        : [],
+                });
+            }
+            const rawZoom = window.localStorage.getItem(this._storageKey("zoom"));
+            if (rawZoom !== null && rawZoom !== "") {
+                const parsedZoom = Number(rawZoom);
+                if (Number.isFinite(parsedZoom)) {
+                    this.zoom.set(this._clampZoom(parsedZoom));
+                }
+            }
+        } catch (error) {
+            // Ignore storage errors
+        }
+    }
+
+    _saveFilters() {
+        try {
+            window.localStorage.setItem(
+                this._storageKey("filters"),
+                JSON.stringify(this.filters())
+            );
+        } catch (error) {
+            // Ignore storage errors
+        }
+    }
+
+    _saveZoom() {
+        try {
+            window.localStorage.setItem(this._storageKey("zoom"), String(this.zoom()));
+        } catch (error) {
+            // Ignore storage errors
+        }
+    }
+
+    _clampZoom(value) {
+        const snapped = Math.round(Number(value) / 0.25) * 0.25;
+        return Math.min(2, Math.max(0.5, snapped));
     }
 
     _tick() {
@@ -123,7 +189,7 @@ export class PrepDisplayService extends Plugin {
 
     _playChime() {
         try {
-            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext; /* pdis */
             if (!AudioContextClass) {
                 return;
             }
@@ -289,8 +355,19 @@ export class PrepDisplayService extends Plugin {
     }
 
     setZoom(value) {
-        const clamped = Math.min(1.5, Math.max(0.75, Math.round(value * 100) / 100));
+        const clamped = this._clampZoom(value);
         this.zoom.set(clamped);
+        this._saveZoom();
+    }
+
+    hasActiveFilters() {
+        const filters = this.filters();
+        return (
+            filters.time !== "now" ||
+            filters.presetIds.length > 0 ||
+            filters.categoryIds.length > 0 ||
+            filters.productIds.length > 0
+        );
     }
 
     getFilteredOrdersKey(order) {
@@ -318,17 +395,21 @@ export class PrepDisplayService extends Plugin {
             if (stageId !== null && card.stage_id !== stageId) {
                 return false;
             }
-            if (filters.time !== "all") {
-                const presetDate = card.order?.preset_time
-                    ? new Date(card.order.preset_time)
-                    : new Date(card.order?.date_order || card.lines[0]?.last_stage_change || Date.now());
-                if (filters.time === "today" && !(presetDate >= startOfToday && presetDate < startOfTomorrow)) {
+            const presetDate = card.order?.preset_time ? new Date(card.order.preset_time) : null;
+            if (filters.time === "today") {
+                if (presetDate && !(presetDate >= startOfToday && presetDate < startOfTomorrow)) {
                     return false;
                 }
-                if (filters.time === "tomorrow" && !(presetDate >= startOfTomorrow && presetDate < startOfNextDays)) {
+            } else if (filters.time === "tomorrow") {
+                if (!presetDate || !(presetDate >= startOfTomorrow && presetDate < startOfNextDays)) {
                     return false;
                 }
-                if (filters.time === "next" && !(presetDate >= startOfNextDays)) {
+            } else if (filters.time === "next") {
+                if (!presetDate || !(presetDate >= startOfNextDays)) {
+                    return false;
+                }
+            } else if (filters.time === "now") {
+                if (presetDate && presetDate >= startOfTomorrow) {
                     return false;
                 }
             }
@@ -358,6 +439,7 @@ export class PrepDisplayService extends Plugin {
 
     setTimeFilter(time) {
         this.filters.set({ ...this.filters(), time });
+        this._saveFilters();
     }
 
     togglePresetFilter(presetId) {
@@ -367,6 +449,7 @@ export class PrepDisplayService extends Plugin {
             ? filters.presetIds.filter((value) => value !== id)
             : [...filters.presetIds, id];
         this.filters.set({ ...filters, presetIds });
+        this._saveFilters();
     }
 
     toggleCategoryFilter(categoryId) {
@@ -376,6 +459,7 @@ export class PrepDisplayService extends Plugin {
             ? filters.categoryIds.filter((value) => value !== id)
             : [...filters.categoryIds, id];
         this.filters.set({ ...filters, categoryIds });
+        this._saveFilters();
     }
 
     toggleProductFilter(productId) {
@@ -385,18 +469,153 @@ export class PrepDisplayService extends Plugin {
             ? filters.productIds.filter((value) => value !== id)
             : [...filters.productIds, id];
         this.filters.set({ ...filters, productIds });
+        this._saveFilters();
     }
 
     clearFilters() {
-        this.filters.set({ time: "all", presetIds: [], categoryIds: [], productIds: [] });
+        this.filters.set({ time: "now", presetIds: [], categoryIds: [], productIds: [] });
+        this._saveFilters();
     }
 
-    async tickLine(line) {
+    getStageOrderCount() {
+        const stageId = this.currentStageId();
+        return this.cards.filter((card) => stageId === null || card.stage_id === stageId).length;
+    }
+
+    getPresetTotalCount() {
+        return this.getStageOrderCount();
+    }
+
+    getPresetCount(presetId) {
+        const target = toNumber(presetId);
+        const stageId = this.currentStageId();
+        return this.cards.filter(
+            (card) =>
+                (stageId === null || card.stage_id === stageId) &&
+                toNumber(card.order?.preset_id) === target
+        ).length;
+    }
+
+    getTimeCounts() {
+        const cards = this.cards;
+        const stageId = this.currentStageId();
+        const now = new Date(this.now());
+        const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const startOfTomorrow = new Date(startOfToday.getTime() + 86400000);
+        const startOfNextDays = new Date(startOfTomorrow.getTime() + 86400000);
+        const counts = { now: 0, today: 0, tomorrow: 0, next: 0 };
+        for (const card of cards) {
+            if (stageId !== null && card.stage_id !== stageId) {
+                continue;
+            }
+            const presetDate = card.order?.preset_time ? new Date(card.order.preset_time) : null;
+            if (presetDate) {
+                if (presetDate >= startOfToday && presetDate < startOfTomorrow) {
+                    counts.today += 1;
+                } else if (presetDate >= startOfTomorrow && presetDate < startOfNextDays) {
+                    counts.tomorrow += 1;
+                } else if (presetDate >= startOfNextDays) {
+                    counts.next += 1;
+                }
+                if (presetDate < startOfTomorrow) {
+                    counts.now += 1;
+                }
+            } else {
+                counts.today += 1;
+                counts.now += 1;
+            }
+        }
+        return counts;
+    }
+
+    _stageCardsForFilter(stageId) {
+        return this.cards.filter((card) => stageId === null || card.stage_id === stageId);
+    }
+
+    _categoryIdsOfProduct(product) {
+        return (product?.pos_categ_ids || []).map((id) => toNumber(id)).filter((id) => id !== null);
+    }
+
+    getCategoryProductStats(categoryId) {
+        const target = toNumber(categoryId);
+        const stageId = this.currentStageId();
+        const productMap = new Map();
+        for (const card of this._stageCardsForFilter(stageId)) {
+            for (const line of card.lines || []) {
+                if (line.cancelled > 0 && line.cancelled >= line.quantity) {
+                    continue;
+                }
+                const product = line.product;
+                if (!product || !this._categoryIdsOfProduct(product).includes(target)) {
+                    continue;
+                }
+                const key = line.product_id;
+                if (!productMap.has(key)) {
+                    productMap.set(key, {
+                        id: product.id,
+                        name: product.name || product.display_name || "",
+                        quantity: 0,
+                        cancelled: 0,
+                    });
+                }
+                const entry = productMap.get(key);
+                entry.quantity += Number(line.quantity || 0);
+                entry.cancelled += Number(line.cancelled || 0);
+            }
+        }
+        return Array.from(productMap.values()).map((entry) => ({
+            id: entry.id,
+            name: entry.name,
+            quantity: this._formatQuantity(entry.quantity),
+            cancelled: this._formatQuantity(entry.cancelled),
+            remaining: this._formatQuantity(entry.quantity - entry.cancelled),
+        }));
+    }
+
+    getCategoryCount(categoryId) {
+        const target = toNumber(categoryId);
+        const stageId = this.currentStageId();
+        let total = 0;
+        for (const card of this._stageCardsForFilter(stageId)) {
+            for (const line of card.lines || []) {
+                if (line.cancelled > 0 && line.cancelled >= line.quantity) {
+                    continue;
+                }
+                const product = line.product;
+                if (!product || !this._categoryIdsOfProduct(product).includes(target)) {
+                    continue;
+                }
+                total += Math.max(0, Number(line.quantity || 0) - Number(line.cancelled || 0));
+            }
+        }
+        return this._formatQuantity(total);
+    }
+
+    _formatQuantity(value) {
+        const rounded = Math.round(Number(value || 0) * 100) / 100;
+        return Number.isInteger(rounded) ? rounded : Number(rounded.toFixed(2));
+    }
+
+    async tickLine(line, card = null) {
         if (!line?.id) {
             return;
         }
         await this.orm.call("pos.prep.line", "change_state_status", [[{ id: line.id, todo: !line.todo }]]);
         await this.loadOrders();
+        if (card && line.todo) {
+            const currentCard = this.cards.find((entry) => entry.key === card.key);
+            const activeLines = (currentCard?.lines || []).filter(
+                (entry) => !(entry.cancelled > 0 && entry.cancelled >= entry.quantity)
+            );
+            if (
+                currentCard &&
+                activeLines.length > 0 &&
+                activeLines.every((entry) => entry.todo === false) &&
+                Number(currentCard.stage_id) !== Number(this.finalStage?.id)
+            ) {
+                await this.advanceCard(currentCard);
+            }
+        }
     }
 
     async advanceCard(card) {
@@ -441,6 +660,33 @@ export class PrepDisplayService extends Plugin {
             return;
         }
         await this.orm.call("pos.prep.line", "change_state_status", [payload]);
+        await this.loadOrders();
+    }
+
+    async clearAllOrders() {
+        const cards = this.getVisibleCards();
+        if (!cards.length) {
+            return;
+        }
+        if (Number(this.currentStageId()) === Number(this.finalStage?.id)) {
+            await this.doneAll();
+            return;
+        }
+        const lines = cards.flatMap((card) => card.lines || []);
+        const lineIds = lines.map((line) => line.id); /* pdis */
+        if (!lineIds.length) {
+            return;
+        }
+        await this.orm.call("pos.prep.line", "change_prep_line_stage", [
+            lineIds,
+            1,
+            this.display.id,
+        ]);
+        const stack = [
+            ...this.recallStack(),
+            { stageId: cards[0].stage_id, lineIds, at: Date.now() },
+        ].slice(-50);
+        this._saveRecallStack(stack);
         await this.loadOrders();
     }
 

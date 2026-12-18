@@ -21,9 +21,9 @@
         <field name='name'>preparation.time.report.graph</field>
         <field name='model'>preparation.time.report</field>
         <field name='arch' type='xml'>
-            <graph string='Preparation Time' type='bar' sample='1'>
-                <field name='pos_config_id' type='row'/>
-                <field name='order_hour' type='col'/>
+            <graph string='Preparation Time' type='bar' stacked='0' sample='1'>
+                <field name='order_hour' type='row'/>
+                <field name='pos_config_id' type='col'/>
                 <field name='avg_preparation_time' type='measure' widget='duration_time'/>
             </graph>
         </field>

@@ -3,7 +3,7 @@
 from odoo import api, fields, models
 
 
-class PosPrepStage(models.Model):
+class PosPrepStage(models.Model):  # pdis
     _name = 'pos.prep.stage'
     _description = 'Preparation Stage'
     _order = 'sequence, id'
@@ -19,7 +19,7 @@ class PosPrepStage(models.Model):
     )
 
     @api.model
-    def _load_pos_preparation_data_domain(self, data):
+    def _load_pos_preparation_data_domain(self, data):  # pdis
         displays = data.get('pos.prep.display')
         if not displays:
             return []

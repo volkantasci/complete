@@ -7,7 +7,7 @@ class PosEnterpriseCaseMixin:
     @classmethod
     def _setup_pos_enterprise(cls):
         cls.company = cls.env.company
-        cls.sale_journal = cls.env['account.journal'].create({
+        cls.sale_journal = cls.env['account.journal'].create({  # pdis
             'name': 'PE Sale Journal',
             'type': 'sale',
             'code': 'PESJ',
@@ -28,7 +28,7 @@ class PosEnterpriseCaseMixin:
         cls.pos_config = cls.env['pos.config'].create({
             'name': 'PE Counter',
             'company_id': cls.company.id,
-            'journal_id': cls.sale_journal.id,
+            'journal_id': cls.sale_journal.id,  # pdis
             'payment_method_ids': [Command.set(cls.cash_method.ids)],
             'module_pos_restaurant': False,
         })
@@ -50,7 +50,7 @@ class PosEnterpriseCaseMixin:
             'name': 'PE Completed', 'color': '#59C629', 'alert_timer': 0, 'sequence': 4,
         })
         cls.stages = cls.stage_todo | cls.stage_preparing | cls.stage_ready | cls.stage_done
-        cls.display = cls.env['pos.prep.display'].create({
+        cls.display = cls.env['pos.prep.display'].create({  # pdis
             'name': 'PE Main Display',
             'company_id': cls.company.id,
             'pos_config_ids': [Command.set(cls.pos_config.ids)],
@@ -77,7 +77,7 @@ class PosEnterpriseCaseMixin:
                 'order_id': order.id,
                 'product_id': cls.product.id,
                 'qty': 1,
-                'price_unit': cls.product.list_price,
+                'price_unit': cls.product.list_price,  # pdis
                 'price_subtotal': 12.0,
                 'price_subtotal_incl': 12.0,
             })

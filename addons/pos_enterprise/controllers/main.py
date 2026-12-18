@@ -4,7 +4,7 @@ from odoo import http
 from odoo.http import request
 
 
-class PosPreparationDisplayController(http.Controller):
+class PosPreparationDisplayController(http.Controller):  # pdis
     @http.route('/pos_preparation_display/web/', auth='user', type='http', website=True)
     def preparation_display_web(self, display_id=None, **kwargs):
         display = None
