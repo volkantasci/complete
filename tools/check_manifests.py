@@ -165,6 +165,13 @@ COMPATIBILITY_NAMES = frozenset({
     "mrp_subcontracting_account_enterprise",  # slice 034-wave-d6-mrp-mps-costing
     "mrp_workorder_hr_account",  # slice 034-wave-d6-mrp-mps-costing
     "stock_enterprise",  # slice 034-wave-d6-mrp-mps-costing
+    "pos_enterprise",  # slice 035-wave-d7-pos-displays
+    "pos_restaurant_preparation_display",  # slice 035-wave-d7-pos-displays
+    "pos_order_tracking_display",  # slice 035-wave-d7-pos-displays
+    "pos_self_order_preparation_display",  # slice 035-wave-d7-pos-displays
+    "pos_online_payment_self_order_preparation_display",  # slice 035-wave-d7-pos-displays
+    "pos_enterprise_sms_whatsapp",  # slice 035-wave-d7-pos-displays
+    "pos_settle_due",  # slice 035-wave-d7-pos-displays
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
