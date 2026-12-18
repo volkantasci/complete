@@ -1,0 +1,25 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="pos_settle_due.PaymentScreenButtons" t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('partner-button')]" position="attributes">
+            <attribute name="t-att-class">{ 'highlight text-action': this.currentOrder.getPartner() and !this.currentOrder.getPartner().overDue }</attribute>
+            <attribute name="t-attf-class">{{ this.currentOrder.getPartner() and this.currentOrder.getPartner().overDue ? 'btn-warning' : (this.currentOrder.isCustomerRequired ? 'btn-primary' : 'btn-secondary') }}</attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('partner-button')]" position="inside">
+            <i t-if="this.currentOrder.getPartner() and this.currentOrder.getPartner().overDue" class="oi ms-2 pos-settle-due-warning-icon" data-icon="warning" title="Credit limit reached"/>
+        </xpath>
+        <xpath expr="//button[hasclass('js_invoice')]" position="attributes">
+            <attribute name="t-att-disabled">this.isForcedToInvoice or this.currentOrder?.refunded_order_id?.isToInvoice()</attribute>
+        </xpath>
+    </t>
+    <t t-name="pos_settle_due.PaymentScreenValidate" t-inherit="point_of_sale.PaymentScreenValidate" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('validation-button')]" position="attributes">
+            <attribute name="t-att-disabled">this.pos.accessRight.disableValidateOrder or this.isZeroDeposit</attribute>
+            <attribute name="t-attf-class">
+                {{ this.ui.isSmall ? 'btn-switchpane flex-fill' : 'button next w-50' }}
+                {{ this.currentOrder.canBeValidated() and !this.currentOrder.isRefundInProcess() and !this.isZeroDeposit ? 'highlight' : 'disabled' }}
+            </attribute>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="due_account_move_list_view" model="ir.ui.view">
+        <field name="name">account.move.due.list</field>
+        <field name="model">account.move</field>
+        <field name="type">list</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" string="Invoices">
+                <field name="currency_id" column_invisible="1"/>
+                <field name="name"/>
+                <field name="invoice_date"/>
+                <field name="invoice_date_due" widget="relative_date"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="amount_residual" string="Due" sum="Total Due"/>
+                <field name="payment_state" widget="badge" decoration-danger="payment_state == 'not_paid'" decoration-warning="payment_state == 'partial'" decoration-success="payment_state == 'paid'"/>
+            </list>
+        </field>
+    </record>
+</odoo>

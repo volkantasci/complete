@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="pos_settle_due.SelectPartnerButton" t-inherit="point_of_sale.SelectPartnerButton" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('set-partner')]" position="attributes">
+            <attribute name="t-attf-class">
+                {{ this.props.partner and this.props.partner.overDue ? 'btn-warning' : (this.ui.isSmall and this.props.partner ? 'btn-outline-secondary active text-action' : 'btn-secondary') }}
+                {{ !this.ui.isSmall and 'text-truncate' }}
+            </attribute>
+        </xpath>
+        <xpath expr="//button[hasclass('set-partner')]" position="inside">
+            <i t-if="this.props.partner and this.props.partner.overDue" class="oi ms-1 pos-settle-due-warning-icon" data-icon="warning" title="Credit limit reached"/>
+        </xpath>
+    </t>
+</templates>

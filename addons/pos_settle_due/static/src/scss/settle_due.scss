@@ -1,0 +1,32 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.pos-settle-due-balances {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    font-size: 0.85rem;
+
+    .pos-settle-due-balance {
+        white-space: nowrap;
+    }
+}
+
+.pos-settle-due-credit-alert {
+    margin: 0;
+    border-radius: 0;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.pos-settle-due-warning-icon {
+    color: inherit;
+}
+
+.pos-settle-due-deposit-mode {
+    .payment-screen-status {
+        display: none !important;
+    }
+}

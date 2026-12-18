@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="pos_settle_due.PartnerList" t-inherit="point_of_sale.PartnerList" t-inherit-mode="extension">
+        <xpath expr="//Dialog/t[@t-set-slot='header']" position="after">
+            <div t-if="this.hasOverduePartner" class="alert alert-warning pos-settle-due-credit-alert" role="alert">
+                <i class="oi pos-settle-due-warning-icon" data-icon="warning"/>
+                <span>Credit limit reached!</span>
+            </div>
+        </xpath>
+    </t>
+</templates>

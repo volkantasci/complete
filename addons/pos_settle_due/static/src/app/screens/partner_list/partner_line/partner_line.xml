@@ -1,0 +1,52 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="pos_settle_due.PartnerLine" t-inherit="point_of_sale.PartnerLine" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('partner-line-balance-mobile')]" position="inside">
+            <div t-if="this.props.partner.totalDue > 0" class="pos-settle-due-balance pos-settle-due-balance-due">
+                <span>Total due: </span>
+                <span t-out="this.pos.formatCurrency(this.props.partner.totalDue)"/>
+            </div>
+            <div t-elif="this.props.partner.totalDue &lt; 0" class="pos-settle-due-balance pos-settle-due-balance-deposited">
+                <span>Deposited: </span>
+                <span t-out="this.pos.formatCurrency(-this.props.partner.totalDue)"/>
+            </div>
+            <div t-if="this.props.partner.useLimit and this.props.partner.overDue" class="pos-settle-due-balance pos-settle-due-balance-limit">
+                <span>Credit limit: </span>
+                <span t-out="this.pos.formatCurrency(this.props.partner.creditLimit)"/>
+            </div>
+        </xpath>
+        <xpath expr="//td[hasclass('partner-line-balance')]" position="inside">
+            <div class="pos-settle-due-balances">
+                <div t-if="this.props.partner.totalDue > 0" class="pos-settle-due-balance pos-settle-due-balance-due">
+                    <span>Total due: </span>
+                    <span t-out="this.pos.formatCurrency(this.props.partner.totalDue)"/>
+                </div>
+                <div t-elif="this.props.partner.totalDue &lt; 0" class="pos-settle-due-balance pos-settle-due-balance-deposited">
+                    <span>Deposited: </span>
+                    <span t-out="this.pos.formatCurrency(-this.props.partner.totalDue)"/>
+                </div>
+                <div t-if="this.props.partner.useLimit and this.props.partner.overDue" class="pos-settle-due-balance pos-settle-due-balance-limit">
+                    <span>Credit limit: </span>
+                    <span t-out="this.pos.formatCurrency(this.props.partner.creditLimit)"/>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('partner-info')]//Dropdown/t[@t-set-slot='content']" position="inside">
+            <DropdownItem t-if="this.canSettleInvoices" onSelected="() => this.settleInvoices()">
+                Settle invoices
+            </DropdownItem>
+            <DropdownItem t-if="this.canDepositMoney" onSelected="() => this.depositMoney()">
+                Deposit money
+            </DropdownItem>
+        </xpath>
+        <xpath expr="//tr[hasclass('partner-line')]//Dropdown/t[@t-set-slot='content']" position="inside">
+            <DropdownItem t-if="this.canSettleInvoices" onSelected="() => this.settleInvoices()">
+                Settle invoices
+            </DropdownItem>
+            <DropdownItem t-if="this.canDepositMoney" onSelected="() => this.depositMoney()">
+                Deposit money
+            </DropdownItem>
+        </xpath>
+    </t>
+</templates>
