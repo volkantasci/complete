@@ -19,5 +19,5 @@ dates:
   implemented: "2026-12-17"
   verified: "2026-12-17"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D6 034-wave-d6-mrp-mps-costing Q1-Q3 & Step 7 merge/push sign-off)"
+  - "owner: APPROVED (2026-12-18 UTC; Q1 6 COMPATIBILITY_NAMES, Q2 stock_enterprise WhatsApp confirmation guard, Q3 defer stock_accountant/mrp_accountant/project_mrp_workorder_account, Step 7 merge & push approved)"
   - "verifier: PASS (12f8487f-b280-409b-913e-5520a529a4fa @ complete-specs 5750058, 2026-12-17; 16/16 scenarios, 23/23 screens, 6/6 overlap PASS)"
