@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='view_pos_enterprise_printer_form'>
+        <field name='name'>pos.printer.form.preparation.display</field>
+        <field name='model'>pos.printer</field>
+        <field ref='point_of_sale.view_pos_printer_form' name='inherit_id'/>
+        <field name='arch' type='xml'>
+            <xpath expr="//field[@name='use_type']" position='attributes'>
+                <attribute name='readonly'>context.get('allow_only_preparation')</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

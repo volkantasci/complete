@@ -1,0 +1,54 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_pdis_body,
+.o_pdis_app {
+    background-color: #41434b;
+    color: #f1f3f5;
+}
+
+.o_pdis_navbar,
+.o_pdis_sidebar {
+    background-color: #2c2d33;
+    border-color: #1f2025;
+    color: #f1f3f5;
+}
+
+.o_pdis_card {
+    background-color: #3e3f48;
+    border-color: #4b4f5f;
+    color: #f1f3f5;
+}
+
+.o_pdis_card_body {
+    background-color: #3e3f48;
+}
+
+.o_pdis_filter_item_active,
+.o_pdis_stage_tab_active {
+    background-color: #4b4f5f;
+    color: #ffffff;
+    border-color: #6c757d;
+}
+
+.o_pdis_timer_badge_alert {
+    background-color: #de5050;
+    color: #ffffff;
+}
+
+.o_pdis_stage_tab,
+.o_pdis_sidebar,
+.o_pdis_navbar .btn-light,
+.o_pdis_card_action.btn-light {
+    background-color: transparent;
+    color: #e9ecef;
+    border-color: #6c757d;
+}
+
+.o_pdis_card_header {
+    color: #f1f3f5;
+}
+
+.o_pdis_filter_title {
+    color: #adb5bd;
+}

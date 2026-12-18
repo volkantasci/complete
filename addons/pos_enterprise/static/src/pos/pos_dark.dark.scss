@@ -1,0 +1,46 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+body {
+    background-color: #1e1f24;
+    color: #e9ecef;
+}
+
+.o_pos_primary_border,
+.pos .window,
+.pos .leftpane,
+.pos .rightpane,
+.pos .products-widget,
+.pos .order-info,
+.pos .payment-screen,
+.pos .product-list {
+    background-color: #2b2d34;
+    border-color: #3f424d;
+    color: #e9ecef;
+}
+
+.pos .product,
+.pos .orderline,
+.pos .paymentline,
+.pos .control-button,
+.pos .pads .button,
+.pos .keyboard .key,
+.pos .popup,
+.pos .modal-content,
+.pos .dialog {
+    background-color: #2b2d34;
+    border-color: #3f424d;
+    color: #e9ecef;
+}
+
+.pos .btn-light {
+    background-color: #3f424d;
+    border-color: #4b4f5f;
+    color: #e9ecef;
+}
+
+.pos .btn-secondary {
+    background-color: #3f424d;
+    border-color: #4b4f5f;
+    color: #e9ecef;
+}

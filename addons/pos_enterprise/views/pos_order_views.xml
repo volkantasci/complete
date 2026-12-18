@@ -1,0 +1,26 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='view_pos_pos_form'>
+        <field name='name'>pos.order.form.preparation.time</field>
+        <field name='model'>pos.order</field>
+        <field ref='point_of_sale.view_pos_pos_form' name='inherit_id'/>
+        <field name='arch' type='xml'>
+            <xpath expr="//field[@name='lines']//list/field[@name='price_subtotal_incl']" position='after'>
+                <field name='preparation_time' optional='show' widget='duration_time'/>
+                <field name='service_time' optional='show' widget='duration_time'/>
+            </xpath>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='view_pos_order_tree'>
+        <field name='name'>pos.order.list.preparation.time</field>
+        <field name='model'>pos.order</field>
+        <field ref='point_of_sale.view_pos_order_tree' name='inherit_id'/>
+        <field name='arch' type='xml'>
+            <xpath expr="//list/field[@name='is_edited']" position='after'>
+                <field name='avg_preparation_time' optional='hide' widget='duration_time'/>
+                <field name='avg_service_time' optional='hide' widget='duration_time'/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

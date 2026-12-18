@@ -1,0 +1,80 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='preparation_time_report_search'>
+        <field name='name'>preparation.time.report.search</field>
+        <field name='model'>preparation.time.report</field>
+        <field name='arch' type='xml'>
+            <search string='Preparation Time'>
+                <field name='order_id'/>
+                <field name='pos_config_id'/>
+                <field name='product_id'/>
+                <filter name='last_30_days' string='Last 30 Days' domain="[('create_date', '>=', (context_today() - relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name='group_config' string='Point of Sale' context="{'group_by': 'pos_config_id'}"/>
+                <filter name='group_hour' string='Order Hour' context="{'group_by': 'order_hour'}"/>
+                <filter name='group_product' string='Product' context="{'group_by': 'product_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='preparation_time_report_graph'>
+        <field name='name'>preparation.time.report.graph</field>
+        <field name='model'>preparation.time.report</field>
+        <field name='arch' type='xml'>
+            <graph string='Preparation Time' type='bar' sample='1'>
+                <field name='pos_config_id' type='row'/>
+                <field name='order_hour' type='col'/>
+                <field name='avg_preparation_time' type='measure' widget='duration_time'/>
+            </graph>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='preparation_time_report_view_list'>
+        <field name='name'>preparation.time.report.list</field>
+        <field name='model'>preparation.time.report</field>
+        <field name='arch' type='xml'>
+            <list string='Preparation Times' create='0' edit='0'>
+                <field name='create_date'/>
+                <field name='order_hour'/>
+                <field name='pos_config_id'/>
+                <field name='product_id'/>
+                <field name='order_id'/>
+                <field name='qty'/>
+                <field name='preparation_time' widget='duration_time'/>
+            </list>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='preparation_time_report_view_form'>
+        <field name='name'>preparation.time.report.form</field>
+        <field name='model'>preparation.time.report</field>
+        <field name='arch' type='xml'>
+            <form string='Preparation Time' create='0' edit='0'>
+                <sheet>
+                    <group>
+                        <field name='create_date'/>
+                        <field name='order_hour'/>
+                        <field name='pos_config_id'/>
+                        <field name='product_id'/>
+                        <field name='order_id'/>
+                        <field name='qty'/>
+                        <field name='preparation_time' widget='duration_time'/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model='ir.actions.act_window' id='pos_preparation_time_report_action'>
+        <field name='name'>Preparation Time</field>
+        <field name='res_model'>preparation.time.report</field>
+        <field name='view_mode'>graph,list,form</field>
+        <field ref='preparation_time_report_search' name='search_view_id'/>
+        <field name='domain'>[('company_id', 'in', allowed_company_ids)]</field>
+        <field name='context'>{'search_default_last_30_days': 1, 'search_default_group_config': 1, 'search_default_group_hour': 1}</field>
+    </record>
+    <record model='ir.ui.menu' id='menu_report_preparation_time'>
+        <field name='name'>Preparation Time</field>
+        <field ref='point_of_sale.menu_point_rep' name='parent_id'/>
+        <field ref='pos_preparation_time_report_action' name='action'/>
+        <field name='sequence'>6</field>
+        <field name='group_ids' eval="[Command.link(ref('point_of_sale.group_pos_user')), Command.link(ref('point_of_sale.group_pos_manager'))]"/>
+    </record>
+</odoo>

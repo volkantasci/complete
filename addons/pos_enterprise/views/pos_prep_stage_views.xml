@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='pos_prep_stage_view_tree'>
+        <field name='name'>pos.prep.stage.list</field>
+        <field name='model'>pos.prep.stage</field>
+        <field name='arch' type='xml'>
+            <list string='Preparation Stages' editable='bottom' default_order='sequence, id'>
+                <field name='sequence' widget='handle'/>
+                <field name='name'/>
+                <field name='color' widget='color_picker'/>
+                <field name='alert_timer'/>
+                <field name='prep_display_ids' widget='many2many_tags' optional='show'/>
+            </list>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='pos_prep_stage_view_form'>
+        <field name='name'>pos.prep.stage.form</field>
+        <field name='model'>pos.prep.stage</field>
+        <field name='arch' type='xml'>
+            <form string='Preparation Stage'>
+                <sheet>
+                    <group>
+                        <field name='name'/>
+                        <field name='color'/>
+                        <field name='alert_timer'/>
+                        <field name='sequence'/>
+                        <field name='prep_display_ids' widget='many2many_tags'/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model='ir.actions.act_window' id='action_pos_prep_stage_view_tree'>
+        <field name='name'>Preparation Stages</field>
+        <field name='res_model'>pos.prep.stage</field>
+        <field name='view_mode'>list,form</field>
+    </record>
+    <record model='ir.ui.menu' id='menu_pos_prep_stage'>
+        <field name='name'>Preparation Stages</field>
+        <field ref='point_of_sale.menu_point_config_product' name='parent_id'/>
+        <field ref='action_pos_prep_stage_view_tree' name='action'/>
+        <field name='sequence'>12</field>
+        <field name='group_ids' eval="[Command.link(ref('point_of_sale.group_pos_manager'))]"/>
+    </record>
+</odoo>

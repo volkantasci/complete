@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id='prep_display_index' name='Preparation Display'>&lt;!DOCTYPE html&gt;
+        <html>
+            <head>
+                <title t-out='display.name'>Preparation Display</title>
+                <meta name='darkreader-lock'/>
+                <meta name='viewport' content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no'/>
+                <link rel='icon' href='/point_of_sale/static/src/img/favicon.ico' type='image/x-icon'/>
+                <script type='text/javascript'>
+                    var odoo = <t t-out="json.dumps({
+                        'csrf_token': request.csrf_token(None),
+                        '__session_info__': session_info_json,
+                        'debug': debug or '',
+                    })"/>;
+                </script>
+                <t t-if="theme == 'dark'">
+                    <t t-call-assets='pos_preparation_display.assets_dark'/>
+                </t>
+                <t t-else=''>
+                    <t t-call-assets='pos_preparation_display.assets'/>
+                </t>
+            </head>
+            <body class='o_pdis_body'>
+                <div id='pos_preparation_display_root'/>
+            </body>
+        </html>
+    </template>
+</odoo>

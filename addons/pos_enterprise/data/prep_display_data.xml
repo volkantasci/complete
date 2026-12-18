@@ -1,0 +1,39 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate='1'>
+        <record model='pos.prep.stage' id='stage_to_prepare'>
+            <field name='name'>To Prepare</field>
+            <field name='sequence'>1</field>
+            <field name='color'>#C8C9CB</field>
+            <field name='alert_timer'>10</field>
+        </record>
+        <record model='pos.prep.stage' id='stage_preparing'>
+            <field name='name'>Preparing</field>
+            <field name='sequence'>2</field>
+            <field name='color'>#F0A030</field>
+            <field name='alert_timer'>7</field>
+        </record>
+        <record model='pos.prep.stage' id='stage_ready'>
+            <field name='name'>Ready</field>
+            <field name='sequence'>3</field>
+            <field name='color'>#5B9BD5</field>
+            <field name='alert_timer'>5</field>
+        </record>
+        <record model='pos.prep.stage' id='stage_completed'>
+            <field name='name'>Completed</field>
+            <field name='sequence'>4</field>
+            <field name='color'>#59C629</field>
+            <field name='alert_timer'>0</field>
+        </record>
+        <record model='ir.cron' id='preparation_display_delete_cron'>
+            <field name='name'>POS Preparation Display: Clean old orders</field>
+            <field ref='model_pos_prep_order' name='model_id'/>
+            <field name='state' eval="'code'"/>
+            <field name='code' eval="'model._clean_preparation_data()'"/>
+            <field name='interval_number' eval='1'/>
+            <field name='interval_type' eval="'days'"/>
+            <field name='active' eval='True'/>
+        </record>
+    </data>
+</odoo>

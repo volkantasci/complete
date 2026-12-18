@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space='preserve'>
+    <t t-name='pos_enterprise.DurationField'>
+        <span class='o_field_duration_time' t-out='this.formatted'/>
+    </t>
+</templates>

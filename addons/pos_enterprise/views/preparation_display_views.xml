@@ -1,0 +1,131 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='preparation_display_view_search'>
+        <field name='name'>pos.prep.display.search</field>
+        <field name='model'>pos.prep.display</field>
+        <field name='arch' type='xml'>
+            <search string='Preparation Display'>
+                <field name='name'/>
+                <field name='pos_config_ids'/>
+                <field name='category_ids'/>
+                <field name='stage_ids'/>
+                <filter name='restaurant' string='Bar / Restaurant' domain="[('contains_bar_restaurant', '=', True)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record model='ir.actions.act_window' id='action_preparation_display'>
+        <field name='name'>Preparation Display</field>
+        <field name='res_model'>pos.prep.display</field>
+        <field name='view_mode'>kanban,list,form</field>
+        <field ref='preparation_display_view_search' name='search_view_id'/>
+    </record>
+    <record model='ir.actions.act_window' id='action_preparation_display_bar_restaurant_filter'>
+        <field name='name'>Preparation Display</field>
+        <field name='res_model'>pos.prep.display</field>
+        <field name='view_mode'>kanban,list,form</field>
+        <field name='domain'>[('contains_bar_restaurant', '=', True)]</field>
+        <field ref='preparation_display_view_search' name='search_view_id'/>
+    </record>
+    <record model='ir.actions.act_url' id='action_preparation_display_bar_restaurant_url'>
+        <field name='name'>Kitchen Display</field>
+        <field name='url'>/odoo/action-pos_enterprise.action_preparation_display_bar_restaurant_filter</field>
+        <field name='target'>self</field>
+    </record>
+    <record model='ir.ui.view' id='preparation_display_view_kanban'>
+        <field name='name'>pos.prep.display.kanban</field>
+        <field name='model'>pos.prep.display</field>
+        <field name='arch' type='xml'>
+            <kanban class='o_pdis_kanban' sample='1'>
+                <field name='name'/>
+                <field name='stage_ids'/>
+                <field name='order_count'/>
+                <field name='average_time'/>
+                <field name='contains_bar_restaurant'/>
+                <templates>
+                    <t t-name='card'>
+                        <div class='o_kanban_card_content d-flex flex-column h-100 p-3'>
+                            <div class='d-flex justify-content-between align-items-start mb-2'>
+                                <div class='fw-bold fs-5 text-truncate'><field name='name'/></div>
+                            </div>
+                            <div class='d-flex flex-wrap gap-1 mb-3'>
+                                <field name='stage_ids' widget='many2many_tags' class='text-muted'/>
+                            </div>
+                            <div class='d-flex align-items-center justify-content-between mt-auto gap-2'>
+                                <div name='card_left' class='d-flex flex-wrap gap-2'>
+                                    <button type='object' name='open_ui' class='btn btn-primary'>Preparation Screen</button>
+                                </div>
+                                <div class='d-flex flex-column text-end small text-muted'>
+                                    <div class='fw-semibold text-body'>In progress: <field name='order_count'/></div>
+                                    <div class='fw-semibold text-body'>Average time: <field name='average_time'/>'</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class='o_kanban_card_manage_pane dropdown-menu' role='menu' groups='base.group_no_one'>
+                            <div class='o_kanban_card_manage_section'>
+                                <a class='dropdown-item' role='menuitem' name='open_reset_wizard' type='object'>Reset all orders</a>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='preparation_display_view_tree'>
+        <field name='name'>pos.prep.display.list</field>
+        <field name='model'>pos.prep.display</field>
+        <field name='arch' type='xml'>
+            <list string='Preparation Displays'>
+                <field name='name'/>
+                <field name='pos_config_ids' widget='many2many_tags'/>
+                <field name='category_ids' widget='many2many_tags'/>
+                <field name='stage_ids' widget='many2many_tags'/>
+                <field name='order_count'/>
+                <field name='average_time'/>
+            </list>
+        </field>
+    </record>
+    <record model='ir.ui.view' id='preparation_display_view_form'>
+        <field name='name'>pos.prep.display.form</field>
+        <field name='model'>pos.prep.display</field>
+        <field name='arch' type='xml'>
+            <form string='Preparation Display'>
+                <header/>
+                <sheet>
+                    <h1 class='oe_title'><field name='name' placeholder='Display name'/></h1>
+                    <group>
+                        <group>
+                            <field name='pos_config_ids' widget='many2many_tags'/>
+                            <field name='category_ids' widget='many2many_tags'/>
+                            <field name='stage_ids' widget='many2many_tags'/>
+                        </group>
+                        <group>
+                            <field name='auto_clear'/>
+                            <field name='clear_time_interval' invisible='not auto_clear'/>
+                            <field name='printer_ids' widget='many2many_tags'/>
+                            <field name='auto_print_stage_id' invisible='not printer_ids'/>
+                            <field name='use_barcode' invisible='not printer_ids'/>
+                        </group>
+                    </group>
+                    <notebook/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model='ir.ui.menu' id='menu_pos_preparation_display'>
+        <field name='name'>Preparation Displays</field>
+        <field ref='point_of_sale.menu_point_of_sale' name='parent_id'/>
+        <field ref='action_preparation_display' name='action'/>
+        <field name='sequence'>99</field>
+        <field name='group_ids' eval="[Command.link(ref('point_of_sale.group_pos_user')), Command.link(ref('point_of_sale.group_pos_manager'))]"/>
+    </record>
+    <record model='ir.ui.menu' id='menu_point_kitchen_display_root'>
+        <field name='name'>Kitchen Display</field>
+        <field ref='point_of_sale.menu_point_root' name='parent_id'/>
+        <field ref='action_preparation_display_bar_restaurant_url' name='action'/>
+        <field name='sequence'>51</field>
+        <field name='active' eval='False'/>
+        <field name='group_ids' eval="[Command.link(ref('point_of_sale.group_pos_user'))]"/>
+    </record>
+</odoo>

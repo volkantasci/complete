@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='preparation_display_reset_wizard'>
+        <field name='name'>pos.preparation.display.reset.wizard.form</field>
+        <field name='model'>pos.preparation.display.reset.wizard</field>
+        <field name='arch' type='xml'>
+            <form string='Reset Preparation Display'>
+                <field name='prep_display_id' invisible='1'/>
+                <div class='o_pdis_reset_body'>
+                    <p>
+                        Active orders on this preparation display will be archived. Your Point of Sale order history remains unchanged.
+                    </p>
+                </div>
+                <footer>
+                    <button name='reset_all_orders' type='object' string='Reset' class='btn-primary'/>
+                    <button string='Discard' special='cancel' class='btn-secondary'/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
