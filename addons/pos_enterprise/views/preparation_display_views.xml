@@ -122,7 +122,8 @@
     </record>
     <record model='ir.ui.menu' id='menu_point_kitchen_display_root'>
         <field name='name'>Kitchen Display</field>
-        <field ref='point_of_sale.menu_point_root' name='parent_id'/>
+        <field name='parent_id' eval='False'/>
+        <field name='web_icon'>point_of_sale,static/description/icon.png</field>
         <field ref='action_preparation_display_bar_restaurant_url' name='action'/>
         <field name='sequence'>51</field>
         <field name='active' eval='False'/>

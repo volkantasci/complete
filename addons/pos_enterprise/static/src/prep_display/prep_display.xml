@@ -29,7 +29,7 @@
                 <button class='btn btn-light o_pdis_icon_btn' t-on-click='() => this.toggleSidebar()' title='Toggle filters'>
                     <i class='oi' data-icon='dock_to_right'/>
                 </button>
-                <button class='btn btn-light o_pdis_icon_btn' title='Toggle theme'>
+                <button class='btn btn-light o_pdis_icon_btn' t-on-click='() => this.toggleTheme()' title='Toggle theme'>
                     <i class='oi' data-icon='dark_mode'/>
                 </button>
             </div>
@@ -49,7 +49,7 @@
                     </button>
                 </div>
             </div>
-            <div class='o_pdis_mobile_actions d-flex d-md-none'>
+            <div class='o_pdis_mobile_actions d-flex d-md-none' name='mobile_actions'>
                 <button class='btn btn-light o_pdis_icon_btn' t-on-click='() => this.toggleMobileMenu()'>
                     <i class='oi' data-icon='menu'/>
                 </button>
@@ -63,7 +63,7 @@
                 All
             </button>
             <t t-foreach='this.stages' t-as='stage' t-key='stage.id'>
-                <button t-attf-class='o_pdis_stage_tab {{ this.stageId === Number(stage.id) ? "o_pdis_stage_tab_active" : "" }}' t-on-click='() => this.select(stage)'>
+                <button t-attf-class='o_pdis_stage_tab {{ this.isSelected(stage) ? "o_pdis_stage_tab_active" : "" }}' t-on-click='() => this.select(stage)'>
                     <span t-out='stage.name'/>
                     <span class='o_pdis_stage_count' t-att-style='this.stageStyle(stage)' t-out='this.countFor(stage)'/>
                 </button>

@@ -46,9 +46,32 @@
 }
 
 .o_pdis_card_header {
+    background-color: #2c2d33;
     color: #f1f3f5;
 }
 
 .o_pdis_filter_title {
     color: #adb5bd;
+}
+
+.o_pdis_filter_item {
+    color: #e9ecef;
+}
+
+.o_pdis_product_item {
+    color: #ced4da;
+}
+
+.o_pdis_product_item_active {
+    color: #ffffff;
+}
+
+.o_pdis_sidebar_footer {
+    border-top-color: #4b4f5f;
+}
+
+.o_pdis_zoom_controls .btn {
+    color: #e9ecef;
+    background-color: #3e3f48;
+    border-color: #4b4f5f;
 }

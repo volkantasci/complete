@@ -2,6 +2,7 @@
 /* SPDX-License-Identifier: AGPL-3.0-only */
 
 import { Component, onMounted, onWillUnmount, proxy, t, useProps } from "@odoo/owl";
+import { rpc } from "@web/core/network/rpc";
 import { useService } from "@web/core/utils/hooks";
 
 function parseColor(hex) {
@@ -63,6 +64,14 @@ export class Navbar extends Component {
         this.service.toggleSidebar();
     }
 
+    async toggleTheme() {
+        const isDark = document.cookie.split(";").some((c) => c.trim() === "prep_theme=dark");
+        const nextTheme = isDark ? "light" : "dark";
+        document.cookie = `prep_theme=${nextTheme}; path=/; max-age=31536000; SameSite=Lax`;
+        await rpc("/pos_preparation_display/change_theme", { theme: nextTheme }).catch(() => {});
+        window.location.reload();
+    }
+
     toggleMobileMenu() {
         this.state.mobileMenuOpen = !this.state.mobileMenuOpen;
     }
@@ -104,8 +113,16 @@ export class Stages extends Component {
         return this.service.getStageCount(stage.id);
     }
 
+    isSelected(stage) {
+        return this.stageId !== null && Number(this.stageId) === Number(stage.id);
+    }
+
     select(stage) {
-        this.service.setStage(this.stageId === Number(stage.id) ? null : stage.id);
+        if (!stage) {
+            this.service.setStage(null);
+            return;
+        }
+        this.service.setStage(this.isSelected(stage) ? null : stage.id);
     }
 
     stageStyle(stage) {
@@ -113,6 +130,8 @@ export class Stages extends Component {
         return `background-color: ${color}; color: ${contrastText(color)};`;
     }
 }
+
+Navbar.components = { Stages };
 
 export class Category extends Component {
     static template = "pos_preparation_display.Category";
@@ -396,7 +415,14 @@ export class Order extends Component {
             return Math.trunc(Number(this.card?.prep_order?.completion_time || 0));
         }
         const timestamps = (this.card?.lines || [])
-            .map((line) => (line.last_stage_change ? Date.parse(line.last_stage_change) : null))
+            .map((line) => {
+                const raw = line.last_stage_change;
+                if (!raw) {
+                    return null;
+                }
+                const iso = /([zZ]|[+-]\d\d:?\d\d)$/.test(raw) ? raw : `${raw.replace(" ", "T")}Z`;
+                return Date.parse(iso);
+            })
             .filter((value) => value !== null);
         if (!timestamps.length) {
             return 0;

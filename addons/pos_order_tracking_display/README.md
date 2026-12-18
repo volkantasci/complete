@@ -17,3 +17,8 @@ Public customer-facing pickup readiness board opened from a Preparation Display 
 ```
 make test MODULES=pos_order_tracking_display
 ```
+
+## Screenshots
+
+- [Customer Order Tracking Display](../../docs/assets/pos_order_tracking_display/order_tracking_display.png)
+- [Mobile Order Tracking Display](../../docs/assets/pos_order_tracking_display/order_tracking_display.mobile.png)

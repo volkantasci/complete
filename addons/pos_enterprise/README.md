@@ -28,3 +28,10 @@ and installs itself automatically (`auto_install`) when both are present.
 
 `web_enterprise`, `point_of_sale`. Optional restaurant, tracking, self-order,
 online-payment and notification modules build on this module.
+
+## Screenshots
+
+- [Preparation Display Kanban](../../docs/assets/pos_enterprise/preparation_display_kanban.png)
+- [Live Preparation Display (Light)](../../docs/assets/pos_enterprise/preparation_display_live.png)
+- [Live Preparation Display (Dark)](../../docs/assets/pos_enterprise/preparation_display_dark.png)
+- [Mobile Preparation Display](../../docs/assets/pos_enterprise/preparation_display.mobile.png)

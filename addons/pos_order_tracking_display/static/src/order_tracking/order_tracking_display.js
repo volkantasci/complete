@@ -23,6 +23,9 @@ export class Orders extends Component {
 export class OrderStatusDisplay extends Component {
     static template = "pos_order_tracking_display.OrderStatusDisplay";
     static components = { Orders };
+    props = useProps({
+        payload: t.object().optional({}),
+    });
 
     setup() {
         this.bus = useService("bus_service");

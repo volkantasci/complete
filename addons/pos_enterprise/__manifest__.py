@@ -36,7 +36,7 @@
             ('include', 'web.icons_fonts'),
             'pos_enterprise/static/src/prep_display/**/*.js',
             'pos_enterprise/static/src/prep_display/**/*.xml',
-            'pos_enterprise/static/src/prep_display/**/*.scss',
+            'pos_enterprise/static/src/prep_display/prep_display.scss',
         ],
         'pos_preparation_display.assets_dark': [
             ('include', 'pos_preparation_display.assets'),
