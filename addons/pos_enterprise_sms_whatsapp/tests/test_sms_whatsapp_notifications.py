@@ -44,7 +44,6 @@ class TestSmsWhatsappNotifications(HttpCase):
         cls.partner = cls.env['res.partner'].create({
             'name': 'ESW Guest',
             'phone': '+905551112233',
-            'mobile': '+905551112233',
         })
         cls.stage_a = cls.env['pos.prep.stage'].create({'name': 'ESW Prepare'})
         cls.stage_b = cls.env['pos.prep.stage'].create({'name': 'ESW Ready'})
@@ -153,7 +152,7 @@ class TestSmsWhatsappNotifications(HttpCase):
 
     def test_a52_anonymous_order_skips_quietly(self):
         order = self._order(partner=False, tracking='ESW-777')
-        self.assertIsNone(order._prep_order_phone())
+        self.assertFalse(order._prep_order_phone())
         prep_order, _line = self._make_prep_order(order)
         self.env['pos.order']._send_prep_order_notifications(prep_order, 'received')
         self.assertFalse(self.display.notified_order_ids)

@@ -29,8 +29,9 @@ class PosOrder(models.Model):  # pos-esw
     def _prep_order_phone(self):
         self.ensure_one()
         if self.partner_id:
-            return self.partner_id.phone or self.partner_id.mobile or self.mobile or False
-        return self.mobile or False
+            partner_mob = getattr(self.partner_id, 'mobile', False)
+            return self.partner_id.phone or partner_mob or getattr(self, 'mobile', False) or False
+        return getattr(self, 'mobile', False) or False
 
     def _send_prep_order_notifications(self, prep_orders, event):
         notified = self.env['pos.order']
