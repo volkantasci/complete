@@ -1,15 +1,9 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="pos_restaurant_preparation_display.OrderPendingBadge" t-inherit="pos_preparation_display.Order" t-inherit-mode="extension">
-        <xpath expr="//span[@name='timer_badge']" position="before">
-            <span t-if="this.isPending" class="badge o_pdis_pending_badge" name="restaurant_pending_badge">Pending</span>
-        </xpath>
-        <xpath expr="//span[@name='timer_badge']" position="attributes">
-            <attribute name="t-if">!this.isPending</attribute>
-        </xpath>
-        <xpath expr="//div[@name='card_header']" position="inside">
-            <span t-if="this.headerLabel" class="o_pdis_table_badge ms-2" t-out="this.headerLabel"/>
+<templates xml:space="preserve"> <!-- pdis-bridge -->
+    <t t-name="pos_restaurant_preparation_display.OrderPendingBadge" t-inherit="pos_preparation_display.Order" t-inherit-mode="extension"> <!-- pdis-bridge -->
+        <xpath expr="//span[@name='timer_badge']" position="before"> <!-- pdis-bridge -->
+            <span t-if="this.isPending" class="badge o_pdis_pending_badge" name="restaurant_pending_badge">Pending</span> <!-- pdis-bridge -->
         </xpath>
     </t>
 </templates>

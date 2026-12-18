@@ -1,25 +1,25 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="pos_order_tracking_display.Orders">
-        <div class="o_otd_column" t-attf-class="o_otd_column o_otd_{{ this.props.variant }}s">
+<templates xml:space="preserve"> <!-- pdis-bridge -->
+    <t t-name="pos_order_tracking_display.Orders"> <!-- pdis-bridge -->
+        <div class="o_otd_column" t-attf-class="o_otd_column o_otd_{{ this.props.variant }}s"> <!-- pdis-bridge -->
             <div class="o_otd_grid">
-                <span t-foreach="this.list" t-as="number" t-key="number" class="o_otd_number" t-out="number"/>
+                <span t-foreach="this.list" t-as="number" t-key="number" class="o_otd_number" t-out="number"/> <!-- pdis-bridge -->
             </div>
         </div>
     </t>
-    <t t-name="pos_order_tracking_display.OrderStatusDisplay">
-        <div t-attf-class="o_otd_board {{ this.state.portrait ? 'o_otd_portrait' : 'o_otd_landscape' }}">
-            <section class="o_otd_panel o_otd_ready_panel">
-                <h1 class="o_otd_title">Ready</h1>
+    <t t-name="pos_order_tracking_display.OrderStatusDisplay"> <!-- pdis-bridge -->
+        <div t-attf-class="o_otd_board {{ this.state.portrait ? 'o_otd_portrait' : 'o_otd_landscape' }}"> <!-- pdis-bridge -->
+            <section class="o_otd_panel o_otd_waiting_panel"> <!-- pdis-bridge -->
+                <h1 class="o_otd_title">Almost there</h1> <!-- pdis-bridge -->
                 <div class="o_otd_grid">
-                    <span t-foreach="this.state.ready" t-as="number" t-key="number" class="o_otd_number o_otd_number_ready" t-out="number"/>
+                    <span t-foreach="this.state.almostThere" t-as="number" t-key="number" class="o_otd_number o_otd_number_waiting" t-out="number"/> <!-- pdis-bridge -->
                 </div>
             </section>
-            <section class="o_otd_panel o_otd_waiting_panel">
-                <h1 class="o_otd_title">Almost there</h1>
+            <section class="o_otd_panel o_otd_ready_panel"> <!-- pdis-bridge -->
+                <h1 class="o_otd_title">Ready</h1> <!-- pdis-bridge -->
                 <div class="o_otd_grid">
-                    <span t-foreach="this.state.almostThere" t-as="number" t-key="number" class="o_otd_number o_otd_number_waiting" t-out="number"/>
+                    <span t-foreach="this.state.ready" t-as="number" t-key="number" class="o_otd_number o_otd_number_ready" t-out="number"/> <!-- pdis-bridge -->
                 </div>
             </section>
         </div>

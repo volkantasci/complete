@@ -1,33 +1,23 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model='ir.ui.view' id='view_pos_prep_display_form_inherit_comm'>
-        <field name='name'>pos.prep.display.form.communication</field>
-        <field name='model'>pos.prep.display</field>
-        <field name='inherit_id' ref='pos_enterprise.preparation_display_view_form'/>
-        <field name='arch' type='xml'>
-            <xpath expr='//notebook' position='inside'>
-                <page string='Communication' name='communication'>
-                    <div class='o_prep_comm_block mb-3'>
-                        <field name='sms_enabled' string='SMS Enabled'/>
-                        <div invisible='not sms_enabled' class='ms-4 mt-2'>
-                            <p class='text-muted'>Turn this on to send order status updates over SMS.</p>
-                            <div class='row g-2'>
-                                <field name='sms_order_received_id' string='Order received'/>
-                                <field name='sms_order_ready_id' string='Order is ready'/>
-                            </div>
-                        </div>
-                    </div>
-                    <div class='o_prep_comm_block'>
-                        <field name='whatsapp_enabled' string='WhatsApp Enabled'/>
-                        <div invisible='not whatsapp_enabled' class='ms-4 mt-2'>
-                            <p class='text-muted'>Turn this on to send order status updates over WhatsApp.</p>
-                            <div class='row g-2'>
-                                <field name='whatsapp_order_received_id' string='Order received'/>
-                                <field name='whatsapp_order_ready_id' string='Order is ready'/>
-                            </div>
-                        </div>
-                    </div>
+    <record model='ir.ui.view' id='view_pos_prep_display_form_inherit_comm'> <!-- pdis-bridge -->
+        <field name='name'>pos.prep.display.form.communication</field> <!-- pdis-bridge -->
+        <field name='model'>pos.prep.display</field> <!-- pdis-bridge -->
+        <field name='inherit_id' ref='pos_enterprise.preparation_display_view_form'/> <!-- pdis-bridge -->
+        <field name='arch' type='xml'> <!-- pdis-bridge -->
+            <xpath expr='//notebook' position='inside'> <!-- pdis-bridge -->
+                <page string='Communication' name='communication'> <!-- pdis-bridge -->
+                    <group string='SMS'>
+                        <field name='sms_enabled'/> <!-- pdis-bridge -->
+                        <field name='sms_order_received_id' string='Order received' invisible='not sms_enabled'/> <!-- pdis-bridge -->
+                        <field name='sms_order_ready_id' string='Order is ready' invisible='not sms_enabled'/> <!-- pdis-bridge -->
+                    </group>
+                    <group string='WhatsApp'>
+                        <field name='whatsapp_enabled'/> <!-- pdis-bridge -->
+                        <field name='whatsapp_order_received_id' string='Order received' invisible='not whatsapp_enabled'/> <!-- pdis-bridge -->
+                        <field name='whatsapp_order_ready_id' string='Order is ready' invisible='not whatsapp_enabled'/> <!-- pdis-bridge -->
+                    </group>
                 </page>
             </xpath>
         </field>

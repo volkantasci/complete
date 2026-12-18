@@ -2,25 +2,25 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data noupdate="1">
-        <record model='sms.template' id='sms_template_order_received_confirmation_pos'>
-            <field name='name'>POS: Order started</field>
-            <field name='model_id' ref='point_of_sale.model_pos_order'/>
-            <field name='body'>Thanks for choosing {{ object.company_id.name }}. We have your order {{ object.pos_reference or object.name }} and are starting on it now.</field>
+        <record model='sms.template' id='sms_template_order_received_confirmation_pos'> <!-- pdis-bridge -->
+            <field name='name'>POS: Order started</field> <!-- pdis-bridge -->
+            <field name='model_id' ref='point_of_sale.model_pos_order'/> <!-- pdis-bridge -->
+            <field name='body'>Thanks for choosing {{ object.company_id.name }}. We have your order {{ object.pos_reference or object.name }} and are starting on it now.</field> <!-- pdis-bridge -->
         </record>
-        <record model='sms.template' id='sms_template_order_ready_pos'>
-            <field name='name'>POS: Order ready for pickup</field>
-            <field name='model_id' ref='point_of_sale.model_pos_order'/>
-            <field name='body'>Good news from {{ object.company_id.name }}: order {{ object.pos_reference or object.name }} is ready and waiting for you.</field>
+        <record model='sms.template' id='sms_template_order_ready_pos'> <!-- pdis-bridge -->
+            <field name='name'>POS: Order ready for pickup</field> <!-- pdis-bridge -->
+            <field name='model_id' ref='point_of_sale.model_pos_order'/> <!-- pdis-bridge -->
+            <field name='body'>Good news from {{ object.company_id.name }}: order {{ object.pos_reference or object.name }} is ready and waiting for you.</field> <!-- pdis-bridge -->
         </record>
-        <record model='whatsapp.template' id='whatsapp_order_received_confirmation_pos' context="{'wa_skip_var_sync': True}">
-            <field name='name'>POS: Order started (WhatsApp)</field>
-            <field name='template_name'>pos_order_received</field>
-            <field name='model_id' ref='point_of_sale.model_pos_order'/>
-            <field name='template_type'>utility</field>
-            <field name='lang_code'>en</field>
-            <field name='status'>approved</field>
-            <field name='quality'>green</field>
-            <field name='body'>Hello {{1}}, {{2}} has begun preparing your order {{3}}. Expected time: {{4}}.</field>
+        <record model='whatsapp.template' id='whatsapp_order_received_confirmation_pos' context="{'wa_skip_var_sync': True}"> <!-- pdis-bridge -->
+            <field name='name'>POS: Order started (WhatsApp)</field> <!-- pdis-bridge -->
+            <field name='template_name'>pos_order_received</field> <!-- pdis-bridge -->
+            <field name='model_id' ref='point_of_sale.model_pos_order'/> <!-- pdis-bridge -->
+            <field name='template_type'>utility</field> <!-- pdis-bridge -->
+            <field name='lang_code'>en</field> <!-- pdis-bridge -->
+            <field name='status'>approved</field> <!-- pdis-bridge -->
+            <field name='quality'>green</field> <!-- pdis-bridge -->
+            <field name='body'>Hello {{1}}, {{2}} has begun preparing your order {{3}}. Expected time: {{4}}.</field> <!-- pdis-bridge -->
             <field name='variable_ids' eval="[
                 Command.create({'name': '{{1}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'partner_id.name', 'demo_value': 'Guest'}),
                 Command.create({'name': '{{2}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'company_id.name', 'demo_value': 'Bistro'}),
@@ -28,15 +28,15 @@
                 Command.create({'name': '{{4}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'preset_time', 'demo_value': '12:30'}),
             ]"/>
         </record>
-        <record model='whatsapp.template' id='whatsapp_order_ready_confirmation_pos' context="{'wa_skip_var_sync': True}">
-            <field name='name'>POS: Order ready (WhatsApp)</field>
-            <field name='template_name'>pos_order_ready</field>
-            <field name='model_id' ref='point_of_sale.model_pos_order'/>
-            <field name='template_type'>utility</field>
-            <field name='lang_code'>en</field>
-            <field name='status'>approved</field>
-            <field name='quality'>green</field>
-            <field name='body'>Good news {{1}}! Your order {{2}} from {{3}} is ready to collect.</field>
+        <record model='whatsapp.template' id='whatsapp_order_ready_confirmation_pos' context="{'wa_skip_var_sync': True}"> <!-- pdis-bridge -->
+            <field name='name'>POS: Order ready (WhatsApp)</field> <!-- pdis-bridge -->
+            <field name='template_name'>pos_order_ready</field> <!-- pdis-bridge -->
+            <field name='model_id' ref='point_of_sale.model_pos_order'/> <!-- pdis-bridge -->
+            <field name='template_type'>utility</field> <!-- pdis-bridge -->
+            <field name='lang_code'>en</field> <!-- pdis-bridge -->
+            <field name='status'>approved</field> <!-- pdis-bridge -->
+            <field name='quality'>green</field> <!-- pdis-bridge -->
+            <field name='body'>Good news {{1}}! Your order {{2}} from {{3}} is ready to collect.</field> <!-- pdis-bridge -->
             <field name='variable_ids' eval="[
                 Command.create({'name': '{{1}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'partner_id.name', 'demo_value': 'Guest'}),
                 Command.create({'name': '{{2}}', 'line_type': 'body', 'field_type': 'field', 'field_name': 'pos_reference', 'demo_value': 'REF-001'}),

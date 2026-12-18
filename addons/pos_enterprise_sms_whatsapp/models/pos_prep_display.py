@@ -2,136 +2,136 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 import logging
 
-from odoo import fields, models
-from odoo.exceptions import UserError
+from odoo import fields, models  # pdis-bridge
+from odoo.exceptions import UserError  # pdis-bridge
 
-_logger = logging.getLogger(__name__)
+_logger = logging.getLogger(__name__)  # pdis-bridge
 
 
 class PosPrepDisplay(models.Model):  # pos-esw
-    _inherit = 'pos.prep.display'
+    _inherit = 'pos.prep.display'  # pdis-bridge
 
-    sms_enabled = fields.Boolean(string='SMS Enabled', default=False)
-    sms_order_received_id = fields.Many2one(
-        'sms.template', string='Order received SMS template',
-        domain=[('model', '=', 'pos.order')],
+    sms_enabled = fields.Boolean(string='SMS Enabled', default=False)  # pdis-bridge
+    sms_order_received_id = fields.Many2one(  # pdis-bridge
+        'sms.template', string='Order received SMS template',  # pdis-bridge
+        domain=[('model', '=', 'pos.order')],  # pdis-bridge
     )
-    sms_order_ready_id = fields.Many2one(
-        'sms.template', string='Order is ready SMS template',
-        domain=[('model', '=', 'pos.order')],
+    sms_order_ready_id = fields.Many2one(  # pdis-bridge
+        'sms.template', string='Order is ready SMS template',  # pdis-bridge
+        domain=[('model', '=', 'pos.order')],  # pdis-bridge
     )
-    whatsapp_enabled = fields.Boolean(string='WhatsApp Enabled', default=False)
-    whatsapp_order_received_id = fields.Many2one(
-        'whatsapp.template', string='Order received WhatsApp template',
-        domain=[('model', '=', 'pos.order')],
+    whatsapp_enabled = fields.Boolean(string='WhatsApp Enabled', default=False)  # pdis-bridge
+    whatsapp_order_received_id = fields.Many2one(  # pdis-bridge
+        'whatsapp.template', string='Order received WhatsApp template',  # pdis-bridge
+        domain=[('model', '=', 'pos.order')],  # pdis-bridge
     )
-    whatsapp_order_ready_id = fields.Many2one(
-        'whatsapp.template', string='Order is ready WhatsApp template',
-        domain=[('model', '=', 'pos.order')],
+    whatsapp_order_ready_id = fields.Many2one(  # pdis-bridge
+        'whatsapp.template', string='Order is ready WhatsApp template',  # pdis-bridge
+        domain=[('model', '=', 'pos.order')],  # pdis-bridge
     )
-    notified_order_ids = fields.Many2many(
-        'pos.order', 'pos_prep_display_notified_order_rel',
-        string='Notified Orders', copy=False,
+    notified_order_ids = fields.Many2many(  # pdis-bridge
+        'pos.order', 'pos_prep_display_notified_order_rel',  # pdis-bridge
+        string='Notified Orders', copy=False,  # pdis-bridge
     )
-    received_order_ids = fields.Many2many(
-        'pos.order', 'pos_prep_display_received_order_rel',
-        string='Received Notifications', copy=False,
+    received_order_ids = fields.Many2many(  # pdis-bridge
+        'pos.order', 'pos_prep_display_received_order_rel',  # pdis-bridge
+        string='Received Notifications', copy=False,  # pdis-bridge
     )
 
-    def _should_notify_order(self, order, event):
+    def _should_notify_order(self, order, event):  # pdis-bridge
         self.ensure_one()
-        if not order or not order.partner_id:
+        if not order or not order.partner_id:  # pdis-bridge
             return False
-        if not order._prep_order_phone():
+        if not order._prep_order_phone():  # pdis-bridge
             return False
         if event == 'received':
-            if order in self.received_order_ids:
+            if order in self.received_order_ids:  # pdis-bridge
                 return False
-            return self.sms_enabled or self.whatsapp_enabled
+            return self.sms_enabled or self.whatsapp_enabled  # pdis-bridge
         if event == 'ready':
-            if order in self.notified_order_ids:
+            if order in self.notified_order_ids:  # pdis-bridge
                 return False
-            return self.sms_enabled or self.whatsapp_enabled
+            return self.sms_enabled or self.whatsapp_enabled  # pdis-bridge
         return False
 
-    def _send_sms_for_order(self, order, template):
+    def _send_sms_for_order(self, order, template):  # pdis-bridge
         if not template:
             return False
-        phone = order._prep_order_phone()
+        phone = order._prep_order_phone()  # pdis-bridge
         if not phone:
             return False
         try:
-            composer = self.env['sms.composer'].with_context(
-                active_id=order.id, active_model='pos.order'
+            composer = self.env['sms.composer'].with_context(  # pdis-bridge
+                active_id=order.id, active_model='pos.order'  # pdis-bridge
             ).create({
-                'composition_mode': 'comment',
+                'composition_mode': 'comment',  # pdis-bridge
                 'res_model': 'pos.order',
                 'res_id': order.id,
                 'numbers': phone,
-                'recipient_single_number_itf': phone,
-                'template_id': template.id,
+                'recipient_single_number_itf': phone,  # pdis-bridge
+                'template_id': template.id,  # pdis-bridge
             })
-            composer.action_send_sms()
-        except UserError as error:
+            composer.action_send_sms()  # pdis-bridge
+        except UserError as error:  # pdis-bridge
             _logger.warning('SMS notification skipped for order %s: %s', order.id, error)
             return False
         return True
 
-    def _send_whatsapp_for_order(self, order, template):
+    def _send_whatsapp_for_order(self, order, template):  # pdis-bridge
         if not template:
             return False
-        phone = order._prep_order_phone()
+        phone = order._prep_order_phone()  # pdis-bridge
         if not phone:
             return False
-        template_sudo = template.sudo()
-        if template_sudo.model != 'pos.order':
-            template_sudo = self.env['whatsapp.template'].sudo().search(
-                [('model', '=', 'pos.order'), ('id', '=', template.id)], limit=1
+        template_sudo = template.sudo()  # pdis-bridge
+        if template_sudo.model != 'pos.order':  # pdis-bridge
+            template_sudo = self.env['whatsapp.template'].sudo().search(  # pdis-bridge
+                [('model', '=', 'pos.order'), ('id', '=', template.id)], limit=1  # pdis-bridge
             )
         if not template_sudo:
             return False
-        if not template_sudo.wa_account_id:
+        if not template_sudo.wa_account_id:  # pdis-bridge
             _logger.info(
                 'WhatsApp notification skipped: template %s has no account', template_sudo.id
             )
             return False
-        composer = self.env['whatsapp.composer'].sudo().with_context(
-            wa_skip_template_guard=True,
-            default_res_model='pos.order',
-            default_res_ids=str([order.id]),
+        composer = self.env['whatsapp.composer'].sudo().with_context(  # pdis-bridge
+            wa_skip_template_guard=True,  # pdis-bridge
+            default_res_model='pos.order',  # pdis-bridge
+            default_res_ids=str([order.id]),  # pdis-bridge
             default_phone=phone,
-            default_wa_template_id=template_sudo.id,
+            default_wa_template_id=template_sudo.id,  # pdis-bridge
         ).create({
             'res_model': 'pos.order',
-            'res_ids': str([order.id]),
+            'res_ids': str([order.id]),  # pdis-bridge
             'phone': phone,
-            'wa_template_id': template_sudo.id,
+            'wa_template_id': template_sudo.id,  # pdis-bridge
         })
-        composer._send_whatsapp_template(force_send_by_cron=False)
+        composer._send_whatsapp_template(force_send_by_cron=False)  # pdis-bridge
         return True
 
-    def send_order_notifications(self, order, event):
+    def send_order_notifications(self, order, event):  # pdis-bridge
         self.ensure_one()
-        if not order or not order.partner_id:
+        if not order or not order.partner_id:  # pdis-bridge
             return False
-        if event == 'ready' and order in self.notified_order_ids:
+        if event == 'ready' and order in self.notified_order_ids:  # pdis-bridge
             return False
-        if event == 'received' and order in self.received_order_ids:
+        if event == 'received' and order in self.received_order_ids:  # pdis-bridge
             return False
         if self.sms_enabled:
             template = (
                 self.sms_order_received_id if event == 'received' else self.sms_order_ready_id
             )
-            self._send_sms_for_order(order, template)
+            self._send_sms_for_order(order, template)  # pdis-bridge
         if self.whatsapp_enabled:
             template = (
-                self.whatsapp_order_received_id
+                self.whatsapp_order_received_id  # pdis-bridge
                 if event == 'received'
-                else self.whatsapp_order_ready_id
+                else self.whatsapp_order_ready_id  # pdis-bridge
             )
-            self._send_whatsapp_for_order(order, template)
+            self._send_whatsapp_for_order(order, template)  # pdis-bridge
         if event == 'ready':
-            self.sudo().write({'notified_order_ids': [(4, order.id)]})
+            self.sudo().write({'notified_order_ids': [(4, order.id)]})  # pdis-bridge
         elif event == 'received':
-            self.sudo().write({'received_order_ids': [(4, order.id)]})
+            self.sudo().write({'received_order_ids': [(4, order.id)]})  # pdis-bridge
         return True

@@ -1,13 +1,13 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model='ir.ui.view' id='preparation_display_view_kanban_inherit'>
-        <field name='name'>pos.prep.display.kanban.order.tracking</field>
-        <field name='model'>pos.prep.display</field>
-        <field name='inherit_id' ref='pos_enterprise.preparation_display_view_kanban'/>
-        <field name='arch' type='xml'>
-            <xpath expr="//div[@name='card_left']" position='inside'>
-                <button type='object' name='open_customer_display' class='btn btn-secondary o_pdis_tracking_btn'>
+    <record model='ir.ui.view' id='preparation_display_view_kanban_inherit'> <!-- pdis-bridge -->
+        <field name='name'>pos.prep.display.kanban.order.tracking</field> <!-- pdis-bridge -->
+        <field name='model'>pos.prep.display</field> <!-- pdis-bridge -->
+        <field name='inherit_id' ref='pos_enterprise.preparation_display_view_kanban'/> <!-- pdis-bridge -->
+        <field name='arch' type='xml'> <!-- pdis-bridge -->
+            <xpath expr="//div[@name='card_left']" position='inside'> <!-- pdis-bridge -->
+                <button type='object' name='open_customer_display' class='btn btn-secondary o_pdis_tracking_btn'> <!-- pdis-bridge -->
                     Order Status Screen
                 </button>
             </xpath>

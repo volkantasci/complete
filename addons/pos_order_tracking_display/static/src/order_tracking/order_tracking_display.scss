@@ -4,9 +4,9 @@
 .o_order_tracking_body {
     margin: 0;
     padding: 0;
-    background-color: #343a40;
+    background-color: #343a40; /* pdis-bridge */
     overflow-x: hidden;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; /* pdis-bridge */
 }
 
 .o_otd_board {
@@ -18,7 +18,7 @@
 }
 
 .o_otd_portrait {
-    flex-direction: column;
+    flex-direction: column-reverse; /* pdis-bridge */
 }
 
 .o_otd_panel {
@@ -29,37 +29,37 @@
 }
 
 .o_otd_waiting_panel {
-    background-color: #343a40;
+    background-color: #343a40; /* pdis-bridge */
     color: #ffffff;
 }
 
 .o_otd_ready_panel {
-    background-color: #6c757d;
+    background-color: #6c757d; /* pdis-bridge */
     color: #ffffff;
 }
 
 .o_otd_title {
     margin: 0 0 20px 0;
-    font-size: clamp(1.75rem, 4vw, 3.25rem);
+    font-size: clamp(1.75rem, 4vw, 3.25rem); /* pdis-bridge */
     font-weight: 700;
     line-height: 1.1;
 }
 
 .o_otd_grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* pdis-bridge */
     gap: 14px;
 }
 
 .o_otd_portrait .o_otd_grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* pdis-bridge */
 }
 
 .o_otd_number {
     display: block;
     text-align: center;
     font-weight: 700;
-    font-size: clamp(1.25rem, 3vw, 2.5rem);
+    font-size: clamp(1.25rem, 3vw, 2.5rem); /* pdis-bridge */
     border-radius: 18px;
     padding: 0.6rem 0.75rem;
     overflow: hidden;
@@ -68,12 +68,12 @@
 }
 
 .o_otd_number_waiting {
-    background-color: #4b5158;
+    background-color: #4b5158; /* pdis-bridge */
     color: #f1f3f5;
 }
 
 .o_otd_number_ready {
-    background-color: #00a651;
+    background-color: #00a651; /* pdis-bridge */
     color: #ffffff;
 }
 

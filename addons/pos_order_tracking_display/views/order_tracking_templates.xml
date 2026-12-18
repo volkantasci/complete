@@ -1,14 +1,14 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <template id='index' name='POS Order Tracking Display'>
+    <template id='index' name='POS Order Tracking Display'> <!-- pdis-bridge -->
         &lt;!DOCTYPE html&gt;
         <html>
             <head>
                 <meta charset="utf-8"/>
-                <meta name='viewport' content='width=device-width, initial-scale=1, user-scalable=no'/>
-                <title>Order Status</title>
-                <script type='text/javascript'>
+                <meta name='viewport' content='width=device-width, initial-scale=1, user-scalable=no'/> <!-- pdis-bridge -->
+                <title>Order Status</title> <!-- pdis-bridge -->
+                <script type='text/javascript'> <!-- pdis-bridge -->
                     var odoo = <t t-out="json.dumps({
                         'csrf_token': request.csrf_token(None),
                         'debug': debug,
@@ -16,10 +16,10 @@
                         'access_token': access_token,
                     })"/>;
                 </script>
-                <t t-call-assets='pos_order_tracking_display.assets'/>
+                <t t-call-assets='pos_order_tracking_display.assets'/> <!-- pdis-bridge -->
             </head>
-            <body class='o_order_tracking_body'>
-                <div id='pos_order_tracking_root' class='o_order_tracking_root'/>
+            <body class='o_order_tracking_body'> <!-- pdis-bridge -->
+                <div id='pos_order_tracking_root' class='o_order_tracking_root'/> <!-- pdis-bridge -->
                 <script id='pos_order_tracking_data' type='application/json'><t t-out="json.dumps({
                     'accessToken': access_token,
                     'autoClear': auto_clear,

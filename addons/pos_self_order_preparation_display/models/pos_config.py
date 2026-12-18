@@ -1,16 +1,16 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import api, models
+from odoo import api, models  # pdis-bridge
 
 
 class PosConfig(models.Model):  # pos-sopd
     _inherit = 'pos.config'
 
     @api.model
-    def _load_pos_preparation_data_fields(self):
+    def _load_pos_preparation_data_fields(self):  # pdis-bridge
         parent = super()
-        if hasattr(parent, '_load_pos_preparation_data_fields'):
-            base = parent._load_pos_preparation_data_fields()
+        if hasattr(parent, '_load_pos_preparation_data_fields'):  # pdis-bridge
+            base = parent._load_pos_preparation_data_fields()  # pdis-bridge
         else:
             base = []
-        return list(base) + ['name', 'has_paper']
+        return list(base) + ['name', 'has_paper']  # pdis-bridge

@@ -4,15 +4,15 @@ from odoo import models
 
 
 class PosPrepLine(models.Model):  # pos-otd
-    _inherit = 'pos.prep.line'
+    _inherit = 'pos.prep.line'  # pdis-bridge
 
-    def change_state_status(self, line_updates):
-        res = super().change_state_status(line_updates)
-        self.env['pos.prep.display']._send_orders_to_customer_display()
+    def change_state_status(self, line_updates):  # pdis-bridge
+        res = super().change_state_status(line_updates)  # pdis-bridge
+        self.env['pos.prep.display']._send_orders_to_customer_display()  # pdis-bridge
         return res
 
-    def change_prep_line_stage(self, line_ids, direction=1, display_id=None):
+    def change_prep_line_stage(self, line_ids, direction=1, display_id=None):  # pdis-bridge
         res = super().change_prep_line_stage(line_ids, direction=direction, display_id=display_id)
-        self.env['pos.prep.display']._send_orders_to_customer_display()
+        self.env['pos.prep.display']._send_orders_to_customer_display()  # pdis-bridge
         return res
 

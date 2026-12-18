@@ -1,7 +1,7 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model='ir.ui.menu' id='pos_enterprise.menu_point_kitchen_display_root' forcecreate='0'>
-        <field name='active' eval='True'/>
+    <record model='ir.ui.menu' id='pos_enterprise.menu_point_kitchen_display_root' forcecreate='0'> <!-- pdis-bridge -->
+        <field name='active' eval='True'/> <!-- pdis-bridge -->
     </record>
 </odoo>
