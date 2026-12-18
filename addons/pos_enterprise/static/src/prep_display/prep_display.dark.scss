@@ -45,12 +45,7 @@
     border-color: #6c757d;
 }
 
-.o_pdis_card_header:not([style*='background']) {
-    background-color: #2c2d33;
-    color: #f1f3f5;
-}
-
-.o_pdis_card_header[style*='background'] {
+.o_pdis_card_header {
     color: #1f2025;
 }
 

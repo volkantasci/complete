@@ -3,6 +3,7 @@
 <templates xml:space='preserve'>
     <t t-name='pos_preparation_display.PrepDisplay'>
         <div class='o_pdis_app' t-att-style='this.zoomStyle'>
+            <MainComponentsContainer/>
             <Navbar/>
             <div class='o_pdis_main'>
                 <Sidebar t-if='this.service.sidebarOpen()'/>
@@ -169,10 +170,6 @@
                 </div>
             </div>
             <div t-if='this.isFinalStage' class='o_pdis_card_footer' name='card_footer'>
-                <div class='o_pdis_card_completion'>
-                    <i class='oi me-1' data-icon='schedule'/>
-                    <span class='o_pdis_completion_time' t-out='this.displayDuration'/>
-                </div>
                 <div class='o_pdis_card_actions'>
                     <button class='btn btn-light o_pdis_card_action' t-on-click='() => this.resetCard()'>
                         <i class='oi me-1' data-icon='undo'/>

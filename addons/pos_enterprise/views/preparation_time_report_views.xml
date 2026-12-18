@@ -68,7 +68,7 @@
         <field name='view_mode'>graph,list,form</field>
         <field ref='preparation_time_report_search' name='search_view_id'/>
         <field name='domain'>[('company_id', 'in', allowed_company_ids)]</field>
-        <field name='context'>{'search_default_last_30_days': 1, 'search_default_group_config': 1, 'search_default_group_hour': 1}</field>
+        <field name='context'>{'search_default_last_30_days': 1}</field>
     </record>
     <record model='ir.ui.menu' id='menu_report_preparation_time'>
         <field name='name'>Preparation Time</field>

@@ -5,6 +5,7 @@ import { Component, onMounted, onWillUnmount, proxy, t, useProps } from "@odoo/o
 import { rpc } from "@web/core/network/rpc";
 import { useService } from "@web/core/utils/hooks";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
+import { MainComponentsContainer } from "@web/core/main_components_container";
 import { _t } from "@web/core/l10n/translation";
 
 function parseColor(hex) {
@@ -370,6 +371,10 @@ export class Orderline extends Component {
     }
 
     async onClick() {
+        if (this.props.onTick) {
+            await this.props.onTick();
+            return;
+        }
         await this.service.tickLine(this.line);
     }
 }
@@ -578,7 +583,7 @@ function toNumberOrNull(value) {
 
 export class PrepDisplay extends Component { /* pdis */
     static template = "pos_preparation_display.PrepDisplay";
-    static components = { Navbar, Stages, Sidebar, Order };
+    static components = { Navbar, Stages, Sidebar, Order, MainComponentsContainer };
     props = useProps({});
 
     setup() {

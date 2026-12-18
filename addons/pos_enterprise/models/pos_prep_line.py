@@ -119,6 +119,7 @@ class PosPrepLine(models.Model):
             'is_last_stage', 'prep_display_ids',
         ]
 
+    @api.model
     def change_state_status(self, line_updates):
         updates = list(line_updates or [])
         ids = [entry.get('id') for entry in updates if entry.get('id')]
@@ -217,6 +218,7 @@ class PosPrepLine(models.Model):
         if prep_order:
             prep_order.sudo().write({'completion_time': completion})
 
+    @api.model
     def change_prep_line_stage(self, line_ids, direction=1, display_id=None):
         lines = (
             line_ids if isinstance(line_ids, models.BaseModel) else self.browse(line_ids)

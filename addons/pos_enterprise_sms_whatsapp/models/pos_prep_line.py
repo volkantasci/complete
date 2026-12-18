@@ -1,6 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
-from odoo import models
+from odoo import api, models
 
 
 class PosPrepLine(models.Model):  # pos-esw
@@ -24,6 +24,7 @@ class PosPrepLine(models.Model):  # pos-esw
                 notified_orders |= order
         return notified_orders
 
+    @api.model
     def change_prep_line_stage(self, line_ids, direction=1, display_id=None):  # pdis-bridge
         lines = line_ids if isinstance(line_ids, models.BaseModel) else self.browse(line_ids)
         before_ready = {line.id: bool(line.is_second_to_last_stage) for line in lines}
@@ -31,6 +32,7 @@ class PosPrepLine(models.Model):  # pos-esw
         self._notify_orders_ready(lines, before_ready)  # pdis-bridge
         return res
 
+    @api.model
     def change_state_status(self, line_updates):  # pdis-bridge
         ids = [entry.get('id') for entry in line_updates if entry.get('id')]  # pdis-bridge
         lines = self.browse(ids)
