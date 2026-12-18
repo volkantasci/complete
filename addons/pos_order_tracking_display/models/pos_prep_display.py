@@ -68,7 +68,7 @@ class PosPrepDisplay(models.Model):  # pos-otd
 
     def open_customer_display(self):
         self.ensure_one()
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        base_url = self.env['ir.config_parameter'].sudo().get_str('web.base.url') or ''
         target_url = f'{base_url}/pos-order-tracking?access_token={self.access_token}'
         return {
             'type': 'ir.actions.act_url',

@@ -197,12 +197,12 @@ class TestRestaurantPrepDisplay(TransactionCase):
             self.env['pos.prep.display'].with_user(user).create({
                 'name': 'RPD Forbidden',
                 'company_id': self.company.id,
-                'stage_ids': [Command.set(self.stages[0].id)],
+                'stage_ids': [Command.set(self.stages[0].ids)],
             })
         created = self.env['pos.prep.display'].with_user(manager).create({
             'name': 'RPD Manager Display',
             'company_id': self.company.id,
-            'stage_ids': [Command.set(self.stages[0].id)],
+            'stage_ids': [Command.set(self.stages[0].ids)],
         })
         self.assertTrue(created)
         self.assertEqual(self.display.read(['name'])[0]['name'], 'RPD Kitchen Display')
@@ -212,11 +212,23 @@ class TestRestaurantPrepDisplay(TransactionCase):
             'pos_restaurant.pos_config_main_restaurant', raise_if_not_found=False
         )
         if not main_config:
+            second_cash_journal = self.env['account.journal'].create({
+                'name': 'RPD Onboarding Cash Journal',
+                'type': 'cash',
+                'code': 'RPDOC',
+                'company_id': self.company.id,
+            })
+            second_cash_method = self.env['pos.payment.method'].create({
+                'name': 'RPD Onboarding Cash',
+                'journal_id': second_cash_journal.id,
+                'type': 'cash',
+                'company_id': self.company.id,
+            })
             main_config = self.env['pos.config'].create({
                 'name': 'RPD Onboarding Config',
                 'company_id': self.company.id,
                 'journal_id': self.sale_journal.id,
-                'payment_method_ids': [Command.set(self.cash_method.ids)],
+                'payment_method_ids': [Command.set(second_cash_method.ids)],
                 'module_pos_restaurant': True,
             })
             self.env['ir.model.data']._update_xmlids([{

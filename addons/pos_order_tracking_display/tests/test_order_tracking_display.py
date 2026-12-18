@@ -107,12 +107,13 @@ class TestOrderTrackingDisplay(HttpCase):
         valid = self.url_open(url)
         self.assertEqual(valid.status_code, 200)
         with self.assertRaises(JsonRpcException), mute_logger('odoo.http'):
-            self.make_jsonrpc_request('/pos-order-tracking/get_orders', {
-                'params': {'access_token': 'bad-token'},
-            })
-        result = self.make_jsonrpc_request('/pos-order-tracking/get_orders', {
-            'params': {'id': self.display.id, 'access_token': self.display.access_token},
-        })
+            self.make_jsonrpc_request(
+                '/pos-order-tracking/get_orders', {'access_token': 'bad-token'}
+            )
+        result = self.make_jsonrpc_request(
+            '/pos-order-tracking/get_orders',
+            {'id': self.display.id, 'access_token': self.display.access_token},
+        )
         self.assertIn('orders', result)
         self.assertIn('done', result['orders'])
         self.assertIn('notDone', result['orders'])
