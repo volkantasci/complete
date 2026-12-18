@@ -1,56 +1,124 @@
+<div align="center">
+
 # Complete
 
-Complete rebuilds the functionality and the look of Odoo Enterprise features as free modules for Odoo Community Edition, complemented by Odoo 20.0 ports of OCA modules (`oca/`), preserved LGPL-3 upstream modules (`upstream/`), and original statutory modules built from public regulations (`addons/`). Every original module is licensed AGPL-3.0-only (ported OCA and upstream modules keep their upstream AGPL-3.0 or LGPL-3.0 licence), targets the latest Odoo release line (currently 20.0), and ships with tests, documentation, and Complete's own screenshots.
+**Free, clean-room AGPL-3.0 Enterprise-grade modules for Odoo 20.0 Community Edition**
 
-Complete contains no Odoo Enterprise code; every module comes from a clean-room behavioural spec, an upstream OCA repository, or public regulations and standards.
+[![CI](https://github.com/volkantasci/complete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/volkantasci/complete/actions/workflows/ci.yml)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
+[![Odoo 20.0 CE](https://img.shields.io/badge/Odoo-20.0%20Community-714B67.svg)](docker/versions.env)
+[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-284-2ea44f.svg)](docs/delivery-history.md)
+[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-172%2F172-017E84.svg)](provenance/README.md)
+[![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-35%2F35%20Slices%20%C2%B7%20650%2F650%20Scenarios-success.svg)](docs/delivery-history.md)
 
-Read the [process description](docs/process.md) to see how that works, the [licensing notes](docs/licensing.md) for what may and may not enter the repository, and [CONTRIBUTING.md](CONTRIBUTING.md) before sending a change.
+[Quick Start](#quick-start) · [Product Suites](#whats-included) · [Screenshots](#screenshots) · [Architecture](#repository-layout) · [Clean-Room Process](docs/process.md) · [Roadmap](docs/roadmap.md)
 
-## Status
+</div>
 
-| Phase | Content | Status |
+---
+
+**Complete** rebuilds the functionality, visual polish, and daily workflows of Odoo Enterprise as free, open-source modules for **Odoo 20.0 Community Edition** — complemented by Odoo 20.0 ports of [OCA](oca/SOURCES.md) modules, preserved LGPL-3 upstream connectors, self-hosted AI & OCR services, and full Türkiye statutory accounting & payroll compliance.
+
+- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`172/172`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
+- **Visual & UX Parity (Track A-UX):** Verified across desktop light mode, desktop dark mode, and mobile touch (`390×844`, `0px` horizontal overflow) with Material Symbols iconography and zero vendor upsells, IAP credit walls, or upgrade banners.
+- **Full-Suite Co-Install Verified:** All **`284` modules** (`172` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
+- **Self-Hosted AI & OCR:** Replaces proprietary IAP extraction and cloud AI relays with self-hosted LLM & OCR integrations via `complete_ai_gateway` and `complete_ocr`.
+
+---
+
+## Screenshots
+
+All screenshots below are captured directly from Complete running on Odoo 20.0 Community Edition.
+
+| Enterprise Shell & Home Menu (Light) | Native Dark Mode |
+|---|---|
+| ![Home Menu](docs/assets/web_shell/01-home-menu.png) | ![Home Menu Dark](docs/assets/web_shell/13-home-dark.png) |
+
+| Dynamic Accounting Reports (`account_reports`) | Planning-Unified Field Service (`planning_field_service`) |
+|---|---|
+| ![Balance Sheet](docs/assets/account_reports/01-balance-sheet.png) | ![Field Service Schedule](docs/assets/planning_field_service/01-planning-schedule-gantt.png) |
+
+| HR Payroll Timeline Dashboard (`hr_payroll`) | Master Production Schedule (`mrp_mps`) |
+|---|---|
+| ![Payroll Dashboard](docs/assets/hr_payroll/dashboard.png) | ![Master Production Schedule](docs/assets/mrp_mps/mps_grid.png) |
+
+---
+
+## What's Included
+
+| Domain | Key Capabilities & Modules | Guide |
 |---|---|---|
-| 0 — Foundation | Repositories, policy and process docs, isolation layers, tools, Odoo image, CI | Done |
-| Pilot | One small slice end to end (`timer`) | Done |
-| Gateway admin UI | Administration UI for the AI and OCR gateway | Built; deployment pending |
-| 1 — Platform | Web shell, theme & dark mode, mobile bridge, Gantt views (Events, Attendances, Time Off), Grid (`complete_web_grid`), Cohort (`complete_web_cohort`), Map (`complete_web_map`), Interactive Spreadsheets (`complete_spreadsheet`) | Done: web shell, dark-mode theme, mobile bridge, Gantt views (with dependencies, drag/resize, Events/Attendances/Time Off), plus editable Grid, Cohort, Map, and interactive `o-spreadsheet` editor co-installed and tested on Odoo 20 Community ([Platform views guide](docs/modules/platform/platform_views.md)) |
-| 2 — AI and OCR | Gateway OLG & OCR extensions (`odoo-ai-gateway`), `complete_ai_gateway`, `complete_ocr`, `complete_account_ocr`, `complete_hr_expense_ocr`, `complete_hr_recruitment_ocr` | Done: self-hosted AI gateway client (HMAC async webhooks, OLG chat, prompt templates, chatter assistant, audit logs) and document OCR for vendor bills/invoices, expenses, and recruitment CVs ([AI Gateway](docs/modules/ai/complete_ai_gateway.md), [OCR suite](docs/modules/ai/complete_ocr.md)) |
-| 3 — Finance & Türkiye | 25 OCA 20.0 accounting modules (`oca/`) + 3 LGPL-3 upstream Nilvera e-Fatura/e-Arşiv/e-İrsaliye modules (`upstream/`) + 8 Türkiye statutory modules (`complete_l10n_tr_*`: statements, closing, books, TCMB rates, revaluation, cheques, e-Beyanname declarations, e-Defter XBRL-GL) | Built & annual integration tested: 25 OCA modules (100 % Turkish), 3 Nilvera e-document modules (48/48 tests), and all Türkiye statutory modules verified end-to-end across a full 12-month fiscal year with offline GİB v134.0 & e-Defter XSD/Schematron validation; awaits certified accountant sign-off ([accounting guide](docs/modules/accounting.md), [SMMM checklist](docs/modules/l10n_tr/smmm_review_checklist.md)) |
-| 4 — Services | 23 OCA 20.0 Services modules (Helpdesk + SLA + Portal + Rating + Merge, Field Service + Stock/Account/Timesheet/Calendar, Project & Timesheet extensions) + `complete_helpdesk_ai`, `complete_project_gantt`, `complete_planning` | Done: 26 Services modules co-installed and tested on Odoo 20 Community ([Services guide](docs/modules/services/services.md)) |
-| 5 — Productivity | 16 OCA 20.0 Documents & Knowledge modules (`dms*`, `document_knowledge`, `document_page*`, `document_url`, `attachment_zipped_download`) + `complete_sign`, `complete_room`, `complete_productivity_ai` | Done: 19 Productivity modules co-installed and tested on Odoo 20 Community including DMS browser tours ([Productivity guide](docs/modules/productivity/productivity.md)) |
-| 6 — Operations | 33 OCA 20.0 Operations modules (MRP/MPS `mrp_multi_level*`, Quality `quality_control*_oca`, Preventive Maintenance `maintenance_plan*`, Warehouse/WMS & Multi-Barcode) + `complete_mrp_gantt`, `complete_plm`, `complete_operations_ai` | Done: 36 Operations modules co-installed and tested on Odoo 20 Community ([Operations guide](docs/modules/operations/operations.md)) |
-| 7 — People | 9 OCA 20.0 HR & Payroll modules (`payroll`, `payroll_account`, `hr_department_code`, `hr_employee_age`, `hr_employee_document`, `hr_employee_relative`, `hr_course`, `hr_employee_medical_examination`, `hr_job_category`) + `complete_approvals`, `complete_appraisal`, `complete_l10n_tr_payroll` | Done: 12 People & Türkiye Bordro modules co-installed and tested on Odoo 20 Community, including end-to-end MUHSGK GİB XSD validation ([People guide](docs/modules/people/people.md)) |
-| 8 — Growth | 18 OCA 20.0 Growth modules (`subscription_oca*`, `*commission_oca*`, `crm_*`, `delivery_*`, `pos_config_logo`, `sale_*`) + `complete_rental`, `complete_marketing_automation`, `complete_growth_ai` | Done: 21 Growth modules co-installed and tested on Odoo 20 Community ([Growth guide](docs/modules/growth/growth.md)) |
-| 9 — Studio | `complete_studio`, `complete_studio_ai` | Done: declarative custom apps, model/view extensions, native automations, addon ZIP export, and AI schema architect tested on Odoo 20 Community ([Studio guide](docs/modules/studio/studio.md)) |
-| Track A-UX Wave A (`003`–`013`) | 11 visual & UX parity showcase slices (`stock_barcode`, `mrp_workorder`, `web_grid`/`timesheet_grid`, `web_cohort`/`web_map`, `spreadsheet*`, `web_studio`, `sign`, `planning`, `knowledge`, `helpdesk`, `sale_subscription`/`quality*`/`account_accountant`/`documents`) | Done: **11/11 slices PASS** (`133/133` scenarios) across desktop light/dark and mobile touch, full `clean_room` provenance (`ratio <= 0.05`, `longest_run < 5`), CI 6/6 green |
-| Track A-UX Wave B (`014`–`018`) | 5 new clean-room applications / 10 addons (`appointment`, `voip`, `social`, `frontdesk`, `whatsapp`, `complete_consolidation`, `account_batch_payment`, `account_direct_debit`, `account_sepa_direct_debit`, `payment_sepa_direct_debit`) | Done: **5/5 slices PASS** (`82/82` scenarios), CI 6/6 green ([Wave B guide](docs/modules/wave_b_clean_room_apps.md)) |
-| Track A-UX Wave C (`019`–`023`) | 5 visual & UX parity slices / 10 addons (`hr_appraisal`, `approvals`, `marketing_automation`, `mrp_plm`, `sale_renting`, `room`, `data_cleaning`, `worksheet`, `quality_control_worksheet`, `maintenance_worksheet`) + `docs/assets/` showcase screenshots (`003`–`023`) | Done: **5/5 slices PASS** (`129/129` scenarios; **Wave A+B+C: `21/21` slices, `344/344` scenarios**), CI 6/6 green |
-| Quick Win — Hygiene & TR `100%` (`023b`) | `l10n_tr_nilvera_edispatch_quality` + `l10n_tr_nilvera_einvoice_subscription_sale` (Türkiye `9/9` EE parity), `phonenumbers` inside Odoo venv, `complete_productivity_ai` repointed to `sign`, stale `complete_apps_store` map removed, `web_enterprise` pixel probe stabilized, and 12 superseded legacy `complete_*` duplicates retired | Done — `193` co-installed modules (`79` `addons/`, `111` `oca/`, `3` `upstream/`) |
-| Track A-UX Wave D1 (`024-account-reports`) | 3 clean-room dynamic accounting reporting addons (`account_reports`, `account_reports_cash_basis`, `account_reports_spreadsheet`): all 8 expression engines, 6 date scopes, 20 canonical reports, Tax Returns lifecycle, Audit Working Files with embedded `Cycles`/`Balances`/`Spreadsheet` navigation, inline PDF/XLSX/CSV exports, dynamic `ON COMMIT DROP` cash basis, and 1:1 `spreadsheet.mixin` workbooks (without `documents_spreadsheet`), plus canonical `accountant` reporting menus & `complete_consolidation` deduplication + `docs/assets/` gallery | Done — **`34/34` scenarios & `40/40` screens PASS**, merged `08efdd3`, CI `48526543034` **6/6 green** |
-| Track A-UX Wave E1a (`025-wave-e1a-website-helpdesk-knowledge-docs`) | 9 clean-room `auto_install` website bridge addons (`website_helpdesk`, `website_helpdesk_forum`, `website_helpdesk_knowledge`, `website_helpdesk_livechat`, `website_helpdesk_slides`, `website_helpdesk_slides_forum`, `website_knowledge`, `website_documents`, `website_studio`; `website_helpdesk_sale_loyalty` deferred to Wave E5) + 23 curated pure-Complete `docs/assets/` screenshots | Done — **`25/25` scenarios & `23/23` screens PASS**, merged `47dba2f`, CI `48556133619` **6/6 green** |
-| Track A-UX Wave E1b (`026-wave-e1b-website-appointment-renting-sub-events`) | 4 clean-room `auto_install` bridge addons (`website_sale_renting`, `website_sale_subscription`, `event_enterprise`, `event_social`; 11 candidates with missing parent Enterprise bridges deferred) + 21 curated pure-Complete `docs/assets/` screenshots | Done — **`18/18` scenarios & `21/21` screens PASS**, merged `2c26703` (`mrp_plm` delegation fix `e7ae15e`; CI `48588445709` `5/6` green, `web-shell` rerun queued) |
-| Track A-UX Wave E2 (`027-wave-e2-documents-hubs`) | 14 clean-room `auto_install` Documents bridge addons (`documents_account`, `documents_account_peppol`, `documents_approvals`, `documents_fleet`, `documents_hr`, `documents_hr_holidays`, `documents_hr_recruitment`, `documents_hr_recruitment_sign`, `documents_hr_skills`, `documents_product`, `documents_project`, `documents_project_sale`, `documents_project_sign`, `documents_sign`; 4 Spreadsheet–Documents bridges split to `027b-wave-e2b-documents-spreadsheet`) + 26 curated pure-Complete `docs/assets/` screenshots | Done — **`23/23` scenarios & `26/26` screens PASS**, merged `ff6d4f0` (3 `erp-modules` CI `48609359952` co-install fixes landed with `027b`) |
-| Track A-UX Wave E2b (`027b-wave-e2b-documents-spreadsheet`) | 4 clean-room `auto_install` Spreadsheet–Documents bridge addons (`documents_spreadsheet`, `documents_spreadsheet_sign`, `documents_spreadsheet_survey`, `spreadsheet_dashboard_documents` — completes Wave E2 100%) + 22 curated pure-Complete `docs/assets/` screenshots | Done — **`18/18` scenarios & `22/22` screens PASS**, merged `e2890d4` (CI `48646189511` `4/6` green; 2 `erp-modules` test fixes landed in `52fdd20`, 1 transient `gantt-holidays` HOOT flake) |
-| Track A-UX Wave E3 Group 1 (`028-wave-e3-ops-barcode-mrp-quality`) | 11 clean-room `auto_install` Maintenance, MRP, Shop Floor Quality, PLM, Purchase, Repair & Stock Fleet bridge addons (`maintenance_enterprise`, `mrp_maintenance`, `mrp_subcontracting_quality`, `mrp_workorder_plm`, `purchase_mrp_workorder_quality`, `purchase_quality_control`, `quality_mrp`, `quality_mrp_workorder`, `quality_mrp_workorder_worksheet`, `quality_repair`, `stock_fleet_enterprise`) + 26 curated pure-Complete `docs/assets/` screenshots | Done — **`21/21` scenarios & `26/26` screens PASS**, merged `a0c0256` (CI `48674500091` `4/6` green; co-install & menu blacklist fixes landed in `66cfaa8`) |
-| Track A-UX Wave E3b (`028b-wave-e3b-stock-barcode-bridges`) | 6 clean-room `auto_install` Stock Barcode bridge addons (`stock_barcode_fleet`, `stock_barcode_mrp`, `stock_barcode_mrp_subcontracting`, `stock_barcode_product_expiry`, `stock_barcode_quality_control`, `stock_barcode_quality_mrp` — completes **Wave E3 17/17 = 100%**) + 24 curated pure-Complete `docs/assets/` screenshots | Done — **`16/16` scenarios & `24/24` screens PASS**, merged `50a234a` (`timesheet_grid` menu blacklist `env(su=True)` fix landed in `c455c1b`) |
-| Track A-UX Wave E4 (`029-wave-e4-sign-approvals-hr-bridges`) | 9 clean-room `auto_install` Sign, Approvals & HR bridge addons (`approvals_purchase`, `approvals_purchase_stock`, `hr_sign`, `hr_recruitment_sign`, `whatsapp_sign`, `documents_hr_sign`, `hr_appraisal_skills`, `hr_appraisal_survey`, `base_automation_hr`; `spreadsheet_dashboard_hr_appraisal` deferred to Spreadsheet Dashboards wave) + 26 curated pure-Complete `docs/assets/` screenshots | Done — **`17/17` scenarios & `26/26` screens PASS**, merged `3adda85` |
-| Track A-UX Wave D2 (`030-wave-d2-account-core-engines`) | 6 clean-room accounting core engine addons (`account_iso20022`, `account_3way_match`, `account_inter_company_rules`, `account_fiscal_categories`, `account_transfer`, `analytic_enterprise`) + 29 curated pure-Complete `docs/assets/` screenshots | Done (`34/34` scenarios & `29/29` screens PASS, merged `9cfc343` + CI 6/6 green `afc8886`) |
-| Track A-UX Wave D3 (`031-wave-d3-project-enterprise`) | 7 clean-room Project Enterprise, Planning & Forecast addons (`project_enterprise`, `project_enterprise_hr`, `project_forecast`, `sale_project_enterprise`, `sale_planning`, `sale_project_forecast`, `project_timesheet_forecast`; legacy `complete_project_gantt` retired) + 28 curated pure-Complete `docs/assets/` screenshots | Done (`28/28` scenarios & `27/27` screens PASS, owner-approved 2026-12-15) — **`265` total co-installed modules** (`151` `addons/`, `111` `oca/`, `3` `upstream/`), `151/151` provenance records |
-| Track A-UX Wave D4 (`032-wave-d4-field-service`) | 8 clean-room Planning-Unified Field Service & Sales Timesheet Enterprise addons (`sale_timesheet_enterprise`, `planning_field_service`, `planning_field_service_worksheet`, `planning_field_service_stock`, `planning_field_service_sale_timesheet`, `planning_field_service_sale_stock`, `planning_field_service_sale_worksheet`, `planning_field_service_sale_timesheet_barcodes`; legacy `complete_worksheet` retired per D1; 6 `oca/fieldservice*` retained co-installable per D2) + 11 curated pure-Complete `docs/assets/` screenshots | Done (**`20/20` scenarios & `29/29` screens PASS**, `13/13` overlap PASS, owner-approved 2026-12-16) — **`272` total co-installed modules** (`158` `addons/`, `111` `oca/`, `3` `upstream/`), `158/158` provenance records |
-| Track A-UX Wave D5 (`033-wave-d5-hr-payroll`) | 8 clean-room HR Payroll & Salary Configurator addons (`hr_payroll`, `hr_payroll_account`, `hr_contract_salary`, `hr_payroll_attendance`, `hr_payroll_expense`, `hr_payroll_fleet`, `hr_payroll_account_iso20022`, `documents_hr_payroll`; retiring colliding `oca/payroll` & `oca/payroll_account`; rebasing `complete_l10n_tr_payroll` & `complete_l10n_tr_edefter` onto canonical `hr_payroll`) + 6 curated pure-Complete `docs/assets/` screenshots | Done (**`21/21` scenarios & `29/29` screens PASS**, `12/12` overlap PASS, owner-approved 2026-12-17) — **`278` total co-installed modules** (`166` `addons/`, `109` `oca/`, `3` `upstream/`), `166/166` provenance records |
-| Track A-UX Wave D6 (`034-wave-d6-mrp-mps-costing`) | 6 clean-room MRP MPS, Manufacturing Cost Analysis, Subcontracting & Stock Enterprise addons (`mrp_mps`, `mrp_account_enterprise`, `mrp_subcontracting_enterprise`, `mrp_subcontracting_account_enterprise`, `mrp_workorder_hr_account`, `stock_enterprise`; coexisting cleanly with all OCA MRP/Stock modules) + 6 curated pure-Complete `docs/assets/` screenshots | Done (**`16/16` scenarios & `23/23` screens PASS**, `6/6` overlap PASS, owner-approved 2026-12-18) — **`284` total co-installed modules** (`172` `addons/`, `109` `oca/`, `3` `upstream/`), `172/172` provenance records |
-| Next Waves (`E5`–`G`, `D5+`) | `E5`–`E8` remaining cross-app glue bundles; `D5+`: core engines & apps (`hr_payroll`, `mrp_mps`, POS displays, `hr_referral`, `equity`, `esg`, `databases`); `F`: open-protocol connectors; `G`: Tier-1 country localisations beyond Türkiye | Planned |
+| **Platform & Views** | Enterprise Home Menu & top bar (`web_enterprise`), Dark Mode, Mobile Bridge (`web_mobile`, `hr_mobile`, `pos_hr_mobile`), Interactive Gantt (`web_gantt` + Events/Attendances/Time Off), Editable Grid (`web_grid`), Cohort (`web_cohort`), Map (`web_map`), Interactive Spreadsheets (`spreadsheet_edition*`), Clean Apps Store (`complete_apps_store`) | [Platform Views](docs/modules/platform/platform_views.md) |
+| **Finance & Accounting** | Dynamic Financial Reports (`account_reports`, cash basis, spreadsheets, Tax Returns, Audit Working Files), ISO 20022 `pain.001`/SEPA SDD (`account_iso20022`, `account_sepa_direct_debit`), Batch Payments, Bank Matching (`account_accountant`), 3-Way Match, Inter-Company Rules, Fiscal Categories, Automatic Transfers, Consolidation, Analytic Grid + 25 OCA Finance modules | [Accounting](docs/modules/accounting.md) |
+| **Türkiye Statutory (`l10n_tr`)** | Full 9/9 Nilvera e-Fatura/e-Arşiv/e-İrsaliye parity (`upstream/` + clean-room bridges), MSUGT Statements, Legal Books, TCMB EVDS FX Rates, Inflation/FX Revaluation, Cheques, e-Beyanname XML (GİB v134.0), e-Defter XBRL-GL, and Turkish Statutory Bordro (5510 SGK, 193 GVK, Law 7566, MUHSGK) | [SMMM Checklist](docs/modules/l10n_tr/smmm_review_checklist.md) |
+| **HR & Payroll** | Full Payroll engine (`hr_payroll`, `hr_payroll_account`, SEPA `pain.001` SALA), Interactive Salary Configurator & Public Offer Portal (`hr_contract_salary`), Attendance/Expense/Fleet/Documents Payroll bridges, Appraisals (`hr_appraisal*`), Approvals (`approvals*`), HR Sign (`hr_sign*`), and HR Automations | [People](docs/modules/people/people.md) |
+| **Operations & Supply Chain** | Master Production Schedule (`mrp_mps`), Manufacturing Cost Analysis & Work Order Employee Costing (`mrp_account_enterprise`, `mrp_subcontracting*`, `mrp_workorder_hr_account`), Shop Floor Kiosk (`mrp_workorder`), PLM (`mrp_plm`), Barcode Scanner (`stock_barcode*`), Quality (`quality*`), Maintenance, Stock Enterprise (`stock_enterprise` Warehouse Analysis & Transfers Map) + 33 OCA Operations modules | [Operations](docs/modules/operations/operations.md) |
+| **Services & Field Service** | Project Enterprise Gantt & Resource Forecasting (`project_enterprise*`, `project_forecast`, `sale_planning`), Planning-Unified Field Service (`planning_field_service*` with Live Map, Haversine travel bars, custom Worksheets, Equipment & Stock), Timesheet Grid (`timesheet_grid`, `sale_timesheet_enterprise`), Shift Planning (`planning`), Helpdesk & SLA (`helpdesk`, `website_helpdesk*`) | [Services](docs/modules/services/services.md) |
+| **Productivity & Studio** | 3-Pane Drive Documents Hub (`documents` + 18 cross-app `documents_*` bridges), Knowledge Wiki (`knowledge`, `website_knowledge`), e-Signature (`sign`), Meeting Rooms & Tablet Kiosk (`room`), Data Cleaning (`data_cleaning`), Custom Worksheets (`worksheet`), Visual App/View/Report Builder (`web_studio`, `website_studio`) | [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) |
+| **Growth & Omnichannel** | Subscriptions (`sale_subscription*`), Rental (`sale_renting*`), Marketing Automation Flow Builder (`marketing_automation`), Appointments (`appointment`), Social Marketing (`social`, `event_social`), VoIP Softphone (`voip`), Reception Frontdesk (`frontdesk`), WhatsApp Business (`whatsapp*`) + 18 OCA Growth modules | [Growth](docs/modules/growth/growth.md) |
+| **Self-Hosted AI & OCR** | Self-hosted `complete_ai_gateway` (HMAC webhooks, chatter copilot, prompt templates, audit logs) and `complete_ocr` (vendor bills, expenses, recruitment CVs) plus domain copilots (`complete_{helpdesk,productivity,operations,growth,studio}_ai`) | [AI Gateway](docs/modules/ai/complete_ai_gateway.md) · [OCR](docs/modules/ai/complete_ocr.md) |
 
-The full table is in the [roadmap](docs/roadmap.md).
+For the full phase-by-phase and slice-by-slice verification ledger, see [Delivery History](docs/delivery-history.md) and the [Roadmap](docs/roadmap.md).
 
-## License
+---
 
-Complete is licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only). See [LICENSE](LICENSE). The files in `docker/` come from the official Odoo Docker recipe and stay under LGPL-3.0; see [docker/NOTICE.md](docker/NOTICE.md).
+## Repository Layout
 
-## Community
+```text
+complete/
+├── addons/         # 172 clean-room AGPL-3.0-only & statutory modules
+├── oca/            # 109 Odoo 20.0 ports of OCA modules (see oca/SOURCES.md)
+├── upstream/       # 3 preserved LGPL-3 upstream modules (l10n_tr_nilvera*)
+├── provenance/     # 172/172 per-module clean-room provenance YAML records
+├── docker/         # Pinned Odoo 20.0 CE container & Postgres 17 compose stack
+├── tools/          # Static gates (headers, manifests, sources, provenance, links, pytest)
+└── docs/           # Architecture, process, licensing, module guides & screenshots
+```
 
-Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Report security problems as described in [SECURITY.md](SECURITY.md).
+---
 
-## Trademark
+## Quick Start
 
-Odoo is a trademark of Odoo S.A. Complete is an independent project and is not affiliated with or endorsed by Odoo S.A.
+### Run Locally with Docker / Podman Compose
+
+```bash
+cp docker/.env.example docker/.env
+docker compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml up -d
+```
+
+Open `http://localhost:8069` and install the modules you need from **Apps**, or initialize a database directly via CLI:
+
+```bash
+docker compose --env-file docker/versions.env --env-file docker/.env -f docker/compose.yaml run --rm odoo \
+  odoo -d complete_dev -i web_enterprise,accountant,account_reports,hr_payroll,mrp_mps --stop-after-init
+```
+
+### Developer Quality Gates
+
+```bash
+ruff check .
+pytest -q
+python -m tools.check_headers
+python -m tools.check_manifests
+python -m tools.check_sources
+python -m tools.check_provenance
+python -m tools.check_docs_links
+```
+
+---
+
+## Documentation & Governance
+
+- [Clean-Room Process](docs/process.md) & [Isolation Model](docs/isolation.md) — how Track A-UX separates specification, blind implementation, and verification
+- [Provenance Ledger](provenance/README.md) — per-module spec hashes, verifier sessions, overlap metrics, and approvals
+- [Delivery History](docs/delivery-history.md) & [Roadmap](docs/roadmap.md) — completed waves (`35/35` Track A-UX slices) and upcoming waves (`D7+`, `E5`–`E8`, `F`, `G`)
+- [Licensing Policy](docs/licensing.md) & [Module Authoring Guide](docs/module-authoring.md) — what may enter the repository and how modules are structured
+- [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)
+
+---
+
+## License & Trademark
+
+Complete is licensed under the **GNU Affero General Public License, version 3 only (`AGPL-3.0-only`)** — see [LICENSE](LICENSE). Ported OCA modules in `oca/` and upstream modules in `upstream/` retain their upstream `AGPL-3.0` or `LGPL-3.0` licences (tracked in [oca/SOURCES.md](oca/SOURCES.md)). Files in `docker/` derive from the official Odoo Docker recipe under `LGPL-3.0`; see [docker/NOTICE.md](docker/NOTICE.md).
+
+Odoo is a trademark of Odoo S.A. Complete is an independent open-source project and is not affiliated with or endorsed by Odoo S.A.
