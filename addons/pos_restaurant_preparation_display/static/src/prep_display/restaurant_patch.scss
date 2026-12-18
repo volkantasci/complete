@@ -1,0 +1,26 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_pdis_card {
+    &.o_pdis_card_pending {
+        border-style: dashed;
+    }
+    .o_pdis_pending_badge {
+        background-color: #f5a623;
+        color: #1f1f1f;
+        border-radius: 0.25rem;
+        padding: 0.125rem 0.5rem;
+        font-weight: 600;
+    }
+    .o_pdis_table_badge {
+        color: #495057;
+        font-weight: 600;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .o_pdis_card .o_pdis_table_badge {
+        color: #e9ecef;
+    }
+}
+

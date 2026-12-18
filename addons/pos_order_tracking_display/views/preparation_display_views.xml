@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model='ir.ui.view' id='preparation_display_view_kanban_inherit'>
+        <field name='name'>pos.prep.display.kanban.order.tracking</field>
+        <field name='model'>pos.prep.display</field>
+        <field name='inherit_id' ref='pos_enterprise.preparation_display_view_kanban'/>
+        <field name='arch' type='xml'>
+            <xpath expr="//div[@name='card_left']" position='inside'>
+                <button type='object' name='open_customer_display' class='btn btn-secondary o_pdis_tracking_btn'>
+                    Order Status Screen
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

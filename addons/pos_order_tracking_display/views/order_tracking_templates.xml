@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id='index' name='POS Order Tracking Display'>
+        &lt;!DOCTYPE html&gt;
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+                <meta name='viewport' content='width=device-width, initial-scale=1, user-scalable=no'/>
+                <title>Order Status</title>
+                <script type='text/javascript'>
+                    var odoo = <t t-out="json.dumps({
+                        'csrf_token': request.csrf_token(None),
+                        'debug': debug,
+                        '__session_info__': session_info,
+                        'access_token': access_token,
+                    })"/>;
+                </script>
+                <t t-call-assets='pos_order_tracking_display.assets'/>
+            </head>
+            <body class='o_order_tracking_body'>
+                <div id='pos_order_tracking_root' class='o_order_tracking_root'/>
+                <script id='pos_order_tracking_data' type='application/json'><t t-out="json.dumps({
+                    'accessToken': access_token,
+                    'autoClear': auto_clear,
+                    'clearTimeInterval': clear_time_interval,
+                    'initialData': initial_data,
+                })"/></script>
+            </body>
+        </html>
+    </template>
+</odoo>
+

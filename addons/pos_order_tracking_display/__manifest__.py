@@ -1,0 +1,41 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+{
+    'name': 'PoS Order Tracking Customer Display',
+    'summary': 'Public customer-facing pickup readiness board linked from the Prep Display',
+    'version': '20.0.1.0.0',
+    'category': 'Sales/Point of Sale',
+    'license': 'AGPL-3',
+    'author': 'Complete contributors',
+    'website': 'https://github.com/volkantasci/complete',
+    'depends': ['pos_enterprise', 'pos_self_order'],
+    'auto_install': True,
+    'data': [
+        'views/preparation_display_views.xml',
+        'views/order_tracking_templates.xml',
+    ],
+    'assets': {
+        'pos_order_tracking_display.assets': [
+            ('include', 'web._assets_helpers'),
+            ('include', 'web._assets_frontend_helpers'),
+            'web/static/src/scss/pre_variables.scss',
+            'web/static/lib/bootstrap/scss/_variables.scss',
+            'web/static/lib/bootstrap/scss/_variables-dark.scss',
+            'web/static/lib/bootstrap/scss/_maps.scss',
+            ('include', 'web._assets_bootstrap_frontend'),
+            ('include', 'web.icons_fonts'),
+            ('include', 'web._assets_core'),
+            'bus/static/src/*.js',
+            'bus/static/src/services/**/*.js',
+            ('remove', 'bus/static/src/services/assets_watchdog_plugin.js'),
+            ('remove', 'bus/static/src/simple_notification_plugin.js'),
+            'bus/static/src/workers/*',
+            ('remove', 'bus/static/src/workers/bus_worker_script.js'),
+            'pos_order_tracking_display/static/src/order_tracking/order_tracking_display.js',
+            'pos_order_tracking_display/static/src/order_tracking/order_tracking_display.xml',
+            'pos_order_tracking_display/static/src/order_tracking/order_tracking_display.scss',
+        ],
+    },
+    'installable': True,
+    'application': False,
+}
