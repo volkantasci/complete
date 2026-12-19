@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_recruitment_stage_view_form_inherit_referral" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.form.referral</field>
+        <field name="model">hr.recruitment.stage</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='configuration']" position="inside">
+                <field name="use_in_referral"/>
+                <field name="points" invisible="not use_in_referral"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_recruitment_stage_view_list_inherit_referral" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.list.referral</field>
+        <field name="model">hr.recruitment.stage</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_recruitment_stage_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='hired_stage']" position="after">
+                <field name="use_in_referral"/>
+                <field name="points"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

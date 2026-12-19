@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 60">
+<path d="M8 8 h150 l14 22 -14 22 H8 z" fill="#E0294A"/>
+<path d="M8 8 h150 l14 22 -14 22 H8 z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 6"/>
+<text x="86" y="40" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF" letter-spacing="2">NEW!</text>
+</svg>

@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="referral_email_body_template">
+        <div>
+            <p>Hello,</p>
+            <p>I wanted to share an opening that could be a good match for you: <strong t-out="job_name or 'an open role'"/>.</p>
+            <p>You can review the details and apply here: <a t-att-href="job_url or '#'" t-out="job_url or ''"/></p>
+            <p>Shared by <t t-out="employee_name or 'a colleague'"/>.</p>
+        </div>
+    </template>
+
+    <template id="referral_campaign_email_body_template">
+        <div>
+            <p>Hi [employee_name],</p>
+            <p>We have an opening for <t t-out="job_name or 'a role'"/> and would value your help in finding the right person.</p>
+            <p>Share this tracked link with people in your network: <a href="[job_url]">[job_url]</a></p>
+            <p>Thank you,<br/><t t-out="employee_name or ''"/></p>
+        </div>
+    </template>
+
+    <template id="referral_campaign_sms_template">Hi [employee_name], we are hiring for <t t-out="job_name or 'a role'"/>! Know someone great? Share this link: [job_url]</template>
+</odoo>

@@ -1,0 +1,32 @@
+id,name,model_id,group_id/id,operation,domain
+hr_referral_points_emp_rule,Referral points user,hr.referral.points,hr_referral.group_hr_recruitment_referral_user,r,"[('ref_user_id', '=', user.id)]"
+hr_referral_points_officer_rule,Referral points manager,hr.referral.points,hr_referral.group_hr_referral_manager,crud,
+hr_referral_points_comp_rule,Referral points multi-company,hr.referral.points,,crud,"[('company_id', 'in', company_ids)]"
+access_hr_recruitment_stage_referral_user,Recruitment stage referral user,hr.recruitment.stage,hr_referral.group_hr_recruitment_referral_user,r,
+access_hr_referral_reward_user,Referral reward user,hr.referral.reward,hr_referral.group_hr_recruitment_referral_user,r,
+hr_referral_reward_responsible_user_rule,Referral reward responsible user,hr.referral.reward,hr_referral.group_hr_referral_reward_responsible_user,u,"[('gift_manager_id', '=', user.id)]"
+hr_referral_reward_manager_user_rule,Referral reward manager,hr.referral.reward,hr_referral.group_hr_referral_manager,crud,
+hr_referral_reward_comp_rule,Referral reward multi-company,hr.referral.reward,,crud,"[('company_id', 'in', company_ids)]"
+access_hr_referral_alert_admin,Referral alert administrator,hr.referral.alert,hr_referral.group_hr_referral_manager,crud,
+access_hr_referral_alert_user,Referral alert user,hr.referral.alert,hr_referral.group_hr_recruitment_referral_user,r,
+hr_referral_alert_comp_rule,Referral alert multi-company,hr.referral.alert,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_hr_referral_report,Referral report reader,hr.referral.report,hr_referral.group_hr_referral_manager,r,
+report_hr_referral_report_comp_rule,Referral report multi-company,hr.referral.report,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_hr_referral_reward_report,Referral reward report reader,hr.referral.reward.report,hr_referral.group_hr_referral_manager,r,
+hr_referral_reward_report_comp_rule,Referral reward report multi-company,hr.referral.reward.report,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_hr_referral_onboarding_admin,Referral onboarding administrator,hr.referral.onboarding,hr_referral.group_hr_referral_manager,crud,
+access_hr_referral_onboarding_user,Referral onboarding user,hr.referral.onboarding,hr_referral.group_hr_recruitment_referral_user,r,
+hr_hr_referral_onboarding_comp_rule,Referral onboarding multi-company,hr.referral.onboarding,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_hr_referral_level_admin,Referral level administrator,hr.referral.level,hr_referral.group_hr_referral_manager,crud,
+access_hr_referral_level_user,Referral level user,hr.referral.level,hr_referral.group_hr_recruitment_referral_user,r,
+access_hr_referral_friend_user,Referral friend user,hr.referral.friend,hr_referral.group_hr_recruitment_referral_user,r,
+access_hr_referral_friend_admin,Referral friend administrator,hr.referral.friend,hr_referral.group_hr_referral_manager,crud,
+access_hr_referral_link_to_share,Referral share wizard,hr.referral.link.to.share,hr_referral.group_hr_recruitment_referral_user,cru,
+access_hr_referral_send_mail,Referral send mail wizard,hr.referral.send.mail,hr_referral.group_hr_recruitment_referral_user,cru,
+access_hr_referral_send_sms,Referral send sms wizard,hr.referral.send.sms,hr_referral.group_hr_recruitment_referral_user,cru,
+hr_applicant_officer_rule,Applicant officer access,hr.applicant,hr_recruitment.group_hr_recruitment_user,crud,
+hr_applicant_interviewer_rule,Applicant interviewer access,hr.applicant,hr_recruitment.group_hr_recruitment_interviewer,r,"['|', ('job_id.interviewer_ids', 'in', user.id), ('interviewer_ids', 'in', user.id)]"
+hr_applicant_referral_user_rule_1,Applicant referred by me,hr.applicant,hr_referral.group_hr_recruitment_referral_user,r,"[('ref_user_id', '=', user.id)]"
+access_hr_referral_alert_mail_wizard,Referral alert mail wizard,hr.referral.alert.mail.wizard,hr_referral.group_hr_referral_manager,crud,
+access_hr_referral_campaign_wizard,Referral campaign wizard,hr.referral.campaign.wizard,hr_recruitment.group_hr_recruitment_user,crud,
+access_hr_employee_referral_officer,Employee read for referral officers,hr.employee,hr_recruitment.group_hr_recruitment_user,r,

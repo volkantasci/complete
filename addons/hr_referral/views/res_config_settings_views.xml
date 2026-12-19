@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_referral" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.hr.referral</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_recruitment.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app
+                    data-string="Referrals"
+                    string="Referrals"
+                    name="hr_referral"
+                    groups="hr_recruitment.group_hr_recruitment_user"
+                >
+                    <block title="Referral Dashboard" name="hr_referral_dashboard_block">
+                        <setting
+                            id="hr_referral_background_setting"
+                            string="Dashboard Background"
+                            help="Upload a custom background image for the referral dashboard, or restore the original layered artwork."
+                        >
+                            <div class="content-group mt-2">
+                                <field
+                                    name="hr_referral_background"
+                                    widget="image"
+                                    options="{'preview_image': '/hr_referral/static/img/background.svg'}"
+                                />
+                                <button
+                                    name="restore_default_referral_background"
+                                    type="object"
+                                    string="Restore Default"
+                                    class="btn btn-secondary mt-2"
+                                />
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,54 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_hr_referral_wrapper,
+[data-bs-theme="dark"] .o_hr_referral_wrapper,
+.o_web_theme_dark .o_hr_referral_wrapper {
+    color: #ffffff;
+    background: linear-gradient(180deg, #1e1f24 0%, #2b2d34 55%, #3b1560 100%);
+}
+
+.o_hr_referral_wrapper .o_hr_referral_points_card,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_points_card,
+.o_web_theme_dark .o_hr_referral_wrapper .o_hr_referral_points_card {
+    background: #2b2d34;
+    color: #ffffff;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+}
+
+.o_hr_referral_wrapper .o_hr_referral_alert_banner,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_alert_banner,
+.o_web_theme_dark .o_hr_referral_wrapper .o_hr_referral_alert_banner {
+    background: rgba(43, 45, 52, 0.88);
+    color: #f2f2f5;
+}
+
+.o_hr_referral_wrapper .o_hr_referral_reward_card,
+.o_hr_referral_wrapper .o_hr_referral_job_card,
+.o_hr_referral_wrapper .o_hr_referral_applicant_card,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_reward_card,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_job_card,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_applicant_card,
+.o_web_theme_dark .o_hr_referral_wrapper .o_hr_referral_reward_card,
+.o_web_theme_dark .o_hr_referral_wrapper .o_hr_referral_job_card,
+.o_web_theme_dark .o_hr_referral_wrapper .o_hr_referral_applicant_card {
+    background: #2b2d34;
+    color: #f2f2f5;
+    border: 1px solid #3e414c;
+}
+
+.o_hr_referral_wrapper .o_hr_referral_points_side span,
+.o_hr_referral_wrapper .o_hr_referral_recruiter,
+.o_hr_referral_wrapper .o_hr_referral_job_description,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_points_side span,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_recruiter,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_job_description {
+    color: #c9ccd6;
+}
+
+.o_hr_referral_wrapper .o_hr_referral_actions .btn-light,
+[data-bs-theme="dark"] .o_hr_referral_wrapper .o_hr_referral_actions .btn-light {
+    background: #2b2d34;
+    color: #ffffff;
+    border-color: #3e414c;
+}
