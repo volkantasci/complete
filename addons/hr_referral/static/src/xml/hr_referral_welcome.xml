@@ -1,7 +1,6 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<templates xml:space="preserve">
-    <t t-name="hr_referral.Welcome">
+<templates xml:space="preserve"> <t t-name="hr_referral.Welcome">
         <div
             class="o_hr_referral_welcome o_hr_referral_wrapper"
             t-att-class="{ 'o_hr_referral_mobile': this.state.isMobile }"
@@ -33,7 +32,7 @@
                         />
                         <img
                             t-if="slide"
-                            t-att-src="'data:image/svg+xml;base64,' + slide.image"
+                            t-att-src="this.imageDataUrl(slide.image)"
                             class="o_hr_referral_onboarding_image"
                             alt="Onboarding illustration"
                         />
@@ -90,7 +89,7 @@
                                 t-on-click="() => this.selectFriend(friend.id)"
                             >
                                 <img
-                                    t-att-src="'data:image/svg+xml;base64,' + friend.image_head"
+                                    t-att-src="this.imageDataUrl(friend.image_head)"
                                     t-att-alt="friend.name"
                                 />
                                 <span t-out="friend.name"/>
@@ -137,6 +136,29 @@
                         </t>
                     </div>
                     <div class="o_hr_referral_hero">
+                        <div class="o_hr_referral_points_card">
+                            <div class="o_hr_referral_points_side">
+                                <span>Total</span>
+                                <strong>
+                                    <t t-out="this.state.data.points.total"/>
+                                    <img
+                                        src="/hr_referral/static/img/star_silver.svg"
+                                        alt="Silver star"
+                                    />
+                                </strong>
+                            </div>
+                            <div class="o_hr_referral_points_gap" aria-hidden="true"/>
+                            <div class="o_hr_referral_points_side">
+                                <span>To Spend</span>
+                                <strong>
+                                    <t t-out="this.state.data.points.to_spend"/>
+                                    <img
+                                        src="/hr_referral/static/img/star_gold.svg"
+                                        alt="Gold star"
+                                    />
+                                </strong>
+                            </div>
+                        </div>
                         <div class="o_hr_referral_profile">
                             <div
                                 class="o_hr_referral_progress_ring"
@@ -162,49 +184,43 @@
                                 t-on-click="() => this.levelUp()"
                             >Level Up!</button>
                         </div>
-                        <div class="o_hr_referral_points_card">
-                            <div class="o_hr_referral_points_side">
-                                <span>Total</span>
-                                <strong>
-                                    <t t-out="this.state.data.points.total"/>
-                                    <img
-                                        src="/hr_referral/static/img/star_silver.svg"
-                                        alt="Silver star"
-                                    />
-                                </strong>
-                            </div>
-                            <div class="o_hr_referral_points_side">
-                                <span>To Spend</span>
-                                <strong>
-                                    <t t-out="this.state.data.points.to_spend"/>
-                                    <img
-                                        src="/hr_referral/static/img/star_gold.svg"
-                                        alt="Gold star"
-                                    />
-                                </strong>
-                            </div>
-                        </div>
                     </div>
                     <div class="o_hr_referral_lineup">
+                        <div class="o_hr_referral_lineup_side o_hr_referral_lineup_left">
+                            <t
+                                t-foreach="this.lineupLeftFriends"
+                                t-as="hired"
+                                t-key="hired.id"
+                            >
+                                <img
+                                    t-attf-class="o_hr_referral_lineup_friend {{ hired.position }}"
+                                    t-att-src="this.imageDataUrl(hired.image)"
+                                    t-att-title="hired.friend_name"
+                                    t-att-alt="hired.friend_name"
+                                />
+                            </t>
+                        </div>
                         <img
                             t-if="this.state.data.level and this.state.data.level.image"
                             class="o_hr_referral_level_avatar"
-                            t-att-src="'data:image/svg+xml;base64,' + this.state.data.level.image"
+                            t-att-src="this.imageDataUrl(this.state.data.level.image)"
                             t-att-title="this.state.data.level.name"
                             alt="Current level"
                         />
-                        <t
-                            t-foreach="this.state.data.hired_friends"
-                            t-as="hired"
-                            t-key="hired.id"
-                        >
-                            <img
-                                t-attf-class="o_hr_referral_lineup_friend {{ hired.position }}"
-                                t-att-src="'data:image/svg+xml;base64,' + hired.image"
-                                t-att-title="hired.friend_name"
-                                t-att-alt="hired.friend_name"
-                            />
-                        </t>
+                        <div class="o_hr_referral_lineup_side o_hr_referral_lineup_right">
+                            <t
+                                t-foreach="this.lineupRightFriends"
+                                t-as="hired"
+                                t-key="hired.id"
+                            >
+                                <img
+                                    t-attf-class="o_hr_referral_lineup_friend {{ hired.position }}"
+                                    t-att-src="this.imageDataUrl(hired.image)"
+                                    t-att-title="hired.friend_name"
+                                    t-att-alt="hired.friend_name"
+                                />
+                            </t>
+                        </div>
                     </div>
                     <div class="o_hr_referral_stats">
                         <button

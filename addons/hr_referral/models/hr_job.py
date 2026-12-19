@@ -7,8 +7,10 @@ class HrJob(models.Model):
     _inherit = "hr.job"
 
     job_open_date = fields.Date(string="Open Date", default=fields.Date.today)
-    utm_campaign_id = fields.Many2one(
-        "utm.campaign", string="Referral Campaign", ondelete="restrict"
+    utm_campaign_id = (
+        fields.Many2one(
+            "utm.campaign", string="Referral Campaign", ondelete="restrict"
+        )
     )
     max_points = fields.Integer(string="Maximum Points", compute="_compute_max_points")
     direct_clicks = fields.Integer(
@@ -32,7 +34,9 @@ class HrJob(models.Model):
             ("job_ids", "in", job_ids),
         ]
 
-    def _compute_max_points(self):
+    def _compute_max_points(
+        self,
+    ):
         jobs = self.filtered(lambda job: job.id)
         stages = self.env["hr.recruitment.stage"].sudo().search(
             self._referral_stage_domain(jobs.ids)
@@ -195,7 +199,9 @@ class HrJob(models.Model):
             for field_name, value in values.items():
                 job[field_name] = value
 
-    def action_share_external(self):
+    def action_share_external(
+        self,
+    ):
         self.ensure_one()
         channel = self.env.context.get("channel", "direct")
         wizard = self.env["hr.referral.link.to.share"].create(
@@ -216,8 +222,11 @@ class HrJob(models.Model):
             "target": "new",
         }
 
-    def action_referral_campaign(self):
+    def action_referral_campaign(
+        self,
+    ):
         self.ensure_one()
+        default_company_id = self.company_id.id
         return {
             "type": "ir.actions.act_window",
             "name": self.env._("Promotion Campaign"),
@@ -226,7 +235,7 @@ class HrJob(models.Model):
             "target": "new",
             "context": {
                 "default_job_id": self.id,
-                "default_company_id": self.company_id.id,
+                "default_company_id": default_company_id,
             },
         }
 

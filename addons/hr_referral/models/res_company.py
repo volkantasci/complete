@@ -13,7 +13,8 @@ class ResCompany(models.Model):
 
     def _default_referral_background(self):
         data = _DEFAULT_BACKGROUND_PATH.read_bytes()
-        return base64.b64encode(data).decode()
+        encoded = base64.b64encode(data)
+        return encoded.decode("utf-8")
 
     @api.model
     def _default_referral_background_bytes(self):
@@ -63,7 +64,9 @@ class ResCompany(models.Model):
         return result
 
     @api.model
-    def _init_default_background(self):
+    def _init_default_background(
+        self,
+    ):
         default = self._default_referral_background()
         companies = self.search([])
         for company in companies:

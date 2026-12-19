@@ -3,13 +3,15 @@
 from odoo import api, fields, models
 
 
-class HrReferralSendSms(models.TransientModel):
+class HrReferralSendSms(
+    models.TransientModel,
+):
     _name = "hr.referral.send.sms"
     _description = "Send Referral by SMS"
 
     job_id = fields.Many2one("hr.job", string="Job Position")
     url = fields.Char(string="Referral Link")
-    recipient = fields.Char(string="Recipient", required=True)
+    recipient = fields.Char(required=True, string="Recipient")
     body_plaintext = fields.Text(string="Message")
 
     def _render_body(self, job, url):

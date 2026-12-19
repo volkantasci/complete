@@ -4,7 +4,9 @@ from odoo import fields, models
 from odoo.exceptions import ValidationError
 
 
-class HrReferralAlertMailWizard(models.TransientModel):
+class HrReferralAlertMailWizard(
+    models.TransientModel,
+):
     _name = "hr.referral.alert.mail.wizard"
     _description = "Send Referral Alert by Email"
 

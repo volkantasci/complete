@@ -39,10 +39,9 @@ $referral_ink: #1f0971;
     z-index: 0;
 }
 
-.o_hr_referral_kanban_background,
-.o_hr_referral_kanban_grass {
-    position: fixed;
-    z-index: 0;
+.o_kanban_renderer.o_hr_referral_wrapper {
+    position: relative;
+    isolation: isolate;
 }
 
 .o_kanban_renderer.o_hr_referral_wrapper
@@ -89,9 +88,11 @@ $referral_ink: #1f0971;
 }
 
 .o_hr_referral_onboarding_header h1 {
+    color: #ffffff;
     font-size: 2.4rem;
     font-weight: 800;
     margin: 12px 0 4px;
+    text-shadow: 0 1px 12px rgba(20, 5, 60, 0.35);
 }
 
 .o_hr_referral_onboarding_header p {
@@ -229,19 +230,21 @@ $referral_ink: #1f0971;
 }
 
 .o_hr_referral_hero {
+    position: relative;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 24px;
-    flex-wrap: wrap;
     margin-bottom: 24px;
 }
 
 .o_hr_referral_profile {
+    position: relative;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
 }
 
 .o_hr_referral_progress_ring {
@@ -289,21 +292,34 @@ $referral_ink: #1f0971;
 }
 
 .o_hr_referral_points_card {
-    display: flex;
-    align-items: stretch;
-    gap: 24px;
+    position: absolute;
+    top: 68px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 120px 1fr;
+    align-items: center;
+    width: 360px;
+    max-width: 100%;
+    height: 76px;
     background: rgba(255, 255, 255, 0.92);
     color: #2b2140;
     border-radius: 999px;
-    padding: 14px 32px;
+    padding: 0 24px;
     box-shadow: 0 10px 26px rgba(20, 5, 60, 0.24);
+}
+
+.o_hr_referral_points_gap {
+    pointer-events: none;
 }
 
 .o_hr_referral_points_side {
     display: flex;
     flex-direction: column;
     align-items: center;
-    min-width: 90px;
+    min-width: 0;
+    text-align: center;
 }
 
 .o_hr_referral_points_side span {
@@ -335,13 +351,22 @@ $referral_ink: #1f0971;
     gap: 12px;
     min-height: 190px;
     margin: 8px auto 24px;
+}
+
+.o_hr_referral_lineup_side {
+    display: flex;
     flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    max-width: 38%;
 }
 
 .o_hr_referral_level_avatar {
     width: 150px;
     height: 150px;
     border-radius: 50%;
+    flex-shrink: 0;
 }
 
 .o_hr_referral_lineup_friend {
@@ -483,27 +508,28 @@ $referral_ink: #1f0971;
 
 .o_hr_referral_ribbon {
     position: absolute;
-    top: 18px;
-    right: -42px;
-    width: 160px;
+    top: 22px;
+    right: -40px;
+    width: 150px;
     transform: rotate(45deg);
     text-align: center;
     color: #ffffff;
     font-weight: 800;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
-    padding: 4px 0;
+    font-size: 0.68rem;
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    padding: 3px 0;
 }
 
-.o_hr_referral_ribbon.progress {
+.o_hr_referral_ribbon_progress {
     background: $referral_plum;
 }
 
-.o_hr_referral_ribbon.hired {
+.o_hr_referral_ribbon_hired {
     background: #198754;
 }
 
-.o_hr_referral_ribbon.closed {
+.o_hr_referral_ribbon_closed {
     background: #dc3545;
 }
 
@@ -512,7 +538,16 @@ $referral_ink: #1f0971;
     justify-content: space-between;
     align-items: flex-start;
     gap: 10px;
-    padding-right: 32px;
+    padding-right: 58px;
+}
+
+.o_hr_referral_candidate_name,
+.o_hr_referral_candidate_job {
+    display: block;
+}
+
+.o_hr_referral_candidate_job {
+    margin-top: 1px;
 }
 
 .o_hr_referral_avatar_btn,
@@ -588,7 +623,25 @@ $referral_ink: #1f0971;
 
 @media (max-width: 767px) {
     .o_hr_referral_welcome {
-        padding: 12px 8px 64px;
+        padding: 12px 8px 32px;
+    }
+
+    .o_hr_referral_alerts {
+        gap: 6px;
+        margin-bottom: 12px;
+    }
+
+    .o_hr_referral_alert_banner {
+        gap: 8px;
+        padding: 6px 10px;
+    }
+
+    .o_hr_referral_new_badge {
+        width: 48px;
+    }
+
+    .o_hr_referral_alert_message {
+        font-size: 0.85rem;
     }
 
     .o_hr_referral_onboarding_header h1,
@@ -596,23 +649,88 @@ $referral_ink: #1f0971;
         font-size: 1.5rem;
     }
 
+    .o_hr_referral_hero {
+        margin-bottom: 8px;
+    }
+
+    .o_hr_referral_progress_ring {
+        width: 110px;
+        height: 110px;
+        padding: 5px;
+    }
+
     .o_hr_referral_points_card {
+        top: 55px;
         width: 100%;
-        justify-content: space-around;
-        padding: 12px 16px;
-        border-radius: 22px;
+        height: 66px;
+        grid-template-columns: 1fr 100px 1fr;
+        padding: 0 14px;
+        border-radius: 24px;
+    }
+
+    .o_hr_referral_points_side span {
+        font-size: 0.65rem;
+    }
+
+    .o_hr_referral_points_side strong {
+        font-size: 1.35rem;
+    }
+
+    .o_hr_referral_level_badge {
+        padding: 3px 12px;
+        font-size: 0.85rem;
+    }
+
+    .o_hr_referral_levelup {
+        padding: 3px 10px;
+        font-size: 0.8rem;
+    }
+
+    .o_hr_referral_lineup {
+        min-height: 120px;
+        gap: 6px;
+        margin: 4px auto 12px;
+    }
+
+    .o_hr_referral_level_avatar {
+        width: 104px;
+        height: 104px;
+    }
+
+    .o_hr_referral_lineup_side {
+        max-width: 35%;
+        gap: 4px;
+    }
+
+    .o_hr_referral_lineup_friend {
+        width: 62px;
+        height: 104px;
     }
 
     .o_hr_referral_stats {
         gap: 24px;
+        margin-bottom: 14px;
+    }
+
+    .o_hr_referral_stat strong {
+        font-size: 1.6rem;
     }
 
     .o_hr_referral_actions {
-        flex-direction: column;
+        flex-direction: row;
         align-items: stretch;
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding-bottom: 12px;
     }
 
     .o_hr_referral_actions .btn {
-        width: 100%;
+        flex: 1 1 0;
+        width: auto;
+        min-width: 0;
+        padding: 8px 4px;
+        font-size: 0.8rem;
+        line-height: 1.15;
+        white-space: normal;
     }
 }

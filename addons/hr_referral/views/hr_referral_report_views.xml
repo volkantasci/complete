@@ -2,51 +2,36 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <record id="hr_referral_report_view_graph" model="ir.ui.view">
-        <field name="name">hr.referral.report.graph</field>
-        <field name="model">hr.referral.report</field>
+        <field name="name">hr.referral.report.graph</field> <field name="model">hr.referral.report</field>
         <field name="arch" type="xml">
             <graph string="Referral Analysis" type="bar" stacked="1" sample="1">
-                <field name="medium_id"/>
-                <field name="job_id"/>
-                <field name="department_id"/>
-                <field name="ref_user_id"/>
-                <field name="referral_state"/>
-                <field name="earned_points" type="measure"/>
-                <field name="points_not_hired" type="measure"/>
-                <field name="employee_referral_hired" type="measure"/>
-                <field name="employee_referral_refused" type="measure"/>
+                <field name="medium_id"/> <field name="referral_state"/> <field name="earned_points" type="measure"/>
+                <field name="points_not_hired" type="measure"/> <field name="employee_referral_hired" type="measure"/> <field name="employee_referral_refused" type="measure"/>
+                <field name="applicant_id" type="measure"/>
             </graph>
         </field>
     </record>
 
     <record id="hr_referral_report_view_pivot" model="ir.ui.view">
-        <field name="name">hr.referral.report.pivot</field>
-        <field name="model">hr.referral.report</field>
+        <field name="name">hr.referral.report.pivot</field> <field name="model">hr.referral.report</field>
         <field name="arch" type="xml">
             <pivot string="Referral Analysis" sample="1">
                 <field name="medium_id" type="row"/>
-                <field name="job_id" type="row"/>
-                <field name="department_id" type="row"/>
-                <field name="ref_user_id" type="row"/>
-                <field name="referral_state" type="col"/>
-                <field name="earned_points" type="measure"/>
-                <field name="points_not_hired" type="measure"/>
-                <field name="employee_referral_hired" type="measure"/>
-                <field name="employee_referral_refused" type="measure"/>
+                <field name="job_id" type="row"/> <field name="department_id" type="row"/> <field name="ref_user_id" type="row"/>
+                <field name="referral_state" type="col"/> <field name="earned_points" type="measure"/>
+                <field name="points_not_hired" type="measure"/> <field name="employee_referral_hired" type="measure"/> <field name="employee_referral_refused" type="measure"/>
             </pivot>
         </field>
     </record>
 
     <record id="hr_referral_report_view_list" model="ir.ui.view">
-        <field name="name">hr.referral.report.list</field>
-        <field name="model">hr.referral.report</field>
+        <field name="name">hr.referral.report.list</field> <field name="model">hr.referral.report</field>
         <field name="arch" type="xml">
             <list string="Referral Analysis" create="0" edit="0" delete="0" decoration-danger="referral_state == 'closed'">
                 <field name="write_date"/>
                 <field name="applicant_id"/>
                 <field name="job_id"/>
-                <field name="department_id" optional="show"/>
-                <field name="ref_user_id" widget="many2one_avatar_user"/>
+                <field name="department_id" optional="show"/> <field name="ref_user_id" widget="many2one_avatar_user"/>
                 <field name="medium_id"/>
                 <field name="referral_state" widget="badge"/>
                 <field name="earned_points" sum="Total Earned Points"/>
@@ -56,11 +41,8 @@
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
-    </record>
-
-    <record id="hr_referral_report_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.report.form</field>
-        <field name="model">hr.referral.report</field>
+    </record> <record id="hr_referral_report_view_form" model="ir.ui.view">
+        <field name="name">hr.referral.report.form</field> <field name="model">hr.referral.report</field>
         <field name="arch" type="xml">
             <form string="Referral Analysis" create="0" edit="0" delete="0">
                 <sheet>
@@ -68,13 +50,11 @@
                         <group>
                             <field name="applicant_id"/>
                             <field name="job_id"/>
-                            <field name="department_id"/>
-                            <field name="ref_user_id" widget="many2one_avatar_user"/>
+                            <field name="department_id"/> <field name="ref_user_id" widget="many2one_avatar_user"/>
                         </group>
                         <group>
                             <field name="write_date"/>
-                            <field name="medium_id"/>
-                            <field name="referral_state"/>
+                            <field name="medium_id"/> <field name="referral_state"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="earned_points"/>
                             <field name="points_not_hired"/>
@@ -88,8 +68,7 @@
     </record>
 
     <record id="hr_referral_report_view_search" model="ir.ui.view">
-        <field name="name">hr.referral.report.search</field>
-        <field name="model">hr.referral.report</field>
+        <field name="name">hr.referral.report.search</field> <field name="model">hr.referral.report</field>
         <field name="arch" type="xml">
             <search string="Referral Analysis">
                 <field name="applicant_id"/>
@@ -123,11 +102,10 @@
     </record>
 
     <record id="action_hr_referral_report" model="ir.actions.act_window">
-        <field name="name">Referral Analysis</field>
-        <field name="res_model">hr.referral.report</field>
+        <field name="name">Referral Analysis</field> <field name="res_model">hr.referral.report</field>
         <field name="view_mode">graph,pivot,list,form</field>
         <field name="search_view_id" ref="hr_referral_report_view_search"/>
-        <field name="context">{'search_default_current_month': 1, 'search_default_group_medium': 1}</field>
+        <field name="context">{'search_default_current_month': 1, }</field>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No referral data yet</p>
         </field>

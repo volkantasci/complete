@@ -8,7 +8,9 @@ class UtmCampaign(models.Model):
     _inherit = "utm.campaign"
 
     @api.ondelete(at_uninstall=False)
-    def _unlink_except_linked_jobs(self):
+    def _unlink_except_linked_jobs(
+        self,
+    ):
         jobs = self.env["hr.job"].sudo().search([("utm_campaign_id", "in", self.ids)])
         if jobs:
             raise UserError(

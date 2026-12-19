@@ -96,14 +96,18 @@ class HrApplicant(models.Model):
     last_valuable_stage_id = fields.Many2one(
         "hr.recruitment.stage", string="Last Referral Stage", copy=False
     )
-    is_accessible_to_current_user = fields.Boolean(
-        string="Accessible to Current User",
-        compute="_compute_is_accessible_to_current_user",
-        search="_search_is_accessible_to_current_user",
+    is_accessible_to_current_user = (
+        fields.Boolean(
+            string="Accessible to Current User",
+            compute="_compute_is_accessible_to_current_user",
+            search="_search_is_accessible_to_current_user",
+        )
     )
 
     @api.depends("referral_points_ids.points")
-    def _compute_earned_points(self):
+    def _compute_earned_points(
+        self,
+    ):
         for applicant in self:
             applicant.earned_points = sum(applicant.referral_points_ids.mapped("points"))
 
@@ -130,7 +134,9 @@ class HrApplicant(models.Model):
         return stages
 
     @api.depends("job_id", "stage_id", "company_id")
-    def _compute_shared_item_infos(self):
+    def _compute_shared_item_infos(
+        self,
+    ):
         for applicant in self:
             stages = applicant._referral_stages()
             current = applicant.stage_id
@@ -152,7 +158,9 @@ class HrApplicant(models.Model):
 
     @api.depends("interviewer_ids", "job_id.interviewer_ids")
     @api.depends_context("uid")
-    def _compute_is_accessible_to_current_user(self):
+    def _compute_is_accessible_to_current_user(
+        self,
+    ):
         user = self.env.user
         is_officer = user.has_group("hr_recruitment.group_hr_recruitment_user")
         for applicant in self:
@@ -165,7 +173,9 @@ class HrApplicant(models.Model):
                     or user in sudo_applicant.job_id.interviewer_ids
                 )
 
-    def _search_is_accessible_to_current_user(self, operator, value):
+    def _search_is_accessible_to_current_user(
+        self, operator, value,
+    ):
         if operator not in ("=", "!="):
             return NotImplemented
         want = bool(value) if operator == "=" else not bool(value)
@@ -195,7 +205,9 @@ class HrApplicant(models.Model):
             return field.name in self.REFERRAL_FIELDS
         return True
 
-    def check_field_access(self, field, operation):
+    def check_field_access(
+        self, field, operation,
+    ):
         field_name = getattr(field, "name", field)
         if (
             operation == "read"
@@ -212,7 +224,8 @@ class HrApplicant(models.Model):
                     field=field_name,
                 )
             )
-        return super().check_field_access(field, operation)
+        granted = super().check_field_access(field, operation)
+        return granted
 
     def _parse_utm_reference(self, reference):
         if isinstance(reference, models.BaseModel):
@@ -256,7 +269,9 @@ class HrApplicant(models.Model):
                     )
         return result
 
-    def _update_points(self, new_state_id, old_state_id):
+    def _update_points(
+        self, new_state_id, old_state_id,
+    ):
         gained_by_applicant = {}
         Stage = self.env["hr.recruitment.stage"]
         Points = self.env["hr.referral.points"].sudo()
@@ -512,7 +527,9 @@ class HrApplicant(models.Model):
                 applicant.sudo().write({"referral_state": "progress"})
         return result
 
-    def choose_a_friend(self, friend_id):
+    def choose_a_friend(
+        self, friend_id,
+    ):
         self.ensure_one()
         is_officer = self.env.user.has_group(
             "hr_recruitment.group_hr_recruitment_user"
@@ -645,7 +662,9 @@ class HrApplicant(models.Model):
         }
 
     @api.model
-    def retrieve_referral_data(self):
+    def retrieve_referral_data(
+        self,
+    ):
         user = self.env.user
         user_sudo = user.sudo()
         company = self.env.company

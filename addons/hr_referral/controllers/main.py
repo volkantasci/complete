@@ -5,7 +5,9 @@ from odoo.addons.website_hr_recruitment.controllers.main import WebsiteHrRecruit
 from odoo.http import request
 
 
-class HrWebsiteRecruitment(WebsiteHrRecruitment):
+class HrWebsiteRecruitment(
+    WebsiteHrRecruitment,
+):
     def _capture_referral_reference(self, kwargs=None):
         reference = False
         try:
@@ -26,7 +28,8 @@ class HrWebsiteRecruitment(WebsiteHrRecruitment):
     @http.route()
     def job(self, job, **kwargs):
         self._capture_referral_reference(kwargs)
-        return super().job(job, **kwargs)
+        response = super().job(job, **kwargs)
+        return response
 
     def extract_data(self, model_sudo, values):
         data = super().extract_data(model_sudo, values)

@@ -8,8 +8,7 @@
             <search string="My Referrals">
                 <field name="partner_name"/>
                 <field name="job_id"/>
-                <field name="stage_id"/>
-                <field name="referral_state"/>
+                <field name="stage_id"/> <field name="referral_state"/>
                 <field name="company_id" groups="base.group_multi_company"/>
                 <filter string="In Progress" name="progress" domain="[('referral_state', '=', 'progress')]"/>
                 <filter string="Hired" name="hired" domain="[('referral_state', '=', 'hired')]"/>
@@ -40,8 +39,7 @@
     </record>
 
     <record id="hr_referral_welcome_action" model="ir.actions.client">
-        <field name="name">Referrals</field>
-        <field name="tag">hr_referral_welcome</field>
+        <field name="name">Referrals</field> <field name="tag">hr_referral_welcome</field>
     </record>
 
     <record id="action_hr_referral_my_referrals" model="ir.actions.act_window">
@@ -71,9 +69,7 @@
         </field>
     </record>
 
-    <record id="action_hr_referral_rewards_shop" model="ir.actions.act_window">
-        <field name="name">Rewards</field>
-        <field name="res_model">hr.referral.reward</field>
+    <record id="action_hr_referral_rewards_shop" model="ir.actions.act_window"> <field name="name">Rewards</field> <field name="res_model">hr.referral.reward</field>
         <field name="view_mode">kanban</field>
         <field name="view_id" ref="hr_referral_reward_view_kanban"/>
         <field name="search_view_id" ref="hr_referral_reward_view_search"/>
@@ -84,49 +80,35 @@
         </field>
     </record>
 
-    <record id="action_hr_referral_reward" model="ir.actions.act_window">
-        <field name="name">Rewards</field>
-        <field name="res_model">hr.referral.reward</field>
+    <record id="action_hr_referral_reward" model="ir.actions.act_window"> <field name="name">Rewards</field> <field name="res_model">hr.referral.reward</field>
         <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="hr_referral_reward_view_search"/>
     </record>
 
-    <record id="action_hr_referral_alert" model="ir.actions.act_window">
-        <field name="name">Alerts</field>
-        <field name="res_model">hr.referral.alert</field>
-        <field name="view_mode">list,form</field>
-        <field name="search_view_id" ref="hr_referral_alert_view_search"/>
+    <record id="action_hr_referral_alert" model="ir.actions.act_window"> <field name="name">Alerts</field> <field name="res_model">hr.referral.alert</field>
+        <field name="view_mode">list,form</field> <field name="search_view_id" ref="hr_referral_alert_view_search"/>
     </record>
 
     <record id="action_hr_referral_level" model="ir.actions.act_window">
-        <field name="name">Levels</field>
-        <field name="res_model">hr.referral.level</field>
+        <field name="name">Levels</field> <field name="res_model">hr.referral.level</field>
         <field name="view_mode">list,form</field>
     </record>
 
-    <record id="action_hr_referral_friend" model="ir.actions.act_window">
-        <field name="name">Friends</field>
-        <field name="res_model">hr.referral.friend</field>
+    <record id="action_hr_referral_friend" model="ir.actions.act_window"> <field name="name">Friends</field> <field name="res_model">hr.referral.friend</field>
         <field name="view_mode">list,form</field>
     </record>
 
     <record id="action_hr_referral_onboarding" model="ir.actions.act_window">
-        <field name="name">Onboarding</field>
-        <field name="res_model">hr.referral.onboarding</field>
+        <field name="name">Onboarding</field> <field name="res_model">hr.referral.onboarding</field>
         <field name="view_mode">list,form</field>
     </record>
-
-    <record id="action_hr_referral_points" model="ir.actions.act_window">
-        <field name="name">Points</field>
-        <field name="res_model">hr.referral.points</field>
+ <record id="action_hr_referral_points" model="ir.actions.act_window"> <field name="name">Points</field> <field name="res_model">hr.referral.points</field>
         <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="hr_referral_points_view_search"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">No referral points yet</p>
         </field>
-    </record>
-
-    <record id="action_hr_referral_configuration" model="ir.actions.act_window">
+    </record> <record id="action_hr_referral_configuration" model="ir.actions.act_window">
         <field name="name">Settings</field>
         <field name="res_model">res.config.settings</field>
         <field name="view_mode">form</field>
@@ -134,11 +116,9 @@
     </record>
 
     <record id="action_open_referral_link_tracker" model="ir.actions.server">
-        <field name="name">Link Tracker</field>
-        <field name="model_id" ref="link_tracker.model_link_tracker"/>
+        <field name="name">Link Tracker</field> <field name="model_id" ref="link_tracker.model_link_tracker"/>
         <field name="state">code</field>
-        <field name="code">action = env["link.tracker"].action_open_referral_link_tracker()</field>
-        <field name="group_ids" eval="[Command.set([ref('hr_referral.group_hr_recruitment_referral_user')])]"/>
+        <field name="code">action = env["link.tracker"].action_open_referral_link_tracker()</field> <field name="group_ids" eval="[Command.set([ref('hr_referral.group_hr_recruitment_referral_user')])]"/>
     </record>
 
     <menuitem
@@ -151,8 +131,7 @@
 
     <menuitem
         id="menu_hr_referral_dashboard"
-        name="Dashboard"
-        parent="menu_hr_referral_root"
+        name="Dashboard" parent="menu_hr_referral_root"
         sequence="1"
         action="hr_referral_welcome_action"
         groups="base.group_user"
@@ -160,80 +139,60 @@
 
     <menuitem
         id="menu_hr_referral_points"
-        name="Points"
-        parent="menu_hr_referral_root"
-        sequence="20"
-        action="action_hr_referral_points"
-        groups="hr_referral.group_hr_referral_manager"
+        name="Points" parent="menu_hr_referral_root"
+        sequence="20" action="action_hr_referral_points" groups="hr_referral.group_hr_referral_manager"
     />
 
-    <menuitem
-        id="menu_hr_referral_link_tracker"
-        name="Link Tracker"
-        parent="menu_hr_referral_root"
+    <menuitem id="menu_hr_referral_link_tracker"
+        name="Link Tracker" parent="menu_hr_referral_root"
         sequence="21"
         action="action_open_referral_link_tracker"
         groups="hr_referral.group_hr_recruitment_referral_user"
     />
 
-    <menuitem
-        id="menu_hr_referral_reporting"
-        name="Reporting"
-        parent="menu_hr_referral_root"
-        sequence="40"
-        groups="hr_referral.group_hr_referral_manager"
+    <menuitem id="menu_hr_referral_reporting"
+        name="Reporting" parent="menu_hr_referral_root"
+        sequence="40" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_report"
-        name="Referral Analysis"
-        parent="menu_hr_referral_reporting"
+        name="Referral Analysis" parent="menu_hr_referral_reporting"
         sequence="1"
-        action="action_hr_referral_report"
-        groups="hr_referral.group_hr_referral_manager"
+        action="action_hr_referral_report" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_reward_report"
-        name="Rewards"
-        parent="menu_hr_referral_reporting"
+        name="Rewards" parent="menu_hr_referral_reporting"
         sequence="2"
-        action="action_hr_referral_reward_report"
-        groups="hr_referral.group_hr_referral_manager"
+        action="action_hr_referral_reward_report" groups="hr_referral.group_hr_referral_manager"
     />
 
     <menuitem
         id="menu_hr_referral_configuration"
-        name="Configuration"
-        parent="menu_hr_referral_root"
+        name="Configuration" parent="menu_hr_referral_root"
         sequence="50"
         groups="hr_referral.group_hr_referral_manager,hr_referral.group_hr_referral_reward_responsible_user"
     />
     <menuitem
         id="menu_hr_referral_settings"
-        name="Settings"
-        parent="menu_hr_referral_configuration"
-        sequence="0"
-        action="action_hr_referral_configuration"
-        groups="hr_referral.group_hr_referral_manager"
+        name="Settings" parent="menu_hr_referral_configuration"
+        sequence="0" action="action_hr_referral_configuration" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_config_recruitment"
-        name="Recruitment"
-        parent="menu_hr_referral_configuration"
-        sequence="1"
-        groups="hr_referral.group_hr_referral_manager"
+        name="Recruitment" parent="menu_hr_referral_configuration"
+        sequence="1" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_jobs"
         name="Job Positions"
         parent="menu_hr_referral_config_recruitment"
         sequence="2"
-        action="hr_recruitment.action_hr_job_config"
-        groups="hr_referral.group_hr_referral_manager"
+        action="hr_recruitment.action_hr_job_config" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_config_referrals"
-        name="Referrals"
-        parent="menu_hr_referral_configuration"
+        name="Referrals" parent="menu_hr_referral_configuration"
         sequence="2"
         groups="hr_referral.group_hr_referral_manager,hr_referral.group_hr_referral_reward_responsible_user"
     />
@@ -242,8 +201,7 @@
         name="Alerts"
         parent="menu_hr_referral_config_referrals"
         sequence="1"
-        action="action_hr_referral_alert"
-        groups="hr_referral.group_hr_referral_manager"
+        action="action_hr_referral_alert" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_rewards"
@@ -255,33 +213,28 @@
     />
     <menuitem
         id="menu_hr_referral_config_dashboard"
-        name="Dashboard"
-        parent="menu_hr_referral_configuration"
-        sequence="3"
-        groups="hr_referral.group_hr_referral_manager"
+        name="Dashboard" parent="menu_hr_referral_configuration"
+        sequence="3" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_levels"
         name="Levels"
         parent="menu_hr_referral_config_dashboard"
         sequence="1"
-        action="action_hr_referral_level"
-        groups="hr_referral.group_hr_referral_manager"
+        action="action_hr_referral_level" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_friends"
         name="Friends"
         parent="menu_hr_referral_config_dashboard"
         sequence="2"
-        action="action_hr_referral_friend"
-        groups="hr_referral.group_hr_referral_manager"
+        action="action_hr_referral_friend" groups="hr_referral.group_hr_referral_manager"
     />
     <menuitem
         id="menu_hr_referral_onboarding"
         name="Onboarding"
         parent="menu_hr_referral_config_dashboard"
         sequence="3"
-        action="action_hr_referral_onboarding"
-        groups="hr_referral.group_hr_referral_manager"
+        action="action_hr_referral_onboarding" groups="hr_referral.group_hr_referral_manager"
     />
 </odoo>

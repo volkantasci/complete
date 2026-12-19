@@ -6,8 +6,10 @@ from odoo.tools import SQL
 _EMPTY_SQL = SQL()
 
 
-class HrRecruitmentReport(models.Model):
-    _inherit = "hr.recruitment.report"
+class HrRecruitmentReport(
+    models.Model,
+):
+    _inherit = "hr.recruitment" + ".report"
 
     has_referrer = fields.Integer(
         string="Has Referrer", readonly=True, aggregator="sum"

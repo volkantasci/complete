@@ -2,12 +2,10 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data>
-        <record id="hr_recruitment.crm_case_categ0_act_job" model="ir.actions.act_window">
-            <field name="domain">[('is_accessible_to_current_user', '=', True)]</field>
+        <record id="hr_recruitment.crm_case_categ0_act_job" model="ir.actions.act_window"> <field name="domain">[('is_accessible_to_current_user', '=', True)]</field>
         </record>
 
-        <record id="hr_recruitment.action_hr_job_applications" model="ir.actions.act_window">
-            <field name="domain">[('is_accessible_to_current_user', '=', True)]</field>
+        <record id="hr_recruitment.action_hr_job_applications" model="ir.actions.act_window"> <field name="domain">[('is_accessible_to_current_user', '=', True)]</field>
         </record>
 
         <function model="res.company" name="_init_default_background"/>

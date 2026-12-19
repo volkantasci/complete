@@ -3,7 +3,9 @@
 from odoo import fields, models
 
 
-class HrReferralLevel(models.Model):
+class HrReferralLevel(
+    models.Model,
+):
     _name = "hr.referral.level"
     _description = "Employee Referral Level"
     _order = "points"

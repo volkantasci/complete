@@ -14,7 +14,7 @@ import { standardFieldProps } from "@web/views/fields/standard_field_props";
 import { user } from "@web/core/user";
 
 export class AvatarClickableImage extends Component {
-    static template = "hr_referral.AvatarClickableImage";
+    static template = "hr_referral.AvatarClickable" + "Image";
     props = useProps({ ...standardFieldProps });
 
     setup() {
@@ -42,13 +42,15 @@ export class AvatarClickableImage extends Component {
     }
 }
 
-export const avatarClickableImage = {
-    displayName: _t("Clickable Avatar"),
-    supportedTypes: ["binary", "image"],
-    component: AvatarClickableImage,
-};
+export const avatarClickableImage =
+    {
+        displayName: _t("Clickable Avatar"),
+        supportedTypes: ["binary", "image"], component: AvatarClickableImage,
+    };
 
-registry.category("fields").add("avatarClickableImage", avatarClickableImage);
+registry
+    .category("fields")
+    .add("avatarClickableImage", avatarClickableImage);
 
 export class CopyClipboardReferralButton extends Component {
     static template = "hr_referral.CopyClipboardReferralButton";
@@ -85,13 +87,16 @@ export class CopyClipboardReferralButton extends Component {
     }
 }
 
-export const copyClipboardReferralButton = {
-    displayName: _t("Copy Referral Link"),
-    supportedTypes: ["char"],
-    component: CopyClipboardReferralButton,
-};
+export const copyClipboardReferralButton =
+    {
+        displayName: _t("Copy Referral Link"),
+        supportedTypes: ["char"],
+        component: CopyClipboardReferralButton,
+    };
 
-registry.category("fields").add("CopyClipboardReferralButton", copyClipboardReferralButton);
+registry
+    .category("fields")
+    .add("CopyClipboardReferralButton", copyClipboardReferralButton);
 
 export class ReferralCardMany2OneAvatarUserField extends CardMany2OneAvatarUserField {
     props = useProps({
@@ -100,8 +105,10 @@ export class ReferralCardMany2OneAvatarUserField extends CardMany2OneAvatarUserF
     });
 }
 
+const referralCardDescription = buildM2OFieldDescription(ReferralCardMany2OneAvatarUserField);
+
 const referralCardAvatarField = {
-    ...buildM2OFieldDescription(ReferralCardMany2OneAvatarUserField),
+    ...referralCardDescription,
     additionalClasses: ["o_field_many2one_avatar", "o_hr_referral_recruiter_avatar"],
     relatedFields: user.isInternalUser ? [{ name: "write_date", type: "datetime" }] : [],
     extractProps(staticInfo, dynamicInfo) {

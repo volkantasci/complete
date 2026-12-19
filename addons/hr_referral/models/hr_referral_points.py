@@ -3,7 +3,9 @@
 from odoo import api, fields, models
 
 
-class HrReferralPoints(models.Model):
+class HrReferralPoints(
+    models.Model,
+):
     _name = "hr.referral.points"
     _description = "Employee Referral Points"
     _rec_name = "points"
@@ -39,7 +41,7 @@ class HrReferralPoints(models.Model):
 
     def _compute_display_name(self):
         for record in self:
-            record.display_name = str(record.points)
+            record.display_name = f"{record.points}"
 
     def _invalidate_referral_caches(self):
         self.env["hr.applicant"].sudo().invalidate_model(

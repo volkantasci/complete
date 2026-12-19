@@ -2,14 +2,11 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <data>
-        <record id="utm_source_referral_link_facebook" model="utm.source">
-            <field name="name">Referral Link Facebook</field>
+        <record id="utm_source_referral_link_facebook" model="utm.source"> <field name="name">Referral Link Facebook</field>
         </record>
-        <record id="utm_source_referral_link_twitter" model="utm.source">
-            <field name="name">Referral Link X</field>
+        <record id="utm_source_referral_link_twitter" model="utm.source"> <field name="name">Referral Link X</field>
         </record>
-        <record id="utm_source_referral_link_linkedin" model="utm.source">
-            <field name="name">Referral Link LinkedIn</field>
+        <record id="utm_source_referral_link_linkedin" model="utm.source"> <field name="name">Referral Link LinkedIn</field>
         </record>
     </data>
 </odoo>

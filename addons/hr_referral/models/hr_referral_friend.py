@@ -3,7 +3,9 @@
 from odoo import api, fields, models
 
 
-class HrReferralFriend(models.Model):
+class HrReferralFriend(
+    models.Model,
+):
     _name = "hr.referral.friend"
     _description = "Employee Referral Friend"
     _order = "id"
@@ -21,7 +23,9 @@ class HrReferralFriend(models.Model):
         string="Number of Friends", compute="_compute_number_of_friends"
     )
 
-    def _compute_number_of_friends(self):
+    def _compute_number_of_friends(
+        self,
+    ):
         total = self.env["hr.referral.friend"].search_count([])
         for friend in self:
             friend.number_of_friends = total

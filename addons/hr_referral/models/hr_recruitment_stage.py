@@ -4,7 +4,7 @@ from odoo import fields, models
 
 
 class HrRecruitmentStage(models.Model):
-    _inherit = "hr.recruitment.stage"
+    _inherit = "hr.recruitment." "stage"
 
     points = fields.Integer(string="Points", default=0)
     use_in_referral = fields.Boolean(string="Show to Referrer", default=False)

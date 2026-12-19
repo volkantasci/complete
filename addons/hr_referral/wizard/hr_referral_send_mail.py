@@ -3,7 +3,9 @@
 from odoo import api, fields, models
 
 
-class HrReferralSendMail(models.TransientModel):
+class HrReferralSendMail(
+    models.TransientModel,
+):
     _name = "hr.referral.send.mail"
     _description = "Send Referral by Email"
 
