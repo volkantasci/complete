@@ -7,9 +7,9 @@
 [![CI](https://github.com/volkantasci/complete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/volkantasci/complete/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
 [![Odoo 20.0 CE](https://img.shields.io/badge/Odoo-20.0%20Community-714B67.svg)](docker/versions.env)
-[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-284-2ea44f.svg)](docs/delivery-history.md)
-[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-172%2F172-017E84.svg)](provenance/README.md)
-[![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-35%2F35%20Slices%20%C2%B7%20650%2F650%20Scenarios-success.svg)](docs/delivery-history.md)
+[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-291-2ea44f.svg)](docs/delivery-history.md)
+[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-179%2F179-017E84.svg)](provenance/README.md)
+[![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-36%2F36%20Slices%20%C2%B7%20663%2F663%20Scenarios-success.svg)](docs/delivery-history.md)
 
 [Quick Start](#quick-start) · [Product Suites](#whats-included) · [Screenshots](#screenshots) · [Architecture](#repository-layout) · [Clean-Room Process](docs/process.md) · [Roadmap](docs/roadmap.md)
 
@@ -19,9 +19,9 @@
 
 **Complete** rebuilds the functionality, visual polish, and daily workflows of Odoo Enterprise as free, open-source modules for **Odoo 20.0 Community Edition** — complemented by Odoo 20.0 ports of [OCA](oca/SOURCES.md) modules, preserved LGPL-3 upstream connectors, self-hosted AI & OCR services, and full Türkiye statutory accounting & payroll compliance.
 
-- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`172/172`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
+- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`179/179`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
 - **Visual & UX Parity (Track A-UX):** Verified across desktop light mode, desktop dark mode, and mobile touch (`390×844`, `0px` horizontal overflow) with Material Symbols iconography and zero vendor upsells, IAP credit walls, or upgrade banners.
-- **Full-Suite Co-Install Verified:** All **`284` modules** (`172` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
+- **Full-Suite Co-Install Verified:** All **`291` modules** (`179` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
 - **Self-Hosted AI & OCR:** Replaces proprietary IAP extraction and cloud AI relays with self-hosted LLM & OCR integrations via `complete_ai_gateway` and `complete_ocr`.
 
 ---
@@ -42,6 +42,10 @@ All screenshots below are captured directly from Complete running on Odoo 20.0 C
 |---|---|
 | ![Payroll Dashboard](docs/assets/hr_payroll/dashboard.png) | ![Master Production Schedule](docs/assets/mrp_mps/mps_grid.png) |
 
+| Preparation Display (`pos_enterprise`) | Customer Order Tracking Display (`pos_order_tracking_display`) |
+|---|---|
+| ![Preparation Display](docs/assets/pos_enterprise/preparation_display_live.png) | ![Order Tracking Display](docs/assets/pos_order_tracking_display/order_tracking_display.png) |
+
 ---
 
 ## What's Included
@@ -56,6 +60,7 @@ All screenshots below are captured directly from Complete running on Odoo 20.0 C
 | **Services & Field Service** | Project Enterprise Gantt & Resource Forecasting (`project_enterprise*`, `project_forecast`, `sale_planning`), Planning-Unified Field Service (`planning_field_service*` with Live Map, Haversine travel bars, custom Worksheets, Equipment & Stock), Timesheet Grid (`timesheet_grid`, `sale_timesheet_enterprise`), Shift Planning (`planning`), Helpdesk & SLA (`helpdesk`, `website_helpdesk*`) | [Services](docs/modules/services/services.md) |
 | **Productivity & Studio** | 3-Pane Drive Documents Hub (`documents` + 18 cross-app `documents_*` bridges), Knowledge Wiki (`knowledge`, `website_knowledge`), e-Signature (`sign`), Meeting Rooms & Tablet Kiosk (`room`), Data Cleaning (`data_cleaning`), Custom Worksheets (`worksheet`), Visual App/View/Report Builder (`web_studio`, `website_studio`) | [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) |
 | **Growth & Omnichannel** | Subscriptions (`sale_subscription*`), Rental (`sale_renting*`), Marketing Automation Flow Builder (`marketing_automation`), Appointments (`appointment`), Social Marketing (`social`, `event_social`), VoIP Softphone (`voip`), Reception Frontdesk (`frontdesk`), WhatsApp Business (`whatsapp*`) + 18 OCA Growth modules | [Growth](docs/modules/growth/growth.md) |
+| **Point of Sale & Displays** | Preparation Display touchscreen board (`pos_enterprise`), Restaurant Kitchen Display (`pos_restaurant_preparation_display`), public Customer Order Tracking (`pos_order_tracking_display`), kiosk Self-Order paper alerts (`pos_self_order_preparation_display`), online-payment confirmation bridge (`pos_online_payment_self_order_preparation_display`), SMS/WhatsApp order notifications (`pos_enterprise_sms_whatsapp`), and Customer Settle Due (`pos_settle_due`) | [Preparation Display](addons/pos_enterprise/README.md) |
 | **Self-Hosted AI & OCR** | Self-hosted `complete_ai_gateway` (HMAC webhooks, chatter copilot, prompt templates, audit logs) and `complete_ocr` (vendor bills, expenses, recruitment CVs) plus domain copilots (`complete_{helpdesk,productivity,operations,growth,studio}_ai`) | [AI Gateway](docs/modules/ai/complete_ai_gateway.md) · [OCR](docs/modules/ai/complete_ocr.md) |
 
 For the full phase-by-phase and slice-by-slice verification ledger, see [Delivery History](docs/delivery-history.md) and the [Roadmap](docs/roadmap.md).
@@ -66,10 +71,10 @@ For the full phase-by-phase and slice-by-slice verification ledger, see [Deliver
 
 ```text
 complete/
-├── addons/         # 172 clean-room AGPL-3.0-only & statutory modules
+├── addons/         # 179 clean-room AGPL-3.0-only & statutory modules
 ├── oca/            # 109 Odoo 20.0 ports of OCA modules (see oca/SOURCES.md)
 ├── upstream/       # 3 preserved LGPL-3 upstream modules (l10n_tr_nilvera*)
-├── provenance/     # 172/172 per-module clean-room provenance YAML records
+├── provenance/     # 179/179 per-module clean-room provenance YAML records
 ├── docker/         # Pinned Odoo 20.0 CE container & Postgres 17 compose stack
 ├── tools/          # Static gates (headers, manifests, sources, provenance, links, pytest)
 └── docs/           # Architecture, process, licensing, module guides & screenshots
