@@ -7,9 +7,9 @@
 [![CI](https://github.com/volkantasci/complete/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/volkantasci/complete/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/License-AGPL--3.0--only-blue.svg)](LICENSE)
 [![Odoo 20.0 CE](https://img.shields.io/badge/Odoo-20.0%20Community-714B67.svg)](docker/versions.env)
-[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-291-2ea44f.svg)](docs/delivery-history.md)
-[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-179%2F179-017E84.svg)](provenance/README.md)
-[![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-36%2F36%20Slices%20%C2%B7%20663%2F663%20Scenarios-success.svg)](docs/delivery-history.md)
+[![Modules](https://img.shields.io/badge/Co--Installed%20Modules-294-2ea44f.svg)](docs/delivery-history.md)
+[![Provenance](https://img.shields.io/badge/Clean--Room%20Provenance-182%2F182-017E84.svg)](provenance/README.md)
+[![Track A-UX](https://img.shields.io/badge/Track%20A--UX%20Parity-37%2F37%20Slices%20%C2%B7%20676%2F676%20Scenarios-success.svg)](docs/delivery-history.md)
 
 [Quick Start](#quick-start) · [Product Suites](#whats-included) · [Screenshots](#screenshots) · [Architecture](#repository-layout) · [Clean-Room Process](docs/process.md) · [Roadmap](docs/roadmap.md)
 
@@ -19,9 +19,9 @@
 
 **Complete** rebuilds the functionality, visual polish, and daily workflows of Odoo Enterprise as free, open-source modules for **Odoo 20.0 Community Edition** — complemented by Odoo 20.0 ports of [OCA](oca/SOURCES.md) modules, preserved LGPL-3 upstream connectors, self-hosted AI & OCR services, and full Türkiye statutory accounting & payroll compliance.
 
-- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`179/179`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
+- **100% Clean-Room & Auditable:** Zero Odoo Enterprise source code. Every original module in `addons/` is built from clean-room behavioural specifications or public regulations, tracked with an individual [provenance record](provenance/README.md) (`182/182`), and automatically checked for line overlap (`ratio <= 0.05`, `longest_run < 5`).
 - **Visual & UX Parity (Track A-UX):** Verified across desktop light mode, desktop dark mode, and mobile touch (`390×844`, `0px` horizontal overflow) with Material Symbols iconography and zero vendor upsells, IAP credit walls, or upgrade banners.
-- **Full-Suite Co-Install Verified:** All **`291` modules** (`179` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
+- **Full-Suite Co-Install Verified:** All **`294` modules** (`182` `addons/` + `109` `oca/` + `3` `upstream/`) + `l10n_tr` are installed together and tested on every push across 6 parallel GitHub Actions CI shards.
 - **Self-Hosted AI & OCR:** Replaces proprietary IAP extraction and cloud AI relays with self-hosted LLM & OCR integrations via `complete_ai_gateway` and `complete_ocr`.
 
 ---
@@ -46,6 +46,14 @@ All screenshots below are captured directly from Complete running on Odoo 20.0 C
 |---|---|
 | ![Preparation Display](docs/assets/pos_enterprise/preparation_display_live.png) | ![Order Tracking Display](docs/assets/pos_order_tracking_display/order_tracking_display.png) |
 
+| Employee Referral Dashboard (`hr_referral`) | Reseller Commission Plans (`partner_commission`) |
+|---|---|
+| ![Referral Dashboard](docs/assets/hr_referral/referral_dashboard.png) | ![Commission Plans](docs/assets/partner_commission/commission_plans.png) |
+
+| Referral Analysis (`hr_referral`) | Recruitment Application Analysis (`hr_recruitment_reports`) |
+|---|---|
+| ![Referral Analysis](docs/assets/hr_referral/referral_analysis.png) | ![Application Analysis](docs/assets/hr_recruitment_reports/application_analysis.png) |
+
 ---
 
 ## What's Included
@@ -56,6 +64,7 @@ All screenshots below are captured directly from Complete running on Odoo 20.0 C
 | **Finance & Accounting** | Dynamic Financial Reports (`account_reports`, cash basis, spreadsheets, Tax Returns, Audit Working Files), ISO 20022 `pain.001`/SEPA SDD (`account_iso20022`, `account_sepa_direct_debit`), Batch Payments, Bank Matching (`account_accountant`), 3-Way Match, Inter-Company Rules, Fiscal Categories, Automatic Transfers, Consolidation, Analytic Grid + 25 OCA Finance modules | [Accounting](docs/modules/accounting.md) |
 | **Türkiye Statutory (`l10n_tr`)** | Full 9/9 Nilvera e-Fatura/e-Arşiv/e-İrsaliye parity (`upstream/` + clean-room bridges), MSUGT Statements, Legal Books, TCMB EVDS FX Rates, Inflation/FX Revaluation, Cheques, e-Beyanname XML (GİB v134.0), e-Defter XBRL-GL, and Turkish Statutory Bordro (5510 SGK, 193 GVK, Law 7566, MUHSGK) | [SMMM Checklist](docs/modules/l10n_tr/smmm_review_checklist.md) |
 | **HR & Payroll** | Full Payroll engine (`hr_payroll`, `hr_payroll_account`, SEPA `pain.001` SALA), Interactive Salary Configurator & Public Offer Portal (`hr_contract_salary`), Attendance/Expense/Fleet/Documents Payroll bridges, Appraisals (`hr_appraisal*`), Approvals (`approvals*`), HR Sign (`hr_sign*`), and HR Automations | [People](docs/modules/people/people.md) |
+| **HR Referral, Recruitment Reports & Reseller Commissions** | Employee Referral app (`hr_referral`: onboarding, dashboard, rewards, alerts, tracked sharing, campaigns, reports), Recruitment Application Analysis & Hiring Velocity reports (`hr_recruitment_reports`), Reseller Commission Plans/Rules, partner grades and sale/account/purchase commission tracking (`partner_commission`) | [Referral](addons/hr_referral/README.md) · [Reports](addons/hr_recruitment_reports/README.md) · [Commissions](addons/partner_commission/README.md) |
 | **Operations & Supply Chain** | Master Production Schedule (`mrp_mps`), Manufacturing Cost Analysis & Work Order Employee Costing (`mrp_account_enterprise`, `mrp_subcontracting*`, `mrp_workorder_hr_account`), Shop Floor Kiosk (`mrp_workorder`), PLM (`mrp_plm`), Barcode Scanner (`stock_barcode*`), Quality (`quality*`), Maintenance, Stock Enterprise (`stock_enterprise` Warehouse Analysis & Transfers Map) + 33 OCA Operations modules | [Operations](docs/modules/operations/operations.md) |
 | **Services & Field Service** | Project Enterprise Gantt & Resource Forecasting (`project_enterprise*`, `project_forecast`, `sale_planning`), Planning-Unified Field Service (`planning_field_service*` with Live Map, Haversine travel bars, custom Worksheets, Equipment & Stock), Timesheet Grid (`timesheet_grid`, `sale_timesheet_enterprise`), Shift Planning (`planning`), Helpdesk & SLA (`helpdesk`, `website_helpdesk*`) | [Services](docs/modules/services/services.md) |
 | **Productivity & Studio** | 3-Pane Drive Documents Hub (`documents` + 18 cross-app `documents_*` bridges), Knowledge Wiki (`knowledge`, `website_knowledge`), e-Signature (`sign`), Meeting Rooms & Tablet Kiosk (`room`), Data Cleaning (`data_cleaning`), Custom Worksheets (`worksheet`), Visual App/View/Report Builder (`web_studio`, `website_studio`) | [Productivity](docs/modules/productivity/productivity.md) · [Studio](docs/modules/studio/studio.md) |
@@ -71,10 +80,10 @@ For the full phase-by-phase and slice-by-slice verification ledger, see [Deliver
 
 ```text
 complete/
-├── addons/         # 179 clean-room AGPL-3.0-only & statutory modules
+├── addons/         # 182 clean-room AGPL-3.0-only & statutory modules
 ├── oca/            # 109 Odoo 20.0 ports of OCA modules (see oca/SOURCES.md)
 ├── upstream/       # 3 preserved LGPL-3 upstream modules (l10n_tr_nilvera*)
-├── provenance/     # 179/179 per-module clean-room provenance YAML records
+├── provenance/     # 182/182 per-module clean-room provenance YAML records
 ├── docker/         # Pinned Odoo 20.0 CE container & Postgres 17 compose stack
 ├── tools/          # Static gates (headers, manifests, sources, provenance, links, pytest)
 └── docs/           # Architecture, process, licensing, module guides & screenshots
@@ -116,7 +125,7 @@ python -m tools.check_docs_links
 
 - [Clean-Room Process](docs/process.md) & [Isolation Model](docs/isolation.md) — how Track A-UX separates specification, blind implementation, and verification
 - [Provenance Ledger](provenance/README.md) — per-module spec hashes, verifier sessions, overlap metrics, and approvals
-- [Delivery History](docs/delivery-history.md) & [Roadmap](docs/roadmap.md) — completed waves (`35/35` Track A-UX slices) and upcoming waves (`D7+`, `E5`–`E8`, `F`, `G`)
+- [Delivery History](docs/delivery-history.md) & [Roadmap](docs/roadmap.md) — completed waves (`37/37` Track A-UX slices) and upcoming waves (`D9+`, `E5`–`E8`, `F`, `G`)
 - [Licensing Policy](docs/licensing.md) & [Module Authoring Guide](docs/module-authoring.md) — what may enter the repository and how modules are structured
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security Policy](SECURITY.md)
 

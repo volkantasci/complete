@@ -31,9 +31,12 @@ analysis. Depends on `hr_recruitment_reports`, `website_hr_recruitment`,
 ## Screenshots
 
 - [Referral Dashboard](../../docs/assets/hr_referral/referral_dashboard.png)
+- [Referral Onboarding](../../docs/assets/hr_referral/referral_onboarding.png)
 - [Referral Job Positions](../../docs/assets/hr_referral/referral_jobs_kanban.png)
 - [My Referrals](../../docs/assets/hr_referral/referral_my_referrals.png)
 - [Rewards Shop](../../docs/assets/hr_referral/referral_rewards_shop.png)
+- [Referral Analysis](../../docs/assets/hr_referral/referral_analysis.png)
+- [Mobile Referral Dashboard](../../docs/assets/hr_referral/referral_dashboard.mobile.png)
 
 ## Provenance
 

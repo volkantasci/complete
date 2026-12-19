@@ -7,17 +7,17 @@ spec_sha256: dc494392f7a27f26e02a042ea27cbcea932c51c541ffd54de61a0cfae3acebed
 ee_build: "20261106"
 implementer_sessions:
   - session-f77b44dfe391
-verifier_session: PENDING
+verifier_session: 2e1a2ee5-0483-4595-b45a-e2fc2d96be36
 overlap:
-  ratio: 0.0
+  ratio: 0.0000
   longest_run: 0
   reviewed_matches: []
-audit_log_sha256: PENDING
-escape_test: "PENDING (isolation-check-20261107)"
+audit_log_sha256: 7cef2e68547f988e2ef49618518941638565f45de1cd5205a9fc1ba201f1572e
+escape_test: "PASS (isolation-check-20261107; R2 zero canary hits)"
 dates:
   spec_approved: "2026-12-19"
   implemented: "2026-12-19"
-  verified: "PENDING"
+  verified: "2026-12-19"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D8 036-wave-d8-hr-referral-reports Q1-Q4 & Step 7 merge/push sign-off)"
-  - "verifier: PENDING"
+  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D8 036-wave-d8-hr-referral-reports Q1 3 COMPATIBILITY_NAMES, Q2 partner_commission direct deps + self-contained cleanup, Q3 5 OCA commission modules untouched, Q4 clean-room SVG art, Step 7 merge & push)"
+  - "verifier: PASS (2e1a2ee5-0483-4595-b45a-e2fc2d96be36 @ complete-specs a1d7b55, 2026-12-19; 13/13 scenarios, 23/23 screens, 3/3 overlap PASS)"
