@@ -1,0 +1,271 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="recruitment_report_view_pivot" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.pivot</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Application Analysis" js_class="recruitment_report_pivot" sample="1">
+                <field name="create_date" type="row" interval="month"/>
+                <field name="job_id" type="row"/>
+                <field name="stage_id" type="col"/>
+                <field name="in_progress" type="measure"/>
+                <field name="refused" type="measure"/>
+                <field name="hired" type="measure"/>
+                <field name="count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="recruitment_report_view_source_pivot" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.source.pivot</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Source Analysis" sample="1">
+                <field name="source_id" type="row"/>
+                <field name="medium_id" type="col"/>
+                <field name="in_progress" type="measure"/>
+                <field name="refused" type="measure"/>
+                <field name="hired" type="measure"/>
+                <field name="count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="recruitment_report_view_graph" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.graph</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <graph string="Application Analysis" js_class="recruitment_report_view_graph" type="line" stacked="0" sample="1">
+                <field name="create_date" interval="month"/>
+                <field name="state"/>
+                <field name="in_progress" type="measure"/>
+                <field name="refused" type="measure"/>
+                <field name="hired" type="measure"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="recruitment_report_source_view_graph" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.source.graph</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <graph string="Source Analysis" type="bar" stacked="1" sample="1">
+                <field name="source_id"/>
+                <field name="state"/>
+                <field name="in_progress" type="measure"/>
+                <field name="refused" type="measure"/>
+                <field name="hired" type="measure"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="recruitment_report_hr_recruitment_view_graph" model="ir.ui.view">
+        <field name="name">hr.applicant.graph.recruitment.report</field>
+        <field name="model">hr.applicant</field>
+        <field name="inherit_id" ref="hr_recruitment.hr_applicant_view_graph"/>
+        <field name="mode">primary</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <graph position="attributes">
+                <attribute name="type">line</attribute>
+            </graph>
+            <xpath expr="//field[@name='stage_id']" position="replace">
+                <field name="create_date" interval="month"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_recruitment_report_view_tree" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.list</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <list string="Recruitment Analysis" create="0" edit="0" delete="0" type="object" action="action_open_applicant" decoration-danger="state == 'refused'">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="stage_id"/>
+                <field name="recruiter_id" widget="many2one_avatar_employee"/>
+                <field name="source_id"/>
+                <field name="medium_id"/>
+                <field name="create_date"/>
+                <field name="date_closed"/>
+                <field name="process_duration"/>
+                <field name="meetings_amount"/>
+                <field name="count" sum="Total Applications"/>
+                <field name="refused" sum="Total Refused"/>
+                <field name="hired" sum="Total Hired"/>
+                <field name="in_progress" sum="Total In Progress"/>
+                <field name="hiring_ratio"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="recruitment_report_view_search" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.search</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <search string="Recruitment Analysis">
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="recruiter_id"/>
+                <field name="source_id"/>
+                <field name="medium_id"/>
+                <field name="stage_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Last 365 Days Applicant" name="year" domain="[('create_date', '&gt;=', (context_today() - relativedelta(days=365)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="In Progress" name="in_progress" domain="[('in_progress', '=', 1)]"/>
+                <filter string="Refused" name="refused" domain="[('refused', '=', 1)]"/>
+                <filter string="Hired" name="hired" domain="[('hired', '=', 1)]"/>
+                <separator/>
+                <filter string="Application Date" name="create_date" date="create_date"/>
+                <group>
+                    <filter string="Application Date" name="group_create_date" context="{'group_by': 'create_date:month'}"/>
+                    <filter string="Job Position" name="group_job" context="{'group_by': 'job_id'}"/>
+                    <filter string="Recruiter" name="group_recruiter" context="{'group_by': 'recruiter_id'}"/>
+                    <filter string="Source" name="group_source" context="{'group_by': 'source_id'}"/>
+                    <filter string="Medium" name="group_medium" context="{'group_by': 'medium_id'}"/>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="recruitment_report_team_view_graph" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.team.graph</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <graph string="Team Performance" type="bar" stacked="1" sample="1">
+                <field name="recruiter_id"/>
+                <field name="state"/>
+                <field name="meetings_amount" type="measure"/>
+                <field name="in_progress" type="measure"/>
+                <field name="refused" type="measure"/>
+                <field name="hired" type="measure"/>
+                <field name="hiring_ratio" type="measure"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="recruitment_report_team_view_pivot" model="ir.ui.view">
+        <field name="name">hr.recruitment.report.team.pivot</field>
+        <field name="model">hr.recruitment.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Team Performance" sample="1">
+                <field name="recruiter_id" type="row"/>
+                <field name="state" type="col"/>
+                <field name="meetings_amount" type="measure"/>
+                <field name="in_progress" type="measure"/>
+                <field name="refused" type="measure"/>
+                <field name="hired" type="measure"/>
+                <field name="hiring_ratio" type="measure"/>
+                <field name="count" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="recruitment_report_action" model="ir.actions.act_window">
+        <field name="name">Application Analysis</field>
+        <field name="res_model">hr.recruitment.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="recruitment_report_view_search"/>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('recruitment_report_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('recruitment_report_view_pivot')})]"/>
+        <field name="context">{'search_default_year': True}</field>
+    </record>
+
+    <record id="recruitment_report_source_action" model="ir.actions.act_window">
+        <field name="name">Source Analysis</field>
+        <field name="res_model">hr.recruitment.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="recruitment_report_view_search"/>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('recruitment_report_source_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('recruitment_report_view_source_pivot')})]"/>
+        <field name="context">{'search_default_year': True}</field>
+    </record>
+
+    <record id="recruitment_report_team_action" model="ir.actions.act_window">
+        <field name="name">Team Performance</field>
+        <field name="res_model">hr.recruitment.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="recruitment_report_view_search"/>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('recruitment_report_team_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('recruitment_report_team_view_pivot')})]"/>
+        <field name="context">{'search_default_year': True}</field>
+    </record>
+
+    <record id="recruitment_report_job_action" model="ir.actions.act_window">
+        <field name="name">Application Analysis</field>
+        <field name="res_model">hr.recruitment.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="recruitment_report_view_search"/>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('recruitment_report_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('recruitment_report_view_pivot')})]"/>
+        <field name="context">{'search_default_year': True, 'search_default_job_id': [active_id], 'default_job_id': active_id}</field>
+    </record>
+
+    <record id="recruitment_report_source_job_action" model="ir.actions.act_window">
+        <field name="name">Source Analysis</field>
+        <field name="res_model">hr.recruitment.report</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="recruitment_report_view_search"/>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('recruitment_report_source_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('recruitment_report_view_source_pivot')})]"/>
+        <field name="context">{'search_default_year': True, 'search_default_job_id': [active_id], 'default_job_id': active_id}</field>
+    </record>
+
+    <record id="hr_recruitment_report_inherit_kanban_view" model="ir.ui.view">
+        <field name="name">hr.job.kanban.recruitment.report</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.view_hr_job_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='kanban_job_reporting']" position="replace">
+                <div role="menuitem" name="kanban_job_reporting">
+                    <a name="%(recruitment_report_job_action)d" type="action">Analysis</a>
+                </div>
+                <div role="menuitem" name="kanban_job_source_reporting">
+                    <a name="%(recruitment_report_source_job_action)d" type="action">Source</a>
+                </div>
+                <div role="menuitem" name="kanban_job_stage_reporting">
+                    <a name="%(recruitment_stage_report_job_action)d" type="action">Time By Stages</a>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_recruitment.hr_applicant_report_menu" model="ir.ui.menu">
+        <field name="name">Application Analysis</field>
+        <field name="sequence">1</field>
+        <field name="action" ref="recruitment_report_action"/>
+    </record>
+
+    <menuitem id="hr_applicant_report_source_menu"
+        name="Source Analysis"
+        parent="hr_recruitment.report_hr_recruitment"
+        action="recruitment_report_source_action"
+        groups="hr_recruitment.group_hr_recruitment_user"
+        sequence="2"/>
+
+    <menuitem id="hr_applicant_report_team_menu"
+        name="Team Performance"
+        parent="hr_recruitment.report_hr_recruitment"
+        action="recruitment_report_team_action"
+        groups="hr_recruitment.group_hr_recruitment_user"
+        sequence="4"/>
+</odoo>

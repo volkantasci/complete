@@ -1,0 +1,43 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_ranking_list {
+    font-size: 18px;
+    line-height: 1.4;
+
+    .o_ranking_title {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 0.25rem;
+    }
+
+    .o_ranking_item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 16px;
+        padding: 0.125rem 0;
+
+        .o_ranking_rank {
+            flex: 0 0 auto;
+            min-width: 1.5em;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .o_ranking_name {
+            flex: 1 1 auto;
+            min-width: 0;
+            font-size: 16px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .o_ranking_value {
+            flex: 0 0 auto;
+            font-size: 14px;
+            font-weight: 600;
+        }
+    }
+}
