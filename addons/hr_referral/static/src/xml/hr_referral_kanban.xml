@@ -1,0 +1,21 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="hr_referral.KanbanRenderer"
+        t-inherit="web.KanbanRenderer"
+        t-inherit-mode="primary"
+    >
+        <xpath expr="//div[hasclass('o_kanban_renderer')]" position="attributes">
+            <attribute name="class" add="o_hr_referral_wrapper" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_kanban_renderer')]" position="inside">
+            <div
+                t-if="this.referralState.background"
+                class="o_hr_referral_kanban_background"
+                t-attf-style="background-image: url('data:image/svg+xml;base64,{{ this.referralState.background }}')"
+            />
+            <div t-if="this.referralState.showGrass" class="o_hr_referral_kanban_grass"/>
+        </xpath>
+    </t>
+</templates>

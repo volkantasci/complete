@@ -1,0 +1,256 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_referral.Welcome">
+        <div
+            class="o_hr_referral_welcome o_hr_referral_wrapper"
+            t-att-class="{ 'o_hr_referral_mobile': this.state.isMobile }"
+            t-ref="this.rootRef"
+        >
+            <div class="o_hr_referral_background" t-att-style="this.backgroundStyle"/>
+            <div
+                t-if="this.state.data and this.state.data.show_grass"
+                class="o_hr_referral_grass"
+            />
+            <div t-if="this.state.loading or this.busy()" class="o_hr_referral_loading">
+                <span class="o_hr_referral_spinner"/> Loading...
+            </div>
+            <t t-elif="this.state.mode === 'onboarding'">
+                <div class="o_hr_referral_onboarding">
+                    <div class="o_hr_referral_onboarding_header">
+                        <img
+                            src="/hr_referral/static/img/star_gold.svg"
+                            class="o_hr_referral_emblem"
+                            alt="Referral emblem"
+                        />
+                        <h1>Your network, our next teammate</h1>
+                        <p>Employee Referral Program</p>
+                    </div>
+                    <div class="o_hr_referral_onboarding_slide">
+                        <t
+                            t-set="slide"
+                            t-value="this.onboardingSlides[this.state.onboardingIndex]"
+                        />
+                        <img
+                            t-if="slide"
+                            t-att-src="'data:image/svg+xml;base64,' + slide.image"
+                            class="o_hr_referral_onboarding_image"
+                            alt="Onboarding illustration"
+                        />
+                        <p t-if="slide" class="o_hr_referral_onboarding_text" t-out="slide.text"/>
+                    </div>
+                    <div class="o_hr_referral_dots">
+                        <t
+                            t-foreach="this.onboardingSlides"
+                            t-as="dot"
+                            t-key="dot.id"
+                        >
+                            <span
+                                class="o_hr_referral_dot"
+                                t-att-class="{ active: dot_index === this.state.onboardingIndex }"
+                            />
+                        </t>
+                    </div>
+                    <div class="o_hr_referral_onboarding_controls">
+                        <button
+                            type="button"
+                            class="btn btn-secondary o_hr_referral_skip"
+                            t-on-click="() => this.skipOnboarding()"
+                        >Skip</button>
+                        <button
+                            t-if="this.state.onboardingIndex &lt; this.onboardingSlides.length - 1"
+                            type="button"
+                            class="btn btn-primary"
+                            t-on-click="() => this.nextSlide()"
+                        >
+                            Next <i class="oi" data-icon="chevron_right"/>
+                        </button>
+                        <button
+                            t-else=""
+                            type="button"
+                            class="btn btn-primary"
+                            t-on-click="() => this.completeOnboarding()"
+                        >Start Now</button>
+                    </div>
+                </div>
+            </t>
+            <t t-elif="this.state.mode === 'avatar'">
+                <div class="o_hr_referral_choose_avatar">
+                    <h1>Choose an avatar for <t t-out="this.avatarApplicantName"/></h1>
+                    <p>Pick a character to celebrate your hired referral.</p>
+                    <div class="o_hr_referral_avatar_grid">
+                        <t
+                            t-foreach="this.avatarFriends"
+                            t-as="friend"
+                            t-key="friend.id"
+                        >
+                            <button
+                                type="button"
+                                class="o_hr_referral_avatar_choice"
+                                t-on-click="() => this.selectFriend(friend.id)"
+                            >
+                                <img
+                                    t-att-src="'data:image/svg+xml;base64,' + friend.image_head"
+                                    t-att-alt="friend.name"
+                                />
+                                <span t-out="friend.name"/>
+                            </button>
+                        </t>
+                    </div>
+                    <button
+                        type="button"
+                        class="btn btn-secondary mt-3"
+                        t-on-click="() => this.backToDashboard()"
+                    >Back to Dashboard</button>
+                </div>
+            </t>
+            <t t-elif="this.state.mode === 'dashboard' and this.state.data">
+                <div class="o_hr_referral_dashboard">
+                    <div class="o_hr_referral_alerts" t-if="this.state.data.alerts.length">
+                        <t
+                            t-foreach="this.state.data.alerts"
+                            t-as="alert"
+                            t-key="alert.id"
+                        >
+                            <div class="o_hr_referral_alert_banner">
+                                <img
+                                    class="o_hr_referral_new_badge"
+                                    src="/hr_referral/static/img/new_ribbon.svg"
+                                    alt="New"
+                                />
+                                <button
+                                    type="button"
+                                    class="o_hr_referral_alert_message"
+                                    t-on-click="() => this.onAlertClick(alert)"
+                                >
+                                    <span t-out="alert.name"/>
+                                </button>
+                                <button
+                                    type="button"
+                                    class="o_hr_referral_alert_dismiss"
+                                    aria-label="Dismiss"
+                                    t-on-click="() => this.dismissAlert(alert.id)"
+                                >
+                                    <i class="oi" data-icon="close"/>
+                                </button>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="o_hr_referral_hero">
+                        <div class="o_hr_referral_profile">
+                            <div
+                                class="o_hr_referral_progress_ring"
+                                t-attf-style="background: conic-gradient(#00D8E8 {{ this.state.data.progress }}%, rgba(255, 255, 255, 0.35) 0);"
+                            >
+                                <div class="o_hr_referral_avatar_circle">
+                                    <img
+                                        t-if="this.state.data.user.image"
+                                        t-att-src="'data:image/png;base64,' + this.state.data.user.image"
+                                        alt="Profile"
+                                    />
+                                    <i t-else="" class="oi oi-lg" data-icon="person"/>
+                                </div>
+                            </div>
+                            <span
+                                class="o_hr_referral_level_badge"
+                                t-out="this.state.data.level ? this.state.data.level.name : ''"
+                            />
+                            <button
+                                t-if="this.state.data.can_level_up"
+                                type="button"
+                                class="btn btn-sm o_hr_referral_levelup"
+                                t-on-click="() => this.levelUp()"
+                            >Level Up!</button>
+                        </div>
+                        <div class="o_hr_referral_points_card">
+                            <div class="o_hr_referral_points_side">
+                                <span>Total</span>
+                                <strong>
+                                    <t t-out="this.state.data.points.total"/>
+                                    <img
+                                        src="/hr_referral/static/img/star_silver.svg"
+                                        alt="Silver star"
+                                    />
+                                </strong>
+                            </div>
+                            <div class="o_hr_referral_points_side">
+                                <span>To Spend</span>
+                                <strong>
+                                    <t t-out="this.state.data.points.to_spend"/>
+                                    <img
+                                        src="/hr_referral/static/img/star_gold.svg"
+                                        alt="Gold star"
+                                    />
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_hr_referral_lineup">
+                        <img
+                            t-if="this.state.data.level and this.state.data.level.image"
+                            class="o_hr_referral_level_avatar"
+                            t-att-src="'data:image/svg+xml;base64,' + this.state.data.level.image"
+                            t-att-title="this.state.data.level.name"
+                            alt="Current level"
+                        />
+                        <t
+                            t-foreach="this.state.data.hired_friends"
+                            t-as="hired"
+                            t-key="hired.id"
+                        >
+                            <img
+                                t-attf-class="o_hr_referral_lineup_friend {{ hired.position }}"
+                                t-att-src="'data:image/svg+xml;base64,' + hired.image"
+                                t-att-title="hired.friend_name"
+                                t-att-alt="hired.friend_name"
+                            />
+                        </t>
+                    </div>
+                    <div class="o_hr_referral_stats">
+                        <button
+                            type="button"
+                            class="o_hr_referral_stat"
+                            t-on-click="() => this.openMyReferrals()"
+                        >
+                            <strong t-out="this.state.data.stats.total"/>
+                            <span>Referrals</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="o_hr_referral_stat"
+                            t-on-click="() => this.openMyReferrals()"
+                        >
+                            <strong t-out="this.state.data.stats.ongoing"/>
+                            <span>Ongoing</span>
+                        </button>
+                        <button
+                            type="button"
+                            class="o_hr_referral_stat"
+                            t-on-click="() => this.openMyReferrals()"
+                        >
+                            <strong t-out="this.state.data.stats.successful"/>
+                            <span>Successful</span>
+                        </button>
+                    </div>
+                    <div class="o_hr_referral_actions">
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            t-on-click="() => this.openJobs()"
+                        >View Jobs</button>
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            t-on-click="() => this.emailFriend()"
+                        >Email a friend</button>
+                        <button
+                            type="button"
+                            class="btn btn-light"
+                            t-on-click="() => this.openRewards()"
+                        >Rewards</button>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

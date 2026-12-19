@@ -1,0 +1,86 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record id="employee_referral_level_1" model="hr.referral.level">
+            <field name="name">Sidekick</field>
+            <field name="points">0</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/levels/level_1.svg"/>
+        </record>
+        <record id="employee_referral_level_2" model="hr.referral.level">
+            <field name="name">Scout</field>
+            <field name="points">50</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/levels/level_2.svg"/>
+        </record>
+        <record id="employee_referral_level_3" model="hr.referral.level">
+            <field name="name">Rising Star</field>
+            <field name="points">100</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/levels/level_3.svg"/>
+        </record>
+        <record id="employee_referral_level_4" model="hr.referral.level">
+            <field name="name">Team Captain</field>
+            <field name="points">350</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/levels/level_4.svg"/>
+        </record>
+        <record id="employee_referral_level_5" model="hr.referral.level">
+            <field name="name">Trailblazer</field>
+            <field name="points">800</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/levels/level_5.svg"/>
+        </record>
+        <record id="employee_referral_level_6" model="hr.referral.level">
+            <field name="name">Legend</field>
+            <field name="points">1500</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/levels/level_6.svg"/>
+        </record>
+        <record id="employee_referral_friend_1" model="hr.referral.friend">
+            <field name="name">Nova</field>
+            <field name="position">back</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/friends/friend_1.svg"/>
+            <field name="image_head" type="bytes" file="hr_referral/static/img/friends/friend_head_1.svg"/>
+        </record>
+        <record id="employee_referral_friend_2" model="hr.referral.friend">
+            <field name="name">Atlas</field>
+            <field name="position">back</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/friends/friend_2.svg"/>
+            <field name="image_head" type="bytes" file="hr_referral/static/img/friends/friend_head_2.svg"/>
+        </record>
+        <record id="employee_referral_friend_3" model="hr.referral.friend">
+            <field name="name">Pippa</field>
+            <field name="position">back</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/friends/friend_3.svg"/>
+            <field name="image_head" type="bytes" file="hr_referral/static/img/friends/friend_head_3.svg"/>
+        </record>
+        <record id="employee_referral_friend_4" model="hr.referral.friend">
+            <field name="name">Bolt</field>
+            <field name="position">front</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/friends/friend_4.svg"/>
+            <field name="image_head" type="bytes" file="hr_referral/static/img/friends/friend_head_4.svg"/>
+        </record>
+        <record id="employee_referral_friend_5" model="hr.referral.friend">
+            <field name="name">Lumen</field>
+            <field name="position">back</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/friends/friend_5.svg"/>
+            <field name="image_head" type="bytes" file="hr_referral/static/img/friends/friend_head_5.svg"/>
+        </record>
+        <record id="welcome1" model="hr.referral.onboarding">
+            <field name="sequence">10</field>
+            <field name="text">Great work often starts with a simple introduction.</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/onboarding/onboarding_1.svg"/>
+        </record>
+        <record id="welcome2" model="hr.referral.onboarding">
+            <field name="sequence">20</field>
+            <field name="text">Share open roles with your network in a few clicks.</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/onboarding/onboarding_2.svg"/>
+        </record>
+        <record id="welcome3" model="hr.referral.onboarding">
+            <field name="sequence">30</field>
+            <field name="text">Follow every referral as it moves through hiring.</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/onboarding/onboarding_3.svg"/>
+        </record>
+        <record id="welcome4" model="hr.referral.onboarding">
+            <field name="sequence">40</field>
+            <field name="text">Collect points for successful referrals and pick rewards.</field>
+            <field name="image" type="bytes" file="hr_referral/static/img/onboarding/onboarding_4.svg"/>
+        </record>
+    </data>
+</odoo>

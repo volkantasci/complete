@@ -1,0 +1,80 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_referral_reward_report_view_graph" model="ir.ui.view">
+        <field name="name">hr.referral.reward.report.graph</field>
+        <field name="model">hr.referral.reward.report</field>
+        <field name="arch" type="xml">
+            <graph string="Reward Analysis" type="bar" stacked="1" sample="1">
+                <field name="reward_id"/>
+                <field name="awarded_employee_id"/>
+                <field name="cost" type="measure"/>
+                <field name="rewarded_employees" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="hr_referral_reward_report_view_pivot" model="ir.ui.view">
+        <field name="name">hr.referral.reward.report.pivot</field>
+        <field name="model">hr.referral.reward.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Reward Analysis" sample="1">
+                <field name="reward_id" type="row"/>
+                <field name="awarded_employee_id" type="col"/>
+                <field name="cost" type="measure"/>
+                <field name="rewarded_employees" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="hr_referral_reward_report_view_list" model="ir.ui.view">
+        <field name="name">hr.referral.reward.report.list</field>
+        <field name="model">hr.referral.reward.report</field>
+        <field name="arch" type="xml">
+            <list string="Reward Analysis" create="0" edit="0" delete="0">
+                <field name="write_date"/>
+                <field name="reward_id"/>
+                <field name="awarded_employee_id" widget="many2one_avatar_user"/>
+                <field name="cost" sum="Total Unit Costs"/>
+                <field name="rewarded_employees" sum="Total Rewarded Employees"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="hr_referral_reward_report_view_search" model="ir.ui.view">
+        <field name="name">hr.referral.reward.report.search</field>
+        <field name="model">hr.referral.reward.report</field>
+        <field name="arch" type="xml">
+            <search string="Reward Analysis">
+                <field name="reward_id"/>
+                <field name="awarded_employee_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter
+                    string="Current Month"
+                    name="current_month"
+                    domain="[('write_date', '&gt;=', context_today().strftime('%Y-%m-01'))]"
+                />
+                <separator/>
+                <filter string="Date" name="date" date="write_date"/>
+                <group>
+                    <filter string="Reward" name="group_reward" context="{'group_by': 'reward_id'}"/>
+                    <filter string="Employee" name="group_employee" context="{'group_by': 'awarded_employee_id'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'write_date:month'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_hr_referral_reward_report" model="ir.actions.act_window">
+        <field name="name">Reward Analysis</field>
+        <field name="res_model">hr.referral.reward.report</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="search_view_id" ref="hr_referral_reward_report_view_search"/>
+        <field name="context">{'search_default_current_month': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No reward data yet</p>
+        </field>
+    </record>
+</odoo>

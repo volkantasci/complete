@@ -1,0 +1,42 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_recruitment">
+        <field name="name">Referrals</field>
+        <field name="sequence">12</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+
+    <record model="res.groups" id="group_hr_recruitment_referral_user">
+        <field name="name">User: Referral only</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_recruitment"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record model="res.groups" id="group_hr_referral_manager">
+        <field name="name">Administrator</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_recruitment"/>
+        <field name="implied_ids" eval="[(4, ref('group_hr_recruitment_referral_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record model="res.groups" id="group_hr_referral_reward_responsible_user">
+        <field name="name">Referral Reward Responsible</field>
+        <field name="sequence">30</field>
+        <field name="implied_ids" eval="[(4, ref('group_hr_recruitment_referral_user'))]"/>
+    </record>
+
+    <record model="res.groups" id="base.default_user_group">
+        <field name="implied_ids" eval="[(4, ref('group_hr_recruitment_referral_user'))]"/>
+    </record>
+
+    <record model="res.groups" id="hr_recruitment.group_hr_recruitment_interviewer">
+        <field name="implied_ids" eval="[(4, ref('group_hr_recruitment_referral_user'))]"/>
+    </record>
+
+    <record model="res.groups" id="hr_recruitment.group_hr_recruitment_user">
+        <field name="implied_ids" eval="[(4, ref('group_hr_referral_manager'))]"/>
+    </record>
+</odoo>

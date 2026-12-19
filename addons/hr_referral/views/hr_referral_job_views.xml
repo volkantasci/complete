@@ -1,0 +1,170 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="hr_job_view_form_inherit_referral" model="ir.ui.view">
+        <field name="name">hr.job.form.referral</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr.view_hr_job_form"/>
+        <field name="priority">201</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_referral_campaign"
+                    type="object"
+                    string="Promote"
+                    class="btn-primary"
+                    groups="hr_recruitment.group_hr_recruitment_user"
+                    invisible="not website_published"
+                />
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_job_view_kanban_inherit_referral" model="ir.ui.view">
+        <field name="name">hr.job.kanban.referral</field>
+        <field name="model">hr.job</field>
+        <field name="inherit_id" ref="hr_recruitment.view_hr_job_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='menu_new_applications']" position="after">
+                <div
+                    role="menuitem"
+                    name="menu_referral_campaign"
+                    groups="hr_recruitment.group_hr_recruitment_manager"
+                >
+                    <a
+                        name="action_referral_campaign"
+                        type="object"
+                        groups="hr_recruitment.group_hr_recruitment_manager"
+                    >Referral Campaign</a>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_referral_job_view_kanban" model="ir.ui.view">
+        <field name="name">hr.job.kanban.referral.employee</field>
+        <field name="model">hr.job</field>
+        <field name="priority">1000</field>
+        <field name="arch" type="xml">
+            <kanban js_class="referral_kanban" class="o_hr_referral_job_kanban" create="false" sample="0">
+                <field name="name"/>
+                <field name="max_points"/>
+                <field name="no_of_recruitment"/>
+                <field name="description"/>
+                <field name="department_id"/>
+                <field name="website_url"/>
+                <field name="website_published"/>
+                <field name="company_id"/>
+                <field name="direct_clicks"/>
+                <field name="facebook_clicks"/>
+                <field name="twitter_clicks"/>
+                <field name="linkedin_clicks"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_hr_referral_job_card">
+                            <div class="o_hr_referral_card_header">
+                                <field name="name" class="fw-bold fs-5"/>
+                                <span class="o_hr_referral_points_badge">
+                                    <i class="oi" data-icon="star" title="Points"/>
+                                    <field name="max_points"/> Points
+                                </span>
+                            </div>
+                            <div class="o_hr_referral_job_openings text-muted small">
+                                Open positions: <field name="no_of_recruitment"/>
+                            </div>
+                            <div class="o_hr_referral_job_description">
+                                <field name="description" widget="html"/>
+                            </div>
+                            <div class="o_hr_referral_job_actions">
+                                <a
+                                    class="btn btn-secondary"
+                                    role="button"
+                                    t-att-href="record.website_url.raw_value or '/jobs'"
+                                    target="_blank"
+                                >Job Page</a>
+                                <div class="dropdown o_hr_referral_send_dropdown">
+                                    <button
+                                        class="btn btn-secondary dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                    >Send</button>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li>
+                                            <a
+                                                class="dropdown-item"
+                                                type="object"
+                                                name="action_send_referral_mail"
+                                            >Email</a>
+                                        </li>
+                                        <li>
+                                            <a
+                                                class="dropdown-item"
+                                                type="object"
+                                                name="action_send_referral_sms"
+                                            >SMS</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="dropdown o_hr_referral_share_dropdown">
+                                    <button
+                                        class="btn btn-primary dropdown-toggle"
+                                        type="button"
+                                        data-bs-toggle="dropdown"
+                                    >Share</button>
+                                    <ul class="dropdown-menu" role="menu">
+                                        <li>
+                                            <a
+                                                class="dropdown-item"
+                                                type="object"
+                                                name="action_share_external"
+                                                context="{'channel': 'facebook', 'direct_share': 1}"
+                                            >
+                                                Share on Facebook
+                                                <span class="badge text-bg-light ms-1">
+                                                    <field name="facebook_clicks"/>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a
+                                                class="dropdown-item"
+                                                type="object"
+                                                name="action_share_external"
+                                                context="{'channel': 'linkedin', 'direct_share': 1}"
+                                            >
+                                                Share on LinkedIn
+                                                <span class="badge text-bg-light ms-1">
+                                                    <field name="linkedin_clicks"/>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a
+                                                class="dropdown-item"
+                                                type="object"
+                                                name="action_share_external"
+                                                context="{'channel': 'twitter', 'direct_share': 1}"
+                                            >
+                                                Share on X
+                                                <span class="badge text-bg-light ms-1">
+                                                    <field name="twitter_clicks"/>
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <field
+                                                name="website_url"
+                                                widget="CopyClipboardReferralButton"
+                                                nolabel="1"
+                                            />
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data>
+        <record id="hr_recruitment.stage_job0" model="hr.recruitment.stage" forcecreate="0">
+            <field name="use_in_referral" eval="True"/>
+            <field name="points">0</field>
+        </record>
+        <record id="hr_recruitment.stage_job1" model="hr.recruitment.stage" forcecreate="0">
+            <field name="use_in_referral" eval="True"/>
+            <field name="points">5</field>
+        </record>
+        <record id="hr_recruitment.stage_job2" model="hr.recruitment.stage" forcecreate="0">
+            <field name="use_in_referral" eval="True"/>
+            <field name="points">10</field>
+        </record>
+        <record id="hr_recruitment.stage_job3" model="hr.recruitment.stage" forcecreate="0">
+            <field name="use_in_referral" eval="True"/>
+            <field name="points">15</field>
+        </record>
+        <record id="hr_recruitment.stage_job4" model="hr.recruitment.stage" forcecreate="0">
+            <field name="use_in_referral" eval="True"/>
+            <field name="points">20</field>
+        </record>
+        <record id="hr_recruitment.stage_job5" model="hr.recruitment.stage" forcecreate="0">
+            <field name="use_in_referral" eval="True"/>
+            <field name="points">50</field>
+        </record>
+    </data>
+</odoo>

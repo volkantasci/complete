@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_referral.AvatarClickableImage">
+        <button
+            type="button"
+            class="o_hr_referral_avatar_btn"
+            title="Change friend avatar"
+            t-on-click="() => this.openAvatarPicker()"
+        >
+            <img t-if="this.imageSrc" t-att-src="this.imageSrc" alt="Friend avatar"/>
+            <span t-else="" class="o_hr_referral_avatar_placeholder">
+                <i class="oi" data-icon="person"/>
+            </span>
+        </button>
+    </t>
+
+    <t t-name="hr_referral.CopyClipboardReferralButton">
+        <button
+            type="button"
+            class="dropdown-item o_hr_referral_copy_link"
+            t-on-click="() => this.copyReferralLink()"
+        >
+            <i class="oi me-1" data-icon="content_copy"/>
+            Copy Link
+        </button>
+    </t>
+</templates>
