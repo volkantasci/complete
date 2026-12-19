@@ -1,0 +1,24 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="product_commission" model="product.product">
+        <field name="name">Commission</field>
+        <field name="type">service</field>
+        <field name="purchase_ok" eval="True"/>
+        <field name="sale_ok" eval="False"/>
+        <field name="list_price">0.0</field>
+        <field name="standard_price">0.0</field>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+        <field name="supplier_taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+
+    <record model="ir.cron" id="cron_confirm_purchase_orders">
+        <field name="name">Partner Commissions: Confirm Due Purchase Orders</field>
+        <field ref="purchase.model_purchase_order" name="model_id"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_confirm_purchase_orders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

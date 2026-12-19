@@ -1,0 +1,51 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="sale_report_search" model="ir.ui.view">
+        <field name="name">sale.report.search.inherit.partner.commission</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="referrer_id"/>
+                <field name="commission_plan_id"/>
+            </field>
+            <filter name="Customer" position="after">
+                <filter name="referrer" string="Referrer" context="{'group_by': 'referrer_id'}"/>
+                <filter name="commission_plan" string="Commission Plan" context="{'group_by': 'commission_plan_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="sale_subscription_report_search" model="ir.ui.view">
+        <field name="name">sale.subscription.report.search.inherit.partner.commission</field>
+        <field name="model">sale.subscription.report</field>
+        <field name="inherit_id" ref="sale_subscription.sale_subscription_report_view_search"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="referrer_id"/>
+                <field name="commission_plan_id"/>
+            </field>
+            <filter name="group_user" position="after">
+                <filter name="group_referrer" string="Referrer" context="{'group_by': 'referrer_id'}"/>
+                <filter name="group_commission_plan" string="Commission Plan" context="{'group_by': 'commission_plan_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="sale_order_log_search" model="ir.ui.view">
+        <field name="name">sale.order.log.report.search.inherit.partner.commission</field>
+        <field name="model">sale.order.log.report</field>
+        <field name="inherit_id" ref="sale_subscription.sale_order_log_report_view_search"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="referrer_id"/>
+                <field name="commission_plan_id"/>
+            </field>
+            <filter name="group_user" position="after">
+                <filter name="group_referrer" string="Referrer" context="{'group_by': 'referrer_id'}"/>
+                <filter name="group_commission_plan" string="Commission Plan" context="{'group_by': 'commission_plan_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>

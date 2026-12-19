@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="res.groups.privilege" id="res_groups_privilege_commissions">
+        <field name="name">Commissions</field>
+        <field ref="base.module_category_sales" name="category_id"/>
+        <field eval="20" name="sequence"/>
+    </record>
+
+    <record model="res.groups" id="group_commission_user">
+        <field name="name">Partner Commissions: Own Documents Only</field>
+        <field name="sequence">10</field>
+        <field ref="res_groups_privilege_commissions" name="privilege_id"/>
+        <field eval="[Command.link(ref('sales_team.group_sale_salesman'))]" name="implied_ids"/>
+        <field name="comment">Read access to commission plans and rules, and to commission purchase orders where the user is the salesperson or a follower.</field>
+    </record>
+
+    <record model="res.groups" id="group_commission_manager">
+        <field name="name">Partner Commissions: All Documents</field>
+        <field name="sequence">20</field>
+        <field ref="res_groups_privilege_commissions" name="privilege_id"/>
+        <field eval="[Command.link(ref('group_commission_user'))]" name="implied_ids"/>
+        <field name="comment">Read access to every commission purchase order in the allowed companies.</field>
+    </record>
+
+    <record id="sales_team.group_sale_manager" model="res.groups">
+        <field name="implied_ids" eval="[Command.link(ref('group_commission_manager'))]"/>
+    </record>
+</odoo>

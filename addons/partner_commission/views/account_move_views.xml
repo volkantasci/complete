@@ -1,0 +1,28 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_move_form_inherit_partner_commission" model="ir.ui.view">
+        <field name="name">account.move.form.inherit.partner.commission</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='sale_info_group']/field[@name='invoice_user_id']" position="after">
+                <field name="referrer_id" domain="[('grade_id', '!=', False)]" options="{'no_create': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="account_move_view_search_inherit_partner_commission" model="ir.ui.view">
+        <field name="name">account.move.search.inherit.partner.commission</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_account_invoice_filter"/>
+        <field name="arch" type="xml">
+            <field name="invoice_user_id" position="after">
+                <field name="referrer_id"/>
+            </field>
+            <filter name="salesperson" position="after">
+                <filter name="referrer" string="Referrer" context="{'group_by': 'referrer_id'}"/>
+            </filter>
+        </field>
+    </record>
+</odoo>
