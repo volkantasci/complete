@@ -1,9 +1,6 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
-<odoo>
-    <record id="hr_referral_link_to_share_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.link.to.share.form</field>
-        <field name="model">hr.referral.link.to.share</field>
+<odoo> <record id="hr_referral_link_to_share_view_form" model="ir.ui.view"> <field name="name">hr.referral.link.to.share.form</field> <field name="model">hr.referral.link.to.share</field>
         <field name="arch" type="xml">
             <form string="Share Job">
                 <sheet>
@@ -19,10 +16,7 @@
             </form>
         </field>
     </record>
-
-    <record id="hr_referral_send_mail_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.send.mail.form</field>
-        <field name="model">hr.referral.send.mail</field>
+ <record id="hr_referral_send_mail_view_form" model="ir.ui.view"> <field name="name">hr.referral.send.mail.form</field> <field name="model">hr.referral.send.mail</field>
         <field name="arch" type="xml">
             <form string="Send Job by Email">
                 <sheet>
@@ -46,10 +40,7 @@
             </form>
         </field>
     </record>
-
-    <record id="hr_referral_send_sms_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.send.sms.form</field>
-        <field name="model">hr.referral.send.sms</field>
+ <record id="hr_referral_send_sms_view_form" model="ir.ui.view"> <field name="name">hr.referral.send.sms.form</field> <field name="model">hr.referral.send.sms</field>
         <field name="arch" type="xml">
             <form string="Send Job by SMS">
                 <sheet>
@@ -71,11 +62,8 @@
                 </footer>
             </form>
         </field>
-    </record>
-
-    <record id="hr_referral_campaign_wizard_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.campaign.wizard.form</field>
-        <field name="model">hr.referral.campaign.wizard</field>
+    </record> <record id="hr_referral_campaign_wizard_view_form" model="ir.ui.view">
+        <field name="name">hr.referral.campaign.wizard.form</field> <field name="model">hr.referral.campaign.wizard</field>
         <field name="arch" type="xml">
             <form string="Promotion Campaign">
                 <sheet>
@@ -127,11 +115,8 @@
                 </footer>
             </form>
         </field>
-    </record>
-
-    <record id="hr_referral_alert_mail_wizard_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.alert.mail.wizard.form</field>
-        <field name="model">hr.referral.alert.mail.wizard</field>
+    </record> <record id="hr_referral_alert_mail_wizard_view_form" model="ir.ui.view">
+        <field name="name">hr.referral.alert.mail.wizard.form</field> <field name="model">hr.referral.alert.mail.wizard</field>
         <field name="arch" type="xml">
             <form string="Send Alert Mail">
                 <sheet>
@@ -162,15 +147,13 @@
     </record>
 
     <record id="action_hr_referral_send_mail" model="ir.actions.act_window">
-        <field name="name">Send Job by Email</field>
-        <field name="res_model">hr.referral.send.mail</field>
+        <field name="name">Send Job by Email</field> <field name="res_model">hr.referral.send.mail</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
     </record>
 
     <record id="action_hr_referral_send_sms" model="ir.actions.act_window">
-        <field name="name">Send Job by SMS</field>
-        <field name="res_model">hr.referral.send.sms</field>
+        <field name="name">Send Job by SMS</field> <field name="res_model">hr.referral.send.sms</field>
         <field name="view_mode">form</field>
         <field name="target">new</field>
     </record>

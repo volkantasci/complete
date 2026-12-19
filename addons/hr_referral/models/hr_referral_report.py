@@ -4,7 +4,9 @@ from odoo import fields, models, tools
 from odoo.tools import SQL
 
 
-class HrReferralReport(models.Model):
+class HrReferralReport(
+    models.Model,
+):
     _name = "hr.referral.report"
     _description = "Employee Referral Analysis"
     _auto = False

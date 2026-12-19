@@ -11,6 +11,7 @@
                     data-string="Referrals"
                     string="Referrals"
                     name="hr_referral"
+                    logo="/hr_referral/static/description/icon.svg"
                     groups="hr_recruitment.group_hr_recruitment_user"
                 >
                     <block title="Referral Dashboard" name="hr_referral_dashboard_block">

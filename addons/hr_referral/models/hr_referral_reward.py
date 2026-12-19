@@ -4,7 +4,9 @@ from odoo import Command, api, fields, models
 from odoo.exceptions import UserError
 
 
-class HrReferralReward(models.Model):
+class HrReferralReward(
+    models.Model,
+):
     _name = "hr.referral.reward"
     _description = "Employee Referral Reward"
     _inherit = ["mail.thread", "mail.activity.mixin"]
@@ -52,7 +54,9 @@ class HrReferralReward(models.Model):
         string="Is Gift Manager", compute="_compute_is_gift_manager"
     )
 
-    def _compute_awarded_employees(self):
+    def _compute_awarded_employees(
+        self,
+    ):
         groups = self.env["hr.referral.points"].sudo()._read_group(
             [("hr_referral_reward_id", "in", self.ids)],
             ["hr_referral_reward_id"],
@@ -71,7 +75,9 @@ class HrReferralReward(models.Model):
         )
         return sum(points.mapped("points"))
 
-    def _compute_points_missing(self):
+    def _compute_points_missing(
+        self,
+    ):
         for reward in self:
             company = reward.company_id or self.env.company
             reward.points_missing = reward.cost - self._available_points_in_company(
@@ -80,7 +86,9 @@ class HrReferralReward(models.Model):
 
     @api.depends("gift_manager_id")
     @api.depends_context("uid")
-    def _compute_is_gift_manager(self):
+    def _compute_is_gift_manager(
+        self,
+    ):
         has_group = self.env.user.has_group(
             "hr_referral.group_hr_referral_reward_responsible_user"
         )
@@ -112,7 +120,8 @@ class HrReferralReward(models.Model):
             }
         )
         if self.gift_manager_id:
-            self.sudo().activity_schedule(
+            activity = self.sudo()
+            activity.activity_schedule(
                 act_type_xmlid="mail.mail_activity_data_todo",
                 user_id=self.gift_manager_id.id,
                 summary=self.env._("Prepare reward: %(reward)s", reward=self.name),
@@ -124,7 +133,9 @@ class HrReferralReward(models.Model):
             )
         return {"type": "ir.actions.client", "tag": "soft_reload"}
 
-    def action_get_employee_awarded(self):
+    def action_get_employee_awarded(
+        self,
+    ):
         self.ensure_one()
         view = self.env.ref(
             "hr_referral.hr_referral_points_view_tree", raise_if_not_found=False
@@ -139,7 +150,9 @@ class HrReferralReward(models.Model):
             "context": {"create": False},
         }
 
-    def action_open_buy_view(self):
+    def action_open_buy_view(
+        self,
+    ):
         self.ensure_one()
         view = self.env.ref(
             "hr_referral.hr_referral_view_form_reward_purchase_dialog"

@@ -5,7 +5,9 @@ from urllib.parse import quote
 from odoo import api, fields, models
 
 
-class HrReferralLinkToShare(models.TransientModel):
+class HrReferralLinkToShare(
+    models.TransientModel,
+):
     _name = "hr.referral.link.to.share"
     _description = "Share Referral Link"
 

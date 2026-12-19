@@ -8,12 +8,11 @@
     >
         <xpath expr="//div[hasclass('o_kanban_renderer')]" position="attributes">
             <attribute name="class" add="o_hr_referral_wrapper" separator=" "/>
-        </xpath>
-        <xpath expr="//div[hasclass('o_kanban_renderer')]" position="inside">
+        </xpath> <xpath expr="//div[hasclass('o_kanban_renderer')]" position="inside">
             <div
                 t-if="this.referralState.background"
                 class="o_hr_referral_kanban_background"
-                t-attf-style="background-image: url('data:image/svg+xml;base64,{{ this.referralState.background }}')"
+                t-att-style="this.backgroundStyle"
             />
             <div t-if="this.referralState.showGrass" class="o_hr_referral_kanban_grass"/>
         </xpath>

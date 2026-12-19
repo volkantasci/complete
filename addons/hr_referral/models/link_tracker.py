@@ -7,7 +7,9 @@ class LinkTracker(models.Model):
     _inherit = "link.tracker"
 
     @api.model
-    def action_open_referral_link_tracker(self):
+    def action_open_referral_link_tracker(
+        self,
+    ):
         user = self.env.user
         is_manager = user.has_group("hr_recruitment.group_hr_recruitment_user") or user.has_group(
             "hr_referral.group_hr_referral_manager"

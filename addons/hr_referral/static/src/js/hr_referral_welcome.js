@@ -5,8 +5,9 @@ import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 
-export class HrReferralWelcome extends Component {
-    static template = "hr_referral.Welcome";
+export class HrReferralWelcome
+    extends Component {
+    static template = "hr_referral" + ".Welcome";
     static path = "referrals";
 
     props = useProps({
@@ -73,26 +74,52 @@ export class HrReferralWelcome extends Component {
         return found ? found.name : "";
     }
 
+    get lineupLeftFriends() {
+        const friends = this.hiredFriends;
+        return friends.slice(0, Math.ceil(friends.length / 2));
+    }
+
+    get lineupRightFriends() {
+        const friends = this.hiredFriends;
+        return friends.slice(Math.ceil(friends.length / 2));
+    }
+
+    get hiredFriends() {
+        return (this.state.data && this.state.data.hired_friends) || [];
+    }
+
+    imageDataUrl(payload) {
+        if (!payload) {
+            return "";
+        }
+        if (payload.startsWith("data:")) {
+            return payload;
+        }
+        const compact = payload.replace(/\s+/g, "");
+        let mime = "image/png";
+        if (compact.startsWith("PHN2Zy") || compact.startsWith("PD94bWwg")) {
+            mime = "image/svg+xml";
+        } else if (compact.startsWith("/9j/")) {
+            mime = "image/jpeg";
+        } else if (compact.startsWith("R0lGOD")) {
+            mime = "image/gif";
+        } else if (compact.startsWith("UklGR")) {
+            mime = "image/webp";
+        }
+        return `data:${mime};base64,${payload}`;
+    }
+
     get backgroundStyle() {
         const background = this.state.data && this.state.data.background;
         if (!background) {
             return "";
         }
-        return `background-image: url('data:image/svg+xml;base64,${background}')`;
+        return `background-image: url('${this.imageDataUrl(background)}')`;
     }
 
     get userImageSrc() {
         const image = this.state.data && this.state.data.user && this.state.data.user.image;
-        if (!image) {
-            return "";
-        }
-        if (image.startsWith("PHN2Zy") || image.startsWith("PD94bWwg")) {
-            return `data:image/svg+xml;base64,${image}`;
-        }
-        if (image.startsWith("/9j/")) {
-            return `data:image/jpeg;base64,${image}`;
-        }
-        return `data:image/png;base64,${image}`;
+        return this.imageDataUrl(image);
     }
 
     onResize() {
@@ -115,7 +142,11 @@ export class HrReferralWelcome extends Component {
             Boolean(params.applicant_id) &&
             !this.avatarCompleted;
         if (wantsAvatar) {
-            const welcome = await this.fetchWelcomeData();
+            const [data, welcome] = await Promise.all([
+                this.fetchReferralData(),
+                this.fetchWelcomeData(),
+            ]);
+            this.state.data = data;
             this.state.welcome = welcome;
             this.state.chooseApplicant = Number(params.applicant_id);
             this.state.mode = "avatar";

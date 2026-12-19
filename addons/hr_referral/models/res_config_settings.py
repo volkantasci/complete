@@ -10,7 +10,9 @@ class ResConfigSettings(models.TransientModel):
         related="company_id.hr_referral_background", readonly=False
     )
 
-    def restore_default_referral_background(self):
+    def restore_default_referral_background(
+        self,
+    ):
         self.ensure_one()
         company = self.company_id
         default = self.env["res.company"]._default_referral_background()

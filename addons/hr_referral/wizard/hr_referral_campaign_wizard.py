@@ -4,7 +4,9 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class HrReferralCampaignWizard(models.TransientModel):
+class HrReferralCampaignWizard(
+    models.TransientModel,
+):
     _name = "hr.referral.campaign.wizard"
     _description = "Referral Promotion Campaign"
 

@@ -21,11 +21,15 @@ class ResUsers(models.Model):
         "hr.referral.points", "ref_user_id", string="Referral Points"
     )
 
-    def action_complete_onboarding(self, complete):
+    def action_complete_onboarding(
+        self, complete,
+    ):
         self.sudo().write({"hr_referral_onboarding_page": bool(complete)})
         return True
 
-    def _clean_responsibles(self):
+    def _clean_responsibles(
+        self,
+    ):
         group = self.env.ref(
             "hr_referral.group_hr_referral_reward_responsible_user",
             raise_if_not_found=False,

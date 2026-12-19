@@ -1,24 +1,19 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="hr_referral_reward_view_list" model="ir.ui.view">
-        <field name="name">hr.referral.reward.list</field>
-        <field name="model">hr.referral.reward</field>
+    <record id="hr_referral_reward_view_list" model="ir.ui.view"> <field name="name">hr.referral.reward.list</field> <field name="model">hr.referral.reward</field>
         <field name="arch" type="xml">
             <list string="Rewards">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="cost"/>
-                <field name="gift_manager_id" widget="many2one_avatar_user"/>
-                <field name="awarded_employees"/>
+                <field name="gift_manager_id" widget="many2one_avatar_user"/> <field name="awarded_employees"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
     </record>
 
-    <record id="hr_referral_reward_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.reward.form</field>
-        <field name="model">hr.referral.reward</field>
+    <record id="hr_referral_reward_view_form" model="ir.ui.view"> <field name="name">hr.referral.reward.form</field> <field name="model">hr.referral.reward</field>
         <field name="arch" type="xml">
             <form string="Reward">
                 <sheet>
@@ -60,17 +55,13 @@
                 <chatter/>
             </form>
         </field>
-    </record>
-
-    <record id="hr_referral_view_form_reward_purchase_dialog" model="ir.ui.view">
-        <field name="name">hr.referral.reward.purchase.dialog</field>
-        <field name="model">hr.referral.reward</field>
+    </record> <record id="hr_referral_view_form_reward_purchase_dialog" model="ir.ui.view">
+        <field name="name">hr.referral.reward.purchase.dialog</field> <field name="model">hr.referral.reward</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
             <form string="Confirm Reward Purchase" create="0" edit="0" delete="0">
                 <sheet>
-                    <div class="oe_title">
-                        <h1><field name="name" readonly="1"/></h1>
+                    <div class="oe_title"> <h1><field name="name" readonly="1"/></h1>
                     </div>
                     <group>
                         <group>
@@ -81,8 +72,7 @@
                         <group>
                             <field name="gift_manager_id" readonly="1"/>
                         </group>
-                    </group>
-                    <field name="description" readonly="1"/>
+                    </group> <field name="description" readonly="1"/>
                 </sheet>
                 <footer>
                     <button name="buy" type="object" string="Buy" class="btn-primary" invisible="points_missing &gt; 0"/>
@@ -93,16 +83,13 @@
     </record>
 
     <record id="hr_referral_reward_view_kanban" model="ir.ui.view">
-        <field name="name">hr.referral.reward.kanban</field>
-        <field name="model">hr.referral.reward</field>
+        <field name="name">hr.referral.reward.kanban</field> <field name="model">hr.referral.reward</field>
         <field name="arch" type="xml">
             <kanban js_class="referral_kanban" class="o_hr_referral_reward_kanban" sample="1">
                 <field name="name"/>
                 <field name="cost"/>
                 <field name="description"/>
-                <field name="image"/>
-                <field name="points_missing"/>
-                <field name="gift_manager_id"/>
+                <field name="image"/> <field name="points_missing"/> <field name="gift_manager_id"/>
                 <field name="gift_manager_image"/>
                 <field name="company_id"/>
                 <templates>
@@ -145,12 +132,10 @@
     </record>
 
     <record id="hr_referral_reward_view_search" model="ir.ui.view">
-        <field name="name">hr.referral.reward.search</field>
-        <field name="model">hr.referral.reward</field>
+        <field name="name">hr.referral.reward.search</field> <field name="model">hr.referral.reward</field>
         <field name="arch" type="xml">
             <search string="Rewards">
-                <field name="name"/>
-                <field name="gift_manager_id"/>
+                <field name="name"/> <field name="gift_manager_id"/>
                 <field name="company_id" groups="base.group_multi_company"/>
                 <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
                 <group>
@@ -161,9 +146,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_alert_view_list" model="ir.ui.view">
-        <field name="name">hr.referral.alert.list</field>
-        <field name="model">hr.referral.alert</field>
+    <record id="hr_referral_alert_view_list" model="ir.ui.view"> <field name="name">hr.referral.alert.list</field> <field name="model">hr.referral.alert</field>
         <field name="arch" type="xml">
             <list string="Alerts">
                 <field name="name"/>
@@ -176,9 +159,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_alert_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.alert.form</field>
-        <field name="model">hr.referral.alert</field>
+    <record id="hr_referral_alert_view_form" model="ir.ui.view"> <field name="name">hr.referral.alert.form</field> <field name="model">hr.referral.alert</field>
         <field name="arch" type="xml">
             <form string="Alert">
                 <header>
@@ -186,8 +167,7 @@
                         name="action_open_send_mail_wizard"
                         type="object"
                         string="Send Mail"
-                        class="btn-primary"
-                        groups="hr_referral.group_hr_referral_manager"
+                        class="btn-primary" groups="hr_referral.group_hr_referral_manager"
                     />
                 </header>
                 <sheet>
@@ -214,8 +194,7 @@
     </record>
 
     <record id="hr_referral_alert_view_search" model="ir.ui.view">
-        <field name="name">hr.referral.alert.search</field>
-        <field name="model">hr.referral.alert</field>
+        <field name="name">hr.referral.alert.search</field> <field name="model">hr.referral.alert</field>
         <field name="arch" type="xml">
             <search string="Alerts">
                 <field name="name"/>
@@ -227,9 +206,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_level_view_list" model="ir.ui.view">
-        <field name="name">hr.referral.level.list</field>
-        <field name="model">hr.referral.level</field>
+    <record id="hr_referral_level_view_list" model="ir.ui.view"> <field name="name">hr.referral.level.list</field> <field name="model">hr.referral.level</field>
         <field name="arch" type="xml">
             <list string="Levels">
                 <field name="name"/>
@@ -238,9 +215,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_level_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.level.form</field>
-        <field name="model">hr.referral.level</field>
+    <record id="hr_referral_level_view_form" model="ir.ui.view"> <field name="name">hr.referral.level.form</field> <field name="model">hr.referral.level</field>
         <field name="arch" type="xml">
             <form string="Level">
                 <sheet>
@@ -257,9 +232,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_friend_view_list" model="ir.ui.view">
-        <field name="name">hr.referral.friend.list</field>
-        <field name="model">hr.referral.friend</field>
+    <record id="hr_referral_friend_view_list" model="ir.ui.view"> <field name="name">hr.referral.friend.list</field> <field name="model">hr.referral.friend</field>
         <field name="arch" type="xml">
             <list string="Friends">
                 <field name="name"/>
@@ -269,9 +242,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_friend_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.friend.form</field>
-        <field name="model">hr.referral.friend</field>
+    <record id="hr_referral_friend_view_form" model="ir.ui.view"> <field name="name">hr.referral.friend.form</field> <field name="model">hr.referral.friend</field>
         <field name="arch" type="xml">
             <form string="Friend">
                 <sheet>
@@ -294,9 +265,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_onboarding_view_list" model="ir.ui.view">
-        <field name="name">hr.referral.onboarding.list</field>
-        <field name="model">hr.referral.onboarding</field>
+    <record id="hr_referral_onboarding_view_list" model="ir.ui.view"> <field name="name">hr.referral.onboarding.list</field> <field name="model">hr.referral.onboarding</field>
         <field name="arch" type="xml">
             <list string="Onboarding Slides">
                 <field name="sequence" widget="handle"/>
@@ -306,9 +275,7 @@
         </field>
     </record>
 
-    <record id="hr_referral_onboarding_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.onboarding.form</field>
-        <field name="model">hr.referral.onboarding</field>
+    <record id="hr_referral_onboarding_view_form" model="ir.ui.view"> <field name="name">hr.referral.onboarding.form</field> <field name="model">hr.referral.onboarding</field>
         <field name="arch" type="xml">
             <form string="Onboarding Slide">
                 <header>
@@ -334,26 +301,20 @@
         </field>
     </record>
 
-    <record id="hr_referral_points_view_tree" model="ir.ui.view">
-        <field name="name">hr.referral.points.list</field>
-        <field name="model">hr.referral.points</field>
+    <record id="hr_referral_points_view_tree" model="ir.ui.view"> <field name="name">hr.referral.points.list</field> <field name="model">hr.referral.points</field>
         <field name="arch" type="xml">
             <list string="Referral Points">
                 <field name="applicant_id"/>
                 <field name="applicant_name"/>
-                <field name="points"/>
-                <field name="ref_user_id" widget="many2one_avatar_user"/>
+                <field name="points"/> <field name="ref_user_id" widget="many2one_avatar_user"/>
                 <field name="stage_id"/>
-                <field name="sequence_stage" optional="hide"/>
-                <field name="hr_referral_reward_id"/>
+                <field name="sequence_stage" optional="hide"/> <field name="hr_referral_reward_id"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
     </record>
 
-    <record id="hr_referral_points_view_form" model="ir.ui.view">
-        <field name="name">hr.referral.points.form</field>
-        <field name="model">hr.referral.points</field>
+    <record id="hr_referral_points_view_form" model="ir.ui.view"> <field name="name">hr.referral.points.form</field> <field name="model">hr.referral.points</field>
         <field name="arch" type="xml">
             <form string="Referral Points">
                 <sheet>
@@ -365,9 +326,7 @@
                             <field name="sequence_stage"/>
                         </group>
                         <group>
-                            <field name="points"/>
-                            <field name="ref_user_id" widget="many2one_avatar_user"/>
-                            <field name="hr_referral_reward_id"/>
+                            <field name="points"/> <field name="ref_user_id" widget="many2one_avatar_user"/> <field name="hr_referral_reward_id"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
                     </group>
@@ -377,14 +336,12 @@
     </record>
 
     <record id="hr_referral_points_view_search" model="ir.ui.view">
-        <field name="name">hr.referral.points.search</field>
-        <field name="model">hr.referral.points</field>
+        <field name="name">hr.referral.points.search</field> <field name="model">hr.referral.points</field>
         <field name="arch" type="xml">
             <search string="Referral Points">
                 <field name="applicant_id"/>
                 <field name="ref_user_id"/>
-                <field name="stage_id"/>
-                <field name="hr_referral_reward_id"/>
+                <field name="stage_id"/> <field name="hr_referral_reward_id"/>
                 <field name="company_id" groups="base.group_multi_company"/>
                 <group>
                     <filter string="Referrer" name="group_ref_user" context="{'group_by': 'ref_user_id'}"/>

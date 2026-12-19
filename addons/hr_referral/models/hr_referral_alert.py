@@ -3,7 +3,9 @@
 from odoo import Command, fields, models
 
 
-class HrReferralAlert(models.Model):
+class HrReferralAlert(
+    models.Model,
+):
     _name = "hr.referral.alert"
     _description = "Employee Referral Alert"
     _order = "id desc"
