@@ -8,11 +8,11 @@ All five **Wave B** slices (10 AGPL-3.0-only modules) were built under the **Tra
 
 | Slice | Module(s) | Scenarios | Overlap Ratio | Longest Run | Merge Commit | Provenance |
 |---|---|---:|---:|---:|---|---|
-| `014-appointment` | `appointment` | `12/12` PASS | `0.0464` | `3` | `1012db4` | [appointment.yaml](../../provenance/appointment.yaml) |
-| `015-voip` | `voip` | `12/12` PASS | `0.0459` | `4` | `3e8f7ed` | [voip.yaml](../../provenance/voip.yaml) |
-| `016-social` | `social` | `10/10` PASS | `0.0449` | `4` | `cc6c798` / `e748aae` | [social.yaml](../../provenance/social.yaml) |
-| `017-frontdesk-whatsapp` | `frontdesk`, `whatsapp` | `26/26` PASS | `0.0382` / `0.0470` | `2` / `3` | `95f2a76` / `1657594` | [frontdesk.yaml](../../provenance/frontdesk.yaml), [whatsapp.yaml](../../provenance/whatsapp.yaml) |
-| `018-consolidation-sepa` | `complete_consolidation`, `account_batch_payment`, `account_direct_debit`, `account_sepa_direct_debit`, `payment_sepa_direct_debit` | `22/22` PASS | `0.0300` / `0.0058` / `0.0100` / `0.0461` / `0.0190` | `3` / `1` / `1` / `3` / `1` | `ee86e67` | [complete_consolidation.yaml](../../provenance/complete_consolidation.yaml), [account_batch_payment.yaml](../../provenance/account_batch_payment.yaml), [account_direct_debit.yaml](../../provenance/account_direct_debit.yaml), [account_sepa_direct_debit.yaml](../../provenance/account_sepa_direct_debit.yaml), [payment_sepa_direct_debit.yaml](../../provenance/payment_sepa_direct_debit.yaml) |
+| `014-appointment` | `appointment` | `12/12` PASS | `0.0464` | `3` | `2407a7d` | [appointment.yaml](../../provenance/appointment.yaml) |
+| `015-voip` | `voip` | `12/12` PASS | `0.0459` | `4` | `edc0ab8` | [voip.yaml](../../provenance/voip.yaml) |
+| `016-social` | `social` | `10/10` PASS | `0.0449` | `4` | `07c2068` / `0417737` | [social.yaml](../../provenance/social.yaml) |
+| `017-frontdesk-whatsapp` | `frontdesk`, `whatsapp` | `26/26` PASS | `0.0382` / `0.0470` | `2` / `3` | `14f2d52` / `ce2f882` | [frontdesk.yaml](../../provenance/frontdesk.yaml), [whatsapp.yaml](../../provenance/whatsapp.yaml) |
+| `018-consolidation-sepa` | `complete_consolidation`, `account_batch_payment`, `account_direct_debit`, `account_sepa_direct_debit`, `payment_sepa_direct_debit` | `22/22` PASS | `0.0300` / `0.0058` / `0.0100` / `0.0461` / `0.0190` | `3` / `1` / `1` / `3` / `1` | `4831e3a` | [complete_consolidation.yaml](../../provenance/complete_consolidation.yaml), [account_batch_payment.yaml](../../provenance/account_batch_payment.yaml), [account_direct_debit.yaml](../../provenance/account_direct_debit.yaml), [account_sepa_direct_debit.yaml](../../provenance/account_sepa_direct_debit.yaml), [payment_sepa_direct_debit.yaml](../../provenance/payment_sepa_direct_debit.yaml) |
 
 ---
 

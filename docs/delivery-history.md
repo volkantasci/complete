@@ -6,7 +6,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 
 ---
 
-## Current Baseline (`main` @ `f257be1` + Wave D7 `035`)
+## Current Baseline (`main` @ `17081da` + Wave D7 `035`)
 
 | Metric | Value |
 |---|---|
