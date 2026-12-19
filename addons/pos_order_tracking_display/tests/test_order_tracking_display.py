@@ -1,8 +1,10 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 from datetime import timedelta  # pdis-bridge
+from types import SimpleNamespace
 
 from odoo import Command, fields  # pdis-bridge
+from odoo.http import request_var
 from odoo.tests import HttpCase, tagged  # pdis-bridge
 from odoo.tests.common import JsonRpcException  # pdis-bridge
 from odoo.tools import mute_logger  # pdis-bridge
@@ -159,6 +161,10 @@ class TestOrderTrackingDisplay(HttpCase):  # pdis-bridge
         view = self.env.ref('pos_order_tracking_display.preparation_display_view_kanban_inherit')
         self.assertIn('open_customer_display', view.arch_db)  # pdis-bridge
         self.assertEqual(self.display._get_pos_orders()['done'], [])  # pdis-bridge
-        modules = self.env['ir.http']._get_translation_frontend_modules_name()  # pdis-bridge
+        token = request_var.set(SimpleNamespace(registry=self.env.registry))
+        try:
+            modules = self.env['ir.http']._get_translation_frontend_modules_name()  # pdis-bridge
+        finally:
+            request_var.reset(token)
         self.assertIn('pos_order_tracking_display', modules)  # pdis-bridge
         self.assertTrue(self.display._send_orders_to_customer_display())  # pdis-bridge
