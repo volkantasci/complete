@@ -6,21 +6,18 @@ from odoo import api, fields, models
 class SaleOrder(models.Model):
     _inherit = "sale.order"
 
-    referrer_id = fields.Many2one(
-        comodel_name="res.partner",
+    referrer_id = fields.Many2one(comodel_name="res.partner",
         string="Referrer",
         domain=[("grade_id", "!=", False)],
         index="btree_not_null",
         tracking=True,
         groups="base.group_user",
     )
-    commission_plan_frozen = fields.Boolean(
-        string="Freeze Plan",
+    commission_plan_frozen = fields.Boolean(string="Freeze Plan",
         tracking=True,
         groups="base.group_user",
     )
-    commission_plan_id = fields.Many2one(
-        comodel_name="commission.plan",
+    commission_plan_id = fields.Many2one(comodel_name="commission.plan",
         string="Commission Plan",
         compute="_compute_commission_plan",
         inverse="_set_commission_plan",
@@ -42,7 +39,7 @@ class SaleOrder(models.Model):
         "is_subscription",
         "state",
     )
-    def _compute_commission_plan(self):
+    def _compute_commission_plan(self) -> None:
         for order in self:
             if order.commission_plan_frozen:
                 if not order.commission_plan_id:
@@ -57,7 +54,7 @@ class SaleOrder(models.Model):
                     order.commission_plan_id or order.referrer_id.commission_plan_id
                 )
 
-    def _set_commission_plan(self):
+    def _set_commission_plan(self) -> None:
         for order in self:
             if order.commission_plan_id != order.referrer_id.commission_plan_id:
                 order.commission_plan_frozen = True
@@ -81,7 +78,7 @@ class SaleOrder(models.Model):
         "commission_plan_id.commission_rule_ids.template_id",
         "commission_plan_id.commission_rule_ids.pricelist_id",
     )
-    def _compute_commission(self):
+    def _compute_commission(self) -> None:
         for order in self:
             order.commission = order._calculate_commission()
 
@@ -144,14 +141,14 @@ class SaleOrder(models.Model):
             "commission_plan_frozen": frozen,
         }
 
-    def prepare_upsell_order(self):
+    def prepare_upsell_order(self) -> dict:
         action = super().prepare_upsell_order()
         if action and action.get("res_id"):
             child = self.env["sale.order"].browse(action["res_id"])
             child.write(self._prepare_upsell_renew_order_values())
         return action
 
-    def prepare_renewal_order(self):
+    def prepare_renewal_order(self) -> dict:
         action = super().prepare_renewal_order()
         if action and action.get("res_id"):
             child = self.env["sale.order"].browse(action["res_id"])
@@ -166,16 +163,16 @@ class SaleOrder(models.Model):
                 partner.commission_plan_id = order.assigned_grade_id.default_commission_plan_id
         return result
 
-    def _remove_partnership(self):
+    def _remove_partnership(self) -> None:
         if hasattr(super(), "_remove_partnership"):
             super()._remove_partnership()
         for order in self:
             partner = order.partner_id.commercial_partner_id
-            grade = order.assigned_grade_id or partner.grade_id
+            assigned_grade = order.assigned_grade_id
             if (
-                grade
+                assigned_grade
                 and partner.commission_plan_id
-                and partner.commission_plan_id == grade.default_commission_plan_id
+                and partner.commission_plan_id == assigned_grade.default_commission_plan_id
             ):
                 partner.commission_plan_id = False
 
@@ -184,7 +181,7 @@ class SaleOrder(models.Model):
         self._remove_partnership()
         return result
 
-    def set_close(self, *args, **kwargs):
+    def set_close(self, *args, **kwargs) -> object:
         result = super().set_close(*args, **kwargs)
         self._remove_partnership()
         return result

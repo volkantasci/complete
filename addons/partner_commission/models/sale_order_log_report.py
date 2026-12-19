@@ -4,16 +4,15 @@ from odoo import fields, models
 from odoo.tools import SQL
 
 
-class SaleOrderLogReport(models.Model):
+class SaleOrderLogReport(
+    models.Model):
     _inherit = "sale.order.log.report"
 
-    referrer_id = fields.Many2one(
-        comodel_name="res.partner",
+    referrer_id = fields.Many2one(comodel_name="res.partner",
         string="Referrer",
         readonly=True,
     )
-    commission_plan_id = fields.Many2one(
-        comodel_name="commission.plan",
+    commission_plan_id = fields.Many2one(comodel_name="commission.plan",
         string="Commission Plan",
         readonly=True,
     )

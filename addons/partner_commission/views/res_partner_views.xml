@@ -1,15 +1,15 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="view_crm_partner_assign_form_inherit_partner_commission" model="ir.ui.view">
-        <field name="name">res.partner.assign.inherit.partner.commission</field>
+    <record model="ir.ui.view" id="view_crm_partner_assign_form_inherit_partner_commission">
+        <field name="name" eval="'res.partner.assign.inherit.partner.commission'"/>
         <field name="model">res.partner</field>
-        <field name="inherit_id" ref="website_crm_partner_assign.view_crm_partner_assign_form"/>
+        <field ref="website_crm_partner_assign.view_crm_partner_assign_form" name="inherit_id"/>
         <field name="arch" type="xml">
-            <field name="activation" position="before">
-                <field name="commission_plan_id"
-                       options="{'no_create': True}"
-                       domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+            <field position="before" name="activation">
+                <field options="{'no_create': True}"
+                       domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"
+                       name="commission_plan_id"/>
             </field>
         </field>
     </record>

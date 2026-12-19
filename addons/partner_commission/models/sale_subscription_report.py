@@ -3,8 +3,9 @@
 from odoo import models
 
 
-class SaleSubscriptionReport(models.Model):
-    _inherit = "sale.subscription.report"
+class SaleSubscriptionReport(
+    models.Model):
+    _inherit = 'sale.subscription.report'
 
     def _select_dict(self, table):
         select = super()._select_dict(table)

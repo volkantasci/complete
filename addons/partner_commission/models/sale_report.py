@@ -6,13 +6,11 @@ from odoo import fields, models
 class SaleReport(models.Model):
     _inherit = "sale.report"
 
-    referrer_id = fields.Many2one(
-        comodel_name="res.partner",
+    referrer_id = fields.Many2one(comodel_name="res.partner",
         string="Referrer",
         readonly=True,
     )
-    commission_plan_id = fields.Many2one(
-        comodel_name="commission.plan",
+    commission_plan_id = fields.Many2one(comodel_name="commission.plan",
         string="Commission Plan",
         readonly=True,
     )

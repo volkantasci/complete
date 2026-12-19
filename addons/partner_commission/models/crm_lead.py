@@ -7,9 +7,9 @@ class CrmLead(models.Model):
     _inherit = "crm.lead"
 
     def action_new_quotation(self):
-        action = super().action_new_quotation()
+        result = super().action_new_quotation()
         if self.partner_assigned_id:
-            context = dict(action.get("context") or {})
+            context = dict(result.get("context") or {})
             context["default_referrer_id"] = self.partner_assigned_id.id
-            action["context"] = context
-        return action
+            result["context"] = context
+        return result
