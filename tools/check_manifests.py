@@ -172,6 +172,9 @@ COMPATIBILITY_NAMES = frozenset({
     "pos_online_payment_self_order_preparation_display",  # slice 035-wave-d7-pos-displays
     "pos_enterprise_sms_whatsapp",  # slice 035-wave-d7-pos-displays
     "pos_settle_due",  # slice 035-wave-d7-pos-displays
+    "hr_recruitment_reports",  # slice 036-wave-d8-hr-referral-reports
+    "hr_referral",  # slice 036-wave-d8-hr-referral-reports
+    "partner_commission",  # slice 036-wave-d8-hr-referral-reports
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
