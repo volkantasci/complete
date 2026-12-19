@@ -6,7 +6,8 @@ import { registry } from "@web/core/registry";
 import { PivotRenderer } from "@web/views/pivot/pivot_renderer";
 import { pivotView } from "@web/views/pivot/pivot_view";
 
-export class RecruitmentReportPivotRenderer extends PivotRenderer {
+export class RecruitmentReportPivotRenderer
+    extends PivotRenderer {
     onOpenView(cell, newWindow) {
         if (cell.value === undefined || this.model.metaData.disableLinking) {
             return;
@@ -37,7 +38,7 @@ export class RecruitmentReportPivotRenderer extends PivotRenderer {
 
 export const recruitmentReportPivotView = {
     ...pivotView,
-    Renderer: RecruitmentReportPivotRenderer,
+    "Renderer": RecruitmentReportPivotRenderer,
 };
 
 registry

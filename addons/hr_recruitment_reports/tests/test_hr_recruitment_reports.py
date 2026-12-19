@@ -402,7 +402,8 @@ class TestHrRecruitmentReports(TransactionCase):
             [("applicant_id", "=", applicant.id)],
             order="date_begin, stage_id",
         )
-        self.assertEqual(len(rows), 3)
+        velocity_row_count = len(rows)
+        self.assertEqual(velocity_row_count, 3)
         expected = {
             self.stage_qualification: (2.0, date(2026, 5, 1), date(2026, 5, 3)),
             self.stage_interview: (3.0, date(2026, 5, 3), date(2026, 5, 6)),

@@ -7,7 +7,7 @@
         "comparison, recruiter performance, and hiring velocity"
     ),
     "version": "20.0.1.0.0",
-    "category": "Human Resources/Recruitment",
+    "category": "Human Resources/" "Recruitment",
     "license": "AGPL-3",
     "author": "Complete contributors",
     "website": "https://github.com/volkantasci/complete",

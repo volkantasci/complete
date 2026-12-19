@@ -1,8 +1,7 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
-    <t t-name="hr_recruitment_reports.RankingPanel">
-        <div class="o_ranking_list">
+    <t t-name="hr_recruitment_reports.RankingPanel"><div class="o_ranking_list">
             <t t-foreach="this.sections" t-as="section" t-key="section.key">
                 <div class="o_ranking_section">
                     <div t-if="section.title" class="o_ranking_title" t-out="section.title"/>
