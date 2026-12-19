@@ -45,6 +45,12 @@ $referral_ink: #1f0971;
     z-index: 0;
 }
 
+.o_kanban_renderer.o_hr_referral_wrapper
+    > :not(.o_hr_referral_kanban_background):not(.o_hr_referral_kanban_grass) {
+    position: relative;
+    z-index: 1;
+}
+
 .o_hr_referral_welcome,
 .o_hr_referral_dashboard,
 .o_hr_referral_onboarding,

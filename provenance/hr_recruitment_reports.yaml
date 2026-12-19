@@ -1,0 +1,23 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+module: hr_recruitment_reports
+track: clean_room
+slice: 036-wave-d8-hr-referral-reports
+spec_sha256: dc494392f7a27f26e02a042ea27cbcea932c51c541ffd54de61a0cfae3acebed
+ee_build: "20261106"
+implementer_sessions:
+  - session-f77b44dfe391
+verifier_session: PENDING
+overlap:
+  ratio: 0.0
+  longest_run: 0
+  reviewed_matches: []
+audit_log_sha256: PENDING
+escape_test: "PENDING (isolation-check-20261107)"
+dates:
+  spec_approved: "2026-12-19"
+  implemented: "2026-12-19"
+  verified: "PENDING"
+approvals:
+  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D8 036-wave-d8-hr-referral-reports Q1-Q4 & Step 7 merge/push sign-off)"
+  - "verifier: PENDING"

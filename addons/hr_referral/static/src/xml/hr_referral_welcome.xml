@@ -145,7 +145,7 @@
                                 <div class="o_hr_referral_avatar_circle">
                                     <img
                                         t-if="this.state.data.user.image"
-                                        t-att-src="'data:image/png;base64,' + this.state.data.user.image"
+                                        t-att-src="this.userImageSrc"
                                         alt="Profile"
                                     />
                                     <i t-else="" class="oi oi-lg" data-icon="person"/>

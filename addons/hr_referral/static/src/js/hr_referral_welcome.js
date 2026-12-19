@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Component, onWillStart, proxy, signal, t, useListener, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
+import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 
 export class HrReferralWelcome extends Component {
@@ -32,7 +33,7 @@ export class HrReferralWelcome extends Component {
         this.orm = useService("orm");
         this.actionService = useService("action");
         this.notification = useService("notification");
-        this.user = useService("user");
+        this.user = user;
         this.avatarCompleted = false;
         this.state.isMobile = window.innerWidth < 768;
         useListener(window, "resize", () => this.onResize());
@@ -78,6 +79,20 @@ export class HrReferralWelcome extends Component {
             return "";
         }
         return `background-image: url('data:image/svg+xml;base64,${background}')`;
+    }
+
+    get userImageSrc() {
+        const image = this.state.data && this.state.data.user && this.state.data.user.image;
+        if (!image) {
+            return "";
+        }
+        if (image.startsWith("PHN2Zy") || image.startsWith("PD94bWwg")) {
+            return `data:image/svg+xml;base64,${image}`;
+        }
+        if (image.startsWith("/9j/")) {
+            return `data:image/jpeg;base64,${image}`;
+        }
+        return `data:image/png;base64,${image}`;
     }
 
     onResize() {

@@ -40,7 +40,7 @@
         "web.assets_backend": [
             "hr_referral/static/src/js/**/*",
             "hr_referral/static/src/xml/**/*",
-            "hr_referral/static/src/scss/**/*",
+            "hr_referral/static/src/scss/hr_referral.scss",
         ],
         "web.assets_web_dark": [
             "hr_referral/static/src/scss/dark.scss",

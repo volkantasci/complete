@@ -32,6 +32,9 @@
                 <group>
                     <filter string="Department" name="group_department" context="{'group_by': 'department_id'}"/>
                 </group>
+                <searchpanel>
+                    <field name="department_id" string="Department" enable_counters="1"/>
+                </searchpanel>
             </search>
         </field>
     </record>
