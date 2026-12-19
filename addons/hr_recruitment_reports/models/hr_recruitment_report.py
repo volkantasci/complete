@@ -6,7 +6,8 @@ from odoo.tools import SQL
 _EMPTY_SQL = SQL()
 
 
-class HrRecruitmentReport(models.Model):
+class HrRecruitmentReport(
+    models.Model):
     _name = "hr.recruitment.report"
     _description = "Recruitment Application Analysis"
     _auto = False
@@ -99,10 +100,8 @@ class HrRecruitmentReport(models.Model):
                 WHEN a.active IS NOT FALSE AND a.date_closed IS NULL
                 THEN 1 ELSE 0
             END AS in_progress,
-            CASE
-                WHEN a.active IS FALSE THEN 'refused'
-                WHEN a.date_closed IS NOT NULL THEN 'is_hired'
-                ELSE 'in_progress'
+            CASE WHEN a.active IS FALSE THEN 'refused'
+                 WHEN a.date_closed IS NOT NULL THEN 'is_hired' ELSE 'in_progress'
             END AS state,
             CASE
                 WHEN a.date_closed IS NOT NULL

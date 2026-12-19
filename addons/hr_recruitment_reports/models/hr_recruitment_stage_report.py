@@ -4,7 +4,8 @@ from odoo import fields, models, tools
 from odoo.tools import SQL
 
 
-class HrRecruitmentStageReport(models.Model):
+class HrRecruitmentStageReport(
+    models.Model):
     _name = "hr.recruitment.stage.report"
     _description = "Recruitment Hiring Velocity"
     _auto = False
@@ -60,8 +61,8 @@ class HrRecruitmentStageReport(models.Model):
                             AS duration_minutes
                       FROM hr_applicant a
                       CROSS JOIN LATERAL jsonb_each_text(
-                          (a.duration_tracking - 'd' - 's')
-                          || jsonb_build_object(
+                          (a.duration_tracking - 'd' - 's'
+                          ) || jsonb_build_object(
                               a.duration_tracking->>'s',
                               COALESCE(
                                   (

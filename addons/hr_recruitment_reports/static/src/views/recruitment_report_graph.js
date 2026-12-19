@@ -6,11 +6,12 @@ import { registry } from "@web/core/registry";
 import { GraphRenderer } from "@web/views/graph/graph_renderer";
 import { graphView } from "@web/views/graph/graph_view";
 
-export class RecruitmentGraphRenderer extends GraphRenderer {
+export class RecruitmentGraphRenderer
+    extends GraphRenderer {
     getScaleOptions() {
         const scaleOptions = super.getScaleOptions();
         if (scaleOptions.yAxes) {
-            scaleOptions.yAxes.suggestedMax = 7;
+            scaleOptions.yAxes["suggestedMax"] = 7;
         }
         return scaleOptions;
     }
@@ -18,7 +19,7 @@ export class RecruitmentGraphRenderer extends GraphRenderer {
 
 export const recruitmentReportGraphView = {
     ...graphView,
-    Renderer: RecruitmentGraphRenderer,
+    "Renderer": RecruitmentGraphRenderer,
 };
 
 registry
