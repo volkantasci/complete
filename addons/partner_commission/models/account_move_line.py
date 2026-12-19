@@ -6,7 +6,7 @@ from odoo import models
 class AccountMoveLine(models.Model):
     _inherit = "account.move.line"
 
-    def _get_commission_rule(self):
+    def _get_commission_rule(self) -> models.BaseModel:
         self.ensure_one()
         order = self.move_id._get_sale_order_for_invoice_line(self)
         if not order:

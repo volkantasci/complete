@@ -4,7 +4,8 @@ from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
 
-class CommissionPlan(models.Model):
+class CommissionPlan(
+    models.Model):
     _name = "commission.plan"
     _description = "Commission Plan"
     _order = "name"
@@ -74,7 +75,8 @@ class CommissionPlan(models.Model):
         return self.env["commission.rule"]
 
 
-class CommissionRule(models.Model):
+class CommissionRule(
+    models.Model):
     _name = "commission.rule"
     _description = "Commission Rule"
     _order = "sequence, id"
@@ -113,26 +115,28 @@ class CommissionRule(models.Model):
     max_commission = fields.Float(string="Max Commission", default=0.0)
     sequence = fields.Integer(string="Sequence", default=10)
 
-    _check_rate = models.Constraint(
-        "CHECK (rate >= 0 AND rate <= 100)",
+    _check_rate = models.Constraint("CHECK (rate >= 0 AND rate <= 100)",
         "A commission rate must stay within the 0 to 100 range.",
     )
-    _check_combination_unique_index = models.UniqueIndex(
+    _check_combination_unique_index = models.UniqueIndex((
         "(plan_id, COALESCE(category_id, -1), COALESCE(product_id, -1), "
-        "COALESCE(template_id, -1), COALESCE(pricelist_id, -1))",
+        "COALESCE(template_id, -1), COALESCE(pricelist_id, -1))"),
         "Each plan accepts only one rule for a given category, product, template, "
         "and pricelist combination.",
     )
 
     @api.constrains("product_id", "category_id")
-    def _check_product_category(self):
-        for rule in self:
-            if rule.product_id and rule.product_id.categ_id != rule.category_id:
+    def _check_product_category(self) -> None:
+        for commission_rule in self:
+            if (
+                commission_rule.product_id
+                and commission_rule.product_id.categ_id != commission_rule.category_id
+            ):
                 raise ValidationError(
                     _("The selected product belongs to a different product category than the rule.")
                 )
 
     @api.onchange("is_capped")
-    def _onchange_is_capped(self):
+    def _onchange_is_capped(self) -> None:
         if not self.is_capped:
             self.max_commission = 0.0

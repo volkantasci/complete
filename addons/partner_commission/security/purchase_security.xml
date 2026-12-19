@@ -1,8 +1,8 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record model="res.groups.privilege" id="res_groups_privilege_commissions">
-        <field name="name">Commissions</field>
+    <record id="res_groups_privilege_commissions" model="res.groups.privilege">
+        <field name="name" eval="'Commissions'"/>
         <field ref="base.module_category_sales" name="category_id"/>
         <field eval="20" name="sequence"/>
     </record>

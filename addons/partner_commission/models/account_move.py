@@ -7,8 +7,7 @@ from odoo import _, api, fields, models
 class AccountMove(models.Model):
     _inherit = "account.move"
 
-    referrer_id = fields.Many2one(
-        comodel_name="res.partner",
+    referrer_id = fields.Many2one(comodel_name="res.partner",
         string="Referrer",
         domain=[("grade_id", "!=", False)],
         tracking=True,
@@ -47,7 +46,7 @@ class AccountMove(models.Model):
             return subscription
         return self._get_commission_sale_order()
 
-    def _get_sales_representative(self):
+    def _get_sales_representative(self) -> models.BaseModel:
         self.ensure_one()
         if self.invoice_user_id:
             return self.invoice_user_id
@@ -56,17 +55,18 @@ class AccountMove(models.Model):
             return sale_order.user_id
         return self.env.user
 
-    def _get_commission_purchase_order_domain(self):
+    def _get_commission_purchase_order_domain(self) -> list:
         self.ensure_one()
+        commission_company_id = self.company_id.id
         return [
             ("partner_id", "=", self.referrer_id.id),
-            ("company_id", "=", self.company_id.id),
+            ("company_id", "=", commission_company_id),
             ("currency_id", "=", self.currency_id.id),
             ("purchase_type", "=", "commission"),
             ("state", "=", "draft"),
         ]
 
-    def _get_commission_purchase_order(self):
+    def _get_commission_purchase_order(self) -> models.BaseModel:
         self.ensure_one()
         PurchaseOrder = self.env["purchase.order"].sudo()
         purchase_order = PurchaseOrder.search(
@@ -150,14 +150,16 @@ class AccountMove(models.Model):
         for line in self.invoice_line_ids.filtered(
             lambda line: line.display_type == "product"
         ):
-            rule = line._get_commission_rule()
-            if not rule:
+            matched_rule = line._get_commission_rule()
+            if not matched_rule:
                 continue
-            amount = self.currency_id.round(line.price_subtotal * rule.rate / 100.0)
-            if rule.id not in rule_totals:
-                rule_totals[rule.id] = [rule, 0.0]
-            rule_totals[rule.id][1] += amount
-            rule_details.append((line, rule, amount))
+            amount = self.currency_id.round(
+                line.price_subtotal * matched_rule.rate / 100.0
+            )
+            if matched_rule.id not in rule_totals:
+                rule_totals[matched_rule.id] = [matched_rule, 0.0]
+            rule_totals[matched_rule.id][1] += amount
+            rule_details.append((line, matched_rule, amount))
         total = 0.0
         first_rule = self.env["commission.rule"]
         for rule, amount in rule_totals.values():

@@ -6,8 +6,8 @@ from odoo import fields, models
 class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
-    commission_automatic_po_frequency = fields.Selection(
-        related="company_id.commission_automatic_po_frequency",
+    commission_automatic_po_frequency = fields.Selection(related=
+        "company_id.commission_automatic_po_frequency",
         readonly=False,
         required=True,
     )

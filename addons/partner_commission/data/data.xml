@@ -1,8 +1,8 @@
 <!-- Copyright 2026 Complete contributors -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
-    <record id="product_commission" model="product.product">
-        <field name="name">Commission</field>
+    <record model="product.product" id="product_commission">
+        <field name="name" eval="'Commission'"/>
         <field name="type">service</field>
         <field name="purchase_ok" eval="True"/>
         <field name="sale_ok" eval="False"/>
@@ -16,7 +16,7 @@
         <field name="name">Partner Commissions: Confirm Due Purchase Orders</field>
         <field ref="purchase.model_purchase_order" name="model_id"/>
         <field name="state">code</field>
-        <field name="code">model._cron_confirm_purchase_orders()</field>
+        <field name="code" eval="'model._cron_confirm_purchase_orders()'"/>
         <field name="interval_number">1</field>
         <field name="interval_type">days</field>
         <field name="active" eval="True"/>

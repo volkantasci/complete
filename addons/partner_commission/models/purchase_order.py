@@ -16,8 +16,7 @@ class PurchaseOrder(models.Model):
         default="procurement",
         index=True,
     )
-    invoice_commission_count = fields.Integer(
-        string="Source Invoices",
+    invoice_commission_count = fields.Integer(string="Source Invoices",
         compute="_compute_invoice_commission_count",
     )
 
@@ -41,7 +40,7 @@ class PurchaseOrder(models.Model):
         for order in self:
             order.invoice_commission_count = counts.get(order.id, 0)
 
-    def action_view_customer_invoices(self):
+    def action_view_customer_invoices(self) -> dict:
         self.ensure_one()
         action = self.env["ir.actions.actions"]._for_xml_id(
             "partner_commission.action_view_customer_invoices"
@@ -51,9 +50,13 @@ class PurchaseOrder(models.Model):
         )
         action["domain"] = [("id", "in", invoices.ids)]
         if len(invoices) == 1:
-            action["views"] = [(False, "form")]
-            action["view_mode"] = "form"
-            action["res_id"] = invoices.id
+            action.update(
+                {
+                    "views": [(False, "form")],
+                    "view_mode": "form",
+                    "res_id": invoices.id,
+                }
+            )
         else:
             action["view_mode"] = "list,form"
             action["views"] = [(False, "list"), (False, "form")]
@@ -77,12 +80,12 @@ class PurchaseOrder(models.Model):
         commit()
 
     @api.model
-    def _cron_confirm_purchase_orders(self):
+    def _cron_confirm_purchase_orders(self) -> bool:
         today = fields.Date.context_today(self)
         companies = self.env["res.company"].sudo().search([])
         for company in companies:
-            frequency = company.commission_automatic_po_frequency
-            if not self._commission_po_due(frequency, today):
+            po_frequency = company.commission_automatic_po_frequency
+            if not self._commission_po_due(po_frequency, today):
                 continue
             minimum = company.commission_po_minimum or 0.0
             domain = [

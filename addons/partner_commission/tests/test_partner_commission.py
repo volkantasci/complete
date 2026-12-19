@@ -105,7 +105,7 @@ class CommissionCommon(TransactionCase):
         vals.update(extra)
         return self.env["sale.order"].create(vals)
 
-    def _pay_invoice(self, invoice):
+    def _pay_invoice(self, invoice) -> None:
         if invoice.state == "draft":
             invoice.action_post()
         bank_journal = self.env["account.journal"].search(
@@ -397,6 +397,59 @@ class TestCommissionPlans(CommissionCommon):
         partner._onchange_grade_id()
         self.assertEqual(partner.commission_plan_id, self.commission_plan)
 
+    def test_regular_order_cancel_close_preserve_partner_plan(self):
+        partner_reseller = self.env["res.partner"].create(
+            {
+                "name": "Regular Reseller",
+                "grade_id": self.grade.id,
+                "commission_plan_id": self.commission_plan.id,
+            }
+        )
+        regular_order = self.env["sale.order"].create(
+            {
+                "partner_id": partner_reseller.id,
+                "order_line": [
+                    Command.create(
+                        {
+                            "product_id": self.product_onboarding.id,
+                            "product_uom_qty": 1.0,
+                            "price_unit": 1500.0,
+                        }
+                    )
+                ],
+            }
+        )
+        self.assertFalse(regular_order.assigned_grade_id)
+        regular_order.action_cancel()
+        self.assertEqual(partner_reseller.commission_plan_id, self.commission_plan)
+
+        sub_plan = self.env["sale.subscription.plan"].create(
+            {
+                "name": "Regular Reseller Plan",
+                "billing_period_value": 1,
+                "billing_period_unit": "month",
+            }
+        )
+        subscription_order = self._make_order(
+            partner_id=partner_reseller.id,
+            is_subscription=True,
+            plan_id=sub_plan.id,
+            order_line=[
+                Command.create(
+                    {
+                        "product_id": self.product_subscription.id,
+                        "product_uom_qty": 1.0,
+                        "price_unit": 300.0,
+                        "recurring_invoice": True,
+                    }
+                )
+            ],
+        )
+        subscription_order.action_confirm()
+        self.assertFalse(subscription_order.assigned_grade_id)
+        subscription_order.set_close(skip_invoice_check=True)
+        self.assertEqual(partner_reseller.commission_plan_id, self.commission_plan)
+
 
 @tagged("post_install", "-at_install")
 class TestCommissionPurchaseOrders(CommissionCommon):
@@ -419,7 +472,7 @@ class TestCommissionPurchaseOrders(CommissionCommon):
         purchase_order = purchase_orders
         self.assertEqual(purchase_order.state, "draft")
         self.assertEqual(purchase_order.currency_id, invoice.currency_id)
-        self.assertEqual(len(purchase_order.order_line), 1)
+        self.assertEqual(len(purchase_order.order_line.ids), 1)
         line = purchase_order.order_line
         self.assertAlmostEqual(line.price_unit, 630.0, places=2)
         self.assertEqual(line.product_qty, 1.0)
@@ -447,7 +500,7 @@ class TestCommissionPurchaseOrders(CommissionCommon):
         second_order.action_confirm()
         second_invoice = self._create_invoice_for_order(second_order)
         self._pay_invoice(second_invoice)
-        self.assertEqual(len(purchase_order.order_line), 2)
+        self.assertEqual(len(purchase_order.order_line.ids), 2)
         self.assertAlmostEqual(purchase_order.amount_total, 730.0, places=2)
         self.assertEqual(purchase_order.invoice_commission_count, 2)
 
@@ -803,7 +856,7 @@ class TestCommissionAccessAndCoexistence(CommissionCommon):
         self.assertIn("_cron_confirm_purchase_orders", cron.code)
         product = self.env.ref("partner_commission.product_commission")
         self.assertTrue(product.purchase_ok)
-        self.assertEqual(product.type, "service")
+        self.assertEqual(product.type, "service", "Commission product must be a service.")
 
         order = self._make_order()
         line = order.order_line[:1]

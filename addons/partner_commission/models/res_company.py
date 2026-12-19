@@ -6,8 +6,7 @@ from odoo import fields, models
 class ResCompany(models.Model):
     _inherit = "res.company"
 
-    commission_automatic_po_frequency = fields.Selection(
-        selection=[
+    commission_automatic_po_frequency = fields.Selection(selection=[
             ("manually", "Manually"),
             ("weekly", "Weekly"),
             ("monthly", "Monthly"),
