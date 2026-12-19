@@ -1,0 +1,114 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="recruitment_stage_report_view_list" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.report.list</field>
+        <field name="model">hr.recruitment.stage.report</field>
+        <field name="arch" type="xml">
+            <list string="Hiring Velocity" create="0" edit="0" delete="0">
+                <field name="applicant_id"/>
+                <field name="name"/>
+                <field name="job_id"/>
+                <field name="stage_id"/>
+                <field name="date_begin"/>
+                <field name="date_end"/>
+                <field name="days_in_stage"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="recruitment_stage_report_view_graph" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.report.graph</field>
+        <field name="model">hr.recruitment.stage.report</field>
+        <field name="arch" type="xml">
+            <graph string="Hiring Velocity" type="line" stacked="0" sample="1">
+                <field name="stage_id"/>
+                <field name="days_in_stage" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="recruitment_stage_report_view_pivot" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.report.pivot</field>
+        <field name="model">hr.recruitment.stage.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Hiring Velocity" disable_linking="1" sample="1">
+                <field name="stage_id" type="row"/>
+                <field name="job_id" type="col"/>
+                <field name="days_in_stage" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="recruitment_stage_report_view_cohort" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.report.cohort</field>
+        <field name="model">hr.recruitment.stage.report</field>
+        <field name="arch" type="xml">
+            <cohort string="Hiring Velocity" date_start="date_begin" date_stop="date_end" interval="week" mode="churn" measure="__count"/>
+        </field>
+    </record>
+
+    <record id="recruitment_stage_report_view_search" model="ir.ui.view">
+        <field name="name">hr.recruitment.stage.report.search</field>
+        <field name="model">hr.recruitment.stage.report</field>
+        <field name="arch" type="xml">
+            <search string="Hiring Velocity">
+                <field name="name"/>
+                <field name="applicant_id"/>
+                <field name="job_id"/>
+                <field name="stage_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Last 365 Days Applicant" name="year" domain="[('date_begin', '&gt;=', (context_today() - relativedelta(days=365)).strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter string="In Progress" name="in_progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter string="Hired" name="is_hired" domain="[('state', '=', 'is_hired')]"/>
+                <filter string="Refused" name="refused" domain="[('state', '=', 'refused')]"/>
+                <filter string="Archived" name="archived" domain="[('state', '=', 'archived')]"/>
+                <separator/>
+                <filter string="Start Date" name="date_begin" date="date_begin"/>
+                <group>
+                    <filter string="Stage" name="group_stage" context="{'group_by': 'stage_id'}"/>
+                    <filter string="Job Position" name="group_job" context="{'group_by': 'job_id'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Start Week" name="group_date_begin" context="{'group_by': 'date_begin:week'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="recruitment_stage_report_action" model="ir.actions.act_window">
+        <field name="name">Hiring Velocity</field>
+        <field name="res_model">hr.recruitment.stage.report</field>
+        <field name="view_mode">graph,pivot,cohort</field>
+        <field name="search_view_id" ref="recruitment_stage_report_view_search"/>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('recruitment_stage_report_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('recruitment_stage_report_view_pivot')}),
+            (0, 0, {'view_mode': 'cohort', 'view_id': ref('recruitment_stage_report_view_cohort')})]"/>
+        <field name="context">{'search_default_year': True}</field>
+    </record>
+
+    <record id="recruitment_stage_report_job_action" model="ir.actions.act_window">
+        <field name="name">Hiring Velocity</field>
+        <field name="res_model">hr.recruitment.stage.report</field>
+        <field name="view_mode">graph,pivot,cohort</field>
+        <field name="search_view_id" ref="recruitment_stage_report_view_search"/>
+        <field name="view_ids" eval="[
+            (5, 0, 0),
+            (0, 0, {'view_mode': 'graph', 'view_id': ref('recruitment_stage_report_view_graph')}),
+            (0, 0, {'view_mode': 'pivot', 'view_id': ref('recruitment_stage_report_view_pivot')}),
+            (0, 0, {'view_mode': 'cohort', 'view_id': ref('recruitment_stage_report_view_cohort')})]"/>
+        <field name="context">{'search_default_year': True, 'search_default_job_id': [active_id], 'default_job_id': active_id}</field>
+    </record>
+
+    <menuitem id="hr_applicant_stage_report_menu"
+        name="Hiring Velocity"
+        parent="hr_recruitment.report_hr_recruitment"
+        action="recruitment_stage_report_action"
+        groups="hr_recruitment.group_hr_recruitment_user"
+        sequence="3"/>
+</odoo>

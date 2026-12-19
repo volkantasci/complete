@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="hr_recruitment_reports.RankingPanel">
+        <div class="o_ranking_list">
+            <t t-foreach="this.sections" t-as="section" t-key="section.key">
+                <div class="o_ranking_section">
+                    <div t-if="section.title" class="o_ranking_title" t-out="section.title"/>
+                    <div class="o_ranking_items">
+                        <t t-foreach="section.items" t-as="item" t-key="item.key">
+                            <div class="o_ranking_item">
+                                <span class="o_ranking_rank" t-out="item.rank"/>
+                                <span class="o_ranking_name" t-out="item.name"/>
+                                <span class="o_ranking_value" t-out="item.value"/>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
