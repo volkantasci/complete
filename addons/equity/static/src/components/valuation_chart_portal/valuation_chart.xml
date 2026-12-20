@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve"> <t t-name="equity.ValuationChart">
+        <div class="row g-4 align-items-center o_equity_company_hero">
+            <div class="col-12 col-lg-3">
+                <div class="o_equity_kpi_stack">
+                    <div class="o_equity_kpi_card">
+                        <div class="o_equity_kpi_value" t-out="this.props.kpis?.totalValuationLabel || ''"/>
+                        <div class="o_equity_kpi_label">Valuation</div>
+                    </div>
+                    <div class="o_equity_kpi_card">
+                        <div class="o_equity_kpi_value" t-out="this.props.kpis?.yourValuationLabel || ''"/>
+                        <div class="o_equity_kpi_label">
+                            <t t-out="this.props.kpis?.ownershipLabel || '0.00%'"/> Ownership
+                        </div>
+                    </div>
+                    <div class="o_equity_kpi_card">
+                        <div class="o_equity_kpi_value" t-out="this.props.kpis?.votingRightsLabel || '0.00%'"/>
+                        <div class="o_equity_kpi_label">Voting Rights</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-lg-9">
+                <div class="o_equity_chart_card">
+                    <div class="o_equity_chart_title">Valuation History</div>
+                    <div class="o_equity_chart_canvas">
+                        <canvas t-ref="this.chart.ref"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

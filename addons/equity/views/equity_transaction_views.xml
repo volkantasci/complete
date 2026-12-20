@@ -1,0 +1,135 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo> <record id="view_equity_transaction_list" model="ir.ui.view"> <field name="name">equity.transaction.list</field> <field name="model">equity.transaction</field>
+        <field name="arch" type="xml">
+            <list string="Transactions" decoration-info="transaction_type == 'transfer'" decoration-success="transaction_type in ('issuance', 'exercise')">
+                <field name="date"/>
+                <field name="partner_id"/> <field name="subscriber_name"/>
+                <field name="seller_name" optional="hide"/> <field name="transaction_type"/>
+                <field name="securities" class="text-end"/> <field name="security_class_id"/>
+                <field name="destination_class_id" optional="hide"/>
+                <field name="equity_currency_id" invisible="1"/>
+                <field name="security_price" class="text-end"/>
+                <field name="transfer_amount" widget="monetary" class="text-end"/>
+            </list>
+        </field>
+    </record>
+<record id="view_equity_transaction_kanban" model="ir.ui.view"> <field name="name">equity.transaction.kanban</field> <field name="model">equity.transaction</field>
+        <field name="arch" type="xml">
+            <kanban class="o_equity_transaction_kanban" sample="1">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="subscriber_id"/>
+                <field name="seller_id"/> <field name="subscriber_name"/>
+                <field name="seller_name"/> <field name="transaction_type"/>
+                <field name="securities"/> <field name="security_class_id"/> <field name="destination_class_id"/>
+                <field name="equity_currency_id"/>
+                <field name="transfer_amount"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_equity_tx_card p-3">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div class="o_equity_tx_parties fw-semibold">
+                                    <t t-if="record.transaction_type.raw_value === 'transfer'">
+                                        <field name="seller_name"/><span class="mx-1">-&gt;</span><field name="subscriber_name"/>
+                                    </t>
+                                    <t t-else=""> <field name="subscriber_name"/>
+                                    </t>
+                                </div>
+                                <div class="text-end text-nowrap">
+                                    <field name="transfer_amount" widget="monetary" class="fw-semibold"/>
+                                </div>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-start gap-2 mt-1">
+                                <div class="o_equity_tx_holding">
+                                    <field name="securities"/> <field name="security_class_id"/>
+                                    <t t-if="record.transaction_type.raw_value === 'exercise'">
+                                        <span class="mx-1">-&gt;</span><field name="destination_class_id"/>
+                                    </t>
+                                </div>
+                                <span t-attf-class="badge o_equity_tx_badge o_equity_tx_badge_{{ record.transaction_type.raw_value }}"> <field name="transaction_type"/>
+                                </span>
+                            </div>
+                            <div class="o_equity_tx_footer small text-muted mt-2">
+                                <field name="date"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+<record id="view_equity_transaction_form" model="ir.ui.view"> <field name="name">equity.transaction.form</field> <field name="model">equity.transaction</field>
+        <field name="arch" type="xml">
+            <form string="Equity Transaction">
+                <header>
+                    <button name="action_transaction_send" type="object" string="Send" class="btn-primary"/>
+                    <button name="action_upload_files" type="object" string="Upload Files" class="btn-secondary"/>
+                    <button name="action_create_valuation" type="object" string="New Valuation" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <field name="securities_type" invisible="1"/>
+                    <field name="subscriber_id_placeholder" invisible="1"/>
+                    <field name="can_change_currency" invisible="1"/>
+                    <field name="attachment_number" widget="attachment_number" invisible="1"/>
+                    <div class="alert alert-warning o_equity_missing_docs" role="alert" invisible="attachment_number != 0">
+                        No supporting documents are attached yet. Add them in the chatter before sending.
+                    </div>
+                    <div class="oe_title">
+                        <label for="transaction_type"/>
+                        <field name="transaction_type" widget="radio" options="{'horizontal': true}"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="date"/>
+                            <field name="seller_id" invisible="transaction_type != 'transfer'"/>
+                            <field name="subscriber_id" placeholder="Option Pool"/>
+                            <div class="o_row" invisible="transaction_type != 'issuance' or securities_type != 'options'"> <label for="expiration_date"/> <field name="expiration_date"/>
+                                <field name="expiration_diff" readonly="1" nolabel="1"/>
+                            </div>
+                        </group>
+                        <group>
+                            <field name="securities"/> <field name="security_class_id"/>
+                            <field name="destination_class_id" invisible="transaction_type != 'exercise'"/>
+                            <field name="security_price"/>
+                            <field name="equity_currency_id" readonly="not can_change_currency" invisible="not can_change_currency"/>
+                            <field name="transfer_amount" readonly="1"/>
+                            <field name="invalid_securities_error" readonly="1" class="text-danger" invisible="not invalid_securities_error"/>
+                        </group>
+                    </group>
+                    <group string="Notes">
+                        <field name="notes" nolabel="1" placeholder="Add context, vesting notes or references"/>
+                    </group>
+                    <field name="attachment_ids" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+<record id="view_equity_transaction_search" model="ir.ui.view"> <field name="name">equity.transaction.search</field> <field name="model">equity.transaction</field>
+        <field name="arch" type="xml">
+            <search string="Transactions">
+                <field name="partner_id"/> <field name="subscriber_name"/>
+                <field name="seller_name"/> <field name="security_class_id"/>
+                <field name="date"/>
+                <filter string="Issuance" name="issuance" domain="[('transaction_type', '=', 'issuance')]"/>
+                <filter string="Transfer" name="transfer" domain="[('transaction_type', '=', 'transfer')]"/>
+                <filter string="Option Exercise" name="exercise" domain="[('transaction_type', '=', 'exercise')]"/>
+                <filter string="Cancellation" name="cancellation" domain="[('transaction_type', '=', 'cancellation')]"/>
+                <separator/>
+                <group>
+                    <filter string="Company" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Type" name="group_by_type" context="{'group_by': 'transaction_type'}"/>
+                    <filter string="Security Class" name="group_by_class" context="{'group_by': 'security_class_id'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+<record id="action_equity_transaction" model="ir.actions.act_window"> <field name="name">Transactions</field> <field name="res_model">equity.transaction</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_equity_transaction_search"/> <field name="mobile_view_mode">kanban</field>
+        <field name="group_ids" eval="[(4, ref('equity.group_equity_viewer'))]"/>
+    </record>
+</odoo>

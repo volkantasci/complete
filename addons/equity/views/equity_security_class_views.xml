@@ -1,0 +1,54 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo> <record id="view_equity_security_class_list" model="ir.ui.view"> <field name="name">equity.security.class.list</field> <field name="model">equity.security.class</field>
+        <field name="arch" type="xml">
+            <list string="Security Classes" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="class_type"/>
+                <field name="share_votes"/>
+                <field name="dividend_payout"/>
+            </list>
+        </field>
+    </record>
+<record id="view_equity_security_class_form" model="ir.ui.view"> <field name="name">equity.security.class.form</field> <field name="model">equity.security.class</field>
+        <field name="arch" type="xml"> <form string="Security Class">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Common Shares"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="class_type"/>
+                            <field name="share_votes"/>
+                            <field name="dividend_payout"/>
+                        </group>
+                        <group>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_equity_security_class_search" model="ir.ui.view">
+        <field name="name">equity.security.class.search</field> <field name="model">equity.security.class</field>
+        <field name="arch" type="xml">
+            <search string="Security Classes">
+                <field name="name"/>
+                <filter string="Shares" name="shares" domain="[('class_type', '=', 'shares')]"/>
+                <filter string="Options" name="options" domain="[('class_type', '=', 'options')]"/>
+                <group>
+                    <filter string="Type" name="group_by_type" context="{'group_by': 'class_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+<record id="action_equity_security_class" model="ir.actions.act_window"> <field name="name">Security Classes</field> <field name="res_model">equity.security.class</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_equity_security_class_search"/>
+        <field name="group_ids" eval="[(4, ref('equity.group_equity_viewer'))]"/>
+    </record>
+</odoo>

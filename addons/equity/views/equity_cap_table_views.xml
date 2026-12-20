@@ -1,0 +1,37 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo> <record id="view_equity_cap_table_pivot" model="ir.ui.view"> <field name="name">equity.cap.table.pivot</field> <field name="model">equity.cap.table</field>
+        <field name="arch" type="xml">
+            <pivot string="Cap Table" display_quantity="true" sample="1">
+                <field name="partner_id" type="row"/> <field name="holder_id" type="row"/> <field name="security_class_id" type="col"/> <field name="securities" type="measure"/>
+                <field name="ownership" type="measure"/>
+                <field name="voting_rights" type="measure"/>
+                <field name="dividend_payout" type="measure"/>
+                <field name="dilution" type="measure"/>
+                <field name="valuation" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_equity_cap_table_list" model="ir.ui.view">
+        <field name="name">equity.cap.table.list</field> <field name="model">equity.cap.table</field>
+        <field name="arch" type="xml">
+            <list string="Cap Table" create="0" edit="0" delete="0">
+                <field name="partner_id"/>
+                <field name="holder_id"/> <field name="security_class_id"/>
+                <field name="securities" class="text-end"/>
+                <field name="votes" class="text-end"/>
+                <field name="ownership" class="text-end"/>
+                <field name="voting_rights" class="text-end"/>
+                <field name="dividend_payout" class="text-end"/>
+                <field name="dilution" class="text-end"/>
+                <field name="valuation" class="text-end"/>
+            </list>
+        </field>
+    </record>
+<record id="action_equity_cap_table_pivot" model="ir.actions.act_window"> <field name="name">Cap Table Pivot</field> <field name="res_model">equity.cap.table</field>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="view_equity_cap_table_pivot"/>
+        <field name="group_ids" eval="[(4, ref('equity.group_equity_viewer'))]"/>
+    </record>
+</odoo>

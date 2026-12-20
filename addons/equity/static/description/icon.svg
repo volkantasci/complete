@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Equity">
+  <defs>
+    <linearGradient id="equityAppA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8a5f80"/>
+      <stop offset="100%" stop-color="#5d3d56"/>
+    </linearGradient>
+    <linearGradient id="equityAppB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22a4aa"/>
+      <stop offset="100%" stop-color="#01747a"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="26" fill="#f4f1f5"/>
+  <path d="M64 22l32 18v40L64 106 32 80V40z" fill="url(#equityAppB)" opacity="0.2"/>
+  <path d="M64 28l26 15v33L64 91 38 76V43z" fill="url(#equityAppA)"/>
+  <path d="M64 28l26 15-26 15-26-15z" fill="#b085a8"/>
+  <circle cx="64" cy="65" r="11" fill="#f4f1f5"/>
+  <path d="M64 58v14M57 65h14" stroke="#017e84" stroke-width="4" stroke-linecap="round"/>
+</svg>

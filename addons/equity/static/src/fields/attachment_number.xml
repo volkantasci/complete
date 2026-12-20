@@ -1,0 +1,10 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="equity.AttachmentNumber">
+        <span class="o_equity_attachment_number d-inline-flex align-items-center gap-1" t-att-title="this.count + (this.count === 1 ? ' attachment' : ' attachments')">
+            <i class="oi" data-icon="attach_file"/>
+            <span t-if="this.count" t-out="this.count"/>
+        </span>
+    </t>
+</templates>

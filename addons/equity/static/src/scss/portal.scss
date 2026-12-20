@@ -1,0 +1,234 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_equity_portal {
+    color: var(--o-main-text-color, #212529);
+    max-width: 100%;
+    overflow-x: hidden;
+
+    .o_equity_breadcrumb {
+        font-size: 13px;
+        margin-bottom: 16px;
+    }
+
+    .o_equity_company_cards {
+        margin-top: 4px;
+    }
+
+    .o_equity_company_card {
+        background-color: var(--o-view-background-color, #ffffff);
+        border: 1px solid var(--o-border-color, #dee2e6);
+        border-radius: 10px;
+        transition: box-shadow 0.15s ease, border-color 0.15s ease;
+
+        &:hover {
+            border-color: var(--o-action, #017e84);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        a {
+            color: var(--o-action, #017e84);
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .o_equity_card_badge {
+        background-color: rgba(1, 126, 132, 0.1);
+        color: var(--o-action, #017e84);
+        font-size: 11px;
+        font-weight: 500;
+        padding: 4px 8px;
+        white-space: nowrap;
+    }
+
+    .o_equity_amount {
+        color: var(--o-action, #017e84);
+    }
+
+    .o_equity_empty_state {
+        color: var(--o-main-color-muted, #6c757d);
+    }
+
+    .o_equity_company_hero {
+        margin-bottom: 8px;
+    }
+
+    .o_equity_kpi_stack {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .o_equity_kpi_card {
+        padding: 18px 20px;
+        border-radius: 8px;
+        background-color: var(--o-brand-odoo, #714b67);
+        color: #ffffff;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .o_equity_kpi_value {
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.2;
+        word-break: break-word;
+    }
+
+    .o_equity_kpi_label {
+        margin-top: 4px;
+        font-size: 12px;
+        opacity: 0.92;
+    }
+
+    .o_equity_chart_card {
+        padding: 18px 20px;
+        border: 1px solid var(--o-border-color, #dee2e6);
+        border-radius: 10px;
+        background-color: var(--o-view-background-color, #ffffff);
+    }
+
+    .o_equity_chart_title {
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .o_equity_chart_canvas {
+        position: relative;
+        height: 360px;
+        width: 100%;
+    }
+
+    .o_equity_chart_placeholder {
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .o_equity_ledger {
+        margin-top: 6px;
+    }
+
+    .o_equity_ledger_table {
+        margin-bottom: 0;
+        font-size: 13px;
+
+        th,
+        td {
+            padding: 8px 10px;
+            vertical-align: middle;
+        }
+
+        tfoot .o_equity_ledger_total td {
+            background-color: var(--o-gray-100, #f8f9fa);
+            border-top: 2px solid var(--o-border-color, #dee2e6);
+        }
+    }
+
+    .o_equity_ubo_header {
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--o-border-color, #dee2e6);
+    }
+
+    .o_equity_ubo_form {
+        .o_equity_ubo_holder {
+            background-color: var(--o-view-background-color, #ffffff);
+            border: 1px solid var(--o-border-color, #dee2e6);
+            border-radius: 8px;
+        }
+
+        .o_equity_ubo_signature {
+            background-color: var(--o-gray-100, #f8f9fa);
+            border: 1px solid var(--o-border-color, #dee2e6);
+            border-radius: 8px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+    }
+
+    .o_equity_modal_backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 1050;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 16px;
+        background-color: rgba(0, 0, 0, 0.45);
+    }
+
+    .o_equity_modal {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: 720px;
+        max-height: 90vh;
+        border-radius: 10px;
+        background-color: var(--o-view-background-color, #ffffff);
+        box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
+        overflow: hidden;
+    }
+
+    .o_equity_modal_small {
+        max-width: 420px;
+    }
+
+    .o_equity_modal_header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--o-border-color, #dee2e6);
+    }
+
+    .o_equity_modal_body {
+        padding: 18px 20px;
+        overflow-y: auto;
+    }
+
+    .o_equity_modal_footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        padding: 14px 20px;
+        border-top: 1px solid var(--o-border-color, #dee2e6);
+    }
+
+    .o_equity_attachment_row {
+        padding: 4px 0;
+        border-bottom: 1px dashed var(--o-border-color, #dee2e6);
+    }
+}
+
+@media (max-width: 767.98px) {
+    .o_equity_portal {
+        .o_equity_kpi_card {
+            padding: 14px 16px;
+        }
+
+        .o_equity_kpi_value {
+            font-size: 18px;
+        }
+
+        .o_equity_chart_canvas {
+            height: 260px;
+        }
+
+        .o_equity_chart_card {
+            padding: 14px;
+        }
+
+        .o_equity_ledger_table {
+            min-width: 620px;
+        }
+    }
+}

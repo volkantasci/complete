@@ -1,0 +1,75 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo> <record id="view_equity_valuation_list" model="ir.ui.view"> <field name="name">equity.valuation.list</field> <field name="model">equity.valuation</field>
+        <field name="arch" type="xml">
+            <list string="Valuations">
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="event"/>
+                <field name="securities" class="text-end"/>
+                <field name="shares" class="text-end"/>
+                <field name="equity_currency_id" invisible="1"/>
+                <field name="security_price" class="text-end"/>
+                <field name="share_price" class="text-end"/>
+                <field name="valuation" widget="monetary" class="text-end"/>
+                <field name="attachment_number" widget="attachment_number"/>
+            </list>
+        </field>
+    </record>
+<record id="view_equity_valuation_form" model="ir.ui.view"> <field name="name">equity.valuation.form</field> <field name="model">equity.valuation</field>
+        <field name="arch" type="xml">
+            <form string="Equity Valuation">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="partner_id"/>
+                        <h1><field name="partner_id" placeholder="Company"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="event"/>
+                            <field name="date"/>
+                            <field name="equity_currency_id" invisible="1"/>
+                            <field name="valuation"/>
+                        </group>
+                        <group>
+                            <field name="securities" readonly="1"/>
+                            <field name="shares" readonly="1"/>
+                            <field name="security_price" readonly="1"/>
+                            <field name="share_price"/>
+                        </group>
+                    </group>
+                    <group string="Attachments">
+                        <field name="attachment_ids" nolabel="1" readonly="0">
+                            <list editable="bottom">
+                                <field name="name"/>
+                                <field name="mimetype" optional="show"/>
+                            </list>
+                        </field>
+                    </group>
+                    <field name="attachment_number" invisible="1"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+<record id="view_equity_valuation_search" model="ir.ui.view"> <field name="name">equity.valuation.search</field> <field name="model">equity.valuation</field>
+        <field name="arch" type="xml">
+            <search string="Valuations">
+                <field name="partner_id"/>
+                <field name="date"/>
+                <filter string="Audit" name="audit" domain="[('event', '=', 'audit')]"/>
+                <filter string="Transaction" name="transaction" domain="[('event', '=', 'transaction')]"/>
+                <group>
+                    <filter string="Company" name="group_by_partner" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Event" name="group_by_event" context="{'group_by': 'event'}"/>
+                    <filter string="Date" name="group_by_date" context="{'group_by': 'date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+<record id="action_equity_valuation" model="ir.actions.act_window"> <field name="name">Valuations</field> <field name="res_model">equity.valuation</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_equity_valuation_search"/>
+        <field name="group_ids" eval="[(4, ref('equity.group_equity_viewer'))]"/>
+    </record>
+</odoo>

@@ -1,0 +1,90 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_partner_form_equity" model="ir.ui.view">
+        <field name="name">res.partner.form.equity</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_open_cap_table" type="object" class="oe_stat_button" icon="groups" invisible="not is_company" groups="equity.group_equity_viewer">
+                    <field name="equity_shareholders_count" widget="statinfo" string="Shareholders"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside"> <page string="UBO" name="equity_ubo" groups="equity.group_equity_viewer"> <group invisible="not is_company">
+                        <group> <field name="equity_legal_form"/>
+                        </group>
+                        <group> <field name="equity_formation_date"/>
+                        </group>
+                    </group> <group invisible="is_company">
+                        <group>
+                            <field name="ubo_national_identifier"/>
+                            <field name="birth_date"/>
+                        </group>
+                        <group>
+                            <field name="ubo_pep"/> <field name="ubo_birth_place"/>
+                        </group>
+                    </group> <group string="Beneficial Owners" invisible="not is_company">
+                        <field name="ubo_owner_ids" nolabel="1" context="{'form_view_ref': 'equity.view_equity_ubo_form'}">
+                            <list editable="bottom">
+                                <field name="holder_id"/> <field name="control_method"/>
+                                <field name="has_percentages" invisible="1"/>
+                                <field name="ownership" optional="show"/>
+                                <field name="voting_rights" optional="show"/>
+                                <field name="start_date"/>
+                                <field name="end_date" optional="show"/>
+                                <button name="action_open_ubo_form" type="object" string="View" class="btn-link"/>
+                            </list>
+                        </field>
+                    </group> <group string="Holdings" invisible="is_company">
+                        <field name="ubo_owned_company_ids" nolabel="1"> <list create="0" edit="0" delete="0">
+                                <field name="partner_id"/> <field name="control_method"/>
+                                <field name="ownership"/>
+                                <field name="voting_rights"/>
+                                <field name="start_date"/>
+                                <button name="action_open_ubo_form" type="object" string="View" class="btn-link"/>
+                            </list>
+                        </field>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_partner_equity_kanban" model="ir.ui.view">
+        <field name="name">res.partner.equity.kanban</field>
+        <field name="model">res.partner</field>
+        <field name="arch" type="xml">
+            <kanban class="o_equity_dashboard_kanban" sample="1" create="0">
+                <field name="name"/>
+                <field name="is_company"/> <field name="equity_last_valuation"/> <field name="equity_shareholders_count"/> <field name="equity_transaction_count"/>
+                <field name="equity_kanban_dashboard_graph"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_equity_company_card">
+                            <div class="o_equity_company_card_header">
+                                <button type="object" name="action_open_cap_table" class="btn btn-link p-0 text-start o_equity_company_link">
+                                    <field name="name"/>
+                                </button>
+                                <div class="text-end">
+                                    <div class="o_equity_card_valuation"><field name="equity_last_valuation"/></div>
+                                    <div class="small text-muted">Valuation</div>
+                                </div>
+                            </div>
+                            <div class="o_equity_company_card_meta">
+                                <span class="small text-muted"><field name="equity_shareholders_count"/> Shareholders</span>
+                                <button type="object" name="action_open_transaction_list" class="btn btn-link p-0 small o_equity_card_transactions">
+                                    <field name="equity_transaction_count"/> Transactions
+                                </button>
+                            </div>
+                            <div class="o_equity_company_card_graph">
+                                <field name="equity_kanban_dashboard_graph" widget="dashboard_graph" graph_type="line/"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,90 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="equity.CapTable">
+        <div class="o_equity_cap_table o_action">
+            <div class="o_equity_cap_table_toolbar d-flex align-items-center gap-3">
+                <button type="button" class="btn btn-primary o_equity_new_transaction" t-on-click="() => this.openNewTransaction(this.primaryCompany())">
+                    New Transaction
+                </button>
+                <h1 class="o_equity_cap_table_title h4 mb-0">Cap Table</h1>
+                <button type="button" class="btn btn-secondary ms-auto o_equity_send_invitation" t-if="this.state.companies.some((company) => !company.sample)" t-on-click="() => this.sendInvitation(this.primaryCompany())">
+                    Send
+                </button>
+            </div>
+            <div t-if="this.state.loading" class="o_equity_loading text-center py-5">
+                <span class="spinner-border spinner-border-sm me-2" role="status"/>
+                <span>Loading cap table...</span>
+            </div>
+            <div t-elif="this.state.error" class="alert alert-danger mt-3" role="alert" t-out="this.state.error"/>
+            <t t-else="">
+                <div t-if="this.state.sample" class="alert alert-info mt-3 mb-0" role="status">
+                    Sample data is displayed until a company has transactions.
+                </div>
+                <div t-foreach="this.state.companies" t-as="company" t-key="company.partner_id" class="o_equity_cap_table_company">
+                    <div class="o_equity_company_header d-flex align-items-center justify-content-between">
+                        <button type="button" class="btn btn-link p-0 o_equity_company_name" t-on-click="() => this.openCompany(company)">
+                            <t t-out="company.name"/>
+                        </button>
+                        <button type="button" class="btn btn-link btn-sm" t-if="!company.sample" t-on-click="() => this.sendInvitation(company)">
+                            Send
+                        </button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table o_equity_cap_table_matrix">
+                            <thead>
+                                <tr class="o_equity_matrix_head">
+                                    <th class="o_equity_name_col"/>
+                                    <th t-foreach="company.classes" t-as="securityClass" t-key="securityClass.id" class="text-end">
+                                        <t t-out="securityClass.name"/>
+                                    </th>
+                                    <th class="text-end">Total</th>
+                                    <th class="text-end">Ownership</th>
+                                    <th class="text-end">Voting Rights</th>
+                                    <th class="text-end">Dividend Payout</th>
+                                    <th class="text-end">Fully Diluted</th>
+                                    <th class="text-end">Valuation</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="o_equity_securities_total">
+                                    <td class="o_equity_name_col">Securities</td>
+                                    <td t-foreach="company.classes" t-as="securityClass" t-key="securityClass.id" class="text-end">
+                                        <t t-out="this.formatSecurities(company.totals.securities_by_class[securityClass.id] || 0)"/>
+                                    </td>
+                                    <td class="text-end"><t t-out="this.formatSecurities(company.totals.securities)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(company.totals.ownership)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(company.totals.voting_rights)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(company.totals.dividend_payout)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(company.totals.dilution)"/></td>
+                                    <td class="text-end"><t t-out="this.formatAmount(company.totals.valuation, company.currency)"/></td>
+                                </tr>
+                                <tr t-foreach="company.holders" t-as="holder" t-key="holder.holder_id ? 'h' + holder.holder_id : 'unassigned'" class="o_equity_holder_row">
+                                    <td class="o_equity_name_col o_equity_holder_cell">
+                                        <span t-if="holder.holder_id" t-att-class="this.avatarClass(holder)" t-out="this.initials(holder.name)"/>
+                                        <button type="button" t-if="holder.holder_id" class="btn btn-link p-0 o_equity_holder_link" t-on-click="() => this.drillDown(company, holder, null)">
+                                            <t t-out="holder.name"/>
+                                        </button>
+                                        <span t-else="" class="text-muted" t-out="holder.name"/>
+                                    </td>
+                                    <td t-foreach="company.classes" t-as="securityClass" t-key="securityClass.id" class="text-end">
+                                        <button type="button" t-if="holder.securities_by_class[securityClass.id]" class="btn btn-link p-0 o_equity_cell_link" t-on-click="() => this.drillDown(company, holder, securityClass)">
+                                            <t t-out="this.formatSecurities(holder.securities_by_class[securityClass.id])"/>
+                                        </button>
+                                        <span t-else="" class="text-muted">0</span>
+                                    </td>
+                                    <td class="text-end"><t t-out="this.formatSecurities(holder.securities)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(holder.ownership)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(holder.voting_rights)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(holder.dividend_payout)"/></td>
+                                    <td class="text-end"><t t-out="this.formatPercent(holder.dilution)"/></td>
+                                    <td class="text-end"><t t-out="this.formatAmount(holder.valuation, company.currency)"/></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
