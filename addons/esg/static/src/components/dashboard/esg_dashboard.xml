@@ -32,7 +32,7 @@
             <div class="d-flex flex-wrap gap-4 mb-2 small">
                 <div>
                     <span class="text-muted">Last 6 Months </span>
-                    <span t-attf-class="#{this.deltaSixClass()}" t-out="this.deltaSix"/>
+                    <span t-attf-class="#{this.deltaSixClass}" t-out="this.deltaSix"/>
                 </div>
                 <div>
                     <span class="text-muted">Last Year </span>
@@ -114,7 +114,7 @@
                 <div class="o_esg_dashboard_grid">
                     <EsgCarbonFootprintBox data="this.state.data" onNew="() => this.openNewOtherEmission()" onDefine="() => this.openEmissionsToDefine()"/>
                     <EsgCarbonAnalyticsBox data="this.state.data" onOpenFootprint="() => this.openCarbonFootprint()"/>
-                    <EsgActionBox data="this.state.data" onCreate="() => this.createAction()" isManager="Boolean(this.state.data.is_manager)"/>
+                    <EsgActionBox data="this.state.data" onCreate="() => this.createAction()" isManager="!!this.state.data.is_manager"/>
                 </div>
             </t>
         </div>
