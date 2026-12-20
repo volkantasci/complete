@@ -45,7 +45,7 @@ export class AvatarClickableImage extends Component {
 export const avatarClickableImage =
     {
         displayName: _t("Clickable Avatar"),
-        supportedTypes: ["binary", "image"], component: AvatarClickableImage,
+        supportedTypes: ["binary"], component: AvatarClickableImage,
     };
 
 registry
