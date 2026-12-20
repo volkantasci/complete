@@ -6,7 +6,7 @@
             <list string="Beneficial Owners">
                 <field name="partner_id"/>
                 <field name="holder_id"/> <field name="control_method"/>
-                <field name="has_percentages" invisible="1"/>
+                <field name="has_percentages" column_invisible="1"/>
                 <field name="ownership" class="text-end"/>
                 <field name="voting_rights" class="text-end"/>
                 <field name="start_date"/>

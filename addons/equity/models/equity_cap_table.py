@@ -205,6 +205,7 @@ class EquityCapTable(models.Model,):
     @api.model
     def get_cap_table_data(self, partner_ids=None):
         self.env.flush_all()
+        self.env["equity.cap.table"].invalidate_model()
         PartnerModel = self.env["res.partner"]
         if partner_ids is None:
             partner_ids = []

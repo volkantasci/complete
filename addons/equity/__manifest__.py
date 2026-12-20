@@ -40,6 +40,9 @@
             "equity/static/src/fields/attachment_number.js",
             "equity/static/src/js/chatter_patch.js",
         ],
+        "web.assets_web_dark": [
+            "equity/static/src/scss/equity_backend_dark.scss",
+        ],
         "web.assets_frontend": [
             "equity/static/src/scss/portal.scss",
             "equity/static/src/components/valuation_chart_portal/valuation_chart.xml",

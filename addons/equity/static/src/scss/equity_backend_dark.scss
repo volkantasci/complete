@@ -1,0 +1,65 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_equity_cap_table {
+    background-color: #1b1d22;
+    color: #f1f3f5;
+
+    .o_equity_cap_table_title {
+        color: #f8f9fa;
+    }
+
+    .o_equity_company_name {
+        color: #38b2ac;
+
+        &:hover {
+            color: #63d2cd;
+        }
+    }
+
+    .o_equity_cap_table_matrix {
+        th,
+        td {
+            color: #f1f3f5;
+            border-bottom-color: #3b3e4a;
+        }
+
+        thead th {
+            color: #f8f9fa;
+            border-bottom-color: #3b3e4a;
+        }
+
+        .o_equity_securities_total {
+            background-color: #262830;
+            color: #f8f9fa;
+        }
+
+        .o_equity_holder_row:hover {
+            background-color: #262830;
+        }
+
+        .o_equity_holder_link,
+        .o_equity_cell_link {
+            color: #38b2ac;
+        }
+    }
+}
+
+.o_equity_valuation_action {
+    background-color: #1b1d22;
+    color: #f1f3f5;
+
+    h1 {
+        color: #f8f9fa;
+    }
+
+    .o_equity_valuation_chart_card {
+        background-color: #24262e;
+        border-color: #3b3e4a;
+    }
+
+    .o_equity_sample_badge {
+        background-color: #3b3e4a;
+        color: #adb5bd;
+    }
+}
