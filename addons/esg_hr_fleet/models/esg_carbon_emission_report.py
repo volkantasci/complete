@@ -4,6 +4,7 @@ from odoo import api, fields, models
 
 
 class EsgCarbonEmissionReport(models.Model,):
+    _name = "esg.carbon.emission.report"
     _inherit = ["esg.carbon.emission.report"]
 
     has_fleet_factor = fields.Boolean(

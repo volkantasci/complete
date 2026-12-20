@@ -5,6 +5,7 @@ from odoo.exceptions import ValidationError
 
 
 class EsgOtherEmission(models.Model,):
+    _name = "esg.other.emission"
     _inherit = ["esg.other.emission"]
 
     has_fleet_factor = fields.Boolean(

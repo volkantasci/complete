@@ -23,7 +23,11 @@ export class EsgHrSexParityBox extends SexParityBase {
     }
 
     get chartConfig() {
-        return this.box.chart || { type: "pie", labels: [], datasets: [] };
+        return this.box.chart || {
+            type: "pie",
+            data: { labels: [], datasets: [] },
+            options: { responsive: true, maintainAspectRatio: false },
+        };
     }
 
     get payGapDisplay() {
