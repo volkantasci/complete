@@ -1,0 +1,40 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="esg_employee_commuting_report_pivot_view" model="ir.ui.view">
+        <field name="name">esg.employee.commuting.report.pivot</field>
+        <field name="model" eval="'esg.employee.commuting.report'"/>
+        <field name="arch" type="xml">
+            <pivot string="Employee Commuting" sample="1">
+                <field type="row" name="driver_id"/>
+                <field name="vehicle_id" type="row" optional="hide"/>
+                <field name="date_from" type="col"/>
+                <field type="measure" name="total_co2"/>
+                <field type="measure" name="total_distance"/>
+                <field name="co2" type="measure" optional="hide"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="esg_employee_commuting_report_search_view" model="ir.ui.view">
+        <field name="name">esg.employee.commuting.report.search</field>
+        <field name="model" eval="'esg.employee.commuting.report'"/>
+        <field name="arch" type="xml">
+            <search string="Search Employee Commuting">
+                <field name="driver_id"/>
+                <field name="vehicle_id"/>
+                <filter name="group_by_driver" string="Driver" context="{'group_by': 'driver_id'}"/>
+                <filter name="group_by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                <filter name="group_by_month" string="Month" context="{'group_by': 'date_from:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_employee_commuting_report_views">
+        <field name="name" eval="'Employee Commuting'"/>
+        <field name="res_model" eval="'esg.employee.commuting.report'"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="esg_employee_commuting_report_pivot_view"/>
+        <field name="search_view_id" ref="esg_employee_commuting_report_search_view"/>
+    </record>
+</odoo>

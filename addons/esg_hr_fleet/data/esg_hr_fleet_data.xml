@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="esg.emission.factor" id="employee_commuting_factor">
+            <field name="name" eval="'Employee Commuting'"/>
+            <field name="code">employee_commuting</field>
+            <field name="source_id" ref="esg.esg_emission_source_direct_1"/>
+            <field name="compute_method" eval="'physically'"/>
+            <field name="esg_emissions_value" eval="1.0"/>
+            <field name="esg_uncertainty_value" eval="0.2"/>
+        </record>
+    </data>
+</odoo>

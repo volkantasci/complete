@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">esg_hr_fleet.res.config.settings.view.form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="esg.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath position="before" expr="//block[@name='esg_report_setting_container']">
+                <block title="Employee Commuting Emission" name="esg_hr_fleet_employee_commuting_block">
+                    <setting id="weekly_days_at_office_setting" string="Weekly Office Attendance" help="Average number of days per week employees commute to the office (0 to 7).">
+                        <div class="content-group mt-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <field name="weekly_days_at_office" widget="float"/>
+                                <span class="text-muted">days/week</span>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

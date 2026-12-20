@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="esg_hr_fleet.ConflictingEmissionIdsField"
+    >
+        <div t-if="this.hasConflicts" class="alert alert-warning o_esg_hr_fleet_conflict_warning d-flex align-items-center justify-content-between gap-2" role="alert">
+            <span class="d-flex align-items-center gap-2">
+                <i class="oi" data-icon="warning"/>
+                <span>This fleet commuting emission overlaps another commuting emission for the same company and period.</span>
+            </span>
+            <button type="button" class="btn btn-sm btn-warning" t-on-click="() => this.openConflicts()">View conflicts</button>
+        </div>
+    </t>
+</templates>
