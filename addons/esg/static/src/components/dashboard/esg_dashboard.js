@@ -28,6 +28,8 @@ export const EsgGraphDashboard = class extends Component {
         const data = config.data || {};
         const rawOptions = config.options || {};
         const scales = rawOptions.scales || {};
+        const chartType = (config.type || "").toLowerCase();
+        const isRadial = ["pie", "doughnut", "polararea"].includes(chartType);
         const axisOptions = (axisName) => {
             const axis = scales[axisName] || {};
             return {
@@ -37,23 +39,43 @@ export const EsgGraphDashboard = class extends Component {
             };
         };
         const legend = rawOptions.plugins?.legend || {};
+        const options = {
+            responsive: true,
+            maintainAspectRatio: false,
+            animation: false,
+            ...rawOptions,
+            plugins: {
+                ...(rawOptions.plugins || {}),
+                legend: {
+                    ...legend,
+                    labels: { ...(legend.labels || {}), color: chartLabelColor },
+                },
+            },
+        };
+        if (isRadial) {
+            const radialScales = Object.fromEntries(
+                Object.entries(scales).filter(([axisName]) => axisName !== "x" && axisName !== "y")
+            );
+            if (Object.keys(radialScales).length) {
+                options.scales = radialScales;
+            } else {
+                delete options.scales;
+            }
+        } else if (Object.keys(scales).length) {
+            const styledScales = {};
+            for (const axisName of ["x", "y"]) {
+                if (scales[axisName]) {
+                    styledScales[axisName] = axisOptions(axisName);
+                }
+            }
+            options.scales = { ...scales, ...styledScales };
+        } else {
+            delete options.scales;
+        }
         return {
             ...config,
             data: { ...data, labels: data.labels || [], datasets: data.datasets || [] },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                animation: false,
-                ...rawOptions,
-                plugins: {
-                    ...(rawOptions.plugins || {}),
-                    legend: {
-                        ...legend,
-                        labels: { ...(legend.labels || {}), color: chartLabelColor },
-                    },
-                },
-                scales: { ...scales, x: axisOptions("x"), y: axisOptions("y") },
-            },
+            options,
         };
     }
 }

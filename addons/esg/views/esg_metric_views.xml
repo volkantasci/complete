@@ -136,10 +136,10 @@
                                 <group string="Stakeholder Assessment">
                                     <field name="stakeholder_impact_severity_score" widget="stakeholder_score_selection"/>
                                     <field name="is_stakeholder_impact_score_manually_edited"/>
-                                    <button name="action_apply_stakeholder_impact_score" type="object" string="Apply Survey Average" class="btn-link"/>
+                                    <button name="action_apply_stakeholder_impact_score" type="object" string="Apply Survey Average" class="btn-link" colspan="2"/>
                                     <field name="stakeholder_financial_severity_score" widget="stakeholder_score_selection"/>
                                     <field name="is_stakeholder_financial_score_manually_edited"/>
-                                    <button name="action_apply_stakeholder_financial_score" type="object" string="Apply Survey Average" class="btn-link"/>
+                                    <button name="action_apply_stakeholder_financial_score" type="object" string="Apply Survey Average" class="btn-link" colspan="2"/>
                                     <field name="survey_answer_count" readonly="1"/>
                                     <field name="survey_answer_done_count" readonly="1"/>
                                 </group>
