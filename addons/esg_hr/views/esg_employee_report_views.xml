@@ -1,0 +1,73 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="esg_employee_report_graph_view" model="ir.ui.view">
+        <field name="name">Sex Parity Graph</field>
+        <field name="model" eval="'esg.employee.report'"/>
+        <field name="arch" type="xml">
+            <graph string="Sex Parity" type="pie" sample="1">
+                <field name="sex"/>
+                <field name="count" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="esg_employee_report_pivot_view" model="ir.ui.view">
+        <field name="name">Pay Gap Pivot</field>
+        <field name="model" eval="'esg.employee.report'"/>
+        <field name="arch" type="xml">
+            <pivot string="Pay Gap" sample="1">
+                <field type="col" name="sex"/>
+                <field name="department_id" type="row" optional="hide"/>
+                <field name="leadership_level" type="row" optional="hide"/>
+                <field name="is_full_time" type="row" optional="hide"/>
+                <field name="job_id" type="row" optional="hide"/>
+                <field name="employee_type_id" type="row" optional="hide"/>
+                <field name="count" type="measure"/>
+                <field type="measure" name="wage"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="esg_employee_report_search_view" model="ir.ui.view">
+        <field name="name">Employee Report Search</field>
+        <field name="model" eval="'esg.employee.report'"/>
+        <field name="arch" type="xml">
+            <search string="Search Employees">
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="country_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter name="group_by_sex" string="Sex" context="{'group_by': 'sex'}"/>
+                <filter name="group_by_department" string="Department" context="{'group_by': 'department_id'}"/>
+                <filter name="group_by_leadership_level" string="Leadership Level" context="{'group_by': 'leadership_level'}"/>
+                <filter name="group_by_is_full_time" string="Full Time" context="{'group_by': 'is_full_time'}"/>
+                <filter name="group_by_job" string="Job Position" context="{'group_by': 'job_id'}"/>
+                <filter name="group_by_country" string="Employee Country" context="{'group_by': 'country_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_esg_employee_report_sex_parity">
+        <field name="name" eval="'Sex Parity'"/>
+        <field name="res_model" eval="'esg.employee.report'"/>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="esg_employee_report_graph_view"/>
+        <field name="search_view_id" ref="esg_employee_report_search_view"/>
+        <field name="context">{'search_default_group_by_sex': True}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No employees found for sex parity analysis.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_esg_employee_report_pay_gap">
+        <field name="name" eval="'Pay Gap'"/>
+        <field name="res_model" eval="'esg.employee.report'"/>
+        <field name="view_mode">pivot</field>
+        <field name="view_id" ref="esg_employee_report_pivot_view"/>
+        <field name="search_view_id" ref="esg_employee_report_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No employees found for pay gap analysis.</p>
+        </field>
+    </record>
+</odoo>

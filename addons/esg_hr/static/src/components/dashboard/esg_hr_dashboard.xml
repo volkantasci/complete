@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t
+        t-name="esg_hr.SexParityBox"
+    >
+        <div class="o_esg_card o_esg_hr_sex_parity_card">
+            <div class="o_esg_card_header">
+                <h3 class="o_esg_card_title">Sex Parity</h3>
+                <button type="button" class="btn btn-link btn-sm p-0 o_esg_hr_pay_gap" t-on-click="() => this.openSexParity()">
+                    Pay Gap <t t-out="this.payGapDisplay"/>
+                </button>
+            </div>
+            <EsgGraphDashboard chartConfig="this.chartConfig"/>
+        </div>
+    </t>
+
+    <t t-inherit="esg.Dashboard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_esg_dashboard_grid')]" position="inside">
+            <EsgHrSexParityBox t-if="this.state.data and this.state.data.sex_parity_box" data="this.state.data"/>
+        </xpath>
+    </t>
+</templates>

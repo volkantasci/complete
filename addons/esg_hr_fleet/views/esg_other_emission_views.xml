@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="other_emission_form_view_esg_hr_fleet" model="ir.ui.view">
+        <field name="name">esg.other.emission.form.esg.hr.fleet</field>
+        <field name="model" eval="'esg.other.emission'"/>
+        <field ref="esg.other_emission_form_view" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath position="before" expr="//sheet/group">
+                <field name="has_fleet_factor" invisible="1"/>
+                <field name="conflicting_emission_ids" widget="conflicting_emission_ids" nolabel="1" readonly="1" invisible="not has_fleet_factor"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

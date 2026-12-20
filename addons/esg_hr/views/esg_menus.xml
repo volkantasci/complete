@@ -1,0 +1,7 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_esg_social" name="Social" parent="esg.menu_esg_measure" sequence="20" groups="hr.group_hr_user"/>
+    <menuitem id="menu_esg_sex_parity" name="Sex Parity" parent="menu_esg_social" action="action_esg_employee_report_sex_parity" sequence="10" groups="hr.group_hr_user"/>
+    <menuitem id="menu_esg_pay_gap" name="Pay Gap" parent="menu_esg_social" action="action_esg_employee_report_pay_gap" sequence="20" groups="hr.group_hr_user"/>
+</odoo>
