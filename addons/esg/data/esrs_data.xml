@@ -1,0 +1,510 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="esg.esrs" id="esg_esrs_e1_1">
+            <field name="code">E1-1</field>
+            <field name="name">Transition plan for climate change mitigation</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_2">
+            <field name="code">E1-2</field>
+            <field name="name">Climate-related targets</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_3">
+            <field name="code">E1-3</field>
+            <field name="name">Energy consumption and mix</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_4">
+            <field name="code">E1-4</field>
+            <field name="name">Gross Scope 1 greenhouse gas emissions</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_5">
+            <field name="code">E1-5</field>
+            <field name="name">Gross Scope 2 greenhouse gas emissions</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_6">
+            <field name="code">E1-6</field>
+            <field name="name">Gross Scope 3 greenhouse gas emissions</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_7">
+            <field name="code">E1-7</field>
+            <field name="name">Total greenhouse gas emissions</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_8">
+            <field name="code">E1-8</field>
+            <field name="name">Greenhouse gas intensity</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_9">
+            <field name="code">E1-9</field>
+            <field name="name">Climate-related physical risks</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e1_10">
+            <field name="code">E1-10</field>
+            <field name="name">Climate-related transition risks</field>
+            <field name="section">E1 Climate change</field>
+            <field name="dr">E1</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e2_1">
+            <field name="code">E2-1</field>
+            <field name="name">Pollution of air</field>
+            <field name="section">E2 Pollution</field>
+            <field name="dr">E2</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e2_2">
+            <field name="code">E2-2</field>
+            <field name="name">Pollution of water</field>
+            <field name="section">E2 Pollution</field>
+            <field name="dr">E2</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e2_3">
+            <field name="code">E2-3</field>
+            <field name="name">Pollution of soil</field>
+            <field name="section">E2 Pollution</field>
+            <field name="dr">E2</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e2_4">
+            <field name="code">E2-4</field>
+            <field name="name">Substances of concern</field>
+            <field name="section">E2 Pollution</field>
+            <field name="dr">E2</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e3_1">
+            <field name="code">E3-1</field>
+            <field name="name">Water consumption</field>
+            <field name="section">E3 Water and marine resources</field>
+            <field name="dr">E3</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e3_2">
+            <field name="code">E3-2</field>
+            <field name="name">Water withdrawals</field>
+            <field name="section">E3 Water and marine resources</field>
+            <field name="dr">E3</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e3_3">
+            <field name="code">E3-3</field>
+            <field name="name">Water discharges</field>
+            <field name="section">E3 Water and marine resources</field>
+            <field name="dr">E3</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e3_4">
+            <field name="code">E3-4</field>
+            <field name="name">Water use in water-stressed areas</field>
+            <field name="section">E3 Water and marine resources</field>
+            <field name="dr">E3</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e4_1">
+            <field name="code">E4-1</field>
+            <field name="name">Biodiversity impact drivers</field>
+            <field name="section">E4 Biodiversity and ecosystems</field>
+            <field name="dr">E4</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e4_2">
+            <field name="code">E4-2</field>
+            <field name="name">Biodiversity-sensitive areas</field>
+            <field name="section">E4 Biodiversity and ecosystems</field>
+            <field name="dr">E4</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e4_3">
+            <field name="code">E4-3</field>
+            <field name="name">Ecosystem restoration</field>
+            <field name="section">E4 Biodiversity and ecosystems</field>
+            <field name="dr">E4</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e4_4">
+            <field name="code">E4-4</field>
+            <field name="name">Protected species impact</field>
+            <field name="section">E4 Biodiversity and ecosystems</field>
+            <field name="dr">E4</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_1">
+            <field name="code">E5-1</field>
+            <field name="name">Resource inflows</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_2">
+            <field name="code">E5-2</field>
+            <field name="name">Resource outflows</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_3">
+            <field name="code">E5-3</field>
+            <field name="name">Waste generation</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_4">
+            <field name="code">E5-4</field>
+            <field name="name">Waste treatment</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_5">
+            <field name="code">E5-5</field>
+            <field name="name">Circular design</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_6">
+            <field name="code">E5-6</field>
+            <field name="name">Product durability</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_7">
+            <field name="code">E5-7</field>
+            <field name="name">Recycled content</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_e5_8">
+            <field name="code">E5-8</field>
+            <field name="name">Material use intensity</field>
+            <field name="section">E5 Resource use and circular economy</field>
+            <field name="dr">E5</field>
+            <field name="category">1_environment</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_1">
+            <field name="code">S1-1</field>
+            <field name="name">Workforce headcount</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_2">
+            <field name="code">S1-2</field>
+            <field name="name">Employee turnover</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_3">
+            <field name="code">S1-3</field>
+            <field name="name">Collective bargaining coverage</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_4">
+            <field name="code">S1-4</field>
+            <field name="name">Gender pay gap</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_5">
+            <field name="code">S1-5</field>
+            <field name="name">Health and safety incidents</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_6">
+            <field name="code">S1-6</field>
+            <field name="name">Work-life balance</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_7">
+            <field name="code">S1-7</field>
+            <field name="name">Training hours</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_8">
+            <field name="code">S1-8</field>
+            <field name="name">Employment type mix</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_9">
+            <field name="code">S1-9</field>
+            <field name="name">Fair remuneration</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s1_10">
+            <field name="code">S1-10</field>
+            <field name="name">Workforce diversity</field>
+            <field name="section">S1 Own workforce</field>
+            <field name="dr">S1</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s2_1">
+            <field name="code">S2-1</field>
+            <field name="name">Value chain worker risks</field>
+            <field name="section">S2 Workers in the value chain</field>
+            <field name="dr">S2</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s2_2">
+            <field name="code">S2-2</field>
+            <field name="name">Supplier code of conduct</field>
+            <field name="section">S2 Workers in the value chain</field>
+            <field name="dr">S2</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s2_3">
+            <field name="code">S2-3</field>
+            <field name="name">Supplier audit coverage</field>
+            <field name="section">S2 Workers in the value chain</field>
+            <field name="dr">S2</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s2_4">
+            <field name="code">S2-4</field>
+            <field name="name">Value chain grievance cases</field>
+            <field name="section">S2 Workers in the value chain</field>
+            <field name="dr">S2</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s3_1">
+            <field name="code">S3-1</field>
+            <field name="name">Community engagement</field>
+            <field name="section">S3 Affected communities</field>
+            <field name="dr">S3</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s3_2">
+            <field name="code">S3-2</field>
+            <field name="name">Community impacts</field>
+            <field name="section">S3 Affected communities</field>
+            <field name="dr">S3</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s3_3">
+            <field name="code">S3-3</field>
+            <field name="name">Indigenous rights</field>
+            <field name="section">S3 Affected communities</field>
+            <field name="dr">S3</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s3_4">
+            <field name="code">S3-4</field>
+            <field name="name">Local employment</field>
+            <field name="section">S3 Affected communities</field>
+            <field name="dr">S3</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_1">
+            <field name="code">S4-1</field>
+            <field name="name">Customer safety</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_2">
+            <field name="code">S4-2</field>
+            <field name="name">Product quality</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_3">
+            <field name="code">S4-3</field>
+            <field name="name">Data privacy</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_4">
+            <field name="code">S4-4</field>
+            <field name="name">Accessibility</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_5">
+            <field name="code">S4-5</field>
+            <field name="name">Consumer complaints</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_6">
+            <field name="code">S4-6</field>
+            <field name="name">Marketing practices</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_7">
+            <field name="code">S4-7</field>
+            <field name="name">Responsible labelling</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_s4_8">
+            <field name="code">S4-8</field>
+            <field name="name">End-user vulnerability</field>
+            <field name="section">S4 Consumers and end-users</field>
+            <field name="dr">S4</field>
+            <field name="category">2_social</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_1">
+            <field name="code">G1-1</field>
+            <field name="name">Business conduct policies</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_2">
+            <field name="code">G1-2</field>
+            <field name="name">Anti-corruption training</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_3">
+            <field name="code">G1-3</field>
+            <field name="name">Whistleblower channels</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_4">
+            <field name="code">G1-4</field>
+            <field name="name">Confirmed corruption incidents</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_5">
+            <field name="code">G1-5</field>
+            <field name="name">Supplier payment practices</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_6">
+            <field name="code">G1-6</field>
+            <field name="name">Lobbying activities</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_7">
+            <field name="code">G1-7</field>
+            <field name="name">Political contributions</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_8">
+            <field name="code">G1-8</field>
+            <field name="name">Tax transparency</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_9">
+            <field name="code">G1-9</field>
+            <field name="name">Board gender diversity</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_10">
+            <field name="code">G1-10</field>
+            <field name="name">Board independence</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_11">
+            <field name="code">G1-11</field>
+            <field name="name">Audit committee oversight</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_12">
+            <field name="code">G1-12</field>
+            <field name="name">Executive remuneration</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_13">
+            <field name="code">G1-13</field>
+            <field name="name">Risk management framework</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_14">
+            <field name="code">G1-14</field>
+            <field name="name">Cybersecurity governance</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_15">
+            <field name="code">G1-15</field>
+            <field name="name">Stakeholder engagement</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+        <record model="esg.esrs" id="esg_esrs_g1_16">
+            <field name="code">G1-16</field>
+            <field name="name">Remediation actions</field>
+            <field name="section">G1 Business conduct</field>
+            <field name="dr">G1</field>
+            <field name="category">3_governance</field>
+        </record>
+    </data>
+</odoo>

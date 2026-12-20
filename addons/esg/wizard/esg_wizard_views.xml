@@ -1,0 +1,55 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="factors_auto_assignment_wizard_form_view">
+        <field name="name">factors.auto.assignment.wizard.form</field><field name="model">factors.auto.assignment.wizard</field><field name="arch" type="xml">
+            <form string="Assign Emission Factors">
+                <group>
+                    <group>
+                        <field name="start_date"/>
+                        <field name="end_date"/>
+                    </group>
+                    <group>
+                        <field name="replace_previous_factors"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_save" type="object" string="Assign" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_factors_auto_assignment_wizard">
+        <field name="name">Assign Emission Factors</field><field name="res_model">factors.auto.assignment.wizard</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_metric_ask_feedback_form_view">
+        <field name="name">esg.metric.ask.feedback.form</field>
+        <field name="model">esg.metric.ask.feedback</field><field name="arch" type="xml">
+            <form string="Stakeholder Review">
+                <group>
+                    <group>
+                        <field name="metric_ids" widget="many2many_tags"/>
+                        <field name="survey_template_id" options="{'no_create': True}"/>
+                    </group>
+                    <group>
+                        <field name="template_id" options="{'no_create': True}"/>
+                        <field name="deadline"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="partner_ids" widget="many2many_tags_email" placeholder="Select stakeholders to survey..."/>
+                    <field name="author_id"/>
+                </group>
+                <footer>
+                    <button name="action_send" type="object" string="Send" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_esg_metric_ask_feedback">
+        <field name="name">Stakeholder Review</field><field name="res_model">esg.metric.ask.feedback</field><field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

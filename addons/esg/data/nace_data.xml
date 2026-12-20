@@ -1,0 +1,90 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="esg.nace" id="esg_nace_a">
+            <field name="code">A</field>
+            <field name="name">Agriculture, forestry and fishing</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_b">
+            <field name="code">B</field>
+            <field name="name">Mining and quarrying</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_c">
+            <field name="code">C</field>
+            <field name="name">Manufacturing</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_d">
+            <field name="code">D</field>
+            <field name="name">Electricity, gas, steam and air conditioning supply</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_e">
+            <field name="code">E</field>
+            <field name="name">Water supply; sewerage, waste management and remediation activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_f">
+            <field name="code">F</field>
+            <field name="name">Construction</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_g">
+            <field name="code">G</field>
+            <field name="name">Wholesale and retail trade; repair of motor vehicles and motorcycles</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_h">
+            <field name="code">H</field>
+            <field name="name">Transportation and storage</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_i">
+            <field name="code">I</field>
+            <field name="name">Accommodation and food service activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_j">
+            <field name="code">J</field>
+            <field name="name">Information and communication</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_k">
+            <field name="code">K</field>
+            <field name="name">Financial and insurance activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_l">
+            <field name="code">L</field>
+            <field name="name">Real estate activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_m">
+            <field name="code">M</field>
+            <field name="name">Professional, scientific and technical activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_n">
+            <field name="code">N</field>
+            <field name="name">Administrative and support service activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_o">
+            <field name="code">O</field>
+            <field name="name">Public administration and defence; compulsory social security</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_p">
+            <field name="code">P</field>
+            <field name="name">Education</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_q">
+            <field name="code">Q</field>
+            <field name="name">Human health and social work activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_r">
+            <field name="code">R</field>
+            <field name="name">Arts, entertainment and recreation</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_s">
+            <field name="code">S</field>
+            <field name="name">Other service activities</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_t">
+            <field name="code">T</field>
+            <field name="name">Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use</field>
+        </record>
+        <record model="esg.nace" id="esg_nace_u">
+            <field name="code">U</field>
+            <field name="name">Activities of extraterritorial organisations and bodies</field>
+        </record>
+    </data>
+</odoo>

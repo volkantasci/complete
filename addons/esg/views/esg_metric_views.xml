@@ -1,0 +1,205 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="esg_metric_view_list">
+        <field name="name">esg.metric.list</field><field name="model">esg.metric</field><field name="arch" type="xml">
+            <list string="CSRD Metrics">
+                <field name="priority" widget="priority"/>
+                <field name="name"/>
+                <field name="type"/>
+                <field name="esrs_code" optional="show"/>
+                <field name="esrs_section" optional="show"/>
+                <field name="category" optional="show"/><field name="materiality_type" widget="badge"/>
+                <field name="gap_analysis"/>
+                <field name="date_start" widget="esg_list_daterange" options="{'end_field': 'date_end'}"/>
+                <field name="date_end" column_invisible="True"/>
+                <field name="materiality_type_color" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_metric_view_kanban">
+        <field name="name">esg.metric.kanban</field><field name="model">esg.metric</field><field name="arch" type="xml">
+            <kanban string="CSRD Metrics" class="o_esg_metric_kanban">
+                <field name="name"/>
+                <field name="type"/>
+                <field name="esrs_id"/>
+                <field name="esrs_code"/>
+                <field name="materiality_type"/>
+                <field name="gap_analysis"/>
+                <field name="priority"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="fw-bold"><field name="name"/></div>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <div class="text-muted small"><field name="esrs_code"/> - <field name="esrs_id"/></div>
+                        <div class="mt-2 d-flex gap-2 align-items-center">
+                            <span class="badge text-bg-danger" t-if="record.materiality_type.raw_value === 'double'">Double Material</span>
+                            <span class="badge text-bg-warning" t-elif="record.materiality_type.raw_value === 'impact'">Impact Material</span>
+                            <span class="badge text-bg-info" t-elif="record.materiality_type.raw_value === 'financial'">Financial Material</span>
+                            <span class="badge text-bg-secondary" t-else="">Non-Material</span>
+                        </div>
+                        <div class="text-muted small mt-1"><field name="gap_analysis"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_metric_view_search">
+        <field name="name">esg.metric.search</field><field name="model">esg.metric</field><field name="arch" type="xml">
+            <search string="Search Metrics">
+                <field name="name"/>
+                <field name="esrs_id"/>
+                <field name="tag_ids"/>
+                <filter name="double_material" string="Double Material" domain="[('materiality_type', '=', 'double')]"/>
+                <filter name="material" string="Material" domain="[('materiality_type', '!=', 'non_material')]"/>
+                <filter name="gap_missing" string="Missing Data" domain="[('gap_analysis', '=', 'missing')]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="group_materiality" string="Materiality" context="{'group_by': 'materiality_type'}"/>
+                    <filter name="group_priority" string="Priority" context="{'group_by': 'priority'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_metric_view_form">
+        <field name="name">esg.metric.form</field><field name="model">esg.metric</field><field name="arch" type="xml">
+            <form string="CSRD Metric">
+                <header>
+                    <button name="action_ask_stakeholder_review" type="object" string="Stakeholder Review" class="btn-primary"/>
+                    <field name="status" widget="statusbar" statusbar_visible="actual,potential"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_esg_actions" type="object" class="oe_stat_button" icon="task_alt">
+                            <field name="action_count" widget="statinfo" string="Actions"/>
+                        </button>
+                        <button name="action_open_metric_survey_input_lines" type="object" class="oe_stat_button" icon="poll">
+                            <field name="survey_answer_done_count" widget="statinfo" string="Survey Answers"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-warning" role="alert" invisible="not (has_significant_impact_score_gap or has_significant_financial_score_gap)">
+                        <field name="score_gap_warning_message" readonly="1" nolabel="1"/>
+                    </div>
+                    <div class="oe_title">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <h1><field name="name" placeholder="Metric name"/></h1>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="esrs_id"/>
+                            <field name="esrs_code"/>
+                            <field name="esrs_section"/>
+                            <field name="category"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                        </group>
+                        <group>
+                            <field name="type"/>
+                            <field name="materiality_type"/>
+                            <field name="materiality_type_color" invisible="1"/>
+                            <field name="gap_analysis" widget="radio" options="{'horizontal': true}"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="date_start" widget="esg_daterange" options="{'end_field': 'date_end'}"/>
+                            <field name="date_end"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="IRO Assessment" name="iro">
+                            <group>
+                                <field name="justification" placeholder="Explain why this topic matters..."/>
+                                <field name="notes" placeholder="Assessment notes..."/>
+                                <field name="attachment_ids" widget="many2many_binary"/>
+                            </group>
+                        </page>
+                        <page string="Materiality" name="materiality">
+                            <group>
+                                <group string="Internal Assessment">
+                                    <field name="impact_severity_score" readonly="1"/>
+                                    <field name="financial_severity_score" readonly="1"/>
+                                    <a role="button" class="btn-link" name="action_open_impact_severity_score">Compute Impact Severity</a>
+                                    <a role="button" class="btn-link" name="action_open_financial_severity_score">Compute Financial Severity</a>
+                                    <field name="scale_value" widget="stakeholder_score_selection"/>
+                                    <field name="scope_value" widget="stakeholder_score_selection"/>
+                                    <field name="remediability_value" widget="stakeholder_score_selection"/>
+                                    <field name="financial_impacts_value" widget="stakeholder_score_selection"/>
+                                    <field name="likelihood_value" widget="stakeholder_score_selection"/>
+                                </group>
+                                <group string="Stakeholder Assessment">
+                                    <field name="stakeholder_impact_severity_score" widget="stakeholder_score_selection"/>
+                                    <field name="is_stakeholder_impact_score_manually_edited"/>
+                                    <button name="action_apply_stakeholder_impact_score" type="object" string="Apply Survey Average" class="btn-link"/>
+                                    <field name="stakeholder_financial_severity_score" widget="stakeholder_score_selection"/>
+                                    <field name="is_stakeholder_financial_score_manually_edited"/>
+                                    <button name="action_apply_stakeholder_financial_score" type="object" string="Apply Survey Average" class="btn-link"/>
+                                    <field name="survey_answer_count" readonly="1"/>
+                                    <field name="survey_answer_done_count" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_metric_impact_severity_view_form">
+        <field name="name">esg.metric.impact.severity.form</field>
+        <field name="model">esg.metric</field><field name="priority">90</field><field name="arch" type="xml">
+            <form string="Impact Severity" create="false" delete="false">
+                <sheet>
+                    <h2>Impact Severity</h2>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="type" readonly="1"/>
+                        <field name="status" readonly="1"/>
+                        <field name="scale_value" widget="stakeholder_score_selection"/>
+                        <field name="scope_value" widget="stakeholder_score_selection"/>
+                        <field name="remediability_value" widget="stakeholder_score_selection"/>
+                        <field name="likelihood_value" widget="stakeholder_score_selection"/>
+                        <field name="impact_severity_score" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_save_impact_scores" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_metric_financial_severity_view_form">
+        <field name="name">esg.metric.financial.severity.form</field>
+        <field name="model">esg.metric</field><field name="priority">90</field><field name="arch" type="xml">
+            <form string="Financial Severity" create="false" delete="false">
+                <sheet>
+                    <h2>Financial Severity</h2>
+                    <group>
+                        <field name="name" readonly="1"/>
+                        <field name="type" readonly="1"/>
+                        <field name="status" readonly="1"/>
+                        <field name="financial_impacts_value" widget="stakeholder_score_selection"/>
+                        <field name="likelihood_value" widget="stakeholder_score_selection"/>
+                        <field name="financial_severity_score" readonly="1"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_save_financial_scores" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_esg_metric">
+        <field name="name">CSRD Metrics</field>
+        <field name="res_model">esg.metric</field><field name="view_mode">list,kanban,form</field>
+    </record>
+</odoo>

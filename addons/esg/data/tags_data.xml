@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="esg.tag" id="esg_tag_climate">
+            <field name="name">Climate</field>
+            <field name="color">4</field>
+        </record>
+        <record model="esg.tag" id="esg_tag_social">
+            <field name="name">Social</field>
+            <field name="color">2</field>
+        </record>
+        <record model="esg.tag" id="esg_tag_governance">
+            <field name="name">Governance</field><field name="color">3</field>
+        </record>
+    </data>
+</odoo>

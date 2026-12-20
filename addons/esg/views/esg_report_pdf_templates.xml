@@ -1,0 +1,85 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="report.paperformat" id="paperformat_esg_landscape">
+        <field name="name">ESG Report A4 Portrait</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">18</field>
+        <field name="margin_bottom">18</field>
+        <field name="margin_left">14</field>
+        <field name="margin_right">14</field>
+        <field name="header_spacing">12</field>
+        <field name="dpi">96</field>
+    </record>
+
+    <record model="ir.actions.report" id="action_report_esg_report">
+        <field name="name">ESG Disclosure Report</field>
+        <field name="model">knowledge.article</field><field name="report_type">qweb-pdf</field>
+        <field name="report_name">esg.esg_report_pdf_template</field>
+        <field name="paperformat_id" ref="paperformat_esg_landscape"/>
+    </record>
+
+    <template id="esg_report_pdf_template">
+        <t t-call="web.basic_layout">
+            <t t-set="company" t-value="company or report.company_id or docs[:1].company_id"/>
+            <div class="page o_esg_pdf_cover" style="font-family: Arial, Helvetica, sans-serif; color: #1F2937;">
+                <div style="text-align: center; padding-top: 120px;">
+                    <img t-if="company_logo_uri" t-att-src="company_logo_uri" style="max-height: 90px; max-width: 220px;" alt="Company logo"/>
+                    <h1 style="font-size: 30pt; margin: 30px 0 10px 0; color: #714B67;" t-out="report.title"/>
+                    <h2 style="font-size: 15pt; font-weight: normal; color: #4B5563;" t-out="report_data.get('report_type_label')"/>
+                    <p style="font-size: 12pt; margin-top: 30px;">Prepared by <strong t-out="report_data.get('company_name')"/></p>
+                    <p style="font-size: 11pt;" t-out="report_data.get('fiscal_period')"/>
+                    <p style="font-size: 10pt; color: #6B7280;" t-if="report_data.get('nace_code')">
+                        NACE: <t t-out="report_data.get('nace_code')"/> - <t t-out="report_data.get('nace_name')"/>
+                    </p>
+                    <p style="font-size: 10pt; color: #6B7280;" t-if="report_data.get('base_year')">Base year: <t t-out="report_data.get('base_year')"/></p>
+                    <p style="font-size: 10pt; color: #6B7280;" t-if="report_data.get('responsible_users')">Responsibles: <t t-out="report_data.get('responsible_users')"/></p>
+                    <p style="font-size: 9pt; color: #9CA3AF; margin-top: 40px;">Generated on <t t-out="generated_date"/></p>
+                </div>
+            </div>
+
+            <div class="page" style="page-break-before: always; font-family: Arial, Helvetica, sans-serif; color: #1F2937;">
+                <h2 style="color: #714B67;">Table of Contents</h2>
+                <ol style="line-height: 1.8;">
+                    <t t-foreach="toc_sections" t-as="toc">
+                        <li t-out="toc.get('name')"/>
+                    </t>
+                </ol>
+            </div>
+
+            <t t-foreach="sections" t-as="section">
+                <div class="page" style="page-break-before: always; font-family: Arial, Helvetica, sans-serif; color: #1F2937;">
+                    <t t-out="section.get('body')"/>
+                </div>
+            </t>
+
+            <div class="page" t-if="embedded_images" style="page-break-before: always;">
+                <h2 style="color: #714B67;">Embedded Visuals</h2>
+                <t t-foreach="embedded_images" t-as="image">
+                    <div style="margin-bottom: 16px;">
+                        <img t-att-src="image.get('data_uri')" style="max-width: 100%; max-height: 420px;" t-att-alt="image.get('name')"/>
+                    </div>
+                </t>
+            </div>
+
+            <div class="page" t-if="embedded_pdfs" style="page-break-before: always;">
+                <h2 style="color: #714B67;">Embedded PDF Documents</h2>
+                <ul>
+                    <t t-foreach="embedded_pdfs" t-as="pdf">
+                        <li t-out="pdf.get('name')"/>
+                    </t>
+                </ul>
+            </div>
+
+            <div class="footer" style="border-top: 1px solid #D1D5DB; padding-top: 4px; font-size: 8pt; color: #6B7280;">
+                <table style="width: 100%;">
+                    <tr>
+                        <td><t t-out="report_data.get('company_name')"/> - <t t-out="report.title"/></td>
+                        <td style="text-align: right;">Page <span class="page"/> / <span class="topage"/></td>
+                    </tr>
+                </table>
+            </div>
+        </t>
+    </template>
+</odoo>

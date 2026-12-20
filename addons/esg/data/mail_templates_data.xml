@@ -1,0 +1,20 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="mail.template" id="esg_metric_survey_mail_template">
+        <field name="name">ESG: Stakeholder Review Invitation</field>
+        <field name="model_id" ref="survey.model_survey_user_input"/>
+        <field name="subject">Stakeholder review for our sustainability metrics</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="email_to">{{ object.email or object.partner_id.email }}</field>
+        <field name="body_html" type="html">
+            <div>
+                <p>Hello <t t-out="object.partner_id.name or 'Stakeholder'"/>,</p>
+                <p>You are invited to review our sustainability topics and rate their severity on a one-to-five scale.</p>
+                <p><a t-att-href="object.get_start_url()">Open the stakeholder review survey</a></p>
+                <p>Thank you for contributing to our reporting process.</p>
+            </div>
+        </field>
+        <field name="auto_delete" eval="True"/>
+    </record>
+</odoo>

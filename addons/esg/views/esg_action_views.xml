@@ -1,0 +1,112 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="esg_action_view_list">
+        <field name="name">esg.action.list</field><field name="model">esg.action</field><field name="arch" type="xml">
+            <list string="ESG Actions">
+                <field name="name"/>
+                <field name="metric_id"/>
+                <field name="esrs_id" optional="show"/><field name="measure_type"/>
+                <field name="baseline_value"/>
+                <field name="current_value"/>
+                <field name="target_value"/>
+                <field name="is_reached" widget="boolean"/>
+                <field name="responsible_user_id" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="esg_action_view_pivot">
+        <field name="name">esg.action.pivot</field><field name="model">esg.action</field><field name="arch" type="xml">
+            <pivot string="ESG Actions" sample="1">
+                <field name="metric_id" type="row"/>
+                <field name="is_reached" type="col"/>
+                <field name="current_value" type="measure"/></pivot>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="esg_action_view_search">
+        <field name="name">esg.action.search</field><field name="model">esg.action</field><field name="arch" type="xml">
+            <search string="Search Actions">
+                <field name="name"/>
+                <field name="metric_id"/>
+                <field name="tag_ids"/>
+                <field name="responsible_user_id"/>
+                <filter name="reached" string="Reached" domain="[('is_reached', '=', True)]"/>
+                <filter name="not_reached" string="Not Reached" domain="[('has_target', '=', True), ('is_reached', '=', False)]"/>
+                <filter name="no_target" string="No Target" domain="[('has_target', '=', False)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group>
+                    <filter name="group_metric" string="Metric" context="{'group_by': 'metric_id'}"/>
+                    <filter name="group_responsible" string="Responsible" context="{'group_by': 'responsible_user_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="esg_action_view_form">
+        <field name="name">esg.action.form</field><field name="model">esg.action</field><field name="arch" type="xml">
+            <form string="ESG Action">
+                <header>
+                    <field name="is_reached" widget="boolean_toggle"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_esg_metric" type="object" class="oe_stat_button" icon="flag" invisible="not metric_id">
+                            <span class="o_stat_text">Metric</span></button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Action name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="metric_id"/>
+                            <field name="esrs_id" readonly="1"/>
+                            <field name="tag_ids" widget="many2many_tags"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="responsible_user_id" widget="many2one_avatar_user"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="measure_type"/>
+                            <field name="uom_id" invisible="measure_type != 'physically'"/>
+                            <field name="currency_id" invisible="measure_type != 'monetary'"/>
+                            <field name="current_value" readonly="1"/>
+                            <field name="current_value_date" readonly="1"/>
+                            <field name="has_target" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Baseline and Target">
+                        <group>
+                            <field name="baseline_value"/>
+                            <field name="baseline_start_date"/>
+                            <field name="baseline_end_date"/>
+                        </group>
+                        <group>
+                            <field name="target_value"/>
+                            <field name="target_start_date"/>
+                            <field name="target_end_date"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description"/>
+                        </page>
+                        <page string="Value History" name="history">
+                            <field name="value_history_ids"><list editable="bottom">
+                                    <field name="date"/>
+                                    <field name="value"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_esg_action">
+        <field name="name">Actions</field>
+        <field name="res_model">esg.action</field><field name="view_mode">list,pivot,form</field>
+    </record>
+</odoo>

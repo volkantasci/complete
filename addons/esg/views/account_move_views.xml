@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_move_form_esg" model="ir.ui.view">
+        <field name="name">account.move.form.esg</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <field name="esg_show_emissions_button" invisible="1"/>
+                <field name="esg_emissions_value" invisible="1"/>
+                <button name="action_view_move_emissions" type="object" class="oe_stat_button" icon="eco" groups="esg.esg_group_user" invisible="not esg_show_emissions_button">
+                    <div class="o_stat_info">
+                        <span class="o_stat_value"><field name="esg_emissions_value"/> kgCO2e</span>
+                        <span class="o_stat_text">Carbon Emissions</span>
+                    </div>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

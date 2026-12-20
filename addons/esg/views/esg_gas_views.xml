@@ -1,0 +1,37 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="esg_gas_view_list">
+        <field name="name">esg.gas.list</field><field name="model">esg.gas</field><field name="arch" type="xml">
+            <list string="Greenhouse Gases" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="global_warming_potential"/><field name="is_mandatory_gas"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="esg_gas_view_form">
+        <field name="name">esg.gas.form</field><field name="model">esg.gas</field><field name="arch" type="xml">
+            <form string="Greenhouse Gas">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category"/>
+                        </group>
+                        <group>
+                            <field name="global_warming_potential"/><field name="sequence"/>
+                            <field name="is_mandatory_gas"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_esg_gas">
+        <field name="name">Gases</field><field name="res_model">esg.gas</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>
