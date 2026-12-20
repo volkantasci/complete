@@ -104,14 +104,15 @@ class AccountMoveLineEsg(models.Model):
             )
 
     def _assign_factors_to_move_lines(self, replace_previous_factors=False):
-        eligible = self.filtered(
+        lines = self.sudo()
+        eligible = lines.filtered(
             lambda line: (
                 line.account_id
                 and line.account_id.account_type in ESG_VALID_ACCOUNT_TYPES
                 and line.display_type not in ("line_section", "line_subsection", "line_note")
             )
         )
-        Rule = self.env["esg.assignation.line"]
+        Rule = lines.env["esg.assignation.line"]
         for line in eligible:
             if line.esg_emission_factor_id and not replace_previous_factors:
                 continue

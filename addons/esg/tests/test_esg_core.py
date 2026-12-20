@@ -434,3 +434,48 @@ class TestEsgCore(EsgCaseBase):
         self.assertEqual(action["name"], "Audit Emissions")
         self.assertIn(("esg_emission_factor_id", "=", direct_factor.id), action["domain"])
         self.assertIn(("scope", "=", "direct"), action["domain"])
+
+    def test_05_non_esg_accountant_can_post_invoice_with_assignation_rule(self):
+        account = self.co_env["account.account"].create(
+            {
+                "name": "ESG Plain Accountant Expense",
+                "code": "699904",
+                "account_type": "expense",
+                "company_ids": [Command.set([self.company.id])],
+            }
+        )
+        product = self._product("Plain Accountant Power")
+        factor = self._factor(
+            "Plain Accountant Factor", "esg.esg_emission_source_indirect_1", 1.0
+        )
+        self.co_env["esg.assignation.line"].create(
+            {"esg_emission_factor_id": factor.id, "account_id": account.id}
+        )
+        accountant = self._make_user(
+            "esg_plain_accountant",
+            ["base.group_user", "account.group_account_invoice"],
+        )
+        move = self.co_env["account.move"].create(
+            {
+                "move_type": "in_invoice",
+                "partner_id": self.vendor.id,
+                "invoice_date": date(2026, 6, 15),
+                "date": date(2026, 6, 15),
+                "currency_id": self.usd.id,
+                "invoice_line_ids": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "name": product.name,
+                            "quantity": 10,
+                            "price_unit": 2.0,
+                            "account_id": account.id,
+                            "tax_ids": [Command.clear()],
+                        }
+                    )
+                ],
+            }
+        )
+        move.with_user(accountant).with_company(self.company).action_post()
+        self.assertEqual(move.state, "posted")
+        self.assertEqual(move.invoice_line_ids[0].esg_emission_factor_id, factor)
