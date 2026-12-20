@@ -16,7 +16,7 @@
                                 <div class="d-flex align-items-center gap-2 mt-2 text-muted">
                                     <span>Fiscal Period:</span>
                                     <field name="esg_fiscal_year_date_from" readonly="1"/>
-                                    <span>-&gt;</span>
+                                    <span class="flex-shrink-0 text-nowrap">-&gt;</span>
                                     <field name="esg_fiscal_year_date_to" readonly="1"/>
                                 </div>
                             </div>

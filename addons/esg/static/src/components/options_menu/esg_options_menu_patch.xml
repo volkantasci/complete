@@ -3,7 +3,7 @@
 <templates xml:space="preserve">
     <t t-inherit="knowledge.OptionsMenu" t-inherit-mode="extension">
         <xpath expr="//DropdownItem[contains(@onSelected, 'onDownloadPdf')]" position="after">
-            <DropdownItem t-if="this.data.inherited_esg_report_id and this.data.inherited_esg_report_id.length" onSelected="() => this.downloadEsgReport()">
+            <DropdownItem t-if="this.data.inherited_esg_report_id and this.data.inherited_esg_report_id.count" onSelected="() => this.downloadEsgReport()">
                 <i class="oi me-2" data-icon="picture_as_pdf"/>
                 Download ESG Report
             </DropdownItem>

@@ -3,7 +3,7 @@
 <odoo>
     <record model="ir.ui.view" id="esg_report_view_kanban">
         <field name="name">esg.report.kanban</field><field name="model">esg.report</field><field name="arch" type="xml">
-            <kanban string="ESG Reports" class="o_esg_report_kanban">
+            <kanban string="ESG Reports" class="o_esg_report_kanban" action="action_open_knowledge_report_article" type="object">
                 <field name="title"/>
                 <field name="report_type"/>
                 <field name="start_date"/>

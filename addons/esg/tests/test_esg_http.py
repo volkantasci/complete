@@ -69,6 +69,18 @@ class TestEsgHttp(HttpCase):
         self.assertIn("collect_emissions_box", result)
         self.assertIn("carbon_analytics_box", result)
         self.assertIn("actions_box", result)
+        collect_chart = result["collect_emissions_box"]["chart"]
+        analytics_chart = result["carbon_analytics_box"]["chart"]
+        self.assertEqual(collect_chart["type"], "bar")
+        self.assertIsInstance(collect_chart["data"], dict)
+        self.assertIn("labels", collect_chart["data"])
+        self.assertIn("datasets", collect_chart["data"])
+        self.assertIsInstance(collect_chart["options"], dict)
+        self.assertEqual(analytics_chart["type"], "line")
+        self.assertIsInstance(analytics_chart["data"], dict)
+        self.assertIn("labels", analytics_chart["data"])
+        self.assertIn("datasets", analytics_chart["data"])
+        self.assertIsInstance(analytics_chart["options"], dict)
         self.authenticate("esg_http_plain", "esg-http-pass")
         forbidden = self.url_open(f"/esg/article/{article.id}/esg_report")
         self.assertEqual(forbidden.status_code, 403)

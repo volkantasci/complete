@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <templates xml:space="preserve">
     <t t-inherit="account_reports.AccountReportAction" t-inherit-mode="extension">
-        <xpath expr="//div[hasclass('o_ar_filter_bar')]" position="inside">
+        <xpath expr="//div[hasclass('o_ar_dropdown') and .//button[@data-filter='date']]" position="after">
             <div class="o_ar_dropdown" t-if="this.state.options.carbon_report_gases and this.state.options.carbon_report_gases.length">
                 <button type="button" class="o_ar_chip" data-filter="carbon_gas" t-on-click.stop="() => this.toggleMenu('carbon_gas')">
                     <i class="oi" data-icon="eco"/>

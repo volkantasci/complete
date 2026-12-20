@@ -1,11 +1,17 @@
 // Copyright 2026 Complete contributors
 // SPDX-License-Identifier: AGPL-3.0-only
 import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
+import { cookie } from "@web/core/browser/cookie";
+import { getCustomColor } from "@web/core/colors/colors";
 import { _t } from "@web/core/l10n/translation";
 import { rpc } from "@web/core/network/rpc";
 import { registry } from "@web/core/registry";
 import { useChart } from "@web/core/utils/chart_hook";
 import { useService } from "@web/core/utils/hooks";
+
+const colorScheme = cookie.get("color_scheme");
+const chartLabelColor = getCustomColor(colorScheme, "#111827", "#E4E4E5");
+const chartGridColor = getCustomColor(colorScheme, "rgba(0, 0, 0, 0.1)", "rgba(255, 255, 255, 0.15)");
 
 export const EsgGraphDashboard = class extends Component {
     static template = "esg." + "GraphDashboard";
@@ -14,7 +20,41 @@ export const EsgGraphDashboard = class extends Component {
     });
 
     setup() {
-        this.chart = useChart(() => this.props.chartConfig);
+        this.chart = useChart(() => this.chartConfig);
+    }
+
+    get chartConfig() {
+        const config = this.props.chartConfig || {};
+        const data = config.data || {};
+        const rawOptions = config.options || {};
+        const scales = rawOptions.scales || {};
+        const axisOptions = (axisName) => {
+            const axis = scales[axisName] || {};
+            return {
+                ...axis,
+                ticks: { ...(axis.ticks || {}), color: chartLabelColor },
+                grid: { ...(axis.grid || {}), color: chartGridColor },
+            };
+        };
+        const legend = rawOptions.plugins?.legend || {};
+        return {
+            ...config,
+            data: { ...data, labels: data.labels || [], datasets: data.datasets || [] },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                ...rawOptions,
+                plugins: {
+                    ...(rawOptions.plugins || {}),
+                    legend: {
+                        ...legend,
+                        labels: { ...(legend.labels || {}), color: chartLabelColor },
+                    },
+                },
+                scales: { ...scales, x: axisOptions("x"), y: axisOptions("y") },
+            },
+        };
     }
 }
 
@@ -32,7 +72,7 @@ export const EsgCarbonFootprintBox = class extends Component {
     }
 
     get chartConfig() {
-        return this.box.chart || { type: "bar", labels: [], datasets: [] };
+        return this.box.chart || { type: "bar", data: { labels: [], datasets: [] }, options: {} };
     }
 }
 
@@ -49,7 +89,7 @@ export const EsgCarbonAnalyticsBox = class extends Component {
     }
 
     get chartConfig() {
-        return this.box.chart || { type: "line", labels: [], datasets: [] };
+        return this.box.chart || { type: "line", data: { labels: [], datasets: [] }, options: {} };
     }
 
     get deltaSix() {
