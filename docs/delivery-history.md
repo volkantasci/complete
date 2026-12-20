@@ -6,14 +6,14 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 
 ---
 
-## Current Baseline (`main` @ `1abcee1c` + Wave D8 `036`)
+## Current Baseline (`main` @ `0115a715` + Wave D9 `037`)
 
 | Metric | Value |
 |---|---|
-| **Total Co-Installed Modules** | **`294`** (`182` `addons/` + `109` `oca/` + `3` `upstream/`) |
-| **Provenance Records** | **`182 / 182`** (`100%` verified by `tools/check_provenance.py`) |
-| **Track A-UX Verified Slices** | **`37 / 37` PASS** |
-| **Cumulative Acceptance Scenarios** | **`676 / 676` PASS** |
+| **Total Co-Installed Modules** | **`298`** (`186` `addons/` + `109` `oca/` + `3` `upstream/`) |
+| **Provenance Records** | **`186 / 186`** (`100%` verified by `tools/check_provenance.py`) |
+| **Track A-UX Verified Slices** | **`38 / 38` PASS** |
+| **Cumulative Acceptance Scenarios** | **`690 / 690` PASS** |
 | **GitHub Actions CI** | **`6 / 6` GREEN** (`checks`, `erp-modules`, `web-shell`, `gantt-core`, `gantt-attendance`, `gantt-holidays`) |
 
 ---
@@ -36,7 +36,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 
 ---
 
-## Track A-UX Visual & UX Parity Waves (`37 / 37` Slices PASS)
+## Track A-UX Visual & UX Parity Waves (`38 / 38` Slices PASS)
 
 ### Waves A, B & C (`003`–`023` — `21/21` Slices, `344/344` Scenarios)
 
@@ -59,7 +59,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 | `028b` | **E3b** — Stock Barcode Bridges | `stock_barcode_{fleet,mrp,mrp_subcontracting,product_expiry,quality_control,quality_mrp}` (6 — **Wave E3 100%**) | **16/16** scenarios, **24/24** screens PASS |
 | `029` | **E4** — Sign, Approvals & HR Bridges | `approvals_purchase*`, `hr_sign`, `hr_recruitment_sign`, `whatsapp_sign`, `documents_hr_sign`, `hr_appraisal_{skills,survey}`, `base_automation_hr` (9) | **17/17** scenarios, **26/26** screens PASS |
 
-### Wave D — Core Enterprise Engines & Applications (`D1`–`D8` — `8/8` Slices, `179/179` Scenarios)
+### Wave D — Core Enterprise Engines & Applications (`D1`–`D9` — `9/9` Slices, `193/193` Scenarios)
 
 | Slice | Wave | Modules | Verification |
 |---|---|---|---|
@@ -71,6 +71,7 @@ For forward priorities, see the [Roadmap](roadmap.md). For clean-room methodolog
 | `034` | **D6** — MRP MPS, Costing & Stock Enterprise | `mrp_mps`, `mrp_account_enterprise`, `mrp_subcontracting_enterprise`, `mrp_subcontracting_account_enterprise`, `mrp_workorder_hr_account`, `stock_enterprise` (6; full OCA coexistence) | **16/16** scenarios, **23/23** screens PASS |
 | `035` | **D7** — POS Displays, Notifications & Customer Settle Due | `pos_enterprise`, `pos_restaurant_preparation_display`, `pos_order_tracking_display`, `pos_self_order_preparation_display`, `pos_online_payment_self_order_preparation_display`, `pos_enterprise_sms_whatsapp`, `pos_settle_due` (7; Kitchen Display, Customer Order Tracking, kiosk paper alerts, SMS/WhatsApp, Settle Due; full `pos_hr_mobile`/`pos_config_logo`/`web_mobile` coexistence) | **13/13** scenarios, **22/22** screens PASS |
 | `036` | **D8** — HR Referral, Recruitment Reports & Partner Commission | `hr_recruitment_reports`, `hr_referral`, `partner_commission` (3; full HR Recruitment + OCA commission coexistence) | **13/13** scenarios, **23/23** screens PASS |
+| `037` | **D9** — Equity & ESG | `equity`, `esg`, `esg_hr`, `esg_hr_fleet` (4; Equity/ESG apps + auto-install HR/Fleet bridges, full `account_reports`/`knowledge`/`survey`/`hr`/`fleet`/`hr_payroll` coexistence) | **14/14** scenarios, **23/23** screens PASS |
 
 ---
 
