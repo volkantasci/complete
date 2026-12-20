@@ -19,5 +19,5 @@ dates:
   implemented: "2026-12-20"
   verified: "2026-12-20"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D9 037-wave-d9-equity-esg Q1 4 COMPATIBILITY_NAMES, Q2 esg direct knowledge/account_reports deps + self-contained PDF export, Q3 offline ESG catalogs, Q4 clean-room SVG/templates, Step 7 merge/push sign-off)"
+  - "owner: APPROVED (2026-12-20 UTC; Q1 4 COMPATIBILITY_NAMES, Q2 esg direct knowledge/account_reports deps + self-contained PDF export with accountant_knowledge deferred, Q3 offline ESG catalogs, Q4 clean-room SVG/templates, Step 7 merge & push approved)"
   - "verifier: PASS (4a0ee20c-b820-4a6e-81a6-99e02e60ada8 @ complete-specs 19f638c, 2026-12-20; 14/14 scenarios, 23/23 screens, 4/4 overlap PASS)"
