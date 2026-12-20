@@ -19,5 +19,5 @@ dates:
   implemented: "2026-12-19"
   verified: "2026-12-19"
 approvals:
-  - "owner: PENDING (Track A-UX Visual & UX Parity protocol approved 2026-11-30; awaiting Wave D8 036-wave-d8-hr-referral-reports Q1 3 COMPATIBILITY_NAMES, Q2 partner_commission direct deps + self-contained cleanup, Q3 5 OCA commission modules untouched, Q4 clean-room SVG art, Step 7 merge & push)"
+  - "owner: APPROVED (2026-12-20 UTC; Q1 3 COMPATIBILITY_NAMES, Q2 partner_commission direct deps + self-contained cleanup, Q3 5 OCA commission modules untouched, Q4 clean-room SVG art, Step 7 merge & push approved)"
   - "verifier: PASS (2e1a2ee5-0483-4595-b45a-e2fc2d96be36 @ complete-specs a1d7b55, 2026-12-19; 13/13 scenarios, 23/23 screens, 3/3 overlap PASS)"
