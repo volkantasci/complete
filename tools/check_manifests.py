@@ -175,6 +175,10 @@ COMPATIBILITY_NAMES = frozenset({
     "hr_recruitment_reports",  # slice 036-wave-d8-hr-referral-reports
     "hr_referral",  # slice 036-wave-d8-hr-referral-reports
     "partner_commission",  # slice 036-wave-d8-hr-referral-reports
+    "equity",  # slice 037-wave-d9-equity-esg
+    "esg",  # slice 037-wave-d9-equity-esg
+    "esg_hr",  # slice 037-wave-d9-equity-esg
+    "esg_hr_fleet",  # slice 037-wave-d9-equity-esg
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
