@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="decimal.precision" id="esg_decimal_precision_carbon_emissions">
+            <field name="name">Carbon Emissions</field><field name="digits">8</field></record>
+        <record model="esg.emission.factor" id="esg_zero_emission_factor">
+            <field name="name">Zero Emission Factor</field>
+            <field name="code">zero</field>
+            <field ref="esg_emission_source_neutral" name="source_id"/>
+            <field name="compute_method">physically</field><field name="esg_emissions_value" eval="0.0"/>
+            <field name="esg_uncertainty_value" eval="0.0"/>
+        </record>
+    </data>
+</odoo>

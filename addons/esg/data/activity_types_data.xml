@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="esg.activity.type" id="esg_activity_type_energy">
+            <field name="name">Energy</field>
+        </record>
+        <record model="esg.activity.type" id="esg_activity_type_transport">
+            <field name="name">Transport</field>
+        </record>
+        <record model="esg.activity.type" id="esg_activity_type_materials">
+            <field name="name">Materials</field></record>
+        <record model="esg.activity.type" id="esg_activity_type_services">
+            <field name="name">Services</field>
+        </record>
+    </data>
+</odoo>

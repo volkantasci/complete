@@ -1,0 +1,38 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="esg.EsgDateRange">
+        <span class="o_esg_daterange">
+            <t t-out="this.startDate"/>
+            <t t-if="this.hasRange"> -&gt; <t t-out="this.endDate"/></t>
+        </span>
+    </t>
+
+    <t t-name="esg.EsgListDateRange">
+        <span class="o_esg_daterange o_esg_list_daterange">
+            <t t-out="this.startDate"/>
+            <t t-if="this.hasRange"> -&gt; <t t-out="this.endDate"/></t>
+        </span>
+    </t>
+
+    <t t-name="esg.ReportTypeSelection">
+        <span class="o_esg_report_type"><t t-out="this.label"/></span>
+    </t>
+
+    <t t-name="esg.StakeholderScoreSelection">
+        <span class="o_esg_score_value d-inline-flex align-items-center gap-2">
+            <span class="o_esg_score_selector" role="radiogroup">
+                <t t-foreach="this.choices" t-as="choice" t-key="choice">
+                    <button type="button" t-attf-class="#{this.isActive(choice) ? 'is-active' : ''}" t-att-disabled="this.props.readonly ? 'disabled' : undefined" t-on-click="() => this.selectScore(choice)">
+                        <i class="oi" t-att-data-icon="this.isActive(choice) ? 'star' : 'star_border'"/>
+                    </button>
+                </t>
+            </span>
+            <span t-if="this.value" t-out="this.value"/>
+        </span>
+    </t>
+
+    <t t-name="esg.EsgValue">
+        <span class="o_esg_value_cell" t-out="this.value"/>
+    </t>
+</templates>

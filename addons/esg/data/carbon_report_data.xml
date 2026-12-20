@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="account.report" id="carbon_report">
+        <field name="name">Carbon Footprint</field><field name="sequence">50</field>
+        <field ref="model_esg_carbon_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_date_range" eval="True"/>
+        <field name="default_opening_date_filter">this_year</field><field name="filter_show_draft" eval="False"/><field name="filter_unfold_all" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_hide_0_lines">optional</field><field name="filter_journals" eval="False"/>
+        <field name="filter_account_type" eval="False"/>
+        <field name="filter_partner" eval="False"/>
+    </record>
+
+    <record model="ir.actions.client" id="action_esg_carbon_footprint">
+        <field name="name">Carbon Footprint</field><field name="tag">account_report</field><field name="path">carbon-footprint</field>
+        <field name="context" eval="{'report_id': ref('esg.carbon_report')}"/></record>
+</odoo>

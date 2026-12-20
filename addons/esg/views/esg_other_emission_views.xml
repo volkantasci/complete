@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="other_emission_form_view">
+        <field name="name">esg.other.emission.form</field>
+        <field name="model">esg.other.emission</field><field name="arch" type="xml">
+            <form string="Other Emission">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="esg_emission_factor_id"/><field name="company_id" groups="base.group_multi_company"/>
+                            <field name="quantity"/>
+                            <field name="compute_method" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="date_end"/>
+                            <field name="uom_id" invisible="compute_method != 'physically'"/>
+                            <field name="currency_id" invisible="compute_method != 'monetary'"/>
+                            <field name="esg_emissions_value" readonly="1"/>
+                            <field name="esg_uncertainty_absolute_value" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Add details about the emission source or period..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="other_emission_view_list">
+        <field name="name">esg.other.emission.list</field>
+        <field name="model">esg.other.emission</field><field name="arch" type="xml">
+            <list string="Other Emissions">
+                <field name="date"/>
+                <field name="date_end"/>
+                <field name="name"/>
+                <field name="esg_emission_factor_id"/><field name="quantity"/>
+                <field name="esg_emissions_value"/><field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_esg_other_emission">
+        <field name="name">Other Emissions</field>
+        <field name="res_model">esg.other.emission</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

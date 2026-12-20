@@ -1,0 +1,39 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.client" id="action_esg_dashboard">
+        <field name="name">ESG Dashboard</field>
+        <field name="tag">esg_dashboard</field>
+        <field name="path">esg</field></record>
+
+    <menuitem id="menu_esg_root" name="ESG" sequence="63" web_icon="esg,static/description/icon.svg" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_dashboard" name="Dashboard" parent="menu_esg_root" action="action_esg_dashboard" sequence="10" groups="esg.esg_group_user"/>
+
+    <menuitem id="menu_esg_collect" name="Collect" parent="menu_esg_root" sequence="20" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_carbon_emissions" name="Carbon Emissions" parent="menu_esg_collect" sequence="10" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_emitted_emission" name="Emitted Emissions" parent="menu_esg_carbon_emissions" action="action_esg_emitted_emission" sequence="10" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_offset_emission" name="Offset Emissions" parent="menu_esg_carbon_emissions" action="action_esg_offset_emission" sequence="20" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_esg" name="ESG" parent="menu_esg_collect" sequence="20" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_metric" name="Metrics" parent="menu_esg_esg" action="action_esg_metric" sequence="10" groups="esg.group_esg_csrd_reporting"/>
+
+    <menuitem id="menu_esg_measure" name="Measure" parent="menu_esg_root" sequence="30" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_environment" name="Environment" parent="menu_esg_measure" sequence="10" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_carbon_analytics" name="Carbon Analytics" parent="menu_esg_environment" action="action_esg_carbon_analytics" sequence="10" groups="esg.esg_group_user"/>
+    <menuitem id="menu_esg_carbon_footprint" name="Carbon Footprint" parent="menu_esg_environment" action="action_esg_carbon_footprint" sequence="20" groups="esg.esg_group_user"/>
+
+    <menuitem id="menu_esg_report" name="Report" parent="menu_esg_root" sequence="35" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_report_vsme" name="VSME Report" parent="menu_esg_report" action="action_esg_report_vsme" sequence="10" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_report_csrd" name="CSRD Report" parent="menu_esg_report" action="action_esg_report_csrd" sequence="20" groups="esg.group_esg_csrd_reporting"/>
+
+    <menuitem id="menu_esg_act" name="Act" parent="menu_esg_root" sequence="40" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_action" name="Actions" parent="menu_esg_act" action="action_esg_action" sequence="10" groups="esg.esg_group_manager"/>
+
+    <menuitem id="menu_esg_configuration" name="Configuration" parent="menu_esg_root" sequence="50" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_settings" name="Settings" parent="menu_esg_configuration" action="action_esg_settings" sequence="10" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_config_carbon" name="Carbon Emissions" parent="menu_esg_configuration" sequence="20" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_emission_factor" name="Emission Factors" parent="menu_esg_config_carbon" action="action_esg_emission_factor" sequence="30" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_emission_source" name="Emission Sources" parent="menu_esg_config_carbon" action="action_esg_emission_source" sequence="40" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_assignation_line" name="Assignation Rules" parent="menu_esg_config_carbon" action="action_esg_assignation_line" sequence="45" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_gas" name="Gases" parent="menu_esg_config_carbon" action="action_esg_gas" sequence="50" groups="esg.esg_group_manager"/>
+    <menuitem id="menu_esg_database" name="Databases" parent="menu_esg_config_carbon" action="action_esg_database" sequence="60" groups="esg.esg_group_manager"/>
+</odoo>

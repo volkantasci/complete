@@ -1,0 +1,148 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="emitted_emission_from_account_form_view">
+        <field name="name">esg.carbon.emission.report.form</field>
+        <field name="model">esg.carbon.emission.report</field><field name="arch" type="xml">
+            <form string="Emission" create="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="esg_emission_factor_id"/><field name="source_id" readonly="1"/>
+                            <field name="scope" readonly="1"/>
+                            <field name="move_id" readonly="1"/><field name="account_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="product_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date"/>
+                            <field name="date_end"/>
+                            <field name="quantity"/>
+                            <field name="price_subtotal"/>
+                            <field name="esg_emissions_value" readonly="1"/>
+                            <field name="esg_uncertainty_absolute_value" readonly="1"/>
+                            <field name="esg_uncertainty_value" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="compute_method" readonly="1"/>
+                            <field name="uom_id" readonly="1" invisible="compute_method != 'physically'"/>
+                            <field name="currency_id" readonly="1" invisible="compute_method != 'monetary'"/>
+                        </group>
+                    </group>
+                    <field name="note" readonly="1"/></sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_carbon_emission_report_view_list">
+        <field name="name">esg.carbon.emission.report.list</field>
+        <field name="model">esg.carbon.emission.report</field><field name="arch" type="xml">
+            <list string="Carbon Emissions" editable="bottom">
+                <field name="date" widget="esg_list_daterange" options="{'end_field': 'date_end'}"/>
+                <field name="date_end" column_invisible="True"/>
+                <field name="move_id" optional="show"/>
+                <field name="name"/>
+                <field name="partner_id" optional="show"/>
+                <field name="price_subtotal" optional="show"/>
+                <field name="quantity" sum="Total quantity"/>
+                <field name="esg_emission_factor_id"/><field name="esg_emissions_value" readonly="1"/>
+                <field name="esg_uncertainty_absolute_value" readonly="1"/>
+                <field name="source_id" optional="hide"/>
+                <field name="scope" optional="show"/>
+                <field name="account_id" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_carbon_emission_report_view_kanban">
+        <field name="name">esg.carbon.emission.report.kanban</field>
+        <field name="model">esg.carbon.emission.report</field><field name="arch" type="xml">
+            <kanban string="Carbon Emissions" class="o_esg_emission_kanban">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="date_end"/>
+                <field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="source_id"/>
+                <field name="scope"/>
+                <field name="esg_emission_factor_id"/><field name="esg_emissions_value"/><templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div class="fw-bold text-truncate"><field name="name"/></div>
+                            <span class="badge text-bg-secondary"><field name="scope"/></span>
+                        </div>
+                        <div class="text-muted small"><field name="date"/></div>
+                        <div class="text-muted small"><field name="partner_id"/></div>
+                        <div class="mt-2"><field name="esg_emission_factor_id"/></div>
+                        <footer class="d-flex justify-content-between align-items-center pt-2">
+                            <span class="fw-semibold"><field name="esg_emissions_value"/> kgCO2e</span>
+                            <span class="text-muted small"><field name="move_id"/></span>
+                        </footer>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_carbon_emission_report_view_search">
+        <field name="name">esg.carbon.emission.report.search</field>
+        <field name="model">esg.carbon.emission.report</field><field name="arch" type="xml">
+            <search string="Search Carbon Emissions">
+                <field name="name"/>
+                <field name="esg_emission_factor_id"/><field name="move_id"/>
+                <field name="partner_id"/>
+                <field name="product_id"/>
+                <field name="source_id"/>
+                <field name="account_id"/>
+                <filter name="emitted" string="Emitted" domain="['|', ('esg_emissions_value', '&gt;=', 0), ('esg_emission_factor_id', '=', False)]"/>
+                <filter name="offset" string="Offset" domain="[('esg_emissions_value', '&lt;', 0)]"/>
+                <filter name="unassigned" string="Unassigned" domain="[('esg_emission_factor_id', '=', False)]"/>
+                <separator/>
+                <filter name="scope_direct" string="Scope 1" domain="[('scope', '=', 'direct')]"/>
+                <filter name="scope_indirect" string="Scope 2" domain="[('scope', '=', 'indirect')]"/>
+                <filter name="scope_other" string="Scope 3" domain="[('scope', '=', 'indirect_others')]"/>
+                <group>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'scope'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source_id'}"/>
+                    <filter name="group_factor" string="Factor" context="{'group_by': 'esg_emission_factor_id'}"/>
+                    <filter name="group_date" string="Date" context="{'group_by': 'date'}"/>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_carbon_emission_graph_view">
+        <field name="name">esg.carbon.emission.report.graph</field>
+        <field name="model">esg.carbon.emission.report</field><field name="arch" type="xml">
+            <graph string="Carbon Analytics" js_class="esg_carbon_emission_graph" type="bar" sample="1">
+                <field name="scope"/>
+                <field name="esg_emissions_value_t" type="measure"/></graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="esg_carbon_emission_pivot_view">
+        <field name="name">esg.carbon.emission.report.pivot</field>
+        <field name="model">esg.carbon.emission.report</field><field name="arch" type="xml">
+            <pivot string="Carbon Analytics" js_class="esg_carbon_emission_pivot" sample="1">
+                <field name="scope" type="row"/><field name="esg_emission_factor_id" type="row"/><field name="esg_emissions_value_t" type="measure"/></pivot>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_esg_emitted_emission">
+        <field name="name">Emitted Emissions</field><field name="res_model">esg.carbon.emission.report</field><field name="view_mode">list,kanban,graph,pivot,form</field>
+        <field name="domain">['|', ('esg_emissions_value', '&gt;=', 0), ('esg_emission_factor_id', '=', False)]</field>
+        <field name="context">{'search_default_emitted': 1}</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_esg_offset_emission">
+        <field name="name">Offset Emissions</field><field name="res_model">esg.carbon.emission.report</field><field name="view_mode">list,kanban,graph,pivot,form</field>
+        <field name="domain">[('esg_emissions_value', '&lt;', 0)]</field>
+        <field name="context">{'search_default_offset': 1}</field>
+    </record>
+    <record model="ir.actions.act_window" id="action_esg_carbon_analytics">
+        <field name="name">Carbon Analytics</field><field name="res_model">esg.carbon.emission.report</field><field name="view_mode">graph,pivot,list,form</field>
+        <field name="view_id" ref="esg_carbon_emission_graph_view"/>
+    </record>
+</odoo>

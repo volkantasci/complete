@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="uom.uom" id="product_uom_j">
+            <field name="name">J</field>
+            <field name="relative_factor" eval="1.0"/>
+        </record>
+        <record model="uom.uom" id="product_uom_kj">
+            <field name="name">kJ</field>
+            <field name="relative_factor" eval="1000.0"/><field name="relative_uom_id" ref="product_uom_j"/></record>
+        <record model="uom.uom" id="product_uom_mj">
+            <field name="name">MJ</field>
+            <field name="relative_factor" eval="1000000.0"/>
+            <field name="relative_uom_id" ref="product_uom_j"/></record>
+        <record model="uom.uom" id="product_uom_gj">
+            <field name="name">GJ</field>
+            <field name="relative_factor" eval="1000000000.0"/>
+            <field name="relative_uom_id" ref="product_uom_j"/></record>
+        <record model="uom.uom" id="product_uom_toe">
+            <field name="name">toe</field><field name="relative_factor" eval="41868000000.0"/>
+            <field name="relative_uom_id" ref="product_uom_j"/></record>
+        <record id="uom.product_uom_kwh" model="uom.uom">
+            <field name="relative_factor" eval="3600000.0"/>
+            <field name="relative_uom_id" ref="product_uom_j"/></record>
+    </data>
+</odoo>

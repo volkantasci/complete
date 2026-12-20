@@ -1,0 +1,15 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="esg.database" id="esg_database_ademe">
+            <field name="name">ADEME</field><field name="url">https://www.ademe.fr/</field><field name="last_update">2025-01-01</field>
+            <field name="latest_version">2025-01-01</field>
+        </record>
+        <record model="esg.database" id="esg_database_ipcc">
+            <field name="name">IPCC</field><field name="url">https://www.ipcc.ch/</field>
+            <field name="last_update">2025-01-01</field>
+            <field name="latest_version">2025-01-01</field>
+        </record>
+    </data>
+</odoo>

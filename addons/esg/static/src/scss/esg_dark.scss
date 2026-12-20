@@ -1,0 +1,30 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_esg_dashboard_root {
+    background: #1b1d22;
+}
+
+.o_esg_onboarding,
+.o_esg_card {
+    background: #24262e;
+    border-color: #3b3e4a;
+    color: #f1f3f5;
+}
+
+.o_esg_card_title,
+.o_esg_kpi_value,
+.o_esg_onboarding_step h4 {
+    color: #38b2ac;
+}
+
+.o_esg_onboarding_step p,
+.o_esg_kpi_label {
+    color: #adb5bd;
+}
+
+.o_esg_download_dialog {
+    background: #24262e;
+    border-color: #3b3e4a;
+    color: #f1f3f5;
+}

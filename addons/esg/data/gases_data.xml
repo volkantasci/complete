@@ -1,0 +1,185 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="esg.gas" id="esg_gas_co2">
+            <field name="code">co2</field><field name="name">Carbon Dioxide</field>
+            <field name="global_warming_potential">1</field><field name="category">co2</field><field name="sequence">10</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_ch4">
+            <field name="code">ch4</field><field name="name">Methane</field>
+            <field name="global_warming_potential">28</field><field name="category">ch4</field><field name="sequence">20</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_ch4f">
+            <field name="code">ch4f</field><field name="name">Fossil Methane</field>
+            <field name="global_warming_potential">28</field><field name="category">ch4</field><field name="sequence">30</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_ch4b">
+            <field name="code">ch4b</field><field name="name">Biogenic Methane</field>
+            <field name="global_warming_potential">27</field>
+            <field name="category">ch4</field><field name="sequence">40</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_n2o">
+            <field name="code">n2o</field><field name="name">Nitrous Oxide</field>
+            <field name="global_warming_potential">265</field><field name="category">n2o</field><field name="sequence">50</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_sf6">
+            <field name="code">sf6</field><field name="name">Sulphur Hexafluoride</field>
+            <field name="global_warming_potential">23500</field><field name="category">sf6</field><field name="sequence">60</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_nf3">
+            <field name="code">nf3</field>
+            <field name="name">Nitrogen Trifluoride</field><field name="global_warming_potential">16100</field><field name="category">nf3</field><field name="sequence">70</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_23">
+            <field name="code">hfc-23</field>
+            <field name="name">HFC-23</field><field name="global_warming_potential">14600</field>
+            <field name="category">hfc</field><field name="sequence">80</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_32">
+            <field name="code">hfc-32</field>
+            <field name="name">HFC-32</field><field name="global_warming_potential">675</field>
+            <field name="category">hfc</field><field name="sequence">90</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_41">
+            <field name="code">hfc-41</field>
+            <field name="name">HFC-41</field><field name="global_warming_potential">92</field>
+            <field name="category">hfc</field><field name="sequence">100</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_123">
+            <field name="code">hfc-123</field>
+            <field name="name">HFC-123</field>
+            <field name="global_warming_potential">77</field>
+            <field name="category">hfc</field><field name="sequence">110</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_124">
+            <field name="code">hfc-124</field>
+            <field name="name">HFC-124</field>
+            <field name="global_warming_potential">609</field>
+            <field name="category">hfc</field><field name="sequence">120</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_125">
+            <field name="code">hfc-125</field>
+            <field name="name">HFC-125</field><field name="global_warming_potential">3500</field>
+            <field name="category">hfc</field><field name="sequence">130</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_134a">
+            <field name="code">hfc-134a</field>
+            <field name="name">HFC-134a</field><field name="global_warming_potential">1430</field>
+            <field name="category">hfc</field><field name="sequence">140</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_142b">
+            <field name="code">hfc-142b</field>
+            <field name="name">HFC-142b</field>
+            <field name="global_warming_potential">2310</field>
+            <field name="category">hfc</field><field name="sequence">150</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_143a">
+            <field name="code">hfc-143a</field>
+            <field name="name">HFC-143a</field><field name="global_warming_potential">4470</field>
+            <field name="category">hfc</field><field name="sequence">160</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_152a">
+            <field name="code">hfc-152a</field>
+            <field name="name">HFC-152a</field><field name="global_warming_potential">124</field>
+            <field name="category">hfc</field><field name="sequence">170</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_227ea">
+            <field name="code">hfc-227ea</field>
+            <field name="name">HFC-227ea</field><field name="global_warming_potential">3220</field>
+            <field name="category">hfc</field><field name="sequence">180</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_236fa">
+            <field name="code">hfc-236fa</field>
+            <field name="name">HFC-236fa</field>
+            <field name="global_warming_potential">9810</field>
+            <field name="category">hfc</field><field name="sequence">190</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_245fa">
+            <field name="code">hfc-245fa</field>
+            <field name="name">HFC-245fa</field>
+            <field name="global_warming_potential">1030</field>
+            <field name="category">hfc</field><field name="sequence">200</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_365mfc">
+            <field name="code">hfc-365mfc</field>
+            <field name="name">HFC-365mfc</field>
+            <field name="global_warming_potential">794</field>
+            <field name="category">hfc</field><field name="sequence">210</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfc_4310mee">
+            <field name="code">hfc-4310mee</field>
+            <field name="name">HFC-4310mee</field>
+            <field name="global_warming_potential">1620</field>
+            <field name="category">hfc</field><field name="sequence">220</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_pfc_14">
+            <field name="code">pfc-14</field>
+            <field name="name">Perfluoromethane</field>
+            <field name="global_warming_potential">7380</field>
+            <field name="category">pfc</field><field name="sequence">230</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_pfc_116">
+            <field name="code">pfc-116</field>
+            <field name="name">Perfluoroethane</field>
+            <field name="global_warming_potential">12200</field><field name="category">pfc</field><field name="sequence">240</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_pfc_218">
+            <field name="code">pfc-218</field>
+            <field name="name">Perfluoropropane</field>
+            <field name="global_warming_potential">8830</field>
+            <field name="category">pfc</field><field name="sequence">250</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_pfc_3_1_10">
+            <field name="code">pfc-3-1-10</field>
+            <field name="name">Perfluorobutane</field>
+            <field name="global_warming_potential">9300</field>
+            <field name="category">pfc</field><field name="sequence">260</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_pfc_4_1_12">
+            <field name="code">pfc-4-1-12</field>
+            <field name="name">Perfluoropentane</field>
+            <field name="global_warming_potential">8550</field>
+            <field name="category">pfc</field><field name="sequence">270</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_pfc_5_1_12">
+            <field name="code">pfc-5-1-12</field>
+            <field name="name">Perfluorohexane</field>
+            <field name="global_warming_potential">7910</field><field name="category">pfc</field><field name="sequence">280</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_pfc_6_1_14">
+            <field name="code">pfc-6-1-14</field>
+            <field name="name">Perfluoroheptane</field>
+            <field name="global_warming_potential">7820</field>
+            <field name="category">pfc</field><field name="sequence">290</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfo_1234yf">
+            <field name="code">hfo-1234yf</field>
+            <field name="name">HFO-1234yf</field>
+            <field name="global_warming_potential">4</field><field name="category">other</field><field name="sequence">300</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_hfo_1234ze">
+            <field name="code">hfo-1234ze</field>
+            <field name="name">HFO-1234ze</field>
+            <field name="global_warming_potential">7</field>
+            <field name="category">other</field><field name="sequence">310</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_chcl3">
+            <field name="code">chcl3</field>
+            <field name="name">Chloroform</field>
+            <field name="global_warming_potential">31</field>
+            <field name="category">other</field><field name="sequence">320</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_ccl4">
+            <field name="code">ccl4</field>
+            <field name="name">Carbon Tetrachloride</field>
+            <field name="global_warming_potential">1730</field>
+            <field name="category">other</field><field name="sequence">330</field>
+        </record>
+        <record model="esg.gas" id="esg_gas_n2o_other">
+            <field name="code">n2o-other</field>
+            <field name="name">Nitrous Oxide (other sources)</field>
+            <field name="global_warming_potential">265</field><field name="category">other</field><field name="sequence">340</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,59 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="esg_database_view_kanban">
+        <field name="name">esg.database.kanban</field><field name="model">esg.database</field><field name="arch" type="xml">
+            <kanban string="Emission Factor Databases" class="o_esg_database_kanban">
+                <field name="name"/>
+                <field name="kanban_text"/>
+                <field name="color"/>
+                <field name="url"/>
+                <field name="last_update"/>
+                <field name="latest_version"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex align-items-center gap-2 mb-2"><i class="oi oi-lg" data-icon="database"/>
+                            <div class="fw-bold fs-5"><field name="name"/></div>
+                        </div>
+                        <div class="text-muted small"><field name="kanban_text"/></div>
+                        <div class="text-muted small mt-1"><field name="latest_version"/></div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="esg_database_view_list">
+        <field name="name">esg.database.list</field>
+        <field name="model">esg.database</field><field name="arch" type="xml">
+            <list string="Emission Factor Databases">
+                <field name="name"/>
+                <field name="url"/>
+                <field name="last_update"/>
+                <field name="latest_version"/>
+                <field name="kanban_text"/>
+            </list>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="esg_database_view_form">
+        <field name="name">esg.database.form</field><field name="model">esg.database</field><field name="arch" type="xml">
+            <form string="Emission Factor Database">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="url"/>
+                        </group>
+                        <group>
+                            <field name="last_update"/>
+                            <field name="latest_version"/>
+                            <field name="image" widget="image"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="action_esg_database">
+        <field name="name">Databases</field><field name="res_model">esg.database</field><field name="view_mode">kanban,list,form</field>
+    </record>
+</odoo>

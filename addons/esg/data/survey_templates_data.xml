@@ -1,0 +1,22 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="survey.survey" id="esg_metric_survey_template">
+            <field name="title">CSRD Stakeholder Review</field>
+            <field name="survey_type">custom</field>
+            <field name="access_mode">token</field>
+            <field name="users_login_required" eval="False"/>
+            <field name="users_can_go_back" eval="True"/>
+            <field name="is_attempts_limited" eval="True"/>
+            <field name="attempts_limit">1</field>
+            <field name="is_time_limited" eval="False"/>
+            <field name="scoring_type">no_scoring</field>
+            <field name="certification" eval="False"/>
+            <field name="questions_layout">one_page</field>
+            <field name="description" type="html">
+                <p>Share your assessment of the selected sustainability topics on a one-to-five scale. Your answers help the reporting team calibrate its double materiality assessment.</p>
+            </field>
+        </record>
+    </data>
+</odoo>

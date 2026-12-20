@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="module_category_esg" model="ir.module.category">
+        <field name="name">ESG</field>
+        <field name="sequence">64</field>
+    </record>
+
+    <record model="res.groups.privilege" id="res_groups_privilege_esg"><field name="name">ESG</field>
+        <field name="category_id" ref="module_category_esg"/>
+        <field name="sequence">10</field>
+    </record>
+
+    <record model="res.groups" id="esg_group_user">
+        <field name="name">User</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_esg"/><field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <record model="res.groups" id="esg_group_manager">
+        <field name="name">Administrator</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_esg"/><field name="implied_ids" eval="[(4, ref('esg_group_user')), (4, ref('account.group_account_invoice'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record model="res.groups" id="group_esg_csrd_reporting">
+        <field name="name">CSRD Reporting</field>
+        <field name="sequence">30</field>
+        <field name="comment">Unlock CSRD metrics, reports, and Double Materiality disclosure tools.</field>
+    </record>
+
+</odoo>

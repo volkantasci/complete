@@ -1,0 +1,223 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_esg_dashboard_root {
+    background: #f8f9fa;
+    min-height: 100%;
+    padding: 20px 24px 32px 24px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.o_esg_onboarding {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+}
+
+.o_esg_onboarding_steps {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.o_esg_onboarding_step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.o_esg_onboarding_step img {
+    width: 88px;
+    height: 54px;
+    flex: 0 0 auto;
+}
+
+.o_esg_onboarding_step h4 {
+    margin: 0 0 2px 0;
+    font-size: 13px;
+    color: #017e84;
+}
+
+.o_esg_onboarding_step p {
+    margin: 0;
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.o_esg_dashboard_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.o_esg_card {
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 18px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.o_esg_card_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.o_esg_card_title {
+    color: #017e84;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0;
+}
+
+.o_esg_card_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.o_esg_chart_wrap {
+    position: relative;
+    width: 100%;
+    min-height: 190px;
+}
+
+.o_esg_chart_wrap canvas {
+    max-width: 100%;
+}
+
+.o_esg_kpi_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 12px;
+}
+
+.o_esg_kpi {
+    display: flex;
+    flex-direction: column;
+    min-width: 64px;
+}
+
+.o_esg_kpi_value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #017e84;
+}
+
+.o_esg_kpi_label {
+    font-size: 11px;
+    color: #6b7280;
+}
+
+.o_esg_delta_positive {
+    color: #d9534f;
+    font-weight: 600;
+}
+
+.o_esg_delta_negative {
+    color: #198754;
+    font-weight: 600;
+}
+
+.o_esg_report_kanban .o_esg_report_card {
+    border-left: 5px solid #017e84;
+}
+
+.o_esg_report_kanban .o_kanban_record {
+    min-width: 260px;
+}
+
+.o_esg_metric_kanban .o_kanban_record {
+    min-width: 260px;
+}
+
+.o_esg_emission_kanban .o_kanban_record {
+    min-width: 260px;
+}
+
+.o_esg_score_selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.o_esg_score_selector button {
+    border: 0;
+    background: transparent;
+    padding: 0 2px;
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.o_esg_score_selector button.is-active {
+    color: #f0ad4e;
+}
+
+.o_esg_score_selector button:disabled {
+    cursor: default;
+}
+
+.o_esg_value_cell {
+    font-variant-numeric: tabular-nums;
+}
+
+.o_esg_download_dialog {
+    max-width: 520px;
+    margin: 48px auto;
+    background: #ffffff;
+    border: 1px solid #dee2e6;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.o_esg_download_backdrop {
+    min-height: 100%;
+    background: rgba(17, 24, 39, 0.35);
+    padding: 1px;
+}
+
+.o_esg_database_kanban .o_kanban_record {
+    min-width: 220px;
+}
+
+@media (max-width: 1023px) {
+    .o_esg_dashboard_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .o_esg_dashboard_root {
+        padding: 12px;
+    }
+
+    .o_esg_onboarding {
+        display: none;
+    }
+
+    .o_esg_dashboard_grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o_esg_card {
+        width: 100%;
+    }
+}

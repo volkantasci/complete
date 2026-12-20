@@ -1,0 +1,234 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="knowledge.article.template.category" id="esg_template_category">
+            <field name="name">ESG Reporting</field><field name="sequence">60</field>
+        </record>
+
+        <record model="knowledge.article" id="esg_vsme_report_template">
+            <field name="name">VSME Disclosure Report</field>
+            <field name="template_name">VSME Disclosure Report</field>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_category_id" ref="esg_template_category"/>
+            <field name="template_description">Structured voluntary sustainability disclosure with original placeholders for company, financial, and emissions data.</field>
+            <field name="template_sequence">10</field><field name="template_body" type="html"><h1>VSME Sustainability Disclosure</h1>
+                <p>This sustainability statement was prepared by {{ company_name }} for the reporting period {{ fiscal_period }}.</p>
+                <p>Reporting dates: {{ report_start_date }} to {{ report_end_date }}. Base year: {{ base_year }}.</p>
+                <h2>Organisation Profile</h2>
+                <p>Registered office: {{ company_street }}, {{ company_city }}, {{ company_country }}. VAT identifier: {{ company_vat }}.</p>
+                <p>NACE activity: {{ nace_code }} - {{ nace_name }}. Report prepared by {{ responsible_users }}.</p>
+                <h2>Key Financial and Environmental Indicators</h2>
+                <p>Net turnover: {{ net_turnover }} {{ company_currency }}. Balance sheet total: {{ balance_sheet_total }} {{ company_currency }}.</p>
+                <p>Invoices paid on time: {{ payment_terms_on_time_percentage }}. Average payment days: {{ average_payment_days }}.</p>
+                <p>Total greenhouse gas emissions: {{ ghg_total }}. Greenhouse gas intensity: {{ ghg_intensity }}.</p>
+                <h2>Principal Markets</h2>
+                <p>{{ top_5_market_regions }}</p>
+                <h2>Sustainability Actions</h2>
+                <p>{{ esg_actions_table }}</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_vsme_section_general">
+            <field name="name">General Information</field>
+            <field name="template_name">General Information</field>
+            <field name="parent_id" ref="esg_vsme_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">10</field><field name="template_body" type="html"><h2>General Information</h2>
+                <p>Legal entity: {{ company_name }}. Country: {{ company_country }}. Registration: {{ company_registry }}.</p>
+                <p>Contact: {{ company_email }} - {{ company_phone }}. Website: {{ company_website }}.</p>
+                <p>Reporting period: {{ period_start }} to {{ period_end }}. Report type: {{ report_type_label }}.</p>
+                <p>Responsible team: {{ responsible_users }}.</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_vsme_section_environment">
+            <field name="name">Environmental Performance</field>
+            <field name="template_name">Environmental Performance</field>
+            <field name="parent_id" ref="esg_vsme_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">20</field><field name="template_body" type="html"><h2>Environmental Performance</h2>
+                <p>Our greenhouse gas inventory is measured in tonnes of carbon dioxide equivalent and split by scope where available.</p>
+                <p>Scope 1: {{ ghg_scope_1 }}. Scope 2: {{ ghg_scope_2 }}. Scope 3: {{ ghg_scope_3 }}.</p>
+                <p>Total emissions: {{ ghg_total }}. Intensity: {{ ghg_intensity }}.</p>
+                <p>The organisation reviews energy, travel, procurement, and waste impacts regularly and records progress through sustainability actions.</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_vsme_section_social">
+            <field name="name">Social Performance</field>
+            <field name="template_name">Social Performance</field>
+            <field name="parent_id" ref="esg_vsme_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">30</field><field name="template_body" type="html"><h2>Social Performance</h2>
+                <p>Workforce headcount: {{ headcount }}. Overall gender pay gap: {{ pay_gap }}.</p>
+                <p>{{ workforce_table }}</p>
+                <p>{{ pay_gap_table }}</p>
+                <p>{{ management_gender_table }}</p>
+                <p>Employee relations, health and safety, and fair remuneration are reviewed together with the management team.</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_vsme_section_governance">
+            <field name="name">Governance</field><field name="template_name">Governance</field><field name="parent_id" ref="esg_vsme_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">40</field><field name="template_body" type="html"><h2>Governance</h2>
+                <p>The organisation maintains clear responsibilities for sustainability oversight, ethics, and stakeholder dialogue.</p>
+                <p>{{ csrd_actions_table }}</p>
+                <p>Targets are monitored through the action tracker and updated when circumstances change.</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_vsme_annex_comprehensive">
+            <field name="name">Comprehensive Annex</field>
+            <field name="template_name">Comprehensive Annex</field>
+            <field name="parent_id" ref="esg_vsme_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="False"/>
+            <field name="template_sequence">60</field><field name="template_body" type="html"><h2>Comprehensive Annex</h2>
+                <p>This annex expands the basic disclosure with additional policy and performance detail for {{ company_name }}.</p>
+                <p>Reporting period {{ fiscal_period }}; balance sheet total {{ balance_sheet_total }} {{ company_currency }}.</p>
+                <p>Emission breakdown: {{ ghg_scope_1 }}, {{ ghg_scope_2 }}, and {{ ghg_scope_3 }}. Total {{ ghg_total }}.</p>
+                <p>Further information can be requested from {{ responsible_users }} or {{ company_email }}.</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_vsme_annex_workforce">
+            <field name="name">Workforce Annex</field>
+            <field name="template_name">Workforce Annex</field>
+            <field name="parent_id" ref="esg_vsme_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="False"/>
+            <field name="template_sequence">70</field><field name="template_body" type="html"><h2>Workforce Annex</h2>
+                <p>Additional workforce indicators support the social section of the report.</p>
+                <p>{{ workforce_table }}</p>
+                <p>{{ contract_type_table }}</p>
+                <p>{{ country_table }}</p>
+                <p>{{ department_table }}</p>
+                <p>{{ management_gender_table }}</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_csrd_report_template">
+            <field name="name">CSRD Sustainability Statement</field>
+            <field name="template_name">CSRD Sustainability Statement</field>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_category_id" ref="esg_template_category"/>
+            <field name="template_description">Corporate Sustainability Reporting Directive statement structure with double materiality sections and dynamic placeholders.</field>
+            <field name="template_sequence">20</field><field name="template_body" type="html"><h1>CSRD Sustainability Statement</h1>
+                <p>{{ company_name }} - {{ fiscal_period }}</p>
+                <p>Report: {{ report_title }} ({{ report_type_label }}). Base year: {{ base_year }}.</p>
+                <p>Total greenhouse gas emissions: {{ ghg_total }}. Intensity: {{ ghg_intensity }}.</p>
+                <p>{{ csrd_actions_table }}</p>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_csrd_section_general">
+            <field name="name">General Disclosures</field>
+            <field name="template_name">General Disclosures</field>
+            <field name="parent_id" ref="esg_csrd_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">10</field><field name="template_body" type="html"><h2>General Disclosures</h2>
+                <p>Legal entity: {{ company_name }}. Reporting period: {{ report_start_date }} to {{ report_end_date }}.</p>
+                <p>NACE activity: {{ nace_code }} - {{ nace_name }}. Responsible team: {{ responsible_users }}.</p>
+                <p>Financial context: net turnover {{ net_turnover }} {{ company_currency }}; balance sheet total {{ balance_sheet_total }} {{ company_currency }}.</p>
+                <p>Payment practices: {{ payment_terms_on_time_percentage }} on time; average {{ average_payment_days }} days.</p>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="GENERAL">
+                    <h3>Basis of Preparation</h3>
+                    <p>This statement follows the double materiality principle and covers impacts, risks, and opportunities across environmental, social, and governance topics.</p>
+                </div>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_csrd_section_environment">
+            <field name="name">Environment</field>
+            <field name="template_name">Environment</field>
+            <field name="parent_id" ref="esg_csrd_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">20</field><field name="template_body" type="html"><h2>Environment</h2>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="E1">
+                    <h3>E1 Climate Change</h3>
+                    <p>Total greenhouse gas emissions: {{ ghg_total }}. Intensity: {{ ghg_intensity }}.</p>
+                    <p>Scope 1: {{ ghg_scope_1 }}. Scope 2: {{ ghg_scope_2 }}. Scope 3: {{ ghg_scope_3 }}.</p>
+                </div>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="E2">
+                    <h3>E2 Pollution</h3>
+                    <p>Describe significant air, water, and soil pollution impacts and related prevention measures.</p>
+                </div>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="E3">
+                    <h3>E3 Water and Marine Resources</h3>
+                    <p>Describe water consumption, withdrawals, and discharges in water-stressed areas.</p>
+                </div>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="E4">
+                    <h3>E4 Biodiversity and Ecosystems</h3>
+                    <p>Describe biodiversity impact drivers, sensitive areas, and restoration activities.</p>
+                </div>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="E5">
+                    <h3>E5 Resource Use and Circular Economy</h3>
+                    <p>Describe resource inflows and outflows, waste treatment, and circular design practices.</p>
+                </div>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_csrd_section_social">
+            <field name="name">Social</field>
+            <field name="template_name">Social</field>
+            <field name="parent_id" ref="esg_csrd_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">30</field><field name="template_body" type="html"><h2>Social</h2>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="S1">
+                    <h3>S1 Own Workforce</h3>
+                    <p>Headcount: {{ headcount }}. Gender pay gap: {{ pay_gap }}.</p>
+                    <p>{{ workforce_table }}</p>
+                    <p>{{ pay_gap_table }}</p>
+                </div>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="S2">
+                    <h3>S2 Workers in the Value Chain</h3>
+                    <p>Describe supplier engagement, audits, and grievance mechanisms for value chain workers.</p>
+                </div>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="S3">
+                    <h3>S3 Affected Communities</h3>
+                    <p>Describe community engagement, local employment, and impacts on affected communities.</p>
+                </div>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="S4">
+                    <h3>S4 Consumers and End-users</h3>
+                    <p>Describe product safety, privacy, accessibility, and responsible marketing practices.</p>
+                </div>
+            </field>
+        </record>
+
+        <record model="knowledge.article" id="esg_csrd_section_governance">
+            <field name="name">Governance</field><field name="template_name">Governance</field><field name="parent_id" ref="esg_csrd_report_template"/>
+            <field name="is_template" eval="True"/>
+            <field name="is_esg_report_template" eval="True"/>
+            <field name="template_child_default_create" eval="True"/>
+            <field name="template_sequence">40</field><field name="template_body" type="html"><h2>Governance</h2>
+                <div data-embedded="foldableSection" data-embedded-props='{"isOpen":true}' data-esg-section="G1">
+                    <h3>G1 Business Conduct</h3>
+                    <p>Describe policies for business conduct, anti-corruption, whistleblowing, and supplier payment practices.</p>
+                    <p>{{ csrd_actions_table }}</p>
+                </div>
+                <h3>Sustainability Actions</h3>
+                <p>{{ esg_actions_table }}</p>
+            </field>
+        </record>
+    </data>
+</odoo>

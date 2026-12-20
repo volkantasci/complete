@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="knowledge_article_view_form_esg" model="ir.ui.view">
+        <field name="name">knowledge.article.form.esg</field>
+        <field name="model">knowledge.article</field><field name="inherit_id" ref="knowledge.knowledge_article_view_form"/><field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <field name="inherited_esg_report_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

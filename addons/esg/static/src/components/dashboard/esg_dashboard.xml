@@ -1,0 +1,122 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="esg.GraphDashboard"><div class="o_esg_chart_wrap">
+            <canvas t-ref="this.chart.ref"/>
+        </div>
+    </t>
+
+    <t t-name="esg.CarbonFootprintBox"><div class="o_esg_card o_esg_collect_card">
+            <div class="o_esg_card_header">
+                <h3 class="o_esg_card_title">Collect Emissions</h3>
+                <span class="text-muted small" t-out="this.box.year"/>
+            </div>
+            <div class="o_esg_card_actions">
+                <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.props.onNew()">New</button>
+                <button type="button" class="btn btn-secondary btn-sm" t-on-click="() => this.props.onDefine()">
+                    Emissions to define
+                    <span class="badge text-bg-light ms-1" t-out="this.box.emissions_to_define || 0"/>
+                </button>
+            </div>
+            <EsgGraphDashboard chartConfig="this.chartConfig"/>
+        </div>
+    </t>
+
+    <t t-name="esg.CarbonAnalyticsBox"><div class="o_esg_card o_esg_analytics_card">
+            <div class="o_esg_card_header">
+                <h3 class="o_esg_card_title">Carbon Analytics</h3>
+            </div>
+            <div class="o_esg_card_actions">
+                <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.props.onOpenFootprint()">Carbon Footprint</button>
+            </div>
+            <div class="d-flex flex-wrap gap-4 mb-2 small">
+                <div>
+                    <span class="text-muted">Last 6 Months </span>
+                    <span t-attf-class="#{this.deltaSixClass()}" t-out="this.deltaSix"/>
+                </div>
+                <div>
+                    <span class="text-muted">Last Year </span>
+                    <span t-out="this.deltaYear"/>
+                </div>
+            </div>
+            <EsgGraphDashboard chartConfig="this.chartConfig"/>
+        </div>
+    </t>
+
+    <t t-name="esg.ActionBox">
+        <div class="o_esg_card o_esg_action_card">
+            <div class="o_esg_card_header">
+                <h3 class="o_esg_card_title">Actions</h3>
+            </div>
+            <div class="o_esg_card_actions" t-if="this.props.isManager">
+                <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.props.onCreate()">Create Action</button>
+            </div>
+            <div class="o_esg_kpi_row">
+                <div class="o_esg_kpi">
+                    <span class="o_esg_kpi_value" t-out="this.box.reached || 0"/>
+                    <span class="o_esg_kpi_label">Reached</span>
+                </div>
+                <div class="o_esg_kpi">
+                    <span class="o_esg_kpi_value" t-out="this.box.not_reached || 0"/>
+                    <span class="o_esg_kpi_label">Not Reached</span>
+                </div>
+                <div class="o_esg_kpi">
+                    <span class="o_esg_kpi_value" t-out="this.box.no_target || 0"/>
+                    <span class="o_esg_kpi_label">No Target Set</span>
+                </div>
+                <div class="o_esg_kpi">
+                    <span class="o_esg_kpi_value" t-out="this.box.total || 0"/>
+                    <span class="o_esg_kpi_label">Total</span>
+                </div>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="esg.Dashboard">
+        <div class="o_esg_dashboard_root">
+            <div t-if="this.state.loading" class="text-center py-5">
+                <span class="text-muted">Loading ESG analytics...</span>
+            </div>
+            <div t-elif="this.state.error" class="alert alert-danger">
+                <span t-out="this.state.error"/>
+            </div>
+            <t t-else="">
+                <div class="o_esg_onboarding" t-if="this.state.showOnboarding">
+                    <div class="o_esg_onboarding_steps">
+                        <div class="o_esg_onboarding_step">
+                            <img src="/esg/static/src/img/onboarding_collect.svg" alt="Collect illustration"/>
+                            <div>
+                                <h4>1. Collect</h4>
+                                <p>Capture emissions from bills, assets, and manual sources.</p>
+                            </div>
+                        </div>
+                        <i class="oi" data-icon="arrow_forward"/>
+                        <div class="o_esg_onboarding_step">
+                            <img src="/esg/static/src/img/onboarding_measure.svg" alt="Measure illustration"/>
+                            <div>
+                                <h4>2. Measure</h4>
+                                <p>Analyse scope totals, gases, and footprint trends.</p>
+                            </div>
+                        </div>
+                        <i class="oi" data-icon="arrow_forward"/>
+                        <div class="o_esg_onboarding_step">
+                            <img src="/esg/static/src/img/onboarding_act.svg" alt="Act illustration"/>
+                            <div>
+                                <h4>3. Act</h4>
+                                <p>Set targets, track actions, and publish disclosures.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-link text-muted" title="Dismiss" aria-label="Dismiss" t-on-click="() => this.dismissOnboarding()">
+                        <i class="oi" data-icon="close"/>
+                    </button>
+                </div>
+                <div class="o_esg_dashboard_grid">
+                    <EsgCarbonFootprintBox data="this.state.data" onNew="() => this.openNewOtherEmission()" onDefine="() => this.openEmissionsToDefine()"/>
+                    <EsgCarbonAnalyticsBox data="this.state.data" onOpenFootprint="() => this.openCarbonFootprint()"/>
+                    <EsgActionBox data="this.state.data" onCreate="() => this.createAction()" isManager="Boolean(this.state.data.is_manager)"/>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>
