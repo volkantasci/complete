@@ -1,0 +1,66 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo> <record id="equity_ubo_form_mail_activity" model="mail.activity.type">
+        <field name="name">Upload UBO Form</field>
+        <field name="summary">Beneficial ownership disclosure</field>
+        <field name="sequence">60</field>
+        <field name="res_model">res.partner</field>
+        <field name="category">upload_file</field> <field name="delay_count">7</field> <field name="delay_unit">days</field>
+        <field name="icon">upload_file</field>
+    </record>
+<record id="equity_shareholder_email_template" model="mail.template"> <field name="name">Equity Shareholder Invitation</field> <field name="model_id" ref="equity.model_equity_transaction"/>
+        <field name="subject">Equity portal invitation for {{ object.partner_id.name or 'your company' }}</field>
+        <field name="email_from">{{ (user.email_formatted or user.email or '') }}</field>
+        <field name="body_html" type="html">
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #212529; line-height: 1.5;">
+    <p>Hello,</p>
+    <p>The shareholder records of <strong t-out="object.partner_id.name or ''"/> are available in the Equity portal, including holdings, current valuation and transaction history.</p>
+    <p>
+        <a t-att-href="ctx.get('equity_button_url')"
+           style="display: inline-block; padding: 10px 18px; border-radius: 6px; background-color: #714B67; color: #ffffff; text-decoration: none; font-weight: 600;">
+            <t t-out="ctx.get('equity_button_text') or 'Open Equity Portal'"/>
+        </a>
+    </p>
+    <p>If the button is not visible, copy this address into your browser: <t t-out="ctx.get('equity_button_url') or ''"/></p>
+    <p>Regards,<br/><t t-out="object.partner_id.name or ''"/></p>
+</div>
+        </field>
+    </record>
+<record id="equity_ubo_form_email_template" model="mail.template"> <field name="name">Equity UBO Form Request</field>
+        <field name="model_id" ref="base.model_res_partner"/>
+        <field name="subject">Beneficial ownership form for {{ object.name }}</field>
+        <field name="email_from">{{ (user.email_formatted or user.email or '') }}</field>
+        <field name="body_html" type="html">
+<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #212529; line-height: 1.5;">
+    <p>Hello,</p>
+    <p>Please review the beneficial owners of <strong t-out="object.name or ''"/> and submit the disclosure form through the secure Equity portal page.</p>
+    <p>
+        <a t-att-href="ctx.get('equity_button_url')"
+           style="display: inline-block; padding: 10px 18px; border-radius: 6px; background-color: #714B67; color: #ffffff; text-decoration: none; font-weight: 600;">
+            <t t-out="ctx.get('equity_button_text') or 'Open UBO Form'"/>
+        </a>
+    </p>
+    <p>If the button is not visible, copy this address into your browser: <t t-out="ctx.get('equity_button_url') or ''"/></p>
+    <p>Regards,<br/><t t-out="object.name or ''"/></p>
+</div>
+        </field>
+    </record>
+
+    <template id="mail_notification_light" name="Equity Light Notification">
+        <html>
+            <head>
+                <meta charset="utf-8"/>
+            </head>
+            <body style="margin: 0; padding: 0; background-color: #f8f9fa;">
+                <div style="max-width: 640px; margin: 0 auto; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #212529; background-color: #ffffff;">
+                    <t t-out="message.body"/>
+                </div>
+            </body>
+        </html>
+    </template>
+<record id="equity_portal_entry" model="portal.entry"> <field name="name">Equity</field> <field name="url">/my/equity</field>
+        <field name="description">Follow your shareholdings, valuations and equity transactions.</field> <field name="placeholder_count">transaction_count</field>
+        <field name="image" type="bytes" file="equity/static/src/img/portal-equity.svg"/>
+        <field name="sequence">35</field>
+    </record>
+</odoo>

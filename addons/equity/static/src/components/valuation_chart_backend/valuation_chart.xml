@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve"> <t t-name="equity.ValuationChartAction">
+        <div class="o_equity_valuation_action">
+            <div class="o_equity_valuation_header d-flex align-items-center gap-2">
+                <h1 class="h4 mb-0">Valuation</h1>
+                <span t-if="this.state.sample" class="badge rounded-pill o_equity_sample_badge">Sample data</span>
+            </div>
+            <div t-if="this.state.loading" class="o_equity_loading text-center py-5">
+                <span class="spinner-border spinner-border-sm me-2" role="status"/>
+                <span>Loading valuation history...</span>
+            </div>
+            <div t-elif="this.state.error" class="alert alert-danger mt-3" role="alert" t-out="this.state.error"/>
+            <t t-else="">
+                <div class="o_equity_valuation_chart_card mt-3">
+                    <div class="o_equity_valuation_canvas">
+                        <canvas t-ref="this.chart.ref"/>
+                    </div>
+                </div>
+                <div class="o_equity_chart_legend mt-3">
+                    <span t-foreach="this.state.series" t-as="seriesItem" t-key="seriesItem.partner_id || seriesItem.name" class="o_equity_legend_item">
+                        <span class="o_equity_legend_dot" t-att-style="'background-color: ' + this.colorFor(seriesItem_index)"/>
+                        <span t-out="seriesItem.name"/>
+                    </span>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

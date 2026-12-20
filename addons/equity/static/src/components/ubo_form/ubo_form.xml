@@ -1,0 +1,200 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="equity.UboForm">
+        <div class="o_equity_ubo_form">
+            <div class="o_equity_ubo_form_header d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                <h2 class="h5 mb-0">Beneficial Owners</h2>
+                <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.addHolder()">
+                    Add Beneficial Owner
+                </button>
+            </div>
+            <div t-if="!this.state.holders.length" class="alert alert-info" role="status">
+                No beneficial owners are listed yet. Add each owner with their control details and identity documents.
+            </div>
+            <div class="o_equity_holder_list">
+                <div t-foreach="this.state.holders" t-as="holder" t-key="holder._key" class="o_equity_ubo_holder card mb-3">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                            <div>
+                                <div class="fw-semibold fs-6" t-out="holder.name || 'Unnamed holder'"/>
+                                <div class="small text-muted" t-out="this.controlMethodLabel(holder.controlMethod)"/>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-secondary btn-sm" t-on-click="() => this.editHolder(holder, holder_index)">
+                                    Edit
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" t-on-click="() => this.startEndHolder(holder, holder_index)">
+                                    Set End Date
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row g-2 mt-2 small">
+                            <div t-if="holder.controlMethod === 'co_1'" class="col-6 col-md-3">
+                                <div class="text-muted">Ownership</div>
+                                <div class="fw-semibold" t-out="holder.ownership + '%'"/>
+                            </div>
+                            <div t-if="holder.controlMethod === 'co_1'" class="col-6 col-md-3">
+                                <div class="text-muted">Voting Rights</div>
+                                <div class="fw-semibold" t-out="holder.votingRights + '%'"/>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-muted">Control Start</div>
+                                <div class="fw-semibold" t-out="this.formatDate(holder.startDate)"/>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-muted">Control End</div>
+                                <div class="fw-semibold" t-out="this.formatDate(holder.endDate)"/>
+                            </div>
+                            <div t-if="holder.authRepRole &amp;&amp; (holder.controlMethod === 'co_3' || holder.controlMethod === 'ngo_2')" class="col-6 col-md-3">
+                                <div class="text-muted">Role</div>
+                                <div class="fw-semibold" t-out="this.roleLabel(holder.authRepRole)"/>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="text-muted">Documents</div>
+                                <div class="fw-semibold" t-out="(holder.attachments || []).length + ' file(s)'"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="o_equity_ubo_signature card mt-4">
+                <div class="card-body">
+                    <h3 class="h6 mb-3">Representative Signature</h3>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="equity_rep_name">Representative Name</label>
+                            <input id="equity_rep_name" type="text" class="form-control" placeholder="Full name" t-model.proxy="this.state.representativeName"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="equity_rep_position">Representative Position</label>
+                            <input id="equity_rep_position" type="text" class="form-control" placeholder="Position in the company" t-model.proxy="this.state.representativePosition"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div t-if="this.state.error" class="alert alert-danger mt-3" role="alert" t-out="this.state.error"/>
+            <div t-if="this.state.message" class="alert alert-success mt-3" role="status" t-out="this.state.message"/>
+            <div class="d-flex justify-content-end mt-3">
+                <button type="button" class="btn btn-primary" t-att-disabled="this.state.submitting" t-on-click="() => this.submit()">
+                    <t t-if="this.state.submitting">Submitting...</t>
+                    <t t-else="">Submit UBO Form</t>
+                </button>
+            </div>
+            <HolderEditDialog t-if="this.state.editing" t-key="'edit-' + this.state.editingIndex + '-' + (this.state.editing.id || 'new')" holder="this.state.editing" controlMethods="this.props.controlMethods || []" authRepRoles="this.props.authRepRoles || []" onSave="(holder) => this.saveHolder(holder)" onCancel="() => this.cancelEdit()"/>
+            <HolderEndDialog t-if="this.state.ending" t-key="'end-' + this.state.ending.index" holder="this.state.ending.holder" onConfirm="(date) => this.confirmEnd(date)" onCancel="() => this.cancelEnd()"/>
+        </div>
+    </t>
+<t t-name="equity.HolderEditDialog"> <div class="o_equity_modal_backdrop">
+            <div class="o_equity_modal" role="dialog" aria-modal="true" aria-label="Beneficial owner details">
+                <div class="o_equity_modal_header">
+                    <h3 class="h5 mb-0">Beneficial Owner Details</h3>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="() => this.cancel()"/>
+                </div>
+                <div class="o_equity_modal_body">
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_name">Full Name</label>
+                            <input id="ubo_name" type="text" class="form-control" t-model.proxy="this.state.draft.name"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_email">Email</label>
+                            <input id="ubo_email" type="email" class="form-control" t-model.proxy="this.state.draft.email"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_phone">Phone</label>
+                            <input id="ubo_phone" type="text" class="form-control" t-model.proxy="this.state.draft.phone"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_control_method">Control Method</label>
+                            <select id="ubo_control_method" class="form-select" t-model.proxy="this.state.draft.controlMethod">
+                                <option t-foreach="this.props.controlMethods || []" t-as="method" t-key="method.value" t-att-value="method.value" t-out="method.label"/>
+                            </select>
+                        </div>
+                        <div t-if="this.showsPercentages" class="col-6">
+                            <label class="form-label" for="ubo_ownership">Ownership %</label>
+                            <input id="ubo_ownership" type="number" min="0" max="100" step="0.01" class="form-control" t-model.proxy="this.state.draft.ownership"/>
+                        </div>
+                        <div t-if="this.showsPercentages" class="col-6">
+                            <label class="form-label" for="ubo_voting">Voting Rights %</label>
+                            <input id="ubo_voting" type="number" min="0" max="100" step="0.01" class="form-control" t-model.proxy="this.state.draft.votingRights"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_start">Control Start Date</label>
+                            <input id="ubo_start" type="date" class="form-control" t-model.proxy="this.state.draft.startDate"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_end">Control End Date</label>
+                            <input id="ubo_end" type="date" class="form-control" t-model.proxy="this.state.draft.endDate"/>
+                        </div>
+                        <div t-if="this.showsAuthRepRole" class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_role">Authorized Representative Role</label>
+                            <select id="ubo_role" class="form-select" t-model.proxy="this.state.draft.authRepRole">
+                                <option value=""/>
+                                <option t-foreach="this.props.authRepRoles || []" t-as="role" t-key="role.value" t-att-value="role.value" t-out="role.label"/>
+                            </select>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_birth_date">Birth Date</label>
+                            <input id="ubo_birth_date" type="date" class="form-control" t-model.proxy="this.state.draft.birthDate"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_birth_place">Birth Place</label>
+                            <input id="ubo_birth_place" type="text" class="form-control" t-model.proxy="this.state.draft.birthPlace"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_national_id">ID Number</label>
+                            <input id="ubo_national_id" type="text" class="form-control" t-model.proxy="this.state.draft.nationalIdentifier"/>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="ubo_expiration">Document Expiration Date</label>
+                            <input id="ubo_expiration" type="date" class="form-control" t-model.proxy="this.state.draft.expirationDate"/>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check">
+                                <input id="ubo_pep" type="checkbox" class="form-check-input" t-model.proxy="this.state.draft.pep"/>
+                                <label class="form-check-label" for="ubo_pep">Politically exposed person</label>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="ubo_files">Identity Documents</label>
+                            <input id="ubo_files" type="file" class="form-control" multiple="multiple" accept="image/*,application/pdf" t-on-change="(ev) => this.onFilesSelected(ev)"/>
+                            <div t-if="(this.state.draft.attachments || []).length" class="o_equity_attachment_list mt-2">
+                                <div t-foreach="this.state.draft.attachments" t-as="attachment" t-key="attachment.name + '-' + attachment_index" class="o_equity_attachment_row d-flex justify-content-between align-items-center">
+                                    <span class="small" t-out="attachment.name"/>
+                                    <button type="button" class="btn btn-link btn-sm text-danger" t-on-click="() => this.removeAttachment(attachment_index)">Remove</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div t-if="this.state.error" class="alert alert-danger mt-3" role="alert" t-out="this.state.error"/>
+                </div>
+                <div class="o_equity_modal_footer">
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.cancel()">Cancel</button>
+                    <button type="button" class="btn btn-primary" t-on-click="() => this.save()">Save</button>
+                </div>
+            </div>
+        </div>
+    </t>
+<t t-name="equity.HolderEndDialog"> <div class="o_equity_modal_backdrop">
+            <div class="o_equity_modal o_equity_modal_small" role="dialog" aria-modal="true" aria-label="Set control end date">
+                <div class="o_equity_modal_header">
+                    <h3 class="h5 mb-0">Set End Date</h3>
+                    <button type="button" class="btn-close" aria-label="Close" t-on-click="() => this.cancel()"/>
+                </div>
+                <div class="o_equity_modal_body">
+                    <p class="text-muted small mb-3">
+                        Choose the date when <strong t-out="this.props.holder?.name || 'this holder'"/> stopped being a beneficial owner.
+                    </p>
+                    <label class="form-label" for="ubo_end_date">End Date</label>
+                    <input id="ubo_end_date" type="date" class="form-control" t-model.proxy="this.state.date"/>
+                    <div t-if="this.state.error" class="alert alert-danger mt-3" role="alert" t-out="this.state.error"/>
+                </div>
+                <div class="o_equity_modal_footer">
+                    <button type="button" class="btn btn-secondary" t-on-click="() => this.cancel()">Cancel</button>
+                    <button type="button" class="btn btn-primary" t-on-click="() => this.confirm()">Set End Date</button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,53 @@
+# Copyright 2026 Complete contributors
+# SPDX-License-Identifier: AGPL-3.0-only
+{
+    "name": "Equity",
+    "summary": "Shareholder registry, live cap table, valuations, UBO compliance and portals",
+    "version": "20.0.1.0.0",
+    "category": "Accounting/Accounting",
+    "sequence": 61,
+    "author": "Complete contributors",
+    "website": "https://github.com/volkantasci/complete",
+    "license": "AGPL-3",
+    "icon": "/equity/static/description/icon.svg",
+    "depends": [
+        "portal",
+    ],
+    "data": [
+        "security/equity_security.xml",
+        "security/ir.access.csv",
+        "data/equity_data.xml",
+        "report/equity_ubo_report.xml",
+        "wizard/equity_mail_compose_message_views.xml",
+        "views/equity_security_class_views.xml",
+        "views/equity_transaction_views.xml",
+        "views/equity_valuation_views.xml",
+        "views/equity_ubo_views.xml",
+        "views/equity_cap_table_views.xml",
+        "views/res_partner_views.xml",
+        "views/equity_actions.xml",
+        "views/equity_menus.xml",
+        "views/equity_portal_templates.xml",
+    ],
+    "assets": {
+        "web.assets_backend": [
+            "equity/static/src/scss/equity_backend.scss",
+            "equity/static/src/components/cap_table/cap_table.xml",
+            "equity/static/src/components/cap_table/cap_table.js",
+            "equity/static/src/components/valuation_chart_backend/valuation_chart.xml",
+            "equity/static/src/components/valuation_chart_backend/valuation_chart.js",
+            "equity/static/src/fields/attachment_number.xml",
+            "equity/static/src/fields/attachment_number.js",
+            "equity/static/src/js/chatter_patch.js",
+        ],
+        "web.assets_frontend": [
+            "equity/static/src/scss/portal.scss",
+            "equity/static/src/components/valuation_chart_portal/valuation_chart.xml",
+            "equity/static/src/components/valuation_chart_portal/valuation_chart.js",
+            "equity/static/src/components/ubo_form/ubo_form.xml",
+            "equity/static/src/components/ubo_form/ubo_form.js",
+        ],
+    },
+    "installable": True,
+    "application": True,
+}

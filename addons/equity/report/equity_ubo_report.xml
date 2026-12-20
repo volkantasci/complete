@@ -1,0 +1,103 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo> <record id="action_equity_ubo_report" model="ir.actions.report">
+        <field name="name">UBO Report</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field> <field name="report_name">equity.equity_ubo_report</field>
+        <field name="print_report_name">'UBO Report - %s' % (object.name or '').replace('/', '-')</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('equity.group_equity_viewer'))]"/>
+    </record>
+<template id="equity_ubo_report"> <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page o_equity_ubo_report">
+                        <h2>Ultimate Beneficial Owner Report</h2>
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <strong t-out="doc.name"/>
+                                <div t-if="doc.equity_legal_form">
+                                    Legal Form: <span t-out="doc.equity_legal_form"/>
+                                </div>
+                                <div t-if="doc.equity_formation_date">
+                                    Formation Date: <span t-field="doc.equity_formation_date"/>
+                                </div>
+                                <div t-if="doc.vat">Tax ID: <span t-out="doc.vat"/></div>
+                            </div>
+                            <div class="col-6 text-end">
+                                <div>Report Date: <span t-out="time.strftime('%Y-%m-%d')"/></div>
+                                <div t-if="doc.street or doc.city">
+                                    <span t-out="doc.street or ''"/>
+                                    <span t-if="doc.city">, <t t-out="doc.city"/></span>
+                                </div>
+                                <div t-if="doc.country_id" t-out="doc.country_id.name"/>
+                            </div>
+                        </div>
+                        <table class="table table-sm o_equity_ubo_report_table">
+                            <thead>
+                                <tr>
+                                    <th>Beneficial Owner</th>
+                                    <th>Control Method</th>
+                                    <th class="text-end">Ownership %</th>
+                                    <th class="text-end">Voting Rights %</th>
+                                    <th>Control Start</th>
+                                    <th>Control End</th>
+                                    <th>Authorized Role</th>
+                                    <th>PEP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.ubo_owner_ids" t-as="ubo">
+                                    <tr>
+                                        <td>
+                                            <span t-out="ubo.holder_id.name"/>
+                                            <div t-if="ubo.holder_id.ubo_national_identifier" class="small text-muted">
+                                                ID: <span t-out="ubo.holder_id.ubo_national_identifier"/>
+                                            </div>
+                                            <div t-if="ubo.holder_id.birth_date" class="small text-muted">
+                                                Born: <span t-field="ubo.holder_id.birth_date"/>
+                                                <t t-if="ubo.holder_id.ubo_birth_place"> — <t t-out="ubo.holder_id.ubo_birth_place"/></t>
+                                            </div>
+                                        </td>
+                                        <td><span t-out="ubo._get_control_method_label()"/></td>
+                                        <td class="text-end"><span t-out="ubo.ownership if ubo.has_percentages else 0.0"/></td>
+                                        <td class="text-end"><span t-out="ubo.voting_rights if ubo.has_percentages else 0.0"/></td>
+                                        <td><span t-field="ubo.start_date"/></td>
+                                        <td><span t-field="ubo.end_date"/></td>
+                                        <td>
+                                            <t t-if="ubo.has_auth_rep_role">
+                                                <span t-out="ubo._get_auth_rep_role_label()"/>
+                                            </t>
+                                        </td>
+                                        <td><t t-out="'Yes' if ubo.holder_id.ubo_pep else 'No'"/></td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <p t-if="not doc.ubo_owner_ids" class="text-muted">
+                            No beneficial owners are recorded for this company.
+                        </p>
+                        <div class="row mt-5">
+                            <div class="col-6">
+                                <div class="border-top pt-2">
+                                    Representative signature
+                                </div>
+                                <div t-if="representative_name">
+                                    <strong t-out="representative_name"/>
+                                </div>
+                                <div t-if="representative_position" t-out="representative_position"/>
+                            </div>
+                            <div class="col-6">
+                                <div class="border-top pt-2">
+                                    Date
+                                </div>
+                                <div t-out="time.strftime('%Y-%m-%d')"/>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
