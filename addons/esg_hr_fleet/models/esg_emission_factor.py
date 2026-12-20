@@ -5,6 +5,7 @@ from odoo.exceptions import ValidationError
 
 
 class EsgEmissionFactor(models.Model,):
+    _name = "esg.emission.factor"
     _inherit = ["esg.emission.factor"]
 
     @api.ondelete(at_uninstall=False)

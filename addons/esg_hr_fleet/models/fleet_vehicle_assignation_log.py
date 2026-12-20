@@ -4,6 +4,7 @@ from odoo import fields, models
 
 
 class FleetVehicleAssignationLog(models.Model):
+    _name = "fleet.vehicle.assignation.log"
     _inherit = ["fleet.vehicle.assignation.log"]
 
     company_id = fields.Many2one(

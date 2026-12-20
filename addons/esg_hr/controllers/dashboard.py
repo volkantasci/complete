@@ -10,6 +10,14 @@ class EsgHrDashboard(EsgDashboard,):
     def esg_dashboard(self, **kwargs):
         return super().esg_dashboard(**kwargs)
 
+    def _sex_parity_chart_scheme(self):
+        ir_http = request.env["ir.http"]
+        getter = getattr(ir_http, "color_scheme", None)
+        scheme = getter() if callable(getter) else None
+        if scheme not in ("light", "dark"):
+            scheme = request.httprequest.cookies.get("color_scheme") if request else None
+        return "dark" if scheme == "dark" else "light"
+
     def _get_dashboard_data(self, **kwargs):
         data = super()._get_dashboard_data(**kwargs)
         env = request.env
@@ -32,16 +40,50 @@ class EsgHrDashboard(EsgDashboard,):
         pay_gap_display = (
             f"{pay_gap_value:.2f}%" if pay_gap_value is not None else env._("n/a")
         )
+        is_dark = self._sex_parity_chart_scheme() == "dark"
+        text_color = "#E5E7EB" if is_dark else "#374151"
+        border_color = "#24262E" if is_dark else "#FFFFFF"
+        tooltip_background = "#24262E" if is_dark else "#FFFFFF"
+        tooltip_text = "#F3F4F6" if is_dark else "#1F2937"
         chart = {
             "type": "pie",
-            "labels": labels,
-            "datasets": [
-                {
-                    "label": env._("Employees"),
-                    "data": values,
-                    "backgroundColor": ["#FF6384", "#36A2EB", "#4BC0C0"],
-                }
-            ],
+            "data": {
+                "labels": labels,
+                "datasets": [
+                    {
+                        "label": env._("Employees"),
+                        "data": values,
+                        "backgroundColor": ["#FF6384", "#36A2EB", "#4BC0C0"],
+                        "borderColor": border_color,
+                        "borderWidth": 2,
+                        "hoverOffset": 6,
+                    }
+                ],
+            },
+            "options": {
+                "responsive": True,
+                "maintainAspectRatio": False,
+                "layout": {"padding": 6},
+                "plugins": {
+                    "legend": {
+                        "display": True,
+                        "position": "right",
+                        "labels": {
+                            "color": text_color,
+                            "padding": 14,
+                            "boxWidth": 14,
+                            "boxHeight": 14,
+                        },
+                    },
+                    "tooltip": {
+                        "backgroundColor": tooltip_background,
+                        "titleColor": tooltip_text,
+                        "bodyColor": tooltip_text,
+                        "borderColor": text_color,
+                        "borderWidth": 1,
+                    },
+                },
+            },
         }
         data["sex_parity_box"] = {
             "labels": labels,

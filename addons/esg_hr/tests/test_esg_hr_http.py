@@ -78,7 +78,13 @@ class TestEsgHrHttp(HttpCase):
         self.assertTrue(box)
         self.assertEqual(box["labels"], ["Female", "Male", "None"])
         self.assertEqual(sum(box["values"]), 2)
-        self.assertEqual(box["chart"]["type"], "pie")
+        chart = box["chart"]
+        self.assertEqual(chart["type"], "pie")
+        self.assertEqual(chart["data"]["labels"], box["labels"])
+        self.assertEqual(chart["data"]["datasets"][0]["data"], box["values"])
+        self.assertTrue(chart["options"]["responsive"])
+        self.assertFalse(chart["options"]["maintainAspectRatio"])
+        self.assertIn("legend", chart["options"]["plugins"])
         self.assertEqual(box["pay_gap"], 50.0)
         self.assertIn("%", box["pay_gap_display"])
         for key in ("collect_emissions_box", "carbon_analytics_box", "actions_box"):
