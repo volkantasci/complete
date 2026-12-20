@@ -9,25 +9,23 @@ from odoo.tests import HttpCase, tagged
 @tagged("post_install", "-at_install")
 class TestEsgHrHttp(HttpCase):
     @classmethod
+    def _employee(cls, name, sex, wage):
+        employee = cls.env["hr.employee"].with_company(cls.company).create(
+            {
+                "name": name,
+                "company_id": cls.company.id,
+                "sex": sex,
+            }
+        )
+        employee.version_id.write({"wage": wage})
+        return employee
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
         cls.company = cls.env.company
-        cls.env["hr.employee"].with_company(cls.company).create(
-            {
-                "name": "HTTP Male Employee",
-                "company_id": cls.company.id,
-                "sex": "male",
-                "wage": 5200.0,
-            }
-        )
-        cls.env["hr.employee"].with_company(cls.company).create(
-            {
-                "name": "HTTP Female Employee",
-                "company_id": cls.company.id,
-                "sex": "female",
-                "wage": 2600.0,
-            }
-        )
+        cls._employee("HTTP Male Employee", "male", 5200.0)
+        cls._employee("HTTP Female Employee", "female", 2600.0)
         cls.env.flush_all()
 
     def _user(self, login, groups, password="esg-hr-pass"):

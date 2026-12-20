@@ -27,6 +27,7 @@ class TestEsgHr(TransactionCase):
         )
 
     def _employee(self, name, **extra):
+        wage = extra.pop("wage", None)
         vals = {
             "name": name,
             "company_id": self.company.id,
@@ -36,7 +37,11 @@ class TestEsgHr(TransactionCase):
             "employee_type_id": extra.pop("employee_type_id", self.employee_type.id),
         }
         vals.update(extra)
-        return self.env["hr.employee"].with_company(self.company).create(vals)
+        employee = self.env["hr.employee"].with_company(self.company).create(vals)
+        if wage is not None:
+            employee.version_id.write({"wage": wage})
+            self.env.flush_all()
+        return employee
 
     def _make_org(self):
         ceo = self._employee("Mara Chief", sex="male", wage=6240.0)
