@@ -14,7 +14,7 @@ class TestEsgHrFleet(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.company
+        cls.company = cls.env["res.company"].create({"name": "ESG HR Fleet Isolated Company"})
         cls.company.write({"weekly_days_at_office": 3.5})
         cls.employee = cls._make_employee(cls.env, cls.company, "Clara Lindholm", 20)
         cls.brand = cls.env["fleet.vehicle.model.brand"].create({"name": "Nordic Motors"})
@@ -178,7 +178,12 @@ class TestEsgHrFleet(TransactionCase):
         self.assertEqual(
             set(
                 self.env["esg.other.emission"]
-                .search([("has_fleet_factor", "=", True)])
+                .search(
+                    [
+                        ("has_fleet_factor", "=", True),
+                        ("company_id", "in", [self.company.id, other_company.id]),
+                    ]
+                )
                 .ids
             ),
             {emission_1.id, emission_2.id, emission_3.id, emission_4.id},
@@ -214,7 +219,7 @@ class TestEsgHrFleet(TransactionCase):
         self.assertIn("Employee Commuting Emission", settings_view.arch)
 
         settings = self.env["res.config.settings"].create(
-            {"weekly_days_at_office": 4.0}
+            {"weekly_days_at_office": 4.0, "company_id": self.company.id}
         )
         settings.execute()
         self.assertAlmostEqual(self.company.weekly_days_at_office, 4.0)

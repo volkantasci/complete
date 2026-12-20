@@ -23,7 +23,7 @@ class TestEsgHrHttp(HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.company
+        cls.company = cls.env["res.company"].create({"name": "ESG HR HTTP Company"})
         cls._employee("HTTP Male Employee", "male", 5200.0)
         cls._employee("HTTP Female Employee", "female", 2600.0)
         cls.env.flush_all()

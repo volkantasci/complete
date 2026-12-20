@@ -10,8 +10,10 @@ class TestEsgHr(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.company
-        cls.department = cls.env["hr.department"].create({"name": "Sustainability"})
+        cls.company = cls.env["res.company"].create({"name": "ESG HR Isolated Company"})
+        cls.department = cls.env["hr.department"].create(
+            {"name": "Sustainability", "company_id": cls.company.id}
+        )
         cls.job = cls.env["hr.job"].create(
             {"name": "ESG Analyst", "company_id": cls.company.id}
         )
@@ -95,11 +97,16 @@ class TestEsgHr(TransactionCase):
         self.assertAlmostEqual(worker_row.wage, 1040.0 * 12.0 / 52.0 / worker_hours, places=4)
 
         self.assertAlmostEqual(
-            self.env["esg.employee.report"].get_overall_pay_gap(), 50.0, places=2
+            self.env["esg.employee.report"]
+            .with_context(allowed_company_ids=[self.company.id])
+            .get_overall_pay_gap(),
+            50.0,
+            places=2,
         )
         self.assertFalse(
             self.env["esg.employee.report"]
             .with_user(self._user("esg_hr_plain", ["base.group_user"]))
+            .with_context(allowed_company_ids=[self.company.id])
             .get_overall_pay_gap()
         )
 
