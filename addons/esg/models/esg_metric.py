@@ -108,7 +108,7 @@ class EsgMetric(models.Model,):
     attachment_ids = fields.Many2many(
         "ir.attachment", string="Attachments", compute="_compute_attachment_ids"
     )
-    action_ids = fields.One2many("esg.action", "metric_id", string="Actions")
+    action_ids = fields.One2many("esg.action", "metric_id", string="Related Actions")
     action_count = fields.Integer(string="Actions", compute="_compute_action_counts")
     reached_action_count = fields.Integer(
         string="Reached Actions", compute="_compute_action_counts"

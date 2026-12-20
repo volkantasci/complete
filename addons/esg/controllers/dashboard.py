@@ -81,8 +81,41 @@ class EsgDashboard(http.Controller):
             "emissions_to_define": emissions_to_define,
             "chart": {
                 "type": "bar",
-                "labels": scope_labels,
-                "datasets": [{"label": str(today.year), "data": scope_series}],
+                "data": {
+                    "labels": scope_labels,
+                    "datasets": [
+                        {
+                            "label": str(today.year),
+                            "data": scope_series,
+                            "backgroundColor": "#36a2eb",
+                            "borderColor": "#36a2eb",
+                            "borderWidth": 0,
+                        }
+                    ],
+                },
+                "options": {
+                    "responsive": True,
+                    "maintainAspectRatio": False,
+                    "animation": False,
+                    "plugins": {
+                        "legend": {
+                            "display": True,
+                            "position": "top",
+                            "labels": {
+                                "boxWidth": 0,
+                                "boxHeight": 0,
+                                "color": "#495057",
+                            },
+                        }
+                    },
+                    "scales": {
+                        "x": {
+                            "grid": {"display": False},
+                            "ticks": {"color": "#495057"},
+                        },
+                        "y": {"display": False, "beginAtZero": True},
+                    },
+                },
             },
         }
         labels, monthly_values = self._month_tonnes(company_ids, today, months=12)
@@ -119,14 +152,33 @@ class EsgDashboard(http.Controller):
             "delta_12_months": delta_year,
             "chart": {
                 "type": "line",
-                "labels": labels,
-                "datasets": [
-                    {
-                        "label": "Cumulative emissions (tCO2e)",
-                        "data": cumulative,
-                        "fill": True,
-                    }
-                ],
+                "data": {
+                    "labels": labels,
+                    "datasets": [
+                        {
+                            "label": "Cumulative emissions (tCO2e)",
+                            "data": cumulative,
+                            "fill": True,
+                            "tension": 0.35,
+                            "backgroundColor": "rgba(54, 162, 235, 0.25)",
+                            "borderColor": "#36a2eb",
+                            "pointBackgroundColor": "#36a2eb",
+                            "pointBorderColor": "#36a2eb",
+                            "borderWidth": 2,
+                            "pointRadius": 3,
+                        }
+                    ],
+                },
+                "options": {
+                    "responsive": True,
+                    "maintainAspectRatio": False,
+                    "animation": False,
+                    "plugins": {"legend": {"display": False}},
+                    "scales": {
+                        "x": {"display": False, "grid": {"display": False}},
+                        "y": {"display": False, "beginAtZero": True},
+                    },
+                },
             },
         }
         actions = env["esg.action"].sudo().search(

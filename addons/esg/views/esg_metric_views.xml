@@ -9,7 +9,7 @@
                 <field name="type"/>
                 <field name="esrs_code" optional="show"/>
                 <field name="esrs_section" optional="show"/>
-                <field name="category" optional="show"/><field name="materiality_type" widget="badge"/>
+                <field name="category" optional="show"/><field name="materiality_type" widget="badge" decoration-danger="materiality_type == 'double'" decoration-warning="materiality_type == 'impact'" decoration-info="materiality_type == 'financial'" decoration-muted="materiality_type == 'non_material'"/>
                 <field name="gap_analysis"/>
                 <field name="date_start" widget="esg_list_daterange" options="{'end_field': 'date_end'}"/>
                 <field name="date_end" column_invisible="True"/>
@@ -71,7 +71,7 @@
 
     <record model="ir.ui.view" id="esg_metric_view_form">
         <field name="name">esg.metric.form</field><field name="model">esg.metric</field><field name="arch" type="xml">
-            <form string="CSRD Metric">
+            <form string="CSRD Metric" class="o_esg_metric_form">
                 <header>
                     <button name="action_ask_stakeholder_review" type="object" string="Stakeholder Review" class="btn-primary"/>
                     <field name="status" widget="statusbar" statusbar_visible="actual,potential"/>
@@ -109,7 +109,7 @@
                             <field name="gap_analysis" widget="radio" options="{'horizontal': true}"/>
                             <field name="company_id" groups="base.group_multi_company"/>
                             <field name="date_start" widget="esg_daterange" options="{'end_field': 'date_end'}"/>
-                            <field name="date_end"/>
+                            <field name="date_end" invisible="1"/>
                         </group>
                     </group>
                     <notebook>
@@ -125,8 +125,8 @@
                                 <group string="Internal Assessment">
                                     <field name="impact_severity_score" readonly="1"/>
                                     <field name="financial_severity_score" readonly="1"/>
-                                    <a role="button" class="btn-link" name="action_open_impact_severity_score">Compute Impact Severity</a>
-                                    <a role="button" class="btn-link" name="action_open_financial_severity_score">Compute Financial Severity</a>
+                                    <button name="action_open_impact_severity_score" type="object" string="Compute Impact Severity" class="btn-link"/>
+                                    <button name="action_open_financial_severity_score" type="object" string="Compute Financial Severity" class="btn-link"/>
                                     <field name="scale_value" widget="stakeholder_score_selection"/>
                                     <field name="scope_value" widget="stakeholder_score_selection"/>
                                     <field name="remediability_value" widget="stakeholder_score_selection"/>

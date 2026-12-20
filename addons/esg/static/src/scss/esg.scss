@@ -9,6 +9,33 @@
     overflow-x: hidden;
 }
 
+.o_esg_metric_form .oe_title > div {
+    width: 100%;
+    gap: 12px;
+}
+
+.o_esg_metric_form .oe_title h1 {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    overflow: visible;
+}
+
+.o_esg_metric_form .oe_title h1 .o_field_char {
+    display: block;
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow: visible;
+}
+
+.o_esg_metric_form .oe_title h1 input.o_input {
+    width: 100%;
+}
+
 .o_esg_onboarding {
     display: flex;
     align-items: center;
@@ -95,6 +122,7 @@
     position: relative;
     width: 100%;
     min-height: 190px;
+    height: 190px;
 }
 
 .o_esg_chart_wrap canvas {

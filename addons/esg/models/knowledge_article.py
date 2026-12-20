@@ -18,6 +18,7 @@ class KnowledgeArticleEsg(models.Model):
         "knowledge_article_id",
         string="Inherited ESG Report",
         compute="_compute_inherited_esg_report_id",
+        recursive=True,
         groups="esg.esg_group_manager",
     )
     is_esg_report_template = fields.Boolean(

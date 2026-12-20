@@ -22,7 +22,10 @@ class EsgEmissionSource(models.Model,):
     child_ids = fields.One2many("esg.emission.source", "parent_id", string="Child Sources")
     parent_path = fields.Char(index=True)
     complete_name = fields.Char(
-        string="Full Path", compute="_compute_complete_name", search="_search_complete_name"
+        string="Full Path",
+        compute="_compute_complete_name",
+        search="_search_complete_name",
+        recursive=True,
     )
     scope = fields.Selection(
         selection=[

@@ -45,7 +45,7 @@
                 <field name="partner_id" optional="show"/>
                 <field name="price_subtotal" optional="show"/>
                 <field name="quantity" sum="Total quantity"/>
-                <field name="esg_emission_factor_id"/><field name="esg_emissions_value" readonly="1"/>
+                <field name="esg_emission_factor_id"/><field name="esg_emissions_value" readonly="1" sum="Total emissions" digits="[16, 2]"/>
                 <field name="esg_uncertainty_absolute_value" readonly="1"/>
                 <field name="source_id" optional="hide"/>
                 <field name="scope" optional="show"/>
