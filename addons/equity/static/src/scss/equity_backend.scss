@@ -6,10 +6,6 @@
         display: flex;
         flex-direction: column;
         min-height: 190px;
-        padding: 16px;
-        background-color: var(--o-view-background-color, #ffffff);
-        border: 1px solid var(--o-border-color, #dee2e6);
-        border-radius: 10px;
     }
 
     .o_equity_company_card_header {
@@ -20,7 +16,7 @@
     }
 
     .o_equity_company_link {
-        color: var(--o-main-headings-color, #212529);
+        color: $o-main-headings-color;
         font-size: 16px;
         font-weight: 600;
         line-height: 1.25;
@@ -29,12 +25,12 @@
         word-break: break-word;
 
         &:hover {
-            color: var(--o-action, #017e84);
+            color: $o-action;
         }
     }
 
     .o_equity_card_valuation {
-        color: var(--o-action, #017e84);
+        color: $o-action;
         font-size: 16px;
         font-weight: 600;
         white-space: nowrap;
@@ -48,7 +44,7 @@
     }
 
     .o_equity_card_transactions {
-        color: var(--o-action, #017e84);
+        color: $o-action;
         text-decoration: none;
         text-align: left;
 
@@ -72,8 +68,8 @@
     .o_equity_tx_card {
         display: flex;
         flex-direction: column;
-        background-color: var(--o-view-background-color, #ffffff);
-        border: 1px solid var(--o-border-color, #dee2e6);
+        background-color: $o-view-background-color;
+        border: 1px solid $o-border-color;
         border-radius: 8px;
     }
 
@@ -106,17 +102,17 @@
 .o_equity_missing_docs {
     background-color: rgba(245, 158, 11, 0.14);
     border-color: rgba(245, 158, 11, 0.35);
-    color: var(--o-main-text-color, #212529);
+    color: $o-main-text-color;
 }
 
 .o_equity_attachment_number {
-    color: var(--o-main-color-muted, #6c757d);
+    color: $o-main-color-muted;
     font-size: 13px;
 }
 
 .o_equity_cap_table {
     padding: 16px 20px 32px;
-    background-color: var(--o-view-background-color, #ffffff);
+    background-color: $o-view-background-color;
     min-height: 100%;
 
     .o_equity_cap_table_toolbar {
@@ -124,7 +120,7 @@
     }
 
     .o_equity_cap_table_title {
-        color: var(--o-main-headings-color, #212529);
+        color: $o-main-headings-color;
         font-weight: 500;
     }
 
@@ -134,7 +130,7 @@
     }
 
     .o_equity_company_name {
-        color: var(--o-action, #017e84);
+        color: $o-action;
         font-size: 15px;
         font-weight: 600;
         text-decoration: none;
@@ -155,13 +151,13 @@
             padding: 8px 10px;
             white-space: nowrap;
             vertical-align: middle;
-            border-bottom: 1px solid var(--o-border-color, #dee2e6);
+            border-bottom: 1px solid $o-border-color;
         }
 
         thead th {
-            color: var(--o-main-text-color, #212529);
+            color: $o-main-text-color;
             font-weight: 500;
-            border-bottom: 1px solid var(--o-border-color, #dee2e6);
+            border-bottom: 1px solid $o-border-color;
         }
 
         .o_equity_name_col {
@@ -170,12 +166,12 @@
         }
 
         .o_equity_securities_total {
-            background-color: var(--o-gray-100, #f8f9fa);
+            background-color: $o-gray-100;
             font-weight: 500;
         }
 
         .o_equity_holder_row:hover {
-            background-color: var(--o-gray-100, #f8f9fa);
+            background-color: $o-gray-100;
         }
 
         .o_equity_holder_cell {
@@ -186,7 +182,7 @@
 
         .o_equity_holder_link,
         .o_equity_cell_link {
-            color: var(--o-action, #017e84);
+            color: $o-action;
             font-weight: 500;
             text-decoration: none;
 
@@ -232,14 +228,14 @@
 
 .o_equity_valuation_action {
     padding: 18px 22px;
-    background-color: var(--o-view-background-color, #ffffff);
+    background-color: $o-view-background-color;
     min-height: 100%;
 
     .o_equity_valuation_chart_card {
         padding: 18px;
-        border: 1px solid var(--o-border-color, #dee2e6);
+        border: 1px solid $o-border-color;
         border-radius: 10px;
-        background-color: var(--o-view-background-color, #ffffff);
+        background-color: $o-view-background-color;
     }
 
     .o_equity_valuation_canvas {
@@ -248,8 +244,8 @@
     }
 
     .o_equity_sample_badge {
-        background-color: var(--o-gray-200, #e9ecef);
-        color: var(--o-main-color-muted, #6c757d);
+        background-color: $o-gray-200;
+        color: $o-main-color-muted;
         font-weight: 500;
     }
 

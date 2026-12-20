@@ -455,6 +455,19 @@ class TestEquityCapTableAndValuation(EquityBackendCase):
         self.assertAlmostEqual(empty_valuation.security_price, 0.0)
         self.assertAlmostEqual(empty_valuation.share_price, 0.0)
 
+    def test_scenario_a2_transaction_display_name(self):
+        data = self._seed_company()
+        issuance = data["transactions"]["clara"]
+        self.assertEqual(
+            issuance.display_name, "Issuance 1000.00 Common Shares"
+        )
+        self.assertNotIn(issuance._name, issuance.display_name)
+        option_issuance = data["transactions"]["nadia"]
+        self.assertEqual(
+            option_issuance.display_name,
+            "Issuance 200.00 Employee Options",
+        )
+
     def test_scenario_a2_partner_fields_dashboard_and_actions(self):
         data = self._seed_company()
         company = data["company"]

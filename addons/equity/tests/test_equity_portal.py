@@ -2,8 +2,12 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 
 import base64
+import html
+import json
+import re
 from datetime import date, timedelta
 
+from dateutil.relativedelta import relativedelta
 from odoo import fields
 from odoo.tests import HttpCase, new_test_user, tagged
 
@@ -166,6 +170,49 @@ class EquityPortalCase(HttpCase):
         login_redirect = self.url_open("/my/equity", allow_redirects=False)
         self.assertIn(login_redirect.status_code, (301, 302, 303))
         self.assertIn("/web/login", login_redirect.headers.get("Location", ""))
+
+    def test_scenario_a3_portal_valuation_curve_uses_historical_cap_table(self):
+        today = fields.Date.context_today(self.env.user)
+        company = self._company_partner("Curve Equity Co", email="curve.company@example.com")
+        common = self.env["equity.security.class"].create(
+            {"name": "Curve Common Shares", "class_type": "shares"}
+        )
+        clara = self._holder("Curve Clara", email="curve.clara@example.com")
+        self.env["equity.transaction"].create(
+            {
+                "partner_id": company.id,
+                "transaction_type": "issuance",
+                "date": today - relativedelta(months=12),
+                "security_class_id": common.id,
+                "securities": 1000,
+                "security_price": 10.0,
+                "subscriber_id": clara.id,
+            }
+        )
+        for offset, amount in ((11, 50000.0), (5, 100000.0), (0, 200000.0)):
+            self.env["equity.valuation"].create(
+                {
+                    "partner_id": company.id,
+                    "date": today - relativedelta(months=offset),
+                    "valuation": amount,
+                }
+            )
+        token = clara._equity_ensure_token()
+        detail = self.url_open(
+            f"/my/equity/{company.id}?access_token={token}", allow_redirects=False
+        )
+        self.assertEqual(detail.status_code, 200)
+        match = re.search(
+            r'<owl-component[^>]*name="equity\.ValuationChart"[^>]*props="([^"]*)"',
+            detail.text,
+        )
+        self.assertTrue(match, "Valuation chart payload was not rendered")
+        props = json.loads(html.unescape(match.group(1)))
+        your_values = [round(value, 2) for value in props["chart"]["yourValues"]]
+        total_values = [round(value, 2) for value in props["chart"]["totalValues"]]
+        self.assertEqual(len(your_values), 12)
+        self.assertEqual(your_values, [50000.0] * 6 + [100000.0] * 5 + [200000.0])
+        self.assertEqual(total_values, your_values)
 
     def test_scenario_a3_portal_ubo_submission_and_confirmation(self):
         today = fields.Date.context_today(self.env.user)
@@ -437,6 +484,48 @@ class EquityPortalCase(HttpCase):
         self.browser_js(
             f"/odoo/action-{action.id}",
             js,
+            login="admin",
+            timeout=90,
+        )
+        js_new = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(
+                () => document.querySelector(".o_equity_new_transaction"),
+                "New transaction button"
+            );
+            document.querySelector(".o_equity_new_transaction").click();
+            await waitFor(() => document.querySelector(".o_form_view"), "New transaction form");
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(
+            f"/odoo/action-{action.id}",
+            js_new,
+            login="admin",
+            timeout=90,
+        )
+        js_drill = f"""
+        (async () => {{
+            {WAIT_HELPER_JS}
+            await waitFor(() => document.querySelector(".o_equity_cell_link"), "Drill-down cell");
+            document.querySelector(".o_equity_cell_link").click();
+            await waitFor(
+                () => document.querySelector(".o_list_view .o_data_row"),
+                "Filtered transaction list"
+            );
+            console.log("test successful");
+        }})().catch((err) => {{
+            console.error(err);
+            throw err;
+        }});
+        """
+        self.browser_js(
+            f"/odoo/action-{action.id}",
+            js_drill,
             login="admin",
             timeout=90,
         )

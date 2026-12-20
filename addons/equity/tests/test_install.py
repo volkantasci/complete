@@ -1,11 +1,22 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
 
+from pathlib import Path
+
+from odoo.modules.module import get_module_path
 from odoo.tests import TransactionCase, tagged
 
 
 @tagged("post_install", "-at_install")
 class TestEquityInstall(TransactionCase):
+    def test_icon_starts_with_svg_root(self):
+        icon_path = Path(get_module_path("equity")) / "static" / "description" / "icon.svg"
+        self.assertTrue(icon_path.read_text(encoding="utf-8").startswith("<svg"))
+        portal_icon = (
+            Path(get_module_path("equity")) / "static" / "src" / "img" / "portal-equity.svg"
+        )
+        self.assertTrue(portal_icon.read_text(encoding="utf-8").startswith("<svg"))
+
     def test_manifest_models_and_views(self):
         module = self.env["ir.module.module"].search([("name", "=", "equity")], limit=1)
         self.assertTrue(module, "The equity module record must exist")

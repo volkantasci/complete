@@ -184,6 +184,7 @@ class CapTable extends Component {
             name: "New Transaction",
             res_model: EQUITY_TRANSACTION_MODEL,
             view_mode: "form",
+            views: [[false, "form"]],
             target: "current",
             context,
         });
@@ -212,6 +213,7 @@ class CapTable extends Component {
             res_model: "res.partner",
             res_id: company.partner_id,
             view_mode: "form",
+            views: [[false, "form"]],
             target: "current",
         });
     }
@@ -240,6 +242,7 @@ class CapTable extends Component {
             name: "Transactions",
             res_model: EQUITY_TRANSACTION_MODEL,
             view_mode: "list,kanban,form",
+            views: [[false, "list"], [false, "kanban"], [false, "form"]],
             domain,
             context: { default_partner_id: company.partner_id },
         });

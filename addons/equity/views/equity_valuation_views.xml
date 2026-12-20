@@ -8,7 +8,7 @@
                 <field name="event"/>
                 <field name="securities" class="text-end"/>
                 <field name="shares" class="text-end"/>
-                <field name="equity_currency_id" invisible="1"/>
+                <field name="equity_currency_id" column_invisible="1"/>
                 <field name="security_price" class="text-end"/>
                 <field name="share_price" class="text-end"/>
                 <field name="valuation" widget="monetary" class="text-end"/>

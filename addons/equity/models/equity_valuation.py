@@ -100,6 +100,7 @@ class EquityValuation(models.Model,):
                 valuation.securities = 0.0
                 valuation.shares = 0.0
                 continue
+            self.env["equity.cap.table"].invalidate_model()
             rows = CapTable.with_context(current_date=valuation.date).search(
                 [("partner_id", "=", valuation.partner_id.id)]
             )

@@ -406,8 +406,10 @@ class PortalEquity(CustomerPortal,):
         labels = []
         total_values = []
         your_values = []
+        cap_table_model = request.env["equity.cap.table"].sudo()
         for index in range(12):
             point_date = today - relativedelta(months=11 - index)
+            cap_table_model.invalidate_model()
             point_snapshot = self._equity_snapshot(
                 company, viewer, point_date=point_date
             )

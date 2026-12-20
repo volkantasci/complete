@@ -126,6 +126,17 @@ class EquityTransaction(models.Model,):
         compute="_compute_attachment_number",
     )
 
+    @api.depends("transaction_type", "securities", "security_class_id")
+    def _compute_display_name(self) -> None:
+        labels = dict(self._fields["transaction_type"].selection)
+        for transaction in self:
+            parts = [
+                labels.get(transaction.transaction_type, transaction.transaction_type or ""),
+                f"{transaction.securities or 0.0:.2f}",
+                transaction.security_class_id.name or "",
+            ]
+            transaction.display_name = " ".join(part for part in parts if part).strip()
+
     @api.depends("partner_id")
     def _compute_can_change_currency(self) -> None:
         for transaction in self:
