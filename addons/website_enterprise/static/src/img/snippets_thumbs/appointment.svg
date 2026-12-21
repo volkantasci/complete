@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="120" viewBox="0 0 180 120">
+  <rect width="180" height="120" rx="8" fill="#f5f6f8"/>
+  <rect x="12" y="12" width="156" height="96" rx="6" fill="#ffffff" stroke="#d7dbe0"/>
+  <rect x="24" y="26" width="62" height="10" rx="3" fill="#714b67"/>
+  <rect x="24" y="44" width="82" height="6" rx="3" fill="#c7ccd3"/>
+  <rect x="24" y="58" width="66" height="6" rx="3" fill="#dfe3e8"/>
+  <rect x="24" y="78" width="38" height="14" rx="4" fill="#714b67"/>
+  <rect x="120" y="28" width="36" height="64" rx="4" fill="#eef1f4"/>
+  <rect x="126" y="36" width="24" height="5" rx="2" fill="#9aa1ab"/>
+  <rect x="126" y="48" width="24" height="5" rx="2" fill="#c7ccd3"/>
+  <rect x="126" y="60" width="18" height="5" rx="2" fill="#c7ccd3"/>
+</svg>

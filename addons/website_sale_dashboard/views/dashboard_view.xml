@@ -1,0 +1,73 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_online_sales_graph">
+        <field name="name">sale.report.graph.online.sales.dashboard</field>
+        <field name="model">sale.report</field>
+        <field name="arch" type="xml">
+            <graph string="eCommerce Sales" type="line" sample="1">
+                <field name="date" interval="day"/>
+                <field name="price_subtotal" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="view_online_sales_pivot">
+        <field name="name">sale.report.pivot.online.sales.dashboard</field>
+        <field name="model">sale.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Online Sales" display_quantity="1" sample="1">
+                <field type="row" name="categ_id"/>
+                <field type="col" name="order_reference"/>
+                <field name="price_subtotal" type="measure"/>
+                <field name="price_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="sale_report_view_search_website_inherit">
+        <field name="name">sale.report.search.website.dashboard</field>
+        <field name="model">sale.report</field>
+        <field ref="website_sale.sale_report_view_search_website" name="inherit_id"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="order_reference"/>
+            </xpath>
+            <xpath position="after" expr="//filter[@name='confirmed']">
+                <filter string="Unpaid Orders" name="unpaid_orders" domain="[('state', '=', 'sent')]"/>
+                <filter string="Abandoned Carts" name="abandoned_carts" domain="[('is_abandoned_cart', '=', True)]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="sale_dashboard">
+        <field name="res_model" eval="'sale.report'"/>
+        <field name="name" eval="'eCommerce Dashboard'"/>
+        <field name="path" eval="'ecommerce-dashboard'"/>
+        <field name="view_mode">graph,pivot</field>
+        <field name="domain">[ ('team_id.website_ids', '!=', False) ]</field>
+        <field name="context">{'search_default_filter_date': 1, 'search_default_confirmed': 1}</field>
+        <field ref="website_sale.sale_report_view_search_website" name="search_view_id"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_empty_folder">No website orders match the current period yet.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="sale_dashboard_view_graph">
+        <field name="act_window_id" ref="sale_dashboard"/>
+        <field name="sequence">1</field>
+        <field ref="view_online_sales_graph" name="view_id"/>
+        <field name="view_mode">graph</field>
+    </record>
+
+    <record model="ir.actions.act_window.view" id="sale_dashboard_view_pivot">
+        <field ref="view_online_sales_pivot" name="view_id"/>
+        <field name="view_mode">pivot</field>
+        <field name="sequence">2</field>
+        <field ref="sale_dashboard" name="act_window_id"/>
+    </record>
+
+    <record id="website.menu_website_dashboard" model="ir.ui.menu">
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

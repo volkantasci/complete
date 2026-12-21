@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_mail_enterprise_functional_group_user_read,Functional groups internal read,res.group.functional,base.group_user,r,
+access_mail_enterprise_functional_group_user_write,Functional groups responsible write,res.group.functional,base.group_user,cud,"[('responsible_ids', 'in', user.id)]"
+access_mail_enterprise_functional_group_system,Functional groups system administrator,res.group.functional,base.group_system,crud,

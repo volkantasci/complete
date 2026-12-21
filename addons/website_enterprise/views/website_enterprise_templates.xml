@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="layout" name="Website Enterprise Layout" inherit_id="website.layout">
+        <xpath position="attributes" expr="//a[hasclass('o_frontend_to_backend_apps_btn')]">
+            <attribute separator=" " name="href">/odoo</attribute>
+            <attribute separator=" " name="data-bs-toggle"/>
+        </xpath>
+        <xpath position="replace" expr="//div[hasclass('o_frontend_to_backend_apps_menu')]"/>
+    </template>
+
+    <template id="appointment_fallback_page" name="Appointment">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5 o_website_enterprise_fallback">
+                <h1 class="display-5">Appointment</h1>
+                <p class="lead text-muted">Enable the Appointments app to publish online booking pages.</p>
+            </div>
+        </t>
+    </template>
+
+    <template id="helpdesk_fallback_page" name="Helpdesk">
+        <t t-call="website.layout">
+            <div id="wrap" class="container py-5 o_website_enterprise_fallback">
+                <h1 class="display-5">Helpdesk</h1>
+                <p class="lead text-muted">Enable the Helpdesk app to open a public support center.</p>
+            </div>
+        </t>
+    </template>
+</odoo>

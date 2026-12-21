@@ -1,0 +1,94 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="appointments_hook" name="Appointments Hook">
+        <div class="o_website_enterprise_appointments_hook" data-snippet-hook="appointments">
+            <t t-call="website_enterprise.appointment_snippet"/>
+        </div>
+    </template>
+
+    <template id="appointment_snippet" name="Appointment">
+        <section class="s_appointment o_website_enterprise_appointment py-5" data-snippet="s_appointment" data-name="Appointment">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <h2 class="display-6 fw-bold mb-3">Plan a meeting with our team</h2>
+                        <p class="lead text-muted mb-4">Choose a convenient slot and share what you would like to discuss.</p>
+                        <a href="/appointment" class="btn btn-primary btn-lg">Open booking page</a>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="o_website_enterprise_appointment_card border rounded-4 shadow-sm p-4 bg-white">
+                            <div class="d-flex align-items-center gap-2 mb-3">
+                                <i class="oi oi-filled oi-lg" data-icon="calendar_month" aria-hidden="true"/>
+                                <span class="fw-semibold">Reserve your time</span>
+                            </div>
+                            <p class="text-muted mb-3">Pick a service, review available hours, and confirm in a few clicks.</p>
+                            <div class="d-flex align-items-center gap-2 small text-muted">
+                                <i class="oi" data-icon="schedule" aria-hidden="true"/>
+                                <span>Clear duration and timezone details</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 small text-muted mt-2">
+                                <i class="oi" data-icon="mail" aria-hidden="true"/>
+                                <span>Instant confirmation by email</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="appointments_snippet" name="Appointments">
+        <section class="s_appointments o_website_enterprise_appointments py-5" data-snippet="s_appointments" data-name="Appointments">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h2 class="display-6 fw-bold mb-2">Book the right session</h2>
+                    <p class="lead text-muted mb-0">Explore the sessions our team hosts and choose the one that fits your needs.</p>
+                </div>
+                <div class="row g-3 justify-content-center">
+                    <div class="col-md-4">
+                        <div class="card h-100 border rounded-4 shadow-sm">
+                            <div class="card-body p-4">
+                                <i class="oi oi-filled oi-lg mb-3" data-icon="support_agent" aria-hidden="true"/>
+                                <h3 class="h5 fw-semibold">Introductory call</h3>
+                                <p class="text-muted small mb-3">A short conversation to understand your goals and answer questions.</p>
+                                <a href="/appointment" class="btn btn-outline-primary btn-sm">See availability</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border rounded-4 shadow-sm">
+                            <div class="card-body p-4">
+                                <i class="oi oi-filled oi-lg mb-3" data-icon="lightbulb" aria-hidden="true"/>
+                                <h3 class="h5 fw-semibold">Guided walkthrough</h3>
+                                <p class="text-muted small mb-3">A focused tour of the features that matter most for your workflow.</p>
+                                <a href="/appointment" class="btn btn-outline-primary btn-sm">See availability</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card h-100 border rounded-4 shadow-sm">
+                            <div class="card-body p-4">
+                                <i class="oi oi-filled oi-lg mb-3" data-icon="build" aria-hidden="true"/>
+                                <h3 class="h5 fw-semibold">Expert session</h3>
+                                <p class="text-muted small mb-3">A dedicated time slot for detailed questions with a specialist.</p>
+                                <a href="/appointment" class="btn btn-outline-primary btn-sm">See availability</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template inherit_id="website.snippets" priority="15" id="external_snippets">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="website_enterprise.appointments_snippet" string="Appointments" group="contact_and_forms" t-thumbnail="/website_enterprise/static/src/img/snippets_thumbs/appointments.svg">
+                <keywords>booking, appointments, schedule, calendar, meetings, reservation</keywords>
+            </t>
+            <t t-snippet="website_enterprise.appointment_snippet" string="Appointment" group="contact_and_forms" t-thumbnail="/website_enterprise/static/src/img/snippets_thumbs/appointment.svg">
+                <keywords>appointment, booking, meeting, calendar, slot</keywords>
+            </t>
+        </xpath>
+    </template>
+</odoo>

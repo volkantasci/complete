@@ -1,0 +1,59 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="res_group_functional_view_list">
+        <field name="name">res.group.functional.list.mail.enterprise</field>
+        <field name="model" eval="'res.group.functional'"/>
+        <field name="arch" type="xml">
+            <list string="Functional Groups">
+                <field name="name"/>
+                <field widget="many2many_avatar_user" name="responsible_ids"/>
+                <field name="user_ids" widget="many2many_tags_res_group_users"/>
+            </list>
+        </field>
+    </record>
+
+    <record model="ir.ui.view" id="res_group_functional_view_form">
+        <field name="name">res.group.functional.form.mail.enterprise</field>
+        <field name="model" eval="'res.group.functional'"/>
+        <field name="arch" type="xml">
+            <form string="Functional Group">
+                <sheet class="o_mail_enterprise_functional_group_sheet">
+                    <field name="avatar_256" widget="image" class="oe_avatar" readonly="1" options="{'size': [90, 90], 'zoom': false, 'preview_image': 'avatar_256'}"/>
+                    <div class="oe_title">
+                        <label for="name" string="Group Name"/>
+                        <h1><field name="name" placeholder="Group Name"/></h1>
+                    </div>
+                    <group class="o_mail_enterprise_functional_group_fields">
+                        <field name="responsible_ids" widget="many2many_avatar_user" options="{'no_create': True}"/>
+                        <field name="user_ids" string="Users" widget="many2many_tags_res_group_users" options="{'no_create': True}"/>
+                    </group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="res_group_functional_action">
+        <field name="name">Functional Groups</field>
+        <field name="res_model" eval="'res.group.functional'"/>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create a functional group to organize responsible members.</p>
+        </field>
+    </record>
+
+    <record id="res_group_functional_action_view_list" model="ir.actions.act_window.view">
+        <field name="sequence">1</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="res_group_functional_view_list"/>
+        <field name="act_window_id" ref="res_group_functional_action"/>
+    </record>
+
+    <record id="res_group_functional_action_view_form" model="ir.actions.act_window.view">
+        <field name="sequence">2</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="res_group_functional_view_form"/>
+        <field name="act_window_id" ref="res_group_functional_action"/>
+    </record>
+</odoo>

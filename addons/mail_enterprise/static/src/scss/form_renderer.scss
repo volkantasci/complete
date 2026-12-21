@@ -1,0 +1,16 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_form_view {
+    --Chatter-top-padding-top: 0;
+}
+
+.o_mail_enterprise_functional_group_sheet {
+    .oe_title {
+        max-width: calc(100% - 120px);
+    }
+
+    .o_mail_enterprise_functional_group_fields {
+        margin-top: 1rem;
+    }
+}
