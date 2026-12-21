@@ -370,3 +370,37 @@ class TestSocialPushNotificationsHttp(HttpCase):
         response = self.url_open("/")
         self.assertEqual(response.status_code, 200)
         self.assertIn("o_social_push_notifications_root", response.text)
+        self.assertNotIn(
+            "social_push_notifications.assets_push_notifications", response.text
+        )
+        login_response = self.url_open("/web/login")
+        self.assertEqual(login_response.status_code, 200)
+        self.assertNotIn(
+            "social_push_notifications.assets_push_notifications", login_response.text
+        )
+
+    def test_frontend_assets_registered_in_web_frontend_bundle(self):
+        assets_params = self.env["ir.asset"]._get_asset_params()
+        frontend_paths = [
+            entry[0]
+            for entry in self.env["ir.asset"]._get_asset_paths(
+                "web.assets_frontend", assets_params
+            )
+        ]
+        for asset_path in (
+            "/social_push_notifications/static/src/scss/push_frontend.scss",
+            "/social_push_notifications/static/src/xml/push_notification_request.xml",
+            "/social_push_notifications/static/src/js/push_notification_request.js",
+            "/social_push_notifications/static/src/js/push_notification_request_interaction.js",
+        ):
+            self.assertIn(asset_path, frontend_paths)
+        lazy_paths = [
+            entry[0]
+            for entry in self.env["ir.asset"]._get_asset_paths(
+                "web.assets_frontend_lazy", assets_params
+            )
+        ]
+        self.assertIn(
+            "/social_push_notifications/static/src/js/push_notification_request_interaction.js",
+            lazy_paths,
+        )
