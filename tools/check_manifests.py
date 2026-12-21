@@ -179,6 +179,20 @@ COMPATIBILITY_NAMES = frozenset({
     "esg",  # slice 037-wave-d9-equity-esg
     "esg_hr",  # slice 037-wave-d9-equity-esg
     "esg_hr_fleet",  # slice 037-wave-d9-equity-esg
+    "account_intrastat",  # slice 038-wave-d10-compliance-imports-saas
+    "account_saft",  # slice 038-wave-d10-compliance-imports-saas
+    "account_saft_import",  # slice 038-wave-d10-compliance-imports-saas
+    "account_base_import",  # slice 038-wave-d10-compliance-imports-saas
+    "account_bank_statement_import_ofx",  # slice 038-wave-d10-compliance-imports-saas
+    "account_bank_statement_import_qif",  # slice 038-wave-d10-compliance-imports-saas
+    "account_external_tax",  # slice 038-wave-d10-compliance-imports-saas
+    "product_unspsc",  # slice 038-wave-d10-compliance-imports-saas
+    "databases",  # slice 038-wave-d10-compliance-imports-saas
+    "databases_auth",  # slice 038-wave-d10-compliance-imports-saas
+    "mail_enterprise",  # slice 038-wave-d10-compliance-imports-saas
+    "website_enterprise",  # slice 038-wave-d10-compliance-imports-saas
+    "website_sale_dashboard",  # slice 038-wave-d10-compliance-imports-saas
+    "social_push_notifications",  # slice 038-wave-d10-compliance-imports-saas
 })
 LICENSES = {"AGPL-3", "LGPL-3"}
 OCA_AUTHOR = "Odoo Community Association"
