@@ -1,0 +1,218 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.actions.server" id="action_synchronize_all_databases">
+        <field name="name" eval="'Synchronize'"/>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_synchronize_all_databases()</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_synchronize_database">
+        <field name="name" eval="'Synchronize'"/>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="binding_model_id" ref="project.model_project_project"/>
+        <field name="binding_view_types">form</field>
+        <field name="group_ids" eval="[(4, ref('databases.group_databases_user'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_database_synchronize()</field>
+    </record>
+
+    <record model="ir.actions.server" id="action_invite_users">
+        <field name="name" eval="'Invite Users'"/>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="binding_model_id" ref="project.model_project_project"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('databases.group_databases_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+projects = records.filtered(lambda project: project.database_hosting)
+action = projects.action_database_invite_users()
+        </field>
+    </record>
+
+    <record model="ir.actions.server" id="action_remove_users">
+        <field name="name" eval="'Remove Users'"/>
+        <field name="model_id" ref="project.model_project_project"/>
+        <field name="binding_model_id" ref="project.model_project_project"/>
+        <field name="binding_view_types">list</field>
+        <field name="group_ids" eval="[(4, ref('databases.group_databases_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">
+projects = records.filtered(lambda project: project.database_hosting)
+action = projects.action_database_remove_users()
+        </field>
+    </record>
+
+    <record id="view_databases_project_list" model="ir.ui.view">
+        <field name="name">project.project.databases.list</field>
+        <field name="model">project.project</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Databases" js_class="databases_project_list" create="1" edit="1" delete="0" multi_edit="1" default_order="sequence, name, id">
+                <header>
+                    <button name="%(action_synchronize_all_databases)d" type="action" string="Synchronize" display="always" class="btn-secondary"/>
+                </header>
+                <field name="sequence" column_invisible="1"/>
+                <field column_invisible="1" name="active"/>
+                <field name="is_template" column_invisible="1"/>
+                <field name="database_url" column_invisible="1"/>
+                <field name="name" class="fw-bold"/>
+                <field name="user_id" string="Responsible" widget="many2one_avatar_user" options="{'no_open': True, 'no_create': True}"/>
+                <field name="tag_ids" string="Tags" widget="many2many_tags" options="{'color_field': 'color'}" optional="show"/>
+                <field name="database_nb_documents" string="Inbox" optional="show"/>
+                <field name="database_nb_users" string="Users" optional="show"/>
+                <field name="database_hosting" optional="hide"/>
+                <button name="action_database_connect" string="Connect" type="object" icon="login" class="btn-link o_databases_connect_btn"/>
+                <button name="action_open_self" string="Settings" type="object" icon="settings" class="btn-link o_databases_settings_btn"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_databases_project_kanban" model="ir.ui.view">
+        <field name="name">project.project.databases.kanban</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <kanban class="o_databases_kanban" sample="1">
+                <field name="name"/>
+                <field name="user_id"/>
+                <field name="tag_ids"/>
+                <field name="database_nb_documents"/>
+                <field name="database_nb_users"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_databases_kanban_card d-flex flex-column gap-2">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <field name="name" class="fw-bold fs-6 text-truncate"/>
+                                <field name="user_id" widget="many2one_avatar_user" options="{'no_open': True}"/>
+                            </div>
+                            <field widget="many2many_tags" name="tag_ids" options="{'color_field': 'color'}"/>
+                            <div class="d-flex gap-3 small text-muted">
+                                <span>Inbox: <field name="database_nb_documents" class="d-inline"/></span>
+                                <span>Users: <field name="database_nb_users" class="d-inline"/></span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_databases_project_filter" model="ir.ui.view">
+        <field name="name">project.project.databases.search</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <search string="Databases">
+                <field name="name" string="Database"/>
+                <field name="user_id" string="Responsible"/>
+                <field name="tag_ids" string="Tags"/>
+                <field name="database_hosting" string="Hosting"/>
+                <filter name="hosted_saas" string="Hosted SaaS" domain="[('database_hosting', '=', 'saas')]"/>
+                <filter name="managed_paas" string="Managed PaaS" domain="[('database_hosting', '=', 'paas')]"/>
+                <filter name="on_premise" string="On Premise" domain="[('database_hosting', '=', 'premise')]"/>
+                <filter name="external" string="External" domain="[('database_hosting', '=', 'other')]"/>
+                <filter name="sync_errors" string="Sync Errors" domain="[('database_nb_synchro_errors', '>', 0)]"/>
+                <group>
+                    <filter name="group_hosting" string="Hosting" context="{'group_by': 'database_hosting'}"/>
+                    <filter name="group_responsible" string="Responsible" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_tags" string="Tags" context="{'group_by': 'tag_ids'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="edit_project" model="ir.ui.view">
+        <field name="name">project.project.form.databases</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath position="inside" expr="//form/header">
+                <button name="action_database_synchronize" string="Synchronize" type="object" class="btn-secondary" invisible="not database_hosting or is_template"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="database" string="Database" invisible="not database_hosting">
+                    <group>
+                        <group>
+                            <field name="database_hosting"/>
+                            <field name="database_url" widget="url" placeholder="https://example.com"/>
+                            <field name="database_name"/>
+                            <field name="database_api_login" string="Database API Login"/>
+                            <field name="database_api_key" widget="password" groups="databases.group_databases_manager" autocomplete="new-password"/>
+                            <field name="database_version"/>
+                        </group>
+                        <group>
+                            <label for="database_fetch_documents" string="Fetch"/>
+                            <div class="d-flex flex-column">
+                                <field name="database_fetch_documents" string="Documents"/>
+                                <field name="database_fetch_draft_entries" string="Draft Journal Entries"/>
+                                <field name="database_fetch_tax_returns" string="Tax Returns"/>
+                            </div>
+                            <field name="database_last_synchro"/>
+                        </group>
+                    </group>
+                    <div class="o_horizontal_separator text-uppercase fw-bolder small mt-3 mb-3">User Management</div>
+                    <field name="database_user_ids" nolabel="1">
+                        <list editable="bottom" create="1" delete="0" no_open="1">
+                            <field name="name"/>
+                            <field name="login"/>
+                            <field name="latest_authentication" readonly="1"/>
+                            <field name="local_user_id" readonly="1" widget="many2one_avatar_user"/>
+                            <field name="project_id" column_invisible="1"/>
+                            <button name="action_remove_users" type="object" icon="delete" class="btn-link text-danger" invisible="local_user_id == uid" title="Remove access"/>
+                            <control>
+                                <create string="Add a user"/>
+                            </control>
+                        </list>
+                    </field>
+                </page>
+                <page name="database_kpis" string="KPIs" invisible="not database_hosting">
+                    <field name="database_kpi_base_definition_id" invisible="1"/>
+                    <field name="database_kpi_properties" widget="properties"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_view_databases_all">
+        <field name="name" eval="'Databases'"/>
+        <field name="path" eval="'databases'"/>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">list,kanban,form,calendar,activity</field>
+        <field name="view_id" ref="view_databases_project_list"/>
+        <field ref="view_databases_project_filter" name="search_view_id"/>
+        <field name="domain">[('database_hosting', '!=', False), ('is_template', '=', False)]</field>
+        <field name="context">{'default_database_hosting': 'premise'}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first client database</p>
+            <p>Track hosting, credentials and synchronization for each client database in one place.</p>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_view_tasks_all">
+        <field name="name">Tasks</field>
+        <field name="path">databases-tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">list,kanban,form,calendar,activity</field>
+        <field name="search_view_id" ref="project.view_task_search_form"/>
+        <field name="domain">[('project_id.database_hosting', '!=', False), ('has_template_ancestor', '=', False), ('has_project_template', '=', False)]</field>
+        <field name="context">{'search_default_open_tasks': 1}</field>
+    </record>
+
+    <record id="action_view_reporting" model="ir.actions.act_window">
+        <field name="name">Reporting</field>
+        <field name="path">databases-reporting</field>
+        <field name="res_model">report.project.task.user</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="search_view_id" ref="project.view_task_project_user_search"/>
+        <field name="domain">[('project_id.database_hosting', '!=', False)]</field>
+        <field name="context">{'group_by': [], 'graph_measure': '__count__'}</field>
+    </record>
+
+    <record model="ir.actions.act_window" id="action_databases_configuration">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module':'databases'}</field>
+    </record>
+
+</odoo>

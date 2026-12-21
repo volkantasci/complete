@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name" eval="'res.config.settings.view.form.inherit.databases'"/>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Databases" string="Databases" name="databases" groups="databases.group_databases_manager">
+                    <block title="Databases" id="databases_settings">
+                        <setting id="databases_project_template" help="Template offered when creating a client database from a project template.">
+                            <field name="databases_project_template_id" options="{'no_create': True}"/>
+                        </setting>
+                        <setting id="databases_saas_sso" help="Use single sign-on when connecting to hosted SaaS databases.">
+                            <field name="databases_saas_single_sign_on" string="SaaS SSO Auto-login"/>
+                        </setting>
+                        <setting id="databases_registry" help="Optional self-hosted fleet registry endpoint. Leave empty to keep the fleet local.">
+                            <div class="d-flex flex-column gap-2">
+                                <field name="databases_registry_url" placeholder="https://registry.example.com"/>
+                                <field name="databases_apikey" placeholder="Registry API key"/>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

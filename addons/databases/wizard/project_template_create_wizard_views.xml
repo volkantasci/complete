@@ -1,0 +1,27 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="project_project_view_form_simplified_template_databases" model="ir.ui.view">
+        <field name="name">project.template.create.wizard.form.databases</field>
+        <field name="model">project.template.create.wizard</field>
+        <field name="inherit_id" ref="project.project_project_view_form_simplified_template"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/group[1]" position="after">
+                <group string="Database">
+                    <group>
+                        <field name="database_hosting"/>
+                        <field name="database_url" placeholder="https://example.com"/>
+                        <field name="database_name"/>
+                    </group>
+                    <group>
+                        <field name="database_api_login" string="Database API Login"/>
+                        <field name="database_api_key" widget="password" autocomplete="new-password"/>
+                        <field name="database_fetch_documents"/>
+                        <field name="database_fetch_draft_entries"/>
+                        <field name="database_fetch_tax_returns"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

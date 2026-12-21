@@ -1,0 +1,9 @@
+id,name,model_id,group_id/id,operation,domain
+access_databases_user_manager,databases.user manager,databases.user,databases.group_databases_manager,crud,
+access_databases_user_user,databases.user user,databases.user,databases.group_databases_user,r,
+access_databases_manage_users_wizard_manager,databases.manage_users.wizard manager,databases.manage_users.wizard,databases.group_databases_manager,cru,
+access_databases_synchronization_wizard_user,databases.synchronization.wizard user,databases.synchronization.wizard,databases.group_databases_user,cru,
+rule_databases_project_user_read,Project/Database: user sees assigned databases,project.project,databases.group_databases_user,r,"[('database_hosting', '!=', False), ('database_user_ids.login', '=', user.login)]"
+rule_databases_project_manager,Project/Database: manager manages hosted databases,project.project,databases.group_databases_manager,crud,"[('database_hosting', '!=', False)]"
+rule_databases_project_global,Project/Database: hidden from non-database users,project.project,,crud,"['|', ('user_is_database_user', '=', True), ('database_hosting', '=', False)]"
+rule_databases_project_isolation,Project/Database: hosted databases restricted to managers and assigned users,project.project,,crud,"[(1, '=', 1)] if user.has_group('databases.group_databases_manager') else ['|', ('database_hosting', '=', False), ('database_user_ids.login', '=', user.login)]"

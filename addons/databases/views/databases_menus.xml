@@ -1,0 +1,9 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <menuitem id="menu_main_databases" name="Databases" sequence="62" web_icon="databases,static/description/icon.svg" groups="databases.group_databases_user"/>
+    <menuitem id="menu_databases" name="Databases" parent="menu_main_databases" action="action_view_databases_all" sequence="10"/>
+    <menuitem id="menu_tasks" name="Tasks" parent="menu_main_databases" action="action_view_tasks_all" sequence="20"/>
+    <menuitem id="menu_reporting" name="Reporting" parent="menu_main_databases" action="action_view_reporting" sequence="30"/>
+    <menuitem id="menu_configuration" name="Configuration" parent="menu_main_databases" action="action_databases_configuration" sequence="40" groups="databases.group_databases_manager"/>
+</odoo>

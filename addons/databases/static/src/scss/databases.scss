@@ -1,0 +1,110 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+// Fleet list, kanban and database form refinements (light scheme defaults).
+
+.o_databases_project_list {
+    .o_databases_row {
+        .o_data_cell[name="name"] {
+            font-weight: 600;
+        }
+    }
+
+    .o_databases_connect_btn,
+    .o_databases_settings_btn {
+        color: #017e84;
+        white-space: nowrap;
+        gap: 0.25rem;
+
+        &:hover,
+        &:focus {
+            color: #016b70;
+        }
+    }
+
+    .o_data_cell[data-column-id="column_0"],
+    .o_data_cell[name="name"] {
+        min-width: 0;
+    }
+}
+
+.o_databases_kanban {
+    .o_databases_kanban_card {
+        min-width: 0;
+    }
+}
+
+.o_field_properties[name="database_kpi_properties"] {
+    width: 100%;
+}
+
+@media (max-width: 767.98px) {
+    .o_databases_project_list {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+
+        table.o_list_table {
+            display: block;
+            width: 100%;
+        }
+
+        thead {
+            display: none;
+        }
+
+        tfoot {
+            display: none;
+        }
+
+        tbody {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding: 0.5rem;
+        }
+
+        tr.o_data_row {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.25rem 0.5rem;
+            width: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 0.25rem;
+            padding: 0.75rem;
+            background: var(--o-view-background-color, #ffffff);
+        }
+
+        td.o_data_cell,
+        td.o_list_record_selector,
+        td.o_list_buttons,
+        td.o_list_record_remove {
+            display: none;
+            border: 0;
+            padding: 0;
+        }
+
+        td.o_data_cell[name="name"] {
+            display: block;
+            flex: 1 1 100%;
+            order: 1;
+            font-weight: 600;
+            white-space: normal;
+            overflow-wrap: anywhere;
+        }
+
+        td.o_data_cell[name="user_id"] {
+            display: flex;
+            justify-content: flex-end;
+            order: 2;
+            width: 100%;
+            margin-left: auto;
+
+            .o_avatar {
+                margin-left: auto;
+            }
+        }
+    }
+}
