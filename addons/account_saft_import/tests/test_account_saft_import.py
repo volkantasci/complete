@@ -1,5 +1,6 @@
 # Copyright 2026 Complete contributors
 # SPDX-License-Identifier: AGPL-3.0-only
+from odoo import Command
 from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tools import BinaryBytes
@@ -127,20 +128,28 @@ class TestAccountSaftImport(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.company
         cls.env.ref("base.EUR").active = True
-        cls.company.write(
+        cls.company = cls.env["res.company"].create(
             {
                 "name": "SAF-T Import Lda",
                 "country_id": cls.env.ref("base.pt").id,
-                "account_fiscal_country_id": cls.env.ref("base.pt").id,
                 "currency_id": cls.env.ref("base.EUR").id,
                 "vat": False,
             }
         )
+        admin = cls.env.ref("base.user_admin").sudo()
+        admin.write({"company_ids": [Command.link(cls.company.id)]})
         cls.env["account.chart.template"].try_loading(
             "generic_coa", company=cls.company, install_demo=False
         )
+        cls.company.write(
+            {
+                "account_fiscal_country_id": cls.env.ref("base.pt").id,
+                "currency_id": cls.env.ref("base.EUR").id,
+            }
+        )
+        cls.env.user.sudo().write({"company_ids": [Command.link(cls.company.id)]})
+        cls.env = cls.env(context={**cls.env.context, "allowed_company_ids": [cls.company.id]})
 
     def _wizard(self, xml_content=SAFT_XML, opening=True):
         return self.env["account.saft.import.wizard"].create(

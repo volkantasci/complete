@@ -12,28 +12,28 @@
                         <h2>Imported Data</h2>
                         <hr/>
                         <ul class="o_import_summary_list">
-                            <li>
-                                <button name="action_open_account_view" type="object" class="o_import_summary_link" invisible="not import_summary_account_ids">
+                            <li invisible="not import_summary_account_ids">
+                                <button name="action_open_account_view" type="object" class="o_import_summary_link">
                                     <field name="import_summary_len_accounts" readonly="1"/>
                                 </button>
                             </li>
-                            <li>
-                                <button name="action_open_journal_view" type="object" class="o_import_summary_link" invisible="not import_summary_journal_ids">
+                            <li invisible="not import_summary_journal_ids">
+                                <button name="action_open_journal_view" type="object" class="o_import_summary_link">
                                     <field name="import_summary_len_journals" readonly="1"/>
                                 </button>
                             </li>
-                            <li>
-                                <button name="action_open_move_view" type="object" class="o_import_summary_link" invisible="not import_summary_move_ids">
+                            <li invisible="not import_summary_move_ids">
+                                <button name="action_open_move_view" type="object" class="o_import_summary_link">
                                     <field name="import_summary_len_moves" readonly="1"/>
                                 </button>
                             </li>
-                            <li>
-                                <button name="action_open_partner_view" type="object" class="o_import_summary_link" invisible="not import_summary_partner_ids">
+                            <li invisible="not import_summary_partner_ids">
+                                <button name="action_open_partner_view" type="object" class="o_import_summary_link">
                                     <field name="import_summary_len_partners" readonly="1"/>
                                 </button>
                             </li>
-                            <li>
-                                <button name="action_open_tax_view" type="object" class="o_import_summary_link" invisible="not import_summary_tax_ids">
+                            <li invisible="not import_summary_tax_ids">
+                                <button name="action_open_tax_view" type="object" class="o_import_summary_link">
                                     <field name="import_summary_len_taxes" readonly="1"/>
                                 </button>
                             </li>
