@@ -359,6 +359,8 @@ class TestDatabases(TransactionCase):
             'database_user_ids',
             'action_database_synchronize',
             'database_kpi_properties',
+            'string="Fetch"',
+            'name="database_fetch_documents"',
         ):
             self.assertIn(token, project_form)
         user_form = self.env['res.users'].get_view(
@@ -383,6 +385,8 @@ class TestDatabases(TransactionCase):
             'action_open_self',
             'database_nb_documents',
             'database_nb_users',
+            'string="Invite Users"',
+            'string="Remove Users"',
         ):
             self.assertIn(token, list_arch)
         wizard_arch = self.env['databases.manage_users.wizard'].get_view(
@@ -400,6 +404,7 @@ class TestDatabases(TransactionCase):
             'databases_project_template_id',
             'databases_saas_single_sign_on',
             'databases_registry_url',
+            'logo="/databases/static/description/icon.svg"',
         ):
             self.assertIn(token, settings_arch)
         for xmlid in (
