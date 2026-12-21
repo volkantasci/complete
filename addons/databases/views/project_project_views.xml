@@ -52,6 +52,8 @@ action = projects.action_database_remove_users()
             <list string="Databases" js_class="databases_project_list" create="1" edit="1" delete="0" multi_edit="1" default_order="sequence, name, id">
                 <header>
                     <button name="%(action_synchronize_all_databases)d" type="action" string="Synchronize" display="always" class="btn-secondary"/>
+                    <button name="%(action_invite_users)d" type="action" string="Invite Users" class="btn-secondary" groups="databases.group_databases_manager"/>
+                    <button name="%(action_remove_users)d" type="action" string="Remove Users" class="btn-secondary" groups="databases.group_databases_manager"/>
                 </header>
                 <field name="sequence" column_invisible="1"/>
                 <field column_invisible="1" name="active"/>
@@ -141,12 +143,10 @@ action = projects.action_database_remove_users()
                             <field name="database_version"/>
                         </group>
                         <group>
-                            <label for="database_fetch_documents" string="Fetch"/>
-                            <div class="d-flex flex-column">
-                                <field name="database_fetch_documents" string="Documents"/>
-                                <field name="database_fetch_draft_entries" string="Draft Journal Entries"/>
-                                <field name="database_fetch_tax_returns" string="Tax Returns"/>
-                            </div>
+                            <separator string="Fetch" colspan="2"/>
+                            <field name="database_fetch_documents" string="Documents"/>
+                            <field name="database_fetch_draft_entries" string="Draft Journal Entries"/>
+                            <field name="database_fetch_tax_returns" string="Tax Returns"/>
                             <field name="database_last_synchro"/>
                         </group>
                     </group>
