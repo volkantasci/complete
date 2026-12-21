@@ -1,0 +1,23 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+// Loaded only in the dark scheme: keep fleet links luminous and rows legible.
+
+.o_databases_project_list {
+    .o_databases_connect_btn,
+    .o_databases_settings_btn {
+        color: #38b2ac;
+
+        &:hover,
+        &:focus {
+            color: #63d1cb;
+        }
+    }
+
+    tr.o_data_row {
+        border-color: #363945;
+    }
+}
+
+.o_databases_kanban .o_databases_kanban_card {
+    color: #f1f3f5;
+}
