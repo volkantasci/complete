@@ -1,0 +1,79 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="utm_campaign_form_push_notifications" model="ir.ui.view">
+        <field name="name">utm.campaign.form.push.notifications</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button type="object"
+                        name="action_send_push_notification"
+                        string="New Push"
+                        groups="social.group_social_user"
+                        class="btn-primary"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button type="object"
+                        name="action_redirect_to_push_notifications"
+                        class="oe_stat_button"
+                        icon="notifications"
+                        invisible="social_push_notifications_count == 0"
+                        groups="social.group_social_user">
+                    <field widget="statinfo"
+                           name="social_push_notifications_count"
+                           string="Notifications"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Push Notifications"
+                      name="push_notifications"
+                      invisible="social_push_notifications_count == 0"
+                      groups="social.group_social_user">
+                    <field name="social_push_notification_ids"
+                           context="{'default_utm_campaign_id': id}">
+                        <list create="0">
+                            <field name="display_message"/>
+                            <field name="push_notification_title"/>
+                            <field name="state"
+                                   widget="badge"
+                                   decoration-muted="state == 'draft'"
+                                   decoration-info="state in ('scheduled', 'posting')"
+                                   decoration-success="'posted' == state"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="utm_campaign_kanban_push_notifications" model="ir.ui.view">
+        <field name="name">utm.campaign.kanban.push.notifications</field>
+        <field name="model">utm.campaign</field>
+        <field name="inherit_id" ref="utm.utm_campaign_view_kanban"/>
+        <field name="arch" type="xml">
+            <xpath expr="//kanban/field[@name='active']" position="after">
+                <field name="social_push_notifications_count" groups="social.group_social_user"/>
+            </xpath>
+            <xpath expr="//ul[@id='o_utm_actions']" position="inside">
+                <li t-if="record.social_push_notifications_count and record.social_push_notifications_count.raw_value > 0"
+                    class="list-group-item border-0 p-0 pe-3 bg-transparent"
+                    groups="social.group_social_user">
+                    <a name="action_redirect_to_push_notifications"
+                       type="object"
+                       class="o_social_push_campaign_link fw-semibold text-decoration-none">
+                        <t t-out="record.social_push_notifications_count.raw_value"/> Push
+                    </a>
+                </li>
+                <li class="list-group-item border-0 p-0 pe-3 bg-transparent"
+                    groups="social.group_social_user">
+                    <a name="action_send_push_notification"
+                       type="object"
+                       class="o_social_push_campaign_new fw-semibold text-decoration-none">
+                        New Push
+                    </a>
+                </li>
+            </xpath>
+        </field>
+    </record>
+</odoo>

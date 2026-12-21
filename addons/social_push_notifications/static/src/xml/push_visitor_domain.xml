@@ -1,0 +1,30 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="social_push_notifications.PushVisitorDomainField">
+        <div class="o_social_push_visitor_domain">
+            <button type="button"
+                    class="o_social_push_domain_chip"
+                    t-att-disabled="this.props.readonly"
+                    t-on-click="() => this.toggleEdit()">
+                <i class="oi o_social_push_domain_icon" data-icon="filter_alt" title="Visitor filter"/>
+                <span class="o_social_push_domain_label" t-out="this.summary"/>
+            </button>
+            <span class="o_social_push_domain_count">
+                <t t-out="this.count"/> record(s)
+            </span>
+            <div t-if="this.state.editing" class="o_social_push_domain_editor">
+                <input type="text"
+                       class="form-control form-control-sm"
+                       t-att-value="this.state.draft"
+                       t-on-input="(ev) => this.onInput(ev)"/>
+                <button type="button"
+                        class="btn btn-primary btn-sm"
+                        t-on-click="() => this.onApply()">Apply</button>
+                <button type="button"
+                        class="btn btn-link btn-sm"
+                        t-on-click="() => this.onCancel()">Cancel</button>
+            </div>
+        </div>
+    </t>
+</templates>
