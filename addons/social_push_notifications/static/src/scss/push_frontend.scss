@@ -1,0 +1,110 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_social_push_request_host {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1080;
+    max-width: calc(100vw - 40px);
+}
+
+.o_social_push_request {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 1080;
+    width: 360px;
+    max-width: calc(100vw - 40px);
+    background: #ffffff;
+    color: #212529;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.o_social_push_request_host .o_social_push_request {
+    position: static;
+    width: auto;
+    max-width: 360px;
+}
+
+.o_social_push_request_card {
+    padding: 16px;
+}
+
+.o_social_push_request_header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.o_social_push_request_icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex: 0 0 44px;
+    background: #f4f1f6;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #714b67;
+}
+
+.o_social_push_request_text {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.o_social_push_request_title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+    overflow-wrap: anywhere;
+}
+
+.o_social_push_request_body {
+    color: #495057;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.o_social_push_request_error {
+    color: #b02a37;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.o_social_push_request_actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.o_social_push_request_actions .btn-primary {
+    background-color: #714b67;
+    border-color: #714b67;
+}
+
+@media (max-width: 575.98px) {
+    .o_social_push_request_host {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        max-width: none;
+    }
+
+    .o_social_push_request {
+        right: 12px;
+        bottom: 12px;
+        left: 12px;
+        width: auto;
+        max-width: none;
+    }
+
+    .o_social_push_request_host .o_social_push_request {
+        max-width: none;
+    }
+}

@@ -1,0 +1,49 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_push_notifications" model="ir.ui.view">
+        <field name="name">Push Notification Website Settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="website.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[@id='livechat']" position="after">
+                <setting id="push_notifications"
+                         string="Push Notifications"
+                         help="Let visitors opt in to browser notifications for new content.">
+                    <field name="enable_push_notifications" class="o_light_label"/>
+                    <div invisible="not enable_push_notifications" class="content-group">
+                        <div class="row mt8">
+                            <label class="col-lg-3" string="Title" for="notification_request_title"/>
+                            <field name="notification_request_title" class="col-lg-9"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-3" string="Body" for="notification_request_body"/>
+                            <field name="notification_request_body" class="col-lg-9"/>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-3" string="Delay" for="notification_request_delay"/>
+                            <div class="col-lg-9 d-flex align-items-center gap-2">
+                                <field name="notification_request_delay" class="o_field_widget o_social_push_delay"/>
+                                <span class="text-muted">seconds</span>
+                            </div>
+                        </div>
+                        <div class="row mt8">
+                            <label class="col-lg-3" string="Icon" for="notification_request_icon"/>
+                            <field name="notification_request_icon"
+                                   widget="image"
+                                   class="col-lg-9 o_avatar o_social_push_icon_upload"
+                                   options="{'preview_image': 'notification_request_icon'}"/>
+                        </div>
+                        <div class="row mt8">
+                            <div class="col-lg-9 offset-lg-3">
+                                <widget
+                                    name="push_notification_request_preview_button"
+                                />
+                            </div>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

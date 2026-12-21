@@ -1,0 +1,160 @@
+/* Copyright 2026 Complete contributors */
+/* SPDX-License-Identifier: AGPL-3.0-only */
+
+.o_social_push_preview {
+    font-size: 13px;
+
+    .o_social_push_preview_desktop {
+        background: #2b2b2b;
+        border-radius: 8px;
+        color: #f4f4f4;
+        padding: 12px;
+    }
+
+    .o_social_push_preview_card {
+        display: flex;
+        gap: 12px;
+        background: #3b3b3b;
+        border: 1px solid #4a4a4a;
+        border-radius: 8px;
+        padding: 12px;
+    }
+
+    .o_social_push_preview_icon_box {
+        flex: 0 0 48px;
+    }
+
+    .o_social_push_preview_icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 10px;
+        object-fit: cover;
+        background: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .o_social_push_preview_icon_placeholder {
+        color: #714b67;
+        font-size: 22px;
+    }
+
+    .o_social_push_preview_content {
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .o_social_push_preview_title {
+        font-weight: 700;
+        color: #ffffff;
+        margin-bottom: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .o_social_push_preview_message {
+        color: #d6d6d6;
+        overflow-wrap: anywhere;
+    }
+
+    .o_social_push_preview_target {
+        color: #9ecbff;
+        margin-top: 6px;
+        overflow-wrap: anywhere;
+    }
+
+    .o_social_push_preview_origin {
+        color: #b5b5b5;
+        font-size: 11px;
+        margin-top: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .o_social_push_preview_taskbar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        background: #090909;
+        border-radius: 0 0 8px 8px;
+        margin: 10px -12px -12px;
+        padding: 8px 12px;
+    }
+
+    .o_social_push_preview_taskbar_dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #6c757d;
+        display: inline-block;
+    }
+}
+
+.o_social_push_visitor_domain {
+    .o_social_push_domain_chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #714b67;
+        background: #fbf5f9;
+        color: #4d3446;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .o_social_push_domain_icon {
+        font-size: 16px;
+        color: #714b67;
+    }
+
+    .o_social_push_domain_count {
+        color: #0f766e;
+        margin-left: 8px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .o_social_push_domain_editor {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+    }
+}
+
+.o_social_push_fields {
+    .o_field_image img {
+        max-height: 72px;
+    }
+}
+
+.o_social_push_notebook {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.o_social_push_preview_btn {
+    min-width: 84px;
+}
+
+.o_social_push_request_preview_dialog {
+    padding: 4px;
+}
+
+.o_social_push_request_preview_dialog .o_social_push_request {
+    position: static;
+    max-width: none;
+    margin: 0;
+    box-shadow: none;
+}
+
+.o_social_push_icon_upload img {
+    max-height: 60px;
+}
+
+.o_social_push_delay {
+    width: 72px;
+    display: inline-block;
+}

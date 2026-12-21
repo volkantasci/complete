@@ -1,0 +1,76 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="social_post_form_push_notifications" model="ir.ui.view">
+        <field name="name">social.post.form.push.notifications</field>
+        <field name="model" eval="'social.post'"/>
+        <field name="inherit_id" ref="social.complete_social_post_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='has_active_accounts']" position="after">
+                <field invisible="1" name="has_push_notifications_account"/>
+                <field invisible="1" name="push_notifications_visitor_count"/>
+            </xpath>
+            <xpath expr="//div[hasclass('o_social_composer_left')]/div[hasclass('mb-3')][1]" position="after">
+                <notebook class="o_social_push_notebook" invisible="not has_push_notifications_account">
+                    <page name="push_notifications" string="Push Notification">
+                        <div class="pt-2">
+                            <group class="o_social_push_fields">
+                                <field name="push_notifications_scheduled_date"
+                                       string="Post On"
+                                       placeholder="Immediately"
+                                       readonly="state != 'draft'"/>
+                                <field name="push_notification_title" readonly="state != 'draft'"/>
+                                <field name="push_notification_message" readonly="state != 'draft'"/>
+                                <field name="push_notification_target_url" readonly="state != 'draft'"/>
+                                <field widget="image" name="push_notification_image"
+                                       readonly="state != 'draft'"
+                                       options="{'preview_image': 'push_notification_image'}"/>
+                            </group>
+                            <div class="o_social_push_visitor_domain mt-2">
+                                <field name="visitor_domain"
+                                       widget="push_visitor_domain"
+                                       readonly="state != 'draft'"
+                                       nolabel="1"/>
+                            </div>
+                        </div>
+                    </page>
+                </notebook>
+            </xpath>
+            <xpath expr="//div[hasclass('rounded-end')]" position="inside">
+                <div invisible="not has_push_notifications_account">
+                    <field name="push_notifications_preview" readonly="1" nolabel="1"/>
+                </div>
+            </xpath>
+            <xpath expr="//notebook[hasclass('o_social_split_notebook')]" position="inside">
+                <page name="push_notifications" string="Push Notification" invisible="not has_push_notifications_account">
+                    <div class="row g-3 pt-2">
+                        <div class="col-12 col-lg-7">
+                            <group class="o_social_push_fields">
+                                <field name="push_notifications_scheduled_date"
+                                       string="Post On"
+                                       placeholder="Immediately"
+                                       readonly="state != 'draft'"/>
+                                <field name="push_notification_title" readonly="state != 'draft'"/>
+                                <field name="push_notification_message" readonly="state != 'draft'"/>
+                                <field name="push_notification_target_url" readonly="state != 'draft'"/>
+                                <field widget="image" name="push_notification_image"
+                                       readonly="state != 'draft'"
+                                       options="{'preview_image': 'push_notification_image'}"/>
+                            </group>
+                            <div class="o_social_push_visitor_domain mt-2">
+                                <field name="visitor_domain"
+                                       widget="push_visitor_domain"
+                                       readonly="state != 'draft'"
+                                       nolabel="1"/>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-5 o_social_preview_panel p-3 rounded">
+                            <div class="fw-bold mb-2">Preview</div>
+                            <field name="push_notifications_preview" readonly="1" nolabel="1"/>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

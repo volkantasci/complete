@@ -1,0 +1,23 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name='social_push_notifications.PushNotificationRequestPreviewButton'>
+        <button type="button"
+                class="btn btn-secondary o_social_push_preview_btn"
+                t-on-click="() => this.onPreview()">
+            Preview
+        </button>
+    </t>
+
+    <t t-name="social_push_notifications.PushNotificationPreviewDialog">
+        <Dialog title="'Push Notification Preview'" size="'sm'" footer="false">
+            <div class="o_social_push_request_preview_dialog">
+                <PushNotificationRequest title="this.props.title"
+                                         body="this.props.body"
+                                         iconUrl="this.props.iconUrl"
+                                         onAllow="this.onRequestAllow"
+                                         onClose="this.onRequestClose"/>
+            </div>
+        </Dialog>
+    </t>
+</templates>

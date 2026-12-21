@@ -1,0 +1,29 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <data noupdate="1">
+        <record model="social.media" id="social_media_push_notifications">
+            <field name="name">Push Notifications</field>
+            <field name="media_description">Reach opted-in website visitors with browser notifications.</field>
+            <field name="media_type" eval="'push_notifications'"/>
+            <field name="image" type="bytes" file="social_push_notifications/static/src/img/push_icon.png"/>
+            <field name="max_post_length">0</field>
+            <field name="has_streams" eval="False"/>
+            <field eval="False" name="can_link_accounts"/>
+            <field name="has_livechat" eval="False"/>
+        </record>
+
+        <record model="utm.source" id="utm_source_push_notification">
+            <field name="name">Push Notification</field>
+        </record>
+
+        <record model="ir.actions.server" id="social_send_push_notifications_action_server">
+            <field name="name">Send Push Notifications</field>
+            <field name="model_id" ref="website.model_website_visitor"/>
+            <field name="binding_model_id" ref="website.model_website_visitor"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">action = records.action_send_push_notifications()</field>
+        </record>
+    </data>
+</odoo>

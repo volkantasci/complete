@@ -1,0 +1,41 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name='social_push_notifications.PushNotificationRequest'>
+        <div class="o_social_push_request" role="dialog" t-att-aria-label="this.displayTitle">
+            <div class="o_social_push_request_card">
+                <div class="o_social_push_request_header">
+                    <img t-if="this.props.iconUrl"
+                         t-att-src="this.props.iconUrl"
+                         class="o_social_push_request_icon"
+                         alt="Notification icon"/>
+                    <span t-else="" class="o_social_push_request_icon o_social_push_request_icon_placeholder">
+                        <i class="oi" data-icon="notifications" title="Notification"/>
+                    </span>
+                    <div class="o_social_push_request_text">
+                        <div class="o_social_push_request_title" t-out="this.displayTitle"/>
+                        <div class="o_social_push_request_body" t-out="this.displayBody"/>
+                    </div>
+                </div>
+                <div t-if="this.state.error"
+                     class="o_social_push_request_error"
+                     role="alert"
+                     t-out="this.state.error"/>
+                <div class="o_social_push_request_actions">
+                    <button type="button"
+                            class="btn btn-primary btn-sm o_social_push_request_allow"
+                            t-att-disabled="this.state.requesting"
+                            t-on-click="() => this.onAllow()">
+                        <t t-if="this.state.requesting">Please wait…</t>
+                        <t t-else="">Allow notifications</t>
+                    </button>
+                    <button type="button"
+                            class="btn btn-link btn-sm o_social_push_request_dismiss"
+                            t-on-click="() => this.onDismiss()">
+                        Not now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
