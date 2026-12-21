@@ -38,6 +38,12 @@
             "social_push_notifications/static/src/xml/push_notification_preview.xml",
             "social_push_notifications/static/src/xml/push_visitor_domain.xml",
         ],
+        "web.assets_frontend": [
+            "social_push_notifications/static/src/scss/push_frontend.scss",
+            "social_push_notifications/static/src/xml/push_notification_request.xml",
+            "social_push_notifications/static/src/js/push_notification_request.js",
+            "social_push_notifications/static/src/js/push_notification_request_interaction.js",
+        ],
         "social_push_notifications.assets_push_notifications": [
             "social_push_notifications/static/src/scss/push_frontend.scss",
             "social_push_notifications/static/src/js/push_notification_request.js",

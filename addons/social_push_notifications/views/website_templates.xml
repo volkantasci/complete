@@ -2,15 +2,9 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <odoo>
     <template id="layout_push_notifications" inherit_id="website.layout" name="Social Push Notifications Assets">
-        <xpath expr="//head" position="inside">
-            <t t-if="website and website.enable_push_notifications">
-                <t t-call-assets="social_push_notifications.assets_push_notifications" t-js="false"/>
-            </t>
-        </xpath>
         <xpath expr="//body" position="inside">
             <t t-if="website and website.enable_push_notifications">
                 <div id="o_social_push_notifications_root"/>
-                <t t-call-assets="social_push_notifications.assets_push_notifications" t-css="false"/>
             </t>
         </xpath>
     </template>
