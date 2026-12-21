@@ -14,6 +14,10 @@ Optional OAuth2 single sign-on support for the Databases application.
   `databases_auth.oauth_provider_url`; when unset Connect falls back to the
   direct database URL.
 
+## Screenshots
+
+- [Databases User Tab](../../docs/assets/databases/databases_user_tab.png)
+
 ## Provenance
 
 Spec package: 038-wave-d10-compliance-imports-saas. The provenance record is
