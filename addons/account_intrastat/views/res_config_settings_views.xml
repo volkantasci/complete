@@ -1,0 +1,33 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="res_config_settings_view_form_intrastat" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.intrastat</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//setting[@id='intrastat_statistics']" position="after">
+                    <setting id="intrastat_settings" string="Intrastat" help="Default transaction codes and region used on Intrastat declarations">
+                        <div class="content-group">
+                            <field name="company_country_id" invisible="1"/>
+                            <field invisible="1" name="has_country_regions"/>
+                            <div class="row mt8">
+                                <label for="intrastat_default_invoice_transaction_code_id" class="col-lg-4 o_light_label"/>
+                                <field name="intrastat_default_invoice_transaction_code_id" options="{}"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="intrastat_default_refund_transaction_code_id" class="col-lg-4 o_light_label"/>
+                                <field name="intrastat_default_refund_transaction_code_id" options="{}"/>
+                            </div>
+                            <div invisible="not has_country_regions" class="row mt8">
+                                <label class="col-lg-4 o_light_label" for="intrastat_region_id"/>
+                                <field name="intrastat_region_id" options="{}"/>
+                            </div>
+                        </div>
+                    </setting>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

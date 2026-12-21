@@ -1,0 +1,31 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <template id="report_invoice_intrastat" inherit_id="account.report_invoice_document">
+        <xpath expr="//table[@name='invoice_line_table']" position="after">
+            <div class="o_intrastat_invoice_details mb-3" t-if="o.intrastat_country_id and o.move_type in ('out_invoice', 'out_refund', 'in_invoice', 'in_refund')">
+                <strong>Intrastat details</strong>
+                <table class="table table-sm mb-0">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Transaction</th>
+                            <th>Commodity</th>
+                            <th>Origin</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="o.invoice_line_ids" t-as="line" t-key="line.id">
+                            <tr t-if="line.display_type == 'product'">
+                                <td><span t-out="line.product_id.display_name"/></td>
+                                <td><span t-out="line.intrastat_transaction_id.display_name"/></td>
+                                <td><span t-out="line.product_id.intrastat_code_id.display_name"/></td>
+                                <td><span t-out="line.intrastat_product_origin_country_id.code"/></td>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+            </div>
+        </xpath>
+    </template>
+</odoo>

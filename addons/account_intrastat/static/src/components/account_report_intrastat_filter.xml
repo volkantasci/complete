@@ -1,0 +1,37 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit="account_reports.AccountReportAction" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_ar_dropdown') and .//button[@data-filter='comparison']]" position="after">
+            <div class="o_ar_dropdown o_intrastat_mode_wrap" t-if="this.state.options.intrastat_type">
+                <button type="button" class="o_ar_chip o_intrastat_mode_chip" data-filter="intrastat_mode" t-on-click.stop="() => this.toggleMenu('intrastat_mode')">
+                    <i class="oi" data-icon="tune"/>
+                    <span t-out="this.intrastatModeLabel"/>
+                    <i class="oi" data-icon="arrow_drop_down"/>
+                </button>
+                <div t-if="this.state.openMenu === 'intrastat_mode'" class="o_ar_popover" t-on-click.stop="">
+                    <div class="o_ar_pop_section">Direction</div>
+                    <t t-foreach="this.state.options.intrastat_direction_options || []" t-as="opt" t-key="opt.key">
+                        <button type="button" t-attf-class="o_ar_pop_item #{opt.selected ? 'is-selected' : ''}" t-on-click="() => this.onToggleIntrastatDirection(opt.key)">
+                            <span t-out="opt.name"/>
+                            <i t-if="opt.selected" class="oi" data-icon="check"/>
+                        </button>
+                    </t>
+                    <div class="o_ar_pop_divider"/>
+                    <button type="button" t-attf-class="o_ar_pop_item #{this.state.options.intrastat_extended ? 'is-selected' : ''}" t-on-click="() => this.onSetIntrastatOption('intrastat_extended', !this.state.options.intrastat_extended)">
+                        <span>Extended mode</span>
+                        <i t-if="this.state.options.intrastat_extended" class="oi" data-icon="check"/>
+                    </button>
+                    <button type="button" t-attf-class="o_ar_pop_item #{this.state.options.intrastat_with_vat ? 'is-selected' : ''}" t-on-click="() => this.onSetIntrastatOption('intrastat_with_vat', !this.state.options.intrastat_with_vat)">
+                        <span>Partners with VAT numbers</span>
+                        <i t-if="this.state.options.intrastat_with_vat" class="oi" data-icon="check"/>
+                    </button>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('o_ar_filter_bar')]/div[1]/button/span[1]" position="replace">
+            <t t-if="this.state.options.intrastat_type">Report: <t t-out="this.state.options.selected_variant_name || this.state.options.report_name"/></t>
+            <t t-else="" t-out="this.state.options.selected_variant_name || this.state.options.report_name"/>
+        </xpath>
+    </t>
+</templates>

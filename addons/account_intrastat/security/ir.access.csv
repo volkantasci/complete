@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_intrastat_code_readonly,account.intrastat.code readonly,account.intrastat.code,account.group_account_readonly,r,
+access_intrastat_code_invoice,account.intrastat.code invoice,account.intrastat.code,account.group_account_invoice,r,
+access_intrastat_code_manager,account.intrastat.code manager,account.intrastat.code,account.group_account_manager,crud,

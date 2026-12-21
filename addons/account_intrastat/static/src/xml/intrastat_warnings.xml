@@ -1,0 +1,14 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name="account_intrastat.warnings">
+        <div class="o_intrastat_warnings">
+            <t t-foreach="warnings" t-as="warning" t-key="warning.id || warning_index">
+                <div t-attf-class="o_intrastat_warning #{warning.level === 'warning' ? 'is-warning' : ''}">
+                    <span t-out="warning.message"/>
+                    <button t-if="warning.action and warning.action_text" type="button" class="o_ar_banner_link" t-out="warning.action_text"/>
+                </div>
+            </t>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,50 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="account.report" id="intrastat_report">
+        <field name="name" eval="'Intrastat (Goods)'"/>
+        <field name="sequence" eval="10"/>
+        <field ref="model_account_intrastat_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_multi_company" eval="'selector'"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_account_type" eval="'disabled'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_line_comparison" eval="False"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="search_bar" eval="False"/>
+        <field name="default_opening_date_filter" eval="'this_month'"/>
+        <field name="currency_translation" eval="'current'"/>
+    </record>
+    <record model="account.report" id="intrastat_report_services">
+        <field name="name" eval="'Intrastat (Services)'"/>
+        <field eval="11" name="sequence"/>
+        <field ref="intrastat_report" name="root_report_id"/>
+        <field name="availability_condition" eval="'always'"/>
+        <field ref="model_account_intrastat_report_handler" name="custom_handler_model_id"/>
+        <field name="filter_multi_company" eval="'selector'"/>
+        <field name="filter_journals" eval="False"/>
+        <field name="filter_partner" eval="False"/>
+        <field name="filter_account_type" eval="'disabled'"/>
+        <field name="filter_show_draft" eval="True"/>
+        <field name="filter_period_comparison" eval="True"/>
+        <field name="filter_growth_comparison" eval="False"/>
+        <field name="filter_line_comparison" eval="False"/>
+        <field name="filter_unfold_all" eval="False"/>
+        <field name="search_bar" eval="False"/>
+        <field name="default_opening_date_filter" eval="'this_month'"/>
+        <field name="currency_translation" eval="'current'"/>
+    </record>
+    <record model="ir.actions.client" id="action_account_report_intrastat">
+        <field name="name">Intrastat</field>
+        <field name="tag" eval="'account_report'"/>
+        <field name="path" eval="'intrastat'"/>
+        <field name="context" eval="{'report_id': ref('intrastat_report')}"/>
+    </record>
+    <menuitem id="menu_action_account_report_intrastat" name="Intrastat" parent="account.account_reports_taxes_and_fiscal_menu" action="action_account_report_intrastat" sequence="30" groups="account.group_account_readonly,account.group_account_basic,account.group_account_invoice"/>
+    <record id="account_reports.menu_action_account_report_sales" model="ir.ui.menu">
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

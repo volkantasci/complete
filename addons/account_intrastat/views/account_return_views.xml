@@ -1,0 +1,46 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record id="view_account_return_type_form_intrastat" model="ir.ui.view">
+        <field name="name">account.return.type.form.inherit.intrastat</field>
+        <field name="model" eval="'account.return.type'"/>
+        <field name="inherit_id" ref="account_reports.view_account_return_type_form"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='is_ec_sales_list_return_type']" position="after">
+                    <field name="is_intrastat_return_type"/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+    <record id="view_account_return_form_intrastat" model="ir.ui.view">
+        <field name="name">account.return.form.inherit.intrastat</field>
+        <field name="model" eval="'account.return'"/>
+        <field name="inherit_id" ref="account_reports.view_account_return_form"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='tax_unit_id']" position="before">
+                    <field name="is_intrastat_return" invisible="1"/>
+                </xpath>
+                <xpath expr="//header/button[@name='action_reset_tax_return_common']" position="after">
+                    <button name="action_reset_2_states" type="object" string="Reset Intrastat" class="btn-secondary" invisible="not is_intrastat_return or state == 'new'" groups="account.group_account_manager"/>
+                </xpath>
+            </data>
+        </field>
+    </record>
+    <record id="view_account_return_kanban_intrastat" model="ir.ui.view">
+        <field name="name">account.return.kanban.inherit.intrastat</field>
+        <field name="model" eval="'account.return'"/>
+        <field name="inherit_id" ref="account_reports.view_account_return_kanban"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//kanban/field[@name='is_completed']" position="before">
+                    <field name="is_intrastat_return"/>
+                </xpath>
+                <xpath expr="//t[@t-name='card']//div[@class='o_ar_return_meta']" position="inside">
+                    <span t-if="record.is_intrastat_return.raw_value" class="o_ar_badge_pending">Intrastat</span>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

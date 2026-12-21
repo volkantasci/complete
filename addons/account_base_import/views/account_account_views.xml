@@ -1,0 +1,18 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<odoo>
+    <record model="ir.ui.view" id="view_account_base_import_list">
+        <field name="name">account.account.list.base.import</field>
+        <field name="model">account.account</field>
+        <field name="inherit_id" ref="account.view_account_list"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//list/field[1]" position="before">
+                    <header>
+                        <button name="%(account_base_import.action_open_import_guide)d" type="action" string="Import" class="btn-secondary"/>
+                    </header>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

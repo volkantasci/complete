@@ -1,0 +1,47 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-name='account_base_import.accountImportTemplate'>
+        <div class="o_account_import_guide">
+            <div class="o_import_guide_content">
+                <h1>Accounting Import Options</h1>
+                <p class="o_import_guide_subtitle">Use a prepared template to bring your data in faster.</p>
+                <div class="saft-import"/>
+                <section class="o_import_section o_excel_import_section">
+                    <h2>Excel Import</h2>
+                    <p>Load CSV or Excel files to set up your accounting data.</p>
+                    <div class="o_import_grid">
+                        <div class="o_import_card">
+                            <h3>Import contacts</h3>
+                            <p>Load customers or suppliers and their contacts using a <a class="o_import_template_link" href="/base/static/xls/contacts_import_template.xlsx" target="_blank" rel="noopener">template</a>.</p>
+                            <button type="button" class="btn btn-primary o_import_primary" t-on-click="() => this.openAction('account_base_import.action_partner_import')">Import Contacts</button>
+                        </div>
+                        <div class="o_import_card">
+                            <h3 class="o_import_card_title">Import Chart of Accounts</h3>
+                            <p>Load the chart of accounts and opening balances using a <a class="o_import_template_link" href="/account/static/xls/coa_import_template.xlsx" target="_blank" rel="noopener">template</a>.</p>
+                            <div class="o_import_actions">
+                                <button type="button" class="btn btn-primary o_import_primary" t-on-click="() => this.openAction('account_base_import.action_account_import')">Import CoA</button>
+                                <span>or</span>
+                                <button type="button" class="btn btn-link p-0 o_import_review_link" t-on-click="() => this.openAction('account_base_import.action_open_coa_setup')">Review Manually</button>
+                            </div>
+                        </div>
+                        <div class="o_import_card">
+                            <h3>Import Journal Items</h3>
+                            <p>Useful for loading open receivables and payables with a <a class="o_import_template_link" href="/account/static/xls/aml_import_template.xlsx" target="_blank" rel="noopener">template</a>.</p>
+                            <button type="button" class="btn btn-primary o_import_primary" t-on-click="() => this.openAction('account_base_import.action_account_move_line_import')">Import Journal Items</button>
+                        </div>
+                        <div class="o_import_card">
+                            <h3 class="o_import_card_title">Import Assets &amp; Depreciation Models</h3>
+                            <p>Load fixed assets, their opening depreciation values, or depreciation models using a <a class="o_import_template_link" t-att-href="this.assetTemplateUrl" target="_blank" rel="noopener">template</a>.</p>
+                            <div class="o_import_actions">
+                                <button type="button" class="btn btn-primary o_import_primary" t-on-click="() => this.openAction('account_base_import.action_asset_import')">Import Assets</button>
+                                <button type="button" class="btn btn-secondary o_import_secondary" t-on-click="() => this.openAction('account_base_import.action_depreciation_model_import')">Import Depreciation Models</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="o_import_guide_tip">Tip: import opening balances through the Chart of Accounts import. Use Journal Items only for unreconciled entries in Payable and Receivable accounts.</p>
+                </section>
+            </div>
+        </div>
+    </t>
+</templates>

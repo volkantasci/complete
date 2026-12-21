@@ -1,0 +1,12 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<templates xml:space="preserve">
+    <t t-inherit-mode="extension" t-inherit="account.M2OCellWithExtraFields">
+        <xpath position="inside" expr="//div[@id='extra_fields']">
+            <div t-if="this.showIntrastatDetails" class="o_intrastat_line_details">
+                <Field name="'intrastat_transaction_id'" record="this.props.record" readonly="this.props.readonly"/>
+                <Field name="'intrastat_product_origin_country_id'" record="this.props.record" readonly="this.props.readonly"/>
+            </div>
+        </xpath>
+    </t>
+</templates>
