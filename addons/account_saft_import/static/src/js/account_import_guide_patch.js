@@ -14,7 +14,7 @@ patch(AccountImportGuide.prototype, {
             this.saftState.available = await this.orm.call(
                 "res.company",
                 "is_saft_import_available",
-                [],
+                [this.companyId],
                 { context: { allowed_company_ids: [this.companyId] } }
             );
         });

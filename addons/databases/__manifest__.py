@@ -11,6 +11,7 @@
     "author": "Complete contributors",
     "website": "https://github.com/volkantasci/complete",
     "license": "AGPL-3",
+    "icon": "/databases/static/description/icon.svg",
     "depends": [
         "project",
     ],
