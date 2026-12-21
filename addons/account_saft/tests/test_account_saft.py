@@ -12,26 +12,42 @@ class TestAccountSaft(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.company
         cls.env.ref("base.EUR").active = True
-        cls.company.write(
+        cls.company = cls.env["res.company"].create(
             {
                 "name": "Saft Export GmbH",
                 "country_id": cls.env.ref("base.de").id,
-                "account_fiscal_country_id": cls.env.ref("base.de").id,
                 "currency_id": cls.env.ref("base.EUR").id,
                 "vat": "DE123456788",
             }
         )
+        admin = cls.env.ref("base.user_admin").sudo()
+        admin.write({"company_ids": [Command.link(cls.company.id)]})
         cls.env["account.chart.template"].try_loading(
             "generic_coa", company=cls.company, install_demo=False
         )
+        cls.company.write(
+            {
+                "account_fiscal_country_id": cls.env.ref("base.de").id,
+                "currency_id": cls.env.ref("base.EUR").id,
+            }
+        )
+        cls.env.user.sudo().write({"company_ids": [Command.link(cls.company.id)]})
+        cls.env = cls.env(context={**cls.env.context, "allowed_company_ids": [cls.company.id]})
         Journal = cls.env["account.journal"].with_company(cls.company)
-        cls.journal = Journal.search([("type", "=", "general")], limit=1)
+        cls.journal = Journal.search(
+            [("company_id", "=", cls.company.id), ("type", "=", "general")], limit=1
+        )
         Account = cls.env["account.account"].with_company(cls.company)
-        cls.bank_account = Account.search([("account_type", "=", "asset_cash")], limit=1)
-        cls.income_account = Account.search([("account_type", "=", "income")], limit=1)
-        cls.expense_account = Account.search([("account_type", "=", "expense")], limit=1)
+        cls.bank_account = Account.search(
+            [("company_ids", "in", [cls.company.id]), ("account_type", "=", "asset_cash")], limit=1
+        )
+        cls.income_account = Account.search(
+            [("company_ids", "in", [cls.company.id]), ("account_type", "=", "income")], limit=1
+        )
+        cls.expense_account = Account.search(
+            [("company_ids", "in", [cls.company.id]), ("account_type", "=", "expense")], limit=1
+        )
         cls.partner = cls.env["res.partner"].create(
             {
                 "name": "Harbor Customer",
@@ -73,6 +89,7 @@ class TestAccountSaft(TransactionCase):
             .with_company(cls.company)
             .create(
                 {
+                    "company_id": cls.company.id,
                     "move_type": "entry",
                     "journal_id": cls.journal.id,
                     "date": move_date,

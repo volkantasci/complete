@@ -37,7 +37,7 @@
                 <xpath expr="//kanban/field[@name='is_completed']" position="before">
                     <field name="is_intrastat_return"/>
                 </xpath>
-                <xpath expr="//t[@t-name='card']//div[@class='o_ar_return_meta']" position="inside">
+                <xpath expr="//div[hasclass('o_ar_return_meta')]" position="inside">
                     <span t-if="record.is_intrastat_return.raw_value" class="o_ar_badge_pending">Intrastat</span>
                 </xpath>
             </data>

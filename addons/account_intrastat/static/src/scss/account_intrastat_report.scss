@@ -47,3 +47,29 @@
         overflow-x: auto;
     }
 }
+.o_ar_root:has(.o_intrastat_mode_chip) .o_ar_sheet {
+    max-width: calc(100vw - 44px);
+}
+
+.o_ar_root:has(.o_intrastat_mode_chip) .o_ar_table {
+    th {
+        padding-left: 7px;
+        padding-right: 7px;
+        font-size: 11.5px;
+    }
+    td {
+        padding-left: 7px;
+        padding-right: 7px;
+    }
+    td.is-label {
+        min-width: 150px;
+    }
+    td.is-num {
+        min-width: 72px;
+    }
+    thead th:last-child,
+    tbody td:last-child {
+        padding-right: 10px;
+    }
+}
+

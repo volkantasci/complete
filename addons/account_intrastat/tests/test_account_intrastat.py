@@ -16,13 +16,11 @@ class TestAccountIntrastat(TransactionCase):
         cls.country_be = cls.env.ref("base.be")
         cls.country_de = cls.env.ref("base.de")
         cls.country_nl = cls.env.ref("base.nl")
-        cls.company = cls.env.company
         cls.env.ref("base.EUR").active = True
-        cls.company.write(
+        cls.company = cls.env["res.company"].create(
             {
                 "name": "Nordvik Intrastat ApS",
                 "country_id": cls.env.ref("base.dk").id,
-                "account_fiscal_country_id": cls.env.ref("base.dk").id,
                 "currency_id": cls.env.ref("base.EUR").id,
                 "vat": "DK12345674",
                 "city": "Aarhus",
@@ -30,9 +28,19 @@ class TestAccountIntrastat(TransactionCase):
                 "phone": "+4512345678",
             }
         )
+        admin = cls.env.ref("base.user_admin").sudo()
+        admin.write({"company_ids": [Command.link(cls.company.id)]})
         cls.env["account.chart.template"].try_loading(
             "generic_coa", company=cls.company, install_demo=False
         )
+        cls.company.write(
+            {
+                "account_fiscal_country_id": cls.env.ref("base.dk").id,
+                "currency_id": cls.env.ref("base.EUR").id,
+            }
+        )
+        cls.env.user.sudo().write({"company_ids": [Command.link(cls.company.id)]})
+        cls.env = cls.env(context={**cls.env.context, "allowed_company_ids": [cls.company.id]})
         cls.tx_code = cls.env.ref("account_intrastat.intrastat_transaction_11")
         cls.transport_code = cls.env.ref("account_intrastat.intrastat_transport_3")
         cls.commodity = cls.env.ref("account_intrastat.intrastat_commodity_85011010")
@@ -44,20 +52,39 @@ class TestAccountIntrastat(TransactionCase):
             }
         )
         Journal = cls.env["account.journal"].with_company(cls.company)
-        cls.sale_journal = Journal.search([("type", "=", "sale")], limit=1)
-        cls.purchase_journal = Journal.search([("type", "=", "purchase")], limit=1)
+        cls.sale_journal = Journal.search(
+            [("company_id", "=", cls.company.id), ("type", "=", "sale")], limit=1
+        )
+        cls.purchase_journal = Journal.search(
+            [("company_id", "=", cls.company.id), ("type", "=", "purchase")], limit=1
+        )
         Account = cls.env["account.account"].with_company(cls.company)
-        cls.income_account = Account.search([("account_type", "=", "income")], limit=1)
-        cls.expense_account = Account.search([("account_type", "=", "expense")], limit=1)
+        cls.income_account = Account.search(
+            [("company_ids", "in", [cls.company.id]), ("account_type", "=", "income")], limit=1
+        )
+        cls.expense_account = Account.search(
+            [("company_ids", "in", [cls.company.id]), ("account_type", "=", "expense")], limit=1
+        )
         cls.partner_be = cls.env['res.partner'].create(
-            {"name": "Belgian Buyer", "vat": "BE0477472701", "country_id": cls.country_be.id}
+            {
+                "name": "Belgian Buyer",
+                "vat": "BE0477472701",
+                "country_id": cls.country_be.id,
+                "company_id": cls.company.id,
+            }
         )
         cls.partner_de = cls.env["res.partner"].create(
-            {"name": "German Supplier", "vat": "DE123456788", "country_id": cls.country_de.id}
+            {
+                "name": "German Supplier",
+                "vat": "DE123456788",
+                "country_id": cls.country_de.id,
+                "company_id": cls.company.id,
+            }
         )
-        cls.goods_product = cls.env["product.product"].create(
+        cls.goods_product = cls.env["product.product"].with_company(cls.company).create(
             {
                 "name": "Synchronous Motor 4.5kW",
+                "company_id": cls.company.id,
                 "list_price": 100.0,
                 "standard_price": 50.0,
                 "intrastat_code_id": cls.commodity.id,
@@ -66,9 +93,10 @@ class TestAccountIntrastat(TransactionCase):
                 "weight": 2.0,
             }
         )
-        cls.service_product = cls.env["product.product"].create(
+        cls.service_product = cls.env["product.product"].with_company(cls.company).create(
             {
                 "name": "Road Freight Service",
+                "company_id": cls.company.id,
                 "type": "service",
                 "list_price": 200.0,
                 "intrastat_code_id": cls.service.id,
@@ -80,6 +108,7 @@ class TestAccountIntrastat(TransactionCase):
             .with_company(cls.company)
             .create(
                 {
+                    "company_id": cls.company.id,
                     "move_type": "out_invoice",
                     "journal_id": cls.sale_journal.id,
                     "partner_id": cls.partner_be.id,
@@ -107,6 +136,7 @@ class TestAccountIntrastat(TransactionCase):
             .with_company(cls.company)
             .create(
                 {
+                    "company_id": cls.company.id,
                     "move_type": "in_invoice",
                     "journal_id": cls.purchase_journal.id,
                     "partner_id": cls.partner_de.id,
@@ -176,6 +206,7 @@ class TestAccountIntrastat(TransactionCase):
             .with_company(self.company)
             .create(
                 {
+                    "company_id": self.company.id,
                     "move_type": "out_invoice",
                     "journal_id": self.sale_journal.id,
                     "partner_id": self.partner_be.id,
@@ -225,8 +256,12 @@ class TestAccountIntrastat(TransactionCase):
         partner = self.env["res.partner"].create(
             {"name": "No VAT Buyer", "country_id": self.country_nl.id}
         )
-        product = self.env["product.product"].create(
-            {"name": "Unclassified Item", "list_price": 10.0}
+        product = self.env["product.product"].with_company(self.company).create(
+            {
+                "name": "Unclassified Item",
+                "company_id": self.company.id,
+                "list_price": 10.0,
+            }
         )
         invoice = (
             self.env["account.move"]

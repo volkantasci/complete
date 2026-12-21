@@ -18,7 +18,7 @@
             </Header>
             <MasterFiles>
                 <GeneralLedgerAccounts>
-                    <t t-foreach="accounts" t-as="account" t-key="account['id']">
+                    <t t-foreach="accounts" t-as="account">
                         <Account>
                             <AccountID t-out="account['code']"/>
                             <AccountDescription t-out="account['name']"/>
@@ -31,7 +31,7 @@
                     </t>
                 </GeneralLedgerAccounts>
                 <Customers>
-                    <t t-foreach="customers" t-as="customer" t-key="customer['id']">
+                    <t t-foreach="customers" t-as="customer">
                         <Customer>
                             <CustomerID t-out="customer['ref'] or customer['id']"/>
                             <Name t-out="customer['name']"/>
@@ -44,7 +44,7 @@
                     </t>
                 </Customers>
                 <Suppliers>
-                    <t t-foreach="suppliers" t-as="supplier" t-key="supplier['id']">
+                    <t t-foreach="suppliers" t-as="supplier">
                         <Supplier>
                             <SupplierID t-out="supplier['ref'] or supplier['id']"/>
                             <Name t-out="supplier['name']"/>
@@ -57,7 +57,7 @@
                     </t>
                 </Suppliers>
                 <TaxTable>
-                    <t t-foreach="taxes" t-as="tax" t-key="tax['id']">
+                    <t t-foreach="taxes" t-as="tax">
                         <Tax>
                             <TaxCode t-out="tax['id']"/>
                             <TaxDescription t-out="tax['name']"/>
@@ -70,12 +70,12 @@
                 <NumberOfEntries t-out="totals['number_of_entries']"/>
                 <TotalDebit t-out="totals['total_debit']"/>
                 <TotalCredit t-out="totals['total_credit']"/>
-                <t t-foreach="journals" t-as="journal" t-key="journal['id']">
+                <t t-foreach="journals" t-as="journal">
                     <Journal>
                         <JournalID t-out="journal['code']"/>
                         <Description t-out="journal['name']"/>
                         <Type t-out="journal['type']"/>
-                        <t t-foreach="moves" t-as="move" t-key="move['id']">
+                        <t t-foreach="moves" t-as="move">
                             <Transaction t-if="move['journal_id'] == journal['id']">
                                 <TransactionID t-out="move['name'] or move['id']"/>
                                 <Period t-out="move['date'][5:7]"/>
@@ -83,7 +83,7 @@
                                 <TransactionDate t-out="move['date']"/>
                                 <Description t-out="move['ref'] or move['name']"/>
                                 <Lines>
-                                    <t t-foreach="move['lines']" t-as="line" t-key="line['id']">
+                                    <t t-foreach="move['lines']" t-as="line">
                                         <Line>
                                             <RecordID t-out="line['id']"/>
                                             <AccountID t-out="line['account_code']"/>
