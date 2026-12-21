@@ -36,7 +36,7 @@ class ProjectProject(models.Model):
         compute='_compute_database_api_key', inverse='_inverse_database_api_key',
         groups='databases.group_databases_manager', copy=False,
     )
-    database_fetch_documents = fields.Boolean(string='Documents', default=True)
+    database_fetch_documents = fields.Boolean(string='Fetch Documents', default=True)
     database_fetch_draft_entries = fields.Boolean(string='Draft Journal Entries', default=True)
     database_fetch_tax_returns = fields.Boolean(string='Tax Returns', default=True)
     database_kpi_base_definition_id = fields.Many2one('properties.base.definition',
