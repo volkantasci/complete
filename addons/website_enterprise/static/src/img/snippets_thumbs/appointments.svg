@@ -1,0 +1,17 @@
+<!-- Copyright 2026 Complete contributors -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="120" viewBox="0 0 180 120">
+  <rect width="180" height="120" rx="8" fill="#f5f6f8"/>
+  <rect x="12" y="12" width="156" height="42" rx="6" fill="#ffffff" stroke="#d7dbe0"/>
+  <rect x="24" y="24" width="74" height="8" rx="3" fill="#714b67"/>
+  <rect x="24" y="38" width="96" height="5" rx="2.5" fill="#c7ccd3"/>
+  <rect x="12" y="64" width="48" height="44" rx="6" fill="#ffffff" stroke="#d7dbe0"/>
+  <rect x="66" y="64" width="48" height="44" rx="6" fill="#ffffff" stroke="#d7dbe0"/>
+  <rect x="120" y="64" width="48" height="44" rx="6" fill="#ffffff" stroke="#d7dbe0"/>
+  <circle cx="36" cy="78" r="6" fill="#714b67"/>
+  <circle cx="90" cy="78" r="6" fill="#714b67"/>
+  <circle cx="144" cy="78" r="6" fill="#714b67"/>
+  <rect x="24" y="90" width="24" height="4" rx="2" fill="#c7ccd3"/>
+  <rect x="78" y="90" width="24" height="4" rx="2" fill="#c7ccd3"/>
+  <rect x="132" y="90" width="24" height="4" rx="2" fill="#c7ccd3"/>
+</svg>

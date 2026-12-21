@@ -1,0 +1,18 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o_menu_systray.o_website_systray {
+    --NavBar-entry-padding-left: #{map-get($spacers, 2)};
+    --NavBar-entry-padding-right: #{map-get($spacers, 2)};
+    --NavBar-separator-margin-v: 8px;
+    align-items: center;
+    gap: map-get($spacers, 1);
+
+    .o_new_content_container {
+        margin-inline: map-get($spacers, 1);
+    }
+
+    .o_edit_website_container .btn {
+        border-radius: $btn-border-radius;
+    }
+}

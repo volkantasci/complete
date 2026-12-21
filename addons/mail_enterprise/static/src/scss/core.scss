@@ -1,0 +1,12 @@
+// Copyright 2026 Complete contributors
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.o-discuss-badge, .o-discuss-badgeShape {
+    &, & .o-innerBadge {
+        --o-discuss-badge-bg: #{$o-action};
+    }
+}
+
+.o-mail-DiscussSearch {
+    padding-top: 0;
+}
